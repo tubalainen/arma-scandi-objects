@@ -1,0 +1,5 @@
+MatPBRDecal : "{D0238C6ADFBEFBC1}Assets/Structures/BuildingsParts/Graffiti/Graffiti_01/Data/Graffiti_01.emat" {
+ Color 0.055 0.05 0.04 1
+ AlphaMul 0.75
+ OpacityMap "{F38AFE058EE3FA08}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Streak_A.edds"
+}

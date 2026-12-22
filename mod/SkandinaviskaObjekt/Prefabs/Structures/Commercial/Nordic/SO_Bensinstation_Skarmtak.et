@@ -1,0 +1,42 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{7187D108450606DC}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Skarmtak.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{FECA5344AEE6B923}" : "{809BE3CAD3BB1141}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Brick_Huge.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{15950E7C8246706E}Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Skarmtak_Ruin.et"
+    }
+   }
+  }
+ }
+ IsBuilding 0
+ {
+  GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
+   ID "E560FB9721C994C8"
+   coords -4 4.719 -2.6
+  }
+  GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
+   ID "D88B8980981B57A2"
+   coords 4 4.719 -2.6
+  }
+  GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
+   ID "7EF556FA0CB2C608"
+   coords -4 4.719 2.6
+  }
+  GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
+   ID "9B0382A91A996D95"
+   coords 4 4.719 2.6
+  }
+ }
+}

@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{4BF3E1294AE92E09}Assets/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9CE222FD9357}" {
+     SourceMaterial "SO_Station_Rail"
+     AssignedMaterial "{53E095B29C5172FC}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Rail.emat"
+    }
+    MaterialAssignClass "{6B2C9CE222FD9375}" {
+     SourceMaterial "SO_Station_Wood"
+     AssignedMaterial "{E8CE35806B610F00}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Wood.emat"
+    }
+    MaterialAssignClass "{6B2C9CE222FD9373}" {
+     SourceMaterial "SO_Station_Line"
+     AssignedMaterial "{82B8E0B1570B04D1}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Line.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Stoppbock {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Stoppbock {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Stoppbock_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

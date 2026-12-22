@@ -158,7 +158,7 @@ def tavla(name: str) -> str | None:
 
 SV = {   # vanilla-ram -> våra motiv i tur och ordning
     "PaintingBig_01": ["Big_AlgarVinter", "Big_BonadBortaBra", "Big_Stadshuset", "Big_BonadHallTruten"],
-    "PaintingBig_02": ["Big_Molnet", "Big_Tuvstarr", "Big_BonadVantar"],
+    "PaintingBig_02": ["Big_AffischNorrland", "Big_Tuvstarr", "Big_BonadVantar"],   # Molnet = tom ram i spel (NOTES, Radhus)
     "PaintingSmall_01": ["Small_Dalahast", "Small_Midsommardans", "Small_BonadSvenskTiger"],
     "PaintingSmall_02": ["Small_RottHus", "Small_AlgSkogsbryn", "Small_BonadMorgonstund", "Small_BonadEgenHard"],
 }
@@ -182,6 +182,7 @@ def svensk_moblering(src: str, rel: str) -> str:
     text = _re.sub(r'"\{[0-9A-F]{16}\}Prefabs/Props/Decorations/Paintings/((Painting(?:Big|Small)_0[12])_[A-Za-z0-9]+)\.et"',
                    sub, text)
     text = extra_rekvisita(text, rel, out)
+    text = add_hierarchy(text, rel)
     SWAPPED[rel] = out
     return write(rel, text, "EntityPrefabResourceClass")
 
@@ -205,18 +206,53 @@ def _rot(lx, lz, yaw):
     return lx * _m.cos(t) + lz * _m.sin(t), -lx * _m.sin(t) + lz * _m.cos(t)
 
 
+def add_hierarchy(text: str, rel: str) -> str:
+    """Rivning (NOTES.md, Radhus): våra egna saker (SO_: tavlor, fotoramar, mattor) och möbelgruppens rot
+    behöver en Hierarchy, annars blir de kvar i luften när huset rivs. Inte där baskedjan redan har en
+    (affischer). GUID:erna är stabila (nyckel = filen + barnets ID)."""
+    def chain_has(ref):
+        path, t = _re.sub(r"^\{[0-9A-F]+\}", "", ref), ""
+        while path:
+            f = MOD / path
+            x = f.read_text(encoding="utf-8-sig") if f.exists() else vanilla(path)
+            t += x + "\n"
+            m = _re.match(r'[^{]*"\{\w+\}([^"]+)"', x)
+            path = m and m[1]
+        return _re.search(r"^  Hierarchy\b", t, _re.M) is not None
+
+    def one(m):
+        ind, head, ref, idl, rest = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+        if "/SO_" not in ref or "Hierarchy" in rest or chain_has(ref):
+            return m.group(0)
+        return (f'{head}{ind} ID "{idl}"\n{ind} components {{\n{ind}  Hierarchy "{{{gid("hier:" + rel + idl)}}}" {{\n'
+                f'{ind}  }}\n{ind} }}\n{rest}')
+    text = _re.sub(r'(?m)^(  +)(\w+ : "(\{[0-9A-F]{16}\}[^"]+)" \{\n)\1 ID "([0-9A-F]+)"\n((?:\1 .*\n)*?\1\})',
+                   lambda m: one(type("M", (), {"group": lambda self, k=0: (m.group(0) if k == 0 else
+                                                  [None, m.group(1), m.group(1) + m.group(2), m.group(3), m.group(4), m.group(5)][k])})()),
+                   text)
+    if not _re.search(r"^ components \{\n  Hierarchy", text, _re.M):
+        text = _re.sub(r'^( ID "[0-9A-F]+"\n)', lambda m: m.group(1) + f' components {{\n  Hierarchy "{{{gid("hier:root:" + rel)}}}" {{\n  }}\n }}\n',
+                       text, count=1, flags=_re.M)
+    return text
+
+
 def extra_rekvisita(text: str, rel: str, out: list) -> str:
     """Omgång 2: en fotoram mitt på varje (enkel) Dresser_01 och en trasmatta under varje Table_01."""
     pat = _re.compile(r'\n  GenericEntity : "\{[0-9A-F]{16}\}Prefabs/Props/Furniture/(Dresser_01|Table_01)\.et" \{\n'
                       r'   ID "[0-9A-F]+"\n   coords (\S+) (\S+) (\S+)\n(?:   angles (\S+) (\S+) (\S+)\n)?  \}')
+    # även grupperade ($grp) byråer/bord: varje instans '   {\n    ID ..\n    coords ..\n    angles ..\n   }'
+    grp = _re.compile(r'\n  \$grp GenericEntity : "\{[0-9A-F]{16}\}Prefabs/Props/Furniture/(Dresser_01|Table_01)\.et" \{\n((?:   .*\n)*?)  \}')
+    inst = _re.compile(r'    coords (\S+) (\S+) (\S+)\n(?:    angles (\S+) (\S+) (\S+)\n)?')
+    found = [(m.group(1), m.group(2, 3, 4), m.group(6)) for m in pat.finditer(text)]
+    for g in grp.finditer(text):
+        found += [(g.group(1), i.group(1, 2, 3), i.group(5)) for i in inst.finditer(g.group(2))]
     add = []
-    for n, m in enumerate(pat.finditer(text)):
-        kind = m.group(1)
-        x, y, z = (float(v) for v in m.group(2, 3, 4))
-        yaw = float(m.group(6) or 0)
+    for n, (kind, xyz, yw) in enumerate(found):
+        x, y, z = (float(v) for v in xyz)
+        yaw = float(yw or 0)
         if kind == "Dresser_01" and "Dresser_01" in _BND and "TablePhotoFrame_01_base" in _BND:
             b, f = _BND["Dresser_01"], _BND["TablePhotoFrame_01_base"]
-            name = ["Foto_Sommarstugan", "Foto_Dalarna", "Foto_Midsommar"][n % 3]
+            name = ["Foto_Fyren", "Foto_Skargarden", "Foto_Bjorkar", "Foto_Lucia"][(n + len(rel)) % 4]
             ref = rekv(name)
             if not ref:
                 continue
@@ -237,7 +273,7 @@ def extra_rekvisita(text: str, rel: str, out: list) -> str:
                    for i, (r, p, yw, _) in enumerate(add))
     out += [f"+ {nm}" for *_, nm in add]
     i = text.rstrip().rfind("}")          # prefabens sista '}' ; barnblocket slutar med ' }' före den
-    j = text.rstrip()[:i].rstrip().rfind("}")
+    j = text.rstrip()[:i].rstrip().rfind("\n") + 1     # början av raden ' }'
     return text[:j] + kids + text[j:]
 
 

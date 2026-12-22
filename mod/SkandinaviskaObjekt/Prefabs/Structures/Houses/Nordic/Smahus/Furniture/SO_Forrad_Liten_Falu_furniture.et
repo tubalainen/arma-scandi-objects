@@ -10,5 +10,34 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -1.587 1.576 0.048
    angles 0 90 0
   }
+  GenericEntity : "{D349CAB0A6544C59}Prefabs/Props/Furniture/TableWorkshop_01_short.et" {
+   ID "09630162F8945E0C"
+   coords -1.107 0.027 -0.445
+   angles 0 90 0
+  }
+  GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+   ID "2F0ECA738D7E97EC"
+   coords -1.306 1.03 -0.446
+   angles 0 180 0
+  }
+  GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+   ID "ABDEED8DBA1238FC"
+   coords -0.852 1.031 -0.444
+   angles 0 90 0
+  }
+  GenericEntity : "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et" {
+   ID "E7691484B1D8C07C"
+   coords 1.258 0.025 -0.199
+  }
+  GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+   ID "0D5724A737DD1CAF"
+   coords 1.49 0.027 0.823
+   angles 0 270 0
+  }
+  GenericEntity : "{E47DD94A7A3AACDE}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_short_begonia_red.et" {
+   ID "C2EB49AE7300E80B"
+   coords 1.016 0.003 1.6
+   angles 0 180 0
+  }
  }
 }

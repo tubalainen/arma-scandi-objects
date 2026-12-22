@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AC4D40130EE5B636}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Innerdorr.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

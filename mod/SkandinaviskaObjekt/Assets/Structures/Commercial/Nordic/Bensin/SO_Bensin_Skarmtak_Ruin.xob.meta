@@ -1,0 +1,74 @@
+MetaFileClass {
+ Name "{D3191EDFABCDB5B4}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Skarmtak_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C8A6A63D0E929}" {
+     SourceMaterial "SO_Bensin_Betong_28B187050A009A63"
+     AssignedMaterial "{28B187050A009A63}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Betong.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A63D0E938}" {
+     SourceMaterial "SO_Bensin_Vit_F4CCAF339300FA16"
+     AssignedMaterial "{F4CCAF339300FA16}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vit.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A63D0E934}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A63D0E930}" {
+     SourceMaterial "SO_Bensin_Grafik_FDAD997DD7E2660E"
+     AssignedMaterial "{FDAD997DD7E2660E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A63D0E932}" {
+     SourceMaterial "SO_Bensin_Metall_1E310062E7F95563"
+     AssignedMaterial "{1E310062E7F95563}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat"
+    }
+    MaterialAssignClass "{6B2CA8BB3803D7F6}" {
+     SourceMaterial "SO_Bensin_Tak_6D7AD40B304CDF9F"
+     AssignedMaterial "{6D7AD40B304CDF9F}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tak.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skarmtak_Ruin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skarmtak_Ruin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skarmtak_Ruin_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

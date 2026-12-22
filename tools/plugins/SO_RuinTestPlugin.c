@@ -34,10 +34,12 @@ class SO_RuinTestPlugin : WorkbenchPlugin
 
 class SO_RuinTest
 {
-	static vector s_vCenter;
-	static vector s_vMins;
-	static vector s_vMaxs;
 	static ref array<IEntity> s_aFound = {};
+	static ref array<IEntity> s_aHouses = {};
+	static ref array<vector> s_aMins = {};
+	static ref array<vector> s_aMaxs = {};
+	static ref array<string> s_aNames = {};
+	static int s_iDone;
 
 	static bool Collect(IEntity e)
 	{
@@ -45,8 +47,17 @@ class SO_RuinTest
 		return true;
 	}
 
-	static void Cam()
+	// an instance inside another prefab has no name of its own (NOTES.md, Radhus)
+	static string Name(IEntity e)
 	{
+		if (!e || !e.GetPrefabData())
+			return "";
+		return SCR_BaseContainerTools.GetPrefabResourceName(e.GetPrefabData().GetPrefab());
+	}
+
+	static void Cam(int i)
+	{
+		vector c = (s_aMins[i] + s_aMaxs[i]) * 0.5;
 		SCR_ManualCamera mc = SCR_ManualCamera.Cast(GetGame().GetCameraManager().CurrentCamera());
 		if (!mc)
 		{
@@ -55,12 +66,13 @@ class SO_RuinTest
 		}
 		SCR_TeleportToCursorManualCameraComponent tc = SCR_TeleportToCursorManualCameraComponent.Cast(mc.FindCameraComponent(SCR_TeleportToCursorManualCameraComponent));
 		if (tc)
-			tc.TeleportCamera(s_vCenter, false, true, false, false, 55, true);
+			tc.TeleportCamera(c, false, true, false, false, 45, true);
 		else
-			mc.SetOrigin(s_vCenter + Vector(0, 25, -45));
+			mc.SetOrigin(c + Vector(0, 25, -45));
 		vector cam[4];
 		GetGame().GetWorld().GetCurrentCamera(cam);
-		Print("[SO] RT cam " + cam[3].ToString());
+		Print("[SO] RT cam " + s_aNames[i] + " " + cam[3].ToString());
+		Count(i, "before", false);
 	}
 
 	static void Mark(string what)
@@ -68,8 +80,9 @@ class SO_RuinTest
 		Print("[SO] RT " + what);
 	}
 
-	static void Boom(IEntity owner)
+	static void Boom(int i)
 	{
+		IEntity owner = s_aHouses[i];
 		if (!owner)
 		{
 			Print("[SO] RT boom: house already gone", LogLevel.WARNING);
@@ -81,32 +94,77 @@ class SO_RuinTest
 		SCR_DamageContext ctx = new SCR_DamageContext(EDamageType.TRUE, hz.GetMaxHealth() * 2, hitPosDirNorm, null, hz, Instigator.CreateInstigator(null), null, -1, -1);
 		ctx.hitEntity = owner;
 		comp.HandleDamage(ctx);
-		Print("[SO] RT boom health " + hz.GetHealth().ToString() + " of " + hz.GetMaxHealth().ToString());
+		Print("[SO] RT boom " + s_aNames[i] + " health " + hz.GetHealth().ToString() + " of " + hz.GetMaxHealth().ToString());
 	}
 
-	static void After()
+	static void Count(int i, string when, bool list)
 	{
 		s_aFound.Clear();
-		GetGame().GetWorld().QueryEntitiesByAABB(s_vMins, s_vMaxs, Collect);
-		int ruin, house, kids, debris, other;
+		GetGame().GetWorld().QueryEntitiesByAABB(s_aMins[i] - "0 15 0", s_aMaxs[i], Collect);
+		int ruin, house, debris, win, door, furn, other;
+		float ruinY = -1000;
 		foreach (IEntity e : s_aFound)
 		{
-			if (!e.GetPrefabData())
+			string p = Name(e);
+			if (p.IsEmpty())
 				continue;
-			string p = e.GetPrefabData().GetPrefabName();
-			if (p.Contains("SO_Lamellhus_3van_Ruin"))
+			bool left = true;
+			if (p.Contains("Ruin"))
+			{
 				ruin++;
-			else if (p.Contains("SO_Lamellhus_3van.et"))
-				house++;
-			else if (p.Contains("DebrisPile"))
+				ruinY = e.GetOrigin()[1];
+				left = false;
+			}
+			else if (p.Contains("Debris"))
+			{
 				debris++;
-			else if (p.Contains("Windows/") || p.Contains("Doors/") || p.Contains("Props/") || p.Contains("Ladders/"))
-				kids++;
+				left = false;
+			}
+			else if (p.Contains("Houses/Nordic/SO_"))
+				house++;
+			else if (p.Contains("Windows/"))
+				win++;
+			else if (p.Contains("Doors/"))
+				door++;
+			else if (p.Contains("Props/") || p.Contains("Furniture") || p.Contains("Ladder") || p.Contains("Decorations"))
+				furn++;
 			else
+			{
 				other++;
+				left = false;
+			}
+			if (list && left)
+				Print("[SO] RT left " + s_aNames[i] + " " + p + " y " + e.GetOrigin()[1].ToString());
 		}
-		Print(string.Format("[SO] RT after ruin=%1 house=%2 debris=%3 windows_doors_props=%4 other=%5", ruin, house, debris, kids, other));
-		Print("[SO] RT done");
+		Print(string.Format("[SO] RT count %1 %2 ruin=%3 ruin_y=%4 house=%5 windows=%6 doors=%7 props_furniture=%8 debris=%9", when, s_aNames[i], ruin, ruinY, house, win, door, furn, debris) + " other=" + other.ToString() + " of " + s_aFound.Count().ToString());
+	}
+
+	static void After(int i)
+	{
+		Count(i, "after", true);
+		s_iDone++;
+		if (s_iDone == s_aHouses.Count())
+			Print("[SO] RT done");
+	}
+
+	static void Add(IEntity owner, string name)
+	{
+		int i = s_aHouses.Insert(owner);
+		vector mn, mx;
+		owner.GetWorldBounds(mn, mx);
+		s_aMins.Insert(mn);
+		s_aMaxs.Insert(mx);
+		s_aNames.Insert(name);
+		Print("[SO] RT found " + name + " at " + owner.GetOrigin().ToString() + " bounds " + mn.ToString() + " " + mx.ToString());
+		int t = 15000 + i * 75000;
+		ScriptCallQueue q = GetGame().GetCallqueue();
+		q.CallLater(Cam, t, false, i);
+		q.CallLater(Mark, t + 15000, false, "before " + name);
+		q.CallLater(Boom, t + 20000, false, i);
+		q.CallLater(Mark, t + 30000, false, "t=10 " + name);
+		q.CallLater(Mark, t + 45000, false, "t=25 " + name);
+		q.CallLater(Mark, t + 65000, false, "t=45 " + name);
+		q.CallLater(After, t + 70000, false, i);
 	}
 }
 
@@ -117,20 +175,18 @@ modded class SCR_DestructibleBuildingComponent
 		super.OnPostInit(owner);
 		if (!GetGame().InPlayMode() || !owner.GetPrefabData())
 			return;
-		if (!owner.GetPrefabData().GetPrefabName().Contains("SO_Lamellhus_3van.et"))
+		string p = owner.GetPrefabData().GetPrefabName();
+		string name;
+		if (p.Contains("SO_Lamellhus_3van.et"))
+			name = "lamellhus";
+		else if (p.Contains("SO_House_Wooden_E_1I01_Falu.et"))
+			name = "trahus";
+		else if (p.Contains("SO_FarmHouse_E_1L01_Falu.et"))
+			name = "bondgard";
+		else
 			return;
 		if (!FileIO.FileExists("$profile:ruintest.txt"))
 			return;
-		owner.GetWorldBounds(SO_RuinTest.s_vMins, SO_RuinTest.s_vMaxs);
-		SO_RuinTest.s_vCenter = (SO_RuinTest.s_vMins + SO_RuinTest.s_vMaxs) * 0.5;
-		Print("[SO] RT found house at " + owner.GetOrigin().ToString());
-		ScriptCallQueue q = GetGame().GetCallqueue();
-		q.CallLater(SO_RuinTest.Cam, 15000);
-		q.CallLater(SO_RuinTest.Mark, 30000, false, "before");
-		q.CallLater(SO_RuinTest.Boom, 35000, false, owner);
-		q.CallLater(SO_RuinTest.Mark, 45000, false, "t=10");
-		q.CallLater(SO_RuinTest.Mark, 60000, false, "t=25");
-		q.CallLater(SO_RuinTest.Mark, 80000, false, "t=45");
-		q.CallLater(SO_RuinTest.After, 85000);
+		SO_RuinTest.Add(owner, name);
 	}
 }

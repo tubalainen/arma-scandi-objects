@@ -7,6 +7,10 @@ GenericEntity : "{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingB
      SourceMaterial "PaintingBig_02"
      AssignedMaterial "{9C7CAD5AA4CE2517}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_BonadVantar.emat"
     }
+    MaterialAssignClass "{EE76B4093A146160}" {
+     SourceMaterial "PaintingBig_02_MLOD"
+     AssignedMaterial "{EACBAEA1569F0757}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_BonadVantar_MLOD.emat"
+    }
    }
   }
  }

@@ -1,0 +1,16 @@
+{0B6336953A280DC2}Prefabs/Decals/Asphalt/Decal_Asphalt_Cracks_01.et
+{77C91FAB81C2F906}Prefabs/Decals/Asphalt/Decal_Asphalt_Cracks_02.et
+{925553528D276E6D}Prefabs/Decals/Asphalt/Decal_Asphalt_Cracks_03.et
+{64EE12C783AE788D}Prefabs/Decals/Asphalt/Decal_Asphalt_Manhole_01.et
+{96F86A5624E9C5E3}Prefabs/Decals/Asphalt/Decal_Asphalt_Patch_Blob_01.et
+{FAAC5EB6982D4ACD}Prefabs/Decals/Asphalt/Decal_Asphalt_Patch_Blob_02.et
+{BAA55688399B3545}Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et
+{AF4AA779A4546D51}Prefabs/Decals/Dirt/Decal_Dirt_Patch_02.et
+{4AD6EB80A8B1FA3A}Prefabs/Decals/Dirt/Decal_Dirt_Patch_03.et
+{25AB7FF81B8EDEF9}Prefabs/Decals/Dirt/Decal_Dirt_Tracks_01.et
+{B38FBA56FA69E392}Prefabs/Decals/Fluids/Decal_OilStain_01_large.et
+{091747817467C504}Prefabs/Decals/Fluids/Decal_OilStain_01_medium.et
+{EE58596A0C85394E}Prefabs/Decals/Fluids/Decal_OilStain_01_small.et
+{2ACD219E71A51B54}Prefabs/Decals/Fluids/Decal_PetrolStain_01_V1.et
+{CDDCF6AC97F06199}Prefabs/Decals/Fluids/Decal_PetrolStain_01_V2.et
+{CA8AB522F7C90A28}Prefabs/Decals/Miscellaneous/CigarButts_01.et

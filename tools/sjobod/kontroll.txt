@@ -1,0 +1,79 @@
+OK  Sjobod: Affisch_Allemansratten på hel, fri vägg 
+OK  Sjobod: Affisch_Fika på hel, fri vägg 
+OK  Sjobod: Tavla_Small_RottHus på hel, fri vägg 
+OK  Sjobod: Tavla_Small_Dalahast på hel, fri vägg 
+OK  Sjobod: Tavla_Small_Midsommardans på hel, fri vägg 
+OK  Sjobod: Affisch_Kraftskiva på hel, fri vägg 
+OK  Sjobod: Affisch_Loppis på hel, fri vägg 
+OK  Sjobod: Workbench_02 (2.0 -1.3) krockar inte 
+OK  Sjobod: Stool_02 (1.3 -0.9) krockar inte 
+OK  Sjobod: FireExtinguisher_01 (1.9 -3.2) krockar inte 
+OK  Sjobod: Freezer_01 (2.0 0.5) krockar inte 
+OK  Sjobod: Jerrycan_01 (2.2 1.1) krockar inte 
+OK  Sjobod: Crate_01_orange (2.1 1.6) krockar inte 
+OK  Sjobod: FishingBuoy_01 (1.6 1.7) krockar inte 
+OK  Sjobod: FishingNet_03 (1.7 2.6) krockar inte 
+OK  Sjobod: CrateWooden_01_base (-1.9 1.6) krockar inte 
+OK  Sjobod: LobsterTrapWooden_01 (-1.8 3.0) krockar inte 
+OK  Sjobod: BoxWooden_01 (-2.1 0.5) krockar inte 
+OK  Sjobod: Bucket_01 (-0.9 3.0) krockar inte 
+OK  Sjobod: Broom_01 (-0.3 -3.2) krockar inte 
+OK  Sjobod: SackUniversal_01 (-1.9 -2.9) krockar inte 
+OK  Sjobod: TableKitchen_01 (-1.1 -2.8) krockar inte 
+OK  Sjobod: ChairOld_02 (-1.4 -2.1) krockar inte 
+OK  Sjobod: ChairOld_02 (-0.7 -2.1) krockar inte 
+OK  Sjobod: ChairOld_01 (-0.1 -2.8) krockar inte 
+OK  Sjobod: ChairOld_01 (-2.0 -2.8) krockar inte 
+OK  Sjobod: Bed_01 (1.8 2.1) krockar inte 
+OK  Sjobod: Bed_01 (1.8 -2.1) krockar inte 
+OK  Sjobod: Nightstand_01 (2.2 0.3) krockar inte 
+OK  Sjobod: Suitcase_01 (2.3 -0.5) krockar inte 
+OK  Sjobod: CardboardBox_03 (1.0 -2.9) krockar inte 
+OK  Sjobod: LampInterior_01 (0.9 3.0) krockar inte 
+OK  Sjobod: NetHanger_01_short (-2.4 -4.6) krockar inte 
+OK  Sjobod: LobsterTrapWooden_02 (-1.8 -5.4) krockar inte 
+OK  Sjobod: FishingNet_01 (-1.5 -4.5) krockar inte 
+OK  Sjobod: BenchWooden_01 (-1.4 -3.8) krockar inte 
+OK  Sjobod: Crate_01_white (-0.7 -5.3) krockar inte 
+OK  Sjobod: FlowerpotStreet_01_rect_short_begonia_red (2.1 -3.9) krockar inte 
+OK  Sjobod: DeckChair_01_turquoise (2.1 -4.9) krockar inte 
+OK  Sjobod: slagyta door -3.4 fri 
+OK  Sjobod: slagyta door 3.4 fri 
+OK  Sjobod sjödörren: start fri
+OK  Sjobod sjödörren -> landsidans dörr (90 cm)
+OK  Sjobod sjödörren -> trappans fot (90 cm)
+OK  Sjobod sjödörren -> arbetsbänken (90 cm)
+OK  Sjobod sjödörren -> frysen (90 cm)
+OK  Sjobod trappans topp: start fri
+OK  Sjobod trappans topp -> mitt på loftet (90 cm)
+OK  Sjobod trappans topp -> sängen norr (90 cm)
+OK  Sjobod trappans topp -> sängen söder (90 cm)
+OK  Sjobod trappans topp -> bordet (90 cm)
+OK  Sjobod bryggan: start fri
+OK  Sjobod bryggan -> bryggans kant (90 cm)
+OK  Sjobod bryggan -> bänken (90 cm)
+OK  Bathus: Affisch_Allemansratten på hel, fri vägg 
+OK  Bathus: Affisch_Dansband på hel, fri vägg 
+OK  Bathus: Workbench_02 (1.9 4.4) krockar inte 
+OK  Bathus: FishingNet_03 (-3.0 -4.0) krockar inte 
+OK  Bathus: BarrelMetal_01_blue (-3.4 -1.8) krockar inte 
+OK  Bathus: Jerrycan_01 (-3.6 -1.0) krockar inte 
+OK  Bathus: Jerrycan_01 (-3.6 -0.8) krockar inte 
+OK  Bathus: BenchWooden_01 (-3.6 1.2) krockar inte 
+OK  Bathus: LobsterTrapWooden_02 (3.4 -3.9) krockar inte 
+OK  Bathus: LobsterTrapWooden_02 (3.4 -2.9) krockar inte 
+OK  Bathus: FishingBuoy_01 (3.5 -2.2) krockar inte 
+OK  Bathus: FishingBuoy_01 (3.5 -1.7) krockar inte 
+OK  Bathus: BoxWooden_01 (3.5 1.6) krockar inte 
+OK  Bathus: Bucket_01 (3.5 0.8) krockar inte 
+OK  Bathus: FishingRope_01 (3.4 -0.4) krockar inte 
+OK  Bathus: Broom_01 (-1.3 4.7) krockar inte 
+OK  Bathus: StepladderWooden_01 (3.5 4.6) krockar inte 
+OK  Bathus: slagyta gate -4.9 fri 
+OK  Bathus: slagyta door 4.9 fri 
+OK  Bathus landdörren: start fri
+OK  Bathus landdörren -> arbetsbänken (90 cm)
+OK  Bathus landdörren -> badtrappan (90 cm)
+OK  Bathus landdörren -> höger brygga (90 cm)
+OK  Bathus landdörren -> vänster brygga (90 cm)
+OK  Bathus landdörren -> bänken (90 cm)

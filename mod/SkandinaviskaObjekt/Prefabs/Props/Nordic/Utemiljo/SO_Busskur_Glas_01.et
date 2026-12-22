@@ -1,0 +1,46 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{2580D8848DE405AF}Assets/Props/Nordic/Utemiljo/SO_Busskur_Glas.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Mass 600
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 1
+   m_fBaseHealth 1500
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{FEE43DF9E15048E1}" {
+     m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_METAL
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity : "{EA8C2D5F28DB353C}Prefabs/Props/Nordic/Utemiljo/Delar/SO_Busskur_Ruta.et" {
+   ID "CB786FFF29DFCF2D"
+   coords -1.173 1.21 -0.7
+  }
+  GenericEntity : "{EA8C2D5F28DB353C}Prefabs/Props/Nordic/Utemiljo/Delar/SO_Busskur_Ruta.et" {
+   ID "E3A5BD84BE24C907"
+   coords 0 1.21 -0.7
+  }
+  GenericEntity : "{EA8C2D5F28DB353C}Prefabs/Props/Nordic/Utemiljo/Delar/SO_Busskur_Ruta.et" {
+   ID "7998BEFD72E25BED"
+   coords 1.173 1.21 -0.7
+  }
+  GenericEntity : "{EA8C2D5F28DB353C}Prefabs/Props/Nordic/Utemiljo/Delar/SO_Busskur_Ruta.et" {
+   ID "20B32ADCD5291C17"
+   coords -1.76 1.21 -0.1
+   angles 0 90 0
+  }
+ }
+}

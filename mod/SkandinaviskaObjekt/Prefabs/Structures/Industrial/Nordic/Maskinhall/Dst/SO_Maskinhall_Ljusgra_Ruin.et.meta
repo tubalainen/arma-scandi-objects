@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1EFB844ECE4C53BA}Prefabs/Structures/Industrial/Nordic/Maskinhall/Dst/SO_Maskinhall_Ljusgra_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

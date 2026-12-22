@@ -1,0 +1,4 @@
+MatPBRBasic {
+ MetalnessScale 0
+ BCRMap "{3B742B2AAE936791}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Reklam_BCR.edds"
+}

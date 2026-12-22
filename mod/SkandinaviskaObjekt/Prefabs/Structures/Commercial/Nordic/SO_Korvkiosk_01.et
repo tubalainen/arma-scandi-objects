@@ -1,0 +1,62 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{80F6D038887ECDC2}Assets/Props/Nordic/Smaobjekt/SO_Korvkiosk.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{EFE4A9532C240799}" : "{957063F762FFC8C8}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Wood_Small.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{06500D95ABBDDDCE}Prefabs/Structures/Commercial/Nordic/Dst/SO_Korvkiosk_01_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{51D31AB07AE3C1C7}Prefabs/Props/Commercial/CashierShop_01.et" {
+   ID "D4EFC554C3A390C6"
+   components {
+    Hierarchy "{BCBA7EB3EE403F14}" {
+    }
+   }
+   coords 0.55 1.05 -0.94
+  }
+  GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
+   ID "E42C4E62A5FE18A7"
+   components {
+    Hierarchy "{12EE757B6975E557}" {
+    }
+   }
+   coords -0.9 2.549 0
+  }
+  GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
+   ID "61F1ADC6B68E65FF"
+   components {
+    Hierarchy "{B4FAE59AB6D36412}" {
+    }
+   }
+   coords 0.9 2.549 0
+  }
+  GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
+   ID "9B8973E076E912E9"
+   components {
+    Hierarchy "{5C5F3CF2AB73A5AD}" {
+    }
+   }
+   coords 1.99 0.65 -1.165
+  }
+  GenericEntity : "{29240819C2965817}Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_Dorr.et" {
+   ID "EBA9C1F0153C6342"
+   coords 2.302 0.15 -0.5
+   angles 0 270 0
+  }
+ }
+}

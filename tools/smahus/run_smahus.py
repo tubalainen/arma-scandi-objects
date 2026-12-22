@@ -47,6 +47,34 @@ PROPS = [
     "{4D1517866E9C2362}Prefabs/Props/Forest/WoodPile/WoodPile_02_A.et",
     "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
     "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et",
+    "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et",
+    "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et",
+    "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et",
+    "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et",
+    "{5216BDD8E91B9EF5}Prefabs/Props/Civilian/BasketWicker_01_wood.et",
+    "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et",
+    "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et",
+    "{01E3612B337477CC}Prefabs/Props/Civilian/CoatHook_01.et",
+    "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et",
+    "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et",
+    "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et",
+    "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et",
+    "{CE763848F6F720AF}Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et",
+    "{B3283803059E2750}Prefabs/Props/Crates/CrateWooden_01_plain.et",
+    "{B73423FE52121937}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_greenstripe.et",
+    "{F7E3B5AB8E8D8B48}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_ochre.et",
+    "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et",
+    "{D349CAB0A6544C59}Prefabs/Props/Furniture/TableWorkshop_01_short.et",
+    "{C8A5C92E74ABB5EA}Prefabs/Props/Civilian/PicnicTable/PicnicTable_01.et",
+    "{F4CA533A99B20DAE}Prefabs/Props/Civilian/SackUniversal_01.et",
+    "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+    "{E47DD94A7A3AACDE}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_short_begonia_red.et",
+    "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et",
+    "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et",
+    "{0BE3BDE3910436F2}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_red.et",
+    "{397B34254E55F7B6}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_white.et",
+    "{8FE6D62204173656}Prefabs/Props/Civilian/BeerBottle_01_group.et",
+    "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et",
 ]
 PT = {"vedbod_falu": "1.7 1.5 0"}   # mätpunkt i byggnadens lokala koordinater (ovanför golvet)
 ROOMS = ["garage_vit", "forrad_falu", "friggebod_falu", "forrad2_falu", "vedbod_falu"]
@@ -70,6 +98,7 @@ def gen1():
 
 
 def gen2():
+    run([PY, HERE / "rooms_fix.py"])          # handmätta rum skriver över probens (måste köras efter varje probe)
     run([PY, HERE / "gen_smahus.py", "--layer"])
 
 
@@ -174,7 +203,7 @@ def parse(text: str, keys: dict[str, str]):
 
 def capture():
     shots = TMP / "shots.txt"
-    run([PY, HARNESS / "capture.py", "--project", PROJECT, "--world", WORLD, "--shots", shots,
+    run([PY, Path(os.environ.get("SO_CAPTOOL", HARNESS)) / "capture.py", "--project", PROJECT, "--world", WORLD, "--shots", shots,
          "--out-dir", TMP / "shots", "--work", TMP / "cap", "--session", SESSION, "--timeout", "400"])
     print("CAPTURE DONE", flush=True)
 

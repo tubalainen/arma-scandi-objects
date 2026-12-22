@@ -1,0 +1,104 @@
+MetaFileClass {
+ Name "{49AFD05046D10DFF}Assets/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C70CC37EC9AD3}" {
+     SourceMaterial "SO_Ladu_Plinth"
+     AssignedMaterial "{FC189B34E6BE8673}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Plinth.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9AFA}" {
+     SourceMaterial "SO_Ladu_Plaster"
+     AssignedMaterial "{53B4FF6235A11A58}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Plaster.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9AF6}" {
+     SourceMaterial "SO_Ladu_Trim"
+     AssignedMaterial "{FF3290DF1C8F4CBB}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Trim.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9AF1}" {
+     SourceMaterial "SO_Ladu_Panel"
+     AssignedMaterial "{5580B48987E9D684}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Panel.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A8D}" {
+     SourceMaterial "SO_Ladu_Raw"
+     AssignedMaterial "{310D1CBA974F9C12}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Raw.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A85}" {
+     SourceMaterial "SO_Ladu_Floor"
+     AssignedMaterial "{8B4EAC301B217B1A}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Floor.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A80}" {
+     SourceMaterial "SO_Ladu_Loft"
+     AssignedMaterial "{21A8DB952CB45E6D}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Loft.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A83}" {
+     SourceMaterial "SO_Ladu_Beam"
+     AssignedMaterial "{2FF61F290D2DB7A4}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Beam.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A9E}" {
+     SourceMaterial "SO_Ladu_Metal"
+     AssignedMaterial "{98E79E0F0CAA0992}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Metal.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A99}" {
+     SourceMaterial "SO_Ladu_Roof"
+     AssignedMaterial "{8E3C5F0C3DEFEA73}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Roof.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9A92}" {
+     SourceMaterial "PRT_130x142_A_EM_32EEDB65CD635FAA"
+     AssignedMaterial "{32EEDB65CD635FAA}Assets/_SharedMaterials/Portals/PRT_130x142_A_EM.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9AA8}" {
+     SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
+     AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
+    }
+    MaterialAssignClass "{6B2C70CC37EC9AAB}" {
+     SourceMaterial "PRT_DOOR_INT_A_8E55D99EDC035CEA"
+     AssignedMaterial "{8E55D99EDC035CEA}Assets/_SharedMaterials/Portals/PRT_DOOR_INT_A.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Ladugard {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Ladugard {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{075A6208C03D9D6E}Common/Materials/Game/tiles_roof.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Ladugard_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{075A6208C03D9D6E}Common/Materials/Game/tiles_roof.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

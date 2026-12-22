@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9CC8BD89AE71C328}Assets/Props/Decorations/Rekvisita/Data/SO_Foto_Fjall.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

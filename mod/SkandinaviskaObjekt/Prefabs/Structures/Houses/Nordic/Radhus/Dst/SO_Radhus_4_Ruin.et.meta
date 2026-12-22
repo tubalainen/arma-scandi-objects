@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{348C2D1DD295806B}Prefabs/Structures/Houses/Nordic/Radhus/Dst/SO_Radhus_4_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

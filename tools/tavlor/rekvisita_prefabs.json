@@ -78,6 +78,66 @@
   "title": "Fotoram: Midsommarstång"
  },
  {
+  "prefab": "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Norrsken över granskogen"
+ },
+ {
+  "prefab": "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Fyren vid havet"
+ },
+ {
+  "prefab": "{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Älgen på myren"
+ },
+ {
+  "prefab": "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Segelbåt i skärgården"
+ },
+ {
+  "prefab": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Luciatåg"
+ },
+ {
+  "prefab": "{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: God Jul (röd stuga i snö)"
+ },
+ {
+  "prefab": "{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Blåbär och lingon"
+ },
+ {
+  "prefab": "{793E17DD3E088D4C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Höst i björkskogen"
+ },
+ {
+  "prefab": "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Midnattssol över fjällen"
+ },
+ {
+  "prefab": "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Sommar vid sjön (eka och brygga)"
+ },
+ {
   "prefab": "{01A1D3F2E32FD0C0}Prefabs/Props/Decorations/Rekvisita/SO_Matta_BlaVit.et",
   "kind": "Matta",
   "what": "matta (golv)",

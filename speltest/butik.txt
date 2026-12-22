@@ -1,0 +1,23 @@
+# CIPCA-butiken (livsmedelsbutik), husets egna koordinater. Golv 0.16, kulans mitt 1.36.
+# Entrén (två blad, x 5.5 z -6.85) och varuintaget (x -3 z 6.85) ska slå UTÅT, innerdörrarna in mot lager/personal/WC.
+H SO_Lanthandel_01.et
+D 6
+W entre 5.5 1.36 -9.0 5.5 1.36 -5.4
+W kassagang 1.4 1.36 -1.3 1.4 1.36 -5.7
+W frukt 9.1 1.36 -5.6 9.1 1.36 0.6
+W gang_skafferi -2.0 1.36 -3.5 -9.4 1.36 -3.5
+W gang_konserver -2.0 1.36 -1.3 -9.4 1.36 -1.3
+W gang_mejeri 5.8 1.36 1.1 -7.0 1.36 1.1
+W lagerdorr -5.5 1.36 1.6 -5.5 1.36 4.2
+W varuintag -3.0 1.36 5.6 -3.0 1.36 8.6
+W personaldorr 0.0 1.36 5.6 2.4 1.36 5.6
+W wc_dorr 7.0 1.36 5.6 9.0 1.36 5.6
+X kassadisk 3.2 0.8 -1.5 3.2 0.8 -5.8
+X skyltfonster -0.2 1.6 -9.0 -0.2 1.6 -5.0
+C ute_entre 3.5 1.9 -21 0 0.02 1
+C in_entre 5.6 1.8 -6.2 0.12 -0.06 1
+C in_kassa 1.4 1.8 0.9 0.12 -0.12 -1
+C in_lager 0.3 1.8 5.8 -1 -0.06 -0.12
+C in_personal 1.6 1.8 6.2 0.85 -0.12 -0.5
+C ute_snett 17 4.5 -17 -0.72 -0.12 0.7
+B

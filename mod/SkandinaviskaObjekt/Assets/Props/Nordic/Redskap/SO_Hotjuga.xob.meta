@@ -1,0 +1,44 @@
+MetaFileClass {
+ Name "{37F53C87AA1A7BD7}Assets/Props/Nordic/Redskap/SO_Hotjuga.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C846C5096B478}" {
+     SourceMaterial "SO_Hotjuga_Tra"
+     AssignedMaterial "{759D38B54486B98E}Assets/Props/Nordic/Redskap/Data/SO_Hotjuga_Tra.emat"
+    }
+    MaterialAssignClass "{6B2C846C5096B473}" {
+     SourceMaterial "SO_Hotjuga_Stal"
+     AssignedMaterial "{F0353B224929FFFD}Assets/Props/Nordic/Redskap/Data/SO_Hotjuga_Stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Hotjuga {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Hotjuga {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

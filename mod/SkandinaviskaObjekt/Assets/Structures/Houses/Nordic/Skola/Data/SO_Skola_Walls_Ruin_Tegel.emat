@@ -1,0 +1,30 @@
+MatPBRMulti : "{670CBBB47F36B6D5}Assets/Structures/Military/Houses/Barracks_E_03/Dst/Data/EXT_Barracks_E_03_Walls_Ruin.emat" {
+ Color_1 0.78 0.5 0.44 1
+ BCR_1 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_1 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{CA8ECB43071D7E5E}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+ Color_2 0.74 0.48 0.42 1
+ BCR_2 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_2 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ UVTransform_2 MatUVTransform "{8542B15BAAE13B70}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+ Color_3 0.7 0.45 0.4 1
+ BCR_3 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_3 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ UVTransform_3 MatUVTransform "{8EAD0D754C0F6B38}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+ Color_4 0.76 0.49 0.43 1
+ BCR_4 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_4 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ UVTransform_4 MatUVTransform "{6CC89B163D3847A2}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+}

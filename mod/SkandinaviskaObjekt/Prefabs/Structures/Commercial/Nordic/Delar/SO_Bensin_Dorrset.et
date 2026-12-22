@@ -1,0 +1,62 @@
+GenericEntity : "{87CADB5ADC989993}Prefabs/Structures/BuildingParts/Doors/DoorSet_Base.et" {
+ ID "61B36747DEB01D7B"
+ components {
+  DoorSlotComponent "{08622787E8347D02}" {
+   Enabled 0
+   AttachType RegisteringComponentSlotInfo "{08622787E360BEBD}" {
+    PivotID "socket_door_right"
+    RegisterActions 1
+   }
+   EntityPrefab "{A9CDABBC0AAC3CCE}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_RIGHT.et"
+   DoorMirrored 1
+  }
+  DoorSlotComponent "{6E2BA747A45AFB82}" {
+   Enabled 0
+   AttachType RegisteringComponentSlotInfo "{6E2BA747A4B840B6}" {
+    PivotID "socket_door_left"
+    RegisterActions 1
+   }
+   EntityPrefab "{C8E2930718257B8D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_LEFT.et"
+  }
+  BaseSlotComponent "{526469488F441AFE}" {
+   AttachType EntitySlotInfo "{526469488E8D2FB2}" {
+    PivotID "socket_glass_256x58"
+   }
+   EntityPrefab "{BCA1A8DF51380130}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrglas.et"
+  }
+  MeshObject "{61B367470698533A}" {
+   Object "{7E4ADDA04ED95688}Assets/Structures/BuildingsParts/Doors/Door_ShopModern_E_01/DoorFrame_ShopModern_E_EXT_A.xob"
+   Materials {
+    MaterialAssignClass "{A58E8A937DBF558B}" {
+     SourceMaterial "ShopModern_E_01_WindowFrame"
+     AssignedMaterial "{C95AF8A8260B28D2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat"
+    }
+    MaterialAssignClass "{B7A5902A8165A475}" {
+     SourceMaterial "ShopModern_E_01_WindowFrame_INT"
+     AssignedMaterial "{C95AF8A8260B28D2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{C8E2930718257B8D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_LEFT.et" {
+   ID "568ABA535969BBD5"
+   components {
+    Hierarchy "{7642683606C70747}" {
+     PivotID "socket_door_left"
+    }
+   }
+  }
+  GenericEntity : "{A9CDABBC0AAC3CCE}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_RIGHT.et" {
+   ID "568ABA535969BBEE"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange -90
+    }
+    Hierarchy "{7642683606C70747}" {
+     PivotID "socket_door_right"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+MatPBRBasic {
+ RoughnessScale 0.6
+ MetalnessScale 0
+ BCRMap "{93B45868D33BC8D6}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_EjVatten_BCR.edds"
+}

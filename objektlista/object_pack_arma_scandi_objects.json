@@ -1,0 +1,981 @@
+{
+ "addon": {
+  "name": "Arma Scandi Objects",
+  "id": "SkandinaviskaObjekt",
+  "guid": "4011137F1A614505",
+  "version": null,
+  "measured_with": null
+ },
+ "note": "Same format as the map generator's tests/fixtures/object_pack_sfp_objects.json. Boxes read from the model files; tree boxes are null until measured in Workbench. Fill in the version when the addon is published.",
+ "prefabs": {
+  "Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Falu.et": {
+   "guid": "A18AEA5F5DA4A39C",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -5.889,
+    -1.928,
+    -3.597
+   ],
+   "maxs": [
+    7.609,
+    8.388,
+    3.532
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Falu.et": {
+   "guid": "77A8DF4F6E76EB29",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -10.315,
+    -4.504,
+    -9.534
+   ],
+   "maxs": [
+    5.868,
+    11.254,
+    11.677
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_TegelRod.et": {
+   "guid": "A4B9C0AAA313755E",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -10.566,
+    -5.05,
+    -5.704
+   ],
+   "maxs": [
+    9.503,
+    11.342,
+    5.356
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelBrun.et": {
+   "guid": "B7C31F3E19B06706",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -10.566,
+    -5.05,
+    -5.704
+   ],
+   "maxs": [
+    10.533,
+    11.342,
+    5.356
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelGul.et": {
+   "guid": "68FB207482759D6D",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -10.566,
+    -5.05,
+    -5.704
+   ],
+   "maxs": [
+    10.535,
+    11.342,
+    5.356
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/SO_Lamellhus_3van.et": {
+   "guid": "F812A0AD63E4A48A",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -12.5,
+    -0.5,
+    -6.4
+   ],
+   "maxs": [
+    12.5,
+    12.852,
+    7.1
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et": {
+   "guid": "1B3F8776164164AA",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -13.7,
+    -0.6,
+    -7.95
+   ],
+   "maxs": [
+    13.7,
+    9.735,
+    9.2
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Vit.et": {
+   "guid": "93E6A88CE0F9BFA4",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.444,
+    -1.207,
+    -4.363
+   ],
+   "maxs": [
+    2.463,
+    3.343,
+    5.488
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Gul.et": {
+   "guid": "B27CDD3B44BE5CF1",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.444,
+    -1.207,
+    -4.363
+   ],
+   "maxs": [
+    2.463,
+    3.343,
+    5.488
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et": {
+   "guid": "8E0972EA7C9F9901",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.085,
+    -0.3,
+    -3.285
+   ],
+   "maxs": [
+    2.085,
+    3.018,
+    3.285
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Friggebod_Falu.et": {
+   "guid": "1B05FD65F1D04163",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.192,
+    -1.876,
+    -1.892
+   ],
+   "maxs": [
+    2.224,
+    2.731,
+    1.849
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Falu.et": {
+   "guid": "B514AEC87CC1CFB2",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.745,
+    -1.87,
+    -1.328
+   ],
+   "maxs": [
+    1.72,
+    2.715,
+    1.305
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Liten_Falu.et": {
+   "guid": "318B247608829855",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.706,
+    -1.416,
+    -1.397
+   ],
+   "maxs": [
+    1.868,
+    2.717,
+    1.285
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et": {
+   "guid": "3515DA87B3274E18",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -3.42,
+    -1.023,
+    -1.944
+   ],
+   "maxs": [
+    3.42,
+    3.66,
+    1.944
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.et": {
+   "guid": "27C6B551D1388454",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et": {
+   "guid": "715375215A044190",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et": {
+   "guid": "830B751A70973D59",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Vit.et": {
+   "guid": "49F3C7564C3634A6",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et": {
+   "guid": "5CC38D41D61DBAE8",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -4.32,
+    -3.2,
+    -5.395
+   ],
+   "maxs": [
+    4.32,
+    6.379,
+    6.25
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Gra.et": {
+   "guid": "8A3209B001815528",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -4.32,
+    -3.2,
+    -5.395
+   ],
+   "maxs": [
+    4.32,
+    6.379,
+    6.25
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.et": {
+   "guid": "774F86EF952F39EB",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -14.55,
+    -0.5,
+    -7.25
+   ],
+   "maxs": [
+    13.39,
+    10.683,
+    7.25
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Falu.et": {
+   "guid": "249B16DA5CD44EE5",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -20.463,
+    -3.95,
+    -8.278
+   ],
+   "maxs": [
+    20.794,
+    7.108,
+    10.95
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Ljusgra.et": {
+   "guid": "9A5B6402C5BE54E6",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -20.463,
+    -3.95,
+    -8.278
+   ],
+   "maxs": [
+    20.794,
+    7.108,
+    10.95
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et": {
+   "guid": "9E523441E4539C22",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": false,
+   "mins": [
+    -20.001,
+    -3.9,
+    -7.834
+   ],
+   "maxs": [
+    19.309,
+    19.634,
+    18.33
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et": {
+   "guid": "CB21B3CCDE70A55C",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -7.723,
+    -1.94,
+    -12.767
+   ],
+   "maxs": [
+    7.728,
+    23.96,
+    9.496
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et": {
+   "guid": "562A77BEFF50A5F9",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -26.697,
+    -6.017,
+    -7.724
+   ],
+   "maxs": [
+    26.961,
+    19.773,
+    9.935
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et": {
+   "guid": "1987DCCD622E0AC2",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -11.6,
+    -1.0,
+    -10.6
+   ],
+   "maxs": [
+    11.6,
+    6.067,
+    8.8
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et": {
+   "guid": "DF53ECD63C6C54A6",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -7.9,
+    -0.5,
+    -7.3
+   ],
+   "maxs": [
+    8.22,
+    4.73,
+    7.0
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et": {
+   "guid": "D2C2903BE8533077",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -8.02,
+    -0.5,
+    -4.52
+   ],
+   "maxs": [
+    8.02,
+    5.6,
+    4.52
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et": {
+   "guid": "3563739CB818DE80",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.25,
+    -0.5,
+    -0.45
+   ],
+   "maxs": [
+    1.25,
+    6.06,
+    0.45
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et": {
+   "guid": "AC677FDA8A9378C4",
+   "class": "GenericEntity",
+   "relative_y": true,
+   "mins": [
+    -0.66,
+    0.0,
+    -0.29
+   ],
+   "maxs": [
+    0.66,
+    2.12,
+    0.29
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Mackapar.et": {
+   "guid": "43B183B7A4F5C96C",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -14.1,
+    -0.5,
+    -22.1
+   ],
+   "maxs": [
+    14.1,
+    1.55,
+    9.6
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et": {
+   "guid": "49B10C32EF765876",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -20.0,
+    -0.8,
+    -7.08
+   ],
+   "maxs": [
+    20.0,
+    11.052,
+    9.5
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01_Rod.et": {
+   "guid": "F3F8D8EBC0E694D8",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -20.0,
+    -0.8,
+    -7.08
+   ],
+   "maxs": [
+    20.0,
+    11.052,
+    9.5
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_20m.et": {
+   "guid": "DC964751664A4830",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -10.0,
+    -0.8,
+    -4.0
+   ],
+   "maxs": [
+    10.0,
+    3.1,
+    0.0
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_Ramp.et": {
+   "guid": "3074D2DB47573896",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    0.0,
+    -0.8,
+    -4.0
+   ],
+   "maxs": [
+    5.0,
+    0.53,
+    -0.08
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.et": {
+   "guid": "3AC389F3CE4EBEAA",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -10.0,
+    -0.5,
+    -1.85
+   ],
+   "maxs": [
+    10.0,
+    0.262,
+    1.85
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.et": {
+   "guid": "F21881531F77C206",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.375,
+    0.05,
+    -1.3
+   ],
+   "maxs": [
+    1.6,
+    1.25,
+    1.3
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_01.et": {
+   "guid": "CDE788908E08EECF",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.443,
+    -0.5,
+    -2.7
+   ],
+   "maxs": [
+    3.55,
+    3.889,
+    1.543
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_01.et": {
+   "guid": "E34E1E3EF2549805",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -0.655,
+    -0.5,
+    -0.655
+   ],
+   "maxs": [
+    0.655,
+    2.5,
+    0.655
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_01.et": {
+   "guid": "9185EFEBB5729543",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.253,
+    -0.7,
+    -0.435
+   ],
+   "maxs": [
+    1.253,
+    2.33,
+    0.435
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Landsbygd_01.et": {
+   "guid": "5AA6FD51185E23A2",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.98,
+    -0.7,
+    -0.47
+   ],
+   "maxs": [
+    1.98,
+    2.151,
+    0.47
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01.et": {
+   "guid": "DC693014BD68C080",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.499,
+    -0.6,
+    -0.152
+   ],
+   "maxs": [
+    1.187,
+    2.57,
+    0.152
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01_Sliten.et": {
+   "guid": "B82C6B7E1CBBB6BC",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.499,
+    -0.6,
+    -0.152
+   ],
+   "maxs": [
+    1.187,
+    2.57,
+    0.152
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et": {
+   "guid": "860A2E2DCCD9CEC2",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Gron.et": {
+   "guid": "F7D42B755946EC88",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Vit.et": {
+   "guid": "6E914252B2E80ADF",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Rod.et": {
+   "guid": "41F7562CB076BBA1",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad3.et": {
+   "guid": "71B0E525C2870FF6",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.675,
+    -0.6,
+    -0.145
+   ],
+   "maxs": [
+    0.675,
+    1.294,
+    0.234
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.et": {
+   "guid": "92CE8548C53422CF",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.485,
+    -0.6,
+    -0.375
+   ],
+   "maxs": [
+    1.485,
+    1.908,
+    0.435
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Gul.et": {
+   "guid": "15B93D459011D0D5",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.252,
+    -0.5,
+    -0.185
+   ],
+   "maxs": [
+    0.252,
+    1.447,
+    0.215
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Bla.et": {
+   "guid": "52CC290E9741D2B8",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.252,
+    -0.5,
+    -0.185
+   ],
+   "maxs": [
+    0.252,
+    1.447,
+    0.215
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01.et": {
+   "guid": "4E4369A6DB600D20",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Kannor.et": {
+   "guid": "8010884D79B82536",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod.et": {
+   "guid": "4AFA20652A5040DE",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod_Kannor.et": {
+   "guid": "DC0592523F7E5288",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.et": {
+   "guid": "CC76508EEBB48F83",
+   "class": "GenericEntity",
+   "relative_y": false,
+   "mins": [
+    -0.83,
+    -0.45,
+    -2.66
+   ],
+   "maxs": [
+    0.83,
+    0.9,
+    2.329
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  }
+ }
+}

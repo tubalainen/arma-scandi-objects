@@ -1,0 +1,9 @@
+MatPBRMulti : "{C796D50791DCB087}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_MetalWalls_Grey_V2.emat" {
+ Color_1 0.42 0.07 0.05 1
+ Color_2 0.42 0.07 0.05 1
+ Color_3 0.42 0.07 0.05 1
+ BCR_3 "{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds"
+ Metalness_3 0
+ MudOpacity 0.28
+ DirtOpacity 0.25
+}

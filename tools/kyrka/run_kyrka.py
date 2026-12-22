@@ -158,6 +158,24 @@ def gen() -> None:
     run([PY, str(KY / "gen_kyrka.py")])
 
 
+def konst() -> None:
+    """Kyrkkonsten (tools/kyrka/kyrkkonst.py): importera de TIF som saknar .edds eller är nyare,
+    skriv material och prefabs, möblera om kyrkan."""
+    run([PY, str(KY / "kyrkkonst.py"), "tex"])
+    data = MOD / "Assets/Props/Decorations/Kyrka/Data"
+    tifs = [p for p in sorted(data.glob("SO_Kyrkkonst_*_BCR.tif"))
+            if not p.with_suffix(".edds").exists() or p.stat().st_mtime > p.with_suffix(".edds").stat().st_mtime]
+    if tifs:
+        args = [PY, str(HARNESS / "import_asset.py"), "--project", PROJECT, "--work", str(TMP / "imp_konst"),
+                "--timeout", "600"]
+        for p in tifs:
+            args += ["--texture", str(p)]
+        run(args)
+    print("KONST importerade", len(tifs), flush=True)
+    run([PY, str(KY / "kyrkkonst.py"), "gen"])
+    gen()
+
+
 # bilder i kyrkans egen ram (altaret mot lokal -z, tornet mot +z), y över marken vid origo
 SHOTS_LOCAL = [
     ("K_ute_sida", (-24, 2.5, -2), (1, -0.1, 0.15)),
@@ -168,6 +186,10 @@ SHOTS_LOCAL = [
     ("K_skepp_mot_torn", (0, 1.9, -6.5), (0, -0.05, 1)),
     ("K_skepp_vagg", (1.2, 1.8, -1.5), (-1, -0.05, 0.35)),
     ("K_vapenhus", (0, 1.8, 7.0), (0.2, -0.1, -1)),
+    ("K_altartavla", (0, 1.8, -6.5), (0, 0.02, -1)),
+    ("K_psalmtavla", (0.4, 1.9, -3.5), (1, 0.05, -0.9)),
+    ("K_bokbord", (-0.6, 1.7, 5.4), (1, -0.25, 0.9)),
+    ("K_norra_vaggen", (0.8, 1.8, 2.5), (-1, -0.05, -0.6)),
 ]
 
 
@@ -247,7 +269,7 @@ handed = False
 with lock:
     print("SLOT START", time.strftime("%H:%M:%S"), flush=True)
     for step in os.environ.get("SO_STEPS", "probe,tex,gen,probe2,capture").split(","):
-        {"probe": probe, "tex": tex, "gen": gen, "probe2": probe2, "capture": capture}[step]()
+        {"probe": probe, "tex": tex, "gen": gen, "probe2": probe2, "capture": capture, "konst": konst}[step]()
     print("STEPS DONE, väntar på", CMD, flush=True)
     deadline = time.time() + int(os.environ.get("SO_WAIT_MIN", "30")) * 60
     while time.time() < deadline:
@@ -261,6 +283,8 @@ with lock:
                 probe2()
             elif cmd == "tex":
                 tex()
+            elif cmd == "konst":
+                konst()
             elif cmd.startswith("gen"):
                 if cmd[3:].strip() in ("0", "1"):
                     os.environ["SO_DOOR_FLIP"] = cmd[3:].strip()

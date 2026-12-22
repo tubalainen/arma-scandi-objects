@@ -1,0 +1,53 @@
+GenericEntity : "{F1793FE006FDF888}Prefabs/Structures/BuildingParts/Doors/Door_Base.et" {
+ ID "D79C4154DF933C62"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   SoundFilename "{BF3A96C18D3BAF3B}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_NoHandle.acp"
+   SoundPoints {
+    SoundPointEventInfo "{197FCD376D23C996}" {
+     Offset 0.85 1.03 0
+    }
+    SoundPointEventInfo "{0772F6C1878324A9}" {
+     Offset 0.85 1.03 0
+     Event SOUND_OPEN_FINISH
+    }
+    SoundPointEventInfo "{CA26AEF05B22201A}" {
+     Offset 0.85 1.03 0
+     Event SOUND_CLOSE_START
+    }
+    SoundPointEventInfo "{C536FC13836B67D2}" {
+     Offset 0.85 1.03 0
+     Event SOUND_CLOSE_FINISH
+    }
+    SoundPointEventInfo "{1001E657DC25CC0D}" {
+     Offset 0 1.03 0
+     Event SOUND_MOVEMENT
+    }
+   }
+   AngleRange 90
+  }
+  MeshObject "{309366462BDAFB24}" {
+   Object "{8184544991A0EB51}Assets/Props/Nordic/Smaobjekt/SO_Telefonkiosk_Dorr.xob"
+  }
+  NavmeshCustomLinkComponent "{559E7AC91AFA25BA}" {
+   LinkType NavmeshDoorLink "{559E7AC9151D5867}" {
+   }
+  }
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   ActionContexts {
+    UserActionContext "{50888D37F529F720}" {
+     Position PointInfo "{50888D37F0EB77E0}" {
+      Offset 0.86 1.03 0
+     }
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et" {
+   ID "B5A11B8118EB441C"
+   coords 0.475 1.39 0.018
+   angles 0 180 0
+  }
+ }
+}

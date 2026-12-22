@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{4BB1535EF2FAEED5}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Tavla.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2CC45357797453}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2CC45357797461}" {
+     SourceMaterial "SO_Utemiljo_GrafikUte_7DABAB285FAF3B57"
+     AssignedMaterial "{7DABAB285FAF3B57}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_GrafikUte.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Atervinning_Tavla {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Atervinning_Tavla {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Atervinning_Tavla_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

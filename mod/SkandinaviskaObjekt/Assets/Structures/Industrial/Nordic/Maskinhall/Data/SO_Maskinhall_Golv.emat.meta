@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{336E93067902718B}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Golv.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

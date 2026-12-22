@@ -1,0 +1,765 @@
+{
+ "_om": "Villa 60-tal, inredning 2026-12-22. Utkast före mätningen; rättas efter villa_inred.py check i slotten. Koordinater = husets lokala, golv y 0.19. Väggprylar: wall true, yaw 90 = sitter på väggen åt -x, -90 = +x, 0 = -z, 180 = +z. Bordstavlorna (SO_Foto_*) står på möbelytor; fler läggs till när ytornas höjd är mätt.",
+ "rooms": {
+  "sovrum": [
+   -8,
+   1
+  ],
+  "bad": [
+   -8,
+   -3.5
+  ],
+  "hall": [
+   -4,
+   1
+  ],
+  "kok": [
+   -1,
+   -3
+  ],
+  "vardagsrum": [
+   -0.5,
+   1.0
+  ],
+  "tonarsrum": [
+   2.2,
+   -1.0
+  ],
+  "garage": [
+   7,
+   0
+  ]
+ },
+ "remove": [
+  {
+   "p": "Crate_01_red",
+   "x": 0.227,
+   "z": -4.055
+  },
+  {
+   "p": "Crate_01_base",
+   "x": 0.246,
+   "z": -3.608
+  },
+  {
+   "p": "PaintCan_01",
+   "x": 0.455,
+   "z": -3.726
+  },
+  {
+   "p": "PaintCan_01",
+   "x": 0.455,
+   "z": -3.587
+  },
+  {
+   "p": "BeerBottle_01_brown",
+   "x": 0.183,
+   "z": -4.001
+  },
+  {
+   "p": "BeerBottle_01_empty_brown",
+   "x": 0.513,
+   "z": -3.261
+  },
+  {
+   "p": "BeerBottle_01_empty_brown",
+   "x": 0.513,
+   "z": -3.337
+  },
+  {
+   "p": "BeerBottle_01_empty_brown",
+   "x": 0.454,
+   "z": -1.442
+  },
+  {
+   "p": "Ashtray_01_Full_base",
+   "x": 0.272,
+   "z": -1.297
+  },
+  {
+   "p": "Cardboard_Pile_05",
+   "x": 1.308,
+   "z": -3.314
+  },
+  {
+   "p": "BeerBottle_01_group",
+   "x": 1.045,
+   "z": -4.369
+  },
+  {
+   "p": "CardboardBoxStack_01",
+   "x": 1.076,
+   "z": -1.455
+  },
+  {
+   "p": "Crate_01_red",
+   "x": 1.539,
+   "z": -4.391
+  },
+  {
+   "p": "Bucket_02",
+   "x": 2.281,
+   "z": -4.506
+  },
+  {
+   "p": "Table_02",
+   "x": 1.288,
+   "z": -4.25
+  },
+  {
+   "p": "Crate_01_base",
+   "x": 0.99,
+   "z": -2.928
+  },
+  {
+   "p": "Crate_01_base",
+   "x": 1.096,
+   "z": -2.326
+  },
+  {
+   "p": "BoxWooden_01",
+   "x": 1.066,
+   "z": -3.875
+  },
+  {
+   "p": "BoxWooden_01",
+   "x": 3.462,
+   "z": -1.123
+  },
+  {
+   "p": "Broom_01",
+   "x": 3.523,
+   "z": -2.785
+  },
+  {
+   "p": "Rack_01_Long",
+   "x": 3.745,
+   "z": -0.281
+  }
+ ],
+ "add": [
+  {
+   "p": "Bed_01",
+   "x": 1.5,
+   "z": -3.6,
+   "yaw": 0
+  },
+  {
+   "p": "Nightstand_01",
+   "x": 1.2,
+   "z": -2.15,
+   "yaw": -90
+  },
+  {
+   "p": "LightTable_01",
+   "x": 1.3,
+   "y": 1.07,
+   "z": -2.25,
+   "yaw": -90,
+   "on": [
+    "Nightstand_01"
+   ]
+  },
+  {
+   "p": "ShelfDecorative_01_darkbrown",
+   "x": 3.6,
+   "z": -1.0,
+   "yaw": -90
+  },
+  {
+   "p": "Guitar_01",
+   "x": 1.5,
+   "z": -3.9,
+   "yaw": -90,
+   "on": [
+    "Bed_01"
+   ]
+  },
+  {
+   "p": "SO_Matta_RodGra",
+   "x": 2.4,
+   "y": 0.195,
+   "z": -2.2,
+   "yaw": 90
+  },
+  {
+   "p": "SO_Affisch_Arvikafestivalen2004",
+   "x": 3.765,
+   "y": 1.55,
+   "z": -2.0,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "SO_Affisch_Norrland",
+   "x": 2.0,
+   "y": 1.55,
+   "z": -4.765,
+   "yaw": 0,
+   "wall": true
+  },
+  {
+   "p": "Sofa_02_green",
+   "x": 0.9,
+   "z": 2.3,
+   "yaw": 90
+  },
+  {
+   "p": "TableCoffee_01",
+   "x": 1.95,
+   "z": 2.3,
+   "yaw": 90
+  },
+  {
+   "p": "Carpet_02",
+   "x": 1.9,
+   "y": 0.195,
+   "z": 2.3,
+   "yaw": 90
+  },
+  {
+   "p": "Armchair_01",
+   "x": 2.3,
+   "z": 3.6,
+   "yaw": 180
+  },
+  {
+   "p": "LampInterior_01",
+   "x": 0.85,
+   "z": 0.3
+  },
+  {
+   "p": "SO_Tavla_Big_Molnet",
+   "x": 3.765,
+   "y": 1.75,
+   "z": 3.05,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "Carpet_01",
+   "x": -8.4,
+   "y": 0.195,
+   "z": 0.6,
+   "yaw": 90
+  },
+  {
+   "p": "Armchair_03",
+   "x": -9.6,
+   "z": 0.2,
+   "yaw": 90
+  },
+  {
+   "p": "LightTable_02",
+   "x": -5.76,
+   "y": 0.8,
+   "z": 3.85,
+   "yaw": -90,
+   "on": [
+    "Nightstand_02"
+   ]
+  },
+  {
+   "p": "SO_Foto_Dalarna",
+   "x": -7.25,
+   "y": 1.19,
+   "z": -1.2,
+   "yaw": -10,
+   "on": [
+    "Dresser_01"
+   ]
+  },
+  {
+   "p": "RadioSmall_01_red",
+   "x": 0.3,
+   "y": 1.1,
+   "z": -0.9,
+   "yaw": 90,
+   "on": [
+    "Table_02"
+   ]
+  },
+  {
+   "p": "LitterInterior_USSR_01_mug",
+   "x": -0.15,
+   "y": 1.1,
+   "z": -1.25,
+   "on": [
+    "Table_02"
+   ]
+  },
+  {
+   "p": "SO_Affisch_Fika",
+   "x": 0.565,
+   "y": 1.6,
+   "z": -3.3,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "ShoeCabinet_01",
+   "x": -5.08,
+   "z": 1.9,
+   "yaw": 90
+  },
+  {
+   "p": "SO_Tavla_Small_RottHus",
+   "x": -5.535,
+   "y": 1.65,
+   "z": 2.4,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "TowelRack_01",
+   "x": -8.8,
+   "z": -2.0,
+   "yaw": 180
+  },
+  {
+   "p": "BasketLaundry_01",
+   "x": -6.3,
+   "z": -2.1
+  },
+  {
+   "p": "Workbench_01",
+   "x": 7.0,
+   "z": -4.3,
+   "yaw": 0
+  },
+  {
+   "p": "LawnMower_01",
+   "x": 8.4,
+   "z": 3.4,
+   "yaw": 0
+  },
+  {
+   "p": "Wheelbarrow_01",
+   "x": 5.5,
+   "z": 3.8,
+   "yaw": 90
+  },
+  {
+   "p": "LadderWooden_01",
+   "x": 9.55,
+   "z": -1.5,
+   "yaw": -90
+  },
+  {
+   "p": "SO_Foto_Fyren",
+   "x": -8.2,
+   "y": 1.19,
+   "z": -1.25,
+   "yaw": 12,
+   "on": [
+    "Dresser_01"
+   ]
+  },
+  {
+   "p": "SO_Foto_Norrsken",
+   "x": 1.08,
+   "y": 1.07,
+   "z": -2.05,
+   "yaw": -75,
+   "on": [
+    "Nightstand_01"
+   ]
+  },
+  {
+   "p": "SO_Foto_Skargarden",
+   "x": -0.25,
+   "y": 1.097,
+   "z": -1.45,
+   "yaw": 20,
+   "on": [
+    "Table_02"
+   ]
+  },
+  {
+   "p": "SO_Foto_Lucia",
+   "x": -7.7,
+   "y": 1.19,
+   "z": -1.25,
+   "yaw": 27,
+   "on": [
+    "Dresser_01"
+   ]
+  }
+ ],
+ "shots": [
+  [
+   "I_tonarsrum",
+   3.3,
+   1.9,
+   -0.6,
+   -0.6,
+   -0.4,
+   -0.75
+  ],
+  [
+   "I_vardagsrum",
+   -0.6,
+   1.9,
+   0.5,
+   0.6,
+   -0.3,
+   0.75
+  ],
+  [
+   "I_sovrum",
+   -6.2,
+   1.8,
+   1.0,
+   -0.6,
+   -0.35,
+   -0.7
+  ],
+  [
+   "I_sovrum2",
+   -9.6,
+   1.8,
+   -0.4,
+   0.7,
+   -0.3,
+   0.7
+  ],
+  [
+   "I_kok",
+   -0.6,
+   1.8,
+   -3.9,
+   0.25,
+   -0.45,
+   0.9
+  ],
+  [
+   "I_hall",
+   -3.1,
+   1.9,
+   3.9,
+   -0.35,
+   -0.2,
+   -0.9
+  ],
+  [
+   "I_bad",
+   -5.8,
+   1.9,
+   -2.2,
+   -0.85,
+   -0.25,
+   -0.45
+  ],
+  [
+   "I_garage",
+   5.0,
+   2.3,
+   -3.0,
+   0.5,
+   -0.3,
+   0.8
+  ]
+ ],
+ "refs": {
+  "Bed_01": "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et",
+  "Nightstand_01": "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et",
+  "LightTable_01": "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et",
+  "Desk_01_short": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et",
+  "ChairOffice_01": "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et",
+  "Guitar_01": "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et",
+  "SO_Matta_RodGra": "{628F12C872C483B6}Prefabs/Props/Decorations/Rekvisita/SO_Matta_RodGra.et",
+  "SO_Affisch_Arvikafestivalen2004": "{D820B133CD2D8382}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Arvikafestivalen2004.et",
+  "SO_Affisch_Norrland": "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et",
+  "Sofa_02_green": "{BD74E024F375A541}Prefabs/Props/Furniture/Sofa_02/Sofa_02_green.et",
+  "TableCoffee_01": "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et",
+  "Carpet_02": "{2B6D16419B500A87}Prefabs/Props/Furniture/Carpet_02.et",
+  "Armchair_01": "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et",
+  "LampInterior_01": "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et",
+  "SO_Tavla_Big_Molnet": "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et",
+  "Carpet_01": "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et",
+  "Armchair_03": "{EE22BB8259C1A594}Prefabs/Props/Furniture/Armchair_03.et",
+  "LightTable_02": "{9DBA8179AFD4FF9F}Prefabs/Props/Furniture/LightTable_02.et",
+  "SO_Foto_Dalarna": "{8B114F7B408EB824}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et",
+  "Chair_01_red": "{7AB0AFBE367A9FB7}Prefabs/Props/Furniture/Chair_01/Chair_01_red.et",
+  "RadioSmall_01_red": "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et",
+  "LitterInterior_USSR_01_mug": "{9F2AA7588FBE77A6}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_mug.et",
+  "SO_Affisch_Fika": "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et",
+  "ShoeCabinet_01": "{58B2E36607A20EB4}Prefabs/Props/Furniture/ShoeCabinet_01.et",
+  "SO_Tavla_Small_RottHus": "{57FD22F9E6B08F98}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_RottHus.et",
+  "TowelRack_01": "{8AC23039E7EC0375}Prefabs/Props/Furniture/TowelRack_01.et",
+  "BasketLaundry_01": "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et",
+  "Workbench_01": "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et",
+  "LawnMower_01": "{94382B87F09261BE}Prefabs/Props/Civilian/LawnMower_01.et",
+  "Wheelbarrow_01": "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et",
+  "LadderWooden_01": "{FE47006C7C7869FE}Prefabs/Props/Civilian/LadderWooden_01.et",
+  "SO_Foto_Fyren": "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et",
+  "SO_Foto_Norrsken": "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et",
+  "SO_Foto_Skargarden": "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et",
+  "ShelfDecorative_01_darkbrown": "{02D5CC4D2D0412BB}Prefabs/Props/Furniture/ShelfDecorative_01_darkbrown.et",
+  "SO_Foto_Lucia": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et"
+ },
+ "placed": [
+  {
+   "p": "Bed_01",
+   "x": 1.5,
+   "z": -3.6,
+   "yaw": 0
+  },
+  {
+   "p": "Nightstand_01",
+   "x": 1.2,
+   "z": -2.15,
+   "yaw": -90
+  },
+  {
+   "p": "LightTable_01",
+   "x": 1.3,
+   "y": 1.072,
+   "z": -2.25,
+   "yaw": -90,
+   "on": [
+    "Nightstand_01"
+   ]
+  },
+  {
+   "p": "ShelfDecorative_01_darkbrown",
+   "x": 3.6,
+   "z": -1.0,
+   "yaw": -90
+  },
+  {
+   "p": "Guitar_01",
+   "x": 1.5,
+   "z": -3.9,
+   "yaw": -90,
+   "on": [
+    "Bed_01"
+   ],
+   "y": 0.704
+  },
+  {
+   "p": "SO_Matta_RodGra",
+   "x": 2.4,
+   "y": 0.195,
+   "z": -2.2,
+   "yaw": 90
+  },
+  {
+   "p": "SO_Affisch_Arvikafestivalen2004",
+   "x": 3.765,
+   "y": 1.55,
+   "z": -2.0,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "SO_Affisch_Norrland",
+   "x": 2.0,
+   "y": 1.55,
+   "z": -4.775,
+   "yaw": 0,
+   "wall": true
+  },
+  {
+   "p": "Sofa_02_green",
+   "x": 0.9,
+   "z": 2.3,
+   "yaw": 90
+  },
+  {
+   "p": "TableCoffee_01",
+   "x": 1.95,
+   "z": 2.3,
+   "yaw": 90
+  },
+  {
+   "p": "Carpet_02",
+   "x": 1.9,
+   "y": 0.195,
+   "z": 2.3,
+   "yaw": 90
+  },
+  {
+   "p": "Armchair_01",
+   "x": 2.3,
+   "z": 3.6,
+   "yaw": 180
+  },
+  {
+   "p": "LampInterior_01",
+   "x": 0.85,
+   "z": 0.3
+  },
+  {
+   "p": "SO_Tavla_Big_Molnet",
+   "x": 3.765,
+   "y": 1.75,
+   "z": 3.05,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "Carpet_01",
+   "x": -8.4,
+   "y": 0.195,
+   "z": 0.6,
+   "yaw": 90
+  },
+  {
+   "p": "Armchair_03",
+   "x": -9.6,
+   "z": 0.2,
+   "yaw": 90
+  },
+  {
+   "p": "LightTable_02",
+   "x": -5.76,
+   "y": 0.945,
+   "z": 3.85,
+   "yaw": -90,
+   "on": [
+    "Nightstand_02"
+   ]
+  },
+  {
+   "p": "SO_Foto_Dalarna",
+   "x": -7.25,
+   "y": 1.192,
+   "z": -1.2,
+   "yaw": -10,
+   "on": [
+    "Dresser_01"
+   ]
+  },
+  {
+   "p": "RadioSmall_01_red",
+   "x": 0.3,
+   "y": 1.098,
+   "z": -0.9,
+   "yaw": 90,
+   "on": [
+    "Table_02"
+   ]
+  },
+  {
+   "p": "LitterInterior_USSR_01_mug",
+   "x": -0.15,
+   "y": 1.098,
+   "z": -1.25,
+   "on": [
+    "Table_02"
+   ]
+  },
+  {
+   "p": "SO_Affisch_Fika",
+   "x": 0.565,
+   "y": 1.6,
+   "z": -3.3,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "ShoeCabinet_01",
+   "x": -5.08,
+   "z": 1.9,
+   "yaw": 90
+  },
+  {
+   "p": "SO_Tavla_Small_RottHus",
+   "x": -5.535,
+   "y": 1.65,
+   "z": 2.4,
+   "yaw": -90,
+   "wall": true
+  },
+  {
+   "p": "TowelRack_01",
+   "x": -8.8,
+   "z": -2.0,
+   "yaw": 180
+  },
+  {
+   "p": "BasketLaundry_01",
+   "x": -6.3,
+   "z": -2.1
+  },
+  {
+   "p": "Workbench_01",
+   "x": 7.0,
+   "z": -4.3,
+   "yaw": 0
+  },
+  {
+   "p": "LawnMower_01",
+   "x": 8.4,
+   "z": 3.4,
+   "yaw": 0
+  },
+  {
+   "p": "Wheelbarrow_01",
+   "x": 5.5,
+   "z": 3.8,
+   "yaw": 90
+  },
+  {
+   "p": "LadderWooden_01",
+   "x": 9.55,
+   "z": -1.5,
+   "yaw": -90
+  },
+  {
+   "p": "SO_Foto_Fyren",
+   "x": -8.2,
+   "y": 1.192,
+   "z": -1.25,
+   "yaw": 12,
+   "on": [
+    "Dresser_01"
+   ]
+  },
+  {
+   "p": "SO_Foto_Norrsken",
+   "x": 1.08,
+   "y": 1.072,
+   "z": -2.05,
+   "yaw": -75,
+   "on": [
+    "Nightstand_01"
+   ]
+  },
+  {
+   "p": "SO_Foto_Skargarden",
+   "x": -0.25,
+   "y": 1.098,
+   "z": -1.45,
+   "yaw": 20,
+   "on": [
+    "Table_02"
+   ]
+  },
+  {
+   "p": "SO_Foto_Lucia",
+   "x": -7.7,
+   "y": 1.192,
+   "z": -1.25,
+   "yaw": 27,
+   "on": [
+    "Dresser_01"
+   ]
+  }
+ ],
+ "clear": [
+  [
+   0.9,
+   -4.95,
+   3.72,
+   -0.3
+  ],
+  [
+   -0.05,
+   -4.45,
+   0.62,
+   -2.95
+  ]
+ ]
+}

@@ -96,14 +96,47 @@ FBX = ROOT / "mod" / "SkandinaviskaObjekt" / "Assets" / "Structures" / "Houses" 
 RUIN_FBX = FBX.with_name("SO_Lamellhus_3van_Ruin.fbx")
 
 
-def build() -> None:
-    """Blender -> FBX -> xob (vindsbjälklag/tak med hål, trappräcken)."""
+def loadcheck() -> None:
+    """Läser in ruinen, huset och de tre möbelgrupperna i Workbench: finns en ROOT-rad per prefab, och fel i loggen?"""
+    global PROBE
+    N = ROOT / "mod" / "SkandinaviskaObjekt" / "Prefabs" / "Structures" / "Houses" / "Nordic"
+    rels = [N / "Dst" / "SO_Lamellhus_3van_Ruin.et", N / "SO_Lamellhus_3van.et", N / "SO_House_Wooden_E_1I01_Falu.et",
+            N / "SO_FarmHouse_E_1L01_Falu.et", N / "Furniture" / "SO_Lamellhus_3van_furniture_01.et",
+            N / "Furniture" / "SO_House_Wooden_E_1I01_furniture_sv.et", N / "Furniture" / "SO_FarmHouse_E_1L01_furniture_sv.et"]
+    PROBE = []
+    for f in rels:
+        if not f.exists():
+            print("LOADCHECK saknas", f.name, flush=True)
+            continue
+        g = re.search(r'Name "(\{[0-9A-F]{16}\})', (f.parent / (f.name + ".meta")).read_text(encoding="utf-8")).group(1)
+        PROBE.append(g + f.relative_to(ROOT / "mod" / "SkandinaviskaObjekt").as_posix())
+    bf = ROOT / "tools" / "furniture_bounds.json"
+    keep = bf.read_text(encoding="utf-8")
+    os.environ.pop("SO_PROBE", None)
+    probe()
+    bf.write_text(keep, encoding="utf-8")          # husens mått hör inte hemma i möbelmåtten
+    out = (TMP / "probe" / "profile" / "profile" / "probe_out.txt").read_text(encoding="utf-8", errors="replace")
+    for p in PROBE:
+        print("LOADCHECK", "OK " if ("ROOT " + p) in out else "INTE INLÄST", p, flush=True)
+    for log in sorted((TMP / "probe").rglob("console.log"))[-1:]:
+        for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "(E)" in line or "Unknown class" in line:
+                print("LOADCHECK LOGG", line[:300], flush=True)
+
+
+def blend() -> None:
     run([str(BLENDER), "-b", "--factory-startup", "--python", str(ROOT / "tools" / "blender" / "lamellhus.py"), "--",
          str(FBX), str(ROOT / "tools" / "blender" / "lamellhus.json"),
          "--ruin", str(RUIN_FBX), str(ROOT / "tools" / "blender" / "lamellhus_ruin.json")])
-    for model in (FBX, RUIN_FBX):
-        run([PY, str(HARNESS / "import_asset.py"), "--project", PROJECT, "--model", str(model),
-             "--work", str(TMP / "imp"), "--session", "nordic-proto", "--timeout", "400"])
+
+
+def build() -> None:
+    """Blender -> FBX -> xob (vindsbjälklag/tak med hål, trappräcken)."""
+    if not os.environ.get("SO_NO_BLENDER"):      # Blender behöver inte Workbench: kör den före sloten
+        blend()
+    # båda modellerna i samma Workbench-start
+    run([PY, str(HARNESS / "import_asset.py"), "--project", PROJECT, "--model", str(FBX), "--model", str(RUIN_FBX),
+         "--work", str(TMP / "imp"), "--session", "nordic-proto", "--timeout", "500"])
     print("BUILD DONE", flush=True)
 
 
@@ -139,7 +172,7 @@ def play(lock: wb.WorkbenchLock) -> bool:
     r = run([PY, str(HARNESS / "wb.py"), "run", "--plugin", "SO_PlayGMPlugin",
              "--source", str(ROOT / "tools" / "plugins" / "SO_PlayGMPlugin.c"), "--project", PROJECT,
              "--world", WORLD, "--input", str(TMP / "cam.txt"), "--work", str(TMP / "play"), "--stay-open",
-             "--timeout", "400", "--tag", "[SO]", "--session", "nordic-proto"])
+             "--timeout", "700", "--tag", "[SO]", "--session", "nordic-proto"])
     m = re.search(r"^pid (\d+)", r.stdout, re.M)
     if r.returncode == 0 and m and wb.pid_alive(int(m.group(1))):
         lock.hand_over(int(m.group(1)))
@@ -170,7 +203,7 @@ def ruintest() -> None:
     shots.mkdir(parents=True, exist_ok=True)
     seen, t0 = set(), time.time()
     try:
-        while time.time() - t0 < 300 and wb.pid_alive(pid):
+        while time.time() - t0 < 600 and wb.pid_alive(pid):
             text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
             for line in text.splitlines():
                 mm = re.search(r"\[SO\] RT (\S+.*)$", line)
@@ -178,8 +211,9 @@ def ruintest() -> None:
                     continue
                 seen.add(line)
                 print("LOG", mm.group(0), flush=True)
-                tag = mm.group(1).split()[0]
-                if tag in ("before", "t=10", "t=25", "t=45"):
+                parts = mm.group(1).split()
+                tag = parts[0] + ("_" + parts[1] if len(parts) > 1 else "")
+                if parts[0] in ("before", "t=10", "t=25", "t=45"):
                     allw = wb.windows(pid)
                     hw = [h for h, title in allw if title.startswith("World Editor")] or [h for h, _ in allw]
                     print("windows", [t for _, t in allw], flush=True)
@@ -207,8 +241,8 @@ lock = wb.WorkbenchLock(Path(r"Q:\Claude\wb\wb.lock"), "nordic-proto")
 CMD.unlink(missing_ok=True)
 with lock:
     for step in os.environ.get("SO_STEPS", "probe,build,gen,probe2,capture").split(","):
-        {"probe": probe, "build": build, "gen": gen, "probe2": probe2, "capture": capture, "ruintest": ruintest}[step]()
-    deadline = time.time() + 20 * 60
+        {"probe": probe, "build": build, "gen": gen, "probe2": probe2, "capture": capture, "ruintest": ruintest, "loadcheck": loadcheck}[step]()
+    deadline = time.time() + (0 if os.environ.get("SO_NO_WAIT") else 20 * 60)   # samlade tester: släpp låset direkt
     while time.time() < deadline:
         if CMD.exists():
             cmd = CMD.read_text(encoding="utf-8").strip()

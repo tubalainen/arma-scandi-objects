@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8B00F67A5C20FDF0}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Tegel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

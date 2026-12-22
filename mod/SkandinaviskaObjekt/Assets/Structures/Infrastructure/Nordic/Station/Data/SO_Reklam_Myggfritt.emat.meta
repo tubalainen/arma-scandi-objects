@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5E83D3F6859F24D1}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Myggfritt.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

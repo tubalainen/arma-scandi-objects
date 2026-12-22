@@ -1,9 +1,22 @@
 garage     OK   Affisch_Dansband på hel vägg -z
 garage     OK   Affisch_Norrland på hel vägg -z
 garage     OK   Small_AffischKraftskiva på hel vägg +x
+garage     OK   TirePile_01_small inom väggarna, fritt från dörrar
+garage     OK   Workbench_02 inom väggarna, fritt från dörrar
+garage     OK   StepladderWooden_01 inom väggarna, fritt från dörrar
+garage     OK   Jerrycan_01 inom väggarna, fritt från dörrar
+garage     OK   Bucket_01 inom väggarna, fritt från dörrar
+garage     OK   ToolBox_01_red inom väggarna, fritt från dörrar
+garage     OK   RadioSmall_01_red inom väggarna, fritt från dörrar
+garage     OK   CardboardBox_03 inom väggarna, fritt från dörrar
 forrad     OK   ShelfOld_01_small inom väggarna, fritt från dörrar
 forrad     OK   LawnMower_01 inom väggarna, fritt från dörrar
 forrad     OK   Affisch_Allemansratten på hel vägg -z
+forrad     OK   Bucket_01 inom väggarna, fritt från dörrar
+forrad     OK   Jerrycan_01 inom väggarna, fritt från dörrar
+forrad     OK   PaintCan_01 inom väggarna, fritt från dörrar
+forrad     OK   SackUniversal_01 inom väggarna, fritt från dörrar
+forrad     OK   Wheelbarrow_01 inom väggarna, fritt från dörrar
 forrad     OK   fritt innanför dörren (-x)
 friggebod  OK   Bed_01 inom väggarna, fritt från dörrar
 friggebod  OK   Big_AlgarVinter på hel vägg -z
@@ -13,10 +26,33 @@ friggebod  OK   ChairOld_01 inom väggarna, fritt från dörrar
 friggebod  OK   Small_Dalahast på hel vägg +x
 friggebod  OK   Affisch_Fika på hel vägg -x
 friggebod  OK   Small_BonadMorgonstund på hel vägg -x
+friggebod  OK   LampKerosene_01_green inom väggarna, fritt från dörrar
+friggebod  OK   Notebook_01_Stack inom väggarna, fritt från dörrar
+friggebod  OK   TablePhotoFrame_01_base inom väggarna, fritt från dörrar
+friggebod  OK   TablePhotoFrame_01_base inom väggarna, fritt från dörrar
+friggebod  OK   Stool_01 inom väggarna, fritt från dörrar
+friggebod  OK   RadioSmall_01_red inom väggarna, fritt från dörrar
+friggebod  OK   PlantRoom_01 inom väggarna, fritt från dörrar
+friggebod  OK   BasketWicker_01_wood inom väggarna, fritt från dörrar
+friggebod  OK   DeckChair_01_greenstripe inom väggarna, fritt från dörrar
+friggebod  OK   DeckChair_01_ochre inom väggarna, fritt från dörrar
+friggebod  OK   FlowerpotStreet_01_rect_short_begonia_red inom väggarna, fritt från dörrar
+friggebod  OK   PicnicTable_01 inom väggarna, fritt från dörrar
+friggebod  OK   BeerBottle_01_group inom väggarna, fritt från dörrar
 friggebod  OK   fritt innanför dörren (+z)
 forrad2    OK   ShelfOld_01_small inom väggarna, fritt från dörrar
 forrad2    OK   Small_BonadEgenHard på hel vägg -x
+forrad2    OK   TableWorkshop_01_short inom väggarna, fritt från dörrar
+forrad2    OK   ToolBox_01_red inom väggarna, fritt från dörrar
+forrad2    OK   PaintCan_01 inom väggarna, fritt från dörrar
+forrad2    OK   CrateWooden_01_plain inom väggarna, fritt från dörrar
+forrad2    OK   SackUniversal_01 (qx:r1): får inte plats (vägg, dörr eller möbel), hoppas över
+forrad2    OK   Bucket_01 inom väggarna, fritt från dörrar
+forrad2    OK   FlowerpotStreet_01_rect_short_begonia_red inom väggarna, fritt från dörrar
 forrad2    OK   fritt innanför dörren (+z)
 vedbod     OK   WoodPile_02_A inom väggarna, fritt från dörrar
 vedbod     OK   WoodPile_02_A inom väggarna, fritt från dörrar
 vedbod     OK   WoodPile_02_A inom väggarna, fritt från dörrar
+vedbod     OK   WoodKindling_Crate_01 inom väggarna, fritt från dörrar
+vedbod     OK   BasketWicker_01_wood inom väggarna, fritt från dörrar
+vedbod     OK   Wheelbarrow_01 inom väggarna, fritt från dörrar

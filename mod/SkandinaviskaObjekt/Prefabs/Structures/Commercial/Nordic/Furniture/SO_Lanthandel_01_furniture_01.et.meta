@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{46DD03E82F6961CD}Prefabs/Structures/Commercial/Nordic/Furniture/SO_Lanthandel_01_furniture_01.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

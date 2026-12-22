@@ -1,0 +1,74 @@
+MetaFileClass {
+ Name "{BCDF961FDF868775}Assets/Props/Nordic/Utemiljo/SO_Busskur_Tra.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2CC45350F8E5B6}" {
+     SourceMaterial "SO_Smaobjekt_Betong_AB817B447AEDEC1F"
+     AssignedMaterial "{AB817B447AEDEC1F}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Betong.emat"
+    }
+    MaterialAssignClass "{6B2CC45350F8E64F}" {
+     SourceMaterial "SO_Smaobjekt_TraRod_858389F74314C402"
+     AssignedMaterial "{858389F74314C402}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TraRod.emat"
+    }
+    MaterialAssignClass "{6B2CC45350F8E64A}" {
+     SourceMaterial "SO_Smaobjekt_Tra_E4CE9C3F16C5C030"
+     AssignedMaterial "{E4CE9C3F16C5C030}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Tra.emat"
+    }
+    MaterialAssignClass "{6B2CC45350F8E645}" {
+     SourceMaterial "SO_Smaobjekt_Vit_FCFF38A410B1FBFC"
+     AssignedMaterial "{FCFF38A410B1FBFC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat"
+    }
+    MaterialAssignClass "{6B2CC45350F8E647}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2CC45350F8E643}" {
+     SourceMaterial "SO_Utemiljo_GrafikUte_7DABAB285FAF3B57"
+     AssignedMaterial "{7DABAB285FAF3B57}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_GrafikUte.emat"
+    }
+    MaterialAssignClass "{6B2CC45350F8E65F}" {
+     SourceMaterial "SO_Smaobjekt_Papp_96DA5A6DB24AF81B"
+     AssignedMaterial "{96DA5A6DB24AF81B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papp.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Busskur_Tra {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Busskur_Tra {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Busskur_Tra_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity : "{83E6FF1C73E92AA3}Prefabs/Props/Civilian/NoticeBoardCork_01_posters.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{7883EE2C30B6A752}" {
+     SourceMaterial "NoticeBoardCork_01_US"
+     AssignedMaterial "{04DA3D1E8E1C77FF}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_AnslagA.emat"
+    }
+   }
+  }
+ }
+}

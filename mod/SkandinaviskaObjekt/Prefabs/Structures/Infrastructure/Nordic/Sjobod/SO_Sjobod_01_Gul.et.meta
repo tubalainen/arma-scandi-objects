@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{715375215A044190}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

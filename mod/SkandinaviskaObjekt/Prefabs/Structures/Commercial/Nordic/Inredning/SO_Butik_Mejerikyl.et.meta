@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D3874C7A156C9393}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Mejerikyl.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

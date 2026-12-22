@@ -1,0 +1,13 @@
+GenericEntity : "{97AF32CAFC5983A8}Prefabs/Props/Decorations/Paintings/PaintingSmall_02_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{1C407128E8D7295D}" {
+     SourceMaterial "PaintingSmall_02"
+     AssignedMaterial "{3033A9F48E81C117}Assets/Props/Decorations/Kyrka/Data/SO_Kyrkkonst_Bonad_GudKarlek.emat"
+    }
+   }
+  }
+ }
+}

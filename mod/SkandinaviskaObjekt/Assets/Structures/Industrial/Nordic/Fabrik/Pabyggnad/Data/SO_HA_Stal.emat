@@ -1,0 +1,6 @@
+MatPBRMulti {
+ Color_1 0.10 0.11 0.12 1
+ BCR_1 "{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds"
+ NMO_1 "{839CBC1678749998}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_NMO.edds"
+ Metalness_1 0
+}

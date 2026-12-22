@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.62 0.62 0.62 1
+ BCR_1 "{D3A52E76799A5FE1}Assets/_SharedData/Asphalt/ST_Asphalt_01_broken_BCR.edds"
+ NMO_1 "{EB7D95E4A0ED0D7F}Assets/_SharedData/Asphalt/ST_Asphalt_01_broken_NMO.edds"
+ UVTransform_1 MatUVTransform "{804D7873C65CE356}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

@@ -43,5 +43,65 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -2.025 1.65 0.604
    angles 0 90 0
   }
+  GenericEntity : "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et" {
+   ID "3E418783176D6EBA"
+   coords 1.549 1.104 -0.052
+   angles 0 90 0
+  }
+  GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
+   ID "1A0028377CFEC5B4"
+   coords 1.493 1.102 -0.843
+   angles 0 110 0
+  }
+  GenericEntity : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
+   ID "C33A2556B7084925"
+   coords 1.542 1.102 -0.503
+   angles 0 290 0
+  }
+  GenericEntity : "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et" {
+   ID "5A1BCA3247CD5B6C"
+   coords 1.644 1.102 -0.305
+   angles 0 255 0
+  }
+  GenericEntity : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
+   ID "745C78C3218C8B47"
+   coords 0.595 0.099 -1.395
+  }
+  GenericEntity : "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et" {
+   ID "ED897F76192B49CB"
+   coords 0.598 0.6 -1.401
+  }
+  GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+   ID "E20AEC4D872DCD75"
+   coords -1.692 0.099 1.073
+   angles 0 180 0
+  }
+  GenericEntity : "{5216BDD8E91B9EF5}Prefabs/Props/Civilian/BasketWicker_01_wood.et" {
+   ID "C900ACC12D24CDE5"
+   coords 1.63 0.101 0.957
+   angles 0 270 0
+  }
+  GenericEntity : "{B73423FE52121937}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_greenstripe.et" {
+   ID "037D22BE5C9E6DA4"
+   coords -1.35 0 2.384
+  }
+  GenericEntity : "{F7E3B5AB8E8D8B48}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_ochre.et" {
+   ID "256D2BACC547A148"
+   coords -0.288 0 2.357
+   angles 0 15 0
+  }
+  GenericEntity : "{E47DD94A7A3AACDE}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_short_begonia_red.et" {
+   ID "90F18A81543E361F"
+   coords 1.666 0.003 1.817
+   angles 0 180 0
+  }
+  GenericEntity : "{C8A5C92E74ABB5EA}Prefabs/Props/Civilian/PicnicTable/PicnicTable_01.et" {
+   ID "4350D55C6F4909E6"
+   coords 3.891 0.07 -0.152
+  }
+  GenericEntity : "{8FE6D62204173656}Prefabs/Props/Civilian/BeerBottle_01_group.et" {
+   ID "EC49E72436935456"
+   coords 4.093 0.964 -0.146
+  }
  }
 }

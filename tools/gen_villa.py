@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import secrets
 import subprocess
@@ -49,11 +50,14 @@ def meta(rel: str, cls: str) -> str:
     return "\n".join(lines + [" }", "}", ""])
 
 
+DRY = os.environ.get("SO_DRYRUN")      # torrkörning: skriv i den mappen i stället för i modden
+
+
 def write(rel: str, text: str, cls: str) -> str:
-    path = MOD / rel
+    path = (Path(DRY) if DRY else MOD) / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
-    (MOD / (rel + ".meta")).write_text(meta(rel, cls), encoding="utf-8", newline="\n")
+    path.with_name(path.name + ".meta").write_text(meta(rel, cls), encoding="utf-8", newline="\n")
     return f"{{{gid(rel)}}}{rel}"
 
 
@@ -181,6 +185,66 @@ def rot(lx, lz, yaw):
     return lx * math.cos(t) + lz * math.sin(t), -lx * math.sin(t) + lz * math.cos(t)
 
 
+INRED = json.loads(Path(__file__).with_name("villa_inred.json").read_text(encoding="utf-8")) \
+    if Path(__file__).with_name("villa_inred.json").exists() else {}
+
+
+def inred_refs() -> dict[str, str]:
+    sys.path.insert(0, str(Path(__file__).parent))
+    import villa_inred
+    return villa_inred.refs()
+
+
+def remove_items(text: str, rem: list[dict]) -> tuple[str, int]:
+    """tar bort vanilla-möbler ur kopian: {"p": namndel, "x": .., "z": ..} (husets lokala, ±0.06 m)"""
+    def hit(name, block):
+        m = re.search(r"coords (\S+) \S+ (\S+)", block)
+        if not m:
+            return False
+        x, z = float(m.group(1)), float(m.group(2))
+        return any(r["p"] in name and abs(x - r["x"]) < 0.06 and abs(z - r["z"]) < 0.06 for r in rem)
+    lines = text.split("\n")
+    out, i, n = [], 0, 0
+    while i < len(lines):
+        ln = lines[i]
+        m = re.match(r'  (\$grp )?GenericEntity : "([^"]+)" \{$', ln)
+        if not m:
+            out.append(ln)
+            i += 1
+            continue
+        name = Path(m.group(2)).stem
+        j = i + 1
+        while lines[j] != "  }":
+            j += 1
+        body = lines[i + 1:j]
+        if not m.group(1):
+            if hit(name, "\n".join(body)):
+                n += 1
+            else:
+                out += lines[i:j + 1]
+        else:
+            subs, k, cur = [], 0, None
+            while k < len(body):
+                if body[k] == "   {":
+                    cur = [body[k]]
+                elif body[k] == "   }":
+                    cur.append(body[k])
+                    subs.append(cur)
+                    cur = None
+                elif cur is not None:
+                    cur.append(body[k])
+                k += 1
+            keep = [b for b in subs if not hit(name, "\n".join(b))]
+            n += len(subs) - len(keep)
+            if keep:
+                out.append(ln)
+                for b in keep:
+                    out += b
+                out.append("  }")
+        i = j + 1
+    return "\n".join(out), n
+
+
 def moblering(rel: str) -> tuple[str, list[str]]:
     text = vanilla(PV + "Furniture/House_Village_E_1I04_furniture_01.et")
     used = {k: 0 for k in SV}
@@ -223,6 +287,22 @@ def moblering(rel: str) -> tuple[str, list[str]]:
                    f'   coords {p[0]:.3f} {p[1]:.3f} {p[2]:.3f}\n   angles 0 {yw:g} 0\n  }}\n'
                    for i, (r, p, yw, _) in enumerate(add))
     log += [f"+ {s}" for *_, s in add]
+    # inredning 2026-12-22 (tools\villa_inred.json, prövad med tools\villa_inred.py check)
+    text, nrem = remove_items(text, INRED.get("remove", []))
+    log.append(f"inredning: {nrem} borttagna")
+    rr = dict(INRED.get("refs", {}))      # check skriver in referenserna, så gen klarar sig utan .tmp
+    if any(a["p"] not in rr for a in INRED.get("placed", INRED.get("add", []))):
+        rr = {**inred_refs(), **rr}
+    ADDS = INRED.get("placed", INRED.get("add", []))   # "placed" = prövat och rättat av villa_inred.py check --fix
+    for i, a in enumerate(ADDS):
+        r = rr.get(a["p"])
+        if not r:
+            log.append(f'inredning: {a["p"]} saknar ref')
+            continue
+        key = a.get("id") or f'{a["p"]}@{a["x"]:.2f},{a["z"]:.2f}'
+        kids += (f'  GenericEntity : "{r}" {{\n   ID "{gid("id:inred:" + key)}"\n'
+                 f'   coords {a["x"]:.3f} {a.get("y", 0.19):.3f} {a["z"]:.3f}\n   angles {a.get("pitch", 0):g} {a.get("yaw", 0):g} {a.get("roll", 0):g}\n  }}\n')
+    log.append(f'inredning: {len(ADDS)} tillagda')
     t = text.rstrip()
     i = t.rfind("}")
     j = t[:i].rstrip().rfind("}")

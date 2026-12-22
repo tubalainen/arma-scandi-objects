@@ -30,16 +30,18 @@ FRAMES = {   # vanilla parents (GUIDs looked up with rdb.py / the .xob strings, 
         emat='{C2B04E5420AD10A6}' + V + '/PaintingSmall_01_400x600/Data/PaintingSmall_01_V1.emat',
         mlod='{AD8B60E891DEDE13}' + V + '/PaintingSmall_01_400x600/Data/PaintingSmall_01_MLOD.emat',
         size_mm='400 x 600 (stående)', id='6093E737D53E5603'),
-    # Big_02 and Small_02: the vanilla MLOD textures are not used as a canvas atlas anywhere, layout
-    # unknown, so the MLOD (far LOD) stays vanilla for these two frames.
+    # Big_02 and Small_02: their MLOD texture is a baked front view with an empty canvas, so they get
+    # an own MLOD texture (SO_Tavla_<name>_MLOD_BCR, made by mlod02.py), mlod_tex=True.
     'PaintingBig_02': dict(
         base='{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingBig_02_base.et',
         emat='{C148F973C654CF53}' + V + '/PaintingBig_02_550x770/Data/PaintingBig_02_V1.emat',
-        mlod=None, size_mm='550 x 770 (stående)', id='F0DBA538AC2A0552'),
+        mlod='{AACF1BB2806BCBBF}' + V + '/PaintingBig_02_550x770/Data/PaintingBig_02_MLOD.emat', mlod_tex=True,
+        size_mm='550 x 770 (stående)', id='F0DBA538AC2A0552'),
     'PaintingSmall_02': dict(
         base='{97AF32CAFC5983A8}Prefabs/Props/Decorations/Paintings/PaintingSmall_02_base.et',
         emat='{5D46DF3FF93E0C10}' + V + '/PaintingSmall_02_450x650/Data/PaintingSmall_02_V1.emat',
-        mlod=None, size_mm='650 x 450 (liggande)', id='F0DBA538AC2A0552'),
+        mlod='{D12A289BCFB3A8C8}' + V + '/PaintingSmall_02_450x650/Data/PaintingSmall_02_MLOD.emat', mlod_tex=True,
+        size_mm='650 x 450 (liggande)', id='F0DBA538AC2A0552'),
 }
 PLATFORMS = ['PC', 'XBOX_ONE', 'XBOX_SERIES', 'PS4', 'PS5', 'HEADLESS']
 
@@ -80,8 +82,9 @@ for p in PICS:
                f'MatPBRMulti : "{f["emat"]}" {{\n BCR_4 "{tex}" \n}}\n', 'EMATResourceClass')
     assigns = [(p['frame'], em)]
     if f['mlod']:
+        mtex = tex_ref(f'Assets/Props/Decorations/Tavlor/Data/SO_Tavla_{n}_MLOD_BCR.edds') if f.get('mlod_tex') else tex
         ml = write(f'Assets/Props/Decorations/Tavlor/Data/SO_Tavla_{n}_MLOD.emat',
-                   f'MatPBRBasic : "{f["mlod"]}" {{\n BCRMap "{tex}" \n}}\n', 'EMATResourceClass')
+                   f'MatPBRBasic : "{f["mlod"]}" {{\n BCRMap "{mtex}" \n}}\n', 'EMATResourceClass')
         assigns.append((p['frame'] + '_MLOD', ml))
     mats = ''.join(
         f'    MaterialAssignClass "{{{gid(n + ":" + src)}}}" {{\n     SourceMaterial "{src}"\n     AssignedMaterial "{ref}"\n    }}\n'

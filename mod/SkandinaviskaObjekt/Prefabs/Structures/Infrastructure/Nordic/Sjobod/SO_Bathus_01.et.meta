@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5CC38D41D61DBAE8}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

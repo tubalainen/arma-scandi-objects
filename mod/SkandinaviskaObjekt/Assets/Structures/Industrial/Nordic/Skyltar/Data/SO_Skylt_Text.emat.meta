@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2391AFC2E70CB1D2}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Text.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

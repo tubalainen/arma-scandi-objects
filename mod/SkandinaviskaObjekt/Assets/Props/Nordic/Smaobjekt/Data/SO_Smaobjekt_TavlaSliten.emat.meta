@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CEFC7C20017EAD91}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

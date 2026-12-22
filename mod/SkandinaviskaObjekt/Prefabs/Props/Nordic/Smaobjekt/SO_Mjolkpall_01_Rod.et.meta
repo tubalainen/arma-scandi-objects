@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4AFA20652A5040DE}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

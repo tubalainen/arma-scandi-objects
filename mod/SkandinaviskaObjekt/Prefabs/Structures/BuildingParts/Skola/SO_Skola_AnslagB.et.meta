@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2AE4E7E7D5968F5D}Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagB.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

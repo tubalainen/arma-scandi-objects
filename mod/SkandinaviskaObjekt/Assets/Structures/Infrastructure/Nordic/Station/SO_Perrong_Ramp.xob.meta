@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{94A0A9D4F7E32248}Assets/Structures/Infrastructure/Nordic/Station/SO_Perrong_Ramp.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9CE2234AEEF8}" {
+     SourceMaterial "SO_Station_Plinth"
+     AssignedMaterial "{C7289C0F76D12B72}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Plinth.emat"
+    }
+    MaterialAssignClass "{6B2C9CE2234AEE86}" {
+     SourceMaterial "SO_Station_Asphalt"
+     AssignedMaterial "{40CEA23A4C3FC076}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Asphalt.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Perrong_Ramp {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Perrong_Ramp {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Perrong_Ramp_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

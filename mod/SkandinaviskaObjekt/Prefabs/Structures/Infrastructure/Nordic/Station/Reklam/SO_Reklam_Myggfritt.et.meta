@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{73F1A5E71C89C970}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Myggfritt.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

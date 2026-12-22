@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{61C460EB58131294}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Vagghylla_C.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C94556433B612}" {
+     SourceMaterial "SO_Butik_Hylla"
+     AssignedMaterial "{AED8127684745C40}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Hylla.emat"
+    }
+    MaterialAssignClass "{6B2C94556433B638}" {
+     SourceMaterial "SO_Butik_Mork"
+     AssignedMaterial "{CED301213E7CD806}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat"
+    }
+    MaterialAssignClass "{6B2C94556433B634}" {
+     SourceMaterial "SO_Butik_Skylt"
+     AssignedMaterial "{3A8FAE3805EF8FD2}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt.emat"
+    }
+    MaterialAssignClass "{6B2C94556433B637}" {
+     SourceMaterial "SO_Butik_Varor"
+     AssignedMaterial "{6F00C4329460DA33}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Varor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Butik_Vagghylla_C {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Butik_Vagghylla_C {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,84 @@
+MetaFileClass {
+ Name "{52269EE252910F3C}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Tegel_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{3DCA41EA56A42E2E}" {
+     SourceMaterial "SO_VTorn_Brick"
+     AssignedMaterial "{78C4688EDD37EB59}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Brick.emat"
+    }
+    MaterialAssignClass "{4E3EF252A794400D}" {
+     SourceMaterial "SO_VTorn_Copper"
+     AssignedMaterial "{5F7A8D600313C39E}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Copper.emat"
+    }
+    MaterialAssignClass "{92808A448A20DE4F}" {
+     SourceMaterial "SO_VTorn_Floor"
+     AssignedMaterial "{BADFF1B6C58C8105}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Floor.emat"
+    }
+    MaterialAssignClass "{DAFBA601FF129C8A}" {
+     SourceMaterial "SO_VTorn_Inner"
+     AssignedMaterial "{E166ED9555AE0E3B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Inner.emat"
+    }
+    MaterialAssignClass "{F7E3FB9AB3A1A259}" {
+     SourceMaterial "SO_VTorn_Pipe"
+     AssignedMaterial "{2F09BDD742339A3B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Pipe.emat"
+    }
+    MaterialAssignClass "{A65267308999F1E6}" {
+     SourceMaterial "SO_VTorn_Stair"
+     AssignedMaterial "{7011286666704A50}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Stair.emat"
+    }
+    MaterialAssignClass "{DAA9B24F0E2BA5D0}" {
+     SourceMaterial "SO_VTorn_Stone"
+     AssignedMaterial "{1612C9363737107E}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Stone.emat"
+    }
+    MaterialAssignClass "{C41EE21753FF6414}" {
+     SourceMaterial "SO_VTorn_Tank"
+     AssignedMaterial "{1D4C4D55E7AC7AF9}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Tank.emat"
+    }
+    MaterialAssignClass "{116E2525374EC2EC}" {
+     SourceMaterial "SO_VTorn_Wood"
+     AssignedMaterial "{17CDA1AFDDA1EF04}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Wood.emat"
+    }
+   }
+   MeshParams {
+    MeshParam VTornRuin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_VTornRuin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_VTornRuin_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

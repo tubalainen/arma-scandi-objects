@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{76E6BC3CD0502C50}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Glende.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,178 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "DC92A3E385893114"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{0651096DEAE07D98}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Tegel.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{0BC4E2F14A3F2350}" : "{809BE3CAD3BB1141}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Brick_Huge.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{FD100A5C987D8562}Prefabs/Structures/Industrial/Nordic/Vattentorn/Dst/SO_Vattentorn_Tegel_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{E7EC6671E87FDFBC}Prefabs/Structures/BuildingParts/Doors/DoorSet_Cowshed_R_EXT_B.et" {
+   ID "7781124F606C096D"
+   coords 0 0.15 -3.38
+   angles 0 180 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "814255477E9D84DA"
+   components {
+    Hierarchy "{9FE0E59164428C3A}" {
+    }
+   }
+   coords -2.719 9.76 -1.57
+   angles 0 60 90
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "468C9015514471E4"
+   components {
+    Hierarchy "{5896F57B0C2959AC}" {
+    }
+   }
+   coords 2.719 7.97 -1.57
+   angles 0 300 90
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "D3EF2D83C91446A4"
+   components {
+    Hierarchy "{1CA0C5066D321A0B}" {
+    }
+   }
+   coords 0 5.243 3.14
+   angles 0 180 90
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "95B7C41DD1CF114E"
+   components {
+    Hierarchy "{764414FF2A0152AE}" {
+    }
+   }
+   coords 0 12.401 3.14
+   angles 0 180 90
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "874F54B2A8F3E356"
+   components {
+    Hierarchy "{B6F87D1DC2F9DFCB}" {
+    }
+   }
+   coords 1.158 17.71 4.323
+   angles 0 195 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "9077F463B174AFE6"
+   components {
+    Hierarchy "{1E15649EFC075012}" {
+    }
+   }
+   coords 3.164 17.71 3.164
+   angles 0 225 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "CBFE21797B9981E1"
+   components {
+    Hierarchy "{951724AEF77594F9}" {
+    }
+   }
+   coords 4.323 17.71 1.158
+   angles 0 255 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "05D40568C9C044A6"
+   components {
+    Hierarchy "{655AA6843E99385F}" {
+    }
+   }
+   coords 4.323 17.71 -1.158
+   angles 0 285 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "D2FF484C371037D0"
+   components {
+    Hierarchy "{0591DFD6690B6B8A}" {
+    }
+   }
+   coords 3.164 17.71 -3.164
+   angles 0 315 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "8762A04EC1A3B64F"
+   components {
+    Hierarchy "{E3358B586A873E5E}" {
+    }
+   }
+   coords 1.158 17.71 -4.323
+   angles 0 345 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "22FE7E966CA9B595"
+   components {
+    Hierarchy "{2761D3D96F681DE4}" {
+    }
+   }
+   coords -1.158 17.71 -4.323
+   angles 0 15 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "5A001A8B6A31570E"
+   components {
+    Hierarchy "{BDB99DFF6E9F4DB4}" {
+    }
+   }
+   coords -3.164 17.71 -3.164
+   angles 0 45 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "56BDC2FFB630EDA5"
+   components {
+    Hierarchy "{2F58D0413248D536}" {
+    }
+   }
+   coords -4.323 17.71 -1.158
+   angles 0 75 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "70040C1ECF8C8557"
+   components {
+    Hierarchy "{435AA64025FBF731}" {
+    }
+   }
+   coords -4.323 17.71 1.158
+   angles 0 105 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "C9207B619A4EE8C7"
+   components {
+    Hierarchy "{096B945197367FC2}" {
+    }
+   }
+   coords -3.164 17.71 3.164
+   angles 0 135 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "87C7231357BB284F"
+   components {
+    Hierarchy "{1D0A2F4AA28A11F8}" {
+    }
+   }
+   coords -1.158 17.71 4.323
+   angles 0 165 0
+  }
+  GenericEntity : "{9ECB28B4CD530872}Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Tegel_furniture.et" {
+   ID "84C46B8631320879"
+   coords 0 0 0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7B1F8E844DEF1DEA}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Steel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

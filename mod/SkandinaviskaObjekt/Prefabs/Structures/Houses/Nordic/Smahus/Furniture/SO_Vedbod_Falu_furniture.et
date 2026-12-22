@@ -26,5 +26,20 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 0.999 0 -2.959
    angles 0 20 0
   }
+  GenericEntity : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
+   ID "445D9030605525C2"
+   coords -2.975 -0.006 -1.418
+   angles 0 90 0
+  }
+  GenericEntity : "{5216BDD8E91B9EF5}Prefabs/Props/Civilian/BasketWicker_01_wood.et" {
+   ID "B1BE42EB3A945D1A"
+   coords 2.833 0.001 -1.38
+   angles 0 270 0
+  }
+  GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+   ID "530A4F48E76AAECB"
+   coords -1.551 -0.003 -3.083
+   angles 0 90 0
+  }
  }
 }

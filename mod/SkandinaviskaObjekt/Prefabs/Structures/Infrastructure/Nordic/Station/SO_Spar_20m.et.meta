@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3AC389F3CE4EBEAA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

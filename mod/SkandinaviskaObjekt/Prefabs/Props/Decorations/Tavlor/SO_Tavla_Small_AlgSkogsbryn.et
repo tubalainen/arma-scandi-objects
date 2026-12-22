@@ -7,6 +7,10 @@ GenericEntity : "{97AF32CAFC5983A8}Prefabs/Props/Decorations/Paintings/PaintingS
      SourceMaterial "PaintingSmall_02"
      AssignedMaterial "{77174A99D4804450}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AlgSkogsbryn.emat"
     }
+    MaterialAssignClass "{1B1761E164A47AC4}" {
+     SourceMaterial "PaintingSmall_02_MLOD"
+     AssignedMaterial "{B6F5847880FD5934}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AlgSkogsbryn_MLOD.emat"
+    }
    }
   }
  }

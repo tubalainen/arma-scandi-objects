@@ -1,0 +1,78 @@
+MetaFileClass {
+ Name "{5BF74DD90A2857D9}Assets/Structures/Houses/Nordic/Lamellhus/SO_Lamellhus_3van_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C8DE27C26806A}" {
+     SourceMaterial "SO_Lamell_Trim_CC281DE106FA612E"
+     AssignedMaterial "{CC281DE106FA612E}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Trim.emat"
+    }
+    MaterialAssignClass "{6B2C8DE27C268004}" {
+     SourceMaterial "SO_Lamell_Plinth_D9ED726678CC1A07"
+     AssignedMaterial "{D9ED726678CC1A07}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Plinth.emat"
+    }
+    MaterialAssignClass "{6B2C8DE27C26801C}" {
+     SourceMaterial "SO_Lamell_IntWall_1A9F97D9B372A80A"
+     AssignedMaterial "{1A9F97D9B372A80A}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_IntWall.emat"
+    }
+    MaterialAssignClass "{6B2C8DE27C26801A}" {
+     SourceMaterial "SO_Lamell_Facade_9D1EC3F219A5AC50"
+     AssignedMaterial "{9D1EC3F219A5AC50}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Facade.emat"
+    }
+    MaterialAssignClass "{6B2C8DE27C268014}" {
+     SourceMaterial "SO_Lamell_Floor_FC95391625103B9E"
+     AssignedMaterial "{FC95391625103B9E}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Floor.emat"
+    }
+    MaterialAssignClass "{6B2C8DE27C268023}" {
+     SourceMaterial "SO_Lamell_Stair_365BE0C686ECF0CB"
+     AssignedMaterial "{365BE0C686ECF0CB}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Stair.emat"
+    }
+    MaterialAssignClass "{6B2C8DE27C2680CB}" {
+     SourceMaterial "SO_Lamell_Rail_BECAD00324E34C0F"
+     AssignedMaterial "{BECAD00324E34C0F}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Rail.emat"
+    }
+   }
+   MeshParams {
+    MeshParam LamellRuin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_LamellRuin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{075A6208C03D9D6E}Common/Materials/Game/tiles_roof.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_LamellRuin_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{075A6208C03D9D6E}Common/Materials/Game/tiles_roof.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

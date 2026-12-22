@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E1F19F93C8D87ED0}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_TextM_Penna.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -257,7 +257,8 @@ print("dörrar:", [(n, [round(v, 2) for v in p], [round(v, 2) for v in f], round
 
 # ================================================================== möblering
 FURN_V = "Prefabs/Structures/Cultural/Churches/ChurchSmall_E_01/Furniture/ChurchSmall_E_01_furniture_01.et"
-JUNK = ("Cardboard", "Garbage", "BoxWooden", "Crate_01", "PaintCan", "PaintingCalvary")
+JUNK = ("Cardboard", "Garbage", "BoxWooden", "Crate_01", "PaintCan", "PaintingCalvary",
+        "PlantRoom_03")          # krukväxten stod på altarskivan: altaret dukas om nedan
 ftext = vanilla(FURN_V)
 # vanillans barn: varje "GenericEntity : ..." block (och $grp-block) på nivå 2
 blocks = re.split(r"(?m)^(?=  (?:\$grp )?GenericEntity : )", ftext)
@@ -308,23 +309,25 @@ print("golv i långhuset y", FLOOR)
 
 # --- tavlor och bonader på långhusets långväggar ------------------------------------------------
 # Kyrkligt passande motiv ur rekvisitan (landskap och de stillsamma bonaderna).
-TAVLOR = [   # (prefabnamn, vanilla-ram) ; ramarnas mått = vanillans
-    ("SO_Tavla_Big_Molnet", "PaintingBig_02_V5"),
-    ("SO_Tavla_Big_AlgarVinter", "PaintingBig_01_V3"),
-    ("SO_Tavla_Big_BonadVantar", "PaintingBig_02_V5"),
-    ("SO_Tavla_Big_Tuvstarr", "PaintingBig_02_V5"),
-    ("SO_Tavla_Big_BonadHjarterum", "PaintingBig_01_V3"),
-    ("SO_Tavla_Small_AlgSkogsbryn", "PaintingSmall_02_V7"),
-    ("SO_Tavla_Small_BonadMorgonstund", "PaintingSmall_02_V7"),
-    ("SO_Tavla_Small_Midsommardans", "PaintingSmall_01_V2"),
-    ("SO_Tavla_Small_RottHus", "PaintingSmall_02_V7"),
+KK_DIR = "Prefabs/Props/Decorations/Kyrka"            # egen kyrkkonst (tools/kyrka/kyrkkonst.py)
+TAVLOR = [   # (prefabnamn, vanilla-ram, mapp) ; ramarnas mått = vanillans. Ordning = platser: södra väggen
+             # framifrån och bakåt, sedan norra (fönstren styr vilka platser som finns: 3 + 3)
+    ("SO_Kyrkkonst_Psalmtavla", "PaintingBig_02_V5", KK_DIR),
+    ("SO_Kyrkkonst_Bonad_Kommen", "PaintingBig_01_V3", KK_DIR),
+    ("SO_Tavla_Big_Molnet", "PaintingBig_02_V5", "Prefabs/Props/Decorations/Tavlor"),
+    ("SO_Kyrkkonst_Bonad_Frid", "PaintingBig_02_V5", KK_DIR),
+    ("SO_Kyrkkonst_Bonad_Herde", "PaintingBig_01_V3", KK_DIR),
+    ("SO_Kyrkkonst_Bonad_Barnen", "PaintingSmall_02_V7", KK_DIR),
 ]
+HIGH = {"SO_Kyrkkonst_Psalmtavla": 2.30}   # psalmtavlan hänger högt (mitt över golvet, m)
 BACK_OFF = {"PaintingBig_02_V5": 0.045}       # Big_02: lådan z -0.045..0, origo ut från väggen
 FB = json.loads((ROOT / "tools" / "furniture_bounds.json").read_text(encoding="utf-8"))
 for k in ("PaintingBig_01_V3", "PaintingBig_02_V5", "PaintingSmall_01_V2", "PaintingSmall_02_V7"):
     if B(k):
         FB[k] = list(B(k))
 TAV_DIR = "Prefabs/Props/Decorations/Tavlor"
+# vanilla-gränser lästa ur xob-filerna (tools/kyrka/vanilla_bounds.py), nycklar = prefabens sökväg
+VB = json.loads((KY / "vanilla_bounds.json").read_text(encoding="utf-8")) if (KY / "vanilla_bounds.json").exists() else {}
 
 
 def wall_x(side: int, y: float, z: float):
@@ -351,11 +354,11 @@ if HAVE:
         for z in zs:
             if i_t >= len(TAVLOR):
                 break
-            name, frame = TAVLOR[i_t]
+            name, frame, tdir = TAVLOR[i_t]
             b = FB[frame]
             w = b[3] - b[0]
             hgt = b[4] - b[1]
-            yc = FLOOR + (1.75 if hgt > 0.6 else 1.65)
+            yc = FLOOR + HIGH.get(name, 1.75 if hgt > 0.6 else 1.65)
             za, zb = z - w / 2, z + w / 2
             if za - last < 1.2:
                 continue
@@ -365,7 +368,7 @@ if HAVE:
                 continue          # ingen hel plan vägg här (nisch, pelare, öppning)
             if window_hit(side, za, zb, yc - hgt / 2, yc + hgt / 2):
                 continue
-            ref = ref_of(TAV_DIR, name)
+            ref = ref_of(tdir, name)
             if not ref:
                 CHECKS.append((f"tavla {name} finns", False, "prefab saknas"))
                 i_t += 1
@@ -415,21 +418,26 @@ if ALT and alt:
     cx = alt[0] + (ALT[0] + ALT[3]) / 2
     CA, FL = B("CandleHolderDecorative_01"), B("FlowerpotFlowers_01_begonia_white")
     for k, s in enumerate((-1, 1)):
-        d = half * 0.6
+        d = half * 0.8
         px, pz = (cx + s * d, cz) if long_x else (cx, cz + s * d)
         if CA:
             extra.append(child("{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et",
                                f"ljus:{k}", (px - (CA[0] + CA[3]) / 2, top - CA[1] + 0.001, pz - (CA[2] + CA[5]) / 2)))
         if FL:
-            d2 = half * 0.25
+            d2 = half * 0.45
             qx, qz = (cx + s * d2, cz) if long_x else (cx, cz + s * d2)
             extra.append(child("{9E939BD958DD48D1}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_white.et",
                                f"blomma:{k}", (qx - (FL[0] + FL[3]) / 2, top - FL[1] + 0.001, qz - (FL[2] + FL[5]) / 2)))
-    CHECKS.append(("altaret dukat: ljusstakar och vita begonior på skivan", bool(CA and FL), f"skiva y {top:.2f}"))
+    OB = VB.get("Prefabs/Props/Civilian/SheetMusicBook_E_01_open_V2.et")
+    if OB:      # uppslagen bibel mitt på altaret, mellan blommorna
+        extra.append(child("{B9CA87DDD2F735FB}Prefabs/Props/Civilian/SheetMusicBook_E_01_open_V2.et", "bibel",
+                           (cx - (OB[0] + OB[3]) / 2, top - OB[1] + 0.001, cz - (OB[2] + OB[5]) / 2)))
+    CHECKS.append(("altaret dukat: ljusstakar, vita begonior och uppslagen bok på skivan", bool(CA and FL and OB),
+                   f"skiva y {top:.2f}"))
 
 # --- trasmatta i mittgången ------------------------------------------------------------------
 BENCH = B("BenchChurch_Small_01")
-CP = B("Carpet_03_base")
+CP = VB.get("Prefabs/Props/Furniture/Carpet_02.et")      # 1.52 m bred: ryms i gången (Carpet_03 är 2.2 m)
 benches = [(x, y, z, yw) for n, x, y, z, yw in PLACED if n == "BenchChurch_Small_01" and abs(y - FLOOR) < 0.05]
 
 
@@ -453,9 +461,9 @@ if BENCH and benches:
         myaw = 0 if (CP[5] - CP[2]) >= (CP[3] - CP[0]) else 90
         f0 = foot(CP, 0, 0, myaw)
         clen, cwid = f0[3] - f0[2], f0[1] - f0[0]
-        mat = ref_of("Prefabs/Props/Decorations/Rekvisita", "SO_Matta_RodGra")
+        mat = "{2B6D16419B500A87}Prefabs/Props/Furniture/Carpet_02.et"
         if not mat:
-            CHECKS.append(("trasmatta i mittgången", False, "SO_Matta_RodGra saknas"))
+            CHECKS.append(("matta i mittgången", False, "Carpet_02 saknas"))
         elif cwid > inner_r - inner_l + 0.2:
             CHECKS.append(("trasmatta i mittgången utelämnad (får inte plats)", True, f"mattan {cwid:.2f} m bred, gången {inner_r - inner_l:.2f} m"))
         else:
@@ -466,16 +474,94 @@ if BENCH and benches:
                 zc = z0 + (k + 0.5) * (clen + 0.03)
                 extra.append(child(mat, f"matta:{k}", (gx - (f0[0] + f0[1]) / 2, FLOOR - CP[1] + 0.005,
                                                       zc - (f0[2] + f0[3]) / 2), myaw))
-                PLACED.append(("SO_Matta_RodGra", gx, FLOOR, zc, myaw))
-            CHECKS.append((f"trasmatta i mittgången: {n} st ({cwid:.2f} x {clen:.2f} m), 3 cm mellanrum, 5 mm över golvet", n > 0, ""))
+                PLACED.append(("SO_Matta_Gang", gx, FLOOR, zc, myaw))
+            CHECKS.append((f"matta i mittgången: {n} st ({cwid:.2f} x {clen:.2f} m), 3 cm mellanrum, 5 mm över golvet", n > 0, ""))
 
+# --- kyrkkonst och fler detaljer ---------------------------------------------------------------
+# Mått i kyrkans ram ur mätningen 2026-12-21: absidens bakvägg z -11.51 (stråle zn_0_2), fönstret
+# där har underkant y 2.59; vapenhusets väggar x +-1.822 (z 6.5..8), golv där y 0.293.
+KK = {n: ref_of(KK_DIR, n) for n in ("SO_Kyrkkonst_Altartavla", "SO_Kyrkkonst_Bonad_Valkommen",
+                                       "SO_Kyrkkonst_Bonad_GudKarlek")}
+FB02, FS02 = FB["PaintingBig_02_V5"], FB["PaintingSmall_02_V7"]
+if HAVE and KK["SO_Kyrkkonst_Altartavla"] and ray("zn_0_2") is not None:
+    wz = -ray("zn_0_2")                         # absidens vägg bakom altaret
+    win = [o for o in OPEN if o[0] == "window" and o[3] < wz - 0.1]
+    sill = min((o[2] - o[5] for o in win), default=9.0)
+    yc = min(FLOOR + 1.95, sill - 0.06 - (FB02[4] - FB02[1]) / 2)
+    # Big_02: lådan z -0.045..0 -> origo 0.045 ut; +0.03 för absidens rundning
+    extra.append(child(KK["SO_Kyrkkonst_Altartavla"], "altartavla", (0, yc - (FB02[1] + FB02[4]) / 2, wz + 0.075), 0))
+    CHECKS.append((f"altartavla på absidens vägg z {wz:.2f}, överkant {yc + (FB02[4] - FB02[1]) / 2:.2f} under fönstrets "
+                   f"underkant {sill:.2f}", yc + (FB02[4] - FB02[1]) / 2 < sill, ""))
+FLOOR_V = 1.6 - (ray("dn_7") or 1.307)        # vapenhusets golv
+if HAVE and ray("an_7") and abs(ray("an_7") - ray("an_8")) < 0.01:
+    wx = -ray("an_7")
+    for nm, z, key in (("SO_Kyrkkonst_Bonad_Valkommen", 7.1, "valkommen"),):
+        if KK[nm]:
+            yc = FLOOR_V + 1.65
+            extra.append(child(KK[nm], key, (wx + 0.002, yc - (FS02[1] + FS02[4]) / 2, z), 90))
+            CHECKS.append((f"bonad Välkommen i vapenhuset x {wx:+.2f} z {z:+.2f}", True, ""))
+    # bokbord med psalmböcker och en begonia på motsatta väggen, utanför dörrarnas slagyta (> 1.3 m)
+    TB, BK, FL = (VB.get("Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_DarkWood.et"),
+                  VB.get("Prefabs/Props/Civilian/SheetMusicBook_E_01_closed_V1.et"),
+                  B("FlowerpotFlowers_01_begonia_white"))
+    if TB and BK and ray("ap_7") and ray("xp_1.6_6.5"):
+        ex = min(ray("ap_7"), ray("xp_1.6_6.5"))
+        tx, tz = ex - TB[3] - 0.03, 7.05
+        extra.append(child("{00C9C0860D1D8A84}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_DarkWood.et", "bokbord",
+                           (tx, FLOOR_V - TB[1], tz)))
+        PLACED.append(("Bokbord", tx, FLOOR_V, tz, 0))
+        ttop = FLOOR_V - TB[1] + TB[4]
+        th = BK[4] - BK[1]
+        for s, (bx, bz) in enumerate(((tx - 0.15, tz - 0.12), (tx + 0.15, tz - 0.12))):
+            for k in range(5):
+                v = ("{9B74689355B0EC64}Prefabs/Props/Civilian/SheetMusicBook_E_01_closed_V1.et",
+                     "{F7205C73E974634A}Prefabs/Props/Civilian/SheetMusicBook_E_01_closed_V2.et")[(k + s) % 2]
+                extra.append(child(v, f"psalmbok:{s}:{k}", (bx, ttop - BK[1] + k * (th + 0.0005) + 0.001, bz),
+                                   (k * 7 + s * 11) % 15 - 7))
+        if FL:
+            extra.append(child("{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et",
+                               "bokbord_blomma", (tx - (FL[0] + FL[3]) / 2, ttop - FL[1] + 0.001, tz + 0.2 - (FL[2] + FL[5]) / 2)))
+        # bordstavla med luciatåg (TablePhotoFrame_01: origo i underkant, motiv mot +Z, fot bakåt 0.045)
+        lucia = ref_of("Prefabs/Props/Decorations/Rekvisita", "SO_Foto_Lucia")
+        if lucia:
+            extra.append(child(lucia, "bokbord_lucia", (tx + 0.22, ttop + 0.001, tz + 0.2), 270))
+        CHECKS.append((f"bokbord med 10 psalmböcker{' och luciatavla' if lucia else ''} i vapenhuset x {tx:+.2f} z {tz:+.2f}", True, ""))
+        if KK["SO_Kyrkkonst_Bonad_GudKarlek"]:      # bonaden ovanför bokbordet (underkant över bordsskivan)
+            yc = FLOOR_V + 1.65
+            extra.append(child(KK["SO_Kyrkkonst_Bonad_GudKarlek"], "gudkarlek", (ex - 0.002, yc - (FS02[1] + FS02[4]) / 2, tz), 270))
+            CHECKS.append((f"bonad Gud är kärlek över bokbordet, underkant {yc - (FS02[4] - FS02[1]) / 2:.2f} > bordet {ttop:.2f}",
+                           yc - (FS02[4] - FS02[1]) / 2 > ttop + 0.3, ""))
+# krukväxter i långhusets främre hörn, mellan väggen och första bänkraden
+PL = VB.get("Prefabs/Props/Furniture/PlantRoom_02.et")
+if PL and BENCH and benches:
+    front = min(f[2] for f in fps)
+    for k, s in enumerate((1, -1)):
+        w_ = abs(wall_x(s, 1.6, -6.0) or 4.37)
+        px, pz = s * (w_ - 0.35), front - 0.32
+        hit = [o for o in fps if o[0] - 0.05 < px + 0.3 and px - 0.3 < o[1] + 0.05 and o[2] - 0.05 < pz + 0.3 and pz - 0.3 < o[3] + 0.05]
+        if not hit:
+            extra.append(child("{CC26426052C1D1E6}Prefabs/Props/Furniture/PlantRoom_02.et", f"krukvaxt:{k}",
+                               (px - (PL[0] + PL[3]) / 2, FLOOR - PL[1], pz - (PL[2] + PL[5]) / 2)))
+            PLACED.append(("Krukvaxt", px, FLOOR, pz, 0))
+        CHECKS.append((f"krukväxt i främre hörnet x {px:+.2f} z {pz:+.2f}, fri från bänkarna", not hit, ""))
+# två stolar i koret, en på var sida om altaret
+CHR = VB.get("Prefabs/Props/Furniture/ChairDecorative_01/ChairDecorative_01.et")
+if CHR and alt and ray("ap_-9"):
+    for k, s in enumerate((1, -1)):
+        px, pz = s * 1.7, -9.3
+        ok = abs(px) + 0.3 < min(ray("ap_-9"), ray("ap_-10") or 9)
+        if ok:
+            extra.append(child("{47F1001F1E64E923}Prefabs/Props/Furniture/ChairDecorative_01/ChairDecorative_01.et",
+                               f"korstol:{k}", (px, FLOOR - CHR[1], pz), 0))
+            PLACED.append(("Korstol", px, FLOOR, pz, 0))
+        CHECKS.append((f"korstol x {px:+.2f} z {pz:+.2f} inom absiden", ok, "riktning: kontrollera på bild"))
 # --- dörrarnas slagytor och vägen dörr -> altare ------------------------------------------------
 for kind, ox, oy, oz, hw, hh, ax in OPEN:
     if kind != "door":
         continue
     # slagytan: 1.2 m åt båda håll från dörrplanet (dörrbladet ~1.1 m), dörrens bredd
     blk = [n for n, x, y, z, yw in PLACED if abs(y - oy) < 1.5 and
-           (abs(x - ox) < 1.3 and abs(z - oz) < 1.3) and not n.startswith(("SO_Tavla", "SO_Matta"))]
+           (abs(x - ox) < 1.3 and abs(z - oz) < 1.3) and not n.startswith(("SO_Tavla", "SO_Matta", "SO_Kyrkkonst"))]
     CHECKS.append((f"dörr vid x {ox:+.2f} z {oz:+.2f}: slagytan fri", not blk, ", ".join(blk)))
 if aisle and alt:
     CHECKS.append(("väg från vapenhuset genom mittgången till altaret", aisle[1] - aisle[0] >= 0.9, ""))

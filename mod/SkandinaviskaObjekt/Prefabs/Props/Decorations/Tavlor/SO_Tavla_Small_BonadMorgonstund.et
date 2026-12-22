@@ -7,6 +7,10 @@ GenericEntity : "{97AF32CAFC5983A8}Prefabs/Props/Decorations/Paintings/PaintingS
      SourceMaterial "PaintingSmall_02"
      AssignedMaterial "{41538803D314C578}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_BonadMorgonstund.emat"
     }
+    MaterialAssignClass "{F6E06F2EE5DE4610}" {
+     SourceMaterial "PaintingSmall_02_MLOD"
+     AssignedMaterial "{4EFF9E783354B1FC}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_BonadMorgonstund_MLOD.emat"
+    }
    }
   }
  }

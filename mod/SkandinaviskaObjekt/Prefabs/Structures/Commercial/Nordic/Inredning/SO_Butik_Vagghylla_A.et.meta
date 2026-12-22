@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1EC18865DA446EBA}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_A.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

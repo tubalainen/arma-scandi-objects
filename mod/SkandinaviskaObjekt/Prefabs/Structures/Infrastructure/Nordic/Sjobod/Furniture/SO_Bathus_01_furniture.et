@@ -1,0 +1,184 @@
+GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
+ ID "F4FAA5964AD680FA"
+ components {
+  Hierarchy "{C426C3C3FAC8EA1E}" {
+  }
+ }
+ {
+  GenericEntity : "{CC76508EEBB48F83}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.et" {
+   ID "95DF4226585BC1A5"
+   components {
+    Hierarchy "{BE66B53832595167}" {
+    }
+   }
+   coords -0.7 0.05 -1.6
+  }
+  GenericEntity : "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et" {
+   ID "DC70EB73F6E13DAE"
+   coords 1.899 0.5 4.442
+   angles 0 180 0
+  }
+  GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+   ID "A5C03BF7AFFC71B9"
+   coords 2.599 1.5 4.501
+   angles 0 12 0
+  }
+  GenericEntity : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
+   ID "6F25579947CFF0ED"
+   coords 1.199 1.5 4.244
+   angles 0 180 0
+  }
+  GenericEntity : "{C5446990F6E7ACC1}Prefabs/Props/Naval/FishingNet_03.et" {
+   ID "CB7055626421027D"
+   coords -2.928 0.532 -4.002
+   scale 0.6
+  }
+  GenericEntity : "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et" {
+   ID "82E344ECF9603F67"
+   coords -3.38 0.517 -1.749
+  }
+  GenericEntity : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+   ID "9F6CBE60D271947A"
+   coords -3.618 0.5 -0.998
+   angles 0 90 0
+  }
+  GenericEntity : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+   ID "1AD3F87A383B94A3"
+   coords -3.618 0.5 -0.778
+   angles 0 80 0
+  }
+  GenericEntity : "{8BB5855208F77724}Prefabs/Props/Furniture/BenchWooden_01.et" {
+   ID "60DA226043C93110"
+   coords -3.595 0.5 1.2
+   angles 0 90 0
+  }
+  GenericEntity : "{FF2749200E6FF14C}Prefabs/Props/Naval/LobsterTrapWooden_02.et" {
+   ID "AD4086586366BC61"
+   coords 3.422 0.501 -3.901
+   angles 0 90 0
+  }
+  GenericEntity : "{FF2749200E6FF14C}Prefabs/Props/Naval/LobsterTrapWooden_02.et" {
+   ID "A7C2491968DA8CFF"
+   coords 3.422 0.501 -2.901
+   angles 0 90 0
+  }
+  GenericEntity : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
+   ID "4E957E6C4D669F3E"
+   coords 3.44 0.94 -3.901
+   angles 0 94 0
+  }
+  GenericEntity : "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et" {
+   ID "8123A924697D83B1"
+   coords 3.489 0.518 -2.18
+   scale 0.9
+  }
+  GenericEntity : "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et" {
+   ID "CB4FEA993C3A7788"
+   coords 3.454 0.517 -1.721
+   angles 0 200 0
+   scale 0.85
+  }
+  GenericEntity : "{5E6C47DF7D75F949}Prefabs/Props/Furniture/ShelfOld_01.et" {
+   ID "7487C8B10A429CC9"
+   coords 3.788 1.871 1.75
+   angles 0 270 0
+  }
+  GenericEntity : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
+   ID "CAF118CAB0D2B881"
+   components {
+    Hierarchy "{49E5029792BED62D}" {
+    }
+   }
+   coords 3.67 2.555 1.498
+   angles 0 270 0
+  }
+  GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+   ID "9FD519671BCEAB1B"
+   coords 3.657 2.556 1.802
+   angles 0 60 0
+   scale 0.7
+  }
+  GenericEntity : "{EC645B2E2123131F}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_blue.et" {
+   ID "2B2F1642192697F0"
+   coords 3.654 2.557 2.052
+  }
+  GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+   ID "C83F55BF6DD62137"
+   coords 3.552 0.5 1.603
+   angles 0 90 0
+  }
+  GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+   ID "F0F19638D7C3DF4A"
+   coords 3.552 0.785 1.603
+   angles 0 84 0
+  }
+  GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+   ID "F367A0D32845CE8C"
+   coords 3.5 0.501 0.8
+  }
+  GenericEntity : "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et" {
+   ID "68A30A14B84A9D52"
+   coords 3.4 0.507 -0.4
+   angles 0 90 0
+  }
+  GenericEntity : "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et" {
+   ID "BA62A2F6294C5967"
+   coords -1.301 0.5 4.733
+   angles 0 180 0
+  }
+  GenericEntity : "{4BC3BE99653BECCE}Prefabs/Props/Industrial/ToolBox_02/ToolBox_02_lightblue.et" {
+   ID "7DC2173BE24E1A7F"
+   coords 1.7 1.499 4.55
+  }
+  GenericEntity : "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et" {
+   ID "AD838B8A24D94BF6"
+   coords 3.45 0.5 4.551
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "8EAE5B5673B0FBC3"
+   coords 0 3.32 -2.4
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "2D49A1374E485C50"
+   coords 0 3.32 0
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "D723610549426AE3"
+   coords 0 3.32 2.4
+  }
+  GenericEntity : "{A69BB7C6843357BA}Prefabs/Props/Recreation/Beach/Paddle_01/Paddle_01.et" {
+   ID "17B9B0C069FBEE51"
+   coords -3.75 2.15 1.75
+   angles 90 90 0
+  }
+  GenericEntity : "{A69BB7C6843357BA}Prefabs/Props/Recreation/Beach/Paddle_01/Paddle_01.et" {
+   ID "EF3BC8960880EBC7"
+   coords -3.75 2.15 2.05
+   angles 90 90 0
+  }
+  GenericEntity : "{89534EF0A1EEE176}Prefabs/Props/Naval/LifeBuoy_01.et" {
+   ID "2A9D105AE053A095"
+   coords 3.78 2.05 -1.4
+   angles 90 270 0
+  }
+  GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
+   ID "8CABD20B2E8587B7"
+   coords -0.75 2.1 4.795
+   angles 0 180 0
+  }
+  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
+   ID "3BDD4A75C7F2410A"
+   coords 0.1 2.15 4.795
+   angles 0 180 0
+  }
+  GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
+   ID "8B5C1C6FD0A1F5A2"
+   coords -1.249 2.75 5.025
+  }
+  GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
+   ID "D4361E0A75B4ECFE"
+   coords 2.899 2.75 -5.025
+   angles 0 180 0
+  }
+ }
+}

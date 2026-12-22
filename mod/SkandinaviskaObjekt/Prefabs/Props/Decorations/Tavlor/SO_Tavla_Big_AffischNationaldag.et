@@ -7,6 +7,10 @@ GenericEntity : "{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingB
      SourceMaterial "PaintingBig_02"
      AssignedMaterial "{333E16A4A8092086}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_AffischNationaldag.emat"
     }
+    MaterialAssignClass "{69844676625BA5D2}" {
+     SourceMaterial "PaintingBig_02_MLOD"
+     AssignedMaterial "{3CCC20D2DC94D6FC}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_AffischNationaldag_MLOD.emat"
+    }
    }
   }
  }

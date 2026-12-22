@@ -1,0 +1,35 @@
+GenericEntity : "{87CADB5ADC989993}Prefabs/Structures/BuildingParts/Doors/DoorSet_Base.et" {
+ ID "E482EABD10DC81E8"
+ components {
+  MeshObject "{61B367470698533A}" {
+   Object "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
+   Materials {
+    MaterialAssignClass "{361E8F88FFF5B8BE}" {
+     SourceMaterial "Door_Metal_B"
+     AssignedMaterial "{350DCD070B2A553B}Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Innerdorr.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{1BB7693D81C00E5A}Prefabs/Structures/BuildingParts/Doors/Door_Metal_02_LEFT_INT_COV_B.et" {
+   ID "D8EDD8E06DE25DCA"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     SoundFilename "{20BF71F689270E57}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
+    }
+    MeshObject "{309366462BDAFB24}" {
+     Materials {
+      MaterialAssignClass "{DB1AB081408D70CF}" {
+       SourceMaterial "Door_Metal_B"
+       AssignedMaterial "{350DCD070B2A553B}Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Innerdorr.emat"
+      }
+     }
+    }
+    Hierarchy "{7642683606C70747}" {
+     PivotID "socket_door_LEFT"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,70 @@
+MetaFileClass {
+ Name "{D55D1A9BD2970F15}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{5F6BC520F02EEF96}" {
+     SourceMaterial "SO_VTorn_Concrete"
+     AssignedMaterial "{3CAA5285870A566B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Concrete.emat"
+    }
+    MaterialAssignClass "{E56EC498A7F76794}" {
+     SourceMaterial "SO_VTorn_Floor"
+     AssignedMaterial "{BADFF1B6C58C8105}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Floor.emat"
+    }
+    MaterialAssignClass "{D0AEC309272B1C5C}" {
+     SourceMaterial "SO_VTorn_Inner"
+     AssignedMaterial "{E166ED9555AE0E3B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Inner.emat"
+    }
+    MaterialAssignClass "{F7D36A37EE31C6BE}" {
+     SourceMaterial "SO_VTorn_Pipe"
+     AssignedMaterial "{2F09BDD742339A3B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Pipe.emat"
+    }
+    MaterialAssignClass "{1956A255051FD05A}" {
+     SourceMaterial "SO_VTorn_Roof"
+     AssignedMaterial "{DAF8C54D144588C1}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Roof.emat"
+    }
+    MaterialAssignClass "{E1BCBE7F44743807}" {
+     SourceMaterial "SO_VTorn_Stair"
+     AssignedMaterial "{7011286666704A50}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Stair.emat"
+    }
+   }
+   MeshParams {
+    MeshParam VTornRuin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_VTornRuin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_VTornRuin_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,5002 @@
+{
+ "format": 1,
+ "genererad": "2026-12-22",
+ "addon": {
+  "id": "SkandinaviskaObjekt",
+  "guid": "4011137F1A614505",
+  "titel": "Arma Scandi Objects",
+  "publicerad_version": null
+ },
+ "enheter": "meter; x öst, y upp, z norr i prefabens egna axlar; framsida_grader medurs från +Z",
+ "objekt": [
+  {
+   "namn": "SO_House_Wooden_E_1I01_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Falu.et",
+   "guid": "A18AEA5F5DA4A39C",
+   "resurs": "{A18AEA5F5DA4A39C}Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Wooden/House_Wooden_E_1I01/House_Wooden_E_1I01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -5.889,
+    -1.928,
+    -3.597
+   ],
+   "maxs": [
+    7.609,
+    8.388,
+    3.532
+   ],
+   "bredd_x": 13.5,
+   "djup_z": 7.1,
+   "hojd": 8.4,
+   "grund_m": 1.93,
+   "centrum_xz": [
+    0.86,
+    -0.03
+   ],
+   "yta_m2": 96,
+   "svenskt_namn": "Trähus, falurött",
+   "kategori": "Building_House",
+   "osm": [
+    "building=detached",
+    "building=house",
+    "building=cabin"
+   ],
+   "lantmateriet": [
+    "Bostad;Småhus friliggande"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 1.16,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": true,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_FarmHouse_E_1L01_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Falu.et",
+   "guid": "77A8DF4F6E76EB29",
+   "resurs": "{77A8DF4F6E76EB29}Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Farm/FarmHouse_E_1L01/FarmHouse_E_1L01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -10.315,
+    -4.504,
+    -9.534
+   ],
+   "maxs": [
+    5.868,
+    11.254,
+    11.677
+   ],
+   "bredd_x": 16.2,
+   "djup_z": 21.2,
+   "hojd": 11.3,
+   "grund_m": 4.5,
+   "centrum_xz": [
+    -2.22,
+    1.07
+   ],
+   "yta_m2": 343,
+   "svenskt_namn": "Bondgård, falurött",
+   "kategori": "Building_Farmhouse",
+   "osm": [
+    "building=farm"
+   ],
+   "lantmateriet": [
+    "Bostad;Småhus friliggande (vid jordbruk)"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.09,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": true,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Villa60_TegelRod",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_TegelRod.et",
+   "guid": "A4B9C0AAA313755E",
+   "resurs": "{A4B9C0AAA313755E}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_TegelRod.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Village/House_Village_E_1I04/House_Village_E_1I04t.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -10.566,
+    -5.05,
+    -5.704
+   ],
+   "maxs": [
+    9.503,
+    11.342,
+    5.356
+   ],
+   "bredd_x": 20.1,
+   "djup_z": 11.1,
+   "hojd": 11.3,
+   "grund_m": 5.05,
+   "centrum_xz": [
+    -0.53,
+    -0.17
+   ],
+   "yta_m2": 222,
+   "svenskt_namn": "Villa, 1960-tal, rött tegel",
+   "kategori": "Building_House",
+   "osm": [
+    "building=detached",
+    "building=house"
+   ],
+   "lantmateriet": [
+    "Bostad;Småhus friliggande"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": true,
+   "variantgrupp": null,
+   "status": "bilder",
+   "bevis": "Bilder i Workbench 2026-12-22. Ytterdörrarna som går utåt och raset är inte sedda i spelet.",
+   "anm": "Entréer med trappa och garageportar finns på båda långsidorna, så 0 grader fungerar också.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Villa60_PanelBrun",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelBrun.et",
+   "guid": "B7C31F3E19B06706",
+   "resurs": "{B7C31F3E19B06706}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelBrun.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Village/House_Village_E_1I04/House_Village_E_1I04sf.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -10.566,
+    -5.05,
+    -5.704
+   ],
+   "maxs": [
+    10.533,
+    11.342,
+    5.356
+   ],
+   "bredd_x": 21.1,
+   "djup_z": 11.1,
+   "hojd": 11.3,
+   "grund_m": 5.05,
+   "centrum_xz": [
+    -0.02,
+    -0.17
+   ],
+   "yta_m2": 233,
+   "svenskt_namn": "Villa, 1960-tal, brun panel",
+   "kategori": "Building_House",
+   "osm": [
+    "building=detached",
+    "building=house"
+   ],
+   "lantmateriet": [
+    "Bostad;Småhus friliggande"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": true,
+   "variantgrupp": "villa60_panel",
+   "status": "bilder",
+   "bevis": "Bilder i Workbench 2026-12-22. Ytterdörrarna som går utåt och raset är inte sedda i spelet.",
+   "anm": "Entréer med trappa och garageportar finns på båda långsidorna, så 0 grader fungerar också.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Villa60_PanelGul",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelGul.et",
+   "guid": "68FB207482759D6D",
+   "resurs": "{68FB207482759D6D}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelGul.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Village/House_Village_E_1I04/House_Village_E_1I04sr.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -10.566,
+    -5.05,
+    -5.704
+   ],
+   "maxs": [
+    10.535,
+    11.342,
+    5.356
+   ],
+   "bredd_x": 21.1,
+   "djup_z": 11.1,
+   "hojd": 11.3,
+   "grund_m": 5.05,
+   "centrum_xz": [
+    -0.02,
+    -0.17
+   ],
+   "yta_m2": 233,
+   "svenskt_namn": "Villa, 1960-tal, gul panel",
+   "kategori": "Building_House",
+   "osm": [
+    "building=detached",
+    "building=house"
+   ],
+   "lantmateriet": [
+    "Bostad;Småhus friliggande"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": true,
+   "variantgrupp": "villa60_panel",
+   "status": "bilder",
+   "bevis": "Bilder i Workbench 2026-12-22. Ytterdörrarna som går utåt och raset är inte sedda i spelet.",
+   "anm": "Entréer med trappa och garageportar finns på båda långsidorna, så 0 grader fungerar också.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Lamellhus_3van",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_Lamellhus_3van.et",
+   "guid": "F812A0AD63E4A48A",
+   "resurs": "{F812A0AD63E4A48A}Prefabs/Structures/Houses/Nordic/SO_Lamellhus_3van.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Nordic/Lamellhus/SO_Lamellhus_3van.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -12.5,
+    -0.5,
+    -6.4
+   ],
+   "maxs": [
+    12.5,
+    12.852,
+    7.1
+   ],
+   "bredd_x": 25.0,
+   "djup_z": 13.5,
+   "hojd": 12.9,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.35
+   ],
+   "yta_m2": 338,
+   "svenskt_namn": "Lamellhus, 3 våningar",
+   "kategori": "Building_Apartments",
+   "osm": [
+    "building=apartments"
+   ],
+   "lantmateriet": [
+    "Bostad;Flerfamiljshus"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.45,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": true,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Provspelat av ägaren i Game Master i flera omgångar 2026-12-21. Raset är inte provat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Radhus_4",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et",
+   "guid": "1B3F8776164164AA",
+   "resurs": "{1B3F8776164164AA}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Nordic/Radhus/SO_Radhus_4.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -13.7,
+    -0.6,
+    -7.95
+   ],
+   "maxs": [
+    13.7,
+    9.735,
+    9.2
+   ],
+   "bredd_x": 27.4,
+   "djup_z": 17.1,
+   "hojd": 9.7,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.0,
+    0.62
+   ],
+   "yta_m2": 470,
+   "svenskt_namn": "Radhuslänga, 4 bostäder",
+   "kategori": "Building_House",
+   "osm": [
+    "building=terrace",
+    "building=semidetached_house"
+   ],
+   "lantmateriet": [
+    "Bostad;Småhus radhus",
+    "Bostad;Småhus kedjehus"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.3,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "delvis",
+   "bevis": "Rivet i spelläge av byggtråden 2026-12-22, bara raset blev kvar. Inte provspelat av ägaren.",
+   "rad": {
+    "bostader": 4,
+    "delning_m": 6.6
+   },
+   "saknas": []
+  },
+  {
+   "namn": "SO_Garage_Vit",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Vit.et",
+   "guid": "93E6A88CE0F9BFA4",
+   "resurs": "{93E6A88CE0F9BFA4}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Vit.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Garage/Garage_E_01/Garage_E_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.444,
+    -1.207,
+    -4.363
+   ],
+   "maxs": [
+    2.463,
+    3.343,
+    5.488
+   ],
+   "bredd_x": 4.9,
+   "djup_z": 9.9,
+   "hojd": 3.3,
+   "grund_m": 1.21,
+   "centrum_xz": [
+    0.01,
+    0.56
+   ],
+   "yta_m2": 48,
+   "svenskt_namn": "Garage, vit puts",
+   "kategori": "Building_Garage",
+   "osm": [
+    "building=garage",
+    "building=garages"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "porten står på 0.00 (mätt i Workbench)",
+   "trappa_ute": false,
+   "variantgrupp": "garage",
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Garage_Gul",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Gul.et",
+   "guid": "B27CDD3B44BE5CF1",
+   "resurs": "{B27CDD3B44BE5CF1}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Gul.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Garage/Garage_E_01/Garage_E_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.444,
+    -1.207,
+    -4.363
+   ],
+   "maxs": [
+    2.463,
+    3.343,
+    5.488
+   ],
+   "bredd_x": 4.9,
+   "djup_z": 9.9,
+   "hojd": 3.3,
+   "grund_m": 1.21,
+   "centrum_xz": [
+    0.01,
+    0.56
+   ],
+   "yta_m2": 48,
+   "svenskt_namn": "Garage, gul puts",
+   "kategori": "Building_Garage",
+   "osm": [
+    "building=garage",
+    "building=garages"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "porten står på 0.00 (mätt i Workbench)",
+   "trappa_ute": false,
+   "variantgrupp": "garage",
+   "status": "skript",
+   "bevis": "Färgvarianten SO_Garage_Vit provades: Skriptat speltest 2026-12-22 10:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Carport_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et",
+   "guid": "8E0972EA7C9F9901",
+   "resurs": "{8E0972EA7C9F9901}Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Nordic/Smahus/Carport/SO_Carport_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.085,
+    -0.3,
+    -3.285
+   ],
+   "maxs": [
+    2.085,
+    3.018,
+    3.285
+   ],
+   "bredd_x": 4.2,
+   "djup_z": 6.6,
+   "hojd": 3.0,
+   "grund_m": 0.3,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 27,
+   "svenskt_namn": "Carport",
+   "kategori": "Building_Garage",
+   "osm": [
+    "building=carport"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Friggebod_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Friggebod_Falu.et",
+   "guid": "1B05FD65F1D04163",
+   "resurs": "{1B05FD65F1D04163}Prefabs/Structures/Houses/Nordic/Smahus/SO_Friggebod_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Shed/Shed_02/Shed_02_square.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.192,
+    -1.876,
+    -1.892
+   ],
+   "maxs": [
+    2.224,
+    2.731,
+    1.849
+   ],
+   "bredd_x": 4.4,
+   "djup_z": 3.7,
+   "hojd": 2.7,
+   "grund_m": 1.88,
+   "centrum_xz": [
+    0.02,
+    -0.02
+   ],
+   "yta_m2": 17,
+   "svenskt_namn": "Friggebod, faluröd",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=shed",
+    "building=hut"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.12,
+   "golv_kalla": "dörrens höjd (mätt i Workbench)",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Forrad_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Falu.et",
+   "guid": "B514AEC87CC1CFB2",
+   "resurs": "{B514AEC87CC1CFB2}Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Shed/Shed_02/Shed_02_small.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.745,
+    -1.87,
+    -1.328
+   ],
+   "maxs": [
+    1.72,
+    2.715,
+    1.305
+   ],
+   "bredd_x": 3.5,
+   "djup_z": 2.6,
+   "hojd": 2.7,
+   "grund_m": 1.87,
+   "centrum_xz": [
+    -0.01,
+    -0.01
+   ],
+   "yta_m2": 9,
+   "svenskt_namn": "Förråd, falurött",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=shed"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad"
+   ],
+   "framsida_grader": 270,
+   "golv_m": 0.13,
+   "golv_kalla": "dörrens höjd (mätt i Workbench)",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Forrad_Liten_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Liten_Falu.et",
+   "guid": "318B247608829855",
+   "resurs": "{318B247608829855}Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Liten_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Shed/Shed_01/Shed_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.706,
+    -1.416,
+    -1.397
+   ],
+   "maxs": [
+    1.868,
+    2.717,
+    1.285
+   ],
+   "bredd_x": 3.6,
+   "djup_z": 2.7,
+   "hojd": 2.7,
+   "grund_m": 1.42,
+   "centrum_xz": [
+    0.08,
+    -0.06
+   ],
+   "yta_m2": 10,
+   "svenskt_namn": "Litet förråd, falurött",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=shed"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.04,
+   "golv_kalla": "dörrens höjd (mätt i Workbench)",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Vedbod_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et",
+   "guid": "3515DA87B3274E18",
+   "resurs": "{3515DA87B3274E18}Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Shed/Shed_03/Shed_03.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -3.42,
+    -1.023,
+    -1.944
+   ],
+   "maxs": [
+    3.42,
+    3.66,
+    1.944
+   ],
+   "bredd_x": 6.8,
+   "djup_z": 3.9,
+   "hojd": 3.7,
+   "grund_m": 1.02,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 27,
+   "svenskt_namn": "Vedbod, faluröd",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=shed"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.",
+   "anm": "Har inget golv, marken syns.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.et",
+   "guid": "27C6B551D1388454",
+   "resurs": "{27C6B551D1388454}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "bredd_x": 5.7,
+   "djup_z": 10.2,
+   "hojd": 7.3,
+   "grund_m": 3.2,
+   "centrum_xz": [
+    0.0,
+    -0.8
+   ],
+   "yta_m2": 59,
+   "svenskt_namn": "Sjöbod, faluröd",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=boathouse",
+    "building=shed nära vatten"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad nära vatten"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "sjobod",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "vatten": "vattensidan är -Z",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01_Gul",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et",
+   "guid": "715375215A044190",
+   "resurs": "{715375215A044190}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "bredd_x": 5.7,
+   "djup_z": 10.2,
+   "hojd": 7.3,
+   "grund_m": 3.2,
+   "centrum_xz": [
+    0.0,
+    -0.8
+   ],
+   "yta_m2": 59,
+   "svenskt_namn": "Sjöbod, gul",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=boathouse",
+    "building=shed nära vatten"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad nära vatten"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "sjobod",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "vatten": "vattensidan är -Z",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01_Gra",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et",
+   "guid": "830B751A70973D59",
+   "resurs": "{830B751A70973D59}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "bredd_x": 5.7,
+   "djup_z": 10.2,
+   "hojd": 7.3,
+   "grund_m": 3.2,
+   "centrum_xz": [
+    0.0,
+    -0.8
+   ],
+   "yta_m2": 59,
+   "svenskt_namn": "Sjöbod, grå",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=boathouse",
+    "building=shed nära vatten"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad nära vatten"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "sjobod",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "vatten": "vattensidan är -Z",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01_Vit",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Vit.et",
+   "guid": "49F3C7564C3634A6",
+   "resurs": "{49F3C7564C3634A6}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Vit.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.87,
+    -3.2,
+    -5.9
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    4.3
+   ],
+   "bredd_x": 5.7,
+   "djup_z": 10.2,
+   "hojd": 7.3,
+   "grund_m": 3.2,
+   "centrum_xz": [
+    0.0,
+    -0.8
+   ],
+   "yta_m2": 59,
+   "svenskt_namn": "Sjöbod, vit",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=boathouse",
+    "building=shed nära vatten"
+   ],
+   "lantmateriet": [
+    "Komplementbyggnad nära vatten"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "sjobod",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "vatten": "vattensidan är -Z",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Bathus_01",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et",
+   "guid": "5CC38D41D61DBAE8",
+   "resurs": "{5CC38D41D61DBAE8}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -4.32,
+    -3.2,
+    -5.395
+   ],
+   "maxs": [
+    4.32,
+    6.379,
+    6.25
+   ],
+   "bredd_x": 8.6,
+   "djup_z": 11.6,
+   "hojd": 6.4,
+   "grund_m": 3.2,
+   "centrum_xz": [
+    0.0,
+    0.43
+   ],
+   "yta_m2": 101,
+   "svenskt_namn": "Båthus, falurött",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=boathouse"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "bathus",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "vatten": "vattensidan är -Z",
+   "hojd_origo": "vattenytan",
+   "anm": "Origo är vattenytan, inte marken. Får bara stå i strandkanten.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Bathus_01_Gra",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Gra.et",
+   "guid": "8A3209B001815528",
+   "resurs": "{8A3209B001815528}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Gra.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -4.32,
+    -3.2,
+    -5.395
+   ],
+   "maxs": [
+    4.32,
+    6.379,
+    6.25
+   ],
+   "bredd_x": 8.6,
+   "djup_z": 11.6,
+   "hojd": 6.4,
+   "grund_m": 3.2,
+   "centrum_xz": [
+    0.0,
+    0.43
+   ],
+   "yta_m2": 101,
+   "svenskt_namn": "Båthus, grått",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=boathouse"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "bathus",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "vatten": "vattensidan är -Z",
+   "hojd_origo": "vattenytan",
+   "anm": "Origo är vattenytan, inte marken. Får bara stå i strandkanten.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Ladugard_01",
+   "prefab": "Prefabs/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.et",
+   "guid": "774F86EF952F39EB",
+   "resurs": "{774F86EF952F39EB}Prefabs/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -14.55,
+    -0.5,
+    -7.25
+   ],
+   "maxs": [
+    13.39,
+    10.683,
+    7.25
+   ],
+   "bredd_x": 27.9,
+   "djup_z": 14.5,
+   "hojd": 10.7,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    -0.58,
+    0.0
+   ],
+   "yta_m2": 405,
+   "svenskt_namn": "Ladugård med brutet tak",
+   "kategori": "Building_Barn",
+   "osm": [
+    "building=barn",
+    "building=cowshed",
+    "building=stable"
+   ],
+   "lantmateriet": [
+    "Ekonomibyggnad"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "fel",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 9 av 9 dörrar går upp. efter rivning: 0 ruindelar, 0 annat. Fel: ingen ruin efter rivning.",
+   "anm": "Logen har portar på båda långsidorna.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Maskinhall_Falu",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Falu.et",
+   "guid": "249B16DA5CD44EE5",
+   "resurs": "{249B16DA5CD44EE5}Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Falu.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Industrial/Houses/Warehouse_01/Warehouse_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -20.463,
+    -3.95,
+    -8.278
+   ],
+   "maxs": [
+    20.794,
+    7.108,
+    10.95
+   ],
+   "bredd_x": 41.3,
+   "djup_z": 19.2,
+   "hojd": 7.1,
+   "grund_m": 3.95,
+   "centrum_xz": [
+    0.17,
+    1.34
+   ],
+   "yta_m2": 793,
+   "svenskt_namn": "Maskinhall, faluröd",
+   "kategori": "Building_Barn",
+   "osm": [
+    "building=farm_auxiliary (stor)",
+    "building=barn (stor)"
+   ],
+   "lantmateriet": [
+    "Ekonomibyggnad"
+   ],
+   "framsida_grader": 0,
+   "golv_m": -0.13,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": null,
+   "variantgrupp": "maskinhall",
+   "status": "fel",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 4 av 4 dörrar går upp. 2 av 3 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Fel: gång korbana: stopp efter 6% mot SO_Maskinhall_Falu.et.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Maskinhall_Ljusgra",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Ljusgra.et",
+   "guid": "9A5B6402C5BE54E6",
+   "resurs": "{9A5B6402C5BE54E6}Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Ljusgra.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Industrial/Houses/Warehouse_01/Warehouse_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -20.463,
+    -3.95,
+    -8.278
+   ],
+   "maxs": [
+    20.794,
+    7.108,
+    10.95
+   ],
+   "bredd_x": 41.3,
+   "djup_z": 19.2,
+   "hojd": 7.1,
+   "grund_m": 3.95,
+   "centrum_xz": [
+    0.17,
+    1.34
+   ],
+   "yta_m2": 793,
+   "svenskt_namn": "Maskinhall, ljusgrå",
+   "kategori": "Building_Industrial",
+   "osm": [
+    "building=warehouse",
+    "building=industrial",
+    "building=farm_auxiliary (stor)"
+   ],
+   "lantmateriet": [
+    "Industri",
+    "Ekonomibyggnad"
+   ],
+   "framsida_grader": 0,
+   "golv_m": -0.13,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": null,
+   "variantgrupp": "maskinhall",
+   "status": "fel",
+   "bevis": "Färgvarianten SO_Maskinhall_Falu provades: Skriptat speltest 2026-12-22 10:17: 4 av 4 dörrar går upp. 2 av 3 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Fel: gång korbana: stopp efter 6% mot SO_Maskinhall_Falu.et.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fabrik",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et",
+   "guid": "9E523441E4539C22",
+   "resurs": "{9E523441E4539C22}Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/Industrial/Houses/FactoryHall_E_01/FactoryHall_E_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -20.001,
+    -3.9,
+    -7.834
+   ],
+   "maxs": [
+    19.309,
+    19.634,
+    18.33
+   ],
+   "bredd_x": 39.3,
+   "djup_z": 26.2,
+   "hojd": 19.6,
+   "grund_m": 3.9,
+   "centrum_xz": [
+    -0.35,
+    5.25
+   ],
+   "yta_m2": 1029,
+   "svenskt_namn": "Fabrik",
+   "kategori": "Building_Industrial",
+   "osm": [
+    "building=industrial",
+    "building=manufacture",
+    "building=factory"
+   ],
+   "lantmateriet": [
+    "Industri"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.1,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Kyrka_Landsort",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et",
+   "guid": "CB21B3CCDE70A55C",
+   "resurs": "{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Church/ChurchSmall_E_01/ChurchSmall_E_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -7.723,
+    -1.94,
+    -12.767
+   ],
+   "maxs": [
+    7.728,
+    23.96,
+    9.496
+   ],
+   "bredd_x": 15.5,
+   "djup_z": 22.3,
+   "hojd": 24.0,
+   "grund_m": 1.94,
+   "centrum_xz": [
+    0.0,
+    -1.64
+   ],
+   "yta_m2": 344,
+   "svenskt_namn": "Kyrka (Landsort)",
+   "kategori": "Building_Church",
+   "osm": [
+    "building=church",
+    "building=chapel"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Samfund"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.19,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.",
+   "torn": 0,
+   "saknas": []
+  },
+  {
+   "namn": "SO_Skola_Tegel",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et",
+   "guid": "562A77BEFF50A5F9",
+   "resurs": "{562A77BEFF50A5F9}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Military/Houses/Barracks_E_03/Barracks_E_03.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -26.697,
+    -6.017,
+    -7.724
+   ],
+   "maxs": [
+    26.961,
+    19.773,
+    9.935
+   ],
+   "bredd_x": 53.7,
+   "djup_z": 17.7,
+   "hojd": 19.8,
+   "grund_m": 6.02,
+   "centrum_xz": [
+    0.13,
+    1.11
+   ],
+   "yta_m2": 948,
+   "svenskt_namn": "Skola, tegel",
+   "kategori": "Building_School",
+   "osm": [
+    "building=school",
+    "building=kindergarten"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Skola"
+   ],
+   "framsida_grader": 0,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Lanthandel_01",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et",
+   "guid": "1987DCCD622E0AC2",
+   "resurs": "{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Nordic/Lanthandel/SO_Lanthandel_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -11.6,
+    -1.0,
+    -10.6
+   ],
+   "maxs": [
+    11.6,
+    6.067,
+    8.8
+   ],
+   "bredd_x": 23.2,
+   "djup_z": 19.4,
+   "hojd": 6.1,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    0.0,
+    -0.9
+   ],
+   "yta_m2": 450,
+   "svenskt_namn": "Livsmedelsbutik CIPCA",
+   "kategori": "Building_Commercial",
+   "osm": [
+    "building=supermarket",
+    "shop=supermarket",
+    "shop=convenience"
+   ],
+   "lantmateriet": [
+    "Verksamhet"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Bensinstation_Butik",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et",
+   "guid": "DF53ECD63C6C54A6",
+   "resurs": "{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Butik.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -7.9,
+    -0.5,
+    -7.3
+   ],
+   "maxs": [
+    8.22,
+    4.73,
+    7.0
+   ],
+   "bredd_x": 16.1,
+   "djup_z": 14.3,
+   "hojd": 4.7,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.16,
+    -0.15
+   ],
+   "yta_m2": 231,
+   "svenskt_namn": "Bensinstation MACKAPÄR, butik",
+   "kategori": "Building_Commercial",
+   "osm": [
+    "amenity=fuel (byggnaden)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "fel",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 7 av 7 dörrar går upp. 15 av 16 gångvägar fria. efter rivning: 1 ruindelar, 0 annat. Fel: gång lager: stopp efter 16% mot Door_Village_E_A_RIGHT_INT_ST_B.et.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Bensinstation_Skarmtak",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et",
+   "guid": "D2C2903BE8533077",
+   "resurs": "{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Skarmtak.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -8.02,
+    -0.5,
+    -4.52
+   ],
+   "maxs": [
+    8.02,
+    5.6,
+    4.52
+   ],
+   "bredd_x": 16.0,
+   "djup_z": 9.0,
+   "hojd": 5.6,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 145,
+   "svenskt_namn": "Bensinstation, skärmtak",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fuel + building=roof"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Bensinstation_Prisskylt",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et",
+   "guid": "3563739CB818DE80",
+   "resurs": "{3563739CB818DE80}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Prisskylt.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.25,
+    -0.5,
+    -0.45
+   ],
+   "maxs": [
+    1.25,
+    6.06,
+    0.45
+   ],
+   "bredd_x": 2.5,
+   "djup_z": 0.9,
+   "hojd": 6.1,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Bensinstation, prisskylt",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fuel (vid vägen)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": [
+    "framsida"
+   ]
+  },
+  {
+   "namn": "SO_Bensinpump_01",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et",
+   "guid": "AC677FDA8A9378C4",
+   "resurs": "{AC677FDA8A9378C4}Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.66,
+    0.0,
+    -0.29
+   ],
+   "maxs": [
+    0.66,
+    2.12,
+    0.29
+   ],
+   "bredd_x": 1.3,
+   "djup_z": 0.6,
+   "hojd": 2.1,
+   "grund_m": 0,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Bensinpump",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fuel (under skärmtaket)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": [
+    "framsida"
+   ]
+  },
+  {
+   "namn": "SO_Bensinstation_Mackapar",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Mackapar.et",
+   "guid": "43B183B7A4F5C96C",
+   "resurs": "{43B183B7A4F5C96C}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Mackapar.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Plan.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -14.1,
+    -0.5,
+    -22.1
+   ],
+   "maxs": [
+    14.1,
+    1.55,
+    9.6
+   ],
+   "bredd_x": 28.2,
+   "djup_z": 31.7,
+   "hojd": 1.6,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    -6.25
+   ],
+   "yta_m2": 894,
+   "svenskt_namn": "Bensinstation MACKAPÄR, hela macken",
+   "kategori": "landmark",
+   "osm": [
+    "amenity=fuel (punkt eller yta)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "anm": "Enklast för kartan: en prefab för hela macken.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Station_01",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et",
+   "guid": "49B10C32EF765876",
+   "resurs": "{49B10C32EF765876}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Station/SO_Station_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -20.0,
+    -0.8,
+    -7.08
+   ],
+   "maxs": [
+    20.0,
+    11.052,
+    9.5
+   ],
+   "bredd_x": 40.0,
+   "djup_z": 16.6,
+   "hojd": 11.1,
+   "grund_m": 0.8,
+   "centrum_xz": [
+    0.0,
+    1.21
+   ],
+   "yta_m2": 663,
+   "svenskt_namn": "Järnvägsstation, ljus",
+   "kategori": "Building_Civic",
+   "osm": [
+    "building=train_station",
+    "railway=station"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Järnvägsstation"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "station",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "anm": "Gatan ligger mot -Z och spåret mot +Z, så huset ska vridas efter spåret.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Station_01_Rod",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01_Rod.et",
+   "guid": "F3F8D8EBC0E694D8",
+   "resurs": "{F3F8D8EBC0E694D8}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01_Rod.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Station/SO_Station_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -20.0,
+    -0.8,
+    -7.08
+   ],
+   "maxs": [
+    20.0,
+    11.052,
+    9.5
+   ],
+   "bredd_x": 40.0,
+   "djup_z": 16.6,
+   "hojd": 11.1,
+   "grund_m": 0.8,
+   "centrum_xz": [
+    0.0,
+    1.21
+   ],
+   "yta_m2": 663,
+   "svenskt_namn": "Järnvägsstation, röd",
+   "kategori": "Building_Civic",
+   "osm": [
+    "building=train_station",
+    "railway=station"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Järnvägsstation"
+   ],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": "station",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "anm": "Gatan ligger mot -Z och spåret mot +Z, så huset ska vridas efter spåret.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Perrong_20m",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_20m.et",
+   "guid": "DC964751664A4830",
+   "resurs": "{DC964751664A4830}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_20m.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Station/SO_Perrong_20m.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -10.0,
+    -0.8,
+    -4.0
+   ],
+   "maxs": [
+    10.0,
+    3.1,
+    0.0
+   ],
+   "bredd_x": 20.0,
+   "djup_z": 4.0,
+   "hojd": 3.1,
+   "grund_m": 0.8,
+   "centrum_xz": [
+    0.0,
+    -2.0
+   ],
+   "yta_m2": 80,
+   "svenskt_namn": "Perrong, 20 m",
+   "kategori": "objekt",
+   "osm": [
+    "railway=platform"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Perrong_Ramp",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_Ramp.et",
+   "guid": "3074D2DB47573896",
+   "resurs": "{3074D2DB47573896}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_Ramp.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Station/SO_Perrong_Ramp.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    0.0,
+    -0.8,
+    -4.0
+   ],
+   "maxs": [
+    5.0,
+    0.53,
+    -0.08
+   ],
+   "bredd_x": 5.0,
+   "djup_z": 3.9,
+   "hojd": 0.5,
+   "grund_m": 0.8,
+   "centrum_xz": [
+    2.5,
+    -2.04
+   ],
+   "yta_m2": 20,
+   "svenskt_namn": "Perrongramp",
+   "kategori": "objekt",
+   "osm": [
+    "railway=platform (ändarna)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Spar_20m",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.et",
+   "guid": "3AC389F3CE4EBEAA",
+   "resurs": "{3AC389F3CE4EBEAA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -10.0,
+    -0.5,
+    -1.85
+   ],
+   "maxs": [
+    10.0,
+    0.262,
+    1.85
+   ],
+   "bredd_x": 20.0,
+   "djup_z": 3.7,
+   "hojd": 0.3,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 74,
+   "svenskt_namn": "Järnvägsspår, 20 m",
+   "kategori": "objekt",
+   "osm": [
+    "railway=rail"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": [
+    "framsida"
+   ]
+  },
+  {
+   "namn": "SO_Stoppbock",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.et",
+   "guid": "F21881531F77C206",
+   "resurs": "{F21881531F77C206}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.375,
+    0.05,
+    -1.3
+   ],
+   "maxs": [
+    1.6,
+    1.25,
+    1.3
+   ],
+   "bredd_x": 2.0,
+   "djup_z": 2.6,
+   "hojd": 1.2,
+   "grund_m": 0,
+   "centrum_xz": [
+    0.61,
+    0.0
+   ],
+   "yta_m2": 5,
+   "svenskt_namn": "Stoppbock",
+   "kategori": "objekt",
+   "osm": [
+    "railway=buffer_stop"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": [
+    "framsida"
+   ]
+  },
+  {
+   "namn": "SO_Vattentorn_Svamp",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Vattentorn, svampformat",
+   "kategori": "landmark",
+   "osm": [
+    "man_made=water_tower"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "saknas": [
+    "GUID",
+    "mått",
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Vattentorn_Tegel",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Vattentorn, tegel",
+   "kategori": "landmark",
+   "osm": [
+    "man_made=water_tower"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "saknas": [
+    "GUID",
+    "mått",
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Korvkiosk_01",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_01.et",
+   "guid": "CDE788908E08EECF",
+   "resurs": "{CDE788908E08EECF}Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Korvkiosk.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.443,
+    -0.5,
+    -2.7
+   ],
+   "maxs": [
+    3.55,
+    3.889,
+    1.543
+   ],
+   "bredd_x": 6.0,
+   "djup_z": 4.2,
+   "hojd": 3.9,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.55,
+    -0.58
+   ],
+   "yta_m2": 25,
+   "svenskt_namn": "Korvkiosk",
+   "kategori": "Building_Kiosk",
+   "osm": [
+    "amenity=fast_food (fristående punkt)",
+    "building=kiosk",
+    "shop=kiosk"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": [
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Telefonkiosk_01",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_01.et",
+   "guid": "E34E1E3EF2549805",
+   "resurs": "{E34E1E3EF2549805}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Telefonkiosk.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.655,
+    -0.5,
+    -0.655
+   ],
+   "maxs": [
+    0.655,
+    2.5,
+    0.655
+   ],
+   "bredd_x": 1.3,
+   "djup_z": 1.3,
+   "hojd": 2.5,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Telefonkiosk",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=telephone",
+    "emergency=phone"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Anslagstavla_01",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_01.et",
+   "guid": "9185EFEBB5729543",
+   "resurs": "{9185EFEBB5729543}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_01.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.253,
+    -0.7,
+    -0.435
+   ],
+   "maxs": [
+    1.253,
+    2.33,
+    0.435
+   ],
+   "bredd_x": 2.5,
+   "djup_z": 0.9,
+   "hojd": 2.3,
+   "grund_m": 0.7,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Anslagstavla, tom",
+   "kategori": "objekt",
+   "osm": [
+    "information=board"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Anslagstavla_Landsbygd_01",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Landsbygd_01.et",
+   "guid": "5AA6FD51185E23A2",
+   "resurs": "{5AA6FD51185E23A2}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Landsbygd_01.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla_Land.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.98,
+    -0.7,
+    -0.47
+   ],
+   "maxs": [
+    1.98,
+    2.151,
+    0.47
+   ],
+   "bredd_x": 4.0,
+   "djup_z": 0.9,
+   "hojd": 2.2,
+   "grund_m": 0.7,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Anslagstavla, landsbygd",
+   "kategori": "objekt",
+   "osm": [
+    "information=board (utanför tätort)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Anslagstavla_Tatort_01",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01.et",
+   "guid": "DC693014BD68C080",
+   "resurs": "{DC693014BD68C080}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.499,
+    -0.6,
+    -0.152
+   ],
+   "maxs": [
+    1.187,
+    2.57,
+    0.152
+   ],
+   "bredd_x": 2.7,
+   "djup_z": 0.3,
+   "hojd": 2.6,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    -0.16,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Anslagstavla, tätort",
+   "kategori": "objekt",
+   "osm": [
+    "information=board (i tätort)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Anslagstavla_Tatort_01_Sliten",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01_Sliten.et",
+   "guid": "B82C6B7E1CBBB6BC",
+   "resurs": "{B82C6B7E1CBBB6BC}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01_Sliten.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla_Sliten.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.499,
+    -0.6,
+    -0.152
+   ],
+   "maxs": [
+    1.187,
+    2.57,
+    0.152
+   ],
+   "bredd_x": 2.7,
+   "djup_z": 0.3,
+   "hojd": 2.6,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    -0.16,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Anslagstavla, tätort, sliten",
+   "kategori": "objekt",
+   "osm": [
+    "information=board (i tätort)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Busskur_Glas_01",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Busskur, glas",
+   "kategori": "objekt",
+   "osm": [
+    "highway=bus_stop + shelter=yes (i tätort)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "krav": "Plan mark under hela ytan.",
+   "anm": "Framsidan mot vägen, som generatorns busskurar i dag.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Busskur_Tra_01",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Busskur, trä",
+   "kategori": "objekt",
+   "osm": [
+    "highway=bus_stop + shelter=yes (på landet)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "krav": "Plan mark under hela ytan.",
+   "anm": "Framsidan mot vägen, som generatorns busskurar i dag.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Hallplats_01",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Hållplats",
+   "kategori": "objekt",
+   "osm": [
+    "highway=bus_stop utan shelter=yes"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "anm": "Framsidan mot vägen.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Flaggstang_Flagga",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Flaggstång, med flagga",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=flagpole",
+    "vid skola, kyrka och bondgård"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "flaggstang",
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Flaggstang_Vimpel",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Flaggstång, med vimpel",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=flagpole",
+    "på villatomter"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "flaggstang",
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Flaggstang_Tom",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Flaggstång, utan flagga",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=flagpole",
+    "på villatomter"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "flaggstang",
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Atervinningsstation_01",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Återvinningsstation",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=recycling + recycling_type=container"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "krav": "Plan mark under hela ytan.",
+   "anm": "Cirka 14 × 3 m. Framsidan mot vägen eller parkeringen.",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Lekplats_01",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Lekplats",
+   "kategori": "objekt",
+   "osm": [
+    "leisure=playground (minst cirka 12 × 9 m)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "krav": "Plan mark under hela ytan.",
+   "anm": "Cirka 12 × 9 m. Mindre lekplatser kan få enstaka redskap (SO_Lek_*).",
+   "saknas": [
+    "GUID",
+    "mått"
+   ]
+  },
+  {
+   "namn": "SO_Dass_01",
+   "prefab": null,
+   "guid": null,
+   "resurs": null,
+   "publik": true,
+   "svenskt_namn": "Dass",
+   "kategori": "Building_Shed",
+   "osm": [
+    "building=toilets (på landet)",
+    "amenity=toilets (på landet)",
+    "vid fritidshus och sjöbodar"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 180,
+   "golv_m": null,
+   "golv_kalla": null,
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "planerad",
+   "bevis": "Byggs i en annan tråd, inte importerad än.",
+   "saknas": [
+    "GUID",
+    "mått",
+    "golvhöjd"
+   ]
+  },
+  {
+   "namn": "SO_Brevlada_01_Svart",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et",
+   "guid": "860A2E2DCCD9CEC2",
+   "resurs": "{860A2E2DCCD9CEC2}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Brevlada.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "bredd_x": 0.5,
+   "djup_z": 0.4,
+   "hojd": 1.3,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.06,
+    0.05
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Brevlåda, svart",
+   "kategori": "objekt",
+   "osm": [
+    "vid infarten till villor"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "brevlada",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Brevlada_01_Gron",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Gron.et",
+   "guid": "F7D42B755946EC88",
+   "resurs": "{F7D42B755946EC88}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Gron.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Brevlada.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "bredd_x": 0.5,
+   "djup_z": 0.4,
+   "hojd": 1.3,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.06,
+    0.05
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Brevlåda, grön",
+   "kategori": "objekt",
+   "osm": [
+    "vid infarten till villor"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "brevlada",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Brevlada_01_Vit",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Vit.et",
+   "guid": "6E914252B2E80ADF",
+   "resurs": "{6E914252B2E80ADF}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Vit.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Brevlada.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "bredd_x": 0.5,
+   "djup_z": 0.4,
+   "hojd": 1.3,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.06,
+    0.05
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Brevlåda, vit",
+   "kategori": "objekt",
+   "osm": [
+    "vid infarten till villor"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "brevlada",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Brevlada_01_Rod",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Rod.et",
+   "guid": "41F7562CB076BBA1",
+   "resurs": "{41F7562CB076BBA1}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Rod.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Brevlada.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.197,
+    -0.6,
+    -0.135
+   ],
+   "maxs": [
+    0.31,
+    1.294,
+    0.234
+   ],
+   "bredd_x": 0.5,
+   "djup_z": 0.4,
+   "hojd": 1.3,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.06,
+    0.05
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Brevlåda, röd",
+   "kategori": "objekt",
+   "osm": [
+    "vid infarten till villor"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "brevlada",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Brevlada_Rad3",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad3.et",
+   "guid": "71B0E525C2870FF6",
+   "resurs": "{71B0E525C2870FF6}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad3.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Brevlada_Rad3.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.675,
+    -0.6,
+    -0.145
+   ],
+   "maxs": [
+    0.675,
+    1.294,
+    0.234
+   ],
+   "bredd_x": 1.4,
+   "djup_z": 0.4,
+   "hojd": 1.3,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.0,
+    0.04
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Brevlådor, rad med 3",
+   "kategori": "objekt",
+   "osm": [
+    "där en mindre väg möter en större"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Brevlada_Rad6",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.et",
+   "guid": "92CE8548C53422CF",
+   "resurs": "{92CE8548C53422CF}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.485,
+    -0.6,
+    -0.375
+   ],
+   "maxs": [
+    1.485,
+    1.908,
+    0.435
+   ],
+   "bredd_x": 3.0,
+   "djup_z": 0.8,
+   "hojd": 1.9,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    0.0,
+    0.03
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Brevlådor, rad med 6",
+   "kategori": "objekt",
+   "osm": [
+    "där en mindre väg möter en större"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Postlada_Gul",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Gul.et",
+   "guid": "15B93D459011D0D5",
+   "resurs": "{15B93D459011D0D5}Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Gul.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Postlada_Gul.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.252,
+    -0.5,
+    -0.185
+   ],
+   "maxs": [
+    0.252,
+    1.447,
+    0.215
+   ],
+   "bredd_x": 0.5,
+   "djup_z": 0.4,
+   "hojd": 1.4,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.01
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Postlåda, gul",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=post_box"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Postlada_Bla",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Bla.et",
+   "guid": "52CC290E9741D2B8",
+   "resurs": "{52CC290E9741D2B8}Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Bla.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Postlada_Bla.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.252,
+    -0.5,
+    -0.185
+   ],
+   "maxs": [
+    0.252,
+    1.447,
+    0.215
+   ],
+   "bredd_x": 0.5,
+   "djup_z": 0.4,
+   "hojd": 1.4,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    0.0,
+    0.01
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Postlåda, blå",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=post_box (tillsammans med den gula)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Mjolkpall_01",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01.et",
+   "guid": "4E4369A6DB600D20",
+   "resurs": "{4E4369A6DB600D20}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Mjolkpall.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "bredd_x": 2.9,
+   "djup_z": 1.3,
+   "hojd": 1.5,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    -0.5,
+    -0.05
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Mjölkpall",
+   "kategori": "objekt",
+   "osm": [
+    "vid vägen utanför building=farm"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "mjolkpall",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Mjolkpall_01_Kannor",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Kannor.et",
+   "guid": "8010884D79B82536",
+   "resurs": "{8010884D79B82536}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Kannor.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Mjolkpall.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "bredd_x": 2.9,
+   "djup_z": 1.3,
+   "hojd": 1.5,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    -0.5,
+    -0.05
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Mjölkpall med kannor",
+   "kategori": "objekt",
+   "osm": [
+    "vid vägen utanför building=farm"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "mjolkpall",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Mjolkpall_01_Rod",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod.et",
+   "guid": "4AFA20652A5040DE",
+   "resurs": "{4AFA20652A5040DE}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Mjolkpall.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "bredd_x": 2.9,
+   "djup_z": 1.3,
+   "hojd": 1.5,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    -0.5,
+    -0.05
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Mjölkpall, röd",
+   "kategori": "objekt",
+   "osm": [
+    "vid vägen utanför building=farm"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "mjolkpall",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Mjolkpall_01_Rod_Kannor",
+   "prefab": "Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod_Kannor.et",
+   "guid": "DC0592523F7E5288",
+   "resurs": "{DC0592523F7E5288}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod_Kannor.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Props/Nordic/Smaobjekt/SO_Mjolkpall.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.95,
+    -0.5,
+    -0.68
+   ],
+   "maxs": [
+    0.95,
+    1.46,
+    0.575
+   ],
+   "bredd_x": 2.9,
+   "djup_z": 1.3,
+   "hojd": 1.5,
+   "grund_m": 0.5,
+   "centrum_xz": [
+    -0.5,
+    -0.05
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Mjölkpall, röd med kannor",
+   "kategori": "objekt",
+   "osm": [
+    "vid vägen utanför building=farm"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "mjolkpall",
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Eka_01",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.et",
+   "guid": "CC76508EEBB48F83",
+   "resurs": "{CC76508EEBB48F83}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.83,
+    -0.45,
+    -2.66
+   ],
+   "maxs": [
+    0.83,
+    0.9,
+    2.329
+   ],
+   "bredd_x": 1.7,
+   "djup_z": 5.0,
+   "hojd": 0.9,
+   "grund_m": 0.45,
+   "centrum_xz": [
+    0.0,
+    -0.17
+   ],
+   "yta_m2": 8,
+   "svenskt_namn": "Eka",
+   "kategori": "objekt",
+   "osm": [
+    "leisure=marina",
+    "man_made=pier"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "otestad",
+   "bevis": "Finns i modden. Inte provad i spelet än.",
+   "hojd_origo": "vattenytan",
+   "anm": "Origo är vattenytan.",
+   "saknas": [
+    "framsida"
+   ]
+  }
+ ],
+ "saknar_uppgifter": [],
+ "delar": [
+  {
+   "namn": "SO_Kyrkkonst_Altartavla",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Altartavla.et",
+   "guid": "F01F4C2EE9B6EBB6",
+   "resurs": "{F01F4C2EE9B6EBB6}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Altartavla.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Bonad_Barnen",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Barnen.et",
+   "guid": "616E0E8A123F21DD",
+   "resurs": "{616E0E8A123F21DD}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Barnen.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Bonad_Frid",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Frid.et",
+   "guid": "D26D5737C87ADED3",
+   "resurs": "{D26D5737C87ADED3}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Frid.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Bonad_GudKarlek",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_GudKarlek.et",
+   "guid": "7824D56ACC70BBA8",
+   "resurs": "{7824D56ACC70BBA8}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_GudKarlek.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Bonad_Herde",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Herde.et",
+   "guid": "125B037DF225CACB",
+   "resurs": "{125B037DF225CACB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Herde.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Bonad_Kommen",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Kommen.et",
+   "guid": "60F64DBA6103E8F2",
+   "resurs": "{60F64DBA6103E8F2}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Kommen.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Bonad_Valkommen",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Valkommen.et",
+   "guid": "E2B3640DEE74B0CB",
+   "resurs": "{E2B3640DEE74B0CB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Valkommen.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Kyrkkonst_Psalmtavla",
+   "prefab": "Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Psalmtavla.et",
+   "guid": "94809EF8D1EE96C4",
+   "resurs": "{94809EF8D1EE96C4}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Psalmtavla.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Allemansratten",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et",
+   "guid": "48552F3E0FAA47B0",
+   "resurs": "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Arvikafestivalen2004",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Arvikafestivalen2004.et",
+   "guid": "D820B133CD2D8382",
+   "resurs": "{D820B133CD2D8382}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Arvikafestivalen2004.et",
+   "publik": false,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Dansband",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et",
+   "guid": "C423C01FEAD064E1",
+   "resurs": "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Fika",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et",
+   "guid": "A291A8E2CAC0A9CA",
+   "resurs": "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Kraftskiva",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et",
+   "guid": "3691392D38380317",
+   "resurs": "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Loppis",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et",
+   "guid": "A3068EB90BB244A5",
+   "resurs": "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Midsommar",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et",
+   "guid": "D9A091E4539AAA16",
+   "resurs": "{D9A091E4539AAA16}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Nationaldag",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et",
+   "guid": "B7E85F66BE9FFFFF",
+   "resurs": "{B7E85F66BE9FFFFF}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Norrland",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et",
+   "guid": "CBD910D99D0A1D47",
+   "resurs": "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Socialmoderaterna",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et",
+   "guid": "698EDD5C2791CE61",
+   "resurs": "{698EDD5C2791CE61}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Algen",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et",
+   "guid": "B42EF5F580369A48",
+   "resurs": "{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Bjorkar",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et",
+   "guid": "793E17DD3E088D4C",
+   "resurs": "{793E17DD3E088D4C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Blabar",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et",
+   "guid": "204EF8425FBA631F",
+   "resurs": "{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Dalarna",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et",
+   "guid": "8B114F7B408EB824",
+   "resurs": "{8B114F7B408EB824}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Eka",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et",
+   "guid": "A74C3BC44FCBEA41",
+   "resurs": "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Fjall",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et",
+   "guid": "DF25846330C3DA89",
+   "resurs": "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Fyren",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et",
+   "guid": "3F0578B3DFFD625D",
+   "resurs": "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_GodJul",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et",
+   "guid": "78CC6919C81179C1",
+   "resurs": "{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Lucia",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et",
+   "guid": "18FFD0953C91786C",
+   "resurs": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Midsommar",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Midsommar.et",
+   "guid": "D9326F2F56DA0C86",
+   "resurs": "{D9326F2F56DA0C86}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Midsommar.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Norrsken",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et",
+   "guid": "4E12799E2002CA56",
+   "resurs": "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Skargarden",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et",
+   "guid": "17BD4B5BE00589D6",
+   "resurs": "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Foto_Sommarstugan",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et",
+   "guid": "02A9E18BD04CAE6F",
+   "resurs": "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Matta_BlaVit",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Matta_BlaVit.et",
+   "guid": "01A1D3F2E32FD0C0",
+   "resurs": "{01A1D3F2E32FD0C0}Prefabs/Props/Decorations/Rekvisita/SO_Matta_BlaVit.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Matta_RodGra",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Matta_RodGra.et",
+   "guid": "628F12C872C483B6",
+   "resurs": "{628F12C872C483B6}Prefabs/Props/Decorations/Rekvisita/SO_Matta_RodGra.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AffischArvikafestivalen2004",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischArvikafestivalen2004.et",
+   "guid": "B16D21541A02695F",
+   "resurs": "{B16D21541A02695F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischArvikafestivalen2004.et",
+   "publik": false,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AffischDansband",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et",
+   "guid": "B49199D9ABDAC311",
+   "resurs": "{B49199D9ABDAC311}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AffischMidsommar",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et",
+   "guid": "7D60451951115596",
+   "resurs": "{7D60451951115596}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AffischNationaldag",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNationaldag.et",
+   "guid": "36316BDF08005AC4",
+   "resurs": "{36316BDF08005AC4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNationaldag.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AffischNorrland",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNorrland.et",
+   "guid": "B71FED526CFEAC77",
+   "resurs": "{B71FED526CFEAC77}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNorrland.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AffischSocialmoderaterna",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et",
+   "guid": "52DCC00575E3C89D",
+   "resurs": "{52DCC00575E3C89D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_AlgarVinter",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et",
+   "guid": "80FE28EFFA96388A",
+   "resurs": "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_BonadBortaBra",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et",
+   "guid": "262A871850CA6D4F",
+   "resurs": "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_BonadHallTruten",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et",
+   "guid": "6F403B85F8A6FC64",
+   "resurs": "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_BonadHallTrutenNabb",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTrutenNabb.et",
+   "guid": "C9BCAD0F8D191D00",
+   "resurs": "{C9BCAD0F8D191D00}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTrutenNabb.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_BonadHjarterum",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et",
+   "guid": "F7122C22A679864C",
+   "resurs": "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_BonadVantar",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadVantar.et",
+   "guid": "AC3E1D857BD0B48A",
+   "resurs": "{AC3E1D857BD0B48A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadVantar.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_Molnet",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et",
+   "guid": "5AEF666CBBD3B8AF",
+   "resurs": "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_Stadshuset",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et",
+   "guid": "31D947049533EFA8",
+   "resurs": "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Big_Tuvstarr",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Tuvstarr.et",
+   "guid": "C8172128D90EC282",
+   "resurs": "{C8172128D90EC282}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Tuvstarr.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_AffischAllemansratten",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et",
+   "guid": "130E5378948183F4",
+   "resurs": "{130E5378948183F4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_AffischFika",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et",
+   "guid": "0A9131CE6BBF6C22",
+   "resurs": "{0A9131CE6BBF6C22}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_AffischKraftskiva",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et",
+   "guid": "CF7E2C7563E287DA",
+   "resurs": "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_AffischLoppis",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et",
+   "guid": "EB84371FDFD58A14",
+   "resurs": "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_AlgSkogsbryn",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et",
+   "guid": "258BA68B972525AA",
+   "resurs": "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_BonadEgenHard",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et",
+   "guid": "EC1D93D4CE5EABAF",
+   "resurs": "{EC1D93D4CE5EABAF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_BonadMorgonstund",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et",
+   "guid": "632F2134B59CDABB",
+   "resurs": "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_BonadSvenskTiger",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et",
+   "guid": "533F90788440942D",
+   "resurs": "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_Dalahast",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et",
+   "guid": "69ED7FB1AC845280",
+   "resurs": "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_Midsommardans",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et",
+   "guid": "0D55C9EDC65DBCA7",
+   "resurs": "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Tavla_Small_RottHus",
+   "prefab": "Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_RottHus.et",
+   "guid": "57FD22F9E6B08F98",
+   "resurs": "{57FD22F9E6B08F98}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_RottHus.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Grep_01",
+   "prefab": "Prefabs/Props/Nordic/Redskap/SO_Grep_01.et",
+   "guid": "776B5B80F8C2AF48",
+   "resurs": "{776B5B80F8C2AF48}Prefabs/Props/Nordic/Redskap/SO_Grep_01.et",
+   "publik": true,
+   "typ": "redskap, står inne i ladan och bodarna"
+  },
+  {
+   "namn": "SO_Hotjuga_01",
+   "prefab": "Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et",
+   "guid": "628D80D56B48249F",
+   "resurs": "{628D80D56B48249F}Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et",
+   "publik": true,
+   "typ": "redskap, står inne i ladan och bodarna"
+  },
+  {
+   "namn": "SO_Skyffel_01",
+   "prefab": "Prefabs/Props/Nordic/Redskap/SO_Skyffel_01.et",
+   "guid": "5B6BA55BB05CA15E",
+   "resurs": "{5B6BA55BB05CA15E}Prefabs/Props/Nordic/Redskap/SO_Skyffel_01.et",
+   "publik": true,
+   "typ": "redskap, står inne i ladan och bodarna"
+  },
+  {
+   "namn": "SO_Spade_01",
+   "prefab": "Prefabs/Props/Nordic/Redskap/SO_Spade_01.et",
+   "guid": "3573526D3B2E394F",
+   "resurs": "{3573526D3B2E394F}Prefabs/Props/Nordic/Redskap/SO_Spade_01.et",
+   "publik": true,
+   "typ": "redskap, står inne i ladan och bodarna"
+  },
+  {
+   "namn": "SO_Ladugard_01_Ruin",
+   "prefab": "Prefabs/Structures/Agriculture/Nordic/Ladugard/Dst/SO_Ladugard_01_Ruin.et",
+   "guid": "6D468FF5E83037A0",
+   "resurs": "{6D468FF5E83037A0}Prefabs/Structures/Agriculture/Nordic/Ladugard/Dst/SO_Ladugard_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Ladugard_01_furniture",
+   "prefab": "Prefabs/Structures/Agriculture/Nordic/Ladugard/Furniture/SO_Ladugard_01_furniture.et",
+   "guid": "6C7D2AC9C0E8ECDF",
+   "resurs": "{6C7D2AC9C0E8ECDF}Prefabs/Structures/Agriculture/Nordic/Ladugard/Furniture/SO_Ladugard_01_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Kakelugn_Rak_Blommig",
+   "prefab": "Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rak_Blommig.et",
+   "guid": "C9CDFC5960D1A908",
+   "resurs": "{C9CDFC5960D1A908}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rak_Blommig.et",
+   "publik": true,
+   "typ": "byggdel eller fast inredning (till exempel kakelugn), ingår i huset"
+  },
+  {
+   "namn": "SO_Kakelugn_Rak_Vit",
+   "prefab": "Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rak_Vit.et",
+   "guid": "307C3DEF1C8FCAEC",
+   "resurs": "{307C3DEF1C8FCAEC}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rak_Vit.et",
+   "publik": true,
+   "typ": "byggdel eller fast inredning (till exempel kakelugn), ingår i huset"
+  },
+  {
+   "namn": "SO_Kakelugn_Rund_Gron",
+   "prefab": "Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Gron.et",
+   "guid": "86F4DA179885DA2D",
+   "resurs": "{86F4DA179885DA2D}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Gron.et",
+   "publik": true,
+   "typ": "byggdel eller fast inredning (till exempel kakelugn), ingår i huset"
+  },
+  {
+   "namn": "SO_Kakelugn_Rund_Vit",
+   "prefab": "Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Vit.et",
+   "guid": "7629C335FF4D8CDE",
+   "resurs": "{7629C335FF4D8CDE}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Vit.et",
+   "publik": true,
+   "typ": "byggdel eller fast inredning (till exempel kakelugn), ingår i huset"
+  },
+  {
+   "namn": "SO_Skola_AnslagA",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagA.et",
+   "guid": "818DEB45A465F18B",
+   "resurs": "{818DEB45A465F18B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagA.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_AnslagB",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagB.et",
+   "guid": "2AE4E7E7D5968F5D",
+   "resurs": "{2AE4E7E7D5968F5D}Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagB.et",
+   "publik": true,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_AnslagC",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagC.et",
+   "guid": "51D6554C96187956",
+   "resurs": "{51D6554C96187956}Prefabs/Structures/BuildingParts/Skola/SO_Skola_AnslagC.et",
+   "publik": true,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Anton",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Anton.et",
+   "guid": "7AA865B464196CE4",
+   "resurs": "{7AA865B464196CE4}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Anton.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Ares",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Ares.et",
+   "guid": "BE5A9328396F9C9A",
+   "resurs": "{BE5A9328396F9C9A}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Ares.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Basun",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Basun.et",
+   "guid": "89FB0F092E20567D",
+   "resurs": "{89FB0F092E20567D}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Basun.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Hjarta",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Hjarta.et",
+   "guid": "FE04D79F2112D153",
+   "resurs": "{FE04D79F2112D153}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Hjarta.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_ImCrimson",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_ImCrimson.et",
+   "guid": "377FA452A41D7AEB",
+   "resurs": "{377FA452A41D7AEB}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_ImCrimson.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Kefflo",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Kefflo.et",
+   "guid": "1EAFD2A603D1866B",
+   "resurs": "{1EAFD2A603D1866B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Kefflo.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Kontrolldon",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Kontrolldon.et",
+   "guid": "90847E2FDB44EA46",
+   "resurs": "{90847E2FDB44EA46}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Kontrolldon.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Lukas",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Lukas.et",
+   "guid": "CCCC84C83EFDCD78",
+   "resurs": "{CCCC84C83EFDCD78}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Lukas.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Manfred",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Manfred.et",
+   "guid": "F612B6850CA6EC49",
+   "resurs": "{F612B6850CA6EC49}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Manfred.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Affe",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Affe.et",
+   "guid": "E5E1C951EF4B6373",
+   "resurs": "{E5E1C951EF4B6373}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Affe.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_AURORAAPPRIL",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_AURORAAPPRIL.et",
+   "guid": "349A39E5C2EF87D6",
+   "resurs": "{349A39E5C2EF87D6}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_AURORAAPPRIL.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Babybacon",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Babybacon.et",
+   "guid": "1DFA18F71848D66B",
+   "resurs": "{1DFA18F71848D66B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Babybacon.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Bazzoka",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Bazzoka.et",
+   "guid": "767714A1A351D460",
+   "resurs": "{767714A1A351D460}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Bazzoka.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Berlin",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Berlin.et",
+   "guid": "0C6F016550152649",
+   "resurs": "{0C6F016550152649}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Berlin.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Biktor",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Biktor.et",
+   "guid": "B3E8AB16123F0933",
+   "resurs": "{B3E8AB16123F0933}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Biktor.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_boTAndreas",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_boTAndreas.et",
+   "guid": "E5BE601747214321",
+   "resurs": "{E5BE601747214321}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_boTAndreas.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Celty",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Celty.et",
+   "guid": "21F087E1E9FA4706",
+   "resurs": "{21F087E1E9FA4706}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Celty.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Chokeaddict",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Chokeaddict.et",
+   "guid": "0AB42FED71C79F0C",
+   "resurs": "{0AB42FED71C79F0C}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Chokeaddict.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_CoffeSWE",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_CoffeSWE.et",
+   "guid": "5BD13D2E284DB5C2",
+   "resurs": "{5BD13D2E284DB5C2}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_CoffeSWE.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Derp",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Derp.et",
+   "guid": "9334AD2D39AA3319",
+   "resurs": "{9334AD2D39AA3319}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Derp.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Drengr",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Drengr.et",
+   "guid": "268844E08840B503",
+   "resurs": "{268844E08840B503}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Drengr.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Ekberg",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Ekberg.et",
+   "guid": "7DF4A737C7AA604F",
+   "resurs": "{7DF4A737C7AA604F}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Ekberg.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Falken",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Falken.et",
+   "guid": "DAFB379E531A52BC",
+   "resurs": "{DAFB379E531A52BC}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Falken.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Fcornet",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Fcornet.et",
+   "guid": "AFCE4997010A02BB",
+   "resurs": "{AFCE4997010A02BB}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Fcornet.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_FlyingHasbulla",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_FlyingHasbulla.et",
+   "guid": "C136BD9227A57EA2",
+   "resurs": "{C136BD9227A57EA2}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_FlyingHasbulla.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_GeneralBeard",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_GeneralBeard.et",
+   "guid": "78A60F2C19FB45C7",
+   "resurs": "{78A60F2C19FB45C7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_GeneralBeard.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Glende",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Glende.et",
+   "guid": "76E6BC3CD0502C50",
+   "resurs": "{76E6BC3CD0502C50}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Glende.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Greger",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Greger.et",
+   "guid": "4EFC2DD0B851F314",
+   "resurs": "{4EFC2DD0B851F314}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Greger.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Gunnar",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Gunnar.et",
+   "guid": "F17B118827515B9D",
+   "resurs": "{F17B118827515B9D}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Gunnar.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_HankTeve",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_HankTeve.et",
+   "guid": "D2570B978832602E",
+   "resurs": "{D2570B978832602E}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_HankTeve.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_HeinrichKnutsson",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_HeinrichKnutsson.et",
+   "guid": "2C9890CEAD22F6E6",
+   "resurs": "{2C9890CEAD22F6E6}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_HeinrichKnutsson.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Hicksj83",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Hicksj83.et",
+   "guid": "4016728504E555B3",
+   "resurs": "{4016728504E555B3}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Hicksj83.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Holappa",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Holappa.et",
+   "guid": "4333FC9BCE5BE5E3",
+   "resurs": "{4333FC9BCE5BE5E3}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Holappa.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Isern",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Isern.et",
+   "guid": "9A540A89C9217687",
+   "resurs": "{9A540A89C9217687}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Isern.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Jarnan",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Jarnan.et",
+   "guid": "9FAD3CE7E582C202",
+   "resurs": "{9FAD3CE7E582C202}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Jarnan.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_KaTana87",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_KaTana87.et",
+   "guid": "00C2B9BA1FEC855B",
+   "resurs": "{00C2B9BA1FEC855B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_KaTana87.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Korkza",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Korkza.et",
+   "guid": "4BFF2B5DACE6BEA6",
+   "resurs": "{4BFF2B5DACE6BEA6}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Korkza.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Kreb",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Kreb.et",
+   "guid": "3A37F475A962E65B",
+   "resurs": "{3A37F475A962E65B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Kreb.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Krille",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Krille.et",
+   "guid": "A68A76D14C2F45F5",
+   "resurs": "{A68A76D14C2F45F5}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Krille.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_KungAlvin",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_KungAlvin.et",
+   "guid": "A047CF77580263FE",
+   "resurs": "{A047CF77580263FE}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_KungAlvin.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Liberator",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Liberator.et",
+   "guid": "AF773EB2309605FA",
+   "resurs": "{AF773EB2309605FA}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Liberator.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Lovet",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Lovet.et",
+   "guid": "77C9B68059516F3C",
+   "resurs": "{77C9B68059516F3C}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Lovet.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_MadJack",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MadJack.et",
+   "guid": "3945ED089FEE5622",
+   "resurs": "{3945ED089FEE5622}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MadJack.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_MNilsson",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MNilsson.et",
+   "guid": "3DA195DDE4DC70FE",
+   "resurs": "{3DA195DDE4DC70FE}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MNilsson.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_MrCat",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MrCat.et",
+   "guid": "93FB9093BCA67F1B",
+   "resurs": "{93FB9093BCA67F1B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MrCat.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Narr",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Narr.et",
+   "guid": "AA454C7E8B7DFBF7",
+   "resurs": "{AA454C7E8B7DFBF7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Narr.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Papa",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Papa.et",
+   "guid": "7BCC3AA7C26EADFA",
+   "resurs": "{7BCC3AA7C26EADFA}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Papa.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Patrik",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Patrik.et",
+   "guid": "4DD8B8C9DB49B503",
+   "resurs": "{4DD8B8C9DB49B503}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Patrik.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_PazZze",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_PazZze.et",
+   "guid": "7ADFDFF37439A16F",
+   "resurs": "{7ADFDFF37439A16F}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_PazZze.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Potatosmoose",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Potatosmoose.et",
+   "guid": "23EFBB0D18BDD34E",
+   "resurs": "{23EFBB0D18BDD34E}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Potatosmoose.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Rageman",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Rageman.et",
+   "guid": "4705C9D0A527FC50",
+   "resurs": "{4705C9D0A527FC50}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Rageman.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Rame",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Rame.et",
+   "guid": "2B8618EB713E6163",
+   "resurs": "{2B8618EB713E6163}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Rame.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Rorik",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Rorik.et",
+   "guid": "A943934DABD7B482",
+   "resurs": "{A943934DABD7B482}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Rorik.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_SelanJJ",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_SelanJJ.et",
+   "guid": "1FE834414D337BA7",
+   "resurs": "{1FE834414D337BA7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_SelanJJ.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Sharkie",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Sharkie.et",
+   "guid": "994C5B9E7AADFE99",
+   "resurs": "{994C5B9E7AADFE99}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Sharkie.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Sluggs",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Sluggs.et",
+   "guid": "D61BC0213B8F4B6C",
+   "resurs": "{D61BC0213B8F4B6C}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Sluggs.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Solsken",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Solsken.et",
+   "guid": "A61B198C04E214D1",
+   "resurs": "{A61B198C04E214D1}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Solsken.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Steffe",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Steffe.et",
+   "guid": "9595166EBACE70D7",
+   "resurs": "{9595166EBACE70D7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Steffe.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Stockholm",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Stockholm.et",
+   "guid": "950BC31D3DBAA048",
+   "resurs": "{950BC31D3DBAA048}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Stockholm.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_SWATJocke",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_SWATJocke.et",
+   "guid": "B31AA34F6ECFE777",
+   "resurs": "{B31AA34F6ECFE777}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_SWATJocke.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Urkraft",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Urkraft.et",
+   "guid": "DB0F70E3B630CCF6",
+   "resurs": "{DB0F70E3B630CCF6}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Urkraft.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_VicPro",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_VicPro.et",
+   "guid": "AB0A4DDBA6A66726",
+   "resurs": "{AB0A4DDBA6A66726}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_VicPro.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_W3tt3r",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_W3tt3r.et",
+   "guid": "38367B380834FDDF",
+   "resurs": "{38367B380834FDDF}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_W3tt3r.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Willub",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Willub.et",
+   "guid": "D974CF6F085FD278",
+   "resurs": "{D974CF6F085FD278}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Willub.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Wojtek",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Wojtek.et",
+   "guid": "949AE81F39AB9060",
+   "resurs": "{949AE81F39AB9060}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Wojtek.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Zydur",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Zydur.et",
+   "guid": "642DD4A149180C06",
+   "resurs": "{642DD4A149180C06}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Zydur.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_P_Zytronix",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Zytronix.et",
+   "guid": "E90B62A210408096",
+   "resurs": "{E90B62A210408096}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Zytronix.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_SKOLA",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_SKOLA.et",
+   "guid": "EFB819AA6360BDFB",
+   "resurs": "{EFB819AA6360BDFB}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_SKOLA.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Snippa",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Snippa.et",
+   "guid": "112AEB320E3F3A26",
+   "resurs": "{112AEB320E3F3A26}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Snippa.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Snopp",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Snopp.et",
+   "guid": "1B3B2064CF8625F8",
+   "resurs": "{1B3B2064CF8625F8}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Snopp.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Tubalainen",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Tubalainen.et",
+   "guid": "15DF2C8DC7F1C820",
+   "resurs": "{15DF2C8DC7F1C820}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Tubalainen.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Walish",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Walish.et",
+   "guid": "1B986BD968EFCDAB",
+   "resurs": "{1B986BD968EFCDAB}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Walish.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_Weasel",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Weasel.et",
+   "guid": "A72FB38048C61E51",
+   "resurs": "{A72FB38048C61E51}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Weasel.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Skola_Text_William",
+   "prefab": "Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_William.et",
+   "guid": "77321745DEB68AF4",
+   "resurs": "{77321745DEB68AF4}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_William.et",
+   "publik": false,
+   "typ": "skolans anslag och klotter, ingår i skolan"
+  },
+  {
+   "namn": "SO_Bensin_Dorr_LEFT",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_LEFT.et",
+   "guid": "C8E2930718257B8D",
+   "resurs": "{C8E2930718257B8D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_LEFT.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_Dorr_RIGHT",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_RIGHT.et",
+   "guid": "A9CDABBC0AAC3CCE",
+   "resurs": "{A9CDABBC0AAC3CCE}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_RIGHT.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_Dorrglas",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrglas.et",
+   "guid": "BCA1A8DF51380130",
+   "resurs": "{BCA1A8DF51380130}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrglas.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_Dorrset",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrset.et",
+   "guid": "7B7CD6BD53FA5D86",
+   "resurs": "{7B7CD6BD53FA5D86}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrset.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensinstation_Butik_Ruin",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Butik_Ruin.et",
+   "guid": "B21A8994E83D287C",
+   "resurs": "{B21A8994E83D287C}Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Butik_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Bensinstation_Prisskylt_Ruin",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Prisskylt_Ruin.et",
+   "guid": "37E0BBA1712AE0A5",
+   "resurs": "{37E0BBA1712AE0A5}Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Prisskylt_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Bensinstation_Skarmtak_Ruin",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Skarmtak_Ruin.et",
+   "guid": "15950E7C8246706E",
+   "resurs": "{15950E7C8246706E}Prefabs/Structures/Commercial/Nordic/Dst/SO_Bensinstation_Skarmtak_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Korvkiosk_01_Ruin",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Dst/SO_Korvkiosk_01_Ruin.et",
+   "guid": "06500D95ABBDDDCE",
+   "resurs": "{06500D95ABBDDDCE}Prefabs/Structures/Commercial/Nordic/Dst/SO_Korvkiosk_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Lanthandel_01_Ruin",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Dst/SO_Lanthandel_01_Ruin.et",
+   "guid": "7F66B072F757FCF1",
+   "resurs": "{7F66B072F757FCF1}Prefabs/Structures/Commercial/Nordic/Dst/SO_Lanthandel_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Lanthandel_01_furniture_01",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Furniture/SO_Lanthandel_01_furniture_01.et",
+   "guid": "46DD03E82F6961CD",
+   "resurs": "{46DD03E82F6961CD}Prefabs/Structures/Commercial/Nordic/Furniture/SO_Lanthandel_01_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Fruktdisk_A",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_A.et",
+   "guid": "A9FA92F1B8A01688",
+   "resurs": "{A9FA92F1B8A01688}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Fruktdisk_B",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_B.et",
+   "guid": "F08C6B65513A130C",
+   "resurs": "{F08C6B65513A130C}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gavel_Falukorv",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Falukorv.et",
+   "guid": "68821DB9E24B64C1",
+   "resurs": "{68821DB9E24B64C1}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Falukorv.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gavel_Glass",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Glass.et",
+   "guid": "76343DA7CA599597",
+   "resurs": "{76343DA7CA599597}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Glass.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gavel_Kaffe",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Kaffe.et",
+   "guid": "5A08D6B76C07585E",
+   "resurs": "{5A08D6B76C07585E}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Kaffe.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gavel_Knacke",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Knacke.et",
+   "guid": "0BEE88D34D998934",
+   "resurs": "{0BEE88D34D998934}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Knacke.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gavel_Sill",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Sill.et",
+   "guid": "B45231E28E7B58C8",
+   "resurs": "{B45231E28E7B58C8}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Sill.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gondol_A",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_A.et",
+   "guid": "72D69542AC43B6A0",
+   "resurs": "{72D69542AC43B6A0}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gondol_B",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_B.et",
+   "guid": "615181F57E6C85A4",
+   "resurs": "{615181F57E6C85A4}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gondol_C",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_C.et",
+   "guid": "7154CF3117CB5192",
+   "resurs": "{7154CF3117CB5192}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Gondol_D",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_D.et",
+   "guid": "64636F702522AA5F",
+   "resurs": "{64636F702522AA5F}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_D.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Kassa_H",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_H.et",
+   "guid": "D04D19273101E0A6",
+   "resurs": "{D04D19273101E0A6}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_H.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Kassa_V",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_V.et",
+   "guid": "72DC0A1498828991",
+   "resurs": "{72DC0A1498828991}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_V.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Kioskhylla",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kioskhylla.et",
+   "guid": "B67D3251B928EA52",
+   "resurs": "{B67D3251B928EA52}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kioskhylla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Mejerikyl",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Mejerikyl.et",
+   "guid": "D3874C7A156C9393",
+   "resurs": "{D3874C7A156C9393}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Mejerikyl.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Vagghylla_A",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_A.et",
+   "guid": "1EC18865DA446EBA",
+   "resurs": "{1EC18865DA446EBA}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Vagghylla_B",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_B.et",
+   "guid": "3234A0C30DFFAF35",
+   "resurs": "{3234A0C30DFFAF35}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Vagghylla_C",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_C.et",
+   "guid": "BF6C56CAEEFD0BDB",
+   "resurs": "{BF6C56CAEEFD0BDB}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Korvkiosk_Dorr",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_Dorr.et",
+   "guid": "29240819C2965817",
+   "resurs": "{29240819C2965817}Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_Dorr.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Kyrka_Landsort_Ruin",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Dst/SO_Kyrka_Landsort_Ruin.et",
+   "guid": "DDB884CFCE667286",
+   "resurs": "{DDB884CFCE667286}Prefabs/Structures/Cultural/Nordic/Dst/SO_Kyrka_Landsort_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Kyrka_Landsort_furniture",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et",
+   "guid": "967171D2790E65D3",
+   "resurs": "{967171D2790E65D3}Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_House_Wooden_E_1I01_Sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Base/SO_House_Wooden_E_1I01_Sv.et",
+   "guid": "4C7F27E942BC7F89",
+   "resurs": "{4C7F27E942BC7F89}Prefabs/Structures/Houses/Nordic/Base/SO_House_Wooden_E_1I01_Sv.et",
+   "publik": true,
+   "typ": "bas som andra hus ärver"
+  },
+  {
+   "namn": "SO_House_Wooden_E_1I01_Ruin_Falu",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Dst/SO_House_Wooden_E_1I01_Ruin_Falu.et",
+   "guid": "6FD0CF51BA0E2CCE",
+   "resurs": "{6FD0CF51BA0E2CCE}Prefabs/Structures/Houses/Nordic/Dst/SO_House_Wooden_E_1I01_Ruin_Falu.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Lamellhus_3van_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Dst/SO_Lamellhus_3van_Ruin.et",
+   "guid": "3C4B55EA636F8450",
+   "resurs": "{3C4B55EA636F8450}Prefabs/Structures/Houses/Nordic/Dst/SO_Lamellhus_3van_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Skola_Tegel_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Dst/SO_Skola_Tegel_Ruin.et",
+   "guid": "0F38631E34BD2574",
+   "resurs": "{0F38631E34BD2574}Prefabs/Structures/Houses/Nordic/Dst/SO_Skola_Tegel_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_FarmHouse_E_1L01_furniture_sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Furniture/SO_FarmHouse_E_1L01_furniture_sv.et",
+   "guid": "FAAAF23B6AB43DF0",
+   "resurs": "{FAAAF23B6AB43DF0}Prefabs/Structures/Houses/Nordic/Furniture/SO_FarmHouse_E_1L01_furniture_sv.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_House_Wooden_E_1I01_furniture_sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Furniture/SO_House_Wooden_E_1I01_furniture_sv.et",
+   "guid": "037B61E44551E020",
+   "resurs": "{037B61E44551E020}Prefabs/Structures/Houses/Nordic/Furniture/SO_House_Wooden_E_1I01_furniture_sv.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Lamellhus_3van_furniture_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Furniture/SO_Lamellhus_3van_furniture_01.et",
+   "guid": "776B7402A51C8FF7",
+   "resurs": "{776B7402A51C8FF7}Prefabs/Structures/Houses/Nordic/Furniture/SO_Lamellhus_3van_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Skola_Tegel_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et",
+   "guid": "DF5A9AC67692D077",
+   "resurs": "{DF5A9AC67692D077}Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Radhus_4_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/Dst/SO_Radhus_4_Ruin.et",
+   "guid": "348C2D1DD295806B",
+   "resurs": "{348C2D1DD295806B}Prefabs/Structures/Houses/Nordic/Radhus/Dst/SO_Radhus_4_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Radhus_4_furniture_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_01.et",
+   "guid": "0ED3E954065BF8B9",
+   "resurs": "{0ED3E954065BF8B9}Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Radhus_4_furniture_02",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_02.et",
+   "guid": "C2DCD94C771625DE",
+   "resurs": "{C2DCD94C771625DE}Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_02.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Radhus_4_furniture_03",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_03.et",
+   "guid": "CE6E4951736DD86D",
+   "resurs": "{CE6E4951736DD86D}Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_03.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Radhus_4_furniture_04",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_04.et",
+   "guid": "0E1EC8D134972CD7",
+   "resurs": "{0E1EC8D134972CD7}Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_04.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Radhus_Innerdorr",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr.et",
+   "guid": "0B4FEC5FBA0D3B3E",
+   "resurs": "{0B4FEC5FBA0D3B3E}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Forrad_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Debug.et",
+   "guid": "511B1374412576F9",
+   "resurs": "{511B1374412576F9}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Forrad_Liten_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Liten_Debug.et",
+   "guid": "F6EEB9378DB46BB7",
+   "resurs": "{F6EEB9378DB46BB7}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Liten_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Friggebod_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Friggebod_Debug.et",
+   "guid": "0D2402CF017BB18C",
+   "resurs": "{0D2402CF017BB18C}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Friggebod_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Garage_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Garage_Debug.et",
+   "guid": "AB0D83EF34D92F2A",
+   "resurs": "{AB0D83EF34D92F2A}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Garage_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Vedbod_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Vedbod_Debug.et",
+   "guid": "41FFC5E8D338263D",
+   "resurs": "{41FFC5E8D338263D}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Vedbod_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Forrad_Liten_Falu_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Forrad_Liten_Falu_Ruin.et",
+   "guid": "BDC3FE5D44794216",
+   "resurs": "{BDC3FE5D44794216}Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Forrad_Liten_Falu_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Garage_Gul_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Garage_Gul_Ruin.et",
+   "guid": "EFC38B51973D1F2F",
+   "resurs": "{EFC38B51973D1F2F}Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Garage_Gul_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Garage_Vit_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Garage_Vit_Ruin.et",
+   "guid": "F9A47769ECFABFEA",
+   "resurs": "{F9A47769ECFABFEA}Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Garage_Vit_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Forrad_Falu_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Forrad_Falu_furniture.et",
+   "guid": "940E86EEA07E4222",
+   "resurs": "{940E86EEA07E4222}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Forrad_Falu_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Forrad_Liten_Falu_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Forrad_Liten_Falu_furniture.et",
+   "guid": "FDA0B6F8C37D88B2",
+   "resurs": "{FDA0B6F8C37D88B2}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Forrad_Liten_Falu_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Friggebod_Falu_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Friggebod_Falu_furniture.et",
+   "guid": "B232FA07A89B9E38",
+   "resurs": "{B232FA07A89B9E38}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Friggebod_Falu_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Garage_Gul_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Gul_furniture.et",
+   "guid": "89141149092587BF",
+   "resurs": "{89141149092587BF}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Gul_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Garage_Vit_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et",
+   "guid": "ED1ADDE043A4C7BF",
+   "resurs": "{ED1ADDE043A4C7BF}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Vedbod_Falu_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Vedbod_Falu_furniture.et",
+   "guid": "52B67C12077B3907",
+   "resurs": "{52B67C12077B3907}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Vedbod_Falu_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_FarmHouse_E_1L01_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Debug.et",
+   "guid": "6643AB6AF87BB869",
+   "resurs": "{6643AB6AF87BB869}Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_House_Wooden_E_1I01_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Debug.et",
+   "guid": "5C556A42701BAB27",
+   "resurs": "{5C556A42701BAB27}Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Villa60_sf_Sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_sf_Sv.et",
+   "guid": "EEE377EF6972B661",
+   "resurs": "{EEE377EF6972B661}Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_sf_Sv.et",
+   "publik": true,
+   "typ": "bas som andra hus ärver"
+  },
+  {
+   "namn": "SO_Villa60_sr_Sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_sr_Sv.et",
+   "guid": "8ED42E24769B6044",
+   "resurs": "{8ED42E24769B6044}Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_sr_Sv.et",
+   "publik": true,
+   "typ": "bas som andra hus ärver"
+  },
+  {
+   "namn": "SO_Villa60_t_Sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_t_Sv.et",
+   "guid": "F93BD156113EAF70",
+   "resurs": "{F93BD156113EAF70}Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_t_Sv.et",
+   "publik": true,
+   "typ": "bas som andra hus ärver"
+  },
+  {
+   "namn": "SO_DoorSet_Village_E_01_L_EXT_COV_M1_brown_Ut",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_L_EXT_COV_M1_brown_Ut.et",
+   "guid": "B1D58CD28DAF6B2D",
+   "resurs": "{B1D58CD28DAF6B2D}Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_L_EXT_COV_M1_brown_Ut.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_DoorSet_Village_E_01_R_EXT_COV_B_brown_Ut",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_R_EXT_COV_B_brown_Ut.et",
+   "guid": "02F3B95B9968AD82",
+   "resurs": "{02F3B95B9968AD82}Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_R_EXT_COV_B_brown_Ut.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_DoorSet_Village_E_01_R_EXT_COV_M1_brown_Ut",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_R_EXT_COV_M1_brown_Ut.et",
+   "guid": "119751474553210B",
+   "resurs": "{119751474553210B}Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_R_EXT_COV_M1_brown_Ut.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Villa60_PanelBrun_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Dst/SO_Villa60_PanelBrun_Ruin.et",
+   "guid": "F8EC8D6961C1C841",
+   "resurs": "{F8EC8D6961C1C841}Prefabs/Structures/Houses/Nordic/Villa60/Dst/SO_Villa60_PanelBrun_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Villa60_PanelGul_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Dst/SO_Villa60_PanelGul_Ruin.et",
+   "guid": "7518F474163E4D2A",
+   "resurs": "{7518F474163E4D2A}Prefabs/Structures/Houses/Nordic/Villa60/Dst/SO_Villa60_PanelGul_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Villa60_TegelRod_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Dst/SO_Villa60_TegelRod_Ruin.et",
+   "guid": "F80703BE9480782C",
+   "resurs": "{F80703BE9480782C}Prefabs/Structures/Houses/Nordic/Villa60/Dst/SO_Villa60_TegelRod_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Villa60_furniture_sv",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Furniture/SO_Villa60_furniture_sv.et",
+   "guid": "86B04E6C4120A8F9",
+   "resurs": "{86B04E6C4120A8F9}Prefabs/Structures/Houses/Nordic/Villa60/Furniture/SO_Villa60_furniture_sv.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Villa60_Debug",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_Debug.et",
+   "guid": "C4AA1E084679C38B",
+   "resurs": "{C4AA1E084679C38B}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Fabrik_Debug",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/Debug/SO_Fabrik_Debug.et",
+   "guid": "6946B13FB240190E",
+   "resurs": "{6946B13FB240190E}Prefabs/Structures/Industrial/Nordic/Fabrik/Debug/SO_Fabrik_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Fabrik_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/Dst/SO_Fabrik_Ruin.et",
+   "guid": "75748C5E956FC600",
+   "resurs": "{75748C5E956FC600}Prefabs/Structures/Industrial/Nordic/Fabrik/Dst/SO_Fabrik_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Fabrik_Entretak",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Entretak.et",
+   "guid": "B8A3EB19D0FB480F",
+   "resurs": "{B8A3EB19D0FB480F}Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Entretak.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Fabrik_Lasttak",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Lasttak.et",
+   "guid": "3DB077540E50F004",
+   "resurs": "{3DB077540E50F004}Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Lasttak.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Fabrik_Skylt",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Skylt.et",
+   "guid": "8126F14FE0AAD321",
+   "resurs": "{8126F14FE0AAD321}Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Skylt.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Fabrik_Ventilation",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Ventilation.et",
+   "guid": "509B556BA9BC1ED1",
+   "resurs": "{509B556BA9BC1ED1}Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Ventilation.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Maskinhall_Debug",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Maskinhall/Debug/SO_Maskinhall_Debug.et",
+   "guid": "2578341506B91F30",
+   "resurs": "{2578341506B91F30}Prefabs/Structures/Industrial/Nordic/Maskinhall/Debug/SO_Maskinhall_Debug.et",
+   "publik": false,
+   "typ": "färgdebug, inte för spel"
+  },
+  {
+   "namn": "SO_Maskinhall_Falu_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Maskinhall/Dst/SO_Maskinhall_Falu_Ruin.et",
+   "guid": "7378B74C627D61CB",
+   "resurs": "{7378B74C627D61CB}Prefabs/Structures/Industrial/Nordic/Maskinhall/Dst/SO_Maskinhall_Falu_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Maskinhall_Ljusgra_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Maskinhall/Dst/SO_Maskinhall_Ljusgra_Ruin.et",
+   "guid": "1EFB844ECE4C53BA",
+   "resurs": "{1EFB844ECE4C53BA}Prefabs/Structures/Industrial/Nordic/Maskinhall/Dst/SO_Maskinhall_Ljusgra_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Maskinhall_furniture",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Maskinhall/Furniture/SO_Maskinhall_furniture.et",
+   "guid": "C9F3D4A22C89C331",
+   "resurs": "{C9F3D4A22C89C331}Prefabs/Structures/Industrial/Nordic/Maskinhall/Furniture/SO_Maskinhall_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Bathus_01_Gra_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Bathus_01_Gra_Ruin.et",
+   "guid": "5EF21E881AF845FD",
+   "resurs": "{5EF21E881AF845FD}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Bathus_01_Gra_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Bathus_01_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Bathus_01_Ruin.et",
+   "guid": "E5B4F7EDCA630191",
+   "resurs": "{E5B4F7EDCA630191}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Bathus_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Sjobod_01_Gra_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Gra_Ruin.et",
+   "guid": "656D4438F2FFAB34",
+   "resurs": "{656D4438F2FFAB34}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Gra_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Sjobod_01_Gul_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Gul_Ruin.et",
+   "guid": "6BD3AB02BF946ED7",
+   "resurs": "{6BD3AB02BF946ED7}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Gul_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Sjobod_01_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Ruin.et",
+   "guid": "05D270C885E35F45",
+   "resurs": "{05D270C885E35F45}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Sjobod_01_Vit_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Vit_Ruin.et",
+   "guid": "AEDF48021913B282",
+   "resurs": "{AEDF48021913B282}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Vit_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Bathus_01_furniture",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Bathus_01_furniture.et",
+   "guid": "74A2CDA5A9CBAF5B",
+   "resurs": "{74A2CDA5A9CBAF5B}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Bathus_01_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Sjobod_01_furniture",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Sjobod_01_furniture.et",
+   "guid": "1A4C5A6ADDADD7D2",
+   "resurs": "{1A4C5A6ADDADD7D2}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Sjobod_01_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Bathus_Port",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_Port.et",
+   "guid": "E5F28149BF63CA0C",
+   "resurs": "{E5F28149BF63CA0C}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_Port.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Station_01_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Dst/SO_Station_01_Ruin.et",
+   "guid": "947A20BD720C1690",
+   "resurs": "{947A20BD720C1690}Prefabs/Structures/Infrastructure/Nordic/Station/Dst/SO_Station_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Station_01_furniture_01",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Furniture/SO_Station_01_furniture_01.et",
+   "guid": "854837274C4688F2",
+   "resurs": "{854837274C4688F2}Prefabs/Structures/Infrastructure/Nordic/Station/Furniture/SO_Station_01_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Reklam_Algkaffe",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Algkaffe.et",
+   "guid": "98D995485B2FD280",
+   "resurs": "{98D995485B2FD280}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Algkaffe.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Bavertand",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bavertand.et",
+   "guid": "C906B9209571C76E",
+   "resurs": "{C906B9209571C76E}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bavertand.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Bergvall",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bergvall.et",
+   "guid": "6FD987C5E015D71A",
+   "resurs": "{6FD987C5E015D71A}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bergvall.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Krasch",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Krasch.et",
+   "guid": "724AD8E9C6C474D1",
+   "resurs": "{724AD8E9C6C474D1}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Krasch.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Lingona",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Lingona.et",
+   "guid": "5C7F46A1418E2220",
+   "resurs": "{5C7F46A1418E2220}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Lingona.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Myggfritt",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Myggfritt.et",
+   "guid": "73F1A5E71C89C970",
+   "resurs": "{73F1A5E71C89C970}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Myggfritt.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Plaskens",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Plaskens.et",
+   "guid": "FAF6594606DF8DAB",
+   "resurs": "{FAF6594606DF8DAB}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Plaskens.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Polarglass",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Polarglass.et",
+   "guid": "1E683D95885E6B69",
+   "resurs": "{1E683D95885E6B69}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Polarglass.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Skogsnet",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Skogsnet.et",
+   "guid": "E24565A64F7238E4",
+   "resurs": "{E24565A64F7238E4}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Skogsnet.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Tallfon",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tallfon.et",
+   "guid": "0BB7DABD1C25A792",
+   "resurs": "{0BB7DABD1C25A792}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tallfon.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_TimmerTage",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_TimmerTage.et",
+   "guid": "AC9E7BAFB2F64A60",
+   "resurs": "{AC9E7BAFB2F64A60}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_TimmerTage.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Reklam_Tuffsing",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tuffsing.et",
+   "guid": "3A27A91D4ACA2C67",
+   "resurs": "{3A27A91D4ACA2C67}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tuffsing.et",
+   "publik": true,
+   "typ": "reklamaffischer, hängs på väggar"
+  },
+  {
+   "namn": "SO_Station_Innerdorr",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Innerdorr.et",
+   "guid": "AC4D40130EE5B636",
+   "resurs": "{AC4D40130EE5B636}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Innerdorr.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Telefonkiosk_01_Ruin",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/Dst/SO_Telefonkiosk_01_Ruin.et",
+   "guid": "36B426AF39046F9A",
+   "resurs": "{36B426AF39046F9A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/Dst/SO_Telefonkiosk_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Telefonkiosk_Dorr",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Dorr.et",
+   "guid": "78DE8027F6400542",
+   "resurs": "{78DE8027F6400542}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Dorr.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Telefonkiosk_Glas",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et",
+   "guid": "A76716BE8581A67A",
+   "resurs": "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  }
+ ]
+}

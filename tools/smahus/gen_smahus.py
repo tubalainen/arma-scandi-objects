@@ -401,6 +401,8 @@ class Room:
         self.checks: list[tuple[str, bool]] = []
         self.key = key
         self.doorz = []                           # fri yta innanför dörrar (dörrbladets svep, 1.0 m)
+        self.last = None
+        self.tops = {}                            # placerade möbler som småsaker kan stå på
         for w, u0, u1, y0, y1 in self.openings:
             if y0 > 0.3:
                 continue
@@ -471,15 +473,131 @@ class Room:
             inside = True
         if not inside or any(hit(f) for f in self.doorz) or (block and any(hit(f) for f in self.foot)):
             self.checks.append((f"{name} ({kid}): får inte plats (vägg, dörr eller möbel), hoppas över", True))
-            return
+            return False
         self.checks.append((f"{name} inom väggarna, fritt från dörrar", True))
         if block:
             self.foot.append((fx[0], fx[1], fz[0], fz[1]))
         self.items.append(child(ref, kid, (ox, y, oz), yaw))
+        self.last = (x, z, yaw, y + b[4])     # mitt, vridning, ovansidans höjd (lokalt y)
+        return True
 
     def keep_free(self, label: str, x0, x1, z0, z1):
         ok = not any(x0 < f[1] and f[0] < x1 and z0 < f[3] and f[2] < z1 for f in self.foot)
         self.checks.append((label, ok))
+
+
+# ------------------------------------------------------------------ fler föremål (ägaren 2026-12-22: "Inred och gör den mer levande")
+_EX = HERE / "vprops_extra.json"
+VREF = dict(VPROPS, **(json.loads(_EX.read_text(encoding="utf-8")) if _EX.exists() else {}))
+
+
+def wput(room, name, w, u, kid, turn=0, gap=0.03, out=None, block=True, ref=None, bname=None, along=False):
+    """Föremål mot väggen w. u = mitt längs väggen, eller "lo"/"hi" (i hörnet). along: långsidan längs väggen.
+    out = avstånd utanför väggen (står på marken ute). Returnerar (x, z, ovansida) eller None."""
+    bn = bname or name
+    b = bnd(bn)
+    if not b:
+        room.checks.append((f"{name}: mått saknas, hoppas över", False))
+        return None
+    if along and (b[5] - b[2]) > (b[3] - b[0]):
+        turn += 90
+    plane, yaw = room.wall(w)
+    yaw = (yaw + turn) % 360
+    d, e = ((b[5] - b[2]), (b[3] - b[0])) if turn % 180 == 0 else ((b[3] - b[0]), (b[5] - b[2]))
+    lo, hi = (room.z0, room.z1) if w in ("-x", "+x") else (room.x0, room.x1)
+    if u == "lo":
+        u = lo + e / 2 + 0.05
+    elif u == "hi":
+        u = hi - e / 2 - 0.05
+    inward = 1 if w[0] == "-" else -1
+    off = -inward * (out + d / 2) if out is not None else inward * (d / 2 + gap)
+    x, z = (u, plane + off) if w in ("-z", "+z") else (plane + off, u)
+    on = -room.y if out is not None else None          # ute: på marken (byggnadens origo)
+    if room.put(bn, ref or VREF[name], x, z, yaw, kid, on=on, block=block, outside=out is not None):
+        return room.last
+    return None
+
+
+def row(room, w, names, kid, start="lo", step=0.08):
+    """Föremål i rad längs väggen från ena hörnet. Det som inte får plats hoppas över."""
+    lo, hi = (room.z0, room.z1) if w in ("-x", "+x") else (room.x0, room.x1)
+    sgn = 1 if start == "lo" else -1
+    u = (lo if start == "lo" else hi) + sgn * 0.05
+    placed = {}
+    for k, nm in enumerate(names):
+        along = nm.endswith("~")
+        nm = nm.rstrip("~")
+        b = bnd(nm)
+        if not b:
+            room.checks.append((f"{nm}: mått saknas, hoppas över", False))
+            continue
+        turn = 90 if along and (b[5] - b[2]) > (b[3] - b[0]) else 0
+        e = (b[3] - b[0]) if turn == 0 else (b[5] - b[2])
+        r = wput(room, nm, w, u + sgn * e / 2, f"{kid}{k}", turn=turn)
+        if r:
+            placed[nm] = r
+            u += sgn * (e + step)
+    return placed
+
+
+def ontop(room, sup, items, kid, outside=False):
+    """Småsaker ovanpå en möbel (sup = (x, z, yaw, ovansida) från wput/row), utspridda längs den."""
+    if not sup:
+        return
+    x, z, yaw, top = sup
+    for k, (nm, du, dv, turn) in enumerate(items):
+        b = bnd(nm)
+        if not b:
+            room.checks.append((f"{nm}: mått saknas, hoppas över", False))
+            continue
+        dx, dz = rot(du, dv, yaw)
+        ref = VREF.get(nm) or own("Rekvisita", nm.replace("TablePhotoFrame_01_base", ""))
+        room.put(nm, ref, x + dx, z + dz, (yaw + turn) % 360, f"{kid}{k}", on=top - room.y, block=False, outside=outside)
+
+
+def lively(room, base):
+    """Mer liv: rekvisita längs väggarna, småsaker på bord och hyllor, saker ute vid dörren."""
+    foto = own("Rekvisita", "Foto_Sommarstugan")
+    if base == "garage":
+        p = row(room, "-x", ["TirePile_01_small", "Workbench_02~", "StepladderWooden_01~", "Jerrycan_01", "Bucket_01"], "gx:r")
+        ontop(room, p.get("Workbench_02"), [("ToolBox_01_red", -0.6, 0.0, 0), ("RadioSmall_01_red", 0.5, 0.05, 0),
+                                            ("CardboardBox_03", 0.0, 0.0, 15)], "gx:t")
+    elif base == "friggebod":
+        tb = room.tops.get("table")
+        ontop(room, tb, [("LampKerosene_01_green", -0.4, 0.0, 0), ("Notebook_01_Stack", 0.4, 0.0, 20)], "fx:t")
+        if foto and tb:
+            x, z, yaw, top = tb
+            dx, dz = rot(0.05, 0.0, yaw)
+            room.put("TablePhotoFrame_01_base", foto, x + dx, z + dz, (yaw + 200) % 360, "fx:foto", on=top - room.y, block=False)
+        fj = own("Rekvisita", "Foto_Fjall")   # nya bordstavlor (2026-12-22), samma ram 0.16 x 0.21
+        if fj and tb:
+            x, z, yaw, top = tb
+            dx, dz = rot(-0.15, 0.1, yaw)
+            room.put("TablePhotoFrame_01_base", fj, x + dx, z + dz, (yaw + 165) % 360, "fx:foto2", on=top - room.y, block=False)
+        st = wput(room, "Stool_01", "-z", room.tops.get("bed_end", 0.6), "fx:stool")
+        ontop(room, st, [("RadioSmall_01_red", 0.0, 0.0, 0)], "fx:s")
+        wput(room, "PlantRoom_01", "+z", "lo", "fx:plant")
+        wput(room, "BasketWicker_01_wood", "+x", "hi", "fx:basket")
+        # ute framför: två solstolar under fönstret, pelargon vid dörren, picknickbord vid gaveln
+        wput(room, "DeckChair_01_greenstripe", "+z", -1.35, "fx:dc1", turn=180, out=0.5)
+        wput(room, "DeckChair_01_ochre", "+z", -0.3, "fx:dc2", turn=195, out=0.6)
+        wput(room, "FlowerpotStreet_01_rect_short_begonia_red", "+z", 1.65, "fx:pot", out=0.15, along=True)
+        pt = wput(room, "PicnicTable_01", "+x", (room.z0 + room.z1) / 2, "fx:pic", out=0.9, along=True)
+        ontop(room, pt, [("BeerBottle_01_group", 0.2, 0.0, 0)], "fx:pt", outside=True)
+    elif base == "forrad":
+        row(room, "-z", ["Bucket_01", "Jerrycan_01", "PaintCan_01", "SackUniversal_01"], "rx:r", start="lo")   # hyllan är 20 cm djup: burkarna på golvet
+        wput(room, "Wheelbarrow_01", "+z", (room.x0 + room.x1) / 2, "rx:wb", out=0.45, along=True)
+    elif base == "forrad2":
+        tw = wput(room, "TableWorkshop_01_short", "-x", room.z0 + 0.53, "qx:w0")   # slutar före dörrsvepet (z 0.07)
+        ontop(room, tw, [("ToolBox_01_red", 0.0, -0.2, 90), ("PaintCan_01", 0.0, 0.25, 0)], "qx:t")
+        row(room, "+x", ["CrateWooden_01_plain~", "SackUniversal_01", "Bucket_01"], "qx:r", start="lo")
+        wput(room, "FlowerpotStreet_01_rect_short_begonia_red", "+z", 1.0, "qx:pot", out=0.2, along=True)
+    elif base == "vedbod":
+        front = {"+z": "-z", "-z": "+z", "+x": "-x", "-x": "+x"}[PR["rooms"]["vedbod"].get("back", "+z")]
+        lo_hi = "lo" if front[0] == "-" else "hi"
+        wput(room, "WoodKindling_Crate_01", "-x", lo_hi, "vx:kind")
+        wput(room, "BasketWicker_01_wood", "+x", lo_hi, "vx:basket")
+        wput(room, "Wheelbarrow_01", front, (room.x0 + room.x1) / 2 - 1.6, "vx:wb", out=0.9, along=True)
 
 
 def child(ref: str, kid: str, pos, yaw: float) -> str:
@@ -559,6 +677,7 @@ def furnish() -> list[str]:
         hang_poster(room, "Affisch_Dansband", back, mid(room, back) - 0.9, 1.55, "gar:p1")
         hang_poster(room, "Affisch_Norrland", back, mid(room, back) + 0.9, 1.55, "gar:p2")
         hang_tavla(room, "Small_AffischKraftskiva", s2, mid(room, s2) + 1.0, 1.6, "gar:t1")
+        lively(room, "garage")
         for key in ("garage_vit", "garage_gul"):
             furniture_prefab(key, room.items, inner)
         report += [(room.key, *c) for c in room.checks]
@@ -571,13 +690,15 @@ def furnish() -> list[str]:
         # uppmätt: dörren på -x, fönster på +z. Låg hylla mot bakväggen (+x), gräsklipparen längs fönsterväggen
         # bort från dörren, arbetsbänken får inte plats (2.5 m) utan att täcka dörrsvepet.
         sb = bnd("ShelfOld_01_small")
-        room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], room.x1 - (sb[5] - sb[2]) / 2 - 0.03,
-                 room.z0 + (sb[3] - sb[0]) / 2 + 0.05, 270, "frd:shelf")
+        if room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], room.x1 - (sb[5] - sb[2]) / 2 - 0.03,
+                    room.z0 + (sb[3] - sb[0]) / 2 + 0.05, 270, "frd:shelf"):
+            room.tops["shelf"] = room.last
         lb = bnd("LawnMower_01")
         room.put("LawnMower_01", VPROPS["LawnMower_01"], room.x1 - 0.05 - (lb[5] - lb[2]) / 2,
                  room.z1 - (lb[3] - lb[0]) / 2 - 0.06, 90, "frd:mower")
         s1, s2 = "-z", "-z"
         hang_poster(room, "Affisch_Allemansratten", s2, mid(room, s2), 1.5, "frd:p1")
+        lively(room, "forrad")
         door_zone(room)
         furniture_prefab("forrad_falu", room.items)
         report += [(room.key, *c) for c in room.checks]
@@ -599,6 +720,7 @@ def furnish() -> list[str]:
                 xc = x_s1 + (L / 2 + 0.02) * (1 if s1 == "-x" else -1)
                 room.put("Bed_01", VPROPS["Bed_01"], xc, zc, 90, "frg:bed")
                 bed_u = xc
+                room.tops["bed_end"] = xc + (L / 2 + 0.3) * (1 if s1 == "-x" else -1)
             else:
                 xc = pl + (Wd / 2 + 0.02) * (1 if back == "-x" else -1)
                 z_s1 = room.z0 if s1 == "-z" else room.z1
@@ -614,7 +736,8 @@ def furnish() -> list[str]:
             if s2 in ("-x", "+x"):
                 tx = pl2 + (tw + 0.02) * (1 if s2 == "-x" else -1)
                 tz = room.z0 + 0.51 + (tb[3] - tb[0]) / 2    # mot bakre hörnet, bort från dörrsvepet
-                room.put("TableKitchen_01", VPROPS["TableKitchen_01"], tx, tz, 90, "frg:table")
+                if room.put("TableKitchen_01", VPROPS["TableKitchen_01"], tx, tz, 90, "frg:table"):
+                    room.tops["table"] = room.last
                 cb = bnd("ChairOld_01")
                 if cb:
                     for k, sg in enumerate((-1, 1)):
@@ -623,7 +746,8 @@ def furnish() -> list[str]:
             else:
                 tz = pl2 + (tw + 0.02) * (1 if s2 == "-z" else -1)
                 tx = mid(room, s2)
-                room.put("TableKitchen_01", VPROPS["TableKitchen_01"], tx, tz, 0, "frg:table")
+                if room.put("TableKitchen_01", VPROPS["TableKitchen_01"], tx, tz, 0, "frg:table"):
+                    room.tops["table"] = room.last
                 cb = bnd("ChairOld_01")
                 if cb:
                     for k, sg in enumerate((-1, 1)):
@@ -637,6 +761,7 @@ def furnish() -> list[str]:
             room.items.append(child(mat, "frg:rug", (cxr - (b[0] + b[3]) / 2, room.y - b[1] + 0.005, czr - (b[2] + b[5]) / 2), 0))
         hang_poster(room, "Affisch_Fika", s1, mid(room, s1) - 0.3, 1.5, "frg:p1")
         hang_tavla(room, "Small_BonadMorgonstund", s1, mid(room, s1) + 0.75, 1.55, "frg:t3")
+        lively(room, "friggebod")
         door_zone(room)
         furniture_prefab("friggebod_falu", room.items)
         report += [(room.key, *c) for c in room.checks]
@@ -656,6 +781,7 @@ def furnish() -> list[str]:
                 room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], pl + (d if back == "-x" else -d), mid(room, back), yaw, "fr2:shelf")
         s1, s2 = side_walls(dw)
         hang_tavla(room, "Small_BonadEgenHard", s1, mid(room, s1), 1.55, "fr2:t1")
+        lively(room, "forrad2")
         door_zone(room)
         furniture_prefab("forrad2_falu", room.items)
         report += [(room.key, *c) for c in room.checks]
@@ -695,6 +821,7 @@ def furnish() -> list[str]:
                 room.put("LogChopping_01", VPROPS["LogChopping_01"], fpl + (1.2 if front == "+x" else -1.2),
                          (room.z0 + room.z1) / 2 + 1.0, 20, "ved:chop", block=False, outside=True)
             room.checks[-2:] = [c for c in room.checks[-2:] if "inom väggarna" not in c[0]]   # står ute, avsiktligt
+        lively(room, "vedbod")
         furniture_prefab("vedbod_falu", room.items)
         report += [(room.key, *c) for c in room.checks]
     return report

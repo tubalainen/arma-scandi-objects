@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{23EFBB0D18BDD34E}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Potatosmoose.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

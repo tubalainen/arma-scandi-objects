@@ -15,5 +15,26 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "0A26077C4853C96D"
    coords 0.009 1.932 -1.154
   }
+  GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+   ID "E4720CA0DABEA088"
+   coords -1.226 0.433 -0.922
+  }
+  GenericEntity : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+   ID "A7169FF1190DACD7"
+   coords -0.853 0.432 -0.939
+  }
+  GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+   ID "28B0257D9971AB48"
+   coords -0.54 0.433 -0.971
+  }
+  GenericEntity : "{F4CA533A99B20DAE}Prefabs/Props/Civilian/SackUniversal_01.et" {
+   ID "F34CC246C9840A29"
+   coords 0.093 0.495 -0.888
+  }
+  GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
+   ID "72E935A129D492D4"
+   coords -0.04 -0.003 1.729
+   angles 0 270 0
+  }
  }
 }

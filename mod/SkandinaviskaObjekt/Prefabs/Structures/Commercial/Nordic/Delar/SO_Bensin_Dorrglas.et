@@ -1,0 +1,13 @@
+GenericEntity : "{C0699954E944245E}Prefabs/Structures/BuildingParts/Windows/Glass_256x58/Glass_256x58.et" {
+ ID "5244AA6086B1F0C6"
+ components {
+  MeshObject "{51C4DA208DB0E200}" {
+   Materials {
+    MaterialAssignClass "{0F127ED66FB9D410}" {
+     SourceMaterial "Common/Materials/Glass_generic"
+     AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"
+    }
+   }
+  }
+ }
+}

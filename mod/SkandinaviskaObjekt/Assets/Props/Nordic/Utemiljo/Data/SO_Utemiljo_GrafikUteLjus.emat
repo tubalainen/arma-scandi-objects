@@ -1,0 +1,7 @@
+MatPBRBasic {
+ MetalnessScale 0
+ Emissive 1 1 1 1
+ EmissiveLV 1
+ EmissiveMap "{B245D8A5060A7D9F}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Grafik_BCR.edds"
+ BCRMap "{B245D8A5060A7D9F}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Grafik_BCR.edds"
+}

@@ -185,10 +185,222 @@ mappen laddas av Workbench utan registrering [V]. Tomt x 1605–1670, z 2895 (f�
   Mindre smuts: `MudOpacity 0.2`, `DirtOpacity 0.1` i det ärvda .emat [V, bild]. Lilla förrådets ras (Shed_01_Ruin)
   färgas som huset (ej sett i bild). Shed_02 har ingen rasmodell; vedbodens ras är en neutral vedhög.
 - 2026-12-22: ruinen har egna material per skal (`Dst/SO_Villa60_<skal>_Ruin.et` ärver vanilla `House_Village_E_1I04sf_Ruin`; källnamn ur xob:en: `House_Village_E_1I04_walls_Ruin`, `House_Village_E_1I04sf_Ruin_MLOD`). Ytterdörrarna byts i baskopiorna mot `Doors/SO_DoorSet_Village_E_01_*_EXT_*_Ut.et`, som vänder bladets `DoorComponent.AngleRange` (L −90, R +90). Riktningen är härledd (lamellhusets speltest + sockel-+Z in i huset), inte provad i spelläge. Workbench-logg utan fel för dessa filer.
+- Smuts: `masker.py` gör en gemensam atlas 2048² ur `bake.npz` (position, normal, AO per texel, andra UV-lagret). `SO_Ladugard_01_MASK` (R/G/B = lager 2/3/4) och `_VFX` (R = Dirt, G = Mud) kopplas i materialen med `UVSrcGlobalMaps "UV set 2"`, samma teknik som vanillas CowShed_E_01. Kör om `masker.py` efter varje `bygg.sh`.
+- Egna redskap: `redskap.py` → `Prefabs/Props/Nordic/Redskap/SO_{Spade,Grep,Hotjuga,Skyffel}_01.et` (vanilla har bara brandpostens spade). Origo i nederkanten vid väggen, +Z ut. Fria att använda i andra hus; på husprefabens instans behövs `Hierarchy`.
+- Speltest i GM-läge 2026-12-22 09:33–09:36: 9 av 9 dörrar öppnar, 11 av 11 gångvägar fria, rivning lämnar 0 av husets delar i husets låda efter 46 s. Tre rundbalar utanför östra gaveln står utanför lådan och blir kvar på marken. Provet gjordes innan ruinen fanns.
+- Ruin: `ruin.py` (körs av `ladugard.py`) → `SO_Ladugard_01_Ruin.fbx`, importerad 2026-12-22 11:33. Samma material och smutsatlas som huset. Prefab `{6D468FF5E83037A0}.../Dst/SO_Ladugard_01_Ruin.et`, kopplad via `Prefab_Ruins_01`. Inte sedd i spelmotorn än: provas i det samlade speltestet (`speltest\ladugard.txt`).
+- Lagerfiler: hus (`Building_Base`) har höjd relativt marken (`coords x 0 z`), men ruiner (`BuildingRuin_base`) har absolut höjd (`coords x 39 z`). Med 0 hamnar ruinen under marken utan felmeddelande.
+- Efter speltestet flyttades bara stegen (x 3.75, stod för ett fönster) och höet i hoarna sänktes. Kontrollerat med bilder i Workbench, inte i nytt speltest.
+- Mätfälla: en stråle rakt ned i `Trough_01` träffar först kollisionslådans lock (0.601), botten är andra träffen (0.402).
+- `import_asset.py` med 2 texturer och 5 modeller blev klar 09:20 men Workbench avslutade sig inte förrän tidsgränsen (exit 124). Resultatet på disk var helt. Kameramenyn i `capture.py` saknas ibland, därför tar `run_ladugard.py` om saknade bilder.
 
 ## Publicering (2026-12-22, tråd "förbered Workshop")
 - Ägarens namn på modden: Arma Scandi Objects (repo arma-scandi-objects). Addonets ID, GUID och mapp ändras INTE. Inget publiceras utan ägarens ja till just den versionen.
 - `tools\publicering\`: `kontroll.py` (granskar referenser, .meta, beroenden, oimporterade källor; startar inte Workbench), `undantag.json` (vad som lämnas utanför), `bygg_publik.py` (publik kopia i `.tmp\publik\`, rensar barnentiteter i kopian; `mod\` läses bara), `run_provpack.py` (kö-slot nordic-publik), `make_omslag.py`.
 - Packning tar inte med .tif/.fbx/.txo (sett i Viggen-paketen): de får ligga kvar i addonet.
-- SFP Objects packar med sina testvärldar och har 9 poster i `Configs/PlaceableEntities/Structures.conf` + `PrefabsEditable/` (Game Master). Vi har inget sådant än.
+- SFP Objects packar med sina testvärldar och har 9 poster i `Configs/PlaceableEntities/Structures.conf` + `PrefabsEditable/` (Game Master).
+- Ägarens beslut 2026-12-22 (13:31, ersätter det tidigare): "inkludera allt, ingen censur, vi har OK på allt". Arvika, allt skolklotter och bonaderna följer med publikt. Bara testvärldar och debug (arbetsfiler) lämnas utanför Workshop-paketet. Licens APL; en egen flik för svenska objekt i Game Master ska ingå.
+- Fliken byggs av `tools\gm\` och är inte provad i spelet än: `gm_objekt.py` (lista och namn; nytt hus = en rad i `NAMN`, ny tavla = en rad i `MOTIV`), `SO_GameMaster.c` (allt från skript, ingen av spelets prefabs ändras, så den krockar inte med SFP), `run_gm.py` (kö-slot nordic-gmmeny på privat kopia; `installera` lägger filerna i `mod\` först när speltestet är godkänt). Kör om den när fler hus är klara.
+- Undantagen styrs av `undantag.json` (`med` true/false per grupp). Slås personklotter av igen (`med` false) måste SKOLA-skylten få en egen ren textur i `tools\publicering\ersatt\`, eftersom den delar textur med namnen; `bygg_publik.py` ger fel tills den finns.
+- Ärendet till kartgeneratorn är förberett (ägaren 2026-12-22: skapas när modden är släppt): kör `gen_objektlista.py`, sedan `tools\publicering\issue\gor_issue.py` (utkast) och `gor_issue.py --skapa <version>` (vägrar tills versionen syns på Workshop). Text i `mall.md`.
 - Första publiceringen måste göras för hand i Workbench (Publish Project); efter 1.0.0 får prefabs inte flyttas eller byta GUID.
+
+## Objektlistan för kartgeneratorn och importören (2026-12-22)
+- `python tools\objektlista\gen_objektlista.py` skriver `objektlista\objektlista.md`, `objekt.json` och `object_pack_arma_scandi_objects.json` (generatorns testformat). Läser bara modden.
+- Mått, GUID, klass och RELATIVE_Y läses statiskt ur prefabens arv och .xob [V, 16 av 16 lika Workbench-mätta]. Framsida, OSM-taggar och teststatus står i `tools\objektlista\katalog.py`.
+- Ny husprefab: lägg till en rad i `katalog.py` och uppdatera `status`/`bevis` när huset provats i spelet. Utan rad hamnar den under "Nya prefabs utan uppgifter".
+- `run_objektlista.py` (könamn nordic-objektlista) mäter golvhöjd och dörrar i Workbench -> `matning.json`, med tre vanilla-hus som kontroll.
+- Personal-klotter (2026-12-22): 58 smeknamn från kompaniet.org, texter i tools\skola\personal_texter.json (ändra där),
+  personal.py fördelar på atlaser D–O och väggar (klotter_platser.py hittar fria korridorytor ur skanningen),
+  make_klotter.py ritar, gen_skola.py placerar (prefaber SO_Skola_Text_P_<nick>.et). Följer med publikt (ägaren 2026-12-22).
+
+## Utställningen (2026-12-22): alla objekt i en egen värld för Game Master
+- `tools\utstallning\utstallning.py` ställer upp allt publikt ur `gen_objektlista.poster()` på landningsbanan på Arlands flygfält, kvarter för kvarter, i `Worlds/SO_Test_Utstallning.ent` (egen SubScene av GM_Arland, GUID 5A07E57A11D1DA7A). Rör inte SO_Test_GM. Namnet SO_Test* gör att världen lämnas utanför den publika modden. Karta och lista: `utstallning\`.
+- Kör om när nya prefabs finns. Utan `--installera` skrivs världen bara till `.tmp\utstallning\varld`. Kö-slot: `run_utstallning.py` (könamn nordic-utstallning).
+- `arland.py` läser Arlands markhöjder (.ttile) och alla vanilla-objekt med prefabnamn (Arland.ent, formatet EBIN) ur spelets paket, utan Workbench. Höjderna stämmer med de Workbench-mätta 38/39 m på provtomterna.
+- Banan: 39.0 m, bäring 74.5 grader, cirka 655 x 80 m. Med gissade mått på husen som inte är klara slutar gatan vid 622 m.
+- Strandtomterna tas ur `sjobod.layer` när den finns, annars räknas de ut med `tools\sjobod\tomt.py`.
+- Höjden räknas per prefab: har kedjan RELATIVE_Y är lagrets y över marken, annars skrivs absolut höjd (spår, perrong, brevlådor, möbler). Fabriken är ett sådant fall och stod rätt i provet.
+- Småsaker under 3,2 m står i tre rader, platta skyltar och reklam hänger på muren. Med stationen, butiken och småobjekten inlagda slutar gatan vid 601 av 655 m (räknat 11:10).
+- Provat i Workbench 2026-12-22 10:04: 97 av 97 på plats, inga loggfel om våra filer. Väggens yta och bordets höjd är uppmätta (`matt.json`).
+
+## Radhus, fyra hus i länga, 2000-tal (2026-12-22)
+- `Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et`. Verktyg i `tools\radhus\`: `plan.py` (mått), `radhus.py` (Blender), `saker.py` (vardagssaker per hushåll), `gen_radhus.py` (prefabs, `--check` utan Workbench), `run_radhus.py` (könamn nordic-radhus). Provtomt: (1469, 2945) i `radhus.layer`.
+- **Fönster och saker som hänger kvar i luften när huset rivs.** Orsak: barnet saknar komponenten `Hierarchy` och följer då inte med huset ner. Vanillas fönsterprefab har den inte själv, men alla 288 fönsterrader i vanillas husprefabbar lägger till den på instansen. DoorSet-prefabbarna ärver en och behöver inget.
+  - Lösning på varje fönster i husets prefab: `components { Hierarchy "{ny GUID}" { } }`. Samma sak på möbelgruppens rot (`BuildingFurniture_base` saknar den), på egna tavlor och mattor och på `SCR_DestructibleEntity`-saker (krukor, picknickbord), som rivningen annars inte säkert tar.
+  - Lägg INTE till en `Hierarchy` där baskedjan redan har en (affischer ärver från `Posters_Base`): i provet med dubbla blev alla 22 affischer kvar, utan den extra försvann de. `loose()` i `gen_radhus.py` avgör vilket som gäller.
+  - Vanliga möbler med fysik behöver den inte: rivningen hittar dem med en sökning i husets låda.
+  - Bevis: speltest i GM-läge 09:15. Före: 72 fönster/glas och 501 saker i lådan. 46 s efter: bara ruinen kvar (sökning från 15 m under mark till taket). Bilder från 0,5 till 45 s visar inga fönster i luften.
+  - Samma brist finns 2026-12-22 i `SO_Lamellhus_3van.et` (38 fönsterrader), enligt sökning i filerna (`SO_Ladugard_01.et` är rättad och riven i spel 09:35). Inte riven i spel av den här tråden.
+- Räkna kvarvarande barn med `SCR_BaseContainerTools.GetPrefabResourceName(e.GetPrefabData().GetPrefab())`. `GetPrefabData().GetPrefabName()` är tomt för instanser inne i en annan prefab, så det första provet räknade 0 fast fönstren hängde kvar.
+- Diskhon i `Kitchen_02` ligger lokalt x cirka -0.1 till -0.95. Ställ saker på x <= -1.05. Speglade hus speglar inte prefaben, så hon hamnar i andra änden.
+- Dusch: `Shower_01_addon` på väggen vid karets ände, `ShowerCurtains_01_straight` (stång, skala 1.43) och tre draperipaneler.
+- Tavlan "Molnet" ser ut som en tom ram i spelet, används inte i radhuset.
+- De nya bordstavlorna är inlagda i `gen_radhus.py` men prefabbarna är inte omskrivna än; de följer med vid nästa körning.
+
+## Bordstavlor (2026-12-22)
+
+- 10 nya egna motiv (`tools/tavlor/omgang3.py`) i TablePhotoFrame_01, samma prefabtyp som SO_Foto_* i omgång 2; kontrollbild i Workbench OK. Origo vid underkanten (y 0..0.207 m, bredd 0.161 m, fot bakåt till z -0.045), motiv mot +Z, ställs med origo på bords-/byråytan.
+
+| Prefab | Motiv |
+|---|---|
+| `{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et` | Bordstavla: Norrsken över granskogen |
+| `{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et` | Bordstavla: Fyren vid havet |
+| `{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et` | Bordstavla: Älgen på myren |
+| `{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et` | Bordstavla: Segelbåt i skärgården |
+| `{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et` | Bordstavla: Luciatåg |
+| `{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et` | Bordstavla: God Jul (röd stuga i snö) |
+| `{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et` | Bordstavla: Blåbär och lingon |
+| `{793E17DD3E088D4C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et` | Bordstavla: Höst i björkskogen |
+| `{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et` | Bordstavla: Midnattssol över fjällen |
+| `{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et` | Bordstavla: Sommar vid sjön (eka och brygga) |
+- Katedrarna har bordstavlor (2026-12-22): klass0 Älgen, klass1 Fyren, klass2 Lucia, vända mot läraren (gen_skola.py, "foto").
+
+## Prototyp A/B: Hierarchy för rivning, bordstavlor (2026-12-22)
+- Enligt regeln under "Radhus": `gen_prototyp_b.py` lägger nu `Hierarchy` (stabil GUID, nyckel `hier:<barnnyckel>`) på lamellhusets 38 fönster, på möbelgruppens rot och på egna tavlor, fotoramar och mattor (`loose()`, kopierad logik från `gen_radhus.py`). Dörrar, stege och takluckan har ingen, eftersom deras baskedja redan har en (kontrollerat med `chain_has_hier`). Affischerna har ingen extra. Placering oförändrad (0 rader skillnad i coords och angles).
+- `gen_prototyp_a.py` (`add_hierarchy`): trähusets och bondgårdens möbelgrupp har nu `Hierarchy` på roten och på egna SO_-saker (tavlor, matta, fotoramar).
+- Tavlan Molnet visar en tom ram i spelet. Den är utbytt mot Big_AffischNorrland i båda generatorerna.
+- De tio nya bordstavlorna roterar i lamellhusets lägenheter. I trähuset och bondgården står fotoramar också på grupperade ($grp) byråer, på uppmätt ovansida.
+- Overifierat i spel tills ruintestet har körts (`run_gm_test2.py`, steg `ruintest`): det spränger lamellhuset, trähuset (Falu) och bondgården (Falu) i följd och skriver allt som blivit kvar med namn.
+
+## Samlat speltest (2026-12-22, ägarens önskemål)
+Dörrar, gångvägar och rivning provas för alla hus i EN körning i utställningsvärlden (`tools\speltest\`, könamn nordic-utstallning). Husens egna turer gör bara import, mätning och kontroll av inläsningen. Kör INTE play-steget i din egen tur om huset står här.
+
+**Lämna en fil: `speltest\<trådens könamn utan nordic->.txt`**, till exempel `speltest\bensin.txt` (UTF-8 utan BOM, en rad per sak, mellanslag mellan fälten, inga mellanslag i namn). Samma rader som `radtest.txt`, med en `H`-rad före varje hus:
+
+```
+# kommentar
+H SO_Bensinstation_Butik.et
+D 3
+W gata-butik 0 1.3 -8 0 1.3 -3
+C butik_inne 2 1.8 -2 -0.6 -0.1 0.8
+B
+H SO_Bensinstation_Skarmtak.et
+W under_taket -6 1.2 0 6 1.2 0
+```
+
+| Rad | Betyder |
+|---|---|
+| `H <prefabens filnamn.et>` | Raderna under gäller det här huset. En `H` per hus. Ta EN färgvariant; de andra har samma modell. |
+| `D <antal>` | Frivillig: så många dörrar ska huset ha (fönsterluckor räknas inte). Alla dörrar öppnas och mäts ändå. |
+| `W namn sx sy sz ex ey ez` | En kula med radie 0,30 m ska komma fram från start till slut (kulans mitt, alltså cirka 1,2 m över golvet). Görs med alla dörrar öppna. |
+| `X namn sx sy sz ex ey ez` | Tvärtom: kulan ska stoppas (räcke, vägg, disk). |
+| `C namn x y z dx dy dz` | Bild från punkten i riktningen. Högst 6 per hus, varje bild kostar cirka 5 s. |
+| `B` | Riv huset på slutet och räkna vad som blir kvar. Utelämna för saker som inte kan rivas. |
+| `GODKAND <datum och vad>` | Huset hoppas över, det är redan provat. Ta bort raden när huset ändrats och ska provas igen. |
+
+- Koordinaterna är husets egna (yaw 0), som i prefaben. Körningen vrider dem själv efter hur huset står.
+- Filen kan lämnas innan huset är importerat. Hus som inte finns i modden när körningen startar hoppas över och skrivs upp.
+- Kontrollera filen utan Workbench: `python tools\speltest\speltest.py kontroll`. Den söker också efter dubbel `Hierarchy` i alla prefabs. `python tools\speltest\hierarchy.py` söker dessutom i de senaste loggarna.
+- Ett hus som blivit godkänt körs inte om förrän testfilen eller någon av husets filer ändrats. Alla fel i ett hus skrivs upp, inget hus stoppar de andra.
+- Körningen är steget `test` i `tools\utstallning\run_utstallning.py` (provad i Workbench 2026-12-22 10:04 till 10:17, 17 hus på 8 min).
+- Resultat per hus: `speltest\resultat.md`, bilder i `.tmp\speltest\shots`. Rivningen sker bara i spelläget och sparas aldrig i världen.
+
+### Samlat speltest: Game Master-fliken "Svenska objekt"
+- Körs av den samlade körningen, medan den håller låset: `python tools\gm\run_gm.py nu spel`. En egen Workbench-start, cirka 5 min. Kräver att turen nordic-gmmeny är klar (`.tmp\gmmeny\gm_test.txt` finns).
+- Det går på den privata kopian `.tmp\gmmeny\mod`, inte på `mod\`: fliken läggs in i `mod\` först när testet är godkänt (`run_gm.py nu installera`).
+- Provar: Game Master öppnas, fliken öppnas och visar rätt antal, varje objekt placeras, flyttas och vrids så att alla delar följer med, tas bort utan rester. Bild på fliken i `.tmp\gmmeny\shots\flik.png`.
+- Godkänt: `GMT tab count OK` och `GMT resultat N av N godkanda` i utskriften. `KVAR` = delar som inte följde med, `REST` = något blev kvar.
+
+### Samlat speltest: skolan
+- Testpunkter i `speltest\skola.txt` (korridorerna på alla plan, entrén, hjärtat, toalett, fasad, baksida, trapphall, rivning).
+
+## Järnvägsstation "Älgsjö" (2026-12-22)
+- `Prefabs/Structures/Infrastructure/Nordic/Station/`: `SO_Station_01.et` (ockra), `SO_Station_01_Rod.et` (falurött, samma modell), moduler `SO_Perrong_20m`, `SO_Perrong_Ramp`, `SO_Spar_20m`, `SO_Stoppbock` och 12 fristående A1-affischer `Reklam/SO_Reklam_*.et` (påhittade märken, går att hänga i andra hus). Prefabarna skrivs av generatorn först efter importen i kö-slotten nordic-station.
+- Verktyg i `tools\station\`: `bygg.sh` (Blender -> FBX + station.json), `make_grafik.py` (skyltatlas), `make_reklam.py` (affischer ur `reklam\`), `detaljer.py` (smådetaljer), `gen_station.py` (prefabs; `--check` = ritningskontroller utan Workbench), `tomt.py`, `run_station.py`. Testpunkter: `speltest\station.txt` (skrivs av generatorn).
+- Spårmitt ligger 11.12 m från husets origo mot perrongsidan (+Z), 1.62 m från perrongkanten. Modulerna läggs med 20 m delning.
+- Lärdom: kör hela generatorn torrt mot påhittade .meta-filer före turen. Det hittade att `.tmp\ladugard\probe_out.txt` hade skrivits över, så använd en egen kopia av mätdata från andra trådar.
+- Importerad 2026-12-22 utan fel; rättvänt och ej speglat enligt bilderna. INTE provat i spel än: dörrarnas riktning, gångvägar, rivning (samlat speltest).
+- Fälla: prefabs som ärver `Props_Base`/`DestructibleMultiPhase_Props_Base` har `Flags 0x403` utan RELATIVE_Y (0x80000), så lagrets y är ABSOLUT höjd. `Building_Base` har 0x80403 (y räknas från marken). Spår- och perrongmodulerna är alltså absoluta.
+- `ST_roofing_tiles_ceramic_03` är grå och ser ut som träspån när den tonas röd. Rött tegel: `ST_roofing_tiles_ceramic_02` (BCR + NMO). `ST_WoodPlanks_Floor_01` är grå, och `ST_WoodPlain_*` saknar brädfogar (ledstänger, lister). Titta på en textur: `tools\tavlor\edds2png.py`.
+
+## Vattentorn: betongsvamp och tegeltorn (2026-12-22)
+- `Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.et` (60-tal, 31.6 m, r 10.8, driftrum i söder) och `SO_Vattentorn_Tegel.et` (1910-tal, 28 m, r 5.2, koppartak). Entré i söder (lokala -Z). Ruiner i `Dst/`. Inte importerade eller provade i Workbench när detta skrevs.
+- Första importen (2026-12-22 11:02) kraschade Workbench: access violation vid "Finalizing material" av `SO_VTorn_Pipe.emat`, som importen själv skapat ett ögonblick tidigare. Orsaken är inte fastställd (andra hus importeras utan krasch på samma sätt). `gen_vattentorn.py --mat` skriver därför alla `.emat` och `MaterialAssigns` i `.xob.meta` FÖRE importen, så att Workbench inte behöver skapa några. Andra importen 12:20 gick igenom utan krasch, på 3 min.
+- Bekräftat i Workbenchs bilder: egna split-normaler ger mjuka runda väggar, rinnmärken med MatPBRDecal på egna ytor syns, 130x72-fönstret vridet 90 grader (roll) sitter rätt, tavlor och affischer vetter inåt, bordsfoton står rätt. INTE provat: dörrar, gång i trappan, rivning (väntar på det samlade speltestet) och LOD på långt håll för svampen (skymd av träd).
+- Verktyg i `tools\vattentorn\`: `vattentorn.py` (Blender, `svamp|tegel|svamp_ruin|tegel_ruin`; `bygg.sh` kör alla), `make_tex.py` (egen koppar och rinnmärken), `gen_vattentorn.py` (prefabs, inredning, kontroller, `speltest\vattentorn.txt`; utan .xob.meta bara kontroller och speltestfil), `rendera.py` (Cycles-provbilder med spelets texturer), `tomt.py` (tomter ur spelets terrängfiler, utan Workbench), `run_vattentorn.py` (könamn nordic-vattentorn: `import,site,gen,capture,stop`).
+- Spiraltrappan: synliga steg, kollidern är en slät ramp genom stegens mitt. Rinnmärken är egna skikt 1 cm utanför ytan med MatPBRDecal.
+- `losgor()` avgör vilka barn som får egen `Hierarchy` (samma regel som radhusen). Affischer är A1 eller A3: läs måttet ur prefabens förälder (`bildmatt()`), `SO_Foto_*` är bordsram och ska inte hängas på vägg.
+
+## Bensinstation MACKAPÄR (2000-tal, 2026-12-22)
+- Prefabs i `Prefabs/Structures/Commercial/Nordic/`: `SO_Bensinstation_Mackapar.et` (hela stationen), delarna `_Butik`, `_Skarmtak`, `_Prisskylt`, `SO_Bensinpump_01.et`, ruiner i `Dst/`, omlackad entrédörr i `Delar/`. Testplats 1704 39 2888.
+- Verktyg i `tools\bensin\`: `bygg.sh` (material + Blender + kontroller utan Workbench), `gen_bensin.py` (prefabs, lager, `speltest\bensin.txt`), `run_bensin.py [steg,steg]` (en köslot). Egna motiv: `make_grafik.py`, `make_reklam.py`.
+- Första importen är gjord och granskad på bild. Dörrar, gångvägar, rivning och tankning är INTE provade (samlat speltest).
+- `DecalEntity` (vanilla `Prefabs/Decals`) som barn till stationen syntes inte på vår egen asfalt. Orsaken är inte utredd. Fläckarna ligger nu som platta rutor 8 mm över asfalten i modellen, med spelets egna dekalmaterial, och syns bra i Workbench.
+- Vanilla `Win_ShopModern_E` och `Door_ShopModern_E` har rostiga galler i samma nät. Fönstren har därför egna karmar i modellen med vanilla-glasen som barn. Glasen (`Glass_*`) ärver redan `Hierarchy` från `DestructibleGlass_Base.et`: ge dem ingen egen, det ger felet "component Hierarchy cannot be combined".
+- Importväntan: se "Gemensamt för alla trådar" nedan.
+- Vit grafik i förprovningen berodde på att `gen_bensin.py pre` skrev om .emat-filerna utan texturkoppling i den levande modden. Nu läser `pre` texturens GUID när .edds.meta finns. Gäller alla generatorer: ett försteg får aldrig nollställa färdiga material.
+- `ShelfUniversal_01`: kollidern är en hel låda, så strålmätning ger inga hyllplan. Ovansidor lästa ur modellens punkter: 0,59, 1,08, 1,57 och 2,07 m. Materialplatsen i `Glass_*` heter `Common/Materials/Glass_generic`, inte som .emat-filen.
+- Workbench-tur 09:55–10:04: ruinen importerad (`SO_Lamellhus_3van_Ruin.xob`, inga nya .emat: materialen länkas via `_GUID` i FBX-namnen). Inläsningskontroll (`run_gm_test2.py`, steg `loadcheck`): ruin, lamellhus, trähus Falu, bondgård Falu och de tre möbelgrupperna laddar alla (7/7). Inga fel från våra filer i loggen, bara Steam/DLC och UI-läckor vid avslut. Ruinen har 8 rasmassor: 1 Huge, 1 Large, 6 betong V4. Högar som är större än huset centreras och läggs en gång.
+- Lärdom: Blender skrev husets FBX in i modden 09:40 medan en annan tråds Workbench hade projektet öppet. Den Workbench byggde om husets .xob själv (09:40:34). Det blev rätt den här gången, men skriv FBX till modden bara i den egna sloten, eller utanför modden och kopiera in i sloten.
+- Stillbilderna U_glas150/U_glas300 hamnade under terrängen (y 22/35 är för lågt där). Glaset på avstånd provas i det samlade speltestet (`speltest\proto.txt`, husets egna koordinater).
+- Rivningen är OPROVAD i spel. Den provas i det samlade speltestet.
+
+## Tom ram på avstånd: MLOD för Big_02/Small_02 (2026-12-22)
+
+- Rapport: SO_Tavla_Big_Molnet syntes som tom ram i lamellhuset. Orsak: ramarna PaintingBig_02 och PaintingSmall_02 har en egen MLOD-textur (bakad framsida med tom duk: mörkt glas resp. vitt), och den var inte utbytt. Alla 13 tavlor i de ramarna såg tomma ut på avstånd; Big_01/Small_01 hade redan egen MLOD.
+- Rättning: `tools/tavlor/mlod02.py` gör `SO_Tavla_<namn>_MLOD_BCR.tif` (motivet i den bakade dukens ruta: Big_02 x 0..415, y 4..281 av 512 (den vita ytan överst), liggande så motivet vrids +90° (PIL rotate 90, kontrollerat: -90 blir upp och ner); Small_02 x 36..374, y 741..965 av 1024), `gen_tavlor.py` kopplar `PaintingBig_02_MLOD`/`PaintingSmall_02_MLOD` ({AACF1BB2806BCBBF}/{D12A289BCFB3A8C8}). Importerat och kontrollerat i WB 2026-12-22 (bilder på 25 och 50 m visar motiven). Tuvstarr provades först med -90 (upp och ner) och importerades om med +90 12:49; avkodad .edds har samma vridning som Molnet.
+
+## Småobjekt: brevlådor, mjölkpall, korvkiosk, telefonkiosk, kakelugnar, anslagstavlor (2026-12-22)
+Skript i `tools\smaobjekt\`. `bygg.sh` bygger och kontrollerar utan Workbench, `preview.py` ger förhandsbilder, `run_smaobjekt.py import,site,gen,capture [modeller]` är Workbench-turen. Miljövariabeln `TAGNING=korv_no,land` tar bara vissa bilder.
+- Prefabs: `Prefabs/Props/Nordic/Smaobjekt` (brevlådor, postlådor, mjölkpallar, fyra anslagstavlor), `Prefabs/Structures/BuildingParts/Nordic/Kakelugnar`, `Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk`, `Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_01.et`. Testlager `smaobjekt.layer`, tomt vid 1415 38 2885.
+- Läge: importerat, material kopplade, bilder från World Editor granskade. **Dörrarnas riktning, gångvägar och rivning är inte provade i spelet**; punkterna ligger i `speltest\smaobjekt.txt`.
+- **Vanillas glasmaterial `PhoneBooth_E_01_Window_Glass` är en atlas**: nederkanten har en TELEFON-skylt och till höger sitter en fingerskiva. Upprepande UV ger en grå ruta i glaset. Lägg UV i övre delen (u .04–.46, v .50–.97).
+- **`ST_Tiles_House_01/02/03` och `ST_Floor_ShopModern_E_01` är fyra olika golv i samma textur** och kan inte upprepas över en yta. `ST_Tiles_Granite_01` och `ST_Tiles_Mosaic_1m_01` kan upprepas.
+- **Ljusa färger blir vita i solen**: trä (`ST_WoodPlain_Rough_01`) med färgfaktor 0,75 såg vitmålat ut, papper med 1,0 brände ut texten. Rättat till cirka 0,30 respektive 0,66–0,70, sett rätt i World Editor. Mässing 0,60/0,36/0,10 blev blekt gul; sänkt till 0,24/0,125/0,03 (kontrolleras i turen nordic-utemiljo).
+- Kör inte om Blender-bygget i onödan: alla FBX får ny tidsstämpel, även de oförändrade. Lägg tillbaka de oförändrade med gammal tid före turen.
+- Rader i `tools\objektlista\katalog.py` läggs in av tråden för objektlistan.
+
+## Sjöbod, båthus och eka (2026-12-22)
+- `Prefabs/Structures/Infrastructure/Nordic/Sjobod/`: `SO_Sjobod_01` (röd, `_Gul`, `_Gra`, `_Vit`), `SO_Bathus_01` (röd, `_Gra`), `SO_Eka_01`, `SO_Bathus_Port`. Ruiner i `Dst/`. Lokal -Z är vattensidan. Båthusets och ekans y=0 är vattenlinjen.
+- Verktyg i `tools\sjobod\`: `bygg.sh` (Blender), `matt.py` (mått på vanillas prefabs utan Workbench), `gen_sjobod.py` (material, prefabs, möbler, kontroller; miljövariabeln `SO_MOD` = torrkörning mot en kopia), `SO_SjoStrandPlugin.c` (mäter strandlinjen och höjden på bord och hyllor), `tomt.py`, `run_sjobod.py` (könamn nordic-sjobod; `SJO_FBX` och `SJO_SHOTS` begränsar import och bilder).
+- Ärvt dörrblad som skrivs över i en egen DoorSet: ta med `Hierarchy "{7642683606C70747}" { PivotID "Socket_door_left" }` (resp. right). Utan den hamnade båda portbladen vid karmens origo, ovanpå varandra. Rättat och kontrollerat på bild 13:04.
+- Havsytan syns inne i en öppen båt: durken måste vara tät och ligga över vattenlinjen (13 cm här). Rättat och kontrollerat på bild 13:04.
+- ST_WoodPlanks_01 är mycket mörkare än ST_WoodPlain_Mid/Clean med samma `Color_1`. Använd samma textur på panel och lockribb, annars lyser ribborna.
+- `.xob` får sin .fbx-fils ändringstid. `imp()` i `run_sjobod.py` sätter därför .fbx 20 s framåt så att `wb.py --close-when-built` godtar filen (inte provat i en riktig import än).
+- Läge: importerat, färgvarianter, port och eka granskade på bild. Dörrar, gångvägar och rivning är INTE provade (samlat speltest, `speltest\sjobod.txt`).
+
+## Utemiljö: busskurar, flaggstång, återvinningsstation, lekplats, dass (2026-12-22)
+Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lånas från `tools\smaobjekt\`. `bygg.sh` bygger till `.tmp\utemiljo\in` och rör inte modden, `preview.py` ger förhandsbilder, `run_utemiljo.py lagg,import,site,gen,capture` är Workbench-turen (könamn nordic-utemiljo).
+- Prefabs i `Prefabs/Props/Nordic/Utemiljo`: `SO_Busskur_Glas_01`, `SO_Busskur_Tra_01`, `SO_Hallplats_01`, `SO_Flaggstang_Flagga/_Vimpel/_Tom`, `SO_Atervinningsstation_01` och `SO_Lekplats_01` (hela samlingar) samt varje del för sig (`SO_Atervinning_*`, `SO_Lek_*`). Dasset är byggnad: `Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et`. Samlingarna är raka: lägg dem på plan mark.
+- Flaggan är vanillas animerade duk `Flag_1_2.et` med eget tyg (UV: duken ligger i v .047–.56 av texturen) och skala 1,5 (vimpeln 1,9).
+- Torrkörning: `UTE_MOD=<låtsasmodd>` kör hela generatorn mot påhittade .meta-filer.
+- Testpunkter: `speltest\utemiljo.txt` (skrivs av generatorn). Alla `.emat` skrivs av steget `lagg` innan Workbench startar.
+- **Inte importerat och inte provat i spelet än.** Osäkert: om den skalade flaggduken rör sig rätt, dassdörrens riktning, glasrutorna, rivningen.
+
+### Kyrkkonst (2026-12-22)
+- Egen kyrkkonst i `Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_*.et` (vanillans tavelramar, samma recept som tools/tavlor): Altartavla, Psalmtavla, bonaderna Herde, Kommen, Frid, GudKarlek, Barnen, Valkommen. Bibelorden ur 1917 års översättning (fri). Skript `tools/kyrka/kyrkkonst.py` (`tex`, `gen`), GUID i `kyrkkonst_guids.json`; körs i sloten med `SO_STEPS=konst,capture`.
+- Ommöblerat: altartavla på absidens vägg under fönstret, psalmtavla högt fram på södra väggen, bokbord med psalmböcker + luciatavla i vapenhuset, krukväxter i främre hörnen, korstolar, Carpet_02 x3 i mittgången (1.52 m, ryms), uppslagen bok på altaret. 23/23 kontroller OK, bilder OK i Workbench 2026-12-22.
+- `tools/kyrka/vanilla_bounds.py`: gränser för vanilla-prefabs ur .xob-filernas HEAD-block, utan Workbench.
+- Testpunkter för det samlade speltestet: `speltest\kyrka.txt`.
+
+## Gemensamt för alla trådar: Workbench och filer i mod\ (2026-12-22)
+- **Skriv bara i `mod\` när ingen annan håller `Q:\Claude\wb\wb.lock`.** Workbench läser om filerna direkt, och den som har det öppet får fel i sin logg. Gäller generatorer, Blender-export och materialförsteg. Exempel på spärr: `LOCK` överst i `tools\bensin\gen_bensin.py`.
+- **Importen står stilla efter "Build successful" till tidsgränsen:** Workbench ger .xob exakt samma ändringstid som sin .fbx (mätt på 8 modeller), men `wb.py --close-when-built` kräver filer nyare än starten. Lösning: `touch` på de berörda .xob-filerna när loggen har "[WBB] jobs done" och ett "Build successful" per modell. Då stänger wb.py Workbench själv.
+  Färdig funktion att kopiera: `stampla(start)` i `tools\bensin\run_bensin.py`, startas som tråd i `imp()` före importen. Den ligger bara i mackens skript, inte i `wb.py`. `touch` för hand mitt i en stillastående import är provat och fungerar; den automatiska versionen är inte provad i en riktig import än.
+- **Alternativ till `touch`: `tools\wb_fix\import_asset.py`** (kopia av basens verktyg med rättad väntan, 2026-12-22). En fil räknas som byggd även när dess tid eller storlek har ändrats sedan starten. Byt bara sökvägen i ditt skript, argumenten är desamma: `ROOT / "tools" / "wb_fix" / "import_asset.py"` i stället för `HARNESS / "import_asset.py"`. Allt annat (`wb.py plugin`, `capture.py`) körs som förut från basen. Kopian använder samma lås, `Q:\Claude\wb\wb.lock`.
+  Provad mot en låtsad Workbench (klar efter 6 s, och ger fortfarande fel när filen inte byggs om), inte i en riktig import än. Har skriptet redan en egen fungerande `touch`-lösning behöver det inte byta. Sedan 2026-12-22 finns samma rättning även i basen (`workbench-api-baseline\tools\wb.py`, godkänt av användaren), så nya skript kan använda basen direkt. Originalet ligger i `tools\wb_fix\wb_original_2026-12-22.py`.
+
+## Livsmedelsbutik CIPCA (2026-12-22)
+- Prefabs i `Prefabs/Structures/Commercial/Nordic/`: `SO_Lanthandel_01.et` (hela butiken med inredning), `Dst/SO_Lanthandel_01_Ruin.et`, `Furniture/SO_Lanthandel_01_furniture_01.et`, 18 egna inredningsdelar i `Inredning/`. Namnet CIPCA är ägarens. Modeller och material i `Assets/Structures/Commercial/Nordic/Lanthandel/`.
+- Verktyg i `tools\butik\`: `make_textures.py` och därefter `make_reklam.py` (måste köras sist, annars saknas reklamytorna i atlas.json), `lanthandel.py` (Blender), `gen_butik.py` (plan, 51 kontroller, prefabs; `--layer` skriver testvärldens lager), `tomt.py`, `run_butik.py`. Testpunkter: `speltest\butik.txt`.
+- Skyltfönster utan galler: egna karmar i modellen + spelets `Glass_290x162` och två `Glass_54x140` (vridna 90 grader). Glasen ärver redan en Hierarchy: lägg ingen egen, det ger "Hierarchy cannot be combined".
+- `Rack_01_Long`: hyllplan på 0,385, 0,88, 1,38 och 1,876 m (de tre lägsta avlästa i bild, det översta mätt).
+- Importerad och sedd i Workbench 2026-12-22 13:01, inga butiksfel i loggen. Ruinen är importerad men INTE sedd: den låg under marken i testvärlden (y = 0). INTE provat i spel än: dörrarnas riktning, gångvägar, rivning (samlat speltest).
+
+## Maskinhall och fabrik (2026-12-22)
+- `SO_Maskinhall_Falu/_Ljusgra` (omfärgad Warehouse_01, egen inredning) och `SO_Fabrik` (FactoryHall_E_01 + egen påbyggnad: skylt, lasttak, entrétak, ventilation) i `Prefabs/Structures/Industrial/Nordic/`. Allt genereras av `tools\hallar\` (`run_hallar.py`, steg probe,site,plan,gen,import,capture; `gen_hallar.py` vägrar skriva när en annan tråd håller Workbench).
+- Portarna i maskinhallen sitter i östra gaveln och på norra långsidan.
+- **Fabriken måste ligga på absolut höjd i lagret** (markens höjd som y). Med y 0 hamnar den 39 m under marken i testvärlden. Maskinhallen följer marken.
+- **FactoryHall_E_01 är redan möblerad av vanilla** (400 saker) genom två möbelprefabs, `FactoryHall_E_01_furniture_basement_01/_floor_01` (ID 57132DCB5CEA6D51 och 57132DCB5DE81741). Mätningen i Workbench listar dem inte: läs dem med `inred.vanillamobler()`, annars krockar egna saker med dem.
+- **Svenska skyltar:** `tools\hallar\skyltar.py` ritar 13 egna texturer med samma indelning som vanillans `SignIndustrial_*`. 48 tjeckiska skyltar i fabriken byts genom överskrivning på samma ID (MeshObject `5872F0EB7FA40561`). Materialen i `Assets/.../Industrial/Nordic/Skyltar/Data` kan användas av andra hus; färdiga prefabs finns för `SO_Skylt_Glasogon` och `SO_Skylt_Rokning`.
+- Höbalar (stora): 1,15 m i höjdled per lager.
+- Sett i editorbilder i Workbench 1.9.0.42. Fikabordet i herrtoaletten togs bort efter sista bilderna. **Inte provat i spel:** dörrar, gångvägar, rivning (`speltest\maskin.txt`).
+
+## Villa 60-tal: inredning (2026-12-22)
+
+- Layout i `tools\villa_inred.json` (borttag, `clear`-rektanglar, tillägg, `placed` efter kontroll, bildpunkter). `tools\villa_inred.py input|plan|check --fix|speltest`, Workbench-svep `tools\run_villa_inred.py` (`--bilder` = bara gen + bilder). Mätplugin `tools\plugins\SO_VillaProbePlugin.c`.
+- Mätt 12:49: alla tre modellerna (t/sf/sr) har samma golv och väggar. Möblerna i husets furniture-prefab syns INTE som barn i entitetsträdet; de mäts ur strålrutnätet (0.25 m) som lådor golv..ovansida. Hallväggen mot sovrummet är 0.4 m tjock (x -5.53..-5.13).
+- Förrådet (x 0.9..3.7, z -4.95..-0.3) är nu tonårsrum. 33 tillägg, inga krockar, alla rum nås, dörrbladens slagytor fria (garageportarna, golv 0, undantagna: de går utåt).
+- Enforce: `st` är reserverat, går inte som variabelnamn.
+- Speltestpunkter: `speltest\villa.txt` (alla tre skinnen).

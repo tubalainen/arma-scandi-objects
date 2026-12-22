@@ -1,0 +1,1 @@
+# villa 60-tal (tools\villa_inred.py speltest; dörrarna ur mätningen, husets lokala koordinater)

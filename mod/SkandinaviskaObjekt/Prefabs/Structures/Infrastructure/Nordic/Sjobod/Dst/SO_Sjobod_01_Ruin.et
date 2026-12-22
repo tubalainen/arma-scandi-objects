@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "24FA057F5D0B7AB8"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{C7D3306821339819}Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Ruin.xob"
+  }
+ }
+}

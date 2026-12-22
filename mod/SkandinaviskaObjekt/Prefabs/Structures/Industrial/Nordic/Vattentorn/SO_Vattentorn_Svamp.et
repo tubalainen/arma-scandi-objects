@@ -1,0 +1,92 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "8755D7FFA13B9996"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{0753B5C030988F29}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{F12ED2D25D4E01C2}" : "{809BE3CAD3BB1141}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Brick_Huge.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{690E9B9F3A43E446}Prefabs/Structures/Industrial/Nordic/Vattentorn/Dst/SO_Vattentorn_Svamp_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "4F6D2CCAD1B42E65"
+   components {
+    Hierarchy "{F7EEF11370D357EF}" {
+    }
+   }
+   coords -2.511 9.649 -1.45
+   angles 0 60 90
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "5C3AFACB86255AB9"
+   components {
+    Hierarchy "{AFBA53C4B78CE61C}" {
+    }
+   }
+   coords 2.511 6.591 1.45
+   angles 0 240 90
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "877164C7AF40534F"
+   components {
+    Hierarchy "{A5D5C8D2A7E89593}" {
+    }
+   }
+   coords 2.511 13.726 1.45
+   angles 0 240 90
+  }
+  GenericEntity : "{1E01D526381C4B60}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalDoor_01_R_EXT.et" {
+   ID "3B21A1CDCBEEA756"
+   coords 0 26.65 -2.9
+   angles 0 180 0
+  }
+  GenericEntity : "{1E01D526381C4B60}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalDoor_01_R_EXT.et" {
+   ID "B27E4183BD8B0376"
+   coords -0.85 0.15 -7.3
+   angles 0 180 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "8AE9A1AC54A10A78"
+   components {
+    Hierarchy "{81CD658FFD27C447}" {
+    }
+   }
+   coords 0.75 2.01 -7.3
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "E146AE252E17FC80"
+   components {
+    Hierarchy "{45B70672DCE69A6A}" {
+    }
+   }
+   coords 2.4 2.01 -4.6
+   angles 0 270 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "7734D828A32191A3"
+   components {
+    Hierarchy "{27EAB80289CF1AA8}" {
+    }
+   }
+   coords -2.4 2.01 -4.6
+   angles 0 90 0
+  }
+  GenericEntity : "{B3D4324036ED5AD9}Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Svamp_furniture.et" {
+   ID "EBF44968419CA905"
+   coords 0 0 0
+  }
+ }
+}

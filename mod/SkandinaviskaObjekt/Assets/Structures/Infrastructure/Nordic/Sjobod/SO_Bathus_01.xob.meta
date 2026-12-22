@@ -1,0 +1,90 @@
+MetaFileClass {
+ Name "{0CA5A8940EB27713}Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9A1D044103E1}" {
+     SourceMaterial "SO_Sjo_Trim"
+     AssignedMaterial "{01CB831F4FED77E7}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Trim.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0441038A}" {
+     SourceMaterial "SO_Sjo_Raw"
+     AssignedMaterial "{F94D7C82089725A5}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Raw.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D04410387}" {
+     SourceMaterial "SO_Sjo_Papp"
+     AssignedMaterial "{8FB46E149C7397A5}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Papp.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D04410383}" {
+     SourceMaterial "SO_Sjo_Beam"
+     AssignedMaterial "{D10F0CE95E4F8CF8}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Beam.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0441039A}" {
+     SourceMaterial "SO_Sjo_Stone"
+     AssignedMaterial "{3527D2DC24882871}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Stone.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D04410397}" {
+     SourceMaterial "SO_Sjo_Panel"
+     AssignedMaterial "{749F731782BD0910}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D04410391}" {
+     SourceMaterial "SO_Sjo_Lakt"
+     AssignedMaterial "{A02EAD36155C9677}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Lakt.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D044103AC}" {
+     SourceMaterial "SO_Sjo_Deck"
+     AssignedMaterial "{BD8A162E19FC3FD9}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Deck.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D044103AE}" {
+     SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
+     AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D044103A5}" {
+     SourceMaterial "PRT_130x142_A_EM_32EEDB65CD635FAA"
+     AssignedMaterial "{32EEDB65CD635FAA}Assets/_SharedMaterials/Portals/PRT_130x142_A_EM.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bathus {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bathus {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{075A6208C03D9D6E}Common/Materials/Game/tiles_roof.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bathus_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{075A6208C03D9D6E}Common/Materials/Game/tiles_roof.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

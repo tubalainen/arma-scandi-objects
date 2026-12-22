@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B04D5411BA6C0716}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Lampa.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

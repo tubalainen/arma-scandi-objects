@@ -1,0 +1,13 @@
+GenericEntity : "{52DF7372676313FC}Prefabs/Structures/BuildingParts/Graffiti/Graffiti_FIA_V1.et" {
+ ID "5E047E6807CD4EE2"
+ components {
+  MeshObject "{5E047E6807CD4ED7}" {
+   Materials {
+    MaterialAssignClass "{7552DC04FBE63F0F}" {
+     SourceMaterial "Graffiti_01"
+     AssignedMaterial "{E2637FE2AA3012F9}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_TextN_Vit.emat"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+# smahus: garage, bodar och carport (trad nordic-smahus). Koordinater i husets egna (yaw 0).
+H SO_Garage_Vit.et
+D 2
+W in_genom_porten 0 1.2 6 0 1.2 -3
+C garage_inne 0 1.7 2.5 0 -0.2 -1
+B
+H SO_Friggebod_Falu.et
+D 1
+W in_genom_dorren 0.69 1.3 4 0.5 1.3 0.2
+C friggebod_inne 0.69 1.8 1.1 -0.3 -0.3 -1
+C friggebod_ute 0 1.8 5 0 -0.2 -1
+B
+H SO_Forrad_Falu.et
+D 1
+W in_genom_dorren -4 1.6 0.05 0 1.6 0.05
+C forrad_inne -1.2 2.0 0.05 1 -0.3 0
+B
+H SO_Forrad_Liten_Falu.et
+D 1
+W in_genom_dorren -0.47 1.2 4 -0.47 1.2 0.1
+C forrad_liten_inne -0.47 1.7 0.9 0.2 -0.3 -1
+B
+H SO_Vedbod_Falu.et
+W in_fran_oppna_sidan 0 1.2 -5 0 1.2 0
+C vedbod -1 1.8 -5 0.2 -0.2 1
+B
+H SO_Carport_01.et
+W kor_in 0 1.2 -6 0 1.2 2
+C carport 0 1.8 -7 0 -0.15 1

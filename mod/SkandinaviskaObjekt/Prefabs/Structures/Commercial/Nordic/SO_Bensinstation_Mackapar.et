@@ -1,0 +1,120 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{1BE4D6219D38BA0C}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Plan.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ IsBuilding 0
+ {
+  GenericEntity : "{72E42BEAFED9B5A7}Prefabs/Props/Garbage/Bins/GarbageContainer_01.et" {
+   ID "35F8F34844563128"
+   coords 1.5 0.04 7
+  }
+  GenericEntity : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+   ID "9C40F6AE6FA1AACA"
+   coords 5.6 0.09 7.2
+  }
+  GenericEntity : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
+   ID "D10C909A5A4B1EB2"
+   coords -3.3 0.04 6.5
+   angles 0 4 0
+  }
+  GenericEntity : "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et" {
+   ID "DB4DFF5459F0D124"
+   coords 3.55 0.04 6.2
+   angles 0 20 0
+  }
+  GenericEntity : "{6FD54E69CFDD6B07}Prefabs/Props/Industrial/BarrelFuel_01_closed_old.et" {
+   ID "55531C1E0DDB14E1"
+   coords 4.2 0.04 6.05
+   angles 0 70 0
+  }
+  GenericEntity : "{C8C36ADC9DFC5FBB}Prefabs/Props/Crates/Crate_01_red.et" {
+   ID "42BA832C1053A5F9"
+   coords -2.36 0.04 5.8
+   angles 0 3 0
+  }
+  GenericEntity : "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et" {
+   ID "25D88DFA49777B76"
+   coords -2.36 0.27 5.8
+   angles 0 -4 0
+  }
+  GenericEntity : "{F3421D70839BA998}Prefabs/Props/Crates/CardboardBox/CardboardBox_04.et" {
+   ID "40EE7DB69DF7E82F"
+   coords -1.7 0.04 6
+   angles 0 12 0
+  }
+  GenericEntity : "{D27D94CE584C22E6}Prefabs/Props/Garbage/Cardboard/Cardboard_02.et" {
+   ID "A571DC996582D660"
+   coords -0.2 0.04 5.95
+   angles 0 8 0
+  }
+  GenericEntity : "{B69B4902BAF5B1B9}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_02.et" {
+   ID "2753E51B1FAB1AB9"
+   coords -1.4 0.04 7.6
+   angles 0 30 0
+  }
+  GenericEntity : "{B2DCC836439482A9}Prefabs/Props/Garbage/Generic/GarbageGeneric_01_sparse.et" {
+   ID "F008BA3B09EBE94F"
+   coords 3.2 0.04 7.3
+   angles 0 60 0
+  }
+  GenericEntity : "{985C3871D40C7F7B}Prefabs/Props/Garbage/Generic/Litter_01_small.et" {
+   ID "E089D37F4F2C298F"
+   coords -0.4 0.04 6.9
+   angles 0 130 0
+  }
+  GenericEntity : "{985C3871D40C7F7B}Prefabs/Props/Garbage/Generic/Litter_01_small.et" {
+   ID "1ED557C0D5321FB9"
+   coords 9.6 0.04 -5.8
+   angles 0 20 0
+  }
+  GenericEntity : "{DA861447E6D426AE}Prefabs/Props/Industrial/Repair/VehicleGarbage_01_pile_small.et" {
+   ID "EF9FB6FC6472C1A4"
+   coords 6.8 0.04 7
+   angles 0 200 0
+  }
+  GenericEntity : "{4A6CAB11852FD31C}Prefabs/Props/Furniture/Chair_01/Chair_01_yellow.et" {
+   ID "A39D41EF607252D5"
+   coords 5 0.04 5.95
+   angles 0 10 0
+  }
+  SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et" {
+   ID "BD1561DEE9050419"
+   coords 0 0 0
+  }
+  SCR_DestructibleBuildingEntity : "{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et" {
+   ID "010F93FFEA92E7F6"
+   coords 0 0 -13.5
+  }
+  SCR_DestructibleBuildingEntity : "{3563739CB818DE80}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et" {
+   ID "27004B4291EE49BA"
+   coords -11.6 0 -19.6
+   angles 0 90 0
+  }
+  GenericEntity : "{AC677FDA8A9378C4}Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et" {
+   ID "D620772ABFC81CD5"
+   coords -5.1 0.15 -13.5
+  }
+  GenericEntity : "{AC677FDA8A9378C4}Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et" {
+   ID "E3F99E3BC1DC1BE9"
+   coords -2.9 0.15 -13.5
+  }
+  GenericEntity : "{AC677FDA8A9378C4}Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et" {
+   ID "FF76871F4B03CEF8"
+   coords 2.9 0.15 -13.5
+  }
+  GenericEntity : "{AC677FDA8A9378C4}Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et" {
+   ID "7BFFD8A02E004D81"
+   coords 5.1 0.15 -13.5
+  }
+ }
+}

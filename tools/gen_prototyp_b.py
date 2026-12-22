@@ -13,6 +13,7 @@ import os
 import math
 import re
 import secrets
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,8 +119,47 @@ DOOR_EXT = "{96FE174FB59A3532}Prefabs/Structures/BuildingParts/Doors/DoorSet_Vil
 DOOR_INT = "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et"
 
 
-def child(cls: str, prefab: str, key: str, pos, yaw: float, ind: str = "  ", pitch: float = 0) -> str:
-    s = f'{ind}{cls} : "{prefab}" {{\n{ind} ID "{gid("ent:" + key)}"\n{ind} coords {f3(pos)}\n'
+sys.path.insert(0, str(Path(__file__).parent / "radhus"))
+import matt as _matt  # noqa: E402   (läser vanilla-prefabs ur paken, utan Workbench)
+_LOOSE: dict[str, bool] = {}
+
+
+def chain_has_hier(ref: str) -> bool:
+    path, t = re.sub(r"^\{[0-9A-F]+\}", "", ref), ""
+    while path:
+        f = MOD / path
+        x = f.read_text(encoding="utf-8-sig") if f.exists() else _matt.text(path)
+        t += x + "\n"
+        m = re.match(r'[^{]*"\{\w+\}([^"]+)"', x)
+        path = m and m[1]
+    return re.search(r"^  Hierarchy\b", t, re.M) is not None
+
+
+def loose(ref: str) -> bool:
+    """Behöver barnet en egen Hierarchy för att följa med när huset rivs? (NOTES.md, Radhus): ja om ingen i
+    baskedjan har en och barnet saknar fysik, är vårt eget (SO_) eller är en SCR_DestructibleEntity.
+    Aldrig där baskedjan redan har en (affischer): dubbla gör att de blir kvar."""
+    if ref in _LOOSE:
+        return _LOOSE[ref]
+    path, t, own = re.sub(r"^\{[0-9A-F]+\}", "", ref), "", "/SO_" in ref
+    while path:
+        f = MOD / path
+        x = f.read_text(encoding="utf-8-sig") if f.exists() else _matt.text(path)
+        t += x + "\n"
+        m = re.match(r'[^{]*"\{\w+\}([^"]+)"', x)
+        path = m and m[1]
+    _LOOSE[ref] = not re.search(r"^  Hierarchy\b", t, re.M) and (
+        own or not re.search(r"^  RigidBody\b", t, re.M) or re.search(r"^SCR_DestructibleEntity\b", t, re.M) is not None)
+    return _LOOSE[ref]
+
+
+def child(cls: str, prefab: str, key: str, pos, yaw: float, ind: str = "  ", pitch: float = 0, hier=None) -> str:
+    s = f'{ind}{cls} : "{prefab}" {{\n{ind} ID "{gid("ent:" + key)}"\n'
+    if hier is None:
+        hier = cls != "StaticModelEntity" and loose(prefab)
+    if hier:   # stabil GUID per barn (nyckeln), så filen inte ändras mellan körningar
+        s += f'{ind} components {{\n{ind}  Hierarchy "{{{gid("hier:" + key)}}}" {{\n{ind}  }}\n{ind} }}\n'
+    s += f"{ind} coords {f3(pos)}\n"
     if yaw % 360 or pitch:
         s += f"{ind} angles {pitch:g} {yaw:g} 0\n"
     return s + f"{ind}}}\n"
@@ -137,7 +177,7 @@ for n, o in enumerate(INFO["openings"], 1):
         t = math.radians(o["yaw"])
         cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
         rx, rz = cx * math.cos(t) + cz * math.sin(t), -cx * math.sin(t) + cz * math.cos(t)
-        kids.append(child("GenericEntity", BAL, f"lam:door{n}", (o["x"] - rx, o["y"] - y0, o["z"] - rz), o["yaw"]))
+        kids.append(child("GenericEntity", BAL, f"lam:door{n}", (o["x"] - rx, o["y"] - y0, o["z"] - rz), o["yaw"], hier=not chain_has_hier(BAL)))
         continue
     if o["kind"] != "window":
         # Ytterdörrar slår utåt (speltest 2026-12-21). DoorSet öppnar mot sin lokala +Z (entrédörren med
@@ -149,10 +189,10 @@ for n, o in enumerate(INFO["openings"], 1):
             o = dict(o, yaw=90 if o["x"] > 0 else 270)
         DOORS.append(o)
     if o["kind"] == "window":
-        kids.append(child("Building", WIN, f"lam:win{n}", (o["x"], o["y"] + o["h"] / 2, o["z"]), o["yaw"]))
+        kids.append(child("Building", WIN, f"lam:win{n}", (o["x"], o["y"] + o["h"] / 2, o["z"]), o["yaw"], hier=not chain_has_hier(WIN)))
     else:
         pref = DOOR_EXT if o["kind"] == "door_ext" else DOOR_INT
-        kids.append(child("GenericEntity", pref, f"lam:door{n}", (o["x"], o["y"], o["z"]), o["yaw"]))
+        kids.append(child("GenericEntity", pref, f"lam:door{n}", (o["x"], o["y"], o["z"]), o["yaw"], hier=not chain_has_hier(pref)))
 
 # ------------------------------------------------------------------ möbler
 # lokala gränser (x0, x1, z0, z1) uppmätta med SO_SocketProbePlugin
@@ -288,7 +328,7 @@ MOTIV = {   # (vanilla-plats) -> motiv per lägenhet
     ("PaintingBig_01_V3", 0.45): ["Big_BonadBortaBra", "Big_BonadHjarterum", "Big_BonadHallTruten",
                                   "Big_BonadHallTrutenNabb", "Big_BonadHjarterum", "Big_BonadBortaBra"],  # matplatsen
     ("PaintingSmall_01_V2", -1.0): ["Small_BonadSvenskTiger", "Small_Dalahast", "Small_Midsommardans"] * 2,
-    ("PaintingBig_02_V5", -2.5): ["Big_Molnet", "Big_Tuvstarr", "Big_BonadVantar"] * 2,             # över sängen
+    ("PaintingBig_02_V5", -2.5): ["Big_AffischNorrland", "Big_Tuvstarr", "Big_BonadVantar"] * 2,   # inte Molnet (tom ram i spel)             # över sängen
     ("PaintingSmall_02_V7", 4.7): ["Small_AlgSkogsbryn", "Small_RottHus", "Small_BonadEgenHard",
                                    "Small_BonadMorgonstund", "Small_RottHus", "Small_AlgSkogsbryn"],  # över byrån
 }
@@ -301,7 +341,9 @@ def rekv(name):
     return f"{{{g.group(1)}}}Prefabs/Props/Decorations/Rekvisita/SO_{name}.et" if g else None
 REKV = {   # vanilla-förälder -> egna varianter per lägenhet
     "Carpet_03_base": ["Matta_BlaVit", "Matta_RodGra"] * 3,
-    "TablePhotoFrame_01_base": ["Foto_Sommarstugan", "Foto_Dalarna", "Foto_Midsommar"] * 2,
+    "TablePhotoFrame_01_base": ["Foto_Sommarstugan", "Foto_Norrsken", "Foto_Dalarna", "Foto_Fyren", "Foto_Midsommar",
+                                "Foto_Algen", "Foto_Skargarden", "Foto_Lucia", "Foto_GodJul", "Foto_Blabar",
+                                "Foto_Bjorkar", "Foto_Fjall", "Foto_Eka"],          # omgång 3 (bordstavlor) 2026-12-22
     "PosterSingle_A1": ["Affisch_Midsommar", "Affisch_Norrland", "Affisch_Dansband", "Affisch_Nationaldag",
                         "Affisch_Socialmoderaterna", "Affisch_Arvikafestivalen2004"],
     "PosterSingle_A3": ["Affisch_Kraftskiva", "Affisch_Allemansratten", "Affisch_Loppis", "Affisch_Fika",
@@ -580,7 +622,7 @@ if RA and LKEY in BOUNDS:
                          ("stegens topp når upp till hålet (< 0.6 m kvar)", _yr(RA["wall_z"]) - (ytop + lb[4]) < 0.6)]
     else:
         LADDER_CHECK += [("stegens topp över takytan", ytop + lb[4] > _yr(RA["wall_z"]))]
-    kids.append(child("GameEntity", LADDER, "lam:ladder", (RA["ladder_x"] - (lb[0] + lb[3]) / 2, ytop, RA["wall_z"] - lb[2] + 0.02), 0))
+    kids.append(child("GameEntity", LADDER, "lam:ladder", (RA["ladder_x"] - (lb[0] + lb[3]) / 2, ytop, RA["wall_z"] - lb[2] + 0.02), 0, hier=not chain_has_hier(LADDER)))
 # Fyrens lucka (HatchSet_Lightbeacon, 1.48 x 1.48 m, öppningsbar; ägaren 2026-12-21: hellre vanilla än egen).
 # Luckan ligger i lokalt XY-plan (tunn i Z, uppmätt). Den läggs i takfallets plan över hålet: lokal +Z ska
 # peka längs takets normal (0, cos 22, -sin 22), dvs pitch ~ 90 + 22 grader; tecknet kontrolleras med probe2.
@@ -596,7 +638,7 @@ if RA and "HatchSet_Lightbeacon" in BOUNDS and RA.get("vanilla_hatch"):
     # lokal punkt (cx, cy, 0) ska hamna i hålets mitt på takytan. Rotation kring x med pitch p:
     # (y, z) -> (y cos p + z sin p ... ) beror på konventionen; vi lägger origo i hålets mitt och mäter.
     cx, cy = (hb[0] + hb[3]) / 2, (hb[1] + hb[4]) / 2
-    kids.append(child("GenericEntity", LB_HATCH, "lam:roofhatch_lb", (hx - cx, yroof, hz), 0, pitch=LB_PITCH))
+    kids.append(child("GenericEntity", LB_HATCH, "lam:roofhatch_lb", (hx - cx, yroof, hz), 0, pitch=LB_PITCH, hier=not chain_has_hier(LB_HATCH)))
 # HatchSet_Roof_01 är 2.1 x 1.85 m och står i lokalt XY-plan (uppmätt): för stor för hålet 1.0 x 1.4 m.
 if RA and "HatchSet_Roof_01_EXT_COV_B" in BOUNDS and os.environ.get("SO_ROOF_HATCH"):
     hb = BOUNDS["HatchSet_Roof_01_EXT_COV_B"]
@@ -619,9 +661,11 @@ print("takstege:", ", ".join(f"{n_} {'OK' if ok_ else 'FEL'}" for n_, ok_ in LAD
 FURN_REL = "Prefabs/Structures/Houses/Nordic/Furniture/SO_Lamellhus_3van_furniture_01.et"
 furn_ref = write(FURN_REL,
                  'GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {\n'
-                 f' ID "{gid("ent:lam:furnroot")}"\n {{\n' + "".join(furn) + " }\n}\n",
+                 f' ID "{gid("ent:lam:furnroot")}"\n'
+                 f' components {{\n  Hierarchy "{{{gid("hier:lam:furnroot")}}}" {{\n  }}\n }}\n'   # basen saknar en
+                 ' {\n' + "".join(furn) + " }\n}\n",
                  gid("res:" + FURN_REL), "EntityPrefabResourceClass")
-kids.append(child("GenericEntity", furn_ref, "lam:furnchild", (0, 0, 0), 0))
+kids.append(child("GenericEntity", furn_ref, "lam:furnchild", (0, 0, 0), 0, hier=False))
 
 # ------------------------------------------------------------------ ruinen (2026-12-22)
 # Som vanilla ApartmentBuilding_5I01: ruinprefab = StaticModelEntity : BuildingRuin_base med ruinens xob
@@ -640,7 +684,7 @@ _rmeta = MOD / (RUIN_XOB + ".meta")
 if _rmeta.exists() and RUIN_JSON.exists():
     RJ = json.loads(RUIN_JSON.read_text(encoding="utf-8"))
     RXG = re.search(r'Name "\{([0-9A-F]{16})\}', _rmeta.read_text(encoding="utf-8")).group(1)
-    rkids, skipped = [], []
+    rkids, skipped, seen = [], [], set()
     order = ["DebrisPile_HouseVillage_01_Huge", "DebrisPile_HouseVillage_01_Large", "DebrisPile_Concrete_01_Debris_V4"]
     for i, pl in enumerate(sorted(RJ["piles"], key=lambda q: q["h"])):
         name = order[0] if pl["h"] < 2.2 else order[1] if pl["h"] < 3.5 else order[2]
@@ -648,10 +692,17 @@ if _rmeta.exists() and RUIN_JSON.exists():
             skipped.append(name)
             continue
         x0, y0, z0, x1, y1, z1 = _B[name]
-        # Hela högen inom husets kontur (ruinen syns medan huset sjunker)
+        # Högen inom husets kontur där den får plats; är den större än huset (Huge 21x17 m, Large 15x16 m)
+        # centreras den i den ledden och får välla ut som rasmassor gör. En hög per sort och plats.
         hx, hz = (x1 - x0) / 2, (z1 - z0) / 2
-        cx = max(-RJ["L"] / 2 + hx + 0.3, min(RJ["L"] / 2 - hx - 0.3, pl["x"])) - (x0 + x1) / 2
-        cz = max(-RJ["D"] / 2 + hz + 0.3, min(RJ["D"] / 2 - hz - 0.3, pl["z"])) - (z0 + z1) / 2
+        def _fit(v, half, size):
+            return max(-half + size + 0.3, min(half - size - 0.3, v)) if size + 0.3 < half else 0.0
+        cx = _fit(pl["x"], RJ["L"] / 2, hx) - (x0 + x1) / 2
+        cz = _fit(pl["z"], RJ["D"] / 2, hz) - (z0 + z1) / 2
+        key = (name, round(cx), round(cz))
+        if key in seen:
+            continue
+        seen.add(key)
         rkids.append(child("StaticModelEntity", DEBRIS[name], f"ruin:debris{i}", (cx, RJ["floor"] - y0, cz), (i * 67) % 360 if hx == hz else (i % 2) * 180))
     if skipped:
         print("rasmassor utan mått, överhoppade:", ", ".join(sorted(set(skipped))))

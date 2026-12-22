@@ -1,0 +1,15 @@
+GenericEntity : "{10C26F96EF7A8CF5}Prefabs/Props/Core/Props_Base.et" {
+ ID "4CFF8BD538FA532F"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{95141A5D176F675A}Assets/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.xob"
+   LODFactors {
+    300 60 3
+   }
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

@@ -1,0 +1,24 @@
+GenericEntity : "{533AC2E8A0F5272A}Prefabs/Structures/BuildingParts/BuildingParts_Base.et" {
+ ID "5111E74D4E7A8DB6"
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Object "{A44FFAAB9FC88114}Assets/Props/Nordic/Smaobjekt/SO_Kakelugn_Rak.xob"
+   Materials {
+    MaterialAssignClass "{497888A0C8C8755E}" {
+     SourceMaterial "SO_Smaobjekt_KakelBand_EEA98B4AFA55B905"
+     AssignedMaterial "{D1833BA3D344DB45}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kakel.emat"
+    }
+   }
+   LODFactors {
+    20 5 1
+   }
+  }
+  RigidBody "{5111E74C06F5C1E1}" {
+   ResponseIndex "HugeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{58F896B4A67424D9}" {
+  }
+ }
+}

@@ -7,6 +7,10 @@ GenericEntity : "{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingB
      SourceMaterial "PaintingBig_02"
      AssignedMaterial "{C7650A9B877324EF}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_AffischMidsommar.emat"
     }
+    MaterialAssignClass "{0B55F100E80EDD55}" {
+     SourceMaterial "PaintingBig_02_MLOD"
+     AssignedMaterial "{7FF8D9C6A876DBDF}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_AffischMidsommar_MLOD.emat"
+    }
    }
   }
  }

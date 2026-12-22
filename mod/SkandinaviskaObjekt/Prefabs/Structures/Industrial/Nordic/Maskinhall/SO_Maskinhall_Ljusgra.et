@@ -1,0 +1,262 @@
+SCR_DestructibleBuildingEntity : "{E35EA41864A3B0ED}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{D5D501A2DEE93E60}Assets/Structures/Industrial/Houses/Warehouse_01/Warehouse_01.xob"
+   Materials {
+    MaterialAssignClass "{4EF00BC7327DBF9B}" {
+     SourceMaterial "warehouse_01_MetalWalls"
+     AssignedMaterial "{06D9CC7501289EC7}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Plat.emat"
+    }
+    MaterialAssignClass "{DB0283DF2E36291E}" {
+     SourceMaterial "warehouse_01_metal"
+     AssignedMaterial "{9C6A0844A9EF4DE2}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Detaljer.emat"
+    }
+    MaterialAssignClass "{69D491FCEF408BE7}" {
+     SourceMaterial "warehouse_01_inner_metal"
+     AssignedMaterial "{CD35BBF48EC7DE48}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Invandig.emat"
+    }
+    MaterialAssignClass "{D9C8AD6BFDCBBEF2}" {
+     SourceMaterial "warehouse_01_concrete"
+     AssignedMaterial "{C0E912BB181D9434}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Betong.emat"
+    }
+    MaterialAssignClass "{1871E2125D5EADCD}" {
+     SourceMaterial "warehouse_01_interior"
+     AssignedMaterial "{336E93067902718B}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Golv.emat"
+    }
+    MaterialAssignClass "{C4BA23FD1EA3E46D}" {
+     SourceMaterial "warehouse_01_MLod"
+     AssignedMaterial "{5F203FB748FD9C05}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_MLOD.emat"
+    }
+    MaterialAssignClass "{C384202F65A7E440}" {
+     SourceMaterial "warehouse_01_int_mlod"
+     AssignedMaterial "{020AC7310AEC9A56}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_int_mlod_Grey.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5D7AD0958CE7D71F}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{1EFB844ECE4C53BA}Prefabs/Structures/Industrial/Nordic/Maskinhall/Dst/SO_Maskinhall_Ljusgra_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{0BB684BD42CCD7E1}Prefabs/Structures/BuildingParts/Doors/DoorSet_Garage_E_03_EXT.et" {
+   ID "66EFA7849D7ACA08"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{8CEB01963A7FFEB0}" {
+       SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+       AssignedMaterial "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+      }
+      MaterialAssignClass "{3805BA7D205B3221}" {
+       SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+       AssignedMaterial "{097E5E0B4195CB49}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_garage_001"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity {
+     ID "5864884E712012FA"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{BD348D1BD9934B5D}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+         AssignedMaterial "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+        }
+        MaterialAssignClass "{F16EEC0568047852}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+         AssignedMaterial "{097E5E0B4195CB49}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat"
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "5864884E7120121A"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{FF45A6BC4DB057B4}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+         AssignedMaterial "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+        }
+        MaterialAssignClass "{BCAE725EDCB9DAB1}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+         AssignedMaterial "{097E5E0B4195CB49}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{0BB684BD42CCD7E1}Prefabs/Structures/BuildingParts/Doors/DoorSet_Garage_E_03_EXT.et" {
+   ID "06458E081D236D46"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{09A8208D3E11C919}" {
+       SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+       AssignedMaterial "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+      }
+      MaterialAssignClass "{48D2DC00287393E1}" {
+       SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+       AssignedMaterial "{097E5E0B4195CB49}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_garage_002"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity {
+     ID "5864884E712012FA"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{D6801A3966CD7873}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+         AssignedMaterial "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+        }
+        MaterialAssignClass "{7700C7CBC3FDF845}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+         AssignedMaterial "{097E5E0B4195CB49}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat"
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "5864884E7120121A"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{B1F8D3AC48011560}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+         AssignedMaterial "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+        }
+        MaterialAssignClass "{FA6D9EAA1FD197A1}" {
+         SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+         AssignedMaterial "{097E5E0B4195CB49}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "DD653FAFDA7FD76E"
+   components {
+    Hierarchy "{B9F6EB853E99DFC5}" {
+     Enabled 1
+     PivotID "socket_420x142_05"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "A8DC68F1019A38E9"
+   components {
+    Hierarchy "{EBBCBC66CF1DEB28}" {
+     Enabled 1
+     PivotID "socket_420x142_03"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "3B6D879C2BA894B1"
+   components {
+    Hierarchy "{BACA09938C038C63}" {
+     Enabled 1
+     PivotID "socket_420x142_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "41D40285643C61A7"
+   components {
+    Hierarchy "{66D0546A447F8C2E}" {
+     Enabled 1
+     PivotID "socket_420x142_07"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "A2ECD8A353F89C69"
+   components {
+    Hierarchy "{F41873B98AAAF251}" {
+     Enabled 1
+     PivotID "socket_420x142_06"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "49055ECD8162D44D"
+   components {
+    Hierarchy "{EA626118EE0CF961}" {
+     Enabled 1
+     PivotID "socket_420x142_09"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "E805EB7EC82342F2"
+   components {
+    Hierarchy "{17E114E9AEA5E31A}" {
+     Enabled 1
+     PivotID "socket_420x142_08"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{F88356BA8490D112}Prefabs/Structures/BuildingParts/Windows/Win_Warehouse_E_A/Win_Warehouse_E_A_420x142_4_B.et" {
+   ID "AAD1B854683EB602"
+   components {
+    Hierarchy "{3F164FFFEEAC80C4}" {
+     Enabled 1
+     PivotID "socket_420x142_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{C9F3D4A22C89C331}Prefabs/Structures/Industrial/Nordic/Maskinhall/Furniture/SO_Maskinhall_furniture.et" {
+   ID "33EBA5FFB231829D"
+   components {
+    Hierarchy "{CB936786A7A80312}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8BE5FAD69E7D4DD7}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Port.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

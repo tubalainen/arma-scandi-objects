@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "01EC270CFCB88280"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{EAAD15E9216B8BD2}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Fruktdisk_A.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

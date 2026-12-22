@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{95141A5D176F675A}Assets/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9CE2231EE72F}" {
+     SourceMaterial "SO_Station_Ballast"
+     AssignedMaterial "{7D16A6F7ACCB4440}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Ballast.emat"
+    }
+    MaterialAssignClass "{6B2C9CE2231EE7C4}" {
+     SourceMaterial "SO_Station_Edge"
+     AssignedMaterial "{BD687A8AFC81BC8C}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Edge.emat"
+    }
+    MaterialAssignClass "{6B2C9CE2231EE7ED}" {
+     SourceMaterial "SO_Station_Rail"
+     AssignedMaterial "{53E095B29C5172FC}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Rail.emat"
+    }
+    MaterialAssignClass "{6B2C9CE2231EE7E6}" {
+     SourceMaterial "SO_Station_Metal"
+     AssignedMaterial "{BC59E79F8D15E7D8}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Metal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Spar_20m {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Spar_20m {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Spar_20m_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

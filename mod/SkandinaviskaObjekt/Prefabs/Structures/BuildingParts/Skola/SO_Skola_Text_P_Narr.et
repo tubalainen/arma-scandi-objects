@@ -1,0 +1,13 @@
+GenericEntity : "{3E49A2FF5FFE1CA8}Prefabs/Structures/BuildingParts/Graffiti/Graffiti_Peace_V1.et" {
+ ID "5E047E6807CD4EE2"
+ components {
+  MeshObject "{5E047E6807CD4ED7}" {
+   Materials {
+    MaterialAssignClass "{0028C550CC53A54E}" {
+     SourceMaterial "Graffiti_01"
+     AssignedMaterial "{FFF5C41D732224E5}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_TextK_Penna.emat"
+    }
+   }
+  }
+ }
+}

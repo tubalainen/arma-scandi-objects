@@ -1,0 +1,110 @@
+{
+ "SO_Bensinstation_Butik": {
+  "dag": "2026-12-22 10:17",
+  "fel": [
+   "gång lager: stopp efter 16% mot Door_Village_E_A_RIGHT_INT_ST_B.et"
+  ],
+  "ok": false,
+  "text": "7 av 7 dörrar går upp. 15 av 16 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Bensinstation_Prisskylt": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Bensinstation_Skarmtak": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Carport_01": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria."
+ },
+ "SO_Fabrik": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat."
+ },
+ "SO_FarmHouse_E_1L01_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat."
+ },
+ "SO_Forrad_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Forrad_Liten_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Friggebod_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Garage_Vit": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat."
+ },
+ "SO_House_Wooden_E_1I01_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat."
+ },
+ "SO_Kyrka_Landsort": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat."
+ },
+ "SO_Ladugard_01": {
+  "dag": "2026-12-22 10:17",
+  "fel": [
+   "ingen ruin efter rivning"
+  ],
+  "ok": false,
+  "text": "9 av 9 dörrar går upp. efter rivning: 0 ruindelar, 0 annat."
+ },
+ "SO_Lamellhus_3van": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat."
+ },
+ "SO_Maskinhall_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [
+   "gång korbana: stopp efter 6% mot SO_Maskinhall_Falu.et"
+  ],
+  "ok": false,
+  "text": "4 av 4 dörrar går upp. 2 av 3 gångvägar fria. efter rivning: 21 ruindelar, 0 annat."
+ },
+ "SO_Skola_Tegel": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat."
+ },
+ "SO_Vedbod_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat."
+ }
+}

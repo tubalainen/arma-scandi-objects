@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{07A10CE10A1D40F3}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Kioskhylla.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C945564CF6495}" {
+     SourceMaterial "SO_Butik_Rod"
+     AssignedMaterial "{5481F6CFBBD9972D}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Rod.emat"
+    }
+    MaterialAssignClass "{6B2C945564CF64A9}" {
+     SourceMaterial "SO_Butik_Stal"
+     AssignedMaterial "{69529FAD2C444E3A}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Stal.emat"
+    }
+    MaterialAssignClass "{6B2C945564CF64A4}" {
+     SourceMaterial "SO_Butik_Mork"
+     AssignedMaterial "{CED301213E7CD806}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat"
+    }
+    MaterialAssignClass "{6B2C945564CF64A7}" {
+     SourceMaterial "SO_Butik_Skylt"
+     AssignedMaterial "{3A8FAE3805EF8FD2}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Butik_Kioskhylla {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Butik_Kioskhylla {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

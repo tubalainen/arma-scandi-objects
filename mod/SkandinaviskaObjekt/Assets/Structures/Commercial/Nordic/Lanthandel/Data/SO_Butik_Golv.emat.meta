@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3B6E486901C60CA3}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Golv.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

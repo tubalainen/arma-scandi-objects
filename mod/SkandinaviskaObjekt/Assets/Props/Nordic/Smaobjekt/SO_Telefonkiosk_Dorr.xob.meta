@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{8184544991A0EB51}Assets/Props/Nordic/Smaobjekt/SO_Telefonkiosk_Dorr.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C95626487769F}" {
+     SourceMaterial "SO_Smaobjekt_Kiosk_3E75D02B7BC93E60"
+     AssignedMaterial "{3E75D02B7BC93E60}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kiosk.emat"
+    }
+    MaterialAssignClass "{6B2C9562648776AC}" {
+     SourceMaterial "SO_Smaobjekt_Mork_985E7582D1026A42"
+     AssignedMaterial "{985E7582D1026A42}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Mork.emat"
+    }
+    MaterialAssignClass "{6B2C9562648776A8}" {
+     SourceMaterial "SO_Smaobjekt_Rostfri_95090CED67C4AD35"
+     AssignedMaterial "{95090CED67C4AD35}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rostfri.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Telefonkiosk_Dorr {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Telefonkiosk_Dorr {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

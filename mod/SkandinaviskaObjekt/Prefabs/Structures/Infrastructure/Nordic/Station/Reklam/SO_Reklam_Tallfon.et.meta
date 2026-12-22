@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0BB7DABD1C25A792}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tallfon.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

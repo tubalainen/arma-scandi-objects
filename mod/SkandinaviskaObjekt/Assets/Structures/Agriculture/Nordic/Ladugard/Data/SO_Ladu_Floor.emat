@@ -1,0 +1,32 @@
+MatPBRMulti {
+ Color_1 0.5 0.49 0.46 1
+ BCR_1 "{029A84113517FD09}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_BCR.edds"
+ NMO_1 "{3A423F83EC60AF97}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{7E5945F9617E74CC}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{AAF16FB5DCD4391E}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladugard_01_MASK.edds"
+ VFXMap "{F1C72E081CD56483}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladugard_01_VFX.edds"
+ MudOpacity 0.95
+ MudColor 0.2 0.155 0.095 1
+ MudRoughness 1.5
+ MudMetalness 0
+ MudBCRMap "{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"
+ MudNMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ MudMaskMap "{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"
+ DirtOpacity 0.75
+ DirtLayerSharpness 2.8
+ DirtColor 0.15 0.122 0.08 1
+ DirtRoughness 1
+ DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
+ Enabled_2 1
+ Color_2 0.34 0.31 0.25 1
+ BCR_2 "{6BE53556B0CB5ED9}Assets/_SharedData/Plaster/ST_Plaster_Bare_02_BCR.edds"
+ NMO_2 "{6DEDE9B7814F5B0A}Assets/_SharedData/Plaster/ST_Plaster_Bare_02_NMO.edds"
+ MaskSharpness_2 5
+ Mask_2 "{A3B4218CCE57A275}Assets/_SharedData/DetailMask/ST_Paint_peeling_03_Mask1.edds"
+ Metalness_2 0
+}

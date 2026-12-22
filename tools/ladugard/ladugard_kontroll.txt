@@ -1,0 +1,115 @@
+OK  Tavla_Small_BonadMorgonstund på hel, fri vägg 
+OK  Affisch_Fika på hel, fri vägg 
+OK  Affisch_Allemansratten på hel, fri vägg 
+OK  Affisch_Loppis på hel, fri vägg 
+OK  Affisch_Dansband på hel, fri vägg 
+OK  Affisch_Norrland på hel, fri vägg 
+OK  Trough_01 (-6.0 -1.3) krockar inte 
+OK  Trough_01 (-3.0 -1.3) krockar inte 
+OK  Trough_01 (0.0 -1.3) krockar inte 
+OK  Trough_01 (-6.0 1.3) krockar inte 
+OK  Trough_01 (-3.0 1.3) krockar inte 
+OK  Trough_01 (0.0 1.3) krockar inte 
+OK  RakeManure_01 (2.8 4.2) krockar inte 
+OK  Broom_01 (2.8 3.4) krockar inte 
+OK  Bucket_01 (2.6 2.9) krockar inte 
+OK  Bucket_02 (2.6 1.8) krockar inte 
+OK  Sink_01 (-11.0 -4.3) krockar inte 
+OK  MilkCan_01 (-12.5 -4.5) krockar inte 
+OK  MilkCan_01 (-12.1 -4.5) krockar inte 
+OK  MilkCan_01 (-12.5 -4.1) krockar inte 
+OK  MilkCan_01 (-12.1 -4.1) krockar inte 
+OK  CabinetMetal_01_Base (-12.3 -1.2) krockar inte 
+OK  Freezer_01 (-11.4 -1.3) krockar inte 
+OK  Bucket_01 (-10.2 -4.4) krockar inte 
+OK  SackUniversal_01_Pile (-11.9 3.7) krockar inte 
+OK  CrateWooden_01_base (-10.2 4.2) krockar inte 
+OK  WeighingScale_01_green (-10.9 1.3) krockar inte 
+OK  SackTruck_01 (-9.6 1.3) krockar inte 
+OK  Workbench_01 (12.1 0.6) krockar inte 
+OK  HayBale_01_square_small (12.2 -4.1) krockar inte 
+OK  HayBale_01_square_small (12.2 -3.0) krockar inte 
+OK  HayBale_01_square_small (11.3 -4.1) krockar inte 
+OK  TireTractor_01_single (12.0 4.0) krockar inte 
+OK  Wheelbarrow_01 (10.8 -1.6) krockar inte 
+OK  BoxWooden_01 (3.5 4.4) krockar inte 
+OK  BoxWooden_01 (3.5 4.0) krockar inte 
+OK  Jerrycan_01 (3.8 3.3) krockar inte 
+OK  Pallet_01 (3.8 -4.2) krockar inte 
+OK  HayBale_01_square_big (-7.8 -3.8) krockar inte 
+OK  HayBale_01_square_big (-3.2 -3.8) krockar inte 
+OK  HayBale_01_square_big (-7.8 3.8) krockar inte 
+OK  HayBale_01_square_big (-3.2 3.8) krockar inte 
+OK  HayBale_01_square_big (1.1 -3.8) krockar inte 
+OK  HayPile_01 (-11.4 3.3) krockar inte 
+OK  HayPile_01 (-5.4 1.9) krockar inte 
+OK  HayPile_01 (-11.3 -2.9) krockar inte 
+OK  HayBale_01_square_small (0.3 2.9) krockar inte 
+OK  HayBale_01_square_small (0.3 4.0) krockar inte 
+OK  HayBale_01_square_small (1.2 2.9) krockar inte 
+OK  Bucket_02 (2.4 -2.4) krockar inte 
+OK  SO_Grep (2.9 -3.8) krockar inte 
+OK  SO_Skyffel (2.9 -4.2) krockar inte 
+OK  SO_Spade (2.9 -4.5) krockar inte 
+OK  SO_Grep (2.9 3.0) krockar inte 
+OK  Wheelbarrow_01 (2.4 0.3) krockar inte 
+OK  Bucket_02 (2.0 -1.6) krockar inte 
+OK  Bucket_01 (2.6 -1.4) krockar inte 
+OK  FireExtinguisher_01 (-9.2 0.6) krockar inte 
+OK  Shelf_01 (-9.5 -1.5) krockar inte 
+OK  Stool_02 (-10.8 -1.3) krockar inte 
+OK  WateringCan_01 (-9.8 -4.3) krockar inte 
+OK  BasketWicker_01 (-12.4 -3.4) krockar inte 
+OK  BarrelMetal_01_blue_open (-12.3 2.0) krockar inte 
+OK  SO_Skyffel (-12.7 1.3) krockar inte 
+OK  Stool_01 (11.9 -0.9) krockar inte 
+OK  SO_Hotjuga (10.4 4.7) krockar inte 
+OK  SO_Hotjuga (10.7 4.7) krockar inte 
+OK  SO_Grep (11.1 4.7) krockar inte 
+OK  Scythe_01 (5.2 4.3) krockar inte 
+OK  SO_Spade (4.8 4.7) krockar inte 
+OK  RakeManure_01 (12.6 -1.9) krockar inte 
+OK  BarrelMetal_01_rust (5.4 -4.3) krockar inte 
+OK  Broom_01 (3.2 -3.5) krockar inte 
+OK  LogChopping_01 (11.1 2.8) krockar inte 
+OK  WoodKindling_01 (11.7 2.8) krockar inte 
+OK  HayBale_01_square_small (-0.7 4.0) krockar inte 
+OK  SO_Hotjuga (-12.7 1.4) krockar inte 
+OK  SO_Hotjuga (-12.7 -1.4) krockar inte 
+OK  MilkCan_01 (-9.8 -5.5) krockar inte 
+OK  MilkCan_01 (-10.2 -5.5) krockar inte 
+OK  ManurePile_01 (-5.5 8.6) krockar inte 
+OK  Wheelbarrow_01 (0.4 7.2) krockar inte 
+OK  SO_Grep (0.6 5.0) krockar inte 
+OK  SO_Spade (0.9 5.0) krockar inte 
+OK  HayBale_01 (14.6 2.6) krockar inte 
+OK  HayBale_01 (14.7 0.5) krockar inte 
+OK  HayBale_01 (14.6 -1.7) krockar inte 
+OK  PlowWreck_01 (14.9 -4.6) krockar inte 
+OK  Trough_01 (-4.0 -5.8) krockar inte 
+OK  WaterTank_01_v1 (-15.2 4.6) krockar inte 
+OK  LadderWooden_01_Long (3.8 -5.1) krockar inte 
+OK  BenchWooden_03 (-11.7 -5.3) krockar inte 
+OK  Pallet_01_Pile (12.0 -5.8) krockar inte 
+OK  slagyta door front -8.35 fri 
+OK  slagyta door left 0.0 fri 
+OK  slagyta gate front 8.0 fri 
+OK  slagyta gate back 8.0 fri 
+OK  slagyta idoor x3.0 -2.6 fri 
+OK  slagyta idoor x-9.3 -2.8 fri 
+OK  slagyta idoor x-9.3 2.8 fri 
+OK  ytterdörr söder: start fri
+OK  ytterdörr söder -> foderbordet (90 cm)
+OK  ytterdörr söder -> västra dörren (90 cm)
+OK  ytterdörr söder -> norra gången (90 cm)
+OK  ytterdörr söder -> södra gången (90 cm)
+OK  ytterdörr söder -> mjölkrummet (90 cm)
+OK  ytterdörr söder -> foderkammaren (90 cm)
+OK  ytterdörr söder -> logen (90 cm)
+OK  ytterdörr söder -> trappans fot (90 cm)
+OK  ytterdörr söder -> södra porten (90 cm)
+OK  ytterdörr söder -> norra porten (90 cm)
+OK  ytterdörr söder -> arbetsbänken (90 cm)
+OK  trappans topp: start fri
+OK  trappans topp -> skullens mitt (90 cm)
+OK  trappans topp -> västra gaveln (90 cm)

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{697B454A79E0C45A}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_TextM_Tusch.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

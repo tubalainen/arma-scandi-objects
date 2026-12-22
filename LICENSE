@@ -19,3 +19,28 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Files not covered by the MIT License above
+
+The following files are built on or copied from data in Arma Reforger, which
+belongs to Bohemia Interactive. No license to them is granted here. Paths are
+relative to mod/SkandinaviskaObjekt/.
+
+- Assets/Props/Decorations/**/*_BCR.tif and *_BCR.edds
+- Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_EXT_MLOD_BCR.*
+- Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_Anslag*_BCR.*
+- Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_*_BCR.*
+- Prefabs/Structures/Houses/Nordic/Base/*_Sv.et
+- Prefabs/Structures/Houses/Nordic/Villa60/Base/*_Sv.et
+- Prefabs/Structures/Houses/Nordic/**/*_furniture_sv.et
+- Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et
+- Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et
+- Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_*_furniture.et
+- Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et
+- Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et
+
+The MIT License also does not cover the Arvikafestivalen 2004 poster, the
+public domain paintings listed in README.md, or game content shown in
+screenshots.

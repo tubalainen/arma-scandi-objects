@@ -4,46 +4,53 @@ Skandinaviska byggnader och rekvisita till Arma Reforger. En del är vanilla-hus
 inredning, en del är egna modeller som byggs av skript i Blender.
 
 *Scandinavian buildings and props for Arma Reforger: re-skinned vanilla houses plus our own script-built models.
-Our own work is MIT licensed. Files copied from or built on the game's own data are left out, see below.*
+Our own work is MIT licensed. Some textures and prefabs are built on Bohemia Interactive's game data and are
+**not** covered by the MIT license, see [below](#licens).*
 
 ![Villa från 60–70-talet i tre utföranden](skarmbilder/villa/villa60_oversikt.png)
+
+## Läge
+
+Pågående arbete. Husen och sakerna är importerade i Arma Reforger Workbench, men det samlade testet i spelet (dörrar,
+gångvägar, rivning) är inte klart, och några hus har kända fel att rätta. Se [speltest/resultat.md](speltest/resultat.md).
+Repot fylls på löpande.
 
 ## Innehåll
 
 | Del | Vad | Bygger på |
 |---|---|---|
 | Falurött trähus och gård | `SO_House_Wooden_E_1I01_Falu`, `SO_FarmHouse_E_1L01_Falu` | vanilla-hus, nya färger |
-| Lamellhus, 3 våningar | `SO_Lamellhus_3van` | egen modell (`tools/blender/lamellhus.py`) |
+| Lamellhus, 3 våningar | `SO_Lamellhus_3van` | egen modell |
+| Radhus, fyra hus i länga | `Radhus/` | egen modell |
 | Villa från 60–70-talet | `SO_Villa60_*` | vanilla-hus, tre fasader |
+| Tegelskola från 60–70-talet | `SO_Skola_Tegel` | vanilla-kasern, nytt tegel och ny inredning |
 | Garage, förråd, friggebod, vedbod | `Smahus/SO_*` | vanilla-bodar, nya färger |
-| Carport | `SO_Carport_01` | egen modell (`tools/smahus/carport.py`) |
+| Carport och utedass | `SO_Carport_01`, `SO_Dass_01` | egna modeller |
 | Vitputsad landsortskyrka | `SO_Kyrka_Landsort` | vanilla-kyrka, ny puts och nytt tak |
-| Tavlor, bonader, affischer, fotoramar, trasmattor | `SO_Tavla_*`, `SO_Affisch_*`, `SO_Foto_*`, `SO_Matta_*` | egna och fria motiv i vanilla-ramar |
+| Ladugård med brutet tak | `Agriculture/Nordic/Ladugard/` | egen modell |
+| Bensinstation Mackapär | `SO_Bensinstation_*`, `SO_Bensinpump_01` | egen modell |
+| Livsmedelsbutik CIPCA och korvkiosk | `SO_Lanthandel_01`, `SO_Korvkiosk_01` | egna modeller |
+| Järnvägsstation Älgsjö | `Station/`, med perrong, spår och reklamaffischer | egen modell |
+| Vattentorn, betong och tegel | `SO_Vattentorn_*` | egna modeller |
+| Maskinhall och fabrik | `SO_Maskinhall_*`, `SO_Fabrik` | vanilla-hallar, nya färger, skyltar och egna påbyggnader |
+| Sjöbod, båthus och eka | `Sjobod/` | egna modeller |
+| Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
+| Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
+| Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 
-Fler byggnader är under arbete och läggs till när de är klara. Mått, beslut och lärdomar står i [NOTES.md](NOTES.md)
-och [prototyp-rapport.md](prototyp-rapport.md), som även nämner delar som inte finns här än.
+Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
+i [NOTES.md](NOTES.md) och [prototyp-rapport.md](prototyp-rapport.md).
 
-## Det här saknas, med flit
+## Bygga själv
 
-**Repot är källmaterial, inte en färdig modd.** Några filer innehåller data ur spelet och kan inte spridas under MIT.
-De återskapas av skripten ur din egen installation av Arma Reforger Tools. Deras `.meta`-filer finns kvar, så att
-GUID:erna blir desamma.
+Lägg till `mod/SkandinaviskaObjekt/addon.gproj` i Arma Reforger Workbench. Testvärldarna och de färgade
+felsökningshusen ingår inte, även om skripten och anteckningarna nämner dem.
 
-| Saknas | Varför | Skapas av |
-|---|---|---|
-| `SO_Tavla_*_BCR`, `SO_Affisch_*_BCR`, `SO_Foto_*_BCR`, `SO_Matta_*_BCR` (tif, edds) | motivet ligger i spelets texturatlas | `tools/tavlor/make_textures.py`, `tools/tavlor/rekvisita2.py tex` |
-| `SO_Kyrka_EXT_MLOD_BCR` (tif, edds) | omfärgad textur ur spelet | `tools/kyrka/make_mlod.py` |
-| Trähusets, gårdens och villans `*_Sv.et` och `*_furniture_sv.et` | kopior av spelets prefabs med våra tavlor | `tools/gen_prototyp_a.py`, `tools/gen_villa.py` |
-| Kyrkans prefab och möblering, garagens möblering | samma sak | `tools/kyrka/gen_kyrka.py`, `tools/smahus/gen_smahus.py` |
-
-Utan dem saknar trähuset, gården, villan, kyrkan och garagen delar, och tavlorna saknar bild. Lamellhuset pekar
-dessutom på en affisch som inte ingår.
-
-Testvärldarna och de färgade felsökningshusen ingår inte heller, även om skripten och anteckningarna nämner dem.
-
-Skripten är skrivna för utvecklarens dator. De har fasta sökvägar till spelet, läser spelets avkodade texturer och
-motiven ur `.tmp/tavlor/` (motiven finns här i `motiv/`), och använder verktyg (`workbench-api-baseline`: `pak.py`,
-`wb.py`, `import_asset.py`) som inte ingår i repot. Räkna med att behöva anpassa dem.
+Skripten i `tools/` är skrivna för utvecklarens dator. De gör `.tif`, `.fbx`, material och prefabs, medan `.edds`, `.xob`
+och `.txo` skapas när Workbench importerar filerna. Skripten har fasta sökvägar till spelet, läser spelets avkodade
+texturer och motiven ur `.tmp/` (motiven finns här i `motiv/`), och använder verktyg (`workbench-api-baseline`: `pak.py`,
+`wb.py`, `import_asset.py`, samt `tools/wb_fix`) som inte ingår i repot. Räkna med att behöva anpassa dem.
+`tools/synka.py` är det som fyller på repot.
 
 ## Licens
 
@@ -51,14 +58,27 @@ motiven ur `.tmp/tavlor/` (motiven finns här i `motiv/`), och använder verktyg
 skrivit i material- och prefabfilerna.
 
 **Workshop-versionen får en annan licens.** Den färdiga modden på Arma Reforger Workshop är tänkt att ges ut under
-Arma Public License (APL), eftersom den även innehåller filer som bygger på spelets data. Källmaterialet i det här
-repot är MIT. Hämtar du något härifrån gäller MIT, hämtar du den packade modden från Workshop gäller APL.
+Arma Public License (APL), eftersom den även innehåller filer som bygger på spelets data. Hämtar du vårt eget material
+härifrån gäller MIT, hämtar du den packade modden från Workshop gäller APL.
 
 MIT gäller **inte**:
 
 - **Arma Reforger.** Prefabs och material här ärver från och hänvisar till spelets egna filer (`"{GUID}Prefabs/..."`).
   De filerna tillhör Bohemia Interactive, ingår inte och lyder under Bohemias villkor. Spelet krävs för att använda
   innehållet.
+- **Texturer som bygger på Bohemias bilder.** Våra motiv är inlagda i spelets egna texturer, som tillhör Bohemia
+  Interactive. Det gäller `.tif` och `.edds` för:
+  - `Assets/Props/Decorations/**/*_BCR` (tavlor, affischer, bordsfoton, mattor och kyrkkonst)
+  - `Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_EXT_MLOD_BCR`
+  - `Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_Anslag*_BCR`
+  - `Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_*_BCR`
+- **Prefabs som är omarbetade kopior av spelets prefabs.** Det gäller, under `Prefabs/Structures/`:
+  - `Houses/Nordic/Base/*_Sv.et`, `Houses/Nordic/Villa60/Base/*_Sv.et` och alla `*_furniture_sv.et`
+  - `Houses/Nordic/SO_Skola_Tegel.et` och `Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et`
+  - `Houses/Nordic/Smahus/Furniture/SO_Garage_*_furniture.et`
+  - `Cultural/Nordic/SO_Kyrka_Landsort.et` och `Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et`
+- **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och
+  affischen är inte våra att licensiera.
 - **Skärmbilderna**, i den mån de visar spelets innehåll och Workbench.
 - **Målningarna** nedan. De är i public domain och fria att använda, men är inte våra att licensiera.
 
@@ -70,5 +90,8 @@ MIT gäller **inte**:
 | `zorn_midsommardans.jpg` | Anders Zorn, Midsommardans (1897) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anders_Zorn_-_Midsummer_Dance_-_Google_Art_Project.jpg) |
 | `eugen_molnet.jpg` | Prins Eugen, Molnet (1896), foto CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Cloud_by_Prince_Eugen_of_Sweden_(Waldemarsudde).jpg) |
 | `bauer_tuvstarr.jpg` | John Bauer, Ännu sitter Tuvstarr kvar (1913) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg) |
+
+En del bilder är gjorda med AI (via PixelDojo): reklamaffischerna i `tools/station/reklam/`, matbilderna i
+`tools/butik/motiv/`, delar av `tools/smaobjekt/kalla/`, `motiv/affisch.png` och `motiv/koppar_raw.png`. Varumärkena på dem är påhittade.
 
 Socialmoderaterna är ett påhittat parti. Projektet är inte kopplat till eller godkänt av Bohemia Interactive.
