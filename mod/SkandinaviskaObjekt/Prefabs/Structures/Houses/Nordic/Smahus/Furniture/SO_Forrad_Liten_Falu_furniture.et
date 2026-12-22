@@ -1,0 +1,14 @@
+GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
+ ID "643C40EBA8D879FF"
+ {
+  GenericEntity : "{081107D1147FDBE0}Prefabs/Props/Furniture/ShelfOld_01_small.et" {
+   ID "A53F1F7C5D3BF8C4"
+   coords 0.07 0.026 -0.953
+  }
+  GenericEntity : "{EC1D93D4CE5EABAF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et" {
+   ID "BFB3A9F65CFB4E7A"
+   coords -1.587 1.576 0.048
+   angles 0 90 0
+  }
+ }
+}

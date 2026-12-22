@@ -1,0 +1,17 @@
+GenericEntity : "{A0683DD8CEF09277}Prefabs/Props/Decorations/Paintings/PaintingBig_01_base.et" {
+ ID "6093E737DAF723A7"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{DF157D2C25C62F2D}" {
+     SourceMaterial "PaintingBig_01"
+     AssignedMaterial "{ADEC527958A5F4CF}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_BonadHallTrutenNabb.emat"
+    }
+    MaterialAssignClass "{39BAAC5CF26FAD84}" {
+     SourceMaterial "PaintingBig_01_MLOD"
+     AssignedMaterial "{51AD88BE76BCB8A7}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_BonadHallTrutenNabb_MLOD.emat"
+    }
+   }
+  }
+ }
+}

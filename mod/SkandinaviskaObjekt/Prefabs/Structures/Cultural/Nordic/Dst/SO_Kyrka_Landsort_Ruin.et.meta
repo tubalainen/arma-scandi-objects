@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DDB884CFCE667286}Prefabs/Structures/Cultural/Nordic/Dst/SO_Kyrka_Landsort_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

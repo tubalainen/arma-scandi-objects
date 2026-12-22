@@ -1,0 +1,13 @@
+GenericEntity : "{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingBig_02_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{0903C21525824F30}" {
+     SourceMaterial "PaintingBig_02"
+     AssignedMaterial "{C7650A9B877324EF}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_AffischMidsommar.emat"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity : "{3F9C5D8889FB5EC2}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_EXT_COV_M1_brown.et" {
+ {
+  GenericEntity : "{93962A19B53541DE}Prefabs/Structures/BuildingParts/Doors/Door_Village_E_A_RIGHT_EXT_COV_B.et" {
+   ID "5564931B76D833CD"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange 90
+    }
+   }
+  }
+ }
+}

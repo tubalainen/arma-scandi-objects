@@ -1,0 +1,11 @@
+MatPBRMulti : "{861FE01AB003D42D}Assets/Structures/Cultural/Church/ChurchSmall_E_01/Data/ChurchSmall_01_walls.emat" {
+ Color_3 0.95 0.94 0.91 1
+ Color_4 0.88 0.87 0.84 1
+ Color_2 0.88 0.87 0.84 1
+ DetNormal_2 0.25
+ DetNormal_4 0.25
+ OverlayBlackPower 0.35
+ MudOpacity 0.12
+ DirtOpacity 0.25
+ OverlayWhitePower 0.3
+}

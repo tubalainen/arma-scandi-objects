@@ -1,0 +1,13 @@
+GenericEntity : "{1A08789B13DFBAB5}Prefabs/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{800C9BAD5215B5DA}" {
+     SourceMaterial "TablePhotoFrame_01_Photo"
+     AssignedMaterial "{A48DA848B4062196}Assets/Props/Decorations/Rekvisita/Data/SO_Foto_Dalarna.emat"
+    }
+   }
+  }
+ }
+}

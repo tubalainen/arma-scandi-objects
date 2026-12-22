@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C547E3A7EE481091}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Fika.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

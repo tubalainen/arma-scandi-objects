@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.12 0.12 0.12 1
+ BCR_1 "{90D434717C26D063}Assets/_SharedData/Roof/ST_TarPaper_BCR.edds"
+ NMO_1 "{A80C8FE3A55182FD}Assets/_SharedData/Roof/ST_TarPaper_NMO.edds"
+ UVTransform_1 MatUVTransform "{D6A19B7D685CD9D5}" {
+  TilingU 2.0
+  TilingV 2.0
+ }
+ Metalness_1 0
+}

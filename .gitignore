@@ -1,0 +1,5 @@
+.tmp/
+.wbb/
+__pycache__/
+*.pyc
+resourceDatabase.rdb

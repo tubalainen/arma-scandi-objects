@@ -1,0 +1,4 @@
+MatPBRBasic : "{B093B659FCDD033E}Assets/Structures/Cultural/Church/ChurchSmall_E_01/Data/ChurchSmall_01_Ext_MLOD.emat" {
+ Color 1 1 1 1
+ BCRMap "{D571D21E9E592FE2}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_EXT_MLOD_BCR.edds"
+}

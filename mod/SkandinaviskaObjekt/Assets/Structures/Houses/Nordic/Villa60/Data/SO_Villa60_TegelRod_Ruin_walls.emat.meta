@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5D3FE6752D55FBEB}Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_TegelRod_Ruin_walls.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

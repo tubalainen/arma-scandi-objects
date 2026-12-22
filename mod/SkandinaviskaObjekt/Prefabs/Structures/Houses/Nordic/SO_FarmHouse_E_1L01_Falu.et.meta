@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{77A8DF4F6E76EB29}Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Falu.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

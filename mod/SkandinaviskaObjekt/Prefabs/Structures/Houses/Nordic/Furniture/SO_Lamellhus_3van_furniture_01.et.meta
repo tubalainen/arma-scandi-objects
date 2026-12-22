@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{776B7402A51C8FF7}Prefabs/Structures/Houses/Nordic/Furniture/SO_Lamellhus_3van_furniture_01.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

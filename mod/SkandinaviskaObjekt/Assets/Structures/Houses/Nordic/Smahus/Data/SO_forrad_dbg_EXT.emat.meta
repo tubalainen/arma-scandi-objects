@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B29840AA7E0C0EA6}Assets/Structures/Houses/Nordic/Smahus/Data/SO_forrad_dbg_EXT.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

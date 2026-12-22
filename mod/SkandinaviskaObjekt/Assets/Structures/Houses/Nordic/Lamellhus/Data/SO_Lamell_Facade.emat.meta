@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9D1EC3F219A5AC50}Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Facade.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

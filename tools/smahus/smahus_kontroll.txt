@@ -1,0 +1,22 @@
+garage     OK   Affisch_Dansband på hel vägg -z
+garage     OK   Affisch_Norrland på hel vägg -z
+garage     OK   Small_AffischKraftskiva på hel vägg +x
+forrad     OK   ShelfOld_01_small inom väggarna, fritt från dörrar
+forrad     OK   LawnMower_01 inom väggarna, fritt från dörrar
+forrad     OK   Affisch_Allemansratten på hel vägg -z
+forrad     OK   fritt innanför dörren (-x)
+friggebod  OK   Bed_01 inom väggarna, fritt från dörrar
+friggebod  OK   Big_AlgarVinter på hel vägg -z
+friggebod  OK   TableKitchen_01 inom väggarna, fritt från dörrar
+friggebod  OK   ChairOld_01 inom väggarna, fritt från dörrar
+friggebod  OK   ChairOld_01 inom väggarna, fritt från dörrar
+friggebod  OK   Small_Dalahast på hel vägg +x
+friggebod  OK   Affisch_Fika på hel vägg -x
+friggebod  OK   Small_BonadMorgonstund på hel vägg -x
+friggebod  OK   fritt innanför dörren (+z)
+forrad2    OK   ShelfOld_01_small inom väggarna, fritt från dörrar
+forrad2    OK   Small_BonadEgenHard på hel vägg -x
+forrad2    OK   fritt innanför dörren (+z)
+vedbod     OK   WoodPile_02_A inom väggarna, fritt från dörrar
+vedbod     OK   WoodPile_02_A inom väggarna, fritt från dörrar
+vedbod     OK   WoodPile_02_A inom väggarna, fritt från dörrar

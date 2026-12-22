@@ -1,0 +1,17 @@
+GenericEntity : "{A0683DD8CEF09277}Prefabs/Props/Decorations/Paintings/PaintingBig_01_base.et" {
+ ID "6093E737DAF723A7"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{D48A182865E41987}" {
+     SourceMaterial "PaintingBig_01"
+     AssignedMaterial "{33280B7B915DCFAF}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_Stadshuset.emat"
+    }
+    MaterialAssignClass "{34422EAFDAC0253B}" {
+     SourceMaterial "PaintingBig_01_MLOD"
+     AssignedMaterial "{AE3A5F460AF03323}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_Stadshuset_MLOD.emat"
+    }
+   }
+  }
+ }
+}

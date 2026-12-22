@@ -1,0 +1,19 @@
+GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
+ ID "21031E2E65C67271"
+ {
+  GenericEntity : "{081107D1147FDBE0}Prefabs/Props/Furniture/ShelfOld_01_small.et" {
+   ID "88BD5B67AA3DC871"
+   coords 1.477 0.432 -0.742
+   angles 0 270 0
+  }
+  GenericEntity : "{94382B87F09261BE}Prefabs/Props/Civilian/LawnMower_01.et" {
+   ID "0B8805B44C15D612"
+   coords 1.026 0.456 0.427
+   angles 0 90 0
+  }
+  GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
+   ID "0A26077C4853C96D"
+   coords 0.009 1.932 -1.154
+  }
+ }
+}

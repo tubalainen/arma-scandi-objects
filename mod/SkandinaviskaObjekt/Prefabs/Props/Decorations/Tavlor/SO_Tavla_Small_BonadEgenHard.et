@@ -1,0 +1,13 @@
+GenericEntity : "{97AF32CAFC5983A8}Prefabs/Props/Decorations/Paintings/PaintingSmall_02_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{4CDF80AE039C7198}" {
+     SourceMaterial "PaintingSmall_02"
+     AssignedMaterial "{774AAAB9F150B2B5}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_BonadEgenHard.emat"
+    }
+   }
+  }
+ }
+}

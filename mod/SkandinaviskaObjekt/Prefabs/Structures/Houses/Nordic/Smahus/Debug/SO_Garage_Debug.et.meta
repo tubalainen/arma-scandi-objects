@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AB0D83EF34D92F2A}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Garage_Debug.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

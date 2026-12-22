@@ -1,0 +1,13 @@
+SCR_DestructibleBuildingEntity : "{F93BD156113EAF70}Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_t_Sv.et" {
+ ID "3A2A66C270AC77FE"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{D89EB2EDF70BC8FF}" {
+     SourceMaterial "House_Village_E_1I04_walls"
+     AssignedMaterial "{1AAB3E7B50917698}Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_Debug_walls.emat"
+    }
+   }
+  }
+ }
+}

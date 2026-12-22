@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8F19C5478CB94D67}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_AlgarVinter.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B7C31F3E19B06706}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelBrun.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

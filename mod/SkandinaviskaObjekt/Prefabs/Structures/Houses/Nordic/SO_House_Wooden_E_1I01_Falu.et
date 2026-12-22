@@ -1,0 +1,24 @@
+SCR_DestructibleBuildingEntity : "{4C7F27E942BC7F89}Prefabs/Structures/Houses/Nordic/Base/SO_House_Wooden_E_1I01_Sv.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{E2AE1BC8B6A39C84}" {
+     SourceMaterial "House_Wooden_E_1I01_EXT"
+     AssignedMaterial "{845EBDC48901ECCF}Assets/Structures/Houses/Nordic/Falu/Data/SO_House_Wooden_E_1I01_EXT_Falu.emat"
+    }
+    MaterialAssignClass "{6B6222EA4BCA8199}" {
+     SourceMaterial "House_Wooden_E_1I01_EXT_MLOD"
+     AssignedMaterial "{426EC302323B72F1}Assets/Structures/Houses/Nordic/Falu/Data/SO_House_Wooden_E_1I01_EXT_MLOD_Falu.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5DA867F489292DF6}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_sRuinsPrefab "{6FD0CF51BA0E2CCE}Prefabs/Structures/Houses/Nordic/Dst/SO_House_Wooden_E_1I01_Ruin_Falu.et"
+    }
+   }
+  }
+ }
+}

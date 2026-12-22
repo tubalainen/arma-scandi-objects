@@ -1,0 +1,47 @@
+GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
+ ID "FC737EB20342BB96"
+ {
+  GenericEntity : "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et" {
+   ID "EABB909C53124923"
+   coords -0.855 0.1 -1.048
+   angles 0 90 0
+  }
+  GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
+   ID "C69B8F3498EE1A94"
+   coords -0.855 1.59 -1.63
+  }
+  GenericEntity : "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et" {
+   ID "AFAB6E635B6474B4"
+   coords 1.547 0.1 -0.452
+   angles 0 90 0
+  }
+  GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+   ID "85F06D059B613934"
+   coords 1.534 0.099 -1.355
+  }
+  GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+   ID "193402818AB10983"
+   coords 1.56 0.099 0.452
+   angles 0 180 0
+  }
+  GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
+   ID "C65608FF68987393"
+   coords 1.997 1.65 -0.146
+   angles 0 270 0
+  }
+  GenericEntity : "{01A1D3F2E32FD0C0}Prefabs/Props/Decorations/Rekvisita/SO_Matta_BlaVit.et" {
+   ID "D3248C8C58953F36"
+   coords -0.074 0.105 -0.142
+  }
+  GenericEntity : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {
+   ID "33A1A3BCE2CC0A78"
+   coords -2.021 1.6 -0.446
+   angles 0 90 0
+  }
+  GenericEntity : "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et" {
+   ID "488A42E3AD009603"
+   coords -2.025 1.65 0.604
+   angles 0 90 0
+  }
+ }
+}

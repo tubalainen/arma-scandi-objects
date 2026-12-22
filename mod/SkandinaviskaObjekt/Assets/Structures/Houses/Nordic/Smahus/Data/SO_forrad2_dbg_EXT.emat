@@ -1,0 +1,6 @@
+MatPBRMulti : "{BA392D8BD8B05F93}Assets/Structures/Houses/Shed/Shed_01/Data/Shed_01_base_EXT.emat" {
+ Color_1 1 0 0 1
+ Color_2 0 1 0 1
+ Color_3 0 0 1 1
+ Color_4 1 1 0 1
+}

@@ -1,0 +1,8 @@
+GameProject {
+ ID "SkandinaviskaObjekt"
+ GUID "4011137F1A614505"
+ TITLE "Skandinaviska objekt"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}
