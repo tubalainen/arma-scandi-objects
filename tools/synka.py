@@ -16,8 +16,7 @@ MED = [
     "NOTES.md", "CLAUDE.md", "prototyp-rapport.md",
     "tavlor_oversikt.png", "rekvisita2_oversikt.png", "socialmoderaterna.png",
     "skarmbilder/*.png", "skarmbilder/villa/*", "skarmbilder/visning/*",
-    M + "addon.gproj", M + "Worlds/SO_Test*.ent*", M + "Worlds/SO_Test*_Layers/default.layer",
-    M + "Worlds/SO_Test_GM_Layers/smahus.layer",
+    M + "addon.gproj",
     M + "Assets/Props/Decorations/**/*", M + "Prefabs/Props/Decorations/**/*",
     M + "Assets/" + S + "Cultural/Nordic/Kyrka/**/*", M + "Prefabs/" + S + "Cultural/Nordic/**/*",
     *[M + "Assets/" + S + f"Houses/Nordic/{d}/**/*" for d in ("Falu", "Lamellhus", "Smahus", "Villa60")],
@@ -30,8 +29,8 @@ UTAN = [
     "*/Decorations/*_BCR.tif", "*/Decorations/*_BCR.edds", "*/SO_Kyrka_EXT_MLOD_BCR.tif", "*/SO_Kyrka_EXT_MLOD_BCR.edds",
     "*_furniture_sv.et", "*/Houses/Nordic/Base/*_Sv.et", "*/Villa60/Base/*_Sv.et",
     "*/SO_Kyrka_Landsort.et", "*/SO_Kyrka_Landsort_furniture.et", "*/SO_Garage_*_furniture.et",
-    # väntar på ägarens beslut
-    "*Arvika*", "*arvika*", "*Skola*",
+    # ägaren 2026-12-22: ska inte vara publikt
+    "*Arvika*", "*arvika*", "*Skola*", "*/Worlds/*", "*/mod/*[Dd]ebug*", "*/mod/*_dbg_*",
     # cache
     "*.rdb", "*.pyc", "*__pycache__*",
 ]

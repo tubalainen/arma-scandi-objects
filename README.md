@@ -39,6 +39,8 @@ GUID:erna blir desamma.
 Utan dem saknar trähuset, gården, villan, kyrkan och garagen delar, och tavlorna saknar bild. Lamellhuset pekar
 dessutom på en affisch som inte ingår.
 
+Testvärldarna och de färgade felsökningshusen ingår inte heller, även om skripten och anteckningarna nämner dem.
+
 Skripten är skrivna för utvecklarens dator. De har fasta sökvägar till spelet, läser spelets avkodade texturer och
 motiven ur `.tmp/tavlor/` (motiven finns här i `motiv/`), och använder verktyg (`workbench-api-baseline`: `pak.py`,
 `wb.py`, `import_asset.py`) som inte ingår i repot. Räkna med att behöva anpassa dem.
@@ -47,6 +49,10 @@ motiven ur `.tmp/tavlor/` (motiven finns här i `motiv/`), och använder verktyg
 
 [MIT](LICENSE) gäller det vi själva har gjort: skripten, modellerna, våra egna motiv, texterna och det vi själva har
 skrivit i material- och prefabfilerna.
+
+**Workshop-versionen får en annan licens.** Den färdiga modden på Arma Reforger Workshop är tänkt att ges ut under
+Arma Public License (APL), eftersom den även innehåller filer som bygger på spelets data. Källmaterialet i det här
+repot är MIT. Hämtar du något härifrån gäller MIT, hämtar du den packade modden från Workshop gäller APL.
 
 MIT gäller **inte**:
 

@@ -1,7 +1,0 @@
-MatPBRMulti : "{A8881459F37584FC}Assets/Structures/Houses/Wooden/House_Wooden_E_1I01/Data/House_Wooden_E_1I01_EXT.emat" {
- Color 1 1 1 1
- Color_1 1 0 0 1
- Color_2 0 1 0 1
- Color_3 0 0 1 1
- Color_4 1 1 0 1
-}
