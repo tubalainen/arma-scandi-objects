@@ -135,6 +135,11 @@
    "p": "Rack_01_Long",
    "x": 3.745,
    "z": -0.281
+  },
+  {
+   "p": "ClockFloor_01",
+   "x": 0.532,
+   "z": 4.106
   }
  ],
  "add": [
@@ -323,27 +328,31 @@
   },
   {
    "p": "Workbench_01",
-   "x": 7.0,
-   "z": -4.3,
-   "yaw": 0
+   "x": 8.5,
+   "z": 0.0,
+   "yaw": -90,
+   "y": 0.0
   },
   {
    "p": "LawnMower_01",
    "x": 8.4,
    "z": 3.4,
-   "yaw": 0
+   "yaw": 0,
+   "y": 0.0
   },
   {
    "p": "Wheelbarrow_01",
-   "x": 5.5,
-   "z": 3.8,
-   "yaw": 90
+   "x": 8.45,
+   "z": -2.6,
+   "yaw": 0,
+   "y": 0.0
   },
   {
    "p": "LadderWooden_01",
-   "x": 9.55,
-   "z": -1.5,
-   "yaw": -90
+   "x": 8.98,
+   "z": -4.3,
+   "yaw": 90,
+   "y": 0.0
   },
   {
    "p": "SO_Foto_Fyren",
@@ -384,6 +393,13 @@
    "on": [
     "Dresser_01"
    ]
+  },
+  {
+   "p": "SO_Moraklocka_Rod",
+   "x": 0.53,
+   "z": 4.225,
+   "yaw": 180,
+   "hierarchy": true
   }
  ],
  "shots": [
@@ -496,7 +512,8 @@
   "SO_Foto_Norrsken": "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et",
   "SO_Foto_Skargarden": "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et",
   "ShelfDecorative_01_darkbrown": "{02D5CC4D2D0412BB}Prefabs/Props/Furniture/ShelfDecorative_01_darkbrown.et",
-  "SO_Foto_Lucia": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et"
+  "SO_Foto_Lucia": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et",
+  "SO_Moraklocka_Rod": "{E5F1286E11480AF0}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Rod.et"
  },
  "placed": [
   {
@@ -685,27 +702,31 @@
   },
   {
    "p": "Workbench_01",
-   "x": 7.0,
-   "z": -4.3,
-   "yaw": 0
+   "x": 8.5,
+   "z": 0.0,
+   "yaw": -90,
+   "y": 0.0
   },
   {
    "p": "LawnMower_01",
    "x": 8.4,
    "z": 3.4,
-   "yaw": 0
+   "yaw": 0,
+   "y": 0.0
   },
   {
    "p": "Wheelbarrow_01",
-   "x": 5.5,
-   "z": 3.8,
-   "yaw": 90
+   "x": 8.45,
+   "z": -2.6,
+   "yaw": 0,
+   "y": 0.0
   },
   {
    "p": "LadderWooden_01",
-   "x": 9.55,
-   "z": -1.5,
-   "yaw": -90
+   "x": 8.98,
+   "z": -4.3,
+   "yaw": 90,
+   "y": 0.0
   },
   {
    "p": "SO_Foto_Fyren",
@@ -746,6 +767,13 @@
    "on": [
     "Dresser_01"
    ]
+  },
+  {
+   "p": "SO_Moraklocka_Rod",
+   "x": 0.53,
+   "z": 4.225,
+   "yaw": 180,
+   "hierarchy": true
   }
  ],
  "clear": [
@@ -760,6 +788,42 @@
    -4.45,
    0.62,
    -2.95
+  ],
+  [
+   0.25,
+   3.85,
+   0.8,
+   4.43
   ]
- ]
+ ],
+ "moraklocka": {
+  "_om": "Moraklockan (ägaren 2026-12-22) ersätter vanilla ClockFloor_01. Färgen röd valdes av samordnaren: byt 'farg' (Rod/Bla/Gra enligt prefabens namn) och kör check --fix + gen_villa.py. Byt också 'p' och refs för klockan i 'add'.",
+  "farg": "Rod"
+ },
+ "bounds": {
+  "SO_Moraklocka_Rod": [
+   -0.245,
+   0,
+   -0.2,
+   0.245,
+   2.107,
+   0.058
+  ],
+  "SO_Moraklocka_Bla": [
+   -0.245,
+   0,
+   -0.2,
+   0.245,
+   2.107,
+   0.058
+  ],
+  "SO_Moraklocka_Gra": [
+   -0.245,
+   0,
+   -0.2,
+   0.245,
+   2.107,
+   0.058
+  ]
+ }
 }

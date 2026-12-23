@@ -16,7 +16,12 @@ C busskur_tra 2.4 1.7 4.0 -0.51 -0.06 -0.86
 B
 H SO_Flaggstang_Flagga.et
 C flagga 6 1.7 9 -0.42 0.55 -0.72
+C flagga_vind1 5 8.6 -1.5 -1 0 0
+C flagga_vind2 5 8.6 -1.5 -1 0 0
 B
+H SO_Flaggstang_Vimpel.et
+C vimpel_vind1 6 8.8 -1.9 -1 0 0
+C vimpel_vind2 6 8.8 -1.9 -1 0 0
 H SO_Atervinningsstation_01.et
 W framfor -5.5 1.1 1.8 5.5 1.1 1.8
 C atervinning 0 1.7 7 0 -0.08 -0.997

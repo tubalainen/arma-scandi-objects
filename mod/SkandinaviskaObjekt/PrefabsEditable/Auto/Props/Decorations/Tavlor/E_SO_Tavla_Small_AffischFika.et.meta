@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CE2453081E76CC83}PrefabsEditable/Auto/Props/Decorations/Tavlor/E_SO_Tavla_Small_AffischFika.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

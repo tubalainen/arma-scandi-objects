@@ -454,7 +454,7 @@ def cmd_check() -> int:
     placed, final, bad, notes = [], [], [], []
     for a0 in L["add"]:
         a = dict(a0)
-        b = bounds.get(a["p"])
+        b = bounds.get(a["p"]) or L.get("bounds", {}).get(a["p"])   # mått som inte mätts i Workbench (t.ex. moraklockan)
         if not b:
             notes.append(f'{a["p"]}: inga mått, utelämnas')
             continue
@@ -538,19 +538,41 @@ def cmd_speltest() -> None:
     shots = {n: (x, y, z, dx, dy, dz) for n, x, y, z, dx, dy, dz in L.get("shots", [])}
     out = ["# villa 60-tal (tools\\villa_inred.py speltest; dörrarna ur mätningen, husets lokala koordinater)"]
     for model, skin in (("t", "TegelRod"), ("sf", "PanelBrun"), ("sr", "PanelGul")):
-        leaves = [k for k in house_kids(roots, model) if k["d"] >= 2 and "Door_" in k["name"]]
+        thin = lambda k: min(k["hi"][0] - k["lo"][0], k["hi"][2] - k["lo"][2]) < 0.45
+        kids_m = house_kids(roots, model)
+        leaves = [k for k in kids_m if k["d"] == 2 and 0 <= k["lo"][1] <= 0.25 and k["hi"][1] > 2.0 and thin(k)]
+        frames = [k for k in kids_m if k["d"] == 1 and 0 <= k["lo"][1] <= 0.25 and k["hi"][1] - k["lo"][1] > 2.3 and thin(k)]
         if not leaves:
             continue
-        out += [f"H SO_Villa60_{skin}.et", f"D {len(leaves)}"]
+        out.append(f"H SO_Villa60_{skin}.et")
+        # Svepet går genom KARMENS mitt (speltestet 16:57: bladets mätta låda ligger ibland från gångjärnet
+        # och åt ena hållet, så bladets mitt hamnade 0.6 m vid sidan av öppningen). Garageportarna (karm > 2.5 m,
+        # två blad) sveps genom varje blads mitt. Ytterdörrarna: bara 0.45 m in, inte genom det öppna bladet.
+        seen = set()
         for i, k in enumerate(leaves):
-            cx, cz = (k["lo"][0] + k["hi"][0]) / 2, (k["lo"][2] + k["hi"][2]) / 2
+            def ov(f):
+                return min(f["hi"][0], k["hi"][0]) - max(f["lo"][0], k["lo"][0]) + min(f["hi"][2], k["hi"][2]) - max(f["lo"][2], k["lo"][2])
+            touch = [f for f in frames if min(f["hi"][0], k["hi"][0]) > max(f["lo"][0], k["lo"][0]) - 0.05
+                     and min(f["hi"][2], k["hi"][2]) > max(f["lo"][2], k["lo"][2]) - 0.05]
+            f = max(touch, key=ov) if touch else k        # ingen karm som rör bladet: bladets egen mitt
+            along_z = k["hi"][0] - k["lo"][0] < k["hi"][2] - k["lo"][2]     # tunn i x: öppningen ligger längs z
+            fw = (f["hi"][2] - f["lo"][2]) if along_z else (f["hi"][0] - f["lo"][0])
+            src = k if fw > 2.5 else f
+            cx, cz = (src["lo"][0] + src["hi"][0]) / 2, (src["lo"][2] + src["hi"][2]) / 2
+            key = (round(cx, 1), round(cz, 1))
+            if key in seen:
+                continue
+            seen.add(key)
             y = k["lo"][1] + 1.2
-            if k["hi"][0] - k["lo"][0] < k["hi"][2] - k["lo"][2]:      # tunn i x: gå längs x
+            ext = cx < 4.3 and abs(cz) > 4.4              # husets ytterdörrar (inte garaget)
+            if along_z:
                 s_, e_ = (cx - 0.9, cz), (cx + 0.9, cz)
             else:
-                s_, e_ = (cx, cz - 0.9), (cx, cz + 0.9)
-            out.append(f"W dorr{i + 1}_{k['name'][:24]} {s_[0]:.2f} {y:.2f} {s_[1]:.2f} {e_[0]:.2f} {y:.2f} {e_[1]:.2f}")
-        for n in ("I_vardagsrum", "I_tonarsrum", "I_kok", "I_sovrum")[:4]:
+                inner = 0.45 if ext else 0.9
+                s_, e_ = ((cx, cz - 0.9), (cx, cz + inner)) if cz < 0 else ((cx, cz - inner), (cx, cz + 0.9))
+            out.append(f"W dorr{len(seen)} {s_[0]:.2f} {y:.2f} {s_[1]:.2f} {e_[0]:.2f} {y:.2f} {e_[1]:.2f}")
+        out.append(f"W hall -3.98 {FLOOR + 1.2:.2f} 3.20 -3.98 {FLOOR + 1.2:.2f} -3.20")  # hallens mitt, utanför ytterdörrarnas öppna blad
+        for n in ("I_vardagsrum", "I_tonarsrum", "I_kok", "I_sovrum", "I_hall", "I_garage"):
             if n in shots:
                 x, y, z, dx, dy, dz = shots[n]
                 out.append(f"C {n[2:]} {x} {y} {z} {dx} {dy} {dz}")

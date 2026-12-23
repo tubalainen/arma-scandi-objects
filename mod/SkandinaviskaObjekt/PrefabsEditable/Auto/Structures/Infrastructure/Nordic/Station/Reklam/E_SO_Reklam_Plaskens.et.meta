@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F92E45DB586FBDF3}PrefabsEditable/Auto/Structures/Infrastructure/Nordic/Station/Reklam/E_SO_Reklam_Plaskens.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

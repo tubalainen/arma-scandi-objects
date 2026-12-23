@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5A0C8E11D7B34F01}Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

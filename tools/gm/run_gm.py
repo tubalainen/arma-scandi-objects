@@ -3,11 +3,13 @@ r"""Game Master-fliken "Svenska objekt": hela kedjan i en Workbench-slot (köns 
 Allt görs på en privat kopia (.tmp\gmmeny\mod\SkandinaviskaObjekt, byggd ur den publika versionen).
 Ordinarie mod\ rörs först av "installera", som kräver att speltestet är godkänt.
 
-    python tools\gm\run_gm.py slot kopia,gen,bilder,import,efter,spel    väntar på sin tur
-    python tools\gm\run_gm.py nu efter            steg utan Workbench (kopia, varldar, beskar, efter, installera)
+    python tools\gm\run_gm.py nu kopia,gen          allt som går utan Workbench (kopia, gen, varldar, beskar, installera, uppdatera)
+    python tools\gm\run_gm.py slot bilder,import,gen,spel    väntar på sin tur; bilder bara när nya objekt saknar bild
     python tools\gm\run_gm.py nu spel             speltestet, bara inifrån den samlade körningen (nordic-utstallning håller låset)
 Alla steg körs i ett svep och låset släpps direkt efter det sista (ägaren 2026-12-22: minsta ställtid). Granska efteråt.
-gen och spel kompilerar moddens skript, så check behövs bara när man felsöker.
+gen skriver E_-filerna i Python (gor_e.py), kontrollerat mot 23 filer gjorda av spelets egen metod.
+En E_-fil pekar ut husets barn med ID: byggs ett hus om måste E_-filen skrivas om. "nu uppdatera" gör det i mod\\.
+spel kompilerar moddens skript, så check behövs bara när man felsöker.
 När fler hus blivit klara: samma kommando igen. E_-filer och bilder behåller sina GUID.
 """
 from __future__ import annotations
@@ -21,6 +23,7 @@ KIT = ROOT.parent / "workbench-api-baseline/tools"
 sys.path[:0] = [str(HERE), str(KIT)]
 import importlib  # noqa: E402
 import gm_objekt  # noqa: E402
+import gor_e  # noqa: E402
 import wb  # noqa: E402
 
 SESSION = "nordic-gmmeny"
@@ -38,6 +41,8 @@ Z, SPOTS = 2852.0, (1450.0, 1535.0, 1620.0, 1705.0)       # flygfältet på Arla
 F = 787.0                                                  # brännvidd i pixlar, mätt i en bild av kända hus
 VP = (806.5, 439.5)                                        # mitten av 3D-vyn i fönstret
 RUTA = (445, 200, 1085, 680)                               # det som skärs ut: 4:3 utan hörnsymbolerna
+RUTOR = {(2558, 1390): (719, 249, 1615, 921)}              # samma ruta när fönstret är stort (mätt i en bild)
+JAMFOR = [f"+{x}" for x in (HERE / "jamfor.txt").read_text(encoding="utf-8").split()]     # spelets egna, för att se vilka fel som inte är våra
 YAW = json.loads((HERE / "yaw.json").read_text(encoding="utf-8")) if (HERE / "yaw.json").exists() else {}
 
 
@@ -60,15 +65,16 @@ def meta(guid, rel, klass):
     return f'MetaFileClass {{\n Name "{{{guid}}}{rel}"\n Configurations {{\n  {klass} PC {{\n  }}\n{rows} }}\n}}'
 
 
-def objekt():
-    a, _ = gm_objekt.lista(KOPIA)
+def objekt(mod=None):
+    a, _ = gm_objekt.lista(mod or KOPIA)
     return a
 
 
-def conf(res):
+def conf(res, mod=None):
+    mod = mod or KOPIA
     rows = "".join(f'  "{r}"\n' for r in res)
-    write(KOPIA / CONF, f'SCR_PlaceableEntitiesRegistry {{\n m_sAddon "SkandinaviskaObjekt"\n m_bExposed 1\n m_Prefabs {{\n{rows} }}\n}}')
-    write(KOPIA / (CONF + ".meta"), meta(CONF_GUID, CONF, "CONFResourceClass"))
+    write(mod / CONF, f'SCR_PlaceableEntitiesRegistry {{\n m_sAddon "SkandinaviskaObjekt"\n m_bExposed 1\n m_Prefabs {{\n{rows} }}\n}}')
+    write(mod / (CONF + ".meta"), meta(CONF_GUID, CONF, "CONFResourceClass"))
 
 
 def varld(namn, guid, parent, lager):
@@ -81,9 +87,16 @@ def kopia():
     r = subprocess.run([PY, str(ROOT / "tools/publicering/bygg_publik.py")], cwd=ROOT, text=True, encoding="utf-8",
                        errors="replace", capture_output=True)
     print(r.stdout[-900:], "granskning exit", r.returncode, flush=True)
+    spar = TMP / "spar"                                     # bilder och E_-filernas GUID följer med till den nya kopian
+    shutil.rmtree(spar, ignore_errors=True)
+    for d in ("PrefabsEditable", BILD):
+        if (KOPIA / d).exists():
+            shutil.copytree(KOPIA / d, spar / d)
     if KOPIA.exists():
         shutil.rmtree(KOPIA)
     shutil.copytree(ROOT / ".tmp/publik/SkandinaviskaObjekt", KOPIA)
+    if spar.exists():
+        shutil.copytree(spar, KOPIA, dirs_exist_ok=True)
     write(KOPIA / SKRIPT, (HERE / "SO_GameMaster.c").read_text(encoding="utf-8"))
     gm = re.search(r'Parent "([^"]+)"', (MOD / "Worlds/SO_Test_GM.ent").read_text(encoding="utf-8")).group(1)
     varld("SO_GMT", VARLD["SO_GMT"], gm, "")
@@ -95,31 +108,69 @@ def check():
     run([PY, KIT / "wb.py", "check", "--project", KOPIA, "--work", TMP / "check", "--session", SESSION])
 
 
-def gen():
-    objs = objekt()
-    write(TMP / "gm_prefabs.txt", "\n".join(o["res"] for o in objs) + "\n")
-    run([PY, KIT / "wb.py", "run", "--plugin", "SO_GenEditablePlugin", "--source", HERE / "SO_GenEditablePlugin.c",
-         "--project", KOPIA, "--world", "{%s}Worlds/SO_GMT.ent" % VARLD["SO_GMT"], "--input", TMP / "gm_prefabs.txt",
-         "--work", TMP / "gen", "--tag", "[SO]", "--session", SESSION, "--timeout", "600"])
-    shutil.copyfile(TMP / "gen/profile/profile/gm_out.txt", TMP / "gm_out.txt")
-    m, e, _ = matt()
-    print(f"gen: {len(objs)} objekt, {len(m)} mätta, {len(e)} E_-prefabs", flush=True)
-    for ln in (TMP / "gm_out.txt").read_text(encoding="utf-8").splitlines():
-        if ln.startswith(("FAIL", "NOE")):
-            print("  ", ln)
+def e_fil(res, mod=None):
+    """{GUID}Prefabs/a/X.et -> PrefabsEditable/Auto/a/E_X.et."""
+    p = Path(res.split("}", 1)[1])
+    return (mod or KOPIA) / "PrefabsEditable/Auto" / p.parent.relative_to("Prefabs") / ("E_" + p.name)
+
+
+def gen(mod=None):
+    """E_-filerna och registret, utan Workbench. Befintliga .meta (GUID) behålls."""
+    mod = mod or KOPIA
+    gor_e.kalla(mod)
+    m, _ = matt()
+    res, fel, nya, kvar = [], [], 0, set()
+    lista = objekt(mod)
+    if mod != KOPIA:                                        # i mod\\ bara objekt som provats och lagts in med bild
+        lista = [o for o in lista if (mod / BILD / f"{o['namn']}.edds").exists()]
+        for p in (mod / "PrefabsEditable/Auto").rglob("E_SO_*.et"):
+            if p not in {e_fil(o["res"], mod) for o in lista}:
+                p.unlink()
+                p.with_name(p.name + ".meta").unlink(missing_ok=True)
+    for o in lista:
+        rel = o["res"].split("}", 1)[1]
+        b = m.get(o["res"])
+        if not b:                                           # inte mätt i Workbench: modellens egna mått räcker till storleksetiketten
+            x = gor_e.G.bounds(gor_e.las(rel)["komp"].get("MeshObject", {}).get("Object", "").partition("}")[2]) or [0, 0, 0, 5, 5, 5]
+            b = {"mins": x[:3], "maxs": x[3:]}
+        em = mod / BILD / f"{o['namn']}.edds.meta"
+        bild = re.search(r'Name "([^"]+)"', em.read_text(encoding="utf-8")).group(1) if em.exists() else ""
+        if not bild:
+            fel.append(f"{o['namn']}: ingen bild")
+        p, t = e_fil(o["res"], mod), gor_e.gor(o["res"], o["titel"], o["tema"], bild, b["mins"], b["maxs"], gm_objekt.LABEL)
+        kvar.add(p)
+        if not p.exists() or p.read_text(encoding="utf-8") != t:
+            write(p, t)
+            nya += 1
+        mp, erel = p.with_name(p.name + ".meta"), p.relative_to(mod).as_posix()
+        if not mp.exists():
+            write(mp, meta(gor_e.guid(rel, "META"), erel, "EntityTemplateResourceClass"))
+        res.append(re.search(r'Name "([^"]+)"', mp.read_text(encoding="utf-8"))[1])
+    for p in (mod / "PrefabsEditable/Auto").rglob("E_SO_*.et"):
+        if p not in kvar:
+            fel.append(f"{p.name}: objektet finns inte längre")
+    conf(res, mod)
+    if mod == KOPIA:
+        write(TMP / "gm_test.txt", "\n".join(res) + "\n")
+    print(f"gen: {len(res)} i registret, {nya} ändrade;", "; ".join(fel) or "inga fel", flush=True)
+
+
+def uppdatera():
+    """Efter att hus byggts om: skriv om E_-filerna i mod\\ (bara om fliken är installerad)."""
+    if (MOD / CONF).exists():
+        gen(MOD)
 
 
 def matt():
-    m, e, g = {}, {}, {}
-    for ln in (TMP / "gm_out.txt").read_text(encoding="utf-8", errors="replace").splitlines():
+    """Mätt i Workbench 2026-12-22: objektens mått (M) och markhöjden på Arlands flygfält (G)."""
+    m, g = {}, {}
+    for ln in (HERE / "matt.txt").read_text(encoding="utf-8", errors="replace").splitlines():
         v = ln.split("|")
         if v[0] == "M":
             m[v[1]] = {"klass": v[2], "rel": v[3] == "1", "mins": [float(x) for x in v[4].split()], "maxs": [float(x) for x in v[5].split()]}
-        elif v[0] == "E":
-            e[v[1]] = (v[2], v[3] == "1")
         elif v[0] == "G":
             g[int(v[1])] = float(v[3])
-    return m, e, g
+    return m, g
 
 
 def kamera(mitt, horn, d, fyll=0.9):
@@ -146,11 +197,15 @@ def kamera(mitt, horn, d, fyll=0.9):
 
 def varldar():
     """Bildvärldar och kameralägen: hus fyra per värld på flygfältet, föremål tätt i en egen."""
-    m, _, g = matt()
+    m, g = matt()
     mark = lambda x: g[min(g, key=lambda k: abs(k - x))]
     lager, shots = {}, []
     ihus = iprop = isak = 0
+    bara = set(os.environ.get("GM_BARA", "").split(",")) - {""}                # annars bara de som saknar bild
+    bara = bara or {o["namn"] for o in objekt() if not (KOPIA / BILD / f"{o['namn']}.edds").exists()}
     for o in objekt():
+        if o["typ"] == "sak" and o["namn"] not in bara:     # raden får inte bli längre än flygfältet
+            continue
         b = m.get(o["res"])
         if not b:
             print("utan mått, ingen bild:", o["namn"])
@@ -184,11 +239,10 @@ def varldar():
     guid = {v: f"5A0C8E11D7B35{i:03X}" for i, v in enumerate(sorted(lager))}
     for v, rows in lager.items():
         varld(v, guid[v], "{C7DC72AF0AE17724}worlds/Arland/EmptyArland.ent", "".join(rows))
-    bara = set(os.environ.get("GM_BARA", "").split(",")) - {""}
     write(TMP / "shots.txt", "".join("%s|%s|%s|{%s}Worlds/%s.ent\n" % (
         n, " ".join(f"{x:.3f}" for x in p), " ".join(f"{x:.3f}" for x in d), guid[v], v)
-        for n, p, d, v in shots if not bara or n in bara))
-    print(f"{len(shots)} bilder i {len(lager)} världar")
+        for n, p, d, v in shots if n in bara))
+    print(f"{len(bara)} av {len(shots)} bilder i {len(lager)} världar")
 
 
 def bilder():
@@ -204,7 +258,8 @@ def beskar():
     kol, w, h = 8, 200, 150
     ark = Image.new("RGB", (kol * w, (len(namn) + kol - 1) // kol * (h + 14)), "white")
     for i, n in enumerate(namn):
-        im = Image.open(TMP / f"ra/{n}.png").convert("RGB").crop(RUTA).resize((400, 300), Image.LANCZOS)
+        im = Image.open(TMP / f"ra/{n}.png").convert("RGB")
+        im = im.crop(RUTOR.get(im.size, RUTA)).resize((400, 300), Image.LANCZOS)
         p = KOPIA / BILD / f"{n}.tif"
         p.parent.mkdir(parents=True, exist_ok=True)
         if not p.exists() or list(Image.open(p).convert("RGB").getdata()) != list(im.getdata()):
@@ -219,48 +274,31 @@ def beskar():
 def imp():
     args = [PY, KIT / "import_asset.py", "--project", KOPIA]
     for f in sorted((KOPIA / BILD).glob("*.tif")):
+        edds = f.with_suffix(".edds")
+        if edds.exists() and edds.stat().st_mtime > f.stat().st_mtime:
+            continue
+        edds.unlink(missing_ok=True)                        # byggs om; .meta (GUID) är kvar
         args += ["--texture", f]
     run(args + ["--work", TMP / "imp", "--session", SESSION, "--timeout", "600"])
 
 
-def efter():
-    """Namn, bild, etiketter och (vid behov) RplComponent i E_-filerna, och registret."""
-    _, e, _ = matt()
-    res, fel = [], []
-    for o in objekt():
-        if o["res"] not in e:
-            fel.append(f"{o['namn']}: ingen E_-prefab")
-            continue
-        ed, rpl = e[o["res"]]
-        p = KOPIA / ed.split("}", 1)[1]
-        t = p.read_text(encoding="utf-8")
-        em = KOPIA / BILD / f"{o['namn']}.edds.meta"
-        bild = re.search(r'Name "([^"]+)"', em.read_text(encoding="utf-8")).group(1) if em.exists() else ""
-        m = re.search(r'\n(\s*)m_UIInfo SCR_\w+ "\{[0-9A-F]{16}\}" \{\n', t)
-        if not m:
-            fel.append(f"{o['namn']}: m_UIInfo saknas i E_-filen")
-            continue
-        ind = m.group(1)
-        slut = t.index(f"\n{ind}}}", m.end() - 1)
-        inre = t[m.end():slut + 1]
-        inre = re.sub(rf'^{ind} (Name|m_Image) ".*"\n', "", inre, flags=re.M)
-        inre = re.sub(rf"^{ind} m_aAuthoredLabels \{{\n(?:{ind}  .*\n)*{ind} \}}\n", "", inre, flags=re.M)
-        nytt = f'{ind} Name "{o["titel"]}"\n' + (f'{ind} m_Image "{bild}"\n' if bild else "")
-        nytt += f"{ind} m_aAuthoredLabels {{\n{ind}  {gm_objekt.LABEL} {o['tema']}\n{ind} }}\n"
-        t = t[:m.end()] + nytt + inre + t[slut + 1:]
-        if not rpl and "RplComponent" not in t:
-            t = re.sub(r"\n components \{\n", '\n components {\n  RplComponent "{5A0C8E11D7B34F20}" {\n   Enabled 1\n  }\n', t, count=1)
-        write(p, t)
-        res.append(ed)
-        if not bild:
-            fel.append(f"{o['namn']}: ingen bild")
-    conf(res)
-    write(TMP / "gm_test.txt", "\n".join(res) + "\n")
-    print(f"{len(res)} i registret;", "; ".join(fel) or "inga fel", flush=True)
-
-
 def spel():
+    prov = KOPIA / "Scripts/Game/SkandinaviskaObjekt/SO_GMTest.c"
+    shutil.copyfile(HERE / "SO_GMTest.c", prov)
+    try:
+        spela()
+    finally:
+        prov.unlink()
+
+
+def spela():
     import capture as cap
+    egna = [x for x in (TMP / "gm_test.txt").read_text(encoding="utf-8").splitlines() if not x.startswith("+")]
+    egna = [x for x in egna if not x.startswith("=")]
+    bara = os.environ.get("GM_SPEL", "")                    # kort prov: bara objekt vars namn innehåller texten
+    if bara:
+        egna = [f"={len(egna)}"] + [x for x in egna if re.search(bara, x)]
+    write(TMP / "gm_test.txt", "\n".join(egna + JAMFOR) + "\n")
     r = run([PY, KIT / "wb.py", "run", "--plugin", "SO_GMTestPlugin", "--source", HERE / "SO_GMTestPlugin.c", "--project", KOPIA,
              "--world", "{%s}Worlds/SO_GMT.ent" % VARLD["SO_GMT"], "--input", TMP / "gm_test.txt", "--work", TMP / "spel",
              "--tag", "[SO]", "--session", SESSION, "--timeout", "500", "--stay-open"])
@@ -282,6 +320,9 @@ def spel():
             sett = len(rader)
             time.sleep(0.5)
         shutil.copyfile(log, TMP / "spel_console.log")
+        t, vill = log.read_text(encoding="utf-8", errors="replace"), len(list((KOPIA / "Prefabs").rglob("*.et")))
+        b = re.search(r"BERO hittade (\d+) placerade (\d+)", t)
+        print("BEROENDE", "OK" if b and int(b[1]) == int(b[2]) == vill else "FEL", b and b[0], "på disk", vill, flush=True)
     finally:
         if wb.pid_alive(pid):                             # bara den Workbench som det här steget startade
             subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
@@ -294,7 +335,7 @@ def installera():
     """Lägger de nya filerna i mod\\. Skriver bara i flikens egna mappar."""
     t = (TMP / "spel_console.log").read_text(encoding="utf-8", errors="replace")
     m = re.search(r"GMT resultat (\d+) av (\d+)", t)
-    if not m or m[1] != m[2] or "GMT tab count OK" not in t:
+    if not m or m[1] != m[2] or "GMT tab count OK" not in t or "SCRIPT    (E)" in t:
         raise RuntimeError("speltestet är inte helt godkänt, installerar inte")
     n = 0
     for rel in ("PrefabsEditable", BILD, CONF, CONF + ".meta", SKRIPT):
@@ -306,10 +347,11 @@ def installera():
                     shutil.copyfile(p, ut)
                     n += 1
     print(n, "filer lagda i", MOD)
+    uppdatera()
 
 
 STEG = {"kopia": kopia, "check": check, "gen": gen, "varldar": varldar, "bilder": bilder, "beskar": beskar, "import": imp,
-        "efter": efter, "spel": spel, "installera": installera}
+        "spel": spel, "installera": installera, "uppdatera": uppdatera}
 
 
 def kor(namn):
@@ -340,7 +382,7 @@ def min_tur():
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if sys.argv[1] == "nu":
-        if {"check", "gen", "bilder", "import", "spel"} & set(sys.argv[2].split(",")) and \
+        if {"check", "bilder", "import", "spel"} & set(sys.argv[2].split(",")) and \
                 wb.WorkbenchLock(WBQ / "wb.lock", SESSION).holder()[1] not in wb.ancestor_pids():
             raise SystemExit("de stegen startar Workbench och körs bara i slotten")
         return 0 if kor(sys.argv[2]) else 1

@@ -87,7 +87,8 @@ modded class SCR_EditableEntityCore
 	}
 }
 
-// ---- the tab
+// ---- the tab. The attribute lets the game save the player's filters when the browser closes.
+[BaseContainerProps(), SCR_BaseContainerCustomTitleUIInfo("m_BrowserStateUIInfo")]
 class SO_SvenskaObjektTab : SCR_EditorContentBrowserSaveStateDataUI
 {
 	void SO_Setup(string name, ResourceName icon)

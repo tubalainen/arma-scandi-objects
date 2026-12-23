@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8F7F415AABA62D43}PrefabsEditable/Auto/Structures/Infrastructure/Nordic/Station/E_SO_Perrong_Ramp.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

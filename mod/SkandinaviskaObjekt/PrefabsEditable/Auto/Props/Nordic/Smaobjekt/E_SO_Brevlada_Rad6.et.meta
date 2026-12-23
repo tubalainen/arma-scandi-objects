@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{639A7D1DA6C2C1AB}PrefabsEditable/Auto/Props/Nordic/Smaobjekt/E_SO_Brevlada_Rad6.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

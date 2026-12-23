@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{14E7F0EBBC831352}PrefabsEditable/Auto/Structures/Infrastructure/Nordic/Sjobod/E_SO_Sjobod_01_Vit.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

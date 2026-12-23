@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4DAAC9C0B008770E}PrefabsEditable/Auto/Props/Decorations/Tavlor/E_SO_Tavla_Big_Molnet.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

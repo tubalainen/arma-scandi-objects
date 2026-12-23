@@ -1,6 +1,7 @@
-r"""Ärendet till kartgeneratorn om att använda Arma Scandi Objects.
+r"""Ärendet till kartgeneratorn om att använda Arma Scandinavian Objects.
 
     python tools\publicering\issue\gor_issue.py                    skriver .tmp\issue\issue.md och listar vad som saknas
+    python tools\publicering\issue\gor_issue.py --uppdatera 1.0.0 766   byter bara tabellen och testfilen i ärendet, resten av texten rörs inte
     python tools\publicering\issue\gor_issue.py --skapa 1.0.0      skapar ärendet på GitHub (först när modden finns på Workshop)
 
 Kör först tools\objektlista\gen_objektlista.py så att objekt.json är aktuell. Texten står i mall.md.
@@ -13,10 +14,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REPO = "tubalainen/arma_reforger_base_map_generator_ng"
-TITEL = "feat: Arma Scandi Objects as a second object pack on Scandinavian maps"
+TITEL = "feat: Arma Scandinavian Objects as a second object pack on Scandinavian maps"
 SENARE = {"SO_Sjobod": "boathouse", "SO_Bathus": "boathouse", "SO_Bensinstation": "petrol station"}   # egna ärenden
-EN = {"(stor)": "(large)", "(byggnaden)": "(the building)", "(fristående punkt)": "(free-standing node)", "nära vatten": "near water"}
-STATUS = {"speltestad": "played", "delvis": "partly played", "bilder": "seen in Workbench", "otestad": "not looked at"}
+EN = {"vid fritidshus och sjöbodar": "by cabins and boathouses", "(på landet)": "(rural)", "(stor)": "(large)", "(byggnaden)": "(the building)", "(fristående punkt)": "(free-standing node)", "nära vatten": "near water"}
+STATUS = {"speltestad": "played", "skript": "played by script", "fel": "played, fix in progress", "delvis": "partly played", "bilder": "seen in Workbench", "otestad": "placed in Game Master only"}
 TYP = {"Building_Apartments": "apartment blocks", "Building_Church": "a church", "Building_School": "a school", "Building_Garage": "garages and a carport",
        "Building_Shed": "sheds", "Building_Industrial": "industrial buildings", "Building_Commercial": "a grocery shop",
        "Building_Civic": "a railway station", "Building_Kiosk": "a hot-dog kiosk"}
@@ -70,20 +71,35 @@ def bygg(version):
     return ut, data["addon"]["guid"]
 
 
+def uppdatera(ut, nr):
+    """Byter det som ligger mellan Buildings-inledningen och slutet på testfilen. Andras ändringar utanför det blir kvar."""
+    las = lambda: subprocess.run(["gh", "issue", "view", nr, "-R", REPO, "--json", "body", "--jq", ".body"], capture_output=True, text=True, encoding="utf-8", check=True).stdout.replace("\r\n", "\n").strip() + "\n"
+    del_ = re.compile(r"^All are `SCR_Dest.*?^</details>", re.S | re.M)
+    gammal, ny = las(), ut.read_text(encoding="utf-8")
+    if len(del_.findall(gammal)) != 1 or len(del_.findall(ny)) != 1:
+        raise SystemExit("hittar inte tabellen i ärendet, ändrar inget")
+    text = del_.sub(lambda _: del_.search(ny)[0], gammal)
+    ut.write_text(text, encoding="utf-8", newline="\n")
+    subprocess.run(["gh", "issue", "edit", nr, "-R", REPO, "--body-file", str(ut)], capture_output=True, text=True, encoding="utf-8", check=True)
+    print("uppdaterat och kontrollerat" if las() == text else "FEL: ärendet stämmer inte med filen")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     skapa = len(sys.argv) == 3 and sys.argv[1] == "--skapa"
-    version = sys.argv[2] if skapa else "X.Y.Z"
+    version = sys.argv[2] if len(sys.argv) > 2 else "X.Y.Z"
     ut, guid = bygg(version)
+    if len(sys.argv) == 4 and sys.argv[1] == "--uppdatera":
+        return uppdatera(ut, sys.argv[3])
     if not skapa:
         return
     try:
         sida = urllib.request.urlopen(urllib.request.Request(f"https://reforger.armaplatform.com/workshop/{guid}", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
     except urllib.error.HTTPError as ex:
         raise SystemExit(f"modden finns inte på Workshop än ({ex.code}), skapar inget")
-    if "Arma Scandi Objects" not in sida or version not in sida:
-        raise SystemExit(f"Workshop-sidan visar inte Arma Scandi Objects {version}, skapar inget")
-    finns = subprocess.run(["gh", "issue", "list", "-R", REPO, "--state", "all", "--search", "Arma Scandi Objects in:title", "--json", "url,title"], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    if "Arma Scandinavian Objects" not in sida or version not in sida:
+        raise SystemExit(f"Workshop-sidan visar inte Arma Scandinavian Objects {version}, skapar inget")
+    finns = subprocess.run(["gh", "issue", "list", "-R", REPO, "--state", "all", "--search", "Arma Scandinavian Objects in:title", "--json", "url,title"], capture_output=True, text=True, encoding="utf-8", check=True).stdout
     if json.loads(finns):
         raise SystemExit("ärendet finns redan: " + finns)
     print(subprocess.run(["gh", "issue", "create", "-R", REPO, "--title", TITEL, "--label", "enhancement", "--body-file", str(ut)], capture_output=True, text=True, encoding="utf-8", check=True).stdout)

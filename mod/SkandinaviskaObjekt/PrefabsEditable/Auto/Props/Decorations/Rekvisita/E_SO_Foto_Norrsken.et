@@ -1,0 +1,35 @@
+GenericEntity : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{0633EA9430E56AFD}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fotoram, Norrsken (photo frame)"
+    m_Image "{0F8EBB9D7220F3B6}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Foto_Norrsken.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{28F06A6B42B0DFC5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{516EC3E39E25617B}" {
+     m_iParentID -1
+     m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

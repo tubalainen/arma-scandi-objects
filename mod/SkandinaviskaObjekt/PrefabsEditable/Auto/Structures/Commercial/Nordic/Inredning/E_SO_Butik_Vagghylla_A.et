@@ -1,0 +1,35 @@
+GenericEntity : "{1EC18865DA446EBA}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_A.et" {
+ ID "BBFF178A5451843D"
+ components {
+  SCR_EditableEntityComponent "{361A660035E931E1}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Butik, vägghylla A (shop wall shelf)"
+    m_Image "{D219D3EFEC21452D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Butik_Vagghylla_A.edds"
+    m_aAuthoredLabels {
+     401100 102
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A8FDDB18087AE67E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{4383B7886A6702C7}" {
+     m_iParentID -1
+     m_Mesh "{93A1BF736AEC6798}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Vagghylla_A.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

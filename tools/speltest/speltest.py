@@ -96,7 +96,7 @@ def signatur(h, prefab):
 def urval(alla=False):
     """(att köra, [(prefab, varför inte)], fel). Kräver platser.json från utställningen."""
     hus, fel = las()
-    plats = {p["namn"]: p for p in json.loads(PLATSER.read_text(encoding="utf-8"))}
+    plats = {p["namn"]: p for p in json.loads(PLATSER.read_text(encoding="utf-8")) if p["kv"] != "fastighet"}
     ok = json.loads(GODK.read_text()) if GODK.exists() else {}
     kor, hoppa = [], []
     for h in hus:
@@ -172,6 +172,11 @@ def bedom(h, rader):
         ef = next((int(r.split()[1]) for r in rader if r.startswith("efter ")), None)
         if nej:
             fel.append("kan inte rivas: " + nej[0].split()[1].replace("_", " "))
+        elif "foremal_borta" in rader:
+            info.append("går sönder och försvinner som spelets egna föremål")
+        elif any(r.startswith("foremal_kvar ") for r in rader):
+            fas = int(next(r for r in rader if r.startswith("foremal_kvar ")).split()[1])
+            info.append(f"trasig modell (fas {fas})") if fas > 0 else fel.append("skadas inte: föremålet står kvar helt")
         elif ef is None:
             fel.append("rivningen gav inget svar")
         else:
@@ -298,7 +303,7 @@ if __name__ == "__main__":
     for n, v in hoppa:
         print(f"HOPPAS ÖVER  {n}: {v}")
     har = {h["prefab"][:-3] for h in las()[0]}
-    print("UTAN TESTFIL:", ", ".join(p["namn"] for p in json.loads(PLATSER.read_text(encoding="utf-8")) if p["kv"] not in ("inredning", "nytt") and p["namn"] not in har))
+    print("UTAN TESTFIL:", ", ".join(p["namn"] for p in json.loads(PLATSER.read_text(encoding="utf-8")) if p["kv"] not in ("inredning", "nytt", "fastighet") and p["namn"] not in har))
     fel += [f"{n}: {t}" for n, t in dubbla().items()]
     print("\n".join("FEL  " + x for x in fel) or "inga fel i testfilerna, ingen dubbel Hierarchy")
     print(f"beräknad tid {tid(k) / 60:.0f} min")

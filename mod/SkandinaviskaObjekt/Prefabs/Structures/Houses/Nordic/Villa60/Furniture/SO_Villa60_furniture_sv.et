@@ -17,11 +17,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     angles 0 -90 0
    }
   }
-  GenericEntity : "{108B2B2A04700231}Prefabs/Props/Furniture/ClockFloor_01.et" {
-   ID "5C56E4AB99821135"
-   coords 0.532 0.19 4.106
-   angles 0 -180 0
-  }
   $grp GenericEntity : "{1C20BA47C3F9CFF4}Prefabs/Structures/BuildingParts/Eletrical/SocketElectrical_01.et" {
    {
     ID "5C56E4AB99821680"
@@ -562,24 +557,24 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    angles 0 0 0
   }
   GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
-   ID "54945EEA03B47646"
-   coords 7.000 0.190 -4.300
-   angles 0 0 0
+   ID "2CFBFB8287D9F00D"
+   coords 8.500 0.000 0.000
+   angles 0 -90 0
   }
   GenericEntity : "{94382B87F09261BE}Prefabs/Props/Civilian/LawnMower_01.et" {
    ID "D2B09E8AFA071AC1"
-   coords 8.400 0.190 3.400
+   coords 8.400 0.000 3.400
    angles 0 0 0
   }
   GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
-   ID "494438284679ECB4"
-   coords 5.500 0.190 3.800
-   angles 0 90 0
+   ID "E58D6404EE109A57"
+   coords 8.450 0.000 -2.600
+   angles 0 0 0
   }
   GenericEntity : "{FE47006C7C7869FE}Prefabs/Props/Civilian/LadderWooden_01.et" {
-   ID "CB64A6663F32932F"
-   coords 9.550 0.190 -1.500
-   angles 0 -90 0
+   ID "B7D6828F0300AE94"
+   coords 8.980 0.000 -4.300
+   angles 0 90 0
   }
   GenericEntity : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
    ID "9C963B0A9A077F3E"
@@ -600,6 +595,15 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "A540A6A6571EC750"
    coords -7.700 1.192 -1.250
    angles 0 27 0
+  }
+  GenericEntity : "{E5F1286E11480AF0}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Rod.et" {
+   ID "1714B15038DAD27D"
+   coords 0.530 0.190 4.225
+   angles 0 180 0
+   components {
+    Hierarchy "{CFEF592ECEB7E703}" {
+    }
+   }
   }
 }
 }

@@ -1,4 +1,4 @@
-r"""Utställningen: allt som ingår i Arma Scandi Objects uppställt i en egen värld, för provkörning i Game Master.
+r"""Utställningen: allt som ingår i Arma Scandinavian Objects uppställt i en egen värld, för provkörning i Game Master.
 
     python tools\utstallning\utstallning.py                räknar ut allt, skriver utstallning\karta.png + utstallning.md och
                                                            världen till .tmp\utstallning\varld (rör inte modden)
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import arland  # noqa: E402
+import arland, fastigheter as F  # noqa: E401,E402
 G, ROOT, TMP = arland.G, arland.ROOT, arland.TMP
 MOD, UT = G.MOD, ROOT / "utstallning"
 VARLD, VGUID, GM = "SO_Test_Utstallning", "5A07E57A11D1DA7A", "{77C41EA429B6AC35}worlds/GameMaster/GM_Arland.ent"
@@ -43,7 +43,7 @@ def kvarter(p):
         return "vatten"
     if "/Utemiljo/" in (p.get("prefab") or ""):
         return "utemiljo"
-    for m, v in (("Bensin", "handel"), ("Vattentorn", "industri"), ("Perrong|Spar_|Stoppbock|Station_", "jarnvag")):
+    for m, v in (("Bensin", "handel"), ("Vattentorn", "industri"), ("Perrong|Spar_|Stoppbock|Station_", "jarnvag"), ("Moraklocka", "smaobjekt")):
         if re.search(m, n):
             return v
     return {"Building_House": "bostader", "Building_Farmhouse": "bostader", "Building_Apartments": "bostader", "Building_Garage": "garage_bodar",
@@ -129,7 +129,7 @@ def _barnlador(ent, djup):
 
 # ---------- mark och hinder ----------
 H, OBJ = arland.las()
-_harda = [(x, z, arland.radie(p), p) for x, _, z, p in OBJ if not arland.MJUKA.search(p) and (1100 < x < 1900 and 2580 < z < 3000)]
+_harda = [(x, z, arland.radie(p), p) for x, _, z, p in OBJ if not arland.MJUKA.search(p) and (880 < x < 1900 and 2580 < z < 3000)]
 _ogras = [(x, z) for x, _, z, p in OBJ if "CurbsideWeeds" in p and 1100 < x < 1900 and 2580 < z < 3000]
 till_sq = lambda P: np.stack([(np.asarray(P)[:, :2].astype(float) - HORN) @ US, (np.asarray(P)[:, :2].astype(float) - HORN) @ UQ], 1)  # noqa: E731
 HARD, HR, HN = till_sq([h[:2] for h in _harda]), np.array([h[2] for h in _harda]), [h[3] for h in _harda]
@@ -290,7 +290,7 @@ def stall_en_gang():
                 box = (-2, 0, -2, 2, 3, 2)
             liten = max(box[3] - box[0], box[5] - box[2]) < 5
             front = p.get("framsida_grader")
-            if front is None and k == "utemiljo":            # rekvisitan har framsidan mot +Z
+            if front is None and (k == "utemiljo" or "Moraklocka" in p["namn"]):            # rekvisitan har framsidan mot +Z
                 front = 0
             golv = p.get("golv_m")
             tatt = k in ("smaobjekt", "nytt", "utemiljo") and max(box[3] - box[0], box[5] - box[2]) < 3.2
@@ -359,12 +359,15 @@ def motivnamn():
 
 
 # ---------- sjöbodar, båthus och eka ----------
+NARA_GATAN = True                                       # ägaren 2026-12-22: närmaste havsstrand till gatan, inte sjöbodstrådens testplats
+
+
 def vatten(g, lista):
     kvar = {p["namn"]: p for p in lista}
     if not kvar:
         return
     lager, plats = MOD / "Worlds/SO_Test_GM_Layers/sjobod.layer", {}
-    if lager.exists():                                  # platserna som sjöbodstråden själv har provat går först
+    if not NARA_GATAN and lager.exists():               # annars platserna som sjöbodstråden själv har provat (x 3700, z 2560)
         for rub, s in block(lager.read_text(encoding="utf-8").splitlines(), 0)[0]:
             for ref, pos, ang, _ in barn([(rub, s)]):
                 n = Path(ref).stem if ref else ""
@@ -481,8 +484,8 @@ def skriv_varld(g, bas):
     n = skriv(bas / f"{VARLD}.ent", f'SubScene {{\n Parent "{GM}"\n}}\n')
     n += skriv(bas / f"{VARLD}.ent.meta", f'MetaFileClass {{\n Name "{{{VGUID}}}Worlds/{VARLD}.ent"\n Configurations {{\n{klasser} }}\n}}\n')
     lag = bas / f"{VARLD}_Layers"
-    vill = {"default": ""} | {f"u_{k}": lagertext([p for p in g.platser if p.kv == k]) for k, _ in KVARTER if any(p.kv == k for p in g.platser)}
-    for f in lag.glob("u_*.layer"):
+    vill = {f"f_{t.nyckel}": F.lager(sys.modules[__name__], t) for t in g.tomter} | {"default": ""} | {f"u_{k}": lagertext([p for p in g.platser if p.kv == k]) for k, _ in KVARTER if any(p.kv == k for p in g.platser)}
+    for f in [*lag.glob("u_*.layer"), *lag.glob("f_*.layer")]:
         if f.stem not in vill:
             f.unlink()
     return n + sum(skriv(lag / f"{k}.layer", t) for k, t in vill.items())
@@ -510,6 +513,11 @@ def skriv_lista(g, planerade, utan, bort):
                    ("Finns i modden men ingår inte i den publika versionen", bort), ("Att titta på", g.varning)):
         if v:
             L += [f"## {rub}", "", *[f"- {x}" for x in v], ""]
+    L += ["## Exempelfastigheter: så är husen tänkta", "", "Ligger strax norr om gatan, längs taxibanan. Numren F1 och uppåt är samma som på `fastigheter.png`.", "", "| Nr | Fastighet | x | z |", "|---|---|---|---|"]
+    for i, t in enumerate([t for t in g.tomter if t.djup], 1):
+        x, z = varld((t.s0 + t.s1) / 2, t.gata + t.sida * 8)
+        L.append(f"| F{i} | {t.titel} | {x:.0f} | {z:.0f} |")
+    L.append("")
     skriv(UT / "utstallning.md", "\n".join(L))
 
 
@@ -534,7 +542,7 @@ def rita(g):
     lista_h = (math.ceil((len(syn) + 11) / kol) + 1) * rad + 60
     im = Image.new("RGB", (B, 110 + rader * rh + lista_h), "#f7f5ef")
     d = ImageDraw.Draw(im)
-    d.text((40, 24), "Arma Scandi Objects: utställningen på Arlands flygfält", fill="#222", font=F(38, True))
+    d.text((40, 24), "Arma Scandinavian Objects: utställningen på Arlands flygfält", fill="#222", font=F(38, True))
     for i in range(rader):
         s0, y0 = brytning[i], 110 + i * rh
         s1 = (brytning + [slut + 9])[i + 1]
@@ -576,18 +584,71 @@ def rita(g):
     im.save(UT / "karta.png")
 
 
+def rita_fast(g):
+    """Karta över exempelfastigheterna i två rader: hus, vägar, staket och växter."""
+    from PIL import Image, ImageDraw, ImageFont
+    F_ = lambda n, fet=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if fet else "segoeui.ttf"), n)  # noqa: E731
+    sk, rader = 7, [(-170, 135), (130, 345), (385, 575)]
+    B, rh = int(305 * sk) + 80, 104 * sk + 60
+    tomter = [t for t in g.tomter if t.djup]
+    im = Image.new("RGB", (B, 110 + len(rader) * rh + 60 + 30 * math.ceil(len(tomter) / 2)), "#f7f5ef")
+    d = ImageDraw.Draw(im)
+    d.text((40, 24), "Exempelfastigheter: så är husen tänkta (strax norr om utställningsgatan)", fill="#222", font=F_(36, True))
+    for i, (s0, s1) in enumerate(rader):
+        y0 = 110 + i * rh
+        X, Y = lambda s: 40 + (s - s0) * sk, lambda q: y0 + (174 - q) * sk                      # noqa: B023,E731
+        d.rectangle([X(s0), Y(174), X(s1), Y(72)], fill="#cfdcb8")
+        d.rectangle([X(s0), Y(170 if s0 < 380 else 131), X(min(s1, 565)), Y(131 if s0 < 380 else 108)], fill="#c9c6bd")
+        for nr, t in enumerate(tomter, 1):
+            if not (s0 <= t.s0 and t.s1 <= s1):
+                continue
+            for mat, bredd, pts, _ in t.vagar:
+                d.line([(X(s), Y(q)) for s, q in pts], fill="#8a5a3c" if "Flower" in mat else "#777" if "Asphalt" in mat else "#d8c69a", width=int(bredd * sk))
+            for p in sorted(t.ting, key=lambda p: not p.hus):
+                r = p.ruta
+                m, n = ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
+                if re.match("[tb]_", p.namn):
+                    h = min(2.6 if p.namn[0] == "t" else .8, (r[2] - r[0]) / 2)
+                    d.ellipse([X(m - h), Y(n + h), X(m + h), Y(n - h)], outline="#2f6b2a", fill="#6fa35a")
+                elif p.hus:
+                    d.rectangle([X(r[0]), Y(r[3]), X(r[2]), Y(r[1])], fill="#d9705f", outline="#333")
+                    if r[2] - r[0] > 9:
+                        d.text((X(m), Y(n)), p.namn[3:].split("_")[0], fill="#111", font=F_(16), anchor="mm")
+                else:
+                    d.rectangle([X(r[0]), Y(max(r[3], r[1] + .25)), X(max(r[2], r[0] + .25)), Y(r[1])], fill="#5b3a1e" if re.search("Fence|Wall", p.namn) else "#2d5f9a")
+            d.text((X(t.s0) + 4, Y(172 if t.sida > 0 else 80)), f"F{nr}", fill="#111", font=F_(26, True))
+    for i, t in enumerate(tomter):
+        d.text((40 + i % 2 * (B // 2), 110 + len(rader) * rh + 10 + i // 2 * 30), f"F{i + 1}  {t.titel}", fill="#222", font=F_(19))
+    im.save(UT / "fastigheter.png")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     g, planerade, utan, bort = stall_allt()
     for i, p in enumerate([p for p in g.platser if p.visas], 1):
         p.nr = i
-    fel = kontroll(g)
+    g.tomter, saknas = F.bygg(sys.modules[__name__])
+    fel = kontroll(g) + F.kontroll(sys.modules[__name__], g.tomter) + [f"finns inte: {n}" for n in saknas]
     shutil.rmtree(TMP / "varld", ignore_errors=True)
     skriv_varld(g, TMP / "varld")
     skriv_lista(g, planerade, utan, bort)
     rita(g)
+    rita_fast(g)
     (TMP / "cam.txt").write_text(kamera() + "\n", encoding="utf-8")
-    (TMP / "platser.json").write_text(json.dumps([dict(nr=getattr(p, "nr", 0), namn=p.namn, kv=p.kv, x=p.x, z=p.z, y=p.y, rel=p.rel, yaw=p.yaw, ruta=[float(v) for v in p.ruta]) for p in g.platser], indent=0), encoding="utf-8")
+    def vy(s, q, upp, s2, q2, upp2=1.5):
+        (x, z), (a, c) = varld(s, q), varld(s2, q2)
+        y = mark(x, z) + upp
+        return f"{x:.1f} {y:.1f} {z:.1f}|{a - x:.3f} {mark(a, c) + upp2 - y:.3f} {c - z:.3f}"
+    (TMP / "cam_gm.txt").write_text(vy(-75, 128, 26, 60, 112) + "\n", encoding="utf-8")
+    S = []
+    for t in g.tomter:
+        if t.djup:
+            m, b = (t.s0 + t.s1) / 2, t.s1 - t.s0
+            S += [f"{t.nyckel}_1|" + vy(m - b * .45, t.q(-14 - b * .12), 8 + b * .12, m + 2, t.q(12)), f"{t.nyckel}_2|" + vy(m + b * .3, t.q(-6), 1.8, m - b * .1, t.q(12), 2.5)]
+            if t.sida < 0 or t.nyckel == "station":
+                S.append(f"{t.nyckel}_3|" + vy(t.s1 - 3, t.q(t.djup + 2), 7, m - 2, t.q(t.djup * .5)))
+    (TMP / "shots_f.txt").write_text("\n".join(S) + "\n", encoding="utf-8")
+    (TMP / "platser.json").write_text(json.dumps([dict(nr=getattr(p, "nr", 0), namn=p.namn, kv=p.kv, x=p.x, z=p.z, y=p.y, rel=p.rel, yaw=p.yaw, ruta=[float(v) for v in p.ruta]) for p in [*g.platser, *(p for t in g.tomter for p in t.ting)]], indent=0), encoding="utf-8")
     print(f"{sum(p.visas for p in g.platser)} utställda, gatan slutar vid s {max(p.ruta[2] for p in g.platser if p.kv != 'vatten'):.0f} av {SLUT:.0f}")
     print("per kvarter", dict(Counter(p.kv for p in g.platser if p.visas)), "| planerade", len(planerade), "| utan .meta", utan, "| ej publika", len(bort))
     lagt = [(p.namn, ogras(p.ruta)) for p in g.platser if p.kv in ("garage_bodar", "handel", "lantbruk") and ogras(p.ruta)]

@@ -202,11 +202,11 @@ def igloo(namn, ruta, farg):
     for yw in (0, 125, 235):                                               # inkast
         a = math.radians(yw)
         p2 = Plan(sin(a) * .585, 1.29, cos(a) * .585, yw)
-        m.ring(p2, .17, .17, .0849, .035, -.04, .085, "Mork")
-        m.ruta(p2, .17, .17, .0849, None, .055, "Svart")
-    skylt(m, 0, .70, .765, .78, .478, 0, ruta)
-    for x in (-.30, .30):
-        m.box(x - .02, x + .02, .50, .90, .60, .7525, "Metall", L01, None)
+        m.ring(p2, .17, .17, .0849, .035, -.04, .100, "Mork")
+        m.ruta(p2, .17, .17, .0849, None, .084, "Svart")
+    ry = lambda y: .72 + .02 * (y - .10) / .45 if y < .55 else .74 - .02 * (y - .55) / .40      # kroppens radie på höjden y
+    for w, h, ut, inn, mat, rt in ((.78, .478, .005, .035, "Metall", None), (.77, .468, .0075, None, G, ruta)):     # etiketten följer formen
+        m.valvd(0, 0, [(ry(y) + ut, y) for y in (.70 - h / 2, .55, .70 + h / 2)], 0, -w / 2, w / 2, inn, mat, rt)
     m.build()
 
 

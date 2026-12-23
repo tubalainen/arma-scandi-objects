@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0D1A67FE4A4EB3EB}PrefabsEditable/Auto/Structures/Houses/Nordic/Dass/E_SO_Dass_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

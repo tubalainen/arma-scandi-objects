@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C5B130E6EB9072E9}PrefabsEditable/Auto/Structures/Houses/Nordic/Smahus/E_SO_Forrad_Liten_Falu.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -91,6 +91,44 @@ MOTIV = {
  "Algen": "Älgen", "Bjorkar": "Björkar", "Blabar": "Blåbär", "Eka": "Ekan", "Fjall": "Fjället", "Fyren": "Fyren",
  "GodJul": "God jul", "Lucia": "Lucia", "Norrsken": "Norrsken", "Skargarden": "Skärgården",
 }
+# lösa delar som också ska gå att placera (ägaren 2026-12-22: "alla typer av objekt allt från hus/fastigheter till tavlor").
+# mapp: (tema, typ, {prefab: namn}); framsidan är lokal +Z
+DELAR = {
+ "Props/Nordic/Moraklocka": (105, "sak", {
+  "SO_Moraklocka_Bla": "Moraklocka, blå (Mora clock, blue)", "SO_Moraklocka_Gra": "Moraklocka, grå (Mora clock, grey)",
+  "SO_Moraklocka_Rod": "Moraklocka, röd (Mora clock, red)"}),
+ "Structures/BuildingParts/Nordic/Kakelugnar": (105, "sak", {
+  "SO_Kakelugn_Rak_Vit": "Kakelugn, rak, vit (tiled stove, white)", "SO_Kakelugn_Rak_Blommig": "Kakelugn, rak, blommig (tiled stove, floral)",
+  "SO_Kakelugn_Rund_Vit": "Kakelugn, rund, vit (tiled stove, round, white)", "SO_Kakelugn_Rund_Gron": "Kakelugn, rund, grön (tiled stove, round, green)"}),
+ "Props/Nordic/Utemiljo": (107, "sak", {
+  "SO_Atervinning_Glas_Fargat": "Återvinning, färgat glas (recycling, coloured glass)", "SO_Atervinning_Glas_Ofargat": "Återvinning, ofärgat glas (recycling, clear glass)",
+  "SO_Atervinning_Metall": "Återvinning, metall (recycling, metal)", "SO_Atervinning_Papper": "Återvinning, papper (recycling, paper)",
+  "SO_Atervinning_Plast": "Återvinning, plast (recycling, plastic)", "SO_Atervinning_Tidningar": "Återvinning, tidningar (recycling, newspapers)",
+  "SO_Atervinning_Plank_3m": "Återvinning, plank 3 m (recycling, fence)", "SO_Atervinning_Tavla": "Återvinning, tavla (recycling, sign)",
+  "SO_Atervinning_Skrap": "Återvinning, skräp (recycling, litter)",
+  "SO_Lek_Torn": "Lekplats, torn (playground, tower)", "SO_Lek_Gungor": "Lekplats, gungor (playground, swings)",
+  "SO_Lek_Sandlada": "Lekplats, sandlåda (playground, sandbox)", "SO_Lek_Alg": "Lekplats, gungälg (playground, spring moose)",
+  "SO_Lek_Skylt": "Lekplats, skylt (playground, sign)"}),
+ "Structures/Commercial/Nordic/Inredning": (102, "sak", {
+  **{f"SO_Butik_Gondol_{x}": f"Butikshylla {x} (shop shelf)" for x in "ABCD"}, **{f"SO_Butik_Vagghylla_{x}": f"Butik, vägghylla {x} (shop wall shelf)" for x in "ABC"},
+  **{f"SO_Butik_Fruktdisk_{x}": f"Fruktdisk {x} (fruit stand)" for x in "AB"},
+  "SO_Butik_Gavel_Falukorv": "Butiksgavel, falukorv (shop display, sausage)", "SO_Butik_Gavel_Glass": "Butiksgavel, glass (shop display, ice cream)",
+  "SO_Butik_Gavel_Kaffe": "Butiksgavel, kaffe (shop display, coffee)", "SO_Butik_Gavel_Knacke": "Butiksgavel, knäckebröd (shop display, crispbread)",
+  "SO_Butik_Gavel_Sill": "Butiksgavel, sill (shop display, herring)", "SO_Butik_Kassa_H": "Kassadisk, höger (checkout, right)",
+  "SO_Butik_Kassa_V": "Kassadisk, vänster (checkout, left)", "SO_Butik_Kioskhylla": "Kioskhylla (magazine shelf)", "SO_Butik_Mejerikyl": "Mejerikyl (dairy fridge)"}),
+ "Props/Decorations/Kyrka": (103, "vagg", {
+  "SO_Kyrkkonst_Altartavla": "Altartavla (altarpiece)", "SO_Kyrkkonst_Psalmtavla": "Psalmtavla (hymn board)",
+  "SO_Kyrkkonst_Bonad_Barnen": "Kyrkbonad, barnen (church tapestry)", "SO_Kyrkkonst_Bonad_Frid": "Kyrkbonad, frid (church tapestry)",
+  "SO_Kyrkkonst_Bonad_GudKarlek": "Kyrkbonad, Gud är kärlek (church tapestry)", "SO_Kyrkkonst_Bonad_Herde": "Kyrkbonad, herden (church tapestry)",
+  "SO_Kyrkkonst_Bonad_Kommen": "Kyrkbonad, kommen (church tapestry)", "SO_Kyrkkonst_Bonad_Valkommen": "Kyrkbonad, välkommen (church tapestry)"}),
+ "Structures/Industrial/Nordic/Skyltar": (106, "vagg", {
+  "SO_Skylt_Glasogon": "Skylt, skyddsglasögon (sign, eye protection)", "SO_Skylt_Rokning": "Skylt, rökning förbjuden (sign, no smoking)"}),
+ "Structures/Infrastructure/Nordic/Station/Reklam": (102, "vagg", {
+  "SO_Reklam_" + k: f"Reklam, {v} (advert)" for k, v in {
+   "Algkaffe": "Älgkaffe", "Bavertand": "Bävertand", "Bergvall": "Bergvall", "Krasch": "Krasch", "Lingona": "Lingona", "Myggfritt": "Myggfritt",
+   "Plaskens": "Plaskens", "Polarglass": "Polarglass", "Skogsnet": "Skogsnet", "Tallfon": "Tallfon", "TimmerTage": "Timmer-Tage", "Tuffsing": "Tuffsing"}.items()}),
+}
+INTE = {"SO_Dass_Dorr"}                                                 # lös dörr, hör till dasset
 SMA = re.compile(r"SO_(Brevlada|Postlada|Mjolkpall|Bensinpump|Telefonkiosk|Stoppbock|Eka)_")   # fotas tätt i en gemensam värld
 TEMA = {"Building_House": 105, "Building_Farmhouse": 105, "Building_Apartments": 105, "Building_Garage": 105,
         "Building_Shed": 105, "Building_Barn": 100, "Building_Industrial": 106, "Building_Church": 103,
@@ -148,8 +186,14 @@ def lista(mod=MOD):
     for p in sorted((mod / "Prefabs/Props/Nordic").rglob("SO_*.et")):       # småsaker som inte står i objektlistan
         if p.stem in NAMN and p.stem not in kanda:
             add(p, NAMN[p.stem], 107, 0, "sak")
-        elif p.stem not in kanda and not re.match(r"SO_(Busskur_Ruta|Flagga|Vimpel|Atervinning_|Lek_)", p.stem):   # delar av helheterna
+        elif p.stem not in kanda and "/Delar/" not in p.as_posix() and not any(p.stem in d[2] for d in DELAR.values()):
             saknas.append(f"{p.stem}: namn saknas i NAMN, tas inte med")
+    for d, (tema, typ, namn) in DELAR.items():
+        for p in sorted((mod / "Prefabs" / d).glob("SO_*.et")):
+            if p.stem in namn:
+                add(p, namn[p.stem], tema, 180, typ)
+            elif p.stem not in kanda and p.stem not in NAMN and p.stem not in INTE:
+                saknas.append(f"{p.stem}: namn saknas i DELAR, tas inte med")
     for d in ("Rekvisita", "Tavlor"):
         for p in sorted((mod / "Prefabs/Props/Decorations" / d).glob("SO_*.et")):
             t = rekvisita_namn(p.stem)

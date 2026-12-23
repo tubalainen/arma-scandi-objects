@@ -1,0 +1,35 @@
+GenericEntity : "{7629C335FF4D8CDE}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Vit.et" {
+ ID "5111E74D4E7A8DB6"
+ components {
+  SCR_EditableEntityComponent "{CD09C94434B2EBF0}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kakelugn, rund, vit (tiled stove, round, white)"
+    m_Image "{36C2C9A357B3639D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kakelugn_Rund_Vit.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1A6817FF09EF47DD}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A79E045902A356F3}" {
+     m_iParentID -1
+     m_Mesh "{73D28E205164D75D}Assets/Props/Nordic/Smaobjekt/SO_Kakelugn_Rund.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{58F896B4A67424D9}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,34 @@
+GenericEntity : "{776B5B80F8C2AF48}Prefabs/Props/Nordic/Redskap/SO_Grep_01.et" {
+ ID "68F82C8DA4F16115"
+ components {
+  SCR_EditableEntityComponent "{3189C77F7C2959A0}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Grep (pitchfork)"
+    m_Image "{AB47DB735652721A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Grep_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B0EB674D620A17D6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7727C5C4D1AFEC30}" {
+     m_iParentID -1
+     m_Mesh "{5F5A13C9AAD18CC7}Assets/Props/Nordic/Redskap/SO_Grep.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{B3AEBFC4F781A297}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

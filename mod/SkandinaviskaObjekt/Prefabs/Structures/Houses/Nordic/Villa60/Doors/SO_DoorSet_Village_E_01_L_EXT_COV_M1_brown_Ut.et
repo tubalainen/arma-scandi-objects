@@ -6,6 +6,9 @@ GenericEntity : "{DCBFFCA88A5635E6}Prefabs/Structures/BuildingParts/Doors/DoorSe
     DoorComponent "{221C667A9F7D4B69}" {
      AngleRange -90
     }
+    Hierarchy "{7642683606C70747}" {
+     PivotID "socket_door_LEFT"
+    }
    }
   }
  }

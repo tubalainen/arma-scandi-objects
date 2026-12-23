@@ -1,0 +1,35 @@
+GenericEntity : "{5A08D6B76C07585E}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Kaffe.et" {
+ ID "9BB4E92641E68AEF"
+ components {
+  SCR_EditableEntityComponent "{9EF1CB3E73D5A9F6}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Butiksgavel, kaffe (shop display, coffee)"
+    m_Image "{ABA249F4FDEE16C0}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Butik_Gavel_Kaffe.edds"
+    m_aAuthoredLabels {
+     401100 102
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{76FF31FBE9D9B4FA}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{90D639D3EB9C18AB}" {
+     m_iParentID -1
+     m_Mesh "{B0E766423D4FED3B}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Gavel_Kaffe.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

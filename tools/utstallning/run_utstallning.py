@@ -6,9 +6,11 @@ Väntar tills raden är först i kön OCH go.txt nämner den. Steg:
   varld   räknar om allt med det som finns i modden nu och lägger världen i modden
   kolla   öppnar världen, jämför varje objekt med uträkningen (finns, rätt plats, rätt höjd) -> .tmp\utstallning\kolla.txt
   bilder  bilder längs gatan, på tavelväggen och vid stranden -> .tmp\utstallning\shots
+  fastbilder  bara bilder av exempelfastigheterna -> .tmp\utstallning\shots_f
   test    samlat speltest av alla hus med testfil (tools\speltest) -> speltest\resultat.md; "testalla" tar även redan godkända
   gmflik  GM-flikens eget speltest (tools\gm\run_gm.py nu spel) på dess privata kopia, om den turen är klar
-  spela   startar Game Master från gatans västra ände och lämnar Workbench öppet med låset, bara om kolla, test och gmflik är utan fel
+  installera  lägger GM-fliken i modden (run_gm.py nu installera), bara om gmflik blev godkänt i samma tur
+  spela   startar Game Master från gatans västra ände och lämnar Workbench öppet med låset; bara fel i varld och kolla hindrar
 --namn nordic-speltestprov: samma steg under en egen kort rad i kön (matt,varld,kolla,test), utan att röra den stora turen.
 Stegen körs i ett svep. Ingen väntan efteråt: låset släpps direkt och allt granskas utanför slotten.
 """
@@ -24,6 +26,7 @@ SESSION, WBQ, TMP, PY = "nordic-utstallning", Path(r"Q:\Claude\wb"), ROOT / ".tm
 PROJECT = ROOT / "mod/SkandinaviskaObjekt"
 VARLD, GMTEST = "{5A07E57A11D1DA7A}Worlds/SO_Test_Utstallning.ent", "{0AF11AE3A461A949}Worlds/SO_Test_GM.ent"
 FEL = []                                          # steg som inte blev godkända i den här turen
+GMFLIK = []                                       # godkänt resultat från flikens test i den här turen
 
 
 def run(args):
@@ -73,7 +76,7 @@ def varld():
         d = [mot[0] - x, mot[1] + (y - y) - upp, mot[2] - z]
         n = math.hypot(*d)
         S.append(f"{namn}|{x:.2f} {max(y, 0) + upp:.2f} {z:.2f}|" + " ".join(f"{v / n:.3f}" for v in d))
-    gata = [p for p in P if p["kv"] not in ("vatten",)]
+    gata = [p for p in P if p["kv"] not in ("vatten", "fastighet")]
     slut = max(p["ruta"][2] for p in gata)
     for i in range(int(slut // 50) + 1):
         for sida, n in ((1, "N"), (-1, "S")):
@@ -135,9 +138,19 @@ def kolla():
     return not fel
 
 
-def bilder():
-    shutil.rmtree(TMP / "shots", ignore_errors=True)
-    return not run([PY, HARNESS / "capture.py", "--project", PROJECT, "--world", VARLD, "--shots", TMP / "shots.txt", "--out-dir", TMP / "shots", "--work", TMP / "cap",
+def fastbilder():
+    """Bara exempelfastigheterna: snett uppifrån, från gatan och från trädgården."""
+    return bilder("shots_f.txt", "shots_f")
+
+
+def granska():
+    """Några få bilder av det som ändrats sedan sist (listan skrivs för hand)."""
+    return bilder("shots_g.txt", "shots_g")
+
+
+def bilder(lista="shots.txt", ut="shots"):
+    shutil.rmtree(TMP / ut, ignore_errors=True)
+    return not run([PY, HARNESS / "capture.py", "--project", PROJECT, "--world", VARLD, "--shots", TMP / lista, "--out-dir", TMP / ut, "--work", TMP / "cap",
          "--session", SESSION, "--timeout", "900"]).returncode
 
 
@@ -151,21 +164,64 @@ def test(alla=False):
     return speltest.kor(starta, None, alla)
 
 
+def genvilla():
+    """Villatrådens rättning av möbleringen, och GM-flikens E_-filer efteråt (de pekar ut husets barn med ID)."""
+    a = run([PY, ROOT / "tools/gen_villa.py"])
+    e = run([PY, ROOT / "tools/gm/run_gm.py", "nu", "uppdatera"])
+    return not a.returncode and not e.returncode and "STEG FEL" not in e.stdout
+
+
 def gmflik():
     ko = (WBQ / "queue.txt").read_text(encoding="utf-8-sig", errors="replace")
     if not (ROOT / ".tmp/gmmeny/gm_test.txt").exists() or re.search(r"^nordic-gmmeny\b", ko, re.M):
         print("GMFLIK: turen nordic-gmmeny är inte klar, hoppas över", flush=True)
         return True
+    eget, lista = ROOT / ".tmp/gmmeny/spel_console.log", ROOT / ".tmp/gmmeny/gm_test.txt"    # flikens egen tur: godkänd efter senaste genereringen
+    s = eget.read_text(encoding="utf-8", errors="replace") if eget.exists() else ""
+    m = re.findall(r"GMT resultat (\d+) av (\d+)", s)
+    if m and m[-1][0] == m[-1][1] and "GMT tab count OK" in s and eget.stat().st_mtime > lista.stat().st_mtime:
+        print("GMFLIK: godkänd i sin egen tur,", *m[-1], flush=True)
+        GMFLIK.append(m[-1])
+        return True
     r = run([PY, ROOT / "tools/gm/run_gm.py", "nu", "spel"])
     m = re.search(r"GMT resultat (\d+) av (\d+)", r.stdout)
-    return bool(not r.returncode and m and m[1] == m[2] and "GMT tab count OK" in r.stdout)
+    ok = bool(not r.returncode and m and m[1] == m[2] and "GMT tab count OK" in r.stdout)
+    if ok:
+        GMFLIK.append(m[0])
+    return ok
+
+
+def installera():
+    """Lägger GM-fliken i mod\\ när dess speltest nyss gick igenom (tools\\gm kontrollerar själv loggen en gång till)."""
+    if "gmflik" in FEL or not GMFLIK:
+        print("INSTALLERA hoppas över: flikens test är inte godkänt i den här turen", flush=True)
+        return False
+    r = run([PY, ROOT / "tools/gm/run_gm.py", "nu", "installera"])
+    return not r.returncode and "STEG FEL" not in r.stdout
 
 
 def spela():
-    if FEL:
-        print("SPELA hoppas över, fel i", FEL, flush=True)
+    hinder = [f for f in FEL if f in ("matt", "varld", "kolla")]    # testanmärkningar eller en flik som inte blev klar hindrar inte provkörningen
+    if hinder:
+        print("SPELA hoppas över, fel i", hinder, flush=True)
         return False
-    r = plugin("SO_PlayGMPlugin", ROOT / "tools/plugins/SO_PlayGMPlugin.c", VARLD, "play", "--input", TMP / "cam.txt", "--stay-open")
+    pos, rikt = (TMP / "cam_gm.txt").read_text().strip().split("|")
+    ta = TMP / "addons/SO_Startkamera"                      # eget litet tillägg, bara för provkörningen: Game Master börjar vid utställningen
+    (ta / "Scripts/Game").mkdir(parents=True, exist_ok=True)
+    (ta / "addon.gproj").write_text('GameProject {\n ID "SO_Startkamera"\n GUID "5A07E57A11D1DA7C"\n TITLE "Startkamera"\n Dependencies {\n  "58D0FB3206B6F859"\n }\n}\n', encoding="utf-8", newline="\n")
+    (ta / "Scripts/Game/SO_Startkamera.c").write_text(f"""modded class SCR_EditorCameraDefaultsComponent
+{{
+	override bool GetRandomPosition(out vector transform[4])
+	{{
+		vector dir = "{rikt}";
+		Math3D.DirectionAndUpMatrix(dir.Normalized(), "0 1 0", transform);
+		transform[3] = "{pos}";
+		Print("[SO] startkamera " + transform[3].ToString());
+		return true;
+	}}
+}}
+""", encoding="utf-8", newline="\n")
+    r = plugin("SO_PlayGMPlugin", ROOT / "tools/plugins/SO_PlayGMPlugin.c", VARLD, "play", "--input", TMP / "cam.txt", "--dep", "5A07E57A11D1DA7C", "--addons-dir", ta.parent, "--stay-open")
     m = re.search(r"^pid (\d+)", r.stdout, re.M)
     if r.returncode or not m or not wb.pid_alive(int(m[1])):
         print("SPELA startade inte", flush=True)
@@ -175,7 +231,7 @@ def spela():
     return True
 
 
-STEG = {"matt": matt, "varld": varld, "kolla": kolla, "bilder": bilder, "test": test, "testalla": lambda: test(True), "gmflik": gmflik, "spela": spela}
+STEG = {"genvilla": genvilla, "granska": granska, "matt": matt, "varld": varld, "kolla": kolla, "bilder": bilder, "fastbilder": fastbilder, "test": test, "testalla": lambda: test(True), "gmflik": gmflik, "installera": installera, "spela": spela}
 
 
 def min_tur():

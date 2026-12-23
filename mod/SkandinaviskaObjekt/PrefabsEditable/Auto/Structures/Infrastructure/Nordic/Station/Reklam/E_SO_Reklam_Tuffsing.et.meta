@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E2E79C2B001E5FB0}PrefabsEditable/Auto/Structures/Infrastructure/Nordic/Station/Reklam/E_SO_Reklam_Tuffsing.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

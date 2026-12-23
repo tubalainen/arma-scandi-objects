@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4CF1809AF50FCF43}PrefabsEditable/Auto/Props/Decorations/Tavlor/E_SO_Tavla_Big_BonadHallTrutenNabb.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,155 @@
+SCR_DestructibleBuildingEntity : "{B27CDD3B44BE5CF1}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Gul.et" {
+ ID "591B677B0142FAA0"
+ components {
+  SCR_EditableEntityComponent "{4FB7AC1746CFF04A}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Garage, gult (garage, yellow)"
+    m_Image "{623EE47296EB0B15}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Garage_Gul.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F4B61227A59F982D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{CFE3292D238EC6F3}" {
+     m_iParentID -1
+     m_Mesh "{AC7721D4D5ACA4DE}Assets/Structures/Houses/Garage/Garage_E_01/Garage_E_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DC0A81CB5C67C8EB}" {
+     m_iParentID 0
+     m_Mesh "{FD374F45D37C7A94}Assets/Structures/BuildingsParts/Doors/Door_Garage_E_01/Door_Garage_E_01_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_garage_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CA206189C86707E7}" {
+     m_iParentID 0
+     m_Mesh "{61A338F622C5AEC6}Assets/Structures/BuildingsParts/Doors/Door_Garage_E_01/Door_Garage_E_01_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_garage_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "5EE89DB4FCC3D7ED"
+   components {
+    Hierarchy "{D92FE126B124BDBF}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "B6E4760B64E062A8"
+   components {
+    Hierarchy "{1FCF5015DCC83B6A}" {
+    }
+   }
+   {
+    GenericEntity {
+     ID "9449A72E78E09B3D"
+     components {
+      Hierarchy "{259547C791AD8D2E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9E0B7C0B27361648"
+     components {
+      Hierarchy "{F41830A2B6DEB6C4}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "99CEC50B7515369C"
+     components {
+      Hierarchy "{7C3B2CB09E514710}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B81A4E7B02B0DA1A"
+     components {
+      Hierarchy "{CC628E01A3C742EC}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "ACD129574C4819F3"
+     components {
+      Hierarchy "{A4F7DC44282F7AB7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "BFACD0FC6F7EAE1B"
+     components {
+      Hierarchy "{A74C7B98E4760BF3}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "F103F5660C4038A8"
+     components {
+      Hierarchy "{6DB9189435D038D0}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "189BF23625E45C78"
+     components {
+      Hierarchy "{AFE4BA990AD4EE96}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "DB32EC2A5CB7D7AB"
+     components {
+      Hierarchy "{71D6FF571D736A23}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5B18E4066275C0C2"
+     components {
+      Hierarchy "{04D0EFADABF18414}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5B18E4066275C0D7"
+     components {
+      Hierarchy "{A23E756310373A52}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5B18E4066275FF83"
+     components {
+      Hierarchy "{7429CEE3A6BA5604}" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6DA2C59B9287C4E1}PrefabsEditable/Auto/Props/Decorations/Rekvisita/E_SO_Foto_Blabar.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

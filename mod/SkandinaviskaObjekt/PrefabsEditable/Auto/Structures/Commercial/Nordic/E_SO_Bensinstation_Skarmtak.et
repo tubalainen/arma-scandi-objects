@@ -1,0 +1,143 @@
+SCR_DestructibleBuildingEntity : "{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{5FD8CE7EE6BB3163}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Bensinstation, skärmtak (canopy)"
+    m_Image "{673B951E0F76A7F2}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bensinstation_Skarmtak.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F22D6AE35215AD3E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{56BF319933FEF8BE}" {
+     m_iParentID -1
+     m_Mesh "{7187D108450606DC}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Skarmtak.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BBD9A089EF1C7F22}" {
+     m_iParentID 0
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4 4.719 -2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0D605AF31FDE2B70}" {
+     m_iParentID 1
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{078AB002592958D1}" {
+     m_iParentID 0
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4 4.719 -2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{893CBD6482F2EAB3}" {
+     m_iParentID 3
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{ED18077F8980B969}" {
+     m_iParentID 0
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4 4.719 2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D62FBDE0F68B049E}" {
+     m_iParentID 5
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{932B9990593A2D63}" {
+     m_iParentID 0
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4 4.719 2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FB70ED3D4AC5AC12}" {
+     m_iParentID 7
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GenericEntity {
+   ID "E560FB9721C994C8"
+   components {
+    Hierarchy "{7ED4C863B0C7B83D}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "D88B8980981B57A2"
+   components {
+    Hierarchy "{A255C66867D0A9CF}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "7EF556FA0CB2C608"
+   components {
+    Hierarchy "{0B4838E5C5F6B667}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "9B0382A91A996D95"
+   components {
+    Hierarchy "{35C2FF73EA11CB92}" {
+    }
+   }
+  }
+ }
+}

@@ -27,7 +27,7 @@ import os
 
 PROJECT = str(ROOT / "mod" / "SkandinaviskaObjekt")
 WORLD = "{0AF11AE3A461A949}Worlds/SO_Test_GM.ent"
-TMP = ROOT / ".tmp" / "gm2"
+TMP = ROOT / ".tmp" / os.environ.get("SO_TMP", "gm2")   # egen mapp per körning: .tmp\gm2 delas med andra trådar
 TMP.mkdir(parents=True, exist_ok=True)
 CMD = ROOT / ".tmp" / "gm" / "cmd.txt"
 PY = sys.executable
@@ -102,7 +102,9 @@ def loadcheck() -> None:
     N = ROOT / "mod" / "SkandinaviskaObjekt" / "Prefabs" / "Structures" / "Houses" / "Nordic"
     rels = [N / "Dst" / "SO_Lamellhus_3van_Ruin.et", N / "SO_Lamellhus_3van.et", N / "SO_House_Wooden_E_1I01_Falu.et",
             N / "SO_FarmHouse_E_1L01_Falu.et", N / "Furniture" / "SO_Lamellhus_3van_furniture_01.et",
-            N / "Furniture" / "SO_House_Wooden_E_1I01_furniture_sv.et", N / "Furniture" / "SO_FarmHouse_E_1L01_furniture_sv.et"]
+            N / "Furniture" / "SO_House_Wooden_E_1I01_furniture_sv.et", N / "Furniture" / "SO_FarmHouse_E_1L01_furniture_sv.et",
+            ROOT / "mod" / "SkandinaviskaObjekt" / "Prefabs" / "Props" / "Nordic" / "Moraklocka" / "SO_Moraklocka_Bla.et",
+            ROOT / "mod" / "SkandinaviskaObjekt" / "Prefabs" / "Props" / "Nordic" / "Moraklocka" / "SO_Moraklocka_Gra.et"]
     PROBE = []
     for f in rels:
         if not f.exists():
@@ -122,6 +124,16 @@ def loadcheck() -> None:
         for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
             if "(E)" in line or "Unknown class" in line:
                 print("LOADCHECK LOGG", line[:300], flush=True)
+
+
+def protoprobe() -> None:
+    """Moraklockan: rutnät av strålar i trähuset och bondgården (väggar, golv, takhöjd), vanilla-bas och vår variant."""
+    run([PY, str(HARNESS / "wb.py"), "run", "--plugin", "SO_ProtoProbePlugin",
+         "--source", str(ROOT / "tools" / "plugins" / "SO_ProtoProbePlugin.c"), "--project", PROJECT,
+         "--world", WORLD, "--input", str(ROOT / ".tmp" / "mora" / "proto_probe.txt"), "--work", str(ROOT / ".tmp" / "mora" / "probe"),
+         "--tag", "[SO]", "--session", "nordic-proto", "--timeout", "400"])
+    out = ROOT / ".tmp" / "mora" / "probe" / "profile" / "profile" / "proto_probe_out.txt"
+    print("PROTOPROBE", out.exists() and len(out.read_text(encoding="utf-8", errors="replace").splitlines()), flush=True)
 
 
 def blend() -> None:
@@ -241,7 +253,7 @@ lock = wb.WorkbenchLock(Path(r"Q:\Claude\wb\wb.lock"), "nordic-proto")
 CMD.unlink(missing_ok=True)
 with lock:
     for step in os.environ.get("SO_STEPS", "probe,build,gen,probe2,capture").split(","):
-        {"probe": probe, "build": build, "gen": gen, "probe2": probe2, "capture": capture, "ruintest": ruintest, "loadcheck": loadcheck}[step]()
+        {"probe": probe, "build": build, "gen": gen, "probe2": probe2, "capture": capture, "ruintest": ruintest, "loadcheck": loadcheck, "protoprobe": protoprobe}[step]()
     deadline = time.time() + (0 if os.environ.get("SO_NO_WAIT") else 20 * 60)   # samlade tester: släpp låset direkt
     while time.time() < deadline:
         if CMD.exists():

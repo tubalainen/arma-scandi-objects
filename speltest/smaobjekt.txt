@@ -35,6 +35,4 @@ B
 H SO_Mjolkpall_01_Kannor.et
 B
 H SO_Kakelugn_Rund_Vit.et
-B
 H SO_Kakelugn_Rak_Vit.et
-B

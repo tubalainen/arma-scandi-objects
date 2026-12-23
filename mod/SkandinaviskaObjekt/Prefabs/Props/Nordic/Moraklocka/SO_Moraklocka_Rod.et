@@ -1,0 +1,60 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SignalsManagerComponent "{5A52B1907A0C86D7}" {
+  }
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{974CC55921E3C9D5}Assets/Props/Nordic/Moraklocka/SO_Moraklocka.xob"
+   Materials {
+    MaterialAssignClass "{9791D5FEF133FE04}" {
+     SourceMaterial "SO_Moraklocka_Bla_4B17B845D4716B9D"
+     AssignedMaterial "{9F3214E9FABF7A47}Assets/Props/Nordic/Moraklocka/Data/SO_Moraklocka_Rod.emat"
+    }
+   }
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Mass 45
+   Static 1
+  }
+  ProcAnimComponent "{5A52B1907D4A2C1B}" {
+   Parameters {
+    ProcAnimParams "{5A52B19006A8A1DE}" {
+     ResourceName "{8874E8B89A7D57F1}anims/proc/Clock_hands.pap"
+     BoneNames {
+      "HourHand" "MinuteHand" ""
+     }
+     SimulateOnDedicatedServer 0
+    }
+   }
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 1
+   m_fBaseHealth 500
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{D2E2DAAC563D42C0}" {
+     m_Particle "{63D673751320F318}Particles/Props/Dest_Prop_Wood_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  StaticSoundComponent "{6636B9D19713CFBB}" {
+   Filenames {
+    "{04786006E3DEC378}Sounds/Props/Furniture/ClockFloor_01/Props_ClockFloor_01.acp"
+   }
+   Offsets {
+    BaseStaticSoundOffsetInfo "{669AB37673C8C866}" {
+     EventName "SOUND_CLOCK"
+     "Position Offset Pi" AttachPoint "{669AB37675135D0C}" {
+      Offset 0 1.6 0
+     }
+    }
+   }
+   Signals 0x46 0
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

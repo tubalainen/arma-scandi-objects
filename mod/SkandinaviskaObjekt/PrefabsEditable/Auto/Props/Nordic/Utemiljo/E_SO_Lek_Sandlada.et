@@ -1,0 +1,32 @@
+GenericEntity : "{1DD79A79B3C6FB92}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Sandlada.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{930B2B1F45F55DE9}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Lekplats, sandlåda (playground, sandbox)"
+    m_Image "{6DB488248F1A9A51}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Lek_Sandlada.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{72A11D5B8458A24F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8BC8DB13F3BF77CC}" {
+     m_iParentID -1
+     m_Mesh "{59C11C5CFC794639}Assets/Props/Nordic/Utemiljo/SO_Lek_Sandlada.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

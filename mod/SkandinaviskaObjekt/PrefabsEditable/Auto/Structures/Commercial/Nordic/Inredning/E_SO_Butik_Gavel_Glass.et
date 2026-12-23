@@ -1,0 +1,35 @@
+GenericEntity : "{76343DA7CA599597}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Glass.et" {
+ ID "3A3BE9EF9C1D7D03"
+ components {
+  SCR_EditableEntityComponent "{D9E28494DA127A20}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Butiksgavel, glass (shop display, ice cream)"
+    m_Image "{C76E54386491B718}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Butik_Gavel_Glass.edds"
+    m_aAuthoredLabels {
+     401100 102
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{EA5F5A8FC36B7722}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3034F2D6E781BD5D}" {
+     m_iParentID -1
+     m_Mesh "{27D174993E0E10FF}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Gavel_Glass.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

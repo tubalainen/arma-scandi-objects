@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -33,6 +34,9 @@ INFO = json.loads((TMP / "utemiljo.json").read_text())
 MODELS = sys.argv[2].split(",") if len(sys.argv) > 2 else list(INFO)       # bara vissa modeller: då importeras inga texturer
 TEXTURES = sys.argv[3].split(",") if len(sys.argv) > 3 else [] if len(sys.argv) > 2 else ["Grafik_BCR", "Flagga_BCR", "Flagga_A", "Vimpel_BCR", "Vimpel_A"]
 
+SMA_ASSETS = PROJECT / "Assets/Props/Nordic/Smaobjekt"
+SMA = [n for n in os.environ.get("SMA", "").split(",") if n]               # småobjekt som ska importeras i samma tur
+
 
 def run(args) -> subprocess.CompletedProcess:
     print(">>", time.strftime("%H:%M:%S"), " ".join(str(a) for a in args[1:4]), "...", flush=True)
@@ -48,6 +52,8 @@ def must(args):
 
 def lagg():
     must([PY, HERE / "gen_utemiljo.py", "lagg"])
+    for n in SMA:                                                          # byggda till .tmp/smaobjekt/in, ändrade först nu
+        shutil.copyfile(ROOT / f".tmp/smaobjekt/in/SO_{n}.fbx", SMA_ASSETS / f"SO_{n}.fbx")
 
 
 def stampla(stopp):
@@ -57,9 +63,9 @@ def stampla(stopp):
     while not stopp.wait(2):
         for log in (TMP / "imp").rglob("console.log"):
             m = log.stat().st_mtime
-            if m < t0 or time.time() - m < 6 or log.read_text(encoding="utf-8", errors="replace").count("Build successful") < len(MODELS):
+            if m < t0 or time.time() - m < 6 or log.read_text(encoding="utf-8", errors="replace").count("Build successful") < len(MODELS + SMA):
                 continue
-            gamla = [x for x in (ASSETS / f"SO_{n}.xob" for n in MODELS) if x.exists() and x.stat().st_mtime < m]
+            gamla = [x for x in [ASSETS / f"SO_{n}.xob" for n in MODELS] + [SMA_ASSETS / f"SO_{n}.xob" for n in SMA] if x.exists() and x.stat().st_mtime < m]
             for x in gamla:
                 os.utime(x)
             if gamla:
@@ -81,6 +87,8 @@ def imp_():
         args += ["--texture", ASSETS / f"Data/SO_Utemiljo_{t}.tif"]
     for m in MODELS:
         args += ["--model", ASSETS / f"SO_{m}.fbx"]
+    for m in SMA:
+        args += ["--model", SMA_ASSETS / f"SO_{m}.fbx"]
     must(args + ["--work", TMP / "imp", "--session", SESSION, "--timeout", "600"])
 
 
@@ -93,8 +101,8 @@ def gen():
 
 
 def sma():
-    """Småobjektens färgtoner + två kontrollbilder i samma svep."""
-    os.environ["TAGNING"] = "ovanifran,korv_inne"
+    """Småobjektens färgtoner + en kontrollbild i samma svep."""
+    os.environ["TAGNING"] = "kakelugnar"
     must([PY, ROOT / "tools/smaobjekt/gen_smaobjekt.py"])
     del os.environ["TAGNING"]
     rad = (ROOT / ".tmp/smaobjekt/shots.txt").read_text(encoding="utf-8").splitlines()

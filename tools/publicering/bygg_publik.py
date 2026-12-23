@@ -55,6 +55,8 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = json.loads((HERE / "undantag.json").read_text(encoding="utf-8"))
     val = cfg["grupper"]
+    # Game Master-fliken: E_-filerna pekar ut husens barn med ID och skrivs om när hus byggts om (gör inget om fliken inte är installerad)
+    subprocess.run([sys.executable, str(HERE.parent / "gm/run_gm.py"), "nu", "uppdatera"], check=True)
     if UT.exists():
         shutil.rmtree(UT)
     shutil.copytree(MOD, UT, ignore=shutil.ignore_patterns("resourceDatabase.rdb"))

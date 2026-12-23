@@ -1,75 +1,57 @@
-# Samlat speltest 2026-12-22 10:17
+# Samlat speltest 2026-12-22 18:49
 
-## SO_Bensinstation_Butik: FEL
-Testfil: speltest\bensin.txt. 7 av 7 dörrar går upp. 15 av 16 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-- gång lager: stopp efter 16% mot Door_Village_E_A_RIGHT_INT_ST_B.et
+## SO_Villa60_TegelRod: godkänt
+Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
 
-## SO_Bensinstation_Skarmtak: godkänt
-Testfil: speltest\bensin.txt. 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+## SO_Villa60_PanelBrun: godkänt
+Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
 
-## SO_Bensinstation_Prisskylt: godkänt
-Testfil: speltest\bensin.txt. 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.
-
-## SO_Kyrka_Landsort: godkänt
-Testfil: speltest\kyrka.txt. 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.
-
-## SO_Ladugard_01: FEL
-Testfil: speltest\ladugard.txt. 9 av 9 dörrar går upp. efter rivning: 0 ruindelar, 0 annat.
-- ingen ruin efter rivning
-
-## SO_Maskinhall_Falu: FEL
-Testfil: speltest\maskin.txt. 4 av 4 dörrar går upp. 2 av 3 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.
-- gång korbana: stopp efter 6% mot SO_Maskinhall_Falu.et
-
-## SO_Fabrik: godkänt
-Testfil: speltest\maskin.txt. 23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat.
-
-## SO_Lamellhus_3van: godkänt
-Testfil: speltest\proto.txt. 20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat.
-
-## SO_House_Wooden_E_1I01_Falu: godkänt
-Testfil: speltest\proto.txt. 3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat.
-
-## SO_FarmHouse_E_1L01_Falu: godkänt
-Testfil: speltest\proto.txt. 7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat.
-
-## SO_Skola_Tegel: godkänt
-Testfil: speltest\skola.txt. 79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.
-
-## SO_Garage_Vit: godkänt
-Testfil: speltest\smahus.txt. 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.
-
-## SO_Friggebod_Falu: godkänt
-Testfil: speltest\smahus.txt. 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-
-## SO_Forrad_Falu: godkänt
-Testfil: speltest\smahus.txt. 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-
-## SO_Forrad_Liten_Falu: godkänt
-Testfil: speltest\smahus.txt. 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-
-## SO_Vedbod_Falu: godkänt
-Testfil: speltest\smahus.txt. 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.
-
-## SO_Carport_01: godkänt
-Testfil: speltest\smahus.txt. 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.
+## SO_Villa60_PanelGul: godkänt
+Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
 
 ## Inte körda
-- SO_Lanthandel_01: finns inte i modden än
-- SO_Sjobod_01: finns inte i modden än
-- SO_Bathus_01: finns inte i modden än
-- SO_Korvkiosk_01: finns inte i modden än
-- SO_Telefonkiosk_01: finns inte i modden än
-- SO_Anslagstavla_01: finns inte i modden än
-- SO_Anslagstavla_Tatort_01: finns inte i modden än
-- SO_Anslagstavla_Landsbygd_01: finns inte i modden än
-- SO_Anslagstavla_Tatort_01_Sliten: finns inte i modden än
-- SO_Brevlada_01_Svart: finns inte i modden än
-- SO_Brevlada_Rad6: finns inte i modden än
-- SO_Postlada_Gul: finns inte i modden än
-- SO_Mjolkpall_01_Kannor: finns inte i modden än
-- SO_Kakelugn_Rund_Vit: finns inte i modden än
-- SO_Kakelugn_Rak_Vit: finns inte i modden än
-- SO_Station_01: finns inte i modden än
-- SO_Vattentorn_Svamp: finns inte i modden än
-- SO_Vattentorn_Tegel: finns inte i modden än
+- SO_Bensinstation_Butik: godkänt i en tidigare samlad körning, oförändrat
+- SO_Bensinstation_Skarmtak: godkänt i en tidigare samlad körning, oförändrat
+- SO_Bensinstation_Prisskylt: godkänt i en tidigare samlad körning, oförändrat
+- SO_Lanthandel_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Kyrka_Landsort: godkänt i en tidigare samlad körning, oförändrat
+- SO_Ladugard_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Maskinhall_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_Fabrik: godkänt i en tidigare samlad körning, oförändrat
+- SO_Moraklocka_Bla: godkänt i en tidigare samlad körning, oförändrat
+- SO_Lamellhus_3van: godkänt i en tidigare samlad körning, oförändrat
+- SO_House_Wooden_E_1I01_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_FarmHouse_E_1L01_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_Radhus_4: redan godkänt (2026-12-22 09:15 GM-läge: 28 dörrar, 72 gångvägar, rivning (bara ruinen kvar))
+- SO_Sjobod_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Bathus_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Skola_Tegel: godkänt i en tidigare samlad körning, oförändrat
+- SO_Garage_Vit: godkänt i en tidigare samlad körning, oförändrat
+- SO_Friggebod_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_Forrad_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_Forrad_Liten_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_Vedbod_Falu: godkänt i en tidigare samlad körning, oförändrat
+- SO_Carport_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Korvkiosk_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Telefonkiosk_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Anslagstavla_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Anslagstavla_Tatort_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Anslagstavla_Landsbygd_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Anslagstavla_Tatort_01_Sliten: godkänt i en tidigare samlad körning, oförändrat
+- SO_Brevlada_01_Svart: godkänt i en tidigare samlad körning, oförändrat
+- SO_Brevlada_Rad6: godkänt i en tidigare samlad körning, oförändrat
+- SO_Postlada_Gul: godkänt i en tidigare samlad körning, oförändrat
+- SO_Mjolkpall_01_Kannor: godkänt i en tidigare samlad körning, oförändrat
+- SO_Kakelugn_Rund_Vit: godkänt i en tidigare samlad körning, oförändrat
+- SO_Kakelugn_Rak_Vit: godkänt i en tidigare samlad körning, oförändrat
+- SO_Station_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Dass_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Busskur_Glas_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Busskur_Tra_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Flaggstang_Flagga: godkänt i en tidigare samlad körning, oförändrat
+- SO_Flaggstang_Vimpel: godkänt i en tidigare samlad körning, oförändrat
+- SO_Atervinningsstation_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Lekplats_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Hallplats_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Vattentorn_Svamp: godkänt i en tidigare samlad körning, oförändrat
+- SO_Vattentorn_Tegel: godkänt i en tidigare samlad körning, oförändrat

@@ -182,6 +182,7 @@ def svensk_moblering(src: str, rel: str) -> str:
     text = _re.sub(r'"\{[0-9A-F]{16}\}Prefabs/Props/Decorations/Paintings/((Painting(?:Big|Small)_0[12])_[A-Za-z0-9]+)\.et"',
                    sub, text)
     text = extra_rekvisita(text, rel, out)
+    text = add_moraklocka(text, rel, out)
     text = add_hierarchy(text, rel)
     SWAPPED[rel] = out
     return write(rel, text, "EntityPrefabResourceClass")
@@ -204,6 +205,39 @@ def _rot(lx, lz, yaw):
     import math as _m
     t = _m.radians(yaw)
     return lx * _m.cos(t) + lz * _m.sin(t), -lx * _m.sin(t) + lz * _m.cos(t)
+
+
+def add_moraklocka(text: str, rel: str, out: list) -> str:
+    """Moraklockan i vardagsrummet (tools/moraklocka.json: prefab, mått, placering per hus; tools/mora.py tar
+    fram och prövar placeringen mot mätningen). Ingen klocka förrän prefaben finns och kontrollen går igenom.
+    Hierarchy sätts av add_hierarchy (egen SO_-sak utan Hierarchy i baskedjan)."""
+    cfg = json.loads((Path(__file__).with_name("moraklocka.json")).read_text(encoding="utf-8"))
+    hits = [(k, pl) for k, pl in cfg["placering"].items() if pl.get("mobelfil") == rel]
+    if not hits:
+        return text
+    key, pl = hits[0]
+    prefab = cfg.get("prefabs", {}).get(cfg.get("farg", {}).get(key, ""))
+    if not prefab:
+        print(f"moraklocka {key}: ingen prefab än ({cfg.get('farg', {}).get(key)}), hoppar över")
+        return text
+    if cfg.get("bounds_antagna"):
+        print(f"moraklocka {key}: måtten är antagna, inte uppmätta: hoppar över")
+        return text
+    _sys.path.insert(0, str(Path(__file__).parent))
+    import mora
+    errs = mora.kontroll(key)
+    if errs:
+        print(f"moraklocka {key}: placeringen underkänd, ingen klocka:", "; ".join(errs))
+        return text
+    x, y, z = pl["coords"]
+    hier = (f'   components {{\n    Hierarchy "{{{gid("hier:mora:" + rel)}}}" {{\n    }}\n   }}\n'
+            if cfg.get("hierarchy") else "")          # prefaben ärver ingen: på instansen (add_hierarchy hoppar då över)
+    kid = (f'  GenericEntity : "{prefab}" {{\n   ID "{gid("id:mora:" + rel)}"\n{hier}'
+           f'   coords {x:.3f} {y:.3f} {z:.3f}\n   angles 0 {pl["yaw"]:g} 0\n  }}\n')
+    out.append("+ moraklocka")
+    i = text.rstrip().rfind("}")
+    j = text.rstrip()[:i].rstrip().rfind("\n") + 1
+    return text[:j] + kid + text[j:]
 
 
 def add_hierarchy(text: str, rel: str) -> str:

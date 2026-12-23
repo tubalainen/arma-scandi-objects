@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{578E32AB94336D02}PrefabsEditable/Auto/Props/Nordic/Smaobjekt/E_SO_Brevlada_01_Svart.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

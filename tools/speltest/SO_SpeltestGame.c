@@ -11,6 +11,7 @@ class SO_StHus
 	ref array<string> rader = {};
 	bool riv;
 	bool rivet;
+	bool foremal;				// rivs med spelets föremålsrivning, lämnar ingen ruin
 	IEntity ent;
 	vector m[4];
 	vector mins, maxs;			// husets låda i husets egna koordinater
@@ -325,7 +326,12 @@ class SO_Speltest
 
 	static void Riv(SO_StHus h)
 	{
-		SCR_DestructibleBuildingComponent comp = SCR_DestructibleBuildingComponent.Cast(h.ent.FindComponent(SCR_DestructibleBuildingComponent));
+		SCR_DamageManagerComponent comp = SCR_DamageManagerComponent.Cast(h.ent.FindComponent(SCR_DestructibleBuildingComponent));
+		if (!comp)
+		{
+			comp = SCR_DamageManagerComponent.Cast(h.ent.FindComponent(SCR_DestructionMultiPhaseComponent));
+			h.foremal = comp != null;
+		}
 		if (!comp)
 		{
 			Logg(h, "rivs_ej ingen_rivningskomponent");
@@ -350,6 +356,20 @@ class SO_Speltest
 	{
 		if (!h.rivet)
 			return;
+		if (h.foremal)
+		{
+			int fas = -1;
+			if (h.ent && !h.ent.IsDeleted())
+			{
+				SCR_DestructionMultiPhaseComponent mp = SCR_DestructionMultiPhaseComponent.Cast(h.ent.FindComponent(SCR_DestructionMultiPhaseComponent));
+				if (mp)
+					fas = mp.GetDamagePhase();
+				Logg(h, "foremal_kvar " + fas.ToString());
+			}
+			else
+				Logg(h, "foremal_borta");
+			return;
+		}
 		s_aFunna.Clear();
 		GetGame().GetWorld().QueryEntitiesByAABB(h.wmins - "1 15 1", h.wmaxs + "1 1 1", Samla);
 		int n;

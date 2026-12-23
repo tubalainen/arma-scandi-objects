@@ -1,0 +1,33 @@
+SCR_DestructibleBuildingEntity : "{8E0972EA7C9F9901}Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et" {
+ ID "02CD19CE3D40713F"
+ components {
+  SCR_EditableEntityComponent "{943027094395D071}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Carport"
+    m_Image "{CD62C125BE02AED3}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Carport_01.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1ABE7D085DCC2DB6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{5496917937F33285}" {
+     m_iParentID -1
+     m_Mesh "{8B2EACB9E0253634}Assets/Structures/Houses/Nordic/Smahus/Carport/SO_Carport_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

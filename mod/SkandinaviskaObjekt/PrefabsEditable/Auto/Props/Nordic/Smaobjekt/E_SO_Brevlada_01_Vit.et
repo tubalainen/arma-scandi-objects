@@ -1,0 +1,32 @@
+GenericEntity : "{6E914252B2E80ADF}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Vit.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{5198F3CBD430E41F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Brevlåda, vit (mailbox, white)"
+    m_Image "{0EC9D856CC9E9EC5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Brevlada_01_Vit.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{905D19E6526DA48E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F860CFC36B94B027}" {
+     m_iParentID -1
+     m_Mesh "{8C7E275D8818529A}Assets/Props/Nordic/Smaobjekt/SO_Brevlada.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

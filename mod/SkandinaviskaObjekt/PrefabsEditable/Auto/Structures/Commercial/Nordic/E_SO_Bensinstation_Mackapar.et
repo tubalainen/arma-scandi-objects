@@ -1,0 +1,2678 @@
+SCR_DestructibleBuildingEntity : "{43B183B7A4F5C96C}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Mackapar.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{2DAC276EA7240F6D}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Bensinstation MACKAPÄR (petrol station)"
+    m_Image "{28B582415592C448}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bensinstation_Mackapar.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_XL
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{BDC9BC2C515A8445}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AF722D16CEC6443A}" {
+     m_iParentID -1
+     m_Mesh "{1BE4D6219D38BA0C}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Plan.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F3E17360A244C2E1}" {
+     m_iParentID 0
+     m_Mesh "{D222BC6F4EAAFFCC}Assets/Props/Garbage/Bins/GarbageContainer_01/GarbageContainer_01_Base.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.5 0.04 7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{89811F1E8003A994}" {
+     m_iParentID 1
+     m_Mesh "{B3D619C0571896D6}Assets/Props/Garbage/Bins/GarbageContainer_01/GarbageContainer_01_Cap.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.018 0.82 0.1
+     m_vAngles -55 0 0
+    }
+    SCR_BasePreviewEntry "{676F4DE92EF3FBE6}" {
+     m_iParentID 0
+     m_Mesh "{2B497BB5A895A71F}Assets/Props/Garbage/Tires/TirePile_01/TirePile_01_small.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.6 0.09 7.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D7C60AEA1C216F4E}" {
+     m_iParentID 0
+     m_Mesh "{77A7F4F384EF02B5}Assets/Props/Industrial/Pallets/Pallet_01_Pile.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.3 0.04 6.5
+     m_vAngles 0 4 0
+    }
+    SCR_BasePreviewEntry "{8D69486DB14876CB}" {
+     m_iParentID 0
+     m_Mesh "{D73D5FE0EEFBCD9B}Assets/Props/Industrial/BarrelMetal_01/BarrelMetal_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.55 0.04 6.2
+     m_vAngles 0 20 0
+    }
+    SCR_BasePreviewEntry "{99AC7D08FBCFC85E}" {
+     m_iParentID 0
+     m_Mesh "{CE7255186E4F6BDC}Assets/Props/Industrial/BarrelFuel_01/BarrelFuel_01_closed.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.2 0.04 6.05
+     m_vAngles 0 70 0
+    }
+    SCR_BasePreviewEntry "{C70FA1D096560023}" {
+     m_iParentID 0
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.36 0.04 5.8
+     m_vAngles 0 3 0
+    }
+    SCR_BasePreviewEntry "{E8A99F11463D1D35}" {
+     m_iParentID 0
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.36 0.27 5.8
+     m_vAngles 0 -4 0
+    }
+    SCR_BasePreviewEntry "{582CF9FFE94AAFEC}" {
+     m_iParentID 0
+     m_Mesh "{C5FA287991B7CEEA}Assets/Props/Crates/CardboardBox_04.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.7 0.04 6
+     m_vAngles 0 12 0
+    }
+    SCR_BasePreviewEntry "{7F45F6ADF62AF058}" {
+     m_iParentID 0
+     m_Mesh "{1FE947996D0D37F8}Assets/Props/Garbage/Cardboard/Cardboard_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.2 0.04 5.95
+     m_vAngles 0 8 0
+    }
+    SCR_BasePreviewEntry "{8347170DE957D21D}" {
+     m_iParentID 0
+     m_Mesh "{3E5EF7F0DC778941}Assets/Props/Garbage/Cardboard/Cardboard_Pile_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.4 0.04 7.6
+     m_vAngles 0 30 0
+    }
+    SCR_BasePreviewEntry "{AC95F69F590050E4}" {
+     m_iParentID 0
+     m_Mesh "{17480B52E4F0E2DD}Assets/Props/Garbage/Generic/GarbageGeneric_01/GarbageGeneric_01_sparse.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.2 0.04 7.3
+     m_vAngles 0 60 0
+    }
+    SCR_BasePreviewEntry "{A6D7D8586B136960}" {
+     m_iParentID 0
+     m_Mesh "{9BC753181045B854}Assets/Props/Garbage/Generic/Litter_01/Litter_01_small.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.4 0.04 6.9
+     m_vAngles 0 130 0
+    }
+    SCR_BasePreviewEntry "{2D5D707EEE6E327D}" {
+     m_iParentID 0
+     m_Mesh "{9BC753181045B854}Assets/Props/Garbage/Generic/Litter_01/Litter_01_small.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 9.6 0.04 -5.8
+     m_vAngles 0 20 0
+    }
+    SCR_BasePreviewEntry "{5A9EC7442429F1A3}" {
+     m_iParentID 0
+     m_Mesh "{49DC869504630FE6}Assets/Props/Industrial/Repair/VehicleGarbage_01/VehicleGarbage_01_pile_small.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.8 0.04 7
+     m_vAngles 0 200 0
+    }
+    SCR_BasePreviewEntry "{A3E249B6AFA7519A}" {
+     m_iParentID 0
+     m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5 0.04 5.95
+     m_vAngles 0 10 0
+    }
+    SCR_BasePreviewEntry "{470F1EEE65CA2EAD}" {
+     m_iParentID 0
+     m_Mesh "{C0A8A19B528FC3A8}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Butik.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{430906BD7FADF3DB}" {
+     m_iParentID 17
+     m_Mesh "{DD176213DD5D705B}Assets/Structures/BuildingsParts/Windows/Glass_290x162/Glass_01_290x162.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.6 1.416 -5.35
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8C59E6A93666A654}" {
+     m_iParentID 17
+     m_Mesh "{7A0C73DDA368A72C}Assets/Structures/BuildingsParts/Windows/Glass_54x140/Glass_01_54x140.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.344 2.575 -5.35
+     m_vAngles 0 0 90
+    }
+    SCR_BasePreviewEntry "{596766894BAF548E}" {
+     m_iParentID 17
+     m_Mesh "{7A0C73DDA368A72C}Assets/Structures/BuildingsParts/Windows/Glass_54x140/Glass_01_54x140.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.856 2.575 -5.35
+     m_vAngles 0 0 90
+    }
+    SCR_BasePreviewEntry "{492D1EC4C3F63CA1}" {
+     m_iParentID 17
+     m_Mesh "{DD176213DD5D705B}Assets/Structures/BuildingsParts/Windows/Glass_290x162/Glass_01_290x162.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.3 1.416 -5.35
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FADB3C01DA658EC6}" {
+     m_iParentID 17
+     m_Mesh "{7A0C73DDA368A72C}Assets/Structures/BuildingsParts/Windows/Glass_54x140/Glass_01_54x140.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.044 2.575 -5.35
+     m_vAngles 0 0 90
+    }
+    SCR_BasePreviewEntry "{537B7F3B11AC8C78}" {
+     m_iParentID 17
+     m_Mesh "{7A0C73DDA368A72C}Assets/Structures/BuildingsParts/Windows/Glass_54x140/Glass_01_54x140.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.556 2.575 -5.35
+     m_vAngles 0 0 90
+    }
+    SCR_BasePreviewEntry "{D9890E269C3A4044}" {
+     m_iParentID 17
+     m_Mesh "{DD176213DD5D705B}Assets/Structures/BuildingsParts/Windows/Glass_290x162/Glass_01_290x162.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.5 1.416 -5.35
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{73603D201CA321E9}" {
+     m_iParentID 17
+     m_Mesh "{7A0C73DDA368A72C}Assets/Structures/BuildingsParts/Windows/Glass_54x140/Glass_01_54x140.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.756 2.575 -5.35
+     m_vAngles 0 0 90
+    }
+    SCR_BasePreviewEntry "{66050F099D5EFF55}" {
+     m_iParentID 17
+     m_Mesh "{7A0C73DDA368A72C}Assets/Structures/BuildingsParts/Windows/Glass_54x140/Glass_01_54x140.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.244 2.575 -5.35
+     m_vAngles 0 0 90
+    }
+    SCR_BasePreviewEntry "{F3A66426145AA42B}" {
+     m_iParentID 17
+     m_Mesh "{7E4ADDA04ED95688}Assets/Structures/BuildingsParts/Doors/Door_ShopModern_E_01/DoorFrame_ShopModern_E_EXT_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.2 0.15 -5.35
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{99853B62E18B8DB7}" {
+     m_iParentID 27
+     m_Mesh "{C279ADA8A22B61AE}Assets/Structures/BuildingsParts/Doors/Door_ShopModern_E_01/Door_ShopModern_E_bars_LEFT_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_left"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{82A647B423214005}" {
+     m_iParentID 28
+     m_Mesh "{9546BE2AD591897E}Assets/Structures/BuildingsParts/Windows/Glass_106x172/Glass_01_106x172.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_106x172"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{66DB538E22882A59}" {
+     m_iParentID 27
+     m_Mesh "{C430B9E753CC27E1}Assets/Structures/BuildingsParts/Doors/Door_ShopModern_E_01/Door_ShopModern_E_bars_RIGHT_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_right"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A3F7A80AEC29974F}" {
+     m_iParentID 30
+     m_Mesh "{9546BE2AD591897E}Assets/Structures/BuildingsParts/Windows/Glass_106x172/Glass_01_106x172.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_106x172"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5E061CB35E0B461A}" {
+     m_iParentID 17
+     m_Mesh "{E36FE07C93655C75}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_01_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.9 0.15 5.35
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{31BF5ACF0F5E9726}" {
+     m_iParentID 32
+     m_Mesh "{EEB1713C9B4B6888}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_01_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Door_Right"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{801719EBFAC2C536}" {
+     m_iParentID 32
+     m_Mesh "{ED2F500AB16EFD41}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_01_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Door_Left"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{87424780421FD9E9}" {
+     m_iParentID 17
+     m_Mesh "{53A13CBCFA984D68}Assets/Structures/BuildingsParts/Windows/Win_woodenhouse_130x142.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2 1.81 5.35
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{D3A534A5464B2D49}" {
+     m_iParentID 35
+     m_Mesh "{04472D6CF53CF70E}Assets/Structures/BuildingsParts/Windows/Glass_54x126/Glass_01_54x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x126"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1EA68C7FC8F99D62}" {
+     m_iParentID 35
+     m_Mesh "{BBB8DBFE13B397A4}Assets/Structures/BuildingsParts/Windows/Glass_54x42/Glass_01_54x42.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x42"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2B31CDDEA903E4F8}" {
+     m_iParentID 35
+     m_Mesh "{BBCA947A9395E9F9}Assets/Structures/BuildingsParts/Windows/Glass_54x83/Glass_01_54x83.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x83"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{05740CAAC1EA850B}" {
+     m_iParentID 17
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.9 0.15 1.9
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{048BA331147E815F}" {
+     m_iParentID 39
+     m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EB7836793176EDDE}" {
+     m_iParentID 40
+     m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Glass_102x58_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{296F4761587AAC05}" {
+     m_iParentID 17
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.6 0.15 1.9
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{35FF5A0E8549987C}" {
+     m_iParentID 42
+     m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A26AF6237DFF9BAB}" {
+     m_iParentID 43
+     m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Glass_102x58_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B9557E1DDA8970E8}" {
+     m_iParentID 17
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.9 0.15 1.9
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D9CC9848AAB79453}" {
+     m_iParentID 45
+     m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C395B9FF1B35C780}" {
+     m_iParentID 46
+     m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Glass_102x58_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{694C0522CAC32BE3}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.8 3.449 -2.3
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{F115CA858ADC075D}" {
+     m_iParentID 48
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2B6F9124535084FA}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.75 3.449 -2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F8ED481D1B410B37}" {
+     m_iParentID 50
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0DD2ED8983E4A137}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.2 3.449 -1.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8B31C048856178C5}" {
+     m_iParentID 52
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{743CC7F4FD8CD922}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.6 3.449 0.9
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{60DD347BD304F790}" {
+     m_iParentID 54
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A3E1541A32CB8627}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4 3.449 3.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{02045FA5258DB794}" {
+     m_iParentID 56
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{228085AD27B0DFAE}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2 3.449 3.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1AECE893EA0EE623}" {
+     m_iParentID 58
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E212F11B108C7B61}" {
+     m_iParentID 17
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.9 3.449 3.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EEA1415EEC3142C6}" {
+     m_iParentID 60
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AC60C5A69F6A6D2A}" {
+     m_iParentID 17
+     m_Mesh "{0D628EB319605081}Assets/Props/Furniture/Table_02/Table_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.5 0.15 -3.75
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9DD8E587479BCFEA}" {
+     m_iParentID 17
+     m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.952 0.159 -4.922
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{ED2E58136E85B182}" {
+     m_iParentID 17
+     m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.75 0.151 -4.748
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C8F7F358C89227BF}" {
+     m_iParentID 64
+     m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.067 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{94F0AE70215D92F0}" {
+     m_iParentID 64
+     m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.086 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{ACC15A072C8ADB70}" {
+     m_iParentID 64
+     m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.051 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{362D4CD950F47897}" {
+     m_iParentID 64
+     m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.028 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{490A4007FD11C7A4}" {
+     m_iParentID 17
+     m_Mesh "{FBF4CB6139DDA041}Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.876 0.149 1.073
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{80F0167E2E6FD0AA}" {
+     m_iParentID 17
+     m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.853 0.65 1.729
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{F4E97BFC3C426CDA}" {
+     m_iParentID 17
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.7 1.7 1.834
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{1388FBDC021D7A24}" {
+     m_iParentID 17
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.7 1.7 1.834
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{CBCD26BCD595B8AD}" {
+     m_iParentID 17
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.7 1.7 1.834
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{77D5719B0C2834DF}" {
+     m_iParentID 17
+     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.194 1.7 1.1
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{7F5BCB4EB932C66F}" {
+     m_iParentID 17
+     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.194 1.7 0.7
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{073ED2AD2428C189}" {
+     m_iParentID 17
+     m_Mesh "{A73CB9207E04CA55}Assets/Props/Commercial/ShelfUniversal_01/ShelfUniversal_01_wide.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.472 0.151 5.2
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{A9FB7BE62583160B}" {
+     m_iParentID 17
+     m_Mesh "{A73CB9207E04CA55}Assets/Props/Commercial/ShelfUniversal_01/ShelfUniversal_01_wide.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.012 0.151 5.2
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{5E920B32B1B72958}" {
+     m_iParentID 17
+     m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.033 0.15 2.457
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2E0A900A74615C62}" {
+     m_iParentID 17
+     m_Mesh "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.112 0.152 3.588
+     m_vAngles 0 68 0
+    }
+    SCR_BasePreviewEntry "{428AC4BDEB0BFC49}" {
+     m_iParentID 17
+     m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.113 0.291 3.613
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{D715AF7A5A3C66B6}" {
+     m_iParentID 17
+     m_Mesh "{0362A91A995E18ED}Assets/Props/Civilian/SackTruck_01/SackTruck_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.786 0.149 2.35
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{A5502943F23AAE0E}" {
+     m_iParentID 17
+     m_Mesh "{1012CD8635D9487A}Assets/Props/Civilian/Broom_01/Broom_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.199 0.15 2.049
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B106557A45689428}" {
+     m_iParentID 17
+     m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.6 0.151 2.249
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E877E1B8C1E5BB45}" {
+     m_iParentID 17
+     m_Mesh "{F1FC734D73C916D2}Assets/Props/Furniture/Desk_01/Desk_01_long.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.479 0.15 4.69
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{19C695FFB86D6326}" {
+     m_iParentID 17
+     m_Mesh "{C215E3788A672644}Assets/Props/Furniture/ChairOffice_01/ChairOffice_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.304 0.15 3.7
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{E8D4B5081B99ACF4}" {
+     m_iParentID 17
+     m_Mesh "{C1E957596C59471E}Assets/Props/Civilian/Computer_E_01/Computer_E_01_Case.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.109 1.056 3.449
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{DAC909FAA5BF7D3C}" {
+     m_iParentID 86
+     m_Mesh "{C280EE8FD95F9B38}Assets/Props/Civilian/Computer_E_01/Computer_E_01_Monitor.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.116 -0.08
+     m_vAngles 0 -1.906 0
+    }
+    SCR_BasePreviewEntry "{12B4672C10469769}" {
+     m_iParentID 17
+     m_Mesh "{8709DD4724365C41}Assets/Props/Furniture/PhoneTable_01/PhoneTable_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.029 1.057 4.266
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{36E717B50E6FBEB5}" {
+     m_iParentID 17
+     m_Mesh "{95560BAA1C54BC9C}Assets/Props/Civilian/FileOffice_01/FileOffice_01_Stack.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.215 1.057 2.946
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{E0764916571F464D}" {
+     m_iParentID 17
+     m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.25 0.15 3.95
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{0D29D897B2831C4B}" {
+     m_iParentID 17
+     m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.25 0.15 4.75
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{17E6BC29F2E5E67E}" {
+     m_iParentID 17
+     m_Mesh "{243039883C576CD5}Assets/Props/Furniture/TableSmall_01/TableSmall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.201 0.151 4.551
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{40A57C489F1D9839}" {
+     m_iParentID 17
+     m_Mesh "{16B8DF2B48A440A2}Assets/Props/Civilian/RadioSmall_01/RadioSmall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.297 0.849 4.726
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{8D9CF5E90C086B8F}" {
+     m_iParentID 17
+     m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.484 0.15 4.55
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{32F750499B04C80B}" {
+     m_iParentID 17
+     m_Mesh "{4F73099FB2E3BAC9}Assets/Props/Furniture/CoatRack_04/CoatRack_04.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.948 0.15 2.34
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B54ECD470E84D949}" {
+     m_iParentID 17
+     m_Mesh "{62C27FEBF2823AE3}Assets/Props/Civilian/NoticeBoardCork_01/NoticeBoardCork_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.591 1.2 1.979
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{27565521BFB99B8B}" {
+     m_iParentID 17
+     m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.48 2.347 3.553
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{BE7878F033716FBB}" {
+     m_iParentID 17
+     m_Mesh "{476276BB781C0569}Assets/Props/Decorations/PaintingSmall_01_400x600/PaintingSmall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.45 1.75 5.2
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{C856559E6D13B7F7}" {
+     m_iParentID 17
+     m_Mesh "{BD8B1D1F2D82641B}Assets/Props/Furniture/Toilet_01/Toilet_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.316 0.151 5.165
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{83B9E3A284586DD3}" {
+     m_iParentID 17
+     m_Mesh "{A8E70069FF549170}Assets/Props/Furniture/Sink_01/Sink_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.126 -0.25 3.95
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{C7731D07F412F744}" {
+     m_iParentID 17
+     m_Mesh "{B9851CFAF3FAF523}Assets/Props/Furniture/MirrorBathroom_01/MirrorBathroom_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.198 1.5 3.95
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{E5BFF886BCEAFE8E}" {
+     m_iParentID 17
+     m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.948 0.159 4.898
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1B31DAE693AB9D48}" {
+     m_iParentID 17
+     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.606 1.7 3.6
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{AA24300C6386178B}" {
+     m_iParentID 17
+     m_Mesh "{41987028C51B1F6A}Assets/Props/Forest/DeerSkull_01/DeerSkull_01_board.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.699 2.637 1.841
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D237F4497967F0CE}" {
+     m_iParentID 17
+     m_Mesh "{2ABEE23D1D32A4F1}Assets/Props/Commercial/NewspaperStand_01/NewspaperStand_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.33 0.15 -4.95
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CE2E7FD8951A4C2C}" {
+     m_iParentID 17
+     m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.602 1.171 -0.36
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{FA1ECCD4077F9DD0}" {
+     m_iParentID 17
+     m_Mesh "{B1764BE8456049D4}Assets/Props/Civilian/Fan_01/Fan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.359 1.17 -0.226
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{B7E8CCF53293EF7D}" {
+     m_iParentID 17
+     m_Mesh "{1E7E855124A9C21B}Assets/Props/Civilian/Notebook_01/Notebook_01_Open.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.622 1.171 0.07
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{579FF885FB8F79F9}" {
+     m_iParentID 17
+     m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.149 1.17 -0.095
+     m_vAngles 0 15 0
+    }
+    SCR_BasePreviewEntry "{33813BF798500A85}" {
+     m_iParentID 17
+     m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.875 1.056 4.62
+     m_vAngles 0 300 0
+    }
+    SCR_BasePreviewEntry "{6DE4CDB1C536B6A7}" {
+     m_iParentID 17
+     m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.461 0.85 4.415
+     m_vAngles 0 200 0
+    }
+    SCR_BasePreviewEntry "{81C85F6800F3F11C}" {
+     m_iParentID 17
+     m_Mesh "{FEC338E88366A268}Assets/Items/Fuel/Jerrycan_01/Jerrycan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.748 1.75 1.662
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{E1277D9A0988C458}" {
+     m_iParentID 17
+     m_Mesh "{FEC338E88366A268}Assets/Items/Fuel/Jerrycan_01/Jerrycan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.298 1.75 1.662
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{DBBC039C10A97AA1}" {
+     m_iParentID 17
+     m_Mesh "{DBEAA3CD4B3B08DF}Assets/Props/Industrial/ToolBox_01/ToolBox_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.299 1.75 1.659
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{CD09178642463E80}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.861 0.153 -4.92
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BF24286EA0E81317}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.861 0.383 -4.919
+     m_vAngles 0 4 0
+    }
+    SCR_BasePreviewEntry "{CE4E151ABAC6FD8E}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.851 0.613 -4.92
+     m_vAngles 0 -5 0
+    }
+    SCR_BasePreviewEntry "{01A7DF6675552465}" {
+     m_iParentID 17
+     m_Mesh "{2C2903391E74AAC9}Assets/Props/Crates/CardboardBox_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.821 2.35 -3.899
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C0722932B20B22EB}" {
+     m_iParentID 17
+     m_Mesh "{2BEEF96878F2100A}Assets/Props/Crates/CardboardBox_06.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.841 2.35 -3.001
+     m_vAngles 0 84 0
+    }
+    SCR_BasePreviewEntry "{96A580D7C038D307}" {
+     m_iParentID 17
+     m_Mesh "{24610DCAB5FF658C}Assets/Props/Crates/CardboardBox_08.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.8 2.35 -0.9
+     m_vAngles 0 95 0
+    }
+    SCR_BasePreviewEntry "{7697420BC3051E81}" {
+     m_iParentID 17
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.4 2.5 1.834
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{8683E9DB1486C426}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.95 0.153 3.351
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{98C65513AEC1070D}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.949 0.383 3.351
+     m_vAngles 0 93 0
+    }
+    SCR_BasePreviewEntry "{D7D559C5015273F1}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.95 0.613 3.351
+     m_vAngles 0 88 0
+    }
+    SCR_BasePreviewEntry "{DFCA441CE1523FDF}" {
+     m_iParentID 17
+     m_Mesh "{B537BAA003939B59}Assets/Props/Crates/CardboardBox_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.919 0.15 4.798
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F15DD50F827CAD18}" {
+     m_iParentID 17
+     m_Mesh "{B2F040F16515219A}Assets/Props/Crates/CardboardBox_05.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.918 0.583 4.801
+     m_vAngles 0 6 0
+    }
+    SCR_BasePreviewEntry "{D3949C7B7477D6E1}" {
+     m_iParentID 17
+     m_Mesh "{FE2FE021E0343374}Assets/Props/Civilian/LadderWooden_01/LadderWooden_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.75 0.151 2.006
+     m_vAngles 0 68 0
+    }
+    SCR_BasePreviewEntry "{F708532158800DF8}" {
+     m_iParentID 17
+     m_Mesh "{68E32F1199AFD888}Assets/Props/Garbage/Cardboard/Cardboard_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.4 0.152 3.1
+     m_vAngles 0 25 0
+    }
+    SCR_BasePreviewEntry "{30A1DD0F41A8E290}" {
+     m_iParentID 17
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -7.194 1.8 3.4
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{91496834D5D48F01}" {
+     m_iParentID 17
+     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -7.194 1.75 4.15
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C23A66AC22716A8E}" {
+     m_iParentID 17
+     m_Mesh "{7F631FFAFF554FDA}Assets/Props/Signs/Industrial/SignIndustrial_10x30_01_v2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.9 1.81 1.96
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BE162D4A0CEDDDF0}" {
+     m_iParentID 17
+     m_Mesh "{09E6BA188F1EC458}Assets/Props/Civilian/ClockPunch_01/ClockPunch_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.495 0.148 2.527
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{B00BC4662E389A9D}" {
+     m_iParentID 17
+     m_Mesh "{FA9406DC146F268E}Assets/Props/Civilian/ClockPunch_01/ClockPunch_01_board.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.499 0.15 3.25
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{B08200B68F325E50}" {
+     m_iParentID 17
+     m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.042 0.616 5.199
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{B8E818B1E169DC94}" {
+     m_iParentID 17
+     m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.917 0.15 4.62
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{A4EB10EB0D480692}" {
+     m_iParentID 17
+     m_Mesh "{4FEC8649D8A516B8}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_EnameledCup.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.009 0.85 4.429
+     m_vAngles 0 40 0
+    }
+    SCR_BasePreviewEntry "{8C61A72172E156DA}" {
+     m_iParentID 17
+     m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.002 0.85 4.712
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1A9CE2EC6788EB9A}" {
+     m_iParentID 17
+     m_Mesh "{789311902B5FF0FF}Assets/Props/Civilian/Notebook_01/Notebook_01_Single.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.025 1.055 3.972
+     m_vAngles 0 250 0
+    }
+    SCR_BasePreviewEntry "{1EDAC4A1F4541FE0}" {
+     m_iParentID 17
+     m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.297 1.056 4.596
+     m_vAngles 0 250 0
+    }
+    SCR_BasePreviewEntry "{23D4351A958D2334}" {
+     m_iParentID 17
+     m_Mesh "{74A0A675F1DD4092}Assets/Props/Civilian/Ashtray_01/Ashtray_01_Full.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.85 1.056 3.05
+     m_vAngles 0 68 0
+    }
+    SCR_BasePreviewEntry "{E1F2B5BD4C9EE6E2}" {
+     m_iParentID 17
+     m_Mesh "{4FEC8649D8A516B8}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_EnameledCup.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.867 1.056 2.812
+     m_vAngles 0 120 0
+    }
+    SCR_BasePreviewEntry "{92C27AA4378CB01C}" {
+     m_iParentID 17
+     m_Mesh "{639E1EC29FD13DF2}Assets/Props/Furniture/FirstAidBox_01/FirstAidBox_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.62 1.45 2.034
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EC4D2AEFFD41F685}" {
+     m_iParentID 17
+     m_Mesh "{FA84D9E402BB7F8B}Assets/Props/Decorations/PaintingSmall_02_450x650/PaintingSmall_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.48 1.85 4.55
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{08624DF5F8D9FAF4}" {
+     m_iParentID 17
+     m_Mesh "{5CE491E08C50FF7A}Assets/Props/Crates/CardboardBox_07.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.55 0.15 4.849
+     m_vAngles 0 5 0
+    }
+    SCR_BasePreviewEntry "{1456D8CCE6ACC1C9}" {
+     m_iParentID 17
+     m_Mesh "{B277A1F4822B50BB}Assets/Props/Furniture/TowelRack_01/TowelRack_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.165 1.49 3.1
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{D7F0795A2F1FF243}" {
+     m_iParentID 17
+     m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.85 0.151 2.249
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1EA9781899196C1F}" {
+     m_iParentID 17
+     m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.896 0.168 5.097
+     m_vAngles 0 30 0
+    }
+    SCR_BasePreviewEntry "{431403183A9ADCA8}" {
+     m_iParentID 17
+     m_Mesh "{B2F040F16515219A}Assets/Props/Crates/CardboardBox_05.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.074 0.74 4.949
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{382C38246A809BCA}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.406 0.743 4.95
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{729CA189045091CC}" {
+     m_iParentID 17
+     m_Mesh "{5CE491E08C50FF7A}Assets/Props/Crates/CardboardBox_07.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.426 1.23 4.95
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{0663B963B37FF2BF}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.096 1.233 4.951
+     m_vAngles 0 2 0
+    }
+    SCR_BasePreviewEntry "{60EE95850B4FE618}" {
+     m_iParentID 17
+     m_Mesh "{2C2903391E74AAC9}Assets/Props/Crates/CardboardBox_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.076 1.72 4.951
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{4C0F8F3B69DA4EE6}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.406 1.723 4.95
+     m_vAngles 0 -1 0
+    }
+    SCR_BasePreviewEntry "{DC60928D317CFB76}" {
+     m_iParentID 17
+     m_Mesh "{2BEEF96878F2100A}Assets/Props/Crates/CardboardBox_06.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.966 0.74 4.95
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{B460735C723ABAC5}" {
+     m_iParentID 17
+     m_Mesh "{24610DCAB5FF658C}Assets/Props/Crates/CardboardBox_08.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.615 1.23 4.95
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{B62D0EF344B10EFB}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.946 1.233 4.95
+     m_vAngles 0 -2 0
+    }
+    SCR_BasePreviewEntry "{08AF8AB9749D79D9}" {
+     m_iParentID 17
+     m_Mesh "{B537BAA003939B59}Assets/Props/Crates/CardboardBox_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.967 1.72 4.949
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{7F3660C177548F1B}" {
+     m_iParentID 17
+     m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.636 1.723 4.95
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EAAE6A14BF6140E5}" {
+     m_iParentID 17
+     m_Mesh "{986F192B3393DA06}Assets/Props/Civilian/BenchStreet/BenchStreet_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.6 0.15 -5.95
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{EB94EAE56EA40DB8}" {
+     m_iParentID 17
+     m_Mesh "{19C3766C966C9E8B}Assets/Props/Garbage/Bins/TrashBin_02/TrashBin_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.55 0.15 -5.95
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{57136862E8163952}" {
+     m_iParentID 17
+     m_Mesh "{19C3766C966C9E8B}Assets/Props/Garbage/Bins/TrashBin_02/TrashBin_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.75 0.15 -5.95
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{C0397656C4C0927F}" {
+     m_iParentID 17
+     m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.9 0.06 -3.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{945D965EAECBBEBD}" {
+     m_iParentID 17
+     m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.9 0.06 -2.85
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A2C0152D657733FE}" {
+     m_iParentID 17
+     m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.9 0.06 -2.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C0BFDF541579228D}" {
+     m_iParentID 17
+     m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.9 0.06 -2.15
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CACFAD9920BDE783}" {
+     m_iParentID 17
+     m_Mesh "{3C6D0DCAA35A4DB8}Assets/Props/Decorations/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.85 0.15 -6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{83E83A08853F9F98}" {
+     m_iParentID 17
+     m_Mesh "{4E8CC5C32C75A22F}Assets/Props/Civilian/AshtrayStreet_01/AshtrayStreet_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.55 0.15 -5.8
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9E8AD85F41FB9AB2}" {
+     m_iParentID 17
+     m_Mesh "{84D7135D7991769C}Assets/Props/Services/PhoneWall_01/PhoneWall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.5 1.35 -4.6
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{88695B4B21DEF5AF}" {
+     m_iParentID 0
+     m_Mesh "{7187D108450606DC}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Skarmtak.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 -13.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F5A81D7C29CF0D8D}" {
+     m_iParentID 169
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4 4.719 -2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C75076B93F4F46D6}" {
+     m_iParentID 170
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C51863713E432E1E}" {
+     m_iParentID 169
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4 4.719 -2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{26EC1ADA81517016}" {
+     m_iParentID 172
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7DE00636E390D7A8}" {
+     m_iParentID 169
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4 4.719 2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8724A9828367A3EC}" {
+     m_iParentID 174
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E9923107B1814747}" {
+     m_iParentID 169
+     m_Mesh "{79065386EE5E9259}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4 4.719 2.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E87F4FC396ABD6AF}" {
+     m_iParentID 176
+     m_Mesh "{E018EA1FF3B9A3C9}Assets/Props/Furniture/LampFluorescent_01/Dst/LampFluorescent_01_Dst_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{420F84605161495D}" {
+     m_iParentID 0
+     m_Mesh "{F81C11F0FBD2CD8E}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Prisskylt.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -11.6 0 -19.6
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{78BCB0A4CD10BEE5}" {
+     m_iParentID 0
+     m_Mesh "{27EC5EF4A02EC1FB}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.1 0.15 -13.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D9B426E5E72F9629}" {
+     m_iParentID 179
+     m_Mesh "{0B7C3BECBBCF17AD}Assets/Structures/Commercial/FuelStations/FuelStation_E_01/FuelStation_E_01_fuelnozzle.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 1.25 -0.12
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{F44291D5ED7EBD25}" {
+     m_iParentID 0
+     m_Mesh "{27EC5EF4A02EC1FB}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.9 0.15 -13.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{28FB0E662BC34BDD}" {
+     m_iParentID 181
+     m_Mesh "{0B7C3BECBBCF17AD}Assets/Structures/Commercial/FuelStations/FuelStation_E_01/FuelStation_E_01_fuelnozzle.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 1.25 -0.12
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{54EDA727683B8DA2}" {
+     m_iParentID 0
+     m_Mesh "{27EC5EF4A02EC1FB}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.9 0.15 -13.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9FD96BD00CFFA883}" {
+     m_iParentID 183
+     m_Mesh "{0B7C3BECBBCF17AD}Assets/Structures/Commercial/FuelStations/FuelStation_E_01/FuelStation_E_01_fuelnozzle.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 1.25 -0.12
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{B076851FE8BB7E75}" {
+     m_iParentID 0
+     m_Mesh "{27EC5EF4A02EC1FB}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.1 0.15 -13.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4FB4CE602586C32F}" {
+     m_iParentID 185
+     m_Mesh "{0B7C3BECBBCF17AD}Assets/Structures/Commercial/FuelStations/FuelStation_E_01/FuelStation_E_01_fuelnozzle.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 1.25 -0.12
+     m_vAngles 0 90 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GenericEntity {
+   ID "35F8F34844563128"
+   components {
+    Hierarchy "{338A011A300372EC}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "9C40F6AE6FA1AACA"
+   components {
+    Hierarchy "{816B1347C356D78E}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "D10C909A5A4B1EB2"
+   components {
+    Hierarchy "{745DF819017F2D78}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "DB4DFF5459F0D124"
+   components {
+    Hierarchy "{947D32BFFED71442}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "55531C1E0DDB14E1"
+   components {
+    Hierarchy "{7F035C0C20AE641A}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "42BA832C1053A5F9"
+   components {
+    Hierarchy "{07230B4BB21CF35A}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "25D88DFA49777B76"
+   components {
+    Hierarchy "{515C35077B52B162}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "40EE7DB69DF7E82F"
+   components {
+    Hierarchy "{D26221CC61749993}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "F008BA3B09EBE94F"
+   components {
+    Hierarchy "{FC4DB13AAA574A5C}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "E089D37F4F2C298F"
+   components {
+    Hierarchy "{F8089D8D7FB76A03}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "1ED557C0D5321FB9"
+   components {
+    Hierarchy "{FC6810462D72D0BC}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "EF9FB6FC6472C1A4"
+   components {
+    Hierarchy "{349D7099E5388CF7}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "A39D41EF607252D5"
+   components {
+    Hierarchy "{D41B8F2A4BF3523D}" {
+    }
+   }
+  }
+  SCR_DestructibleBuildingEntity {
+   ID "BD1561DEE9050419"
+   {
+    GenericEntity {
+     ID "D38CFA33CDF0986F"
+     components {
+      Hierarchy "{9713025F0ED76E5A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "0953053E03413B4F"
+     components {
+      Hierarchy "{DA51B8B3D7C96319}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "94EAD62228E34935"
+     components {
+      Hierarchy "{AAACDA6572A9B086}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D93FD242E393F27D"
+     components {
+      Hierarchy "{B83D9A4E137F02AC}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2DB851843FF3F13D"
+     components {
+      Hierarchy "{5E5525A7FA799752}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "073974A97E51C3B8"
+     components {
+      Hierarchy "{CA547179ACDF3A0B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D604DEF872497303"
+     components {
+      Hierarchy "{77EF90371A045C27}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5A258EA9211AF19D"
+     components {
+      Hierarchy "{C0C637D9294A9C06}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "4D174AC29965D43A"
+     components {
+      Hierarchy "{A1ED0089E263E4BC}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "35FA62CCCE8C1FD0"
+     components {
+      Hierarchy "{71E01B0CAA6B4CB0}" {
+      }
+     }
+     {
+      GenericEntity {
+       ID "55DAD3EB503BBA00"
+       components {
+        Hierarchy "{EC3D4E3B52DA5616}" {
+        }
+       }
+      }
+      GenericEntity {
+       ID "55DAD3EB503BBA59"
+       components {
+        Hierarchy "{12556EC97DE7D4FC}" {
+        }
+       }
+      }
+      GenericEntity {
+       ID "55DAD3EB503B88A7"
+       components {
+        Hierarchy "{2512643C77721DD7}" {
+        }
+       }
+      }
+      GenericEntity {
+       ID "55DAD3EB503B88FC"
+       components {
+        Hierarchy "{2CC940DEC104F524}" {
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "B5C1D7343545762F"
+     components {
+      Hierarchy "{D97033C71266A4B9}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "CDC3B53674831608"
+     components {
+      Hierarchy "{3BA67BEEEAD8EF61}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "6260BF9D77FA3FB0"
+     components {
+      Hierarchy "{AF75795395AEAD79}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A194A1D4E27E18AF"
+     components {
+      Hierarchy "{5F8F29A5029AAF70}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "3FD7FD71A55F4E55"
+     components {
+      Hierarchy "{E3E715563CE5CC77}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "084931A918EE5537"
+     components {
+      Hierarchy "{B19324923CF9A831}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9B6B524A7DFCBF28"
+     components {
+      Hierarchy "{47CE3736351FBE1D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8AD2DB04FFFD6215"
+     components {
+      Hierarchy "{072F094BE68A47D7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "756198F648BD0607"
+     components {
+      Hierarchy "{1E4FEFAA9CBAC96B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B133CE7AD050BBC5"
+     components {
+      Hierarchy "{0315897C6B3C281F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "52AACF1FEC045640"
+     components {
+      Hierarchy "{24733BACB77E5601}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "0AF0913CCDF36614"
+     components {
+      Hierarchy "{6912982F8BED18C6}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "44A4F0884B50C752"
+     components {
+      Hierarchy "{85F285DFF6156E92}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "FBAF85F401AD2EFB"
+     components {
+      Hierarchy "{F52C8AD5C4EA4875}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B5FA0414BBBB5D73"
+     components {
+      Hierarchy "{5D9523AAABE451D9}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "DCC0A85669505D37"
+     components {
+      Hierarchy "{AB3C4D2B8562F266}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8A05E8913C5F3C36"
+     components {
+      Hierarchy "{CDDF90A0972C5DD5}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "325FC59C804F113F"
+     components {
+      Hierarchy "{414A88ACC481412B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "6AEAA511FDC12164"
+     components {
+      Hierarchy "{95CDF0A1EEFE0109}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "BC761EA45864FCB6"
+     components {
+      Hierarchy "{961B45448EB9E748}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8C35990537242CD3"
+     components {
+      Hierarchy "{9CCBC8D3BE476BF7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7007A197CE917548"
+     components {
+      Hierarchy "{B4A8EBC85E91F36B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7868D3C8CAE643CF"
+     components {
+      Hierarchy "{36078BCC98C5F7C3}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "14F2AEF4AD85A7C1"
+     components {
+      Hierarchy "{41AC2AD47720C5B6}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "99F11E4B012F17DD"
+     components {
+      Hierarchy "{04276F05A3208ABF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B2A2750DA16485FB"
+     components {
+      Hierarchy "{9E8F6EF0336BB205}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B9638DF748C4F101"
+     components {
+      Hierarchy "{26B3AEB36C7BC35E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "6736AE495B31F10B"
+     components {
+      Hierarchy "{2DCC650C243A67F7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "EEE35E565D02CABA"
+     components {
+      Hierarchy "{4035BA84EF5C3029}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "596CD8E8F1B27590"
+     components {
+      Hierarchy "{4BB2D4E8F8865DFA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "47E79F6B6AC97794"
+     components {
+      Hierarchy "{5E3292CEA822EF7F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "55B8FFCD33F44731"
+     components {
+      Hierarchy "{5E45DE2BE2231C97}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "DD975B03F188E7B6"
+     components {
+      Hierarchy "{000358E201D942C7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "3BD773AADEE541EF"
+     components {
+      Hierarchy "{C7A39A18E6E0AEA5}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "CBD31F0FAA5D89AB"
+     components {
+      Hierarchy "{C5B19F8DCF9CE000}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "C84122437195E2C2"
+     components {
+      Hierarchy "{81FCC5969DC13A94}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8A0FA1EF06AAA6EB"
+     components {
+      Hierarchy "{0BEF8391E467F70A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "009F4F6E5BCBA29F"
+     components {
+      Hierarchy "{5B96F33BC14D8AC9}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7737706C2BF39609"
+     components {
+      Hierarchy "{58968FBEC91C475B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7AFB73C28B8753DC"
+     components {
+      Hierarchy "{A6FC4D17FCCEE1F8}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B5BCEA6C4D408BFF"
+     components {
+      Hierarchy "{6D36105EF22BEE44}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5B1AB429338D04A8"
+     components {
+      Hierarchy "{F528D1951B638496}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "509EA8A101AA5DAE"
+     components {
+      Hierarchy "{F753C01E0213B030}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2894737A9A29DA06"
+     components {
+      Hierarchy "{7CB4A88DFC4F6D16}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "E19B15D3F39C72FD"
+     components {
+      Hierarchy "{74FC15E2D0423284}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "943C21785BAAFE2A"
+     components {
+      Hierarchy "{2BE1250D1F30E415}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7BA96880D6456904"
+     components {
+      Hierarchy "{70445E18F4B88FB7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7F41981144B587F5"
+     components {
+      Hierarchy "{D320BD6E4217FB50}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "F3663B5BB46E6F7A"
+     components {
+      Hierarchy "{FE509F848A22DD1B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "59C9E367986E8E45"
+     components {
+      Hierarchy "{612AE78C95E98EEB}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "23DEB7ED41EE9398"
+     components {
+      Hierarchy "{543405FD0E2D1135}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "0A3DFC45FB6435A2"
+     components {
+      Hierarchy "{CDE930C419FAA657}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A7DBD696064133B2"
+     components {
+      Hierarchy "{3DC2AB16207F5DA7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "474E3507BDB07B08"
+     components {
+      Hierarchy "{D2B52BC2F620EBFA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B516A6525E513B6D"
+     components {
+      Hierarchy "{7060DFC7A74EF6A3}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "AD512B1B378EB71A"
+     components {
+      Hierarchy "{5C48C6E21BC2ECDA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D05E0C42850E3B86"
+     components {
+      Hierarchy "{87FAFE9DC7D298CE}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "678333217DFB7645"
+     components {
+      Hierarchy "{5D07D6C2FD4DF494}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8DA3B2F62ABB5AD2"
+     components {
+      Hierarchy "{0DA72B37ADC43280}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "DD1D376A76739F0A"
+     components {
+      Hierarchy "{5A745F80318DC43D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "12E1F6FA037EAC2C"
+     components {
+      Hierarchy "{139B72E6DC2B2BD1}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "6CCD7E091E01676D"
+     components {
+      Hierarchy "{E0E69187AFE66569}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "BA08E09D0F9D6D8D"
+     components {
+      Hierarchy "{9FDE9D86B64FD56D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5D9843BCF00773C5"
+     components {
+      Hierarchy "{C4F7936444784421}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "68E49CE2FFEBF333"
+     components {
+      Hierarchy "{33D7934724724F6E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "36B17840C8AAFB2A"
+     components {
+      Hierarchy "{0AFE78588675148E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B97667F3A09EA6AD"
+     components {
+      Hierarchy "{C28ED46880FDBD34}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "84C01939114CCD1B"
+     components {
+      Hierarchy "{63EB587266E9709E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "89B15A535A4263AD"
+     components {
+      Hierarchy "{60FF0142FD74583C}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "77CFF2745791847B"
+     components {
+      Hierarchy "{274B91631EF36E30}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "085502E8382CEE7F"
+     components {
+      Hierarchy "{B925A775E3008921}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "4D6DA4E1B8599CB7"
+     components {
+      Hierarchy "{2E13CE4F00CC9CC0}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "1439AA9F54572866"
+     components {
+      Hierarchy "{D70D680500D374B8}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "C2BC12FD04396DAA"
+     components {
+      Hierarchy "{0E9969C8588A7E27}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "1478745E7CEB20CF"
+     components {
+      Hierarchy "{6126B7CE9CCAA55F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8AD24A37979F0533"
+     components {
+      Hierarchy "{957CE8A898ABD918}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "BAB575A91388A742"
+     components {
+      Hierarchy "{81A21A54774166AA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "6F99072B7C42D6C2"
+     components {
+      Hierarchy "{5E8D8EB7AC4B26EF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "AEF14EF7A960463C"
+     components {
+      Hierarchy "{7AD6FF9F28A89848}" {
+      }
+     }
+    }
+   }
+  }
+  SCR_DestructibleBuildingEntity {
+   ID "010F93FFEA92E7F6"
+   {
+    GenericEntity {
+     ID "E560FB9721C994C8"
+     components {
+      Hierarchy "{B12C4B7AD0735A17}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D88B8980981B57A2"
+     components {
+      Hierarchy "{541ABBAD02B06EDD}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7EF556FA0CB2C608"
+     components {
+      Hierarchy "{75F9C40E0401405D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9B0382A91A996D95"
+     components {
+      Hierarchy "{2C0819FB3A194791}" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+GenericEntity : "{AE9CAD4574B60368}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Ofargat.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{D5A68F3B4B4B522F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Återvinning, ofärgat glas (recycling, clear glass)"
+    m_Image "{09D0DDB328C18B5F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Atervinning_Glas_Ofargat.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{239E400AB90B1B09}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{32E2D1BDDCA6A7EE}" {
+     m_iParentID -1
+     m_Mesh "{244F6ABDE59C8952}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Ofargat.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

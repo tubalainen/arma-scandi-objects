@@ -132,6 +132,18 @@ def luckor(m, y, z, w=.40, h=.36):
         m.box(-.09 + i * .04, -.07 + i * .04, y - .022, y - .012, z + .0125, z + .015, "Mork", L0, None)
 
 
+def luckor_rund(m, y, cz, r, w=.40, h=.36):
+    """Som luckor men svängda efter den runda ugnen (axel i z = cz, radie r)."""
+    f = lambda b0, b1, y0, y1, ut, inn, mat, lods, n: m.valvd(0, cz, [(r + ut, y0), (r + ut, y1)], 0, b0, b1, inn, mat, None, lods, n)
+    f(-w / 2 - .035, w / 2 + .035, y - .035, y + h + .035, .012, .030, "Massing", ALL, 12)
+    for sg in (-1, 1):
+        f(*sorted((sg * .003, sg * w / 2)), y, y + h, .024, .0115, "Massing", L01, 6)
+        f(*sorted((sg * .035, sg * (w / 2 - .035))), y + .04, y + h - .04, .030, .0055, "Massing", L0, 5)
+        m.lathe([(.011, cz + r + .0235), (.015, cz + r + .045), (.0, cz + r + .054)], "Massing", (10, 8, 6), "z", (sg * .020, y + h / 2, 0), L0, caps=False)
+    for i in range(5):                                                         # dragspjäll
+        f(-.09 + i * .04, -.07 + i * .04, y - .022, y - .012, .015, .0025, "Mork", L0, 1)
+
+
 T = .22
 m = M("Kakelugn_Rund")
 cz, r = .43, .35                    # 10 plattor runt om: 2 * pi * .35 = 2.2 m
@@ -149,7 +161,7 @@ y += .040 + 3 * T
 ring([(r, y), (.362, y + .015), (.366, y + .045), (.395, y + .075), (.418, y + .095), (.418, y + .125), (.395, y + .140), (.37, y + .165), (.30, y + .185)],
      col="tiles")
 topp = y + .185
-luckor(m, .42, cz + r)
+luckor_rund(m, .42, cz, r)
 m.box(-.14, .14, topp - .42, topp - .20, .0, cz - .28, "Kakel", col=None)                                  # rökkanal in i väggen
 m.box(-.45, .45, .0, .006, .851, 1.30, "Massing", col=None)                                               # eldstadsplåt
 m.build()

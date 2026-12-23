@@ -1,12 +1,13 @@
 r"""Provbilder i Blender (utan Workbench): egna texturer + emat-färger, vanilla-barn som grå lådor.
     blender.exe -b --factory-startup --python tools\utemiljo\preview.py -- <.tmp\utemiljo> [bilder]"""
-import bpy, json, math, re, sys
+import bpy, json, math, os, re, sys
 from pathlib import Path
 from mathutils import Vector
 T = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "mod/SkandinaviskaObjekt/Assets/Props/Nordic/Smaobjekt/Data"
 IN = T / "in/Data"
+LOD = os.environ.get("LOD", "0")
 FARG = dict(re.findall(r'"(\w+)": \("\w+", "([\d. ]+)", \d\)', (ROOT / "tools/utemiljo/gen_utemiljo.py").read_text(encoding="utf-8")))
 FARG |= dict(re.findall(r'"(\w+)": \("\w+", "([\d. ]+)", \d, \d\)', (ROOT / "tools/smaobjekt/gen_smaobjekt.py").read_text(encoding="utf-8")))
 FARG["Sand"] = "0.42 0.33 0.21 1"
@@ -34,7 +35,7 @@ ME = {}
 for n, x, z, yaw, y in PL:
     if n not in ME:
         with bpy.data.libraries.load(str(T / f"SO_{n}.blend")) as (a, b):
-            b.objects = [f"{n}_LOD0"]
+            b.objects = [f"{n}_LOD{LOD}"]
         ME[n] = b.objects[0].data
     if n == "Dass_Dorr":
         yaw += 95
@@ -116,6 +117,7 @@ SH = {"kur_glas": ((-11.4, 1.7, -12.2), (-8.6, 1.2, -8)), "kur_tra": ((-5.0, 1.7
       "flaggor": ((3, 1.7, -14), (3, 6.4, -4)), "flagga_nara": ((3.5, 9.5, -8), (.8, 9.1, -4)), "dass": ((8.2, 1.7, -11.8), (10, 1.2, -8)), "dass_bak": ((12.6, 1.8, -4.4), (10, 1.2, -8)), "dass_inne": ((10, 1.9, -8.8), (9.95, .95, -7.4)),
       "atervinning": ((-5.4, 2.4, -6.2), (-6.4, 1.0, 4.5)), "atervinning_sida": ((.8, 1.8, .4), (-6, .9, 4.4)), "lekplats": ((6.5, 2.2, -5), (6.8, 1.0, 5)), "lek_torn": ((8.6, 1.7, 2.6), (5, 1.3, 7.4)), "lek_alg": ((6.2, 1.4, -.4), (8.2, .7, 2.4)),
       "avstand_60": ((-15, 4, -58), (0, 1.8, 0)), "avstand_150": ((-30, 8, -147), (0, 1.8, 0)), "ovanifran": ((0, 26, -14), (0, 0, 0))}
+SH["glas_fram"], SH["glas_sida"] = ((-10.4, 1.5, .9), (-10.0, .85, 4.5)), ((-13.2, 1.5, 2.0), (-10.4, .8, 4.5))
 SH["ruin"] = ((12.5, 2.2, -12), (15, .4, -8))
 (T / "pre").mkdir(exist_ok=True)
 BARA = sys.argv[sys.argv.index("--") + 2:]
@@ -124,6 +126,6 @@ for k, (a, b) in SH.items():
         continue
     a, b = Vector((a[0], a[2], a[1])), Vector((b[0], b[2], b[1]))
     cam.location, cam.rotation_euler = a, (b - a).to_track_quat("-Z", "Y").to_euler()
-    sc.render.filepath = str(T / "pre" / f"{k}.png")
+    sc.render.filepath = str(T / "pre" / f"{k}{LOD if LOD != '0' else ''}.png")
     bpy.ops.render.render(write_still=True)
 print("PREVIEW OK")

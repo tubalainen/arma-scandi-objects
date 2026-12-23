@@ -1,0 +1,34 @@
+GenericEntity : "{5B6BA55BB05CA15E}Prefabs/Props/Nordic/Redskap/SO_Skyffel_01.et" {
+ ID "9243A72D4BDA6A16"
+ components {
+  SCR_EditableEntityComponent "{ECDFB2BC950BB7FF}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Skyffel (shovel)"
+    m_Image "{F842954E43EEFA4D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Skyffel_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{349CC2C784A6FC7F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{6DED46B144170F18}" {
+     m_iParentID -1
+     m_Mesh "{F1F8B888EAAD6C03}Assets/Props/Nordic/Redskap/SO_Skyffel.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{274E47E293B0A0E7}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

@@ -29,10 +29,14 @@ C glas_150 0 25 -150 0 -0.12 1
 C glas_300 0 40 -300 0 -0.11 1
 B
 H SO_House_Wooden_E_1I01_Falu.et
+C moraklocka -3.0 2.5 -1.0 -0.6 -0.24 -0.77
 # Dörrar och planlösning som vanilla. Egna saker (tavlor, matta, fotoram) har Hierarchy sedan 2026-12-22: ska försvinna vid rivning.
 C ute -12 4 -12 0.69 -0.2 0.69
 B
 H SO_FarmHouse_E_1L01_Falu.et
+C moraklocka 0.3 1.9 -6.2 -0.43 -0.25 -0.87
 # Som trähuset: vanilla planlösning, egna tavlor, matta och fotoramar med Hierarchy. Ska försvinna vid rivning.
 C ute -18 6 -18 0.69 -0.22 0.69
 B
+# Moraklockan (2026-12-22): trähuset SO_Moraklocka_Bla vid (-4.25, 1.16, -2.65), bondgården SO_Moraklocka_Gra vid
+# (-0.75, 0.28, -8.24), båda yaw 0, med Hierarchy på instansen. Vid rivning ska klockan försvinna med huset.

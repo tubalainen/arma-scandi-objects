@@ -1,0 +1,32 @@
+GenericEntity : "{92CE8548C53422CF}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{6BC04ECC44C256C8}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Brevlådor, 6 i rad (6 mailboxes)"
+    m_Image "{A10D7739F14DB76C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Brevlada_Rad6.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{62C12E3602C71C74}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7363F4F07D0B4378}" {
+     m_iParentID -1
+     m_Mesh "{F7A8A69AA3F8FDD6}Assets/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

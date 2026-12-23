@@ -60,6 +60,7 @@ def rund(w, h, r, cu=0, cv=0, k=6):
 
 class M:
     usage = (("", "Building"), ("_FireGeo", "FireGeo"))
+    types = {"MESH", "EMPTY"}
 
     def __init__(s, name):
         s.name, s.f, s.col, s.kids, s.prt = name, [], [], [], []
@@ -174,6 +175,30 @@ class M:
         u0, v0, u1, v1 = UVR[ruta]
         s.face([(x + r[0] * p * w / 2, y + q * h / 2, z + r[1] * p * w / 2) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
                [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], (n[0], 0, n[1]), mat, lods)
+
+    def valvd(s, x, z, prof, yaw, b0, b1, inn, mat, uvr=None, lods=ALL, n=12):
+        """Skal som följer en rund kropp med axeln i (x, z). prof = [(r, y)...] nedifrån; b0..b1 = båglängd åt höger sett utifrån,
+        räknad från kompassriktningen yaw. inn = djup inåt för kanterna (None = bara framsidan). uvr = ruta i grafikatlasen."""
+        R = max(r for r, y in prof)
+        A = [math.radians(yaw) - (b0 + (b1 - b0) * i / n) / R for i in range(n + 1)]
+        q = lambda r, y, a: (x + r * sin(a), y, z + r * cos(a))
+        y0, y1, t = prof[0][1], prof[-1][1], tile(mat)
+        ua, va, uc, vc = UVR[uvr] if uvr else (0, 0, (b1 - b0) / t, (y1 - y0) / t)
+        for (r0, h0), (r1, h1) in zip(prof, prof[1:]):
+            L = math.hypot(r1 - r0, h1 - h0)
+            N = lambda a: ((h1 - h0) / L * sin(a), (r0 - r1) / L, (h1 - h0) / L * cos(a))
+            v0, v1 = (va + (vc - va) * (h - y0) / (y1 - y0) for h in (h0, h1))
+            for i in range(n):
+                a, b = A[i], A[i + 1]
+                u0, u1 = (ua + (uc - ua) * k / n for k in (i, i + 1))
+                s.face([q(r0, h0, a), q(r0, h0, b), q(r1, h1, b), q(r1, h1, a)], [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], N((a + b) / 2), mat, lods, [N(a), N(b), N(b), N(a)])
+            if inn:
+                for a, sg in ((A[0], 1), (A[-1], -1)):
+                    s.face([q(r0 - inn, h0, a), q(r0, h0, a), q(r1, h1, a), q(r1 - inn, h1, a)], [(0, 0), (inn / t, 0), (inn / t, L / t), (0, L / t)], (sg * cos(a), 0, -sg * sin(a)), mat, lods)
+        for (r, h), sg in ((prof[0], -1), (prof[-1], 1)) if inn else ():
+            for i in range(n):
+                P = [q(r - inn, h, A[i]), q(r, h, A[i]), q(r, h, A[i + 1]), q(r - inn, h, A[i + 1])]
+                s.face(P, [(p[0] / t, p[2] / t) for p in P], (0, sg, 0), mat, lods)
 
     # ------------------------------------------------------------ rundade rutor i ett eget plan (O, U, V, W): u höger, v upp, w ut
     def ruta(s, pl, w, h, r, t0, t1, mat, uvr=None, lods=ALL, cu=0, cv=0):
@@ -290,7 +315,7 @@ class M:
             s.mesh(f"PRT_{n:02d}", [(P, [(0, 0), (1, 0), (1, 1), (0, 1)], nn, PRT[kind], None)], [PRT[kind]])
         for o in bpy.context.scene.objects:
             o.select_set(True)
-        bpy.ops.export_scene.fbx(filepath=f"{OUT}/SO_{s.name}.fbx", use_selection=True, object_types={"MESH", "EMPTY"}, use_custom_props=True,
+        bpy.ops.export_scene.fbx(filepath=f"{OUT}/SO_{s.name}.fbx", use_selection=True, object_types=s.types, use_custom_props=True,
                                  add_leaf_bones=False, bake_anim=False, apply_unit_scale=True, global_scale=1.0, mesh_smooth_type="FACE")
         bpy.ops.wm.save_as_mainfile(filepath=str(Path(INFO).resolve().parent / f"SO_{s.name}.blend"))
         pts = [p for f in s.f for p in f[0]]

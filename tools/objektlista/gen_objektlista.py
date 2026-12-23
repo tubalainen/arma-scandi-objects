@@ -6,7 +6,7 @@ r"""Lista över moddens hus och objekt för kartgeneratorn och importören. Läs
 Mått, GUID, klass och höjdläge läses ur prefaberna (arv till .xob, gränserna efter HEAD). Handskrivet: katalog.py.
 matning.json (run_objektlista.py) går före statiska värden. Kör om när som helst, nya prefabs kommer med av sig själva.
 """
-import fnmatch, json, re, struct, sys
+import fnmatch, json, math, re, struct, sys
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -67,6 +67,22 @@ def bounds(xob):
     return [round(v, 3) for v in struct.unpack_from("<6f", b, i + 12)] if i >= 0 else None
 
 
+def samling(rel):
+    """Gränser för en prefab utan egen modell: barnens lådor med deras läge och vridning (bara barn i första ledet)."""
+    t, a = data(rel).decode("utf-8"), []
+    for m in re.finditer(r'^  \w+(?: \w+)? : "\{[0-9A-F]+\}([^"]+)" \{\n(.*?)^  \}', t, re.S | re.M):
+        b, c = bounds(prefab(m.group(1))[1]), re.search(r"^   coords (\S+) (\S+) (\S+)", m.group(2), re.M)
+        if not b:
+            return None
+        x, y, z = map(float, c.groups()) if c else (0, 0, 0)
+        v = re.search(r"^   angles \S+ (\S+)", m.group(2), re.M)
+        v = math.radians(float(v.group(1)) if v else 0)
+        for i in range(8):
+            h = [b[j + 3 * (i >> j & 1)] for j in range(3)]
+            a.append((x + h[0] * math.cos(v) + h[2] * math.sin(v), y + h[1], z - h[0] * math.sin(v) + h[2] * math.cos(v)))
+    return [round(f(p[j] for p in a), 3) for f in (min, max) for j in range(3)] if a else None
+
+
 def poster():
     matt = json.loads((HERE / "matning.json").read_text(encoding="utf-8")) if (HERE / "matning.json").exists() else {}
     und = json.loads((ROOT / "tools/publicering/undantag.json").read_text(encoding="utf-8"))["grupper"]
@@ -83,12 +99,12 @@ def poster():
             delar.append(dict(post, typ=typ))
             continue
         kl, xob, rel_y, kedja = prefab(rel)
-        b = bounds(xob)
+        b = bounds(xob) if xob else samling(rel)
         k = KATALOG.get(stem)
         sedda.add(stem)
         m = matt.get(stem, {})
-        post.update(klass=kl, relative_y=bool(m.get("relative_y", rel_y)), modell=xob, matt_kalla="läst ur modellfilen" if b else None)
-        if m.get("mins") and m.get("maxs"):
+        post.update(klass=kl, relative_y=bool(m.get("relative_y", rel_y)), modell=xob, matt_kalla=("läst ur modellfilen" if xob else "beräknad av delarnas mått") if b else None)
+        if xob and m.get("mins") and m.get("maxs"):
             b, post["matt_kalla"] = [*m["mins"], *m["maxs"]], "mätt i Workbench"
         if b:
             x0, y0, z0, x1, y1, z1 = b
@@ -102,8 +118,9 @@ def poster():
         post.update(falt(k))
         if "inte importerad än" in k["bevis"]:
             post["bevis"] = "Finns i modden. Inte provad i spelet än."
-        if "golv" in m and k["kat"] != "objekt":
-            post.update(golv_m=m["golv"], golv_kalla="mätt i Workbench")
+        if "golv" in m and k["kat"] != "objekt" and not k.get("golv_fast"):
+            lag = k.get("lag_del")
+            post.update(golv_m=m["golv_p5"] + 0.0 if lag else m["golv"], golv_kalla="mätt i Workbench" + (f", lägsta större golvyta; resten {m['golv']}" if lag else ""))
         hus.append(post)
     for stem, k in KATALOG.items():
         if stem not in sedda:
@@ -122,6 +139,9 @@ def spelprov(hus):
     for n, dom, txt in re.findall(r"^## (SO_\w+): (godkänt|FEL)\n(.*?)(?=^## |\Z)", t, re.M | re.S):
         if dag >= sp.get(n, {}).get("dag", ""):
             sp[n] = {"dag": dag, "ok": dom == "godkänt", "fel": re.findall(r"^- (.+)", txt, re.M), "text": re.sub(r"Testfil: \S+\s*", "", txt.split("\n")[0]).strip()}
+    for n, txt in re.findall(r"^- (SO_\w+): ((?:godkänt i en tidigare|redan godkänt).*)$", t, re.M):
+        if n not in sp or not sp[n]["ok"]:
+            sp[n] = {"dag": dag, "ok": True, "fel": [], "text": txt[0].upper() + txt[1:] + "."}
     f.write_text(json.dumps(sp, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     grupp = {p["variantgrupp"]: p["namn"] for p in hus if p["namn"] in sp and p["variantgrupp"]}
     for p in hus:
@@ -148,7 +168,7 @@ def luckor(p):
     ut = [] if p["guid"] else ["GUID"]
     ut += [] if p.get("mins") else ["mått"]
     ut += ["golvhöjd"] if p["golv_m"] is None else []
-    ut += ["framsida"] if p["framsida_grader"] is None else []
+    ut += ["framsida"] if p["framsida_grader"] is None and not KATALOG.get(p["namn"], {}).get("ingen_front") else []
     return ut
 
 
@@ -226,7 +246,7 @@ if __name__ == "__main__":
     hus, delar, saknar = poster()
     gp = (MOD / "addon.gproj").read_text(encoding="utf-8")
     addon = {"id": re.search(r'ID "(\w+)"', gp).group(1), "guid": re.search(r'GUID "(\w+)"', gp).group(1),
-             "titel": json.loads((ROOT / "tools/publicering/undantag.json").read_text(encoding="utf-8"))["titel"], "publicerad_version": None}
+             "titel": json.loads((ROOT / "tools/publicering/undantag.json").read_text(encoding="utf-8"))["titel"], "publicerad_version": "1.0.0"}   # sedd på Workshop-sidan 2026-12-22
     spelprov(hus)
     for p in hus:
         p["saknas"] = luckor(p)

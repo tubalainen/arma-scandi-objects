@@ -1,6 +1,6 @@
 {
  "_": "Styr vad bygg_publik.py lämnar utanför den publika kopian. med=true: följer med. beslut: 'forslag' tills ägaren bestämt. Ordinarie addonet ändras aldrig.",
- "titel": "Arma Scandi Objects",
+ "titel": "Arma Scandinavian Objects",
  "grupper": {
   "debug":        {"med": false, "beslut": "agaren 2026-12-22", "text": "Färgdebug-varianter", "filer": ["*[Dd]ebug*", "*_dbg_*"]},
   "testvarldar":  {"med": false, "beslut": "agaren 2026-12-22", "text": "SO_Test och SO_Test_GM", "filer": ["Worlds/SO_Test*"]},

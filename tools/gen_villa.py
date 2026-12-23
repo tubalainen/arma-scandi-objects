@@ -153,7 +153,11 @@ DOOR_SWAP = {}
 for vref, (leaf_id, leaf, ang) in DOORS.items():
     stem = vref.split("/")[-1][:-3]
     t = (f'GenericEntity : "{vref}" {{\n {{\n  GenericEntity : "{leaf}" {{\n   ID "{leaf_id}"\n   components {{\n'
-         f'    DoorComponent "{{221C667A9F7D4B69}}" {{\n     AngleRange {ang}\n    }}\n   }}\n  }}\n }}\n}}\n')
+         f'    DoorComponent "{{221C667A9F7D4B69}}" {{\n     AngleRange {ang}\n    }}\n'
+         f'    Hierarchy "{{7642683606C70747}}" {{\n     PivotID "{"socket_door_LEFT" if "_L_" in stem else "socket_door_right"}"\n    }}\n'
+         f'   }}\n  }}\n }}\n}}\n')
+    # Hierarchy med PivotID: utan den hamnar det överskrivna bladet på karmens origo, mitt i dörrhålet
+    # (speltest 2026-12-22 18:07; samma fel som i hallarna och sjöboden). Sockelnamnen är spelets egna.
     DOOR_SWAP[vref] = write(P + f"Doors/SO_{stem}_Ut.et", t, "EntityPrefabResourceClass")
 
 mats["Debug"] = (emat(A + "SO_Villa60_Debug_walls.emat", "MatPBRMulti", WALLS, DEBUG), None)
@@ -301,7 +305,9 @@ def moblering(rel: str) -> tuple[str, list[str]]:
             continue
         key = a.get("id") or f'{a["p"]}@{a["x"]:.2f},{a["z"]:.2f}'
         kids += (f'  GenericEntity : "{r}" {{\n   ID "{gid("id:inred:" + key)}"\n'
-                 f'   coords {a["x"]:.3f} {a.get("y", 0.19):.3f} {a["z"]:.3f}\n   angles {a.get("pitch", 0):g} {a.get("yaw", 0):g} {a.get("roll", 0):g}\n  }}\n')
+                 f'   coords {a["x"]:.3f} {a.get("y", 0.19):.3f} {a["z"]:.3f}\n   angles {a.get("pitch", 0):g} {a.get("yaw", 0):g} {a.get("roll", 0):g}\n'
+                 + (f'   components {{\n    Hierarchy "{{{gid("hier:inred:" + key)}}}" {{\n    }}\n   }}\n' if a.get("hierarchy") else "")
+                 + '  }\n')
     log.append(f'inredning: {len(ADDS)} tillagda')
     t = text.rstrip()
     i = t.rfind("}")

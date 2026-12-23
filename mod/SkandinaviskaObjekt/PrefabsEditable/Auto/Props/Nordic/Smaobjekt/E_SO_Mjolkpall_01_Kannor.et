@@ -1,0 +1,62 @@
+GenericEntity : "{8010884D79B82536}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Kannor.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{20A559FFFF88A940}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Mjölkpall med kannor (with churns)"
+    m_Image "{DBA2B424208CBB48}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Mjolkpall_01_Kannor.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{257C6AF5650B4FD7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A2B6B17584CC0119}" {
+     m_iParentID -1
+     m_Mesh "{787A48ADE532D0E0}Assets/Props/Nordic/Smaobjekt/SO_Mjolkpall.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{93DF49E51B163175}" {
+     m_iParentID 0
+     m_Mesh "{ED5301A6C7C18AAE}Assets/Props/Agricultural/MilkCan_01/MilkCan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.55 0.951 0.25
+     m_vAngles 0 20 0
+    }
+    SCR_BasePreviewEntry "{914B610D541407B5}" {
+     m_iParentID 0
+     m_Mesh "{ED5301A6C7C18AAE}Assets/Props/Agricultural/MilkCan_01/MilkCan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.1 0.951 0.3
+     m_vAngles 0 75 0
+    }
+    SCR_BasePreviewEntry "{072FB214ADAA4D8F}" {
+     m_iParentID 0
+     m_Mesh "{ED5301A6C7C18AAE}Assets/Props/Agricultural/MilkCan_01/MilkCan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.42 0.951 -0.18
+     m_vAngles 0 140 0
+    }
+   }
+  }
+ }
+}

@@ -645,5 +645,14 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -5.119 4.583 -3.704
    angles 0 194.538 0
   }
+  GenericEntity : "{7B5D6908920BE8F1}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Gra.et" {
+   ID "7D9A63C34834E23C"
+   components {
+    Hierarchy "{7AD63518B2CC3455}" {
+    }
+   }
+   coords -0.750 0.279 -8.240
+   angles 0 0 0
+  }
  }
 }
