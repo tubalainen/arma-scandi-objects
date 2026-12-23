@@ -1,5 +1,0 @@
-MatPBRDecal : "{D0238C6ADFBEFBC1}Assets/Structures/BuildingsParts/Graffiti/Graffiti_01/Data/Graffiti_01.emat" {
- Color 0.02 0.04 0.3 1
- AlphaMul 1
- OpacityMap "{B3BB52BFD678A8BD}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_KlotterM_A.edds"
-}

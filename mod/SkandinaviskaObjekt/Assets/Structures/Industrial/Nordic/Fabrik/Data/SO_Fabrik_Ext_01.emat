@@ -1,8 +1,0 @@
-MatPBRMulti : "{A9036C1C09B301C2}Assets/Structures/Industrial/Houses/FactoryHall_E_01/Data/FactoryHall_E_01_Ext_01.emat" {
- BCR_2 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
- NMO_2 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
- Color_2 0.3085 0.3085 0.3085 1
- Color_3 0.4 0.395 0.38 1
- MudOpacity 0.28
- DirtOpacity 0.25
-}

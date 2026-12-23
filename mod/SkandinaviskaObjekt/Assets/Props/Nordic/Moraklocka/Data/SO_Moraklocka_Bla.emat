@@ -1,5 +1,0 @@
-MatPBRBasic {
- Color 0.36 0.36 0.36 1
- MetalnessScale 0
- BCRMap "{9D41B91C8E53ADD6}Assets/Props/Nordic/Moraklocka/Data/SO_Moraklocka_Bla_BCR.edds"
-}

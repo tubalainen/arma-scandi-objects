@@ -1,4 +1,0 @@
-MatPBRBasic : "{6B8F1F3B06763CCF}Assets/Props/Commercial/Posters/Data/Poster_motoservisnehoda02.emat" {
- Color 0.5 0.5 0.5 1
- BCRMap "{FEF2146C90CE5EB2}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Tallfon_BCR.edds"
-}

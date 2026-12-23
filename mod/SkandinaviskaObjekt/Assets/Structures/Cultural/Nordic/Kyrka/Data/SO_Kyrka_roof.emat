@@ -1,8 +1,0 @@
-MatPBRMulti : "{3C9BE4A4306B60E0}Assets/Structures/Cultural/Church/ChurchSmall_E_01/Data/ChurchSmall_01_roof.emat" {
- BCR_1 "{76269C3DE41F8F15}Assets/_SharedData/Roof/ST_Roof_Slate_01_BCR.edds"
- NMO_1 "{4EFE27AF3D68DD8B}Assets/_SharedData/Roof/ST_Roof_Slate_01_NMO.edds"
- Color_1 0.31 0.32 0.34 1
- Color_4 0.08 0.085 0.09 1
- Color_3 0.2 0.2 0.2 1
- DirtOpacity 0.08
-}

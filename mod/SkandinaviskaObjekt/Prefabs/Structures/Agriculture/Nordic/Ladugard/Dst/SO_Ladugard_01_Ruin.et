@@ -1,8 +1,0 @@
-StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
- ID "85BA602CFFC94943"
- components {
-  MeshObject "{5CAE9B8B9983D35F}" {
-   Object "{B2DB8E4991BFA558}Assets/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01_Ruin.xob"
-  }
- }
-}

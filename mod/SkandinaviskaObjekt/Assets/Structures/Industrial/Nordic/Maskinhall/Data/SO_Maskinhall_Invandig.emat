@@ -1,6 +1,0 @@
-MatPBRMulti : "{395CB9F1F0839857}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_inner_metal_Grey.emat" {
- Color_1 0.15 0.155 0.16 1
- Color_2 0.275 0.28 0.275 1
- MudOpacity 0.3
- DirtOpacity 0.3
-}

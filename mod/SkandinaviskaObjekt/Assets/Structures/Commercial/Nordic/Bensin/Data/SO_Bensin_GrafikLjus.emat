@@ -1,7 +1,0 @@
-MatPBRBasic {
- MetalnessScale 0
- Emissive 1 1 1 1
- EmissiveLV 1
- EmissiveMap "{5E8AAED1DC66F44E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik_BCR.edds"
- BCRMap "{5E8AAED1DC66F44E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik_BCR.edds"
-}

@@ -1,8 +1,0 @@
-StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
- ID "E789FE3CE2E3A083"
- components {
-  MeshObject "{5CAE9B8B9983D35F}" {
-   Object "{52269EE252910F3C}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Tegel_Ruin.xob"
-  }
- }
-}

@@ -1,6 +1,0 @@
-MatPBRMulti : "{618BA1C7002E342E}Assets/Structures/Cultural/Church/ChurchSmall_E_01/Data/ChurchSmall_01_int.emat" {
- BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
- Color_1 0.48 0.475 0.46 1
- MudOpacity 0.25
- DirtOpacity 0.1
-}

@@ -1,7 +1,0 @@
-MatPBRBasic {
- MetalnessScale 0
- Emissive 1 1 1 1
- EmissiveLV 1
- EmissiveMap "{006FBAB921E91ED1}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik_BCR.edds"
- BCRMap "{006FBAB921E91ED1}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik_BCR.edds"
-}

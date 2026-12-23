@@ -1,8 +1,0 @@
-StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
- ID "7418E9637F5798A0"
- components {
-  MeshObject "{5CAE9B8B9983D35F}" {
-   Object "{24A1F38D36F9AFA3}Assets/Props/Nordic/Smaobjekt/SO_Korvkiosk_Ruin.xob"
-  }
- }
-}

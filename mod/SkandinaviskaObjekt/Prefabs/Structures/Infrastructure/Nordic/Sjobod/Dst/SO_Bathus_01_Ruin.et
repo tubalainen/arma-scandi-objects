@@ -1,8 +1,0 @@
-StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
- ID "09DFEEDCF728F6A7"
- components {
-  MeshObject "{5CAE9B8B9983D35F}" {
-   Object "{54985A2DB0F02025}Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Ruin.xob"
-  }
- }
-}
