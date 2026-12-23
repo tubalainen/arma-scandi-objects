@@ -1,6 +1,6 @@
 # Moddens hus och objekt för kartgeneratorn och importören
 
-Genererad 2026-12-22 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
+Genererad 2026-12-23 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
 
 Mod: **Arma Scandinavian Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 
@@ -10,7 +10,7 @@ Mod: **Arma Scandinavian Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A61
 | Provkörd av skript i spelet | 58 |
 | Delvis provad i spelet | 0 |
 | Provad i spelet, fel att rätta | 0 |
-| Bara bilder i Workbench | 0 |
+| Bara bilder i Workbench | 1 |
 | Inte testad | 9 |
 | Planerad, finns inte i modden än | 0 |
 
@@ -46,6 +46,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Fabrik | `SO_Fabrik` | 39.3 × 26.2, 19.6 | 3.9 | 0.1 | +Z | Industrial | `building=industrial`<br>`building=manufacture`<br>`building=factory` | Provkörd av skript i spelet |
 | Kyrka (Landsort) | `SO_Kyrka_Landsort` | 15.5 × 22.3, 24.0 | 1.94 | 0.19 | +Z | Church | `building=church`<br>`building=chapel` | Provkörd av skript i spelet |
 | Skola, tegel | `SO_Skola_Tegel` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Provkörd av skript i spelet |
+| Skola, tegel, utan klotter | `SO_Skola_Tegel_UtanKlotter` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Bara bilder i Workbench |
 | Livsmedelsbutik CIPCA | `SO_Lanthandel_01` | 23.2 × 19.4, 6.1 | 1.0 | 0.16 | -Z | Commercial | `building=supermarket`<br>`shop=supermarket`<br>`shop=convenience` | Provkörd av skript i spelet |
 | Bensinstation MACKAPÄR, butik | `SO_Bensinstation_Butik` | 16.1 × 14.3, 4.7 | 0.5 | 0.15 | -Z | Commercial | `amenity=fuel (byggnaden)` | Provkörd av skript i spelet |
 | Järnvägsstation, ljus | `SO_Station_01` | 40.0 × 16.6, 11.1 | 0.8 | 0.53 | -Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
@@ -129,6 +130,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | SO_Fabrik | `{9E523441E4539C22}Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et` | SCR_DestructibleBuildingEntity | absolut höjd |
 | SO_Kyrka_Landsort | `{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Skola_Tegel | `{562A77BEFF50A5F9}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Skola_Tegel_UtanKlotter | `{F16614F5CD03EEE4}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Lanthandel_01 | `{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Bensinstation_Butik | `{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Bensinstation_Skarmtak | `{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et` | SCR_DestructibleBuildingEntity | höjd över marken |
@@ -200,6 +202,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 - **Fabrik** (`SO_Fabrik`): Skriptat speltest 2026-12-22 10:17: 23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat.
 - **Kyrka (Landsort)** (`SO_Kyrka_Landsort`): Skriptat speltest 2026-12-22 10:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.
 - **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-22 10:17: 79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
+- **Skola, tegel, utan klotter** (`SO_Skola_Tegel_UtanKlotter`): Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23.
 - **Livsmedelsbutik CIPCA** (`SO_Lanthandel_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
 - **Bensinstation MACKAPÄR, butik** (`SO_Bensinstation_Butik`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
 - **Bensinstation, skärmtak** (`SO_Bensinstation_Skarmtak`): Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
@@ -263,7 +266,7 @@ Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 - färgdebug, inte för spel: 8 st
 - inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 59 st
 - möbel (moraklocka), ställs inne i husen: 3 st
-- möblering, ingår i huset: 24 st
+- möblering, ingår i huset: 25 st
 - ras, byts in av huset när det förstörs: 31 st
 - redskap, står inne i ladan och bodarna: 4 st
 - reklamaffischer, hängs på väggar: 12 st

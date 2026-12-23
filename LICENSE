@@ -35,8 +35,8 @@ relative to mod/SkandinaviskaObjekt/.
 - Prefabs/Structures/Houses/Nordic/Base/*_Sv.et
 - Prefabs/Structures/Houses/Nordic/Villa60/Base/*_Sv.et
 - Prefabs/Structures/Houses/Nordic/**/*_furniture_sv.et
-- Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et
-- Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et
+- Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel*.et
+- Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel*_furniture.et
 - Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_*_furniture.et
 - Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et
 - Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et

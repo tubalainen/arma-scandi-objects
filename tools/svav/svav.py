@@ -1,8 +1,7 @@
 r"""Letar svävande föremål i möbelfilerna, utan Workbench.
 
-Mått per delmodell läses ur .xob (LOD0). Höbalarnas hela låda räknar in lösa strån (0,36 m under origo), så staplar
-som bygger på den svävar. Här används den största delmodellens tillförlitliga kropp i stället: den delmodell som har flest trianglar per
-volym är okänd, så vi tar den HÖGSTA underkanten bland delmodeller som täcker minst 60 % av fotytan.
+Jämför varje saks underkant med golvet och ovansidan på sakerna under. Måtten läses ur .xob (LOD0). Höbalarna räknas utan löst strå,
+annars ser en stapel som svävar rätt ut. Dekaler och affischer saknar mått och hoppas över. Slutligt besked ger en bild i Workbench.
     python tools\svav\svav.py <möbelfil.et> [min lucka i m]
 """
 import json, math, re, struct, sys

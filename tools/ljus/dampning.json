@@ -1,0 +1,2150 @@
+{
+ "Assets/Props/Nordic/Moraklocka/Data/SO_Moraklocka_Bla.emat": {
+  "efter": [
+   "Color 0.36 0.36 0.36 1"
+  ],
+  "fore": [
+   "Color 0.72 0.72 0.72 1"
+  ]
+ },
+ "Assets/Props/Nordic/Moraklocka/Data/SO_Moraklocka_Gra.emat": {
+  "efter": [
+   "Color 0.35 0.35 0.35 1"
+  ],
+  "fore": [
+   "Color 0.70 0.70 0.70 1"
+  ]
+ },
+ "Assets/Props/Nordic/Moraklocka/Data/SO_Moraklocka_Rod.emat": {
+  "efter": [
+   "Color 0.4 0.4 0.4 1"
+  ],
+  "fore": [
+   "Color 0.80 0.80 0.80 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Grep_Stal.emat": {
+  "efter": [
+   "Color_1 0.25 0.22 0.2 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.44 0.4 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Grep_Tra.emat": {
+  "efter": [
+   "Color_1 0.31 0.25 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.5 0.36 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Hotjuga_Stal.emat": {
+  "efter": [
+   "Color_1 0.25 0.22 0.2 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.44 0.4 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Hotjuga_Tra.emat": {
+  "efter": [
+   "Color_1 0.31 0.25 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.5 0.36 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Skyffel_Plat.emat": {
+  "efter": [
+   "Color_1 0.25 0.255 0.25 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.51 0.5 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Skyffel_Tra.emat": {
+  "efter": [
+   "Color_1 0.31 0.25 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.5 0.36 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Spade_Stal.emat": {
+  "efter": [
+   "Color_1 0.25 0.22 0.2 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.44 0.4 1"
+  ]
+ },
+ "Assets/Props/Nordic/Redskap/Data/SO_Spade_Tra.emat": {
+  "efter": [
+   "Color_1 0.31 0.25 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.5 0.36 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Betong.emat": {
+  "efter": [
+   "Color_1 0.26 0.255 0.245 1"
+  ],
+  "fore": [
+   "Color_1 0.52 0.51 0.49 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Bla.emat": {
+  "efter": [
+   "Color_1 0.01 0.035 0.125 1"
+  ],
+  "fore": [
+   "Color_1 0.02 0.07 0.25 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Brod.emat": {
+  "efter": [
+   "Color_1 0.4 0.22 0.07 1"
+  ],
+  "fore": [
+   "Color_1 0.80 0.44 0.14 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Golv.emat": {
+  "efter": [
+   "Color_1 0.375 0.36 0.34 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.72 0.68 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat": {
+  "efter": [
+   "Color 0.35 0.35 0.35 1"
+  ],
+  "fore": [
+   "Color 0.7 0.7 0.7 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gron.emat": {
+  "efter": [
+   "Color_1 0.01 0.05 0.0225 1"
+  ],
+  "fore": [
+   "Color_1 0.02 0.10 0.045 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gronplat.emat": {
+  "efter": [
+   "Color_1 0.135 0.19 0.15 1"
+  ],
+  "fore": [
+   "Color_1 0.27 0.38 0.30 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gul.emat": {
+  "efter": [
+   "Color_1 0.465 0.275 0.01 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.55 0.02 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kakel.emat": {
+  "efter": [
+   "Color_1 0.39 0.39 0.375 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.78 0.75 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_KakelBand.emat": {
+  "efter": [
+   "Color_1 0.39 0.39 0.375 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.78 0.75 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_KakelGron.emat": {
+  "efter": [
+   "Color_1 0.025 0.085 0.045 1"
+  ],
+  "fore": [
+   "Color_1 0.05 0.17 0.09 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Ketchup.emat": {
+  "efter": [
+   "Color_1 0.275 0.01 0.005 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.02 0.01 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kiosk.emat": {
+  "efter": [
+   "Color_1 0.475 0.0525 0.002 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.105 0.004 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kork.emat": {
+  "efter": [
+   "Color_1 0.2 0.115 0.05 1"
+  ],
+  "fore": [
+   "Color_1 0.40 0.23 0.10 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Korv.emat": {
+  "efter": [
+   "Color_1 0.25 0.045 0.0175 1"
+  ],
+  "fore": [
+   "Color_1 0.50 0.09 0.035 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Massing.emat": {
+  "efter": [
+   "Color_1 0.12 0.0625 0.015 1"
+  ],
+  "fore": [
+   "Color_1 0.24 0.125 0.03 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat": {
+  "efter": [
+   "Color_1 0.25 0.255 0.265 1"
+  ],
+  "fore": [
+   "Color_1 0.50 0.51 0.53 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Panel.emat": {
+  "efter": [
+   "Color_1 0.39 0.375 0.33 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.75 0.66 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papp.emat": {
+  "efter": [
+   "Color_1 0.065 0.065 0.0675 1"
+  ],
+  "fore": [
+   "Color_1 0.13 0.13 0.135 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papper.emat": {
+  "efter": [
+   "Color_1 0.3 0.3 0.285 1"
+  ],
+  "fore": [
+   "Color_1 0.60 0.60 0.57 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Pase.emat": {
+  "efter": [
+   "Color_1 0.275 0.285 0.3 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.57 0.60 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_PostBla.emat": {
+  "efter": [
+   "Color_1 0.0035 0.045 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.007 0.09 0.36 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_PostGul.emat": {
+  "efter": [
+   "Color_1 0.465 0.275 0.002 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.55 0.004 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rod.emat": {
+  "efter": [
+   "Color_1 0.275 0.007 0.008 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.014 0.016 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rostfri.emat": {
+  "efter": [
+   "Color_1 0.21 0.215 0.22 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.43 0.44 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Skivgra.emat": {
+  "efter": [
+   "Color_1 0.085 0.09 0.1 1"
+  ],
+  "fore": [
+   "Color_1 0.17 0.18 0.20 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaLand.emat": {
+  "efter": [
+   "Color 0.33 0.33 0.325 1"
+  ],
+  "fore": [
+   "Color 0.66 0.66 0.65 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten.emat": {
+  "efter": [
+   "Color 0.33 0.33 0.325 1"
+  ],
+  "fore": [
+   "Color 0.66 0.66 0.65 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Telefon.emat": {
+  "efter": [
+   "Color_1 0.0275 0.08 0.045 1"
+  ],
+  "fore": [
+   "Color_1 0.055 0.16 0.09 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Tra.emat": {
+  "efter": [
+   "Color_1 0.15 0.1375 0.1225 1"
+  ],
+  "fore": [
+   "Color_1 0.30 0.275 0.245 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TraRod.emat": {
+  "efter": [
+   "Color_1 0.165 0.0225 0.015 1"
+  ],
+  "fore": [
+   "Color_1 0.33 0.045 0.03 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Trim.emat": {
+  "efter": [
+   "Color_1 0.39 0.39 0.38 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.78 0.76 1"
+  ]
+ },
+ "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat": {
+  "efter": [
+   "Color_1 0.37 0.37 0.36 1"
+  ],
+  "fore": [
+   "Color_1 0.74 0.74 0.72 1"
+  ]
+ },
+ "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Brun.emat": {
+  "efter": [
+   "Color_1 0.065 0.0275 0.011 1"
+  ],
+  "fore": [
+   "Color_1 0.13 0.055 0.022 1"
+  ]
+ },
+ "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_GrafikUte.emat": {
+  "efter": [
+   "Color 0.35 0.35 0.35 1"
+  ],
+  "fore": [
+   "Color 0.7 0.7 0.7 1"
+  ]
+ },
+ "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Kartong.emat": {
+  "efter": [
+   "Color_1 0.18 0.1175 0.0625 1"
+  ],
+  "fore": [
+   "Color_1 0.36 0.235 0.125 1"
+  ]
+ },
+ "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Sand.emat": {
+  "efter": [
+   "Color_1 0.225 0.2 0.16 1"
+  ],
+  "fore": [
+   "Color_1 0.45 0.40 0.32 1"
+  ]
+ },
+ "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_TraLark.emat": {
+  "efter": [
+   "Color_1 0.2 0.135 0.075 1"
+  ],
+  "fore": [
+   "Color_1 0.40 0.27 0.15 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Beam.emat": {
+  "efter": [
+   "Color_1 0.225 0.18 0.135 1"
+  ],
+  "fore": [
+   "Color_1 0.45 0.36 0.27 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Floor.emat": {
+  "efter": [
+   "Color_1 0.25 0.245 0.23 1",
+   "Color_2 0.17 0.155 0.125 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.49 0.46 1",
+   "Color_2 0.34 0.31 0.25 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Loft.emat": {
+  "efter": [
+   "Color_1 0.31 0.26 0.205 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.52 0.41 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Metal.emat": {
+  "efter": [
+   "Color_1 0.21 0.22 0.225 1",
+   "Color_2 0.3 0.25 0.21 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.44 0.45 1",
+   "Color_2 0.6 0.5 0.42 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Panel.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Plaster.emat": {
+  "efter": [
+   "Color_1 0.44 0.43 0.4 1",
+   "Color_2 0.33 0.31 0.25 1",
+   "Color_3 0.25 0.23 0.19 1"
+  ],
+  "fore": [
+   "Color_1 0.88 0.86 0.8 1",
+   "Color_2 0.66 0.62 0.5 1",
+   "Color_3 0.5 0.46 0.38 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Plinth.emat": {
+  "efter": [
+   "Color_1 0.3 0.295 0.28 1"
+  ],
+  "fore": [
+   "Color_1 0.6 0.59 0.56 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Raw.emat": {
+  "efter": [
+   "Color_1 0.31 0.275 0.23 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.55 0.46 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Roof.emat": {
+  "efter": [
+   "Color_1 0.375 0.21 0.17 1",
+   "Color_2 0.21 0.21 0.15 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.42 0.34 1",
+   "Color_2 0.42 0.42 0.3 1"
+  ]
+ },
+ "Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Trim.emat": {
+  "efter": [
+   "Color_1 0.43 0.425 0.4 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.85 0.8 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat": {
+  "efter": [
+   "Color_1 0.31 0.32 0.325 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.64 0.65 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Asfalt.emat": {
+  "efter": [
+   "Color_1 0.375 0.375 0.375 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.75 0.75 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Betong.emat": {
+  "efter": [
+   "Color_1 0.375 0.37 0.36 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.74 0.72 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Golv.emat": {
+  "efter": [
+   "Color_1 0.45 0.445 0.43 1"
+  ],
+  "fore": [
+   "Color_1 0.90 0.89 0.86 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Gul.emat": {
+  "efter": [
+   "Color_1 0.465 0.24 0.006 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.48 0.012 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Linje.emat": {
+  "efter": [
+   "Color_1 0.44 0.44 0.43 1"
+  ],
+  "fore": [
+   "Color_1 0.88 0.88 0.86 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat": {
+  "efter": [
+   "Color_1 0.21 0.22 0.23 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.44 0.46 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Panel.emat": {
+  "efter": [
+   "Color_1 0.465 0.465 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.93 0.90 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Reklam.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tak.emat": {
+  "efter": [
+   "Color_1 0.08 0.08 0.085 1"
+  ],
+  "fore": [
+   "Color_1 0.16 0.16 0.17 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat": {
+  "efter": [
+   "Color_1 0.006 0.05 0.06 1"
+  ],
+  "fore": [
+   "Color_1 0.012 0.10 0.12 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Trim.emat": {
+  "efter": [
+   "Color_1 0.4 0.405 0.4 1"
+  ],
+  "fore": [
+   "Color_1 0.80 0.81 0.80 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vagg.emat": {
+  "efter": [
+   "Color_1 0.475 0.47 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.94 0.90 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vit.emat": {
+  "efter": [
+   "Color_1 0.475 0.475 0.47 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.95 0.94 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Betong.emat": {
+  "efter": [
+   "Color_1 0.36 0.355 0.345 1"
+  ],
+  "fore": [
+   "Color_1 0.72 0.71 0.69 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Golv.emat": {
+  "efter": [
+   "Color_1 0.46 0.45 0.425 1"
+  ],
+  "fore": [
+   "Color_1 0.92 0.9 0.85 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Gron.emat": {
+  "efter": [
+   "Color_1 0.015 0.07 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.03 0.14 0.07 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Hylla.emat": {
+  "efter": [
+   "Color_1 0.425 0.425 0.41 1"
+  ],
+  "fore": [
+   "Color_1 0.85 0.85 0.82 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Innervagg.emat": {
+  "efter": [
+   "Color_1 0.475 0.47 0.445 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.94 0.89 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat": {
+  "efter": [
+   "Color_1 0.045 0.05 0.055 1"
+  ],
+  "fore": [
+   "Color_1 0.09 0.1 0.11 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Panel.emat": {
+  "efter": [
+   "Color_1 0.465 0.465 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.93 0.9 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Reklam.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Rod.emat": {
+  "efter": [
+   "Color_1 0.225 0.01 0.0125 1"
+  ],
+  "fore": [
+   "Color_1 0.45 0.02 0.025 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Sockel.emat": {
+  "efter": [
+   "Color_1 0.31 0.305 0.29 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.61 0.58 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Stal.emat": {
+  "efter": [
+   "Color_1 0.275 0.285 0.29 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.57 0.58 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Tak.emat": {
+  "efter": [
+   "Color_1 0.08 0.085 0.095 1"
+  ],
+  "fore": [
+   "Color_1 0.16 0.17 0.19 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Tegel.emat": {
+  "efter": [
+   "Color_1 0.5 0.41 0.26 1"
+  ],
+  "fore": [
+   "Color_1 1 0.82 0.52 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Tra.emat": {
+  "efter": [
+   "Color_1 0.4 0.3 0.2 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.6 0.4 1"
+  ]
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Varor.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Vit.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color_1 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Ext_MLOD.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_int.emat": {
+  "efter": [
+   "Color_1 0.48 0.475 0.46 1"
+  ],
+  "fore": [
+   "Color_1 0.96 0.95 0.92 1"
+  ]
+ },
+ "Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_roof.emat": {
+  "efter": [
+   "Color_1 0.31 0.32 0.34 1",
+   "Color_4 0.08 0.085 0.09 1",
+   "Color_3 0.2 0.2 0.2 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.64 0.68 1",
+   "Color_4 0.16 0.17 0.18 1",
+   "Color_3 0.40 0.40 0.40 1"
+  ]
+ },
+ "Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_walls.emat": {
+  "efter": [
+   "Color_3 0.475 0.47 0.455 1",
+   "Color_4 0.44 0.435 0.42 1",
+   "Color_2 0.44 0.435 0.42 1"
+  ],
+  "fore": [
+   "Color_3 0.95 0.94 0.91 1",
+   "Color_4 0.88 0.87 0.84 1",
+   "Color_2 0.88 0.87 0.84 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Facade.emat": {
+  "efter": [
+   "Color_1 0.43 0.32 0.17 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.64 0.34 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Floor.emat": {
+  "efter": [
+   "Color_1 0.375 0.3 0.225 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.6 0.45 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_IntWall.emat": {
+  "efter": [
+   "Color_1 0.475 0.475 0.46 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.95 0.92 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Plinth.emat": {
+  "efter": [
+   "Color_1 0.31 0.305 0.29 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.61 0.58 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Rail.emat": {
+  "efter": [
+   "Color_1 0.1 0.11 0.12 1"
+  ],
+  "fore": [
+   "Color_1 0.2 0.22 0.24 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Roof.emat": {
+  "efter": [
+   "Color_1 0.275 0.11 0.075 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.22 0.15 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Stair.emat": {
+  "efter": [
+   "Color_1 0.425 0.425 0.425 1"
+  ],
+  "fore": [
+   "Color_1 0.85 0.85 0.85 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Lamellhus/Data/SO_Lamell_Trim.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color_1 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Deck.emat": {
+  "efter": [
+   "Color_1 0.375 0.31 0.24 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.62 0.48 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Floor.emat": {
+  "efter": [
+   "Color_1 0.475 0.41 0.325 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.82 0.65 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Innerdorr.emat": {
+  "efter": [
+   "Color_1 0.45 0.45 0.435 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.9 0.87 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_IntWall.emat": {
+  "efter": [
+   "Color_1 0.475 0.475 0.46 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.95 0.92 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Metal.emat": {
+  "efter": [
+   "Color_1 0.07 0.075 0.085 1"
+  ],
+  "fore": [
+   "Color_1 0.14 0.15 0.17 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_PanelA.emat": {
+  "efter": [
+   "Color_1 0.21 0.05 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.1 0.07 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_PanelB.emat": {
+  "efter": [
+   "Color_1 0.475 0.47 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.94 0.9 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_PanelC.emat": {
+  "efter": [
+   "Color_1 0.43 0.33 0.16 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.66 0.32 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_PanelD.emat": {
+  "efter": [
+   "Color_1 0.21 0.235 0.25 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.47 0.5 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Plinth.emat": {
+  "efter": [
+   "Color_1 0.31 0.305 0.29 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.61 0.58 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Roof.emat": {
+  "efter": [
+   "Color_1 0.25 0.25 0.26 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.5 0.52 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Tile.emat": {
+  "efter": [
+   "Color_1 0.45 0.475 0.485 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.95 0.97 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Trim.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color_1 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_AnslagA.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_AnslagB.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_AnslagC.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_MLOD_Tegel.emat": {
+  "efter": [
+   "Color 0.475 0.3 0.25 1"
+  ],
+  "fore": [
+   "Color 0.95 0.6 0.5 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_Ruin_MLOD_Tegel.emat": {
+  "efter": [
+   "Color 0.475 0.3 0.25 1"
+  ],
+  "fore": [
+   "Color 0.95 0.6 0.5 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_Walls_Ruin_Tegel.emat": {
+  "efter": [
+   "Color_1 0.39 0.25 0.22 1",
+   "Color_2 0.37 0.24 0.21 1",
+   "Color_3 0.35 0.225 0.2 1",
+   "Color_4 0.38 0.245 0.215 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.5 0.44 1",
+   "Color_2 0.74 0.48 0.42 1",
+   "Color_3 0.7 0.45 0.4 1",
+   "Color_4 0.76 0.49 0.43 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_Walls_Tegel.emat": {
+  "efter": [
+   "Color_1 0.39 0.25 0.22 1",
+   "Color_2 0.37 0.24 0.21 1",
+   "Color_3 0.35 0.225 0.2 1",
+   "Color_4 0.38 0.245 0.215 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.5 0.44 1",
+   "Color_2 0.74 0.48 0.42 1",
+   "Color_3 0.7 0.45 0.4 1",
+   "Color_4 0.76 0.49 0.43 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Roof.emat": {
+  "efter": [
+   "Color_1 0.06 0.06 0.06 1"
+  ],
+  "fore": [
+   "Color_1 0.12 0.12 0.12 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Slab.emat": {
+  "efter": [
+   "Color_1 0.31 0.305 0.29 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.61 0.58 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Trim.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color_1 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Wood.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_Shed01_Dorr_Vit.emat": {
+  "efter": [
+   "Color_1 0.36 0.36 0.35 1"
+  ],
+  "fore": [
+   "Color_1 0.72 0.72 0.7 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_Shed02_DorrFonster_Vit.emat": {
+  "efter": [
+   "Color_1 0.36 0.36 0.35 1",
+   "Color_2 0.36 0.36 0.35 1"
+  ],
+  "fore": [
+   "Color_1 0.72 0.72 0.7 1",
+   "Color_2 0.72 0.72 0.7 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_forrad2_falu_EXT.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_forrad2_falu_MLOD.emat": {
+  "efter": [
+   "Color 0.425 0.16 0.13 1"
+  ],
+  "fore": [
+   "Color 0.85 0.32 0.26 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_forrad2_falu_Ruin_MLOD.emat": {
+  "efter": [
+   "Color 0.425 0.16 0.13 1"
+  ],
+  "fore": [
+   "Color 0.85 0.32 0.26 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_forrad_falu_EXT.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1",
+   "Color_2 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1",
+   "Color_2 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_forrad_falu_MLOD.emat": {
+  "efter": [
+   "Color 0.425 0.16 0.13 1"
+  ],
+  "fore": [
+   "Color 0.85 0.32 0.26 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_friggebod_falu_EXT.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1",
+   "Color_2 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1",
+   "Color_2 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_friggebod_falu_MLOD.emat": {
+  "efter": [
+   "Color 0.425 0.16 0.13 1"
+  ],
+  "fore": [
+   "Color 0.85 0.32 0.26 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_gul_Door.emat": {
+  "efter": [
+   "Color_1 0.08 0.045 0.025 1",
+   "Color_2 0.08 0.045 0.025 1"
+  ],
+  "fore": [
+   "Color_1 0.16 0.09 0.05 1",
+   "Color_2 0.16 0.09 0.05 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_gul_EXT.emat": {
+  "efter": [
+   "Color_1 0.43 0.34 0.18 1",
+   "Color_2 0.35 0.28 0.16 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.68 0.36 1",
+   "Color_2 0.70 0.56 0.32 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_gul_MLOD.emat": {
+  "efter": [
+   "Color 0.525 0.46 0.35 1"
+  ],
+  "fore": [
+   "Color 1.05 0.92 0.7 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_gul_Ruin_EXT.emat": {
+  "efter": [
+   "Color_1 0.43 0.34 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.68 0.36 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_gul_Ruin_MLOD.emat": {
+  "efter": [
+   "Color 0.525 0.46 0.35 1"
+  ],
+  "fore": [
+   "Color 1.05 0.92 0.7 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Door.emat": {
+  "efter": [
+   "Color_1 0.39 0.39 0.38 1",
+   "Color_2 0.39 0.39 0.38 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.78 0.76 1",
+   "Color_2 0.78 0.78 0.76 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_EXT.emat": {
+  "efter": [
+   "Color_1 0.425 0.425 0.41 1",
+   "Color_2 0.36 0.355 0.34 1"
+  ],
+  "fore": [
+   "Color_1 0.85 0.85 0.82 1",
+   "Color_2 0.72 0.71 0.68 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_MLOD.emat": {
+  "efter": [
+   "Color 0.575 0.575 0.59 1"
+  ],
+  "fore": [
+   "Color 1.15 1.15 1.18 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Ruin_EXT.emat": {
+  "efter": [
+   "Color_1 0.425 0.425 0.41 1"
+  ],
+  "fore": [
+   "Color_1 0.85 0.85 0.82 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Ruin_MLOD.emat": {
+  "efter": [
+   "Color 0.575 0.575 0.59 1"
+  ],
+  "fore": [
+   "Color 1.15 1.15 1.18 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_vedbod_falu_EXT.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1",
+   "Color_2 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1",
+   "Color_2 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Smahus/Data/SO_vedbod_falu_MLOD.emat": {
+  "efter": [
+   "Color 0.425 0.16 0.13 1"
+  ],
+  "fore": [
+   "Color 0.85 0.32 0.26 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_PanelGul_Ruin_mlod.emat": {
+  "efter": [
+   "Color 0.575 0.525 0.375 1"
+  ],
+  "fore": [
+   "Color 1.15 1.05 0.75 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_PanelGul_Ruin_walls.emat": {
+  "efter": [
+   "Color_1 0.45 0.35 0.18 1",
+   "Color_2 0.475 0.475 0.46 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.7 0.36 1",
+   "Color_2 0.95 0.95 0.92 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_PanelGul_mlod.emat": {
+  "efter": [
+   "Color 0.575 0.525 0.375 1"
+  ],
+  "fore": [
+   "Color 1.15 1.05 0.75 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_PanelGul_walls.emat": {
+  "efter": [
+   "Color_1 0.45 0.35 0.18 1",
+   "Color_2 0.475 0.475 0.46 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.7 0.36 1",
+   "Color_2 0.95 0.95 0.92 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_TegelRod_Ruin_mlod.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_TegelRod_Ruin_walls.emat": {
+  "efter": [
+   "Color_1 0.525 0.41 0.37 1",
+   "Color_2 0.46 0.46 0.44 1"
+  ],
+  "fore": [
+   "Color_1 1.05 0.82 0.74 1",
+   "Color_2 0.92 0.92 0.88 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_TegelRod_mlod.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_TegelRod_walls.emat": {
+  "efter": [
+   "Color_1 0.525 0.41 0.37 1",
+   "Color_2 0.46 0.46 0.44 1"
+  ],
+  "fore": [
+   "Color_1 1.05 0.82 0.74 1",
+   "Color_2 0.92 0.92 0.88 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_Ext_01.emat": {
+  "efter": [
+   "Color_2 0.3085 0.3085 0.3085 1",
+   "Color_3 0.4 0.395 0.38 1"
+  ],
+  "fore": [
+   "Color_2 0.617 0.617 0.617 1",
+   "Color_3 0.8 0.79 0.76 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_Ext_02.emat": {
+  "efter": [
+   "Color_1 0.065 0.07 0.075 1",
+   "Color_2 0.065 0.07 0.075 1",
+   "Color_3 0.065 0.07 0.075 1"
+  ],
+  "fore": [
+   "Color_1 0.13 0.14 0.15 1",
+   "Color_2 0.13 0.14 0.15 1",
+   "Color_3 0.13 0.14 0.15 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_Ext_03.emat": {
+  "efter": [
+   "Color_1 0.065 0.07 0.075 1",
+   "Color_2 0.065 0.07 0.075 1",
+   "Color_3 0.065 0.07 0.075 1"
+  ],
+  "fore": [
+   "Color_1 0.13 0.14 0.15 1",
+   "Color_2 0.13 0.14 0.15 1",
+   "Color_3 0.13 0.14 0.15 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_Ext_04.emat": {
+  "efter": [
+   "Color_2 0.4 0.395 0.38 1",
+   "Color_3 0.4 0.395 0.38 1",
+   "Color_4 0.4 0.395 0.38 1"
+  ],
+  "fore": [
+   "Color_2 0.8 0.79 0.76 1",
+   "Color_3 0.8 0.79 0.76 1",
+   "Color_4 0.8 0.79 0.76 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_MLOD.emat": {
+  "efter": [
+   "Color 0.525 0.515 0.5 1"
+  ],
+  "fore": [
+   "Color 1.05 1.03 1 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Pabyggnad/Data/SO_HA_Plat.emat": {
+  "efter": [
+   "Color_1 0.21 0.215 0.22 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.43 0.44 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Pabyggnad/Data/SO_HA_Skylt.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Pabyggnad/Data/SO_HA_Stal.emat": {
+  "efter": [
+   "Color_1 0.05 0.055 0.06 1"
+  ],
+  "fore": [
+   "Color_1 0.10 0.11 0.12 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Fabrik/Pabyggnad/Data/SO_HA_Vit.emat": {
+  "efter": [
+   "Color_1 0.39 0.395 0.39 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.79 0.78 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_Detaljer.emat": {
+  "efter": [
+   "Color_1 0.4 0.4 0.385 1",
+   "Color_2 0.4 0.4 0.385 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.8 0.77 1",
+   "Color_2 0.8 0.8 0.77 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_MLOD.emat": {
+  "efter": [
+   "Color 0.75 0.18 0.14 1"
+  ],
+  "fore": [
+   "Color 1.5 0.36 0.28 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_Plat.emat": {
+  "efter": [
+   "Color_1 0.21 0.035 0.025 1",
+   "Color_2 0.21 0.035 0.025 1",
+   "Color_3 0.21 0.035 0.025 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.07 0.05 1",
+   "Color_2 0.42 0.07 0.05 1",
+   "Color_3 0.42 0.07 0.05 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_Port.emat": {
+  "efter": [
+   "Color_1 0.4 0.4 0.385 1",
+   "Color_2 0.4 0.4 0.385 1",
+   "Color_3 0.4 0.4 0.385 1",
+   "Color_4 0.4 0.4 0.385 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.8 0.77 1",
+   "Color_2 0.8 0.8 0.77 1",
+   "Color_3 0.8 0.8 0.77 1",
+   "Color_4 0.8 0.8 0.77 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_Port_INT.emat": {
+  "efter": [
+   "Color_1 0.4 0.4 0.385 1",
+   "Color_2 0.4 0.4 0.385 1",
+   "Color_3 0.4 0.4 0.385 1",
+   "Color_4 0.4 0.4 0.385 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.8 0.77 1",
+   "Color_2 0.8 0.8 0.77 1",
+   "Color_3 0.8 0.8 0.77 1",
+   "Color_4 0.8 0.8 0.77 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_Ruin_Detaljer.emat": {
+  "efter": [
+   "Color_1 0.4 0.4 0.385 1",
+   "Color_2 0.4 0.4 0.385 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.8 0.77 1",
+   "Color_2 0.8 0.8 0.77 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Invandig.emat": {
+  "efter": [
+   "Color_1 0.15 0.155 0.16 1",
+   "Color_2 0.275 0.28 0.275 1"
+  ],
+  "fore": [
+   "Color_1 0.3 0.31 0.32 1",
+   "Color_2 0.55 0.56 0.55 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Detaljer.emat": {
+  "efter": [
+   "Color_1 0.045 0.0475 0.05 1",
+   "Color_2 0.045 0.0475 0.05 1"
+  ],
+  "fore": [
+   "Color_1 0.09 0.095 0.1 1",
+   "Color_2 0.09 0.095 0.1 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_MLOD.emat": {
+  "efter": [
+   "Color 0.95 0.975 0.975 1"
+  ],
+  "fore": [
+   "Color 1.9 1.95 1.95 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Plat.emat": {
+  "efter": [
+   "Color_1 0.31 0.315 0.31 1",
+   "Color_2 0.31 0.315 0.31 1",
+   "Color_3 0.31 0.315 0.31 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.63 0.62 1",
+   "Color_2 0.62 0.63 0.62 1",
+   "Color_3 0.62 0.63 0.62 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat": {
+  "efter": [
+   "Color_1 0.045 0.0475 0.05 1",
+   "Color_2 0.045 0.0475 0.05 1",
+   "Color_3 0.045 0.0475 0.05 1",
+   "Color_4 0.045 0.0475 0.05 1"
+  ],
+  "fore": [
+   "Color_1 0.09 0.095 0.1 1",
+   "Color_2 0.09 0.095 0.1 1",
+   "Color_3 0.09 0.095 0.1 1",
+   "Color_4 0.09 0.095 0.1 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port_INT.emat": {
+  "efter": [
+   "Color_1 0.045 0.0475 0.05 1",
+   "Color_2 0.045 0.0475 0.05 1",
+   "Color_3 0.045 0.0475 0.05 1",
+   "Color_4 0.045 0.0475 0.05 1"
+  ],
+  "fore": [
+   "Color_1 0.09 0.095 0.1 1",
+   "Color_2 0.09 0.095 0.1 1",
+   "Color_3 0.09 0.095 0.1 1",
+   "Color_4 0.09 0.095 0.1 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Ruin_Detaljer.emat": {
+  "efter": [
+   "Color_1 0.045 0.0475 0.05 1",
+   "Color_2 0.045 0.0475 0.05 1"
+  ],
+  "fore": [
+   "Color_1 0.09 0.095 0.1 1",
+   "Color_2 0.09 0.095 0.1 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ruin_Invandig.emat": {
+  "efter": [
+   "Color_1 0.15 0.155 0.16 1",
+   "Color_2 0.25 0.255 0.25 1"
+  ],
+  "fore": [
+   "Color_1 0.3 0.31 0.32 1",
+   "Color_2 0.5 0.51 0.5 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Brand.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_EjVatten.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_El.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_ForstaHjalpen.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Glasogon.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Handskar.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Hjalm.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Horselskydd.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Rokning.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Text.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Tilltrade.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Utgang.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_UtgangLang.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Brick.emat": {
+  "efter": [
+   "Color_1 0.5 0.37 0.33 1"
+  ],
+  "fore": [
+   "Color_1 1 0.74 0.66 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Concrete.emat": {
+  "efter": [
+   "Color_1 0.43 0.42 0.395 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.84 0.79 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Copper.emat": {
+  "efter": [
+   "Color_1 0.45 0.45 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.9 0.9 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Flash.emat": {
+  "efter": [
+   "Color_1 0.275 0.28 0.285 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.56 0.57 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Floor.emat": {
+  "efter": [
+   "Color_1 0.25 0.245 0.235 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.49 0.47 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Inner.emat": {
+  "efter": [
+   "Color_1 0.42 0.42 0.4 1"
+  ],
+  "fore": [
+   "Color_1 0.84 0.84 0.8 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Pipe.emat": {
+  "efter": [
+   "Color_1 0.035 0.085 0.15 1"
+  ],
+  "fore": [
+   "Color_1 0.07 0.17 0.3 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Red.emat": {
+  "efter": [
+   "Color_1 0.25 0.015 0.01 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.03 0.02 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Roof.emat": {
+  "efter": [
+   "Color_1 0.08 0.08 0.0825 1"
+  ],
+  "fore": [
+   "Color_1 0.16 0.16 0.165 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Stair.emat": {
+  "efter": [
+   "Color_1 0.36 0.355 0.34 1"
+  ],
+  "fore": [
+   "Color_1 0.72 0.71 0.68 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Steel.emat": {
+  "efter": [
+   "Color_1 0.1 0.105 0.11 1"
+  ],
+  "fore": [
+   "Color_1 0.2 0.21 0.22 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Stone.emat": {
+  "efter": [
+   "Color_1 0.475 0.475 0.475 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.95 0.95 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Tank.emat": {
+  "efter": [
+   "Color_1 0.1 0.125 0.105 1"
+  ],
+  "fore": [
+   "Color_1 0.2 0.25 0.21 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_White.emat": {
+  "efter": [
+   "Color_1 0.4 0.405 0.4 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.81 0.8 1"
+  ]
+ },
+ "Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Wood.emat": {
+  "efter": [
+   "Color_1 0.31 0.26 0.205 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.52 0.41 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Beam.emat": {
+  "efter": [
+   "Color_1 0.31 0.25 0.19 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.5 0.38 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Deck.emat": {
+  "efter": [
+   "Color_1 0.31 0.305 0.29 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.61 0.58 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Eka.emat": {
+  "efter": [
+   "Color_1 0.44 0.44 0.425 1"
+  ],
+  "fore": [
+   "Color_1 0.88 0.88 0.85 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_EkaIn.emat": {
+  "efter": [
+   "Color_1 0.3 0.21 0.13 1"
+  ],
+  "fore": [
+   "Color_1 0.6 0.42 0.26 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Golv.emat": {
+  "efter": [
+   "Color_1 0.35 0.29 0.225 1"
+  ],
+  "fore": [
+   "Color_1 0.7 0.58 0.45 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Lakt.emat": {
+  "efter": [
+   "Color_1 0.135 0.026 0.0165 1"
+  ],
+  "fore": [
+   "Color_1 0.27 0.052 0.033 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Lakt_Gra.emat": {
+  "efter": [
+   "Color_1 0.15 0.155 0.155 1"
+  ],
+  "fore": [
+   "Color_1 0.3 0.31 0.31 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Lakt_Gul.emat": {
+  "efter": [
+   "Color_1 0.31 0.21 0.075 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.42 0.15 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Lakt_Vit.emat": {
+  "efter": [
+   "Color_1 0.465 0.465 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.93 0.9 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Metal.emat": {
+  "efter": [
+   "Color_1 0.15 0.165 0.18 1"
+  ],
+  "fore": [
+   "Color_1 0.3 0.33 0.36 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel.emat": {
+  "efter": [
+   "Color_1 0.275 0.055 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.11 0.07 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel_Gra.emat": {
+  "efter": [
+   "Color_1 0.15 0.155 0.155 1"
+  ],
+  "fore": [
+   "Color_1 0.3 0.31 0.31 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel_Gul.emat": {
+  "efter": [
+   "Color_1 0.31 0.21 0.075 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.42 0.15 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel_Vit.emat": {
+  "efter": [
+   "Color_1 0.465 0.465 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.93 0.9 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Papp.emat": {
+  "efter": [
+   "Color_1 0.25 0.25 0.26 1"
+  ],
+  "fore": [
+   "Color_1 0.5 0.5 0.52 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Port.emat": {
+  "efter": [
+   "Color_1 0.1 0.165 0.12 1",
+   "Color_2 0.1 0.165 0.12 1"
+  ],
+  "fore": [
+   "Color_1 0.2 0.33 0.24 1",
+   "Color_2 0.2 0.33 0.24 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Raw.emat": {
+  "efter": [
+   "Color_1 0.4 0.34 0.26 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.68 0.52 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Stone.emat": {
+  "efter": [
+   "Color_1 0.36 0.355 0.345 1"
+  ],
+  "fore": [
+   "Color_1 0.72 0.71 0.69 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Tegel.emat": {
+  "efter": [
+   "Color_1 0.375 0.21 0.17 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.42 0.34 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Tjara.emat": {
+  "efter": [
+   "Color_1 0.1 0.075 0.055 1"
+  ],
+  "fore": [
+   "Color_1 0.2 0.15 0.11 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Trim.emat": {
+  "efter": [
+   "Color_1 0.465 0.465 0.45 1"
+  ],
+  "fore": [
+   "Color_1 0.93 0.93 0.9 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Algkaffe.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Bavertand.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Bergvall.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Krasch.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Lingona.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Myggfritt.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Plaskens.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Polarglass.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Skogsnet.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Tallfon.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_TimmerTage.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Tuffsing.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Asphalt.emat": {
+  "efter": [
+   "Color_1 0.4 0.4 0.4 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.8 0.8 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_AsphaltOld.emat": {
+  "efter": [
+   "Color_1 0.31 0.31 0.31 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.62 0.62 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Ballast.emat": {
+  "efter": [
+   "Color_1 0.31 0.29 0.275 1"
+  ],
+  "fore": [
+   "Color_1 0.62 0.58 0.55 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Brick.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color_1 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Edge.emat": {
+  "efter": [
+   "Color_1 0.36 0.355 0.34 1"
+  ],
+  "fore": [
+   "Color_1 0.72 0.71 0.68 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Floor.emat": {
+  "efter": [
+   "Color_1 0.39 0.31 0.225 1"
+  ],
+  "fore": [
+   "Color_1 0.78 0.62 0.45 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Grafik.emat": {
+  "efter": [
+   "Color 0.5 0.5 0.5 1"
+  ],
+  "fore": []
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Innerdorr.emat": {
+  "efter": [
+   "Color_1 0.45 0.45 0.435 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.9 0.87 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_IntWall.emat": {
+  "efter": [
+   "Color_1 0.48 0.47 0.43 1"
+  ],
+  "fore": [
+   "Color_1 0.96 0.94 0.86 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Line.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.5 1"
+  ],
+  "fore": [
+   "Color_1 1 1 1 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Metal.emat": {
+  "efter": [
+   "Color_1 0.1 0.105 0.115 1"
+  ],
+  "fore": [
+   "Color_1 0.2 0.21 0.23 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Panel.emat": {
+  "efter": [
+   "Color_1 0.43 0.32 0.14 1"
+  ],
+  "fore": [
+   "Color_1 0.86 0.64 0.28 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Panel_Rod.emat": {
+  "efter": [
+   "Color_1 0.21 0.05 0.035 1"
+  ],
+  "fore": [
+   "Color_1 0.42 0.1 0.07 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Plinth.emat": {
+  "efter": [
+   "Color_1 0.375 0.37 0.36 1"
+  ],
+  "fore": [
+   "Color_1 0.75 0.74 0.72 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Rail.emat": {
+  "efter": [
+   "Color_1 0.275 0.25 0.24 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.5 0.48 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Roof.emat": {
+  "efter": [
+   "Color_1 0.475 0.3 0.24 1"
+  ],
+  "fore": [
+   "Color_1 0.95 0.6 0.48 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Steel.emat": {
+  "efter": [
+   "Color_1 0.025 0.08 0.05 1"
+  ],
+  "fore": [
+   "Color_1 0.05 0.16 0.1 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Stone.emat": {
+  "efter": [
+   "Color_1 0.425 0.42 0.4 1"
+  ],
+  "fore": [
+   "Color_1 0.85 0.84 0.8 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_StoneWorn.emat": {
+  "efter": [
+   "Color_1 0.35 0.34 0.31 1"
+  ],
+  "fore": [
+   "Color_1 0.7 0.68 0.62 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Tile.emat": {
+  "efter": [
+   "Color_1 0.45 0.475 0.485 1"
+  ],
+  "fore": [
+   "Color_1 0.9 0.95 0.97 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Trim.emat": {
+  "efter": [
+   "Color_1 0.5 0.5 0.485 1"
+  ],
+  "fore": [
+   "Color_1 1 1 0.97 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Wainscot.emat": {
+  "efter": [
+   "Color_1 0.275 0.34 0.275 1"
+  ],
+  "fore": [
+   "Color_1 0.55 0.68 0.55 1"
+  ]
+ },
+ "Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Wood.emat": {
+  "efter": [
+   "Color_1 0.4 0.35 0.3 1"
+  ],
+  "fore": [
+   "Color_1 0.8 0.7 0.6 1"
+  ]
+ }
+}

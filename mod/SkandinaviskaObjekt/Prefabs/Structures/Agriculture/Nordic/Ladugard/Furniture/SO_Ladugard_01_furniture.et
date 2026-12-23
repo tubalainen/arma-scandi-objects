@@ -160,15 +160,15 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "D43CC547A41AAB17"
-   coords 12.206 0.15 -4.092
+   coords 12.206 0.08 -4.092
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "7D768FDB3D339959"
-   coords 12.206 0.15 -2.992
+   coords 12.206 0.08 -2.992
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "7BF89D3FA3B1191E"
-   coords 11.306 0.15 -4.092
+   coords 11.306 0.08 -4.092
   }
   GenericEntity : "{6929659CE9375CAF}Prefabs/Props/Garbage/Tires/TireTractor_01_single.et" {
    ID "4D563E2BA8F3EC7D"
@@ -209,33 +209,33 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "52A177EF510D704A"
-   coords -7.7 3.32 -3.828
+   coords -7.7 3.23 -3.828
    angles 0 90 0
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "ADA9A4BB154F615B"
-   coords -3.2 3.32 -3.828
+   coords -3.2 3.23 -3.828
    angles 0 90 0
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "11202B46A8D41AA9"
-   coords -7.7 3.32 3.772
+   coords -7.7 3.23 3.772
    angles 0 90 0
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "B98D0E59938576BA"
-   coords -3.2 3.32 3.772
+   coords -3.2 3.23 3.772
    angles 0 90 0
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "F70996B49E7E4EAB"
-   coords -7.659 4.42 3.477
+   coords -7.659 4.3 3.477
    angles 0 90 0
    scale 0.82
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "E5657A02FC531960"
-   coords 1.15 3.32 -3.828
+   coords 1.15 3.23 -3.828
    angles 0 90 0
   }
   GenericEntity : "{E537DCDB9B3F2278}Prefabs/Props/Agriculture/Farm/HayPile_01.et" {
@@ -257,15 +257,15 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "7791B7DE619DF79F"
-   coords 0.306 3.2 2.908
+   coords 0.306 3.13 2.908
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "66532DE5EEFC676A"
-   coords 0.306 3.2 4.058
+   coords 0.306 3.13 4.058
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "7E5B9BEB6463D49C"
-   coords 1.256 3.2 2.908
+   coords 1.256 3.13 2.908
   }
   GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
    ID "8123B18EBFEA8BC8"
@@ -395,12 +395,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
    ID "1513E24FA705E403"
-   coords -9.169 1.05 0.573
+   coords -9.119 1.05 1.302
    angles 0 90 0
   }
   GenericEntity : "{EC645B2E2123131F}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_blue.et" {
    ID "C8531F723F1F6116"
-   coords -9.191 1.752 -0.62
+   coords -9.108 1.542 -1.45
    angles 0 90 0
   }
   GenericEntity : "{A84A73E9D9D4B20E}Prefabs/Props/Furniture/Shelf_01.et" {
@@ -542,47 +542,47 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "D79E85F4253A46E9"
-   coords 12.206 0.7 -4.092
+   coords 12.206 0.44 -4.092
    angles 0 3 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "0ADE88FFFEF81032"
-   coords 12.205 0.7 -2.992
+   coords 12.205 0.44 -2.992
    angles 0 356 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "1F461D1957DAA858"
-   coords 11.307 0.7 -4.093
+   coords 11.307 0.44 -4.093
    angles 0 5 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "C5FF7A5352607DBC"
-   coords 12.208 1.25 -3.606
+   coords 12.208 0.8 -3.606
    angles 0 88 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "47AB4A04012E1B29"
-   coords 0.307 3.75 2.908
+   coords 0.307 3.49 2.908
    angles 0 4 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "8B69ECA879E11CCC"
-   coords 0.306 3.75 4.058
+   coords 0.306 3.49 4.058
    angles 0 357 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "9EDDD8B82A1B1F91"
-   coords 1.258 3.75 2.895
+   coords 1.258 3.49 2.895
    angles 0 86 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "41151B4BEA22D578"
-   coords 0.307 4.3 3.457
+   coords 0.307 3.85 3.457
    angles 0 5 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "DD956E072C8C60C3"
-   coords -0.644 3.2 4.058
+   coords -0.644 3.13 4.058
   }
   GenericEntity : "{628D80D56B48249F}Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et" {
    ID "818E933CD1EB31F9"
@@ -644,94 +644,99 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "BDB9BA0EA7C4046D"
    coords 11.4 5.673 0
   }
+  GenericEntity : "{A84A73E9D9D4B20E}Prefabs/Props/Furniture/Shelf_01.et" {
+   ID "586FF5D00AC93E39"
+   coords -9.145 1.508 -1.486
+   angles 0 90 0
+  }
   GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
-   ID "E2B097819BB7B2FC"
+   ID "57BB2CBA3FECDDF8"
    coords -7.201 2.35 -5.025
    angles 0 180 0
   }
   GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
-   ID "57BB2CBA3FECDDF8"
+   ID "22405C3185F8FBC6"
    coords 5.449 3 -5.025
    angles 0 180 0
   }
   GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
-   ID "22405C3185F8FBC6"
+   ID "D03A45DCA53B913A"
    coords 5.451 3 5.025
   }
   GenericEntity : "{3AB2B7156B3A0F3D}Prefabs/Props/Agriculture/MilkCan_01.et" {
-   ID "26FA4F177E9DD018"
+   ID "00A8A9FFDBAA9CA0"
    coords -9.75 0.001 -5.45
   }
   GenericEntity : "{3AB2B7156B3A0F3D}Prefabs/Props/Agriculture/MilkCan_01.et" {
-   ID "00A8A9FFDBAA9CA0"
+   ID "4E82C574597EBA9E"
    coords -10.25 0.001 -5.45
   }
   GenericEntity : "{8A31FBB992F930E4}Prefabs/Structures/Agriculture/Manure/ManurePile_01/ManurePile_01.et" {
-   ID "8199E695B180BF74"
+   ID "B3609D056905E025"
    coords -5.277 0 8.597
   }
   GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
-   ID "760E2D2A23A641C7"
+   ID "6835C6DE2F11F4AE"
    coords 0.442 -0.003 7.224
    angles 0 60 0
   }
   GenericEntity : "{776B5B80F8C2AF48}Prefabs/Props/Nordic/Redskap/SO_Grep_01.et" {
-   ID "141AA46118D75823"
+   ID "84CFFBF4CF2EF1BE"
    components {
-    Hierarchy "{B7324AE13BB91CE0}" {
+    Hierarchy "{A037A99C50B4BE1F}" {
     }
    }
    coords 0.55 0.12 4.995
   }
   GenericEntity : "{3573526D3B2E394F}Prefabs/Props/Nordic/Redskap/SO_Spade_01.et" {
-   ID "A546FA07232F1E66"
+   ID "C4FB7793D57E548B"
    components {
-    Hierarchy "{F15347978ED9A1BF}" {
+    Hierarchy "{3F8B30069E4893BD}" {
     }
    }
    coords 0.95 0.117 4.996
   }
   GenericEntity : "{6A8D0F8B78685E0A}Prefabs/Props/Agriculture/Farm/HayBale_01.et" {
-   ID "BB57B820B5B8537C"
+   ID "3010C86EA64C0AB8"
    coords 14.598 0 2.6
    angles 0 90 0
   }
   GenericEntity : "{6A8D0F8B78685E0A}Prefabs/Props/Agriculture/Farm/HayBale_01.et" {
-   ID "3010C86EA64C0AB8"
+   ID "AD5B9113BF1BA5C9"
    coords 14.648 0 0.5
    angles 0 90 0
   }
   GenericEntity : "{6A8D0F8B78685E0A}Prefabs/Props/Agriculture/Farm/HayBale_01.et" {
-   ID "AD5B9113BF1BA5C9"
+   ID "9FF4ED68D8B971FA"
    coords 14.598 0 -1.7
    angles 0 90 0
   }
   GenericEntity : "{A98BA618430E9BAA}Prefabs/Props/Agriculture/PlowWreck_01.et" {
-   ID "9A66F1A2F93933E1"
+   ID "D01F543A86EB3872"
    coords 14.912 0 -4.056
    angles 0 15 0
   }
   GenericEntity : "{57237781CE749464}Prefabs/Props/Agriculture/Farm/Trough_01.et" {
-   ID "A9DA8E29C8909E77"
+   ID "78C362ED759957EC"
    coords -4.03 -0.007 -5.791
    angles 0 90 0
   }
   GenericEntity : "{C7BE6D1395342D32}Prefabs/Props/Agriculture/WaterTank_01_v1.et" {
-   ID "24DEC20EC28D2FE9"
+   ID "108164A1095A0DF5"
    coords -15.2 0 3.775
   }
   GenericEntity : "{EECACC5F25A31B0F}Prefabs/Props/Civilian/LadderWooden_01_Long.et" {
-   ID "8C560FE9C5A4FB9C"
+   ID "7FDA54DE98413600"
    coords 3.749 0.1 -5.056
    angles 0 180 0
   }
   GenericEntity : "{027DFD4BB8D66F61}Prefabs/Props/Furniture/BenchWooden_03.et" {
-   ID "738BBA8C9DCC2B95"
+   ID "FC42638C579D01E0"
    coords -11.7 0 -5.35
    angles 0 180 0
   }
   GenericEntity : "{1112756E8A13445B}Prefabs/Props/Industrial/Pallets/Pallet_01_Pile.et" {
-   ID "4CCFD9C2A1AB5B31"
+   ID "5C1BA53147A7FB81"
    coords 12.008 -0.001 -5.793
    angles 0 90 0
   }

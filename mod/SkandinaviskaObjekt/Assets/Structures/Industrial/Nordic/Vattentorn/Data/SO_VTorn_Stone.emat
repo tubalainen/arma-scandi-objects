@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.95 0.95 0.95 1
+ Color_1 0.475 0.475 0.475 1
  BCR_1 "{00D509E2077977B8}Assets/_SharedData/Stone/ST_TowerWall_01_BCR.edds"
  NMO_1 "{380DB270DE0E2526}Assets/_SharedData/Stone/ST_TowerWall_01_NMO.edds"
  UVTransform_1 MatUVTransform "{64D514784A93286C}" {

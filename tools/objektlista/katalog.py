@@ -72,6 +72,8 @@ KATALOG = {
         front=0, golv=0.19, golv_kalla=V, trappa=None, torn=0, status="bilder", bevis="Bilder i Workbench. Dörrarnas rörelse och raset är inte provade i spelet."),
     "SO_Skola_Tegel": dict(namn="Skola, tegel", kat="Building_School", osm=["building=school", "building=kindergarten"], lm=["Samhällsfunktion;Skola"],
         front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="delvis", bevis="Öppnad i spelläge för ägaren, men inget omdöme är antecknat."),
+    "SO_Skola_Tegel_UtanKlotter": dict(namn="Skola, tegel, utan klotter", kat="Building_School", osm=["building=school", "building=kindergarten"], lm=["Samhällsfunktion;Skola"],
+        front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="bilder", bevis="Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23."),
     "SO_Lanthandel_01": dict(namn="Livsmedelsbutik CIPCA", kat="Building_Commercial", osm=["building=supermarket", "shop=supermarket", "shop=convenience"],
         lm=["Verksamhet"], front=180, golv=None, trappa=None, **NY),
     "SO_Bensinstation_Butik": dict(namn="Bensinstation MACKAPÄR, butik", kat="Building_Commercial", osm=["amenity=fuel (byggnaden)"], lm=[], front=180, golv=None, trappa=None, **NY),

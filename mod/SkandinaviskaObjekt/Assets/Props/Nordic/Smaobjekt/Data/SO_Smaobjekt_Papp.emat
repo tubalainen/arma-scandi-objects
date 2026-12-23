@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.13 0.13 0.135 1
+ Color_1 0.065 0.065 0.0675 1
  BCR_1 "{208181C817FCF0F2}Assets/_SharedData/Roof/ST_Roofing_Bitumen_01_BCR.edds"
  NMO_1 "{18593A5ACE8BA26C}Assets/_SharedData/Roof/ST_Roofing_Bitumen_01_NMO.edds"
  UVTransform_1 MatUVTransform "{340F9412933B1D0D}" {

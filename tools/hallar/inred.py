@@ -92,6 +92,8 @@ class Room:
         if block:
             self.foot.append((*r, name))
         base = b[1] if b[1] > -0.05 or y > 0 else 0.0       # negativ underkant = avsiktligt nedsänkt i marken
+        if y == 0:        # balens fasta kropp börjar ovanför origo, bara löst strå når ned
+            base = {"HayBale_01_square_big": 0.03, "HayBale_01_square_small": 0.07}.get(name, base)
         self.items.append(self.child(ref, kid, (x - rx, self.y + y - base, z - rz), yaw))
         return True
 

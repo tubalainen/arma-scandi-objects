@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.42 0.44 0.45 1
+ Color_1 0.21 0.22 0.225 1
  BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
  NMO_1 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
  UVTransform_1 MatUVTransform "{D1AB8D0571740652}" {
@@ -23,7 +23,7 @@ MatPBRMulti {
  DirtRoughness 1
  DirtMaskMap "{2563D86FF583B1EF}Assets/_SharedData/DetailMask/ST_Metal_Rust_01_Mask1.edds"
  Enabled_2 1
- Color_2 0.6 0.5 0.42 1
+ Color_2 0.3 0.25 0.21 1
  BCR_2 "{D9F47D76A9247FD3}Assets/_SharedData/Metal/ST_Metal_Rust_01_BCR.edds"
  NMO_2 "{E12CC6E470532D4D}Assets/_SharedData/Metal/ST_Metal_Rust_01_NMO.edds"
  MaskSharpness_2 5

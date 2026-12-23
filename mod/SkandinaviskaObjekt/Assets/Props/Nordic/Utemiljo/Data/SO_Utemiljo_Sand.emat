@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.45 0.40 0.32 1
+ Color_1 0.225 0.2 0.16 1
  BCR_1 "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
  NMO_1 "{0EB8937BD911AEC9}Assets/_SharedData/Dirt/ST_Dirt_Sand_NMO.edds"
  UVTransform_1 MatUVTransform "{A620248DCAE6A454}" {

@@ -470,8 +470,17 @@ assert first[1].startswith(" ID "), first
 bt = first[0] + "\n" + first[1] + "\n components {\n" + mesh + " }\n" + rest
 SKOLA = write(P + "SO_Skola_Tegel.et", bt, "EntityPrefabResourceClass")
 
+# Samma skola utan klotter (ägaren 2026-12-23): egen möblering utan textdekalerna, men skylten SKOLA sitter kvar.
+rena = [e for e in kept + added if not (name_of(e[1]).startswith("SO_Skola_Text_") and name_of(e[1]) != "SO_Skola_Text_SKOLA")]
+REN_F = write(P + "Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et",
+              "\n".join(head) + "\n" + "".join(emit(*e) for e in rena) + "\n".join(tail), "EntityPrefabResourceClass")
+assert bt.count(FURN) == 2
+REN = write(P + "SO_Skola_Tegel_UtanKlotter.et", bt.replace(FURN, REN_F), "EntityPrefabResourceClass")
+report.append(f"utan klotter: {len(kept + added) - len(rena)} dekaler borta, {len(rena)} saker kvar")
+
 GUIDS.write_text(json.dumps(guids, indent=1, sort_keys=True))
 print(SKOLA)
+print(REN)
 print(FURN)
 print("borttaget:", ", ".join(f"{k} x{v}" for k, v in sorted(removed.items())))
 print("tavlor:", "; ".join(swapped))

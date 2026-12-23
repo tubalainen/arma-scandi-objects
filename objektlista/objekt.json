@@ -1,6 +1,6 @@
 {
  "format": 1,
- "genererad": "2026-12-22",
+ "genererad": "2026-12-23",
  "addon": {
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
@@ -1500,6 +1500,53 @@
    "variantgrupp": null,
    "status": "skript",
    "bevis": "Skriptat speltest 2026-12-22 10:17: 79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Skola_Tegel_UtanKlotter",
+   "prefab": "Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et",
+   "guid": "F16614F5CD03EEE4",
+   "resurs": "{F16614F5CD03EEE4}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Military/Houses/Barracks_E_03/Barracks_E_03.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -26.697,
+    -6.017,
+    -7.724
+   ],
+   "maxs": [
+    26.961,
+    19.773,
+    9.935
+   ],
+   "bredd_x": 53.7,
+   "djup_z": 17.7,
+   "hojd": 19.8,
+   "grund_m": 6.02,
+   "centrum_xz": [
+    0.13,
+    1.11
+   ],
+   "yta_m2": 948,
+   "svenskt_namn": "Skola, tegel, utan klotter",
+   "kategori": "Building_School",
+   "osm": [
+    "building=school",
+    "building=kindergarten"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Skola"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.18,
+   "golv_kalla": "mätt i Workbench med golvdelarna",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "bilder",
+   "bevis": "Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23.",
    "saknas": []
   },
   {
@@ -5443,6 +5490,14 @@
    "prefab": "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et",
    "guid": "DF5A9AC67692D077",
    "resurs": "{DF5A9AC67692D077}Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Skola_Tegel_UtanKlotter_furniture",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et",
+   "guid": "238134E377F4E1C1",
+   "resurs": "{238134E377F4E1C1}Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et",
    "publik": true,
    "typ": "möblering, ingår i huset"
   },

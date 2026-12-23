@@ -1,7 +1,7 @@
 MatPBRMulti : "{4A3B17D8C92593D1}Assets/Structures/Industrial/Houses/FactoryHall_E_01/Data/FactoryHall_E_01_Ext_04.emat" {
- Color_2 0.8 0.79 0.76 1
- Color_3 0.8 0.79 0.76 1
- Color_4 0.8 0.79 0.76 1
+ Color_2 0.4 0.395 0.38 1
+ Color_3 0.4 0.395 0.38 1
+ Color_4 0.4 0.395 0.38 1
  BCR_2 "{D4D5106E34010D1A}Assets/_SharedData/Plaster/ST_Plaster_Bare_04_BCR.edds"
  BCR_3 "{D4D5106E34010D1A}Assets/_SharedData/Plaster/ST_Plaster_Bare_04_BCR.edds"
  MudOpacity 0.15

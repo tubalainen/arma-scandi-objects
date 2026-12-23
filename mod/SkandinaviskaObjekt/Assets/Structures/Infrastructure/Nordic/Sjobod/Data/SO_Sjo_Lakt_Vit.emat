@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.93 0.93 0.9 1
+ Color_1 0.465 0.465 0.45 1
  BCR_1 "{BC9A8DF1F2EDD684}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_BCR.edds"
  NMO_1 "{844236632B9A841A}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_NMO.edds"
  UVTransform_1 MatUVTransform "{27219FAFD5381127}" {

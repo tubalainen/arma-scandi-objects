@@ -658,6 +658,23 @@
     9.935
    ]
   },
+  "Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et": {
+   "guid": "F16614F5CD03EEE4",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -26.697,
+    -6.017,
+    -7.724
+   ],
+   "maxs": [
+    26.961,
+    19.773,
+    9.935
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
   "Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et": {
    "guid": "1987DCCD622E0AC2",
    "class": "SCR_DestructibleBuildingEntity",

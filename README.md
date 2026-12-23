@@ -23,7 +23,7 @@ Repot fylls på löpande.
 | Lamellhus, 3 våningar | `SO_Lamellhus_3van` | egen modell |
 | Radhus, fyra hus i länga | `Radhus/` | egen modell |
 | Villa från 60–70-talet | `SO_Villa60_*` | vanilla-hus, tre fasader |
-| Tegelskola från 60–70-talet | `SO_Skola_Tegel` | vanilla-kasern, nytt tegel och ny inredning |
+| Tegelskola från 60–70-talet | `SO_Skola_Tegel`, `SO_Skola_Tegel_UtanKlotter` | vanilla-kasern, nytt tegel och ny inredning |
 | Garage, förråd, friggebod, vedbod | `Smahus/SO_*` | vanilla-bodar, nya färger |
 | Carport och utedass | `SO_Carport_01`, `SO_Dass_01` | egna modeller |
 | Vitputsad landsortskyrka | `SO_Kyrka_Landsort` | vanilla-kyrka, ny puts och nytt tak |
@@ -36,6 +36,8 @@ Repot fylls på löpande.
 | Sjöbod, båthus och eka | `Sjobod/` | egna modeller |
 | Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
+| Moraklocka i tre färger | `Moraklocka/` | egen modell |
+| Flik i Game Master, "Svenska objekt" | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 
 Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
@@ -57,7 +59,8 @@ texturer och motiven ur `.tmp/` (motiven finns här i `motiv/`), och använder v
 [MIT](LICENSE) gäller det vi själva har gjort: skripten, modellerna, våra egna motiv, texterna och det vi själva har
 skrivit i material- och prefabfilerna.
 
-**Workshop-versionen får en annan licens.** Den färdiga modden på Arma Reforger Workshop är tänkt att ges ut under
+**Workshop-versionen har en annan licens.** Den färdiga modden,
+[Arma Scandinavian Objects](https://reforger.armaplatform.com/workshop/4011137F1A614505), ges ut under
 Arma Public License (APL), eftersom den även innehåller filer som bygger på spelets data. Hämtar du vårt eget material
 härifrån gäller MIT, hämtar du den packade modden från Workshop gäller APL.
 
@@ -74,7 +77,7 @@ MIT gäller **inte**:
   - `Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_*_BCR`
 - **Prefabs som är omarbetade kopior av spelets prefabs.** Det gäller, under `Prefabs/Structures/`:
   - `Houses/Nordic/Base/*_Sv.et`, `Houses/Nordic/Villa60/Base/*_Sv.et` och alla `*_furniture_sv.et`
-  - `Houses/Nordic/SO_Skola_Tegel.et` och `Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et`
+  - `Houses/Nordic/SO_Skola_Tegel*.et` och `Houses/Nordic/Furniture/SO_Skola_Tegel*_furniture.et`
   - `Houses/Nordic/Smahus/Furniture/SO_Garage_*_furniture.et`
   - `Cultural/Nordic/SO_Kyrka_Landsort.et` och `Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et`
 - **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och

@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.9 0.9 0.87 1
+ Color_1 0.45 0.45 0.435 1
  BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
  NMO_1 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
  UVTransform_1 MatUVTransform "{1CFAAD0F5FAD1257}" {

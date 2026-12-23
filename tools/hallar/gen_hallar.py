@@ -418,14 +418,16 @@ def inred_maskinhall(roots, rays) -> str:
     al("-x", "PalletJack_01", 0.2, -1, gap=0.2)
     al("-x", "CableReelMetal_01", 1.0, 1, gap=0.2)
     # hö i sydvästra hörnet: två lager stora fyrkantsbalar
-    H = 1.15      # balens underkant ligger 0,36 m under origo, så staplingshöjden räknas från golvet
+    # Balarnas mått utan löst strå: stor 0.03 till 1.12, liten 0.08 till 0.44 över origo. Lådan (put/on) räknar från stråets
+    # underkant, 0.359 och 0.069 under origo. Staplingen är 1.10 och 0.36 mellan balarnas origo.
+    H = 1.10 - 0.03 - 0.359
     for n in range(3):
         s = al("-z", "HayBale_01_square_big", v, 1, gap=0.05, back=0.12)
         if s and n < 2:
             r.put("HayBale_01_square_big", s[0] + 0.9, s[1], s[2], K("bale"), y=H, block=False)
     for _ in range(2):
         s = al("-z", "HayBale_01_square_small", v, 1, gap=0.1)
-        on(s, "HayBale_01_square_small", 0.62)
+        on(s, "HayBale_01_square_small", 0.36 - 0.07 - 0.069)
     al("-z", "Scythe_01", v, 1, gap=0.1)
     al("-z", "Wheelbarrow_01", v, 1, gap=0.3, turn=0)
     # södra väggen från öster: säckar, kannor, dunkar, däck; båttrailern vinterförvaras i mitten

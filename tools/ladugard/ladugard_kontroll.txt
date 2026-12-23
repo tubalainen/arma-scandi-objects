@@ -55,7 +55,7 @@ OK  SO_Grep (2.9 3.0) krockar inte
 OK  Wheelbarrow_01 (2.4 0.3) krockar inte 
 OK  Bucket_02 (2.0 -1.6) krockar inte 
 OK  Bucket_01 (2.6 -1.4) krockar inte 
-OK  FireExtinguisher_01 (-9.2 0.6) krockar inte 
+OK  FireExtinguisher_01 (-9.1 1.4) krockar inte 
 OK  Shelf_01 (-9.5 -1.5) krockar inte 
 OK  Stool_02 (-10.8 -1.3) krockar inte 
 OK  WateringCan_01 (-9.8 -4.3) krockar inte 

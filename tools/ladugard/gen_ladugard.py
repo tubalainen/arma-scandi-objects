@@ -265,10 +265,12 @@ put("SackUniversal_01_Pile", -11.92, 3.68, 90, F0 - 0.09)
 put("CrateWooden_01_base", -10.2, 4.24, 90)
 put("WeighingScale_01_green", -10.95, 1.29, 90)
 put("SackTruck_01", -9.62, 1.27, 270)
+# Balarnas mått utan löst strå (läst ur modellen): stor 0.03 till 1.12, liten 0.08 till 0.44. Gränslådan räknar med strået och ger glapp.
+BIG, SMALL, SUNK = 1.10, 0.36, 0.07        # stapelhöjd stor/liten, och hur långt en liten bales origo sänks under golvet
 # loge: arbetsbänk, småbalar, däck, skottkärra; lådor under trappans avsats
 put("Workbench_01", 12.7, 0.6, 270, mode="wall")
 for x, z in ((12.2, -4.1), (12.2, -3.0), (11.3, -4.1)):
-    put("HayBale_01_square_small", x, z, 0, raw=True)
+    put("HayBale_01_square_small", x, z, 0, F0 - SUNK, raw=True)
 put("TireTractor_01_single", 11.98, 4.012, 0)
 put("TireTractor_01_single", 11.97, 3.99, 40, F0 + 0.36, block=False)
 put("Wheelbarrow_01", 10.8, -1.6, 0)
@@ -277,16 +279,16 @@ put("BoxWooden_01", 3.46, 3.95, 8)
 put("Jerrycan_01", 3.75, 3.3, 20)
 put("Pallet_01", 3.8, -4.2, 90)
 put("SackUniversal_01_Pile", 3.8, -4.2, 0, F0 + 0.13, s=0.55, block=False)
-# skulle: storbalar mellan stolparna (12 cm upp: halmkjolen når 0.36 m under origo och bjälklaget är 0.25), löst hö
+# skulle: storbalar mellan stolparna (3 cm upp: strået når 0.36 m under origo i mitten och bjälklaget är 0.25), löst hö
 for s in (-1, 1):
     for x in (-7.75, -3.25):
-        put("HayBale_01_square_big", x, s * 3.80, 90, LOFT + 0.12, raw=True)
-put("HayBale_01_square_big", -7.7, 3.50, 90, LOFT + 1.22, raw=True, block=False, s=0.82)
-put("HayBale_01_square_big", 1.1, -3.80, 90, LOFT + 0.12, raw=True)
+        put("HayBale_01_square_big", x, s * 3.80, 90, LOFT + 0.03, raw=True)
+put("HayBale_01_square_big", -7.7, 3.50, 90, LOFT + BIG, raw=True, block=False, s=0.82)
+put("HayBale_01_square_big", 1.1, -3.80, 90, LOFT + 0.03, raw=True)
 for x, z, q in ((-11.4, 3.3, 0), (-5.4, 1.9, 90), (-11.3, -2.9, 180)):
     put("HayPile_01", x, z, q, LOFT, raw=True, s=0.65)
 for x, z in ((0.3, 2.9), (0.3, 4.05), (1.25, 2.9)):
-    put("HayBale_01_square_small", x, z, 0, LOFT, raw=True)
+    put("HayBale_01_square_small", x, z, 0, LOFT - SUNK, raw=True)
 put("Bucket_02", 2.4, -2.4, 0, LOFT)
 
 # ---- pynt: redskap och tillbehör i varje rum
@@ -301,8 +303,9 @@ for s in (-1, 1):
         put("HayPile_01_green" if x in (-5.4, -0.7) else "HayPile_01", x, s * 1.27, 90 + x * 9, HO, s=0.16, raw=True, block=False)
 put("Bucket_02", 1.95, -1.55, 10)
 put("Bucket_01", 2.6, -1.35, 80)
-put("FireExtinguisher_01", -9.29, 0.62, 90, F0 + 0.9, "wall")
-put("LampKerosene_01_blue", -9.29, -0.62, 90, 1.75, "wall", block=False)
+# korridormynningen |z| < 0.84 är öppen: väggens yta mot fähuset är x = -9.24 och finns bara utanför den (dörrarna börjar vid |z| 2.09)
+put("FireExtinguisher_01", -9.24, 1.35, 90, F0 + 0.9, "wall")
+put("LampKerosene_01_blue", -9.11, -1.45, 90, 1.50 + 0.04, block=False)   # skivans ovansida är 0.038 över hyllans underkant
 # mjölkrum: hylla med kärl, pall, klocka, rockhängare, vattenkanna
 put("Shelf_01", -9.37, -1.5, 270, 1.70, "wall")
 put("Stool_02", -10.75, -1.3, 25)
@@ -332,10 +335,10 @@ put("WoodKindling_01", 11.72, 2.75, 90)
 put("FishingRope_01", 11.95, 3.98, 30, F0 + 0.72, block=False)
 # höbalar: staplar på logen och skullen
 for x, z, k, q in ((12.2, -4.1, 1, 3), (12.2, -3.0, 1, -4), (11.3, -4.1, 1, 5)):
-    put("HayBale_01_square_small", x, z, q, F0 + 0.55 * k, raw=True, block=False)
-put("HayBale_01_square_small", 12.2, -3.6, 88, F0 + 1.10, raw=True, block=False)
+    put("HayBale_01_square_small", x, z, q, F0 - SUNK + SMALL * k, raw=True, block=False)
+put("HayBale_01_square_small", 12.2, -3.6, 88, F0 - SUNK + 2 * SMALL, raw=True, block=False)
 for x, z, k, q in ((0.3, 2.9, 1, 4), (0.3, 4.05, 1, -3), (1.25, 2.9, 1, 86), (0.3, 3.45, 2, 5), (-0.65, 4.05, 0, 0)):
-    put("HayBale_01_square_small", x, z, q, LOFT + 0.55 * k, raw=True, block=k == 0)
+    put("HayBale_01_square_small", x, z, q, LOFT - SUNK + SMALL * k, raw=True, block=k == 0)
 put("SO_Hotjuga", -12.7, 1.35, 90, LOFT + 0.15, "wall")
 put("SO_Hotjuga", -12.7, -1.35, 90, LOFT + 0.15, "wall")
 # belysning
@@ -343,6 +346,8 @@ for x, z, q in ((-5.2, 0, 0), (-0.8, 0, 0), (-5.2, 4.2, 0), (-0.8, 4.2, 0), (-5.
     put("LampFluorescent_01", x, z, q, CEIL, raw=True, block=False)
 for x in (4.9, 11.4):
     put("LampIndustrial_02", x, 0, 0, 7.10 - 1.427, raw=True, block=False)
+# hyllan som fotogenlampan i fähuset står på; sist, så att de andra sakerna behåller sina ID
+put("Shelf_01", -9.24, -1.45, 90, 1.50, "wall", block=False)
 put("LightWall_01", -7.2, -5.0, 180, 2.35, "wall", raw=True, block=False)
 put("LightWall_01", 5.45, -5.0, 180, 3.0, "wall", raw=True, block=False)
 put("LightWall_01", 5.45, 5.0, 0, 3.0, "wall", raw=True, block=False)

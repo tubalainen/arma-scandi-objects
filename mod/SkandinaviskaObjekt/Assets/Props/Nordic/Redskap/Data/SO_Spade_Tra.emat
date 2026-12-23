@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.62 0.5 0.36 1
+ Color_1 0.31 0.25 0.18 1
  BCR_1 "{42D93EA9992BB127}Assets/_SharedData/Wood/ST_WoodPlanks_02_BCR.edds"
  NMO_1 "{7A01853B405CE3B9}Assets/_SharedData/Wood/ST_WoodPlanks_02_NMO.edds"
  Metalness_1 0

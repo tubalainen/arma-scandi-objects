@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.75 0.74 0.72 1
+ Color_1 0.375 0.37 0.36 1
  BCR_1 "{029A84113517FD09}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_BCR.edds"
  NMO_1 "{3A423F83EC60AF97}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_NMO.edds"
  UVTransform_1 MatUVTransform "{7704A97A70F64063}" {

@@ -1385,9 +1385,9 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      }
     }
     GenericEntity {
-     ID "E2B097819BB7B2FC"
+     ID "586FF5D00AC93E39"
      components {
-      Hierarchy "{6B1AA87DA9A65F05}" {
+      Hierarchy "{DC051B17B7A7F6E2}" {
       }
      }
     }
@@ -1406,9 +1406,9 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      }
     }
     GenericEntity {
-     ID "26FA4F177E9DD018"
+     ID "D03A45DCA53B913A"
      components {
-      Hierarchy "{C2107B1DC6F7E594}" {
+      Hierarchy "{79F93A2C546EB835}" {
       }
      }
     }
@@ -1420,23 +1420,23 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      }
     }
     GenericEntity {
-     ID "8199E695B180BF74"
+     ID "4E82C574597EBA9E"
      components {
-      Hierarchy "{40B7A8992C817F07}" {
+      Hierarchy "{1021D2F2B87E8E89}" {
       }
      }
     }
     GenericEntity {
-     ID "760E2D2A23A641C7"
+     ID "B3609D056905E025"
      components {
-      Hierarchy "{312D340A34D486AA}" {
+      Hierarchy "{4A0FA3C500F29DBC}" {
       }
      }
     }
     GenericEntity {
-     ID "BB57B820B5B8537C"
+     ID "6835C6DE2F11F4AE"
      components {
-      Hierarchy "{E80E758732828530}" {
+      Hierarchy "{9DDAB83ED660B5D7}" {
       }
      }
     }
@@ -1455,44 +1455,51 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      }
     }
     GenericEntity {
-     ID "9A66F1A2F93933E1"
+     ID "9FF4ED68D8B971FA"
      components {
-      Hierarchy "{58E20569051F629C}" {
+      Hierarchy "{C80721CA180746D3}" {
       }
      }
     }
     GenericEntity {
-     ID "A9DA8E29C8909E77"
+     ID "D01F543A86EB3872"
      components {
-      Hierarchy "{4EA7EBB868E0688A}" {
+      Hierarchy "{2B9357C3505554AD}" {
       }
      }
     }
     GenericEntity {
-     ID "24DEC20EC28D2FE9"
+     ID "78C362ED759957EC"
      components {
-      Hierarchy "{CCCE7EFB4733CD27}" {
+      Hierarchy "{25674B95FA2F2784}" {
       }
      }
     }
     GenericEntity {
-     ID "8C560FE9C5A4FB9C"
+     ID "108164A1095A0DF5"
      components {
-      Hierarchy "{008236EFC38ECBA8}" {
+      Hierarchy "{301F2C22CC8EB56C}" {
       }
      }
     }
     GenericEntity {
-     ID "738BBA8C9DCC2B95"
+     ID "7FDA54DE98413600"
      components {
-      Hierarchy "{28CD17463019B4CE}" {
+      Hierarchy "{63AEAB8F8851C32F}" {
       }
      }
     }
     GenericEntity {
-     ID "4CCFD9C2A1AB5B31"
+     ID "FC42638C579D01E0"
      components {
-      Hierarchy "{EFCDFF32E00302E4}" {
+      Hierarchy "{0D5CA6FA6EB20475}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5C1BA53147A7FB81"
+     components {
+      Hierarchy "{ECBC71392142742D}" {
       }
      }
     }

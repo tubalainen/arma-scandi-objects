@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.75 0.74 0.72 1
+ Color_1 0.375 0.37 0.36 1
  BCR_1 "{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds"
  NMO_1 "{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds"
  UVTransform_1 MatUVTransform "{87FFB55006FA5CAD}" {

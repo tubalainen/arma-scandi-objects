@@ -83,6 +83,7 @@ M|{9A5B6402C5BE54E6}Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhal
 M|{9E523441E4539C22}Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et|SCR_DestructibleBuildingEntity|0|-20.1121 -3.90101 -7.83447|19.3102 19.6354 20.741
 M|{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et|SCR_DestructibleBuildingEntity|1|-7.72424 -3.69273 -12.7681|7.72913 23.9613 14.5225
 M|{562A77BEFF50A5F9}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et|SCR_DestructibleBuildingEntity|1|-26.6984 -6.01824 -7.72485|26.9619 19.7743 9.93652
+M|{F16614F5CD03EEE4}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et|SCR_DestructibleBuildingEntity|1|-26.6984 -6.01824 -7.72485|26.9619 19.7743 9.93652
 M|{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et|SCR_DestructibleBuildingEntity|1|-11.601 -1.001 -10.6011|11.601 6.06822 8.80103
 M|{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et|SCR_DestructibleBuildingEntity|1|-7.901 -0.500999 -7.30103|8.22095 4.731 7.00098
 M|{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et|SCR_DestructibleBuildingEntity|1|-8.021 -0.500999 -4.521|8.021 5.601 4.521

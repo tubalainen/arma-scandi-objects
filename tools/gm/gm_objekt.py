@@ -36,6 +36,7 @@ NAMN = {
  "SO_Fabrik": "Fabrik (factory)",
  "SO_Kyrka_Landsort": "Kyrka (church)",
  "SO_Skola_Tegel": "Skola (school)",
+ "SO_Skola_Tegel_UtanKlotter": "Skola utan klotter (school, no graffiti)",
  "SO_Lanthandel_01": "Livsmedelsbutik CIPCA (grocery store)",
  "SO_Bensinstation_Butik": "Bensinstation, butik (petrol station shop)",
  "SO_Bensinstation_Skarmtak": "Bensinstation, skärmtak (canopy)",

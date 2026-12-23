@@ -393,39 +393,39 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "E86ED54E13DF0612"
-   coords -18.992 0.02 -5.033
+   coords -18.992 -0.01 -5.033
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "E6AEBB1EBEC3C33B"
-   coords -18.092 1.529 -5.033
+   coords -18.092 1.09 -5.033
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "1CDC8FB4F439371A"
-   coords -17.192 0.02 -5.063
+   coords -17.192 -0.01 -5.063
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "1BCA3FD28F73F944"
-   coords -16.292 1.529 -5.063
+   coords -16.292 1.09 -5.063
   }
   GenericEntity : "{24DE47095BD6BE7B}Prefabs/Props/Agriculture/Farm/HayBale_01_square_big.et" {
    ID "7816BFC6BF67EEB5"
-   coords -15.392 0.02 -4.75
+   coords -15.392 -0.01 -4.75
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "5FE680E0136CD2DD"
-   coords -14.014 0.02 -6.245
+   coords -14.014 -0.05 -6.245
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "E5A5C60718B2CB36"
-   coords -14.014 0.709 -6.245
+   coords -14.014 0.31 -6.245
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "077ADCB4168B2CAF"
-   coords -13.064 0.02 -6.245
+   coords -13.064 -0.05 -6.245
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "3905D3A765811120"
-   coords -13.064 0.709 -6.245
+   coords -13.064 0.31 -6.245
   }
   GenericEntity : "{EAD5A53F3695CB5F}Prefabs/Props/Civilian/Scythe_01.et" {
    ID "76D0C6AD4DB0361B"
