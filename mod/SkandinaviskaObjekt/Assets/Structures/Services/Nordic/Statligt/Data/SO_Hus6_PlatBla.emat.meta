@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CF09EE82A8C1F8DA}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_PlatBla.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

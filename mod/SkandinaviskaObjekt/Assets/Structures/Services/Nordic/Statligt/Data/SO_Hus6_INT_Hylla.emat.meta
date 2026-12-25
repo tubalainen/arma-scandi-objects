@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8CC31BE24271A359}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Hylla.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

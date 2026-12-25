@@ -1,0 +1,35 @@
+GenericEntity : "{6361D6D7E52F5B7D}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_FI.et" {
+ ID "CF8E90267A321891"
+ components {
+  SCR_EditableEntityComponent "{05215CD77C56FEF7}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Finland, flagga (flag)"
+    m_Image "{24B23F9DADACA45E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Flagga_FI.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E209869C837726D1}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{609D006707BF4193}" {
+     m_iParentID -1
+     m_Mesh "{DC5552D50D5CF299}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flagga_FI.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

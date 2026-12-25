@@ -1,0 +1,851 @@
+GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
+ ID "CE63E555DD53C555"
+ components {
+  Hierarchy "{011E39F2E778DF98}" {
+  }
+ }
+ {
+  GenericEntity : "{4753ACB4E7C745CF}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_SE.et" {
+   ID "2DB4034ACBF67C5D"
+   components {
+    Hierarchy "{FFB604925C02275B}" {
+    }
+   }
+   coords -3.13 0.16 -3.1
+   angles 0 180 0
+  }
+  GenericEntity : "{4753ACB4E7C745CF}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_SE.et" {
+   ID "58BC5C8F2032E8B6"
+   components {
+    Hierarchy "{62FE45430BF01B77}" {
+    }
+   }
+   coords -1.12 0.16 -3.1
+   angles 0 180 0
+  }
+  GenericEntity : "{4753ACB4E7C745CF}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_SE.et" {
+   ID "A2E89184B00147F7"
+   components {
+    Hierarchy "{B414ABC09C3DE5B3}" {
+    }
+   }
+   coords 0.89 0.16 -3.1
+   angles 0 180 0
+  }
+  GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
+   ID "985054EF9CFEBE90"
+   coords -2.7 0.16 -2.355
+   angles 0 180 0
+  }
+  GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
+   ID "B78133E82F3BC90E"
+   coords -0.3 0.16 -2.355
+   angles 0 180 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "1C898D63A5A1F914"
+   coords -2.401 0.94 -2.97
+  }
+  GenericEntity : "{641D6F151390FD47}Prefabs/Props/Furniture/PhoneTable_01_grey.et" {
+   ID "0A3972FF5DD87B73"
+   coords -1.434 0.941 -2.929
+  }
+  GenericEntity : "{03DE957D8161212B}Prefabs/Props/Civilian/Notebook_01_Open.et" {
+   ID "AC70C981645B0473"
+   coords 0.298 0.941 -3.03
+  }
+  GenericEntity : "{876B096F32584485}Prefabs/Props/Civilian/FileOffice_01_Stack.et" {
+   ID "8CE4ECFBA5A1FC87"
+   coords 1.396 0.941 -2.995
+  }
+  GenericEntity : "{FEEF930B43D0DFB5}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_SE.et" {
+   ID "836D461D12E62379"
+   components {
+    Hierarchy "{151A4FB73CD885FB}" {
+    }
+   }
+   coords -2.7 0.16 -0.06
+   angles 0 180 0
+  }
+  GenericEntity : "{A96BFF27936E912E}Prefabs/Props/Services/Police/PoliceControlPanel_01.et" {
+   ID "7C5AE6C10FA0C895"
+   coords -0.75 0.159 -0.473
+   angles 0 180 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "D3D3123B87CDF35D"
+   coords 1.3 0.16 -0.31
+   angles 0 180 0
+  }
+  GenericEntity : "{50B8BF2AF7B11502}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et" {
+   ID "832AE6FD498285E7"
+   components {
+    Hierarchy "{7533045C16CC9F24}" {
+    }
+   }
+   coords -4.16 0.16 -4.85
+   angles 0 90 0
+  }
+  GenericEntity : "{50B8BF2AF7B11502}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et" {
+   ID "14E4DDB4FA521FCA"
+   components {
+    Hierarchy "{20F238D76CE4B657}" {
+    }
+   }
+   coords 4.16 0.16 -4.85
+   angles 0 270 0
+  }
+  GenericEntity : "{50B550EE1D1E90CE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et" {
+   ID "ECA3288606AEDF91"
+   components {
+    Hierarchy "{7FD3AAEAC5F34D06}" {
+    }
+   }
+   coords 4.14 1.28 -4.85
+   angles 0 270 0
+  }
+  GenericEntity : "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et" {
+   ID "DC1293D7D3C60D12"
+   coords -4.135 1.81 -5.35
+   angles 0 90 0
+  }
+  GenericEntity : "{8D2FCC03E290C0D0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et" {
+   ID "7DDF1188C15BD82D"
+   coords -4.135 1.81 -4.4
+   angles 0 90 0
+  }
+  GenericEntity : "{CC26426052C1D1E6}Prefabs/Props/Furniture/PlantRoom_02.et" {
+   ID "31F1668439D8CF6A"
+   coords 3.729 0.159 -3.274
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "FEBE61F9C7359E81"
+   coords 0.347 2.407 -0.06
+   angles 0 180 0
+  }
+  GenericEntity : "{12C562C24850E162}Prefabs/Props/Garbage/Bins/BinInterior_01_white.et" {
+   ID "F0C81279A6E43BF4"
+   coords 3.848 0.169 -1.602
+  }
+  GenericEntity : "{8FC6672D99FD6DD6}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et" {
+   ID "920F5CD7F2725A90"
+   coords 4.135 1.81 -1.15
+   angles 0 270 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "6319FD8A8802FAF2"
+   coords -2.942 0.626 -6.199
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "3EBE09C9A0F0CC45"
+   coords 2.858 0.626 -6.199
+  }
+  GenericEntity : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+   ID "35197E6009BA9BAC"
+   coords -10.699 0.16 -4.19
+   angles 0 90 0
+  }
+  GenericEntity : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+   ID "96E9D684DFD4A458"
+   coords -5.411 0.16 -6.199
+  }
+  GenericEntity : "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et" {
+   ID "AD5B28AFDDDC631D"
+   coords -9.339 0.16 -0.061
+   angles 0 180 0
+  }
+  GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
+   ID "36CCB04BC76BF24C"
+   coords -9.505 0.16 -3.2
+   angles 0 270 0
+  }
+  GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
+   ID "ABFDEF9819BA4D50"
+   coords -6.4 0.16 -5.005
+   angles 0 180 0
+  }
+  GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
+   ID "B283753D3C9A79D9"
+   coords -8.35 0.16 -1.196
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "8E1591F1E177ADC1"
+   coords -10.29 1.067 -2.998
+   angles 0 90 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "EA6277A5F042DA45"
+   coords -6.202 1.067 -5.789
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "AF65F6CC957C6561"
+   coords -8.198 1.067 -0.461
+   angles 0 180 0
+  }
+  GenericEntity : "{641D6F151390FD47}Prefabs/Props/Furniture/PhoneTable_01_grey.et" {
+   ID "50EE3C05D3AE2F32"
+   coords -10.279 1.068 -3.716
+   angles 0 90 0
+  }
+  GenericEntity : "{876B096F32584485}Prefabs/Props/Civilian/FileOffice_01_Stack.et" {
+   ID "867C4A34AD01595E"
+   coords -5.704 1.068 -5.865
+  }
+  GenericEntity : "{876B096F32584485}Prefabs/Props/Civilian/FileOffice_01_Stack.et" {
+   ID "CED2E9875F147637"
+   coords -8.996 1.068 -0.385
+   angles 0 180 0
+  }
+  GenericEntity : "{9F2AA7588FBE77A6}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_mug.et" {
+   ID "58F11B067F37AFDC"
+   coords -6.661 1.067 -5.551
+   angles 0 40 0
+  }
+  GenericEntity : "{3800AA04761AE0EC}Prefabs/Props/Civilian/Notebook_01_Single_Blue.et" {
+   ID "8D20A1A32DF2ECDE"
+   coords -7.714 1.066 -0.352
+   angles 0 170 0
+  }
+  GenericEntity : "{9F2AA7588FBE77A6}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_mug.et" {
+   ID "155A2878CD4DCAD3"
+   coords -10.187 1.067 -2.505
+   angles 0 200 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "53CDA623320171B2"
+   coords -4.51 0.16 -5.82
+   angles 0 270 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "0F638ACD7F791FE2"
+   coords -4.51 0.16 -5.07
+   angles 0 270 0
+  }
+  GenericEntity : "{AB6438024B705CED}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_SE.et" {
+   ID "5136060CFEAE9D6F"
+   components {
+    Hierarchy "{A5E8DA17A308715A}" {
+    }
+   }
+   coords -4.26 1.21 -3.75
+   angles 0 270 0
+  }
+  GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+   ID "12B96D31DEDF375E"
+   coords -10.304 0.159 -5.817
+  }
+  GenericEntity : "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et" {
+   ID "F3C51AE711B31598"
+   coords -7.702 0.169 -5.802
+  }
+  GenericEntity : "{4DBA189750F6F017}Prefabs/Props/Civilian/Typewriter_01/Typewriter_01_grey.et" {
+   ID "7EBA29EF1A70D390"
+   coords -7.051 1.065 -5.848
+  }
+  GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
+   ID "CCDBD143AEFE31EA"
+   coords -6.654 1.067 -6.005
+   angles 0 15 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "A15623734671B235"
+   coords -9.241 0.626 -6.199
+  }
+  GenericEntity : "{50B550EE1D1E90CE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et" {
+   ID "5D427C50992C4413"
+   components {
+    Hierarchy "{4213D320BB63383D}" {
+    }
+   }
+   coords -8.35 1.38 -0.06
+   angles 0 180 0
+  }
+  GenericEntity : "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et" {
+   ID "DE1D9CAED2AADB26"
+   coords -10.695 1.81 -1.75
+   angles 0 90 0
+  }
+  GenericEntity : "{D5DCF3520C2A8C41}Prefabs/Props/Furniture/Flipchart_01/Flipchart_01.et" {
+   ID "87ACE8C43300E540"
+   coords -10.149 0.161 -0.681
+   angles 0 135 0
+  }
+  GenericEntity : "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et" {
+   ID "4D7566DD7CDE90EF"
+   coords -4.26 0.16 -1.6
+   angles 0 270 0
+  }
+  GenericEntity : "{876B096F32584485}Prefabs/Props/Civilian/FileOffice_01_Stack.et" {
+   ID "00FB8FD80A4E586E"
+   coords -4.635 1.161 -2.904
+   angles 0 270 0
+  }
+  GenericEntity : "{876B096F32584485}Prefabs/Props/Civilian/FileOffice_01_Stack.et" {
+   ID "A43D23BC19473ADC"
+   coords -4.635 1.161 -2.604
+   angles 0 270 0
+  }
+  GenericEntity : "{876B096F32584485}Prefabs/Props/Civilian/FileOffice_01_Stack.et" {
+   ID "D9A1E2C771766982"
+   coords -4.635 1.161 -2.254
+   angles 0 270 0
+  }
+  GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
+   ID "0146C13414B153BD"
+   coords -4.655 1.16 -1.845
+  }
+  GenericEntity : "{829ACAF1F0E58614}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Forhorsbord.et" {
+   ID "620E43A98B269698"
+   components {
+    Hierarchy "{E2789CBF6CAECA35}" {
+    }
+   }
+   coords 5.9 0.16 -3.9
+  }
+  GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
+   ID "FF56A5B69C45E819"
+   coords 5.901 0.16 -4.784
+   angles 0 180 0
+  }
+  GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
+   ID "469F08D3B7A1F127"
+   coords 5.9 0.16 -3.016
+  }
+  GenericEntity : "{7AB0AFBE367A9FB7}Prefabs/Props/Furniture/Chair_01/Chair_01_red.et" {
+   ID "3D35B55B688887ED"
+   coords 7.066 0.16 -5.7
+   angles 0 270 0
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "AE68A787BA81AAF9"
+   coords 7.54 2.257 -3.897
+   angles 0 270 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "633F1AC433207A9E"
+   coords 7.29 0.16 -0.52
+   angles 0 270 0
+  }
+  GenericEntity : "{8D2FCC03E290C0D0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et" {
+   ID "1FE377C4BFC6C05C"
+   coords 4.265 1.81 -2.6
+   angles 0 90 0
+  }
+  GenericEntity : "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et" {
+   ID "41F8AAC2E29F7219"
+   coords 4.552 0.159 -5.865
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "9CF32097D988999F"
+   coords 5.859 0.626 -6.199
+  }
+  GenericEntity : "{D07D4C0D4EF9B702}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vapenskap.et" {
+   ID "250F0F903D46063F"
+   components {
+    Hierarchy "{EC414E8F7A0AE941}" {
+    }
+   }
+   coords 10.7 0.16 -5.6
+   angles 0 270 0
+  }
+  GenericEntity : "{D07D4C0D4EF9B702}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vapenskap.et" {
+   ID "4567ABCFEA333F3E"
+   components {
+    Hierarchy "{8DC0BC969609D108}" {
+    }
+   }
+   coords 10.7 0.16 -4.65
+   angles 0 270 0
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "C0DD9A4BC3420CEB"
+   components {
+    Hierarchy "{8C2A29008E8C4A9D}" {
+    }
+   }
+   coords 7.66 0.16 -5.7
+   angles 0 90 0
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "CDA851873431F698"
+   components {
+    Hierarchy "{CFAE479AA65870C9}" {
+    }
+   }
+   coords 7.66 0.16 -4.8
+   angles 0 90 0
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "EBFA8F63CCCEDA3D"
+   components {
+    Hierarchy "{FCEF0356C87B8F9B}" {
+    }
+   }
+   coords 7.66 0.16 -3.9
+   angles 0 90 0
+  }
+  GenericEntity : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+   ID "1C2C0866B10BE426"
+   components {
+    Hierarchy "{3CEEDDCFC5908663}" {
+    }
+   }
+   coords 10.4 0.16 -2.2
+  }
+  GenericEntity : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+   ID "03F4DACB0F0C4667"
+   components {
+    Hierarchy "{1B367E07A4AA12CD}" {
+    }
+   }
+   coords 10.4 0.23 -2.2
+   angles 0 20 0
+  }
+  GenericEntity : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+   ID "CC181E2D9B706E65"
+   components {
+    Hierarchy "{4BE5953ABEE66E3E}" {
+    }
+   }
+   coords 10.4 0.16 -1.75
+   angles 0 10 0
+  }
+  GenericEntity : "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et" {
+   ID "8E6E0AE16B4D0C35"
+   coords 7.734 1.4 -2.6
+   angles 0 90 0
+  }
+  GenericEntity : "{AE4BFFE75F7DA86F}Prefabs/Props/Furniture/CoatRack_04.et" {
+   ID "F376B643C73D624F"
+   coords 8.018 0.16 -0.42
+  }
+  GenericEntity : "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et" {
+   ID "FADD38FEBEC2C3EA"
+   coords 7.665 1.81 -1.8
+   angles 0 90 0
+  }
+  GenericEntity : "{2BEA74B1FA12B7C4}Prefabs/Props/Crates/CardboardBox/CardboardBox_02.et" {
+   ID "35E6C82BB5F29833"
+   coords 10.451 0.16 -3.452
+  }
+  GenericEntity : "{9F1629903F5F26B6}Prefabs/Props/Crates/CardboardBox/CardboardBox_07.et" {
+   ID "7557090AD3C4757E"
+   coords 10.45 0.593 -3.451
+   angles 0 6 0
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "E7D42AD501266DEE"
+   components {
+    Hierarchy "{6B318AE97139A8EE}" {
+    }
+   }
+   coords -10.2 0.16 2.06
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "DDC51AEF20BCD323"
+   components {
+    Hierarchy "{2EB6B9F5B131409C}" {
+    }
+   }
+   coords -9.28 0.16 2.06
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "C2F672DE1DFEB5FA"
+   components {
+    Hierarchy "{7135135C98B05191}" {
+    }
+   }
+   coords -8.36 0.16 2.06
+  }
+  GenericEntity : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+   ID "762FB8C1576E2A64"
+   components {
+    Hierarchy "{F5CB28D058A48D82}" {
+    }
+   }
+   coords -7.44 0.16 2.06
+  }
+  GenericEntity : "{50B8BF2AF7B11502}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et" {
+   ID "718454284DB089F8"
+   components {
+    Hierarchy "{BD8995C0742DC10B}" {
+    }
+   }
+   coords -8.4 0.16 3.93
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "0661AD216150E0C9"
+   coords -4.57 0.16 5.7
+   angles 0 270 0
+  }
+  GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   ID "2B39D7369A9413F3"
+   coords -4.57 0.16 4.9
+   angles 0 270 0
+  }
+  GenericEntity : "{C3C7A8E9B6324130}Prefabs/Props/Furniture/Safe_01.et" {
+   ID "FA2578F036647B54"
+   coords -7.6 0.16 5.9
+   angles 0 180 0
+  }
+  GenericEntity : "{1284F9C5D25E263E}Prefabs/Props/Crates/CardboardBox/CardboardBox_01.et" {
+   ID "A11901CB53E9B403"
+   coords -10.301 0.16 5.799
+  }
+  GenericEntity : "{16DE51898F7E3EF3}Prefabs/Props/Crates/CardboardBox/CardboardBox_05.et" {
+   ID "11DB7EE290229F33"
+   coords -10.298 0.585 5.801
+   angles 0 5 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "DF318D3B440278ED"
+   coords -8.959 0.626 6.199
+   angles 0 180 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "E6484B35F283AFD1"
+   coords -6.159 0.626 6.199
+   angles 0 180 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "57CEBF755CF41CF0"
+   coords -10.699 0.626 4.242
+   angles 0 90 0
+  }
+  GenericEntity : "{AE4BFFE75F7DA86F}Prefabs/Props/Furniture/CoatRack_04.et" {
+   ID "345A5B86F95EB2A6"
+   coords -4.662 0.16 4.12
+  }
+  GenericEntity : "{8FC6672D99FD6DD6}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et" {
+   ID "2D9AD120B0FFAE42"
+   coords -10.695 1.81 2.95
+   angles 0 90 0
+  }
+  GenericEntity : "{E1D3E7F0A1833454}Prefabs/Props/Furniture/Kitchen_02.et" {
+   ID "1BE3E770111905A8"
+   coords 2.279 0.161 6.059
+   angles 0 270 0
+  }
+  GenericEntity : "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et" {
+   ID "5D65C997A5BDFF41"
+   coords 2.263 0.168 3.694
+   angles 0 180 0
+  }
+  GenericEntity : "{9FE49438E0414334}Prefabs/Props/Furniture/Sofa_01.et" {
+   ID "E5A25C9FDA432A2D"
+   coords -3.674 0.16 4.523
+   angles 0 90 0
+  }
+  GenericEntity : "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et" {
+   ID "1CD952251725A871"
+   coords -0.4 0.16 5.15
+  }
+  GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+   ID "634E69805CEF0C0C"
+   coords -0.413 0.159 4.365
+  }
+  GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
+   ID "C6EB7319198E38E7"
+   coords -0.387 0.159 5.915
+   angles 0 180 0
+  }
+  GenericEntity : "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et" {
+   ID "FC2A067221512296"
+   coords 0.103 0.16 2.398
+  }
+  GenericEntity : "{8FC6672D99FD6DD6}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et" {
+   ID "4E671FAB30952BD4"
+   coords -4.195 1.81 2.65
+   angles 0 90 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "29414A0E3E21D2F6"
+   coords -2.858 0.626 6.199
+   angles 0 180 0
+  }
+  GenericEntity : "{628F12C872C483B6}Prefabs/Props/Decorations/Rekvisita/SO_Matta_RodGra.et" {
+   ID "38AE125EB2327E10"
+   components {
+    Hierarchy "{93A2321B2EAB669E}" {
+    }
+   }
+   coords -1.346 0.16 4.01
+   angles 0 90 0
+  }
+  GenericEntity : "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et" {
+   ID "A142844AE91CDE2C"
+   coords -1.719 0.161 5.821
+  }
+  GenericEntity : "{2F2BBFDA3A2C73D4}Prefabs/Props/Civilian/RadioSmall_01_black.et" {
+   ID "C8138FE4065C92A1"
+   coords -1.754 0.86 5.906
+   angles 0 175 0
+  }
+  GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
+   ID "25494D6EDD64BED6"
+   coords -1.505 0.861 5.625
+  }
+  GenericEntity : "{50B550EE1D1E90CE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et" {
+   ID "BD9EF5E8D0EAC84F"
+   components {
+    Hierarchy "{9D17F7216EB8474D}" {
+    }
+   }
+   coords -3.15 1.23 2.06
+  }
+  GenericEntity : "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et" {
+   ID "CC76C31A5FCE74C6"
+   coords 1.2 1.81 2.065
+  }
+  GenericEntity : "{F49E9F098C6069AD}Prefabs/Props/Furniture/Toilet_01.et" {
+   ID "6075655D5F3A0500"
+   coords 4.415 0.161 6.165
+   angles 0 180 0
+  }
+  GenericEntity : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
+   ID "2D4E733EC0A4B582"
+   coords 2.474 0.16 4.75
+   angles 0 90 0
+  }
+  GenericEntity : "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et" {
+   ID "EC53604D08E61233"
+   coords 2.402 1.589 4.75
+   angles 0 90 0
+  }
+  GenericEntity : "{12C562C24850E162}Prefabs/Props/Garbage/Bins/BinInterior_01_white.et" {
+   ID "C9E9DD91BB9BEF35"
+   coords 2.698 0.169 5.898
+  }
+  GenericEntity : "{EEF9F05E75D55AFC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Brits.et" {
+   ID "0A90EC26CE2F1B0F"
+   components {
+    Hierarchy "{16E4A370CE82814A}" {
+    }
+   }
+   coords 5 0.16 5.15
+   angles 0 90 0
+  }
+  GenericEntity : "{9BE19FFD1B76F3CA}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Celltoalett.et" {
+   ID "6483D7976EED689E"
+   components {
+    Hierarchy "{468EDBE9801C7563}" {
+    }
+   }
+   coords 7.78 0.16 5.6
+   angles 0 270 0
+  }
+  GenericEntity : "{EEF9F05E75D55AFC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Brits.et" {
+   ID "31F97E186BCC7010"
+   components {
+    Hierarchy "{7FBD1F1E74978394}" {
+    }
+   }
+   coords 10.7 0.16 5.15
+   angles 0 270 0
+  }
+  GenericEntity : "{9BE19FFD1B76F3CA}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Celltoalett.et" {
+   ID "A769C01202BAEFEC"
+   components {
+    Hierarchy "{DED79A83678EA4F8}" {
+    }
+   }
+   coords 7.9 0.16 5.6
+   angles 0 90 0
+  }
+  GenericEntity : "{99A84863A0C7E819}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_SE.et" {
+   ID "2E08FBF1E252A81F"
+   components {
+    Hierarchy "{7B58729393C85CD8}" {
+    }
+   }
+   coords 10.7 0.16 1
+   angles 0 270 0
+  }
+  GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
+   ID "3BAE12A15239401E"
+   coords -3.248 0.16 1.786
+   angles 0 180 0
+  }
+  GenericEntity : "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et" {
+   ID "F1F1D8A46CA22DE3"
+   coords -2.61 1.21 0.079
+  }
+  GenericEntity : "{8D2FCC03E290C0D0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et" {
+   ID "B3EE560025ED321C"
+   coords 0.6 1.81 0.065
+  }
+  GenericEntity : "{8FC6672D99FD6DD6}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et" {
+   ID "89B00541F225517F"
+   coords -3.4 1.81 1.935
+   angles 0 180 0
+  }
+  GenericEntity : "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et" {
+   ID "4673D325BB01A343"
+   coords 1 1.81 1.935
+   angles 0 180 0
+  }
+  GenericEntity : "{50B550EE1D1E90CE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et" {
+   ID "CD6ACA69DAB12D6F"
+   components {
+    Hierarchy "{E474E5AF74F2134B}" {
+    }
+   }
+   coords -8.4 1.23 0.06
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "9101EB0DE8B7A798"
+   coords -8.8 2.958 -4.4
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "13FE5E9312B69CAD"
+   coords -8.8 2.958 -1.7
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "AC123F5A4439F804"
+   coords -6.2 2.958 -4.4
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "CDF2A2D391518753"
+   coords -6.2 2.958 -1.7
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "DFF164AFD710117A"
+   coords -2 2.958 -4.6
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "B283EFE75E6E92AA"
+   coords 2 2.958 -4.6
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "BCCAEC71C6E873C3"
+   coords -2 2.958 -1.6
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "64E9CBAE19781FC3"
+   coords 2 2.958 -1.6
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "8366AAA310FDA56A"
+   coords 5.9 2.958 -3.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "CC3A96FDF3714120"
+   coords 9.2 2.958 -3.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "7DF4B8DC99D30C30"
+   coords -8.6 2.958 4.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "148EE8D8C9396B38"
+   coords -6 2.958 4.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "678BF289C0FE58A4"
+   coords -2.6 2.958 4.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "988A45CC6D33CEC2"
+   coords 0.6 2.958 4.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "59FECE7DB50E1DA5"
+   coords 6.4 2.958 4
+   angles 0 90 0
+  }
+  GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+   ID "C580BD3DAC53B3A9"
+   coords 9.3 2.958 4
+   angles 0 90 0
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "CDD279585A70DA52"
+   coords -8.5 2.962 1
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "FD9807EB3B46E8B8"
+   coords -4.2 2.962 1
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "46B0E87B60784195"
+   coords 0 2.962 1
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "B316574A4FF68D51"
+   coords 4.4 2.962 1
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "E096215E49473C53"
+   coords 8.4 2.962 1
+  }
+  GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   ID "BBA4EF3596A8D411"
+   coords 3.6 2.962 4.4
+   angles 0 90 0
+  }
+  GenericEntity : "{F2654B92B74E6AE2}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et" {
+   ID "302C419C028DFA2F"
+   components {
+    Hierarchy "{06121CCBB7D3581F}" {
+    }
+   }
+   coords 4.9 0 -9.6
+  }
+  GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et" {
+   ID "51E8C998BD4B7548"
+   components {
+    Hierarchy "{D7FBDAB0DFFEF43D}" {
+    }
+   }
+   coords -5.9 0 -9.6
+  }
+  GenericEntity : "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et" {
+   ID "1D339EE350BCB470"
+   coords 5.002 0.002 -7.193
+   angles 0 180 0
+  }
+  GenericEntity : "{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et" {
+   ID "A14328BD064B2485"
+   coords 2.288 0.16 -6.98
+   angles 0 180 0
+  }
+  GenericEntity : "{A7D8FD67D0B2CE90}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_SE.et" {
+   ID "71BEC6976C6D73FF"
+   components {
+    Hierarchy "{54E1D60898B938D1}" {
+    }
+   }
+   coords 9.2 0 -8.6
+  }
+  GenericEntity : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+   ID "BE4696C9A4D74C70"
+   components {
+    Hierarchy "{366A13427172F9E2}" {
+    }
+   }
+   coords 7.7 0 -8.6
+  }
+  GenericEntity : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+   ID "0156B64D5E34C453"
+   components {
+    Hierarchy "{B3C73AB48C10CDA3}" {
+    }
+   }
+   coords 10.7 0 -8.6
+  }
+ }
+}

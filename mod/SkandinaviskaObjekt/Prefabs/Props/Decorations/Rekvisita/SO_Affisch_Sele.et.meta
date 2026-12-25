@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A4FEA65A10FE9934}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Sele.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

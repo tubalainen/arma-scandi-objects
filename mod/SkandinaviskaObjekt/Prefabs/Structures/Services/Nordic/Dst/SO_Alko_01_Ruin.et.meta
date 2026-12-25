@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8B9AF4765EC698AD}Prefabs/Structures/Services/Nordic/Dst/SO_Alko_01_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

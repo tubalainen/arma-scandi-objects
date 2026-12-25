@@ -1,0 +1,35 @@
+GenericEntity : "{8D2FCC03E290C0D0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{93F3E49EEF355915}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polisen, tipsa oss (tip line, Swedish)"
+    m_Image "{C4DFED7BA2C1E713}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Affisch_Tips.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{83AF5DD76ADD28FD}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{5C18E71345E2CADE}" {
+     m_iParentID -1
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

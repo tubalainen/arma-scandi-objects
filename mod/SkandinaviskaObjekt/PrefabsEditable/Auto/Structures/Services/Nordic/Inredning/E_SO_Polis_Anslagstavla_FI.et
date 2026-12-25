@@ -1,0 +1,35 @@
+GenericEntity : "{77762221045889EC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_FI.et" {
+ ID "DC5307817FECF9C7"
+ components {
+  SCR_EditableEntityComponent "{B84874C4EFC83E4D}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Finland, anslagstavla (notice board)"
+    m_Image "{E4C6452B6B71EF2D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Anslagstavla_FI.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{194504DC3B21F9F5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0F041894FC61F884}" {
+     m_iParentID -1
+     m_Mesh "{71231181CB672935}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Anslagstavla_FI.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{0F2D1F6F6091D493}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Ronddisk.et" {
+ ID "8B8BA83AB3A82522"
+ components {
+  SCR_EditableEntityComponent "{1D4708B53873F65F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, runt vinbord (round wine table)"
+    m_Image "{8C2905693880A0E7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Ronddisk.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{AEE17556CCD816C3}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{67C623335C3982C9}" {
+     m_iParentID -1
+     m_Mesh "{79FBDED955EED652}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Ronddisk.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

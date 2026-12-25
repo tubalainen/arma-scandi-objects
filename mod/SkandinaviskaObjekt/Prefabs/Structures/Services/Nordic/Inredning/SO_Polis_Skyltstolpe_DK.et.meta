@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DF6FB35D9FC60C62}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_DK.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

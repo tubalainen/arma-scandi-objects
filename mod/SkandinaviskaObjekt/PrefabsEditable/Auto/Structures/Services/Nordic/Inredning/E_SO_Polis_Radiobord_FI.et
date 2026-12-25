@@ -1,0 +1,35 @@
+GenericEntity : "{C87E42630C7B2A7D}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_FI.et" {
+ ID "2FCBF7DF68C57661"
+ components {
+  SCR_EditableEntityComponent "{F3A60CA1E74585E1}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Finland, radiobord (radio desk)"
+    m_Image "{2F55F3A38B020608}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Radiobord_FI.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B15A4A591238E907}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A4611B05F5F726E1}" {
+     m_iParentID -1
+     m_Mesh "{2131BA392D5A5F58}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Radiobord_FI.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

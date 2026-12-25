@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.1597 0.1668 0.1828 1
+ BCR_1 "{76269C3DE41F8F15}Assets/_SharedData/Roof/ST_Roof_Slate_01_BCR.edds"
+ NMO_1 "{4EFE27AF3D68DD8B}Assets/_SharedData/Roof/ST_Roof_Slate_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{1A8F38446156DAF3}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9BFA0D7929F96DED}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Bubbel.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

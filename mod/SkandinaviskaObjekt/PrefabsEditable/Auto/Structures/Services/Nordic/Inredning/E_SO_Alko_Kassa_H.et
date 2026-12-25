@@ -1,0 +1,35 @@
+GenericEntity : "{1F789EE31F86DD2E}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_H.et" {
+ ID "74D78849CFFE2C29"
+ components {
+  SCR_EditableEntityComponent "{2641BB5B4DEDBC78}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, kassadisk, höger (checkout, right)"
+    m_Image "{CA91F211765E30D6}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Kassa_H.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0164E26D1E478900}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8019779F80C10854}" {
+     m_iParentID -1
+     m_Mesh "{4E75EF5A6DA0A555}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Kassa_H.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

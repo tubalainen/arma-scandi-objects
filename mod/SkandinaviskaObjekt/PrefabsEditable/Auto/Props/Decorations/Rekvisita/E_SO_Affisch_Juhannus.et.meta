@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{67F5A5E5CC37678B}PrefabsEditable/Auto/Props/Decorations/Rekvisita/E_SO_Affisch_Juhannus.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

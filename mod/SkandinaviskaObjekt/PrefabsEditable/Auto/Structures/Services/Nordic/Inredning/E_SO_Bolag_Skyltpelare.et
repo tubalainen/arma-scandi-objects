@@ -1,0 +1,35 @@
+GenericEntity : "{6E218E01447CE977}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Skyltpelare.et" {
+ ID "CEA0504422DA4EFB"
+ components {
+  SCR_EditableEntityComponent "{7DCC0F90690F39E8}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, skyltpelare (sign pylon)"
+    m_Image "{DE7FFC178FCB90B7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Skyltpelare.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0231DE092320A9F7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D20D30E4DA030E91}" {
+     m_iParentID -1
+     m_Mesh "{F883557FB4BF0DB2}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Skyltpelare.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

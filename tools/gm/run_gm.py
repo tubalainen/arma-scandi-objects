@@ -1,4 +1,4 @@
-r"""Game Master-fliken "Svenska objekt": hela kedjan i en Workbench-slot (köns namn nordic-gmmeny).
+r"""Game Master-fliken "Scandi objects": hela kedjan i en Workbench-slot (köns namn nordic-gmmeny).
 
 Allt görs på en privat kopia (.tmp\gmmeny\mod\SkandinaviskaObjekt, byggd ur den publika versionen).
 Ordinarie mod\ rörs först av "installera", som kräver att speltestet är godkänt.
@@ -203,6 +203,8 @@ def varldar():
     ihus = iprop = isak = 0
     bara = set(os.environ.get("GM_BARA", "").split(",")) - {""}                # annars bara de som saknar bild
     bara = bara or {o["namn"] for o in objekt() if not (KOPIA / BILD / f"{o['namn']}.edds").exists()}
+    omtag = TMP / "ta_om.txt"                                                  # bilder som ska tas om: ett prefabnamn per rad
+    bara |= set(omtag.read_text(encoding="utf-8").split()) if omtag.exists() else set()
     for o in objekt():
         if o["typ"] == "sak" and o["namn"] not in bara:     # raden får inte bli längre än flygfältet
             continue

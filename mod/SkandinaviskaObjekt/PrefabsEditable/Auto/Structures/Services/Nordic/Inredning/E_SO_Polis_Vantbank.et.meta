@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0D52BBD7D582D481}PrefabsEditable/Auto/Structures/Services/Nordic/Inredning/E_SO_Polis_Vantbank.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

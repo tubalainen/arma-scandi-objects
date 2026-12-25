@@ -1,0 +1,35 @@
+GenericEntity : "{2C7F81B663E47F74}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Alkoholfritt.et" {
+ ID "21A70178E32A94CB"
+ components {
+  SCR_EditableEntityComponent "{F86E7C2F8CAC9F6B}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, vägghylla, alkoholfritt (wall shelf, alcohol-free)"
+    m_Image "{476BABD6167B6C05}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Vagghylla_Alkoholfritt.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{4061553AC22F191C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F3F3A9CCAB2EAEE8}" {
+     m_iParentID -1
+     m_Mesh "{1D20FD12668D5B5B}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Vagghylla_Alkoholfritt.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

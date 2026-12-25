@@ -1,0 +1,35 @@
+GenericEntity : "{7B7120603001F250}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_DK.et" {
+ ID "BAFA13E349B1DBC6"
+ components {
+  SCR_EditableEntityComponent "{769E31698BA1E000}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Danmark, anslagstavla (notice board)"
+    m_Image "{834FEB209A67B9DD}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Anslagstavla_DK.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5897EB538B53AB12}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{11844010D22B68F4}" {
+     m_iParentID -1
+     m_Mesh "{AAE301F1EA2DEA82}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Anslagstavla_DK.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

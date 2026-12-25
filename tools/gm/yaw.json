@@ -1,1 +1,6 @@
-{"SO_Butik_Kassa_H": 90, "SO_Butik_Kassa_V": 270}
+{
+ "SO_Butik_Kassa_H": 90,
+ "SO_Butik_Kassa_V": 270,
+ "SO_Bolag_Flak": 0,
+ "SO_Alko_Flak": 0
+}

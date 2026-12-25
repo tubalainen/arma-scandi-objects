@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9AB51F68F2F65F80}PrefabsEditable/Auto/Props/Decorations/Rekvisita/E_SO_Affisch_Langning.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

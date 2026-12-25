@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{23657381D2A76A3C}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Vagg.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

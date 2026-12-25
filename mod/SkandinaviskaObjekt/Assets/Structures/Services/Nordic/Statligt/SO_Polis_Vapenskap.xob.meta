@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{B632FD2EA2BFE162}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Vapenskap.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F92671B8E33B915A}" {
+     SourceMaterial "SO_Hus6_INT_Skap"
+     AssignedMaterial "{45EE29E1B026D220}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Skap.emat"
+    }
+    MaterialAssignClass "{90B52BF1CB55595C}" {
+     SourceMaterial "SO_Hus6_INT_Mork"
+     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
+    }
+    MaterialAssignClass "{3E53E9B82C1B7D95}" {
+     SourceMaterial "SO_Hus6_INT_Tra"
+     AssignedMaterial "{C12CB984FC9D9F2B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Tra.emat"
+    }
+    MaterialAssignClass "{554DF6F024D48A26}" {
+     SourceMaterial "SO_Hus6_INT_Stal"
+     AssignedMaterial "{F306EC3953F66171}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Stal.emat"
+    }
+    MaterialAssignClass "{85820A76B598D8B8}" {
+     SourceMaterial "SO_Hus6_INT_Massing"
+     AssignedMaterial "{517F653F96550454}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Massing.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Vapenskap {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Vapenskap {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

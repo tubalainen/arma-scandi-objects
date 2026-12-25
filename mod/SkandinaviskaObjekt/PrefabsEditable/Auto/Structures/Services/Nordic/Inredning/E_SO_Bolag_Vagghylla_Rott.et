@@ -1,0 +1,35 @@
+GenericEntity : "{DE8DFCF998065198}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Rott.et" {
+ ID "6CCF807E84B88215"
+ components {
+  SCR_EditableEntityComponent "{DDE876CC692F111E}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, vägghylla, rött vin (wall shelf, red wine)"
+    m_Image "{32320CBCDD8D0ADE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Vagghylla_Rott.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{DB41C87CF8AED49E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{ADADC93652AB1F4F}" {
+     m_iParentID -1
+     m_Mesh "{F27CAED87BE9A32D}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Vagghylla_Rott.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

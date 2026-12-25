@@ -1,0 +1,35 @@
+GenericEntity : "{D07D4C0D4EF9B702}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vapenskap.et" {
+ ID "D98E6CAB95CB43BF"
+ components {
+  SCR_EditableEntityComponent "{3E0A3D0D17CDB372}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis, vapenskåp (gun locker)"
+    m_Image "{E36E06089B7690E7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Vapenskap.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B223352CD12341AA}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{B2D25201B6D28BB9}" {
+     m_iParentID -1
+     m_Mesh "{B632FD2EA2BFE162}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Vapenskap.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

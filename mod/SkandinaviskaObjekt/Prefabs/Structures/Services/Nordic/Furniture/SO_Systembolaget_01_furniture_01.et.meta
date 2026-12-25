@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A032084A39607259}Prefabs/Structures/Services/Nordic/Furniture/SO_Systembolaget_01_furniture_01.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{DB4E0265097EDB31}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Radiobord_NO.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{2EFA89EB0805D763}" {
+     SourceMaterial "SO_Hus6_INT_Tra"
+     AssignedMaterial "{C12CB984FC9D9F2B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Tra.emat"
+    }
+    MaterialAssignClass "{E6FA5C33E44A4358}" {
+     SourceMaterial "SO_Hus6_INT_Mork"
+     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
+    }
+    MaterialAssignClass "{2D8E70F1B13953FC}" {
+     SourceMaterial "SO_Hus6_INT_Stal"
+     AssignedMaterial "{F306EC3953F66171}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Stal.emat"
+    }
+    MaterialAssignClass "{09E538D7BDECFE1A}" {
+     SourceMaterial "SO_Hus6_INT_Skap"
+     AssignedMaterial "{45EE29E1B026D220}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Skap.emat"
+    }
+    MaterialAssignClass "{5F6278D3BA90ABB2}" {
+     SourceMaterial "SO_Skylt_PolisNO"
+     AssignedMaterial "{ECA9C7722971035A}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisNO.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Radiobord_NO {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Radiobord_NO {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

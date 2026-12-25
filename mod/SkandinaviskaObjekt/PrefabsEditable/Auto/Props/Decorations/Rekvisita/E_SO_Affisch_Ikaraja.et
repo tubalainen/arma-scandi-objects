@@ -1,0 +1,35 @@
+GenericEntity : "{AC4AE5CC03655363}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Ikaraja.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{FEABF723EAB4C8E4}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, köp inte ut (no sale to minors)"
+    m_Image "{9B2B535D3F7A078E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Affisch_Ikaraja.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E2F10B9C77E827AE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3C7C3BE867666345}" {
+     m_iParentID -1
+     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

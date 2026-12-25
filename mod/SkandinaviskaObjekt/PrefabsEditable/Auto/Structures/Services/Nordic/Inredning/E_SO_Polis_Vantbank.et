@@ -1,0 +1,35 @@
+GenericEntity : "{50B8BF2AF7B11502}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et" {
+ ID "FC57F173004C001E"
+ components {
+  SCR_EditableEntityComponent "{4D1D34F377C064E7}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis, väntbänk (waiting bench)"
+    m_Image "{706E574EA98C2A63}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Vantbank.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{56B97DA91E6E3319}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{84C123A9B30E3266}" {
+     m_iParentID -1
+     m_Mesh "{49E51BB3234FB5E3}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Vantbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{B784BB33D859C509}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Skyltpelare.et" {
+ ID "49C3AB8D92D9AEDC"
+ components {
+  SCR_EditableEntityComponent "{A3CFE37A1D6640FA}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, skyltpelare (sign pylon)"
+    m_Image "{9693E4C4B5F928FB}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Skyltpelare.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{CDFFA8A38054B683}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{FF8E9F728B891118}" {
+     m_iParentID -1
+     m_Mesh "{5327DB7F9556CD1C}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Skyltpelare.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

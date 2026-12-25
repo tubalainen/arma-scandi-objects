@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.408 0.408 0.3865 1
+ BCR_1 "{5A0C8E11B7A37001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Vagg_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{1A472385BFC12D89}" {
+  TilingU 0.5
+  TilingV 0.5
+ }
+ Metalness_1 0
+}

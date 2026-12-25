@@ -1,0 +1,53 @@
+MetaFileClass {
+ Name "{9D9A1C59C22740FB}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flagga_DK.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E3199F42BC608011}" {
+     SourceMaterial "SO_Hus6_Betong"
+     AssignedMaterial "{693AC421FD11CADD}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Betong.emat"
+    }
+    MaterialAssignClass "{BE5951DF9BA551FA}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{996D9A27CCA24001}" {
+     SourceMaterial "SO_Hus6_INT_Massing"
+     AssignedMaterial "{517F653F96550454}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Massing.emat"
+    }
+    MaterialAssignClass "{5D9BE74D7EA5854D}" {
+     SourceMaterial "SO_Skylt_PolisDK"
+     AssignedMaterial "{44845E6B14CD0465}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisDK.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Flagga_DK {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Flagga_DK {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

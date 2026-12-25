@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "760C9AE3FACE83C2"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{4FE13F88A70A6868}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Flak.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

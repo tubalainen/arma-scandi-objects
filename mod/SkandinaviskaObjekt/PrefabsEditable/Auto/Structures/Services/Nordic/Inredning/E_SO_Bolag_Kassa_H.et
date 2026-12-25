@@ -1,0 +1,35 @@
+GenericEntity : "{53A6378289DC7253}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_H.et" {
+ ID "5D8A609CE57E3204"
+ components {
+  SCR_EditableEntityComponent "{6D3158C5F0523E65}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, kassadisk, höger (checkout, right)"
+    m_Image "{F7D816471A21B55B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Kassa_H.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{29F52E4C3EF483AA}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3D9E0C3B1992EA67}" {
+     m_iParentID -1
+     m_Mesh "{00743CD971F9D24E}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Kassa_H.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

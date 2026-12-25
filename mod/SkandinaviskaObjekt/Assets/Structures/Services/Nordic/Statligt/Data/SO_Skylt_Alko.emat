@@ -1,0 +1,4 @@
+MatPBRBasic {
+ Color 0.326 0.326 0.326 1
+ BCRMap "{5C8CEBFE3BFED7E3}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Alko_BCR.edds"
+}

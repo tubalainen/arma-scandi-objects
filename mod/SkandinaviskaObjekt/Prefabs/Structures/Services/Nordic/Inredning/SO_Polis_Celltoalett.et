@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "C582C12769D0370E"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{87208C5C69CB6A28}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Celltoalett.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

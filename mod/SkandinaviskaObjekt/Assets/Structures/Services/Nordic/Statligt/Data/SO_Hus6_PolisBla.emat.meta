@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5C52EB59FFB017A6}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_PolisBla.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

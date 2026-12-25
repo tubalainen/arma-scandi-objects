@@ -1,0 +1,35 @@
+GenericEntity : "{547376A43140915F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_DK.et" {
+ ID "4909A77D2070C875"
+ components {
+  SCR_EditableEntityComponent "{4483F7E39A66F47F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Danmark, flagga (flag)"
+    m_Image "{433B91965CBAF2AE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Flagga_DK.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F56C0A0CBD81E8FD}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F8A2E0AB46171A1A}" {
+     m_iParentID -1
+     m_Mesh "{9D9A1C59C22740FB}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flagga_DK.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

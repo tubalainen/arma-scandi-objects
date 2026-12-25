@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{C7048B41F9EF6435}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Klappskap.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{CC7943E9E86A7303}" {
+     SourceMaterial "SO_Hus6_INT_Skap"
+     AssignedMaterial "{45EE29E1B026D220}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Skap.emat"
+    }
+    MaterialAssignClass "{87D35D350A4897E8}" {
+     SourceMaterial "SO_Hus6_INT_Mork"
+     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
+    }
+    MaterialAssignClass "{8022DB6A8384C743}" {
+     SourceMaterial "SO_Hus6_INT_SkapDorr"
+     AssignedMaterial "{FE0F3B78CD3EED03}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_SkapDorr.emat"
+    }
+    MaterialAssignClass "{882D9630F90C6B09}" {
+     SourceMaterial "SO_Hus6_INT_Stal"
+     AssignedMaterial "{F306EC3953F66171}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Klappskap {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Klappskap {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

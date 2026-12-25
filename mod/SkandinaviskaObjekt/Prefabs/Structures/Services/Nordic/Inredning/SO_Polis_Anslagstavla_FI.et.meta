@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{77762221045889EC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_FI.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

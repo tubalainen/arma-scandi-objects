@@ -1,0 +1,49 @@
+MetaFileClass {
+ Name "{5C9C72BA69D55A61}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Avsparrning_FI.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F26C1B47E217FB85}" {
+     SourceMaterial "SO_Hus6_Stal"
+     AssignedMaterial "{317630FA2535DFD0}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Stal.emat"
+    }
+    MaterialAssignClass "{97BEF11503533393}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{8B6F655FCCD2C004}" {
+     SourceMaterial "SO_Skylt_PolisFI"
+     AssignedMaterial "{0AF546F3555E33E3}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisFI.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Avsparrning_FI {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Avsparrning_FI {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

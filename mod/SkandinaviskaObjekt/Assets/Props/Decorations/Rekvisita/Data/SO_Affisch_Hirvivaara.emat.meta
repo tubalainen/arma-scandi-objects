@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8D27DA8058DF62D8}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Hirvivaara.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

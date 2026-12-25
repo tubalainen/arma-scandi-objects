@@ -1,0 +1,64 @@
+MetaFileClass {
+ Name "{4E75EF5A6DA0A555}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Kassa_H.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1FAC3B4067F5ECEE}" {
+     SourceMaterial "SO_Hus6_Rod"
+     AssignedMaterial "{02B581FEE409DE63}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Rod.emat"
+    }
+    MaterialAssignClass "{351F37ED5121323A}" {
+     SourceMaterial "SO_Hus6_INT_Stal"
+     AssignedMaterial "{F306EC3953F66171}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Stal.emat"
+    }
+    MaterialAssignClass "{BDBD339CC909E3A9}" {
+     SourceMaterial "SO_Hus6_INT_Mork"
+     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
+    }
+    MaterialAssignClass "{24E77A18D478E8B5}" {
+     SourceMaterial "SO_Skylt_Alko"
+     AssignedMaterial "{26344CF9D51A08B6}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Alko.emat"
+    }
+    MaterialAssignClass "{724D7075EB6DC53C}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{A43307FC3A2200DD}" {
+     SourceMaterial "SO_Skylt_Flaskor"
+     AssignedMaterial "{F3EBA72827408D83}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Flaskor.emat"
+    }
+    MaterialAssignClass "{A70FB5AE11A7671B}" {
+     SourceMaterial "SO_Hus6_Mork"
+     AssignedMaterial "{A8DF3E5F7BBF409B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Mork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Alko_Kassa_H {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Alko_Kassa_H {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

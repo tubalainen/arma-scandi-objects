@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{32E37752BD986E27}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_TakPlat.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

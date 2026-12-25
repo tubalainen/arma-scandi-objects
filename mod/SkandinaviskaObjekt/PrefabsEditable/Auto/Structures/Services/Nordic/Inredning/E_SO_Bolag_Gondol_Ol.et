@@ -1,0 +1,35 @@
+GenericEntity : "{0042C7413C783C47}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Ol.et" {
+ ID "7C9B16C031976D13"
+ components {
+  SCR_EditableEntityComponent "{6F704DBE7F81B12E}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, golvhylla, öl (floor shelf, beer)"
+    m_Image "{6FDA48B79DEB93C6}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Gondol_Ol.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0BFDB771C38A608E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{24EFF50F60C8B74B}" {
+     m_iParentID -1
+     m_Mesh "{00C18A0E769619D7}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Gondol_Ol.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

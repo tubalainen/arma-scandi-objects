@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CDBB69BDF34685DA}PrefabsEditable/Auto/Structures/Services/Nordic/Inredning/E_SO_Alko_Broschyrstall.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

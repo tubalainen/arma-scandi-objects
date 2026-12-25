@@ -1,0 +1,35 @@
+GenericEntity : "{2717967E3CD9DBBD}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Ronddisk.et" {
+ ID "953965BEDBFDD5E2"
+ components {
+  SCR_EditableEntityComponent "{F5D77C21BE37D9DC}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, runt vinbord (round wine table)"
+    m_Image "{F62F91214D0AA024}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Ronddisk.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{137FCA13809C45A0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{2881A6EA5AE663DB}" {
+     m_iParentID -1
+     m_Mesh "{6E8D1B6351FA10D1}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Ronddisk.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

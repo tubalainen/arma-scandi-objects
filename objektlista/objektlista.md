@@ -1,13 +1,13 @@
 # Moddens hus och objekt för kartgeneratorn och importören
 
-Genererad 2026-12-23 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
+Genererad 2026-12-25 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
 
 Mod: **Arma Scandinavian Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 
 | Läge | Antal |
 |---|---|
 | Provad i spelet | 1 |
-| Provkörd av skript i spelet | 58 |
+| Provkörd av skript i spelet | 64 |
 | Delvis provad i spelet | 0 |
 | Provad i spelet, fel att rätta | 0 |
 | Bara bilder i Workbench | 1 |
@@ -48,6 +48,12 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Skola, tegel | `SO_Skola_Tegel` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Provkörd av skript i spelet |
 | Skola, tegel, utan klotter | `SO_Skola_Tegel_UtanKlotter` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Bara bilder i Workbench |
 | Livsmedelsbutik CIPCA | `SO_Lanthandel_01` | 23.2 × 19.4, 6.1 | 1.0 | 0.16 | -Z | Commercial | `building=supermarket`<br>`shop=supermarket`<br>`shop=convenience` | Provkörd av skript i spelet |
+| Systembolaget, butik (Sverige) | `SO_Systembolaget_01` | 19.4 × 16.8, 6.4 | 1.0 | 0.16 | -Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
+| Alko, butik (Finland) | `SO_Alko_01` | 20.1 × 16.8, 4.9 | 1.0 | 0.16 | -Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
+| Polishus, Sverige | `SO_Polishus_SE` | 24.3 × 16.6, 10.9 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Polishus, Norge | `SO_Polishus_NO` | 24.3 × 16.6, 11.7 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Polishus, Danmark | `SO_Polishus_DK` | 24.0 × 16.4, 9.3 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Polishus, Finland | `SO_Polishus_FI` | 23.8 × 16.0, 10.1 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
 | Bensinstation MACKAPÄR, butik | `SO_Bensinstation_Butik` | 16.1 × 14.3, 4.7 | 0.5 | 0.15 | -Z | Commercial | `amenity=fuel (byggnaden)` | Provkörd av skript i spelet |
 | Järnvägsstation, ljus | `SO_Station_01` | 40.0 × 16.6, 11.1 | 0.8 | 0.53 | -Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
 | Järnvägsstation, röd | `SO_Station_01_Rod` | 40.0 × 16.6, 11.1 | 0.8 | 0.53 | -Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
@@ -132,6 +138,12 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | SO_Skola_Tegel | `{562A77BEFF50A5F9}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Skola_Tegel_UtanKlotter | `{F16614F5CD03EEE4}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Lanthandel_01 | `{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Systembolaget_01 | `{8C8EFD55DDC2E0B9}Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Alko_01 | `{E4D1AA6C09E84EAE}Prefabs/Structures/Services/Nordic/SO_Alko_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Polishus_SE | `{9D1506EFF4B503E6}Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Polishus_NO | `{F496E0A252FFB109}Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Polishus_DK | `{E226DFD3AD42C0FF}Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Polishus_FI | `{63437261D436FE27}Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Bensinstation_Butik | `{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Bensinstation_Skarmtak | `{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Bensinstation_Prisskylt | `{3563739CB818DE80}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et` | SCR_DestructibleBuildingEntity | höjd över marken |
@@ -204,6 +216,12 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 - **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-22 10:17: 79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
 - **Skola, tegel, utan klotter** (`SO_Skola_Tegel_UtanKlotter`): Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23.
 - **Livsmedelsbutik CIPCA** (`SO_Lanthandel_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
+- **Systembolaget, butik (Sverige)** (`SO_Systembolaget_01`): Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Alko, butik (Finland)** (`SO_Alko_01`): Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Polishus, Sverige** (`SO_Polishus_SE`): Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Polishus, Norge** (`SO_Polishus_NO`): Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Polishus, Danmark** (`SO_Polishus_DK`): Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Polishus, Finland** (`SO_Polishus_FI`): Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Bensinstation MACKAPÄR, butik** (`SO_Bensinstation_Butik`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
 - **Bensinstation, skärmtak** (`SO_Bensinstation_Skarmtak`): Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Bensinstation, prisskylt** (`SO_Bensinstation_Prisskylt`): Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.
@@ -259,15 +277,15 @@ Inga.
 Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 
 - bas som andra hus ärver: 4 st
-- byggdel eller butiksinredning, ingår i huset: 29 st
+- byggdel eller butiksinredning, ingår i huset: 96 st
 - byggdel eller fast inredning (till exempel kakelugn), ingår i huset: 4 st
 - byggdel, ingår i huset: 10 st
 - enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig: 14 st
 - färgdebug, inte för spel: 8 st
-- inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 59 st
+- inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 77 st
 - möbel (moraklocka), ställs inne i husen: 3 st
-- möblering, ingår i huset: 25 st
-- ras, byts in av huset när det förstörs: 31 st
+- möblering, ingår i huset: 31 st
+- ras, byts in av huset när det förstörs: 37 st
 - redskap, står inne i ladan och bodarna: 4 st
 - reklamaffischer, hängs på väggar: 12 st
 - skolans anslag och klotter, ingår i skolan: 77 st

@@ -1,0 +1,35 @@
+GenericEntity : "{95D95DC51A9AB1B3}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Bubbel.et" {
+ ID "0D2C824766F6426A"
+ components {
+  SCR_EditableEntityComponent "{D387D4EA6F59AAF6}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, vägghylla, bubbel (wall shelf, sparkling)"
+    m_Image "{51F7C72694E24520}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Vagghylla_Bubbel.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{3EA99732F7F6C18D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E4DA12DE01A5263F}" {
+     m_iParentID -1
+     m_Mesh "{E2FA3A78ABA6852F}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Vagghylla_Bubbel.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

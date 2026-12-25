@@ -1,0 +1,35 @@
+GenericEntity : "{20997AC0DCF10AE4}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Broschyrstall.et" {
+ ID "68E16F667AB0090C"
+ components {
+  SCR_EditableEntityComponent "{C75B8076881CAFD7}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, broschyrställ (brochure rack)"
+    m_Image "{A6DE54796B59A2BE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Broschyrstall.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{BB8819E98C0A2A6F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0BDB662AE8E780B9}" {
+     m_iParentID -1
+     m_Mesh "{A6BB8A7ADD02C876}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Broschyrstall.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

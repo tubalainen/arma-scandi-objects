@@ -76,6 +76,10 @@ KATALOG = {
         front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="bilder", bevis="Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23."),
     "SO_Lanthandel_01": dict(namn="Livsmedelsbutik CIPCA", kat="Building_Commercial", osm=["building=supermarket", "shop=supermarket", "shop=convenience"],
         lm=["Verksamhet"], front=180, golv=None, trappa=None, **NY),
+    **{n: dict(namn=t, kat="Building_Commercial", osm=["shop=alcohol"], lm=["Verksamhet"], front=180, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
+       for n, t in {"SO_Systembolaget_01": "Systembolaget, butik (Sverige)", "SO_Alko_01": "Alko, butik (Finland)"}.items()},
+    **{f"SO_Polishus_{l}": dict(namn=f"Polishus, {t}", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=180, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
+       for l, t in {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland"}.items()},
     "SO_Bensinstation_Butik": dict(namn="Bensinstation MACKAPÄR, butik", kat="Building_Commercial", osm=["amenity=fuel (byggnaden)"], lm=[], front=180, golv=None, trappa=None, **NY),
     "SO_Bensinstation_Skarmtak": dict(namn="Bensinstation, skärmtak", kat="objekt", osm=["amenity=fuel + building=roof"], lm=[], front=180, golv=0.0, golv_kalla="inget golv", golv_fast=True, trappa=None, **NY),
     "SO_Bensinstation_Prisskylt": dict(OBJ, namn="Bensinstation, prisskylt", osm=["amenity=fuel (vid vägen)"], front=None, ingen_front=True, anm="Skylten är bred längs x, så kortsidan ska stå mot vägen för att den ska läsas i färdriktningen."),

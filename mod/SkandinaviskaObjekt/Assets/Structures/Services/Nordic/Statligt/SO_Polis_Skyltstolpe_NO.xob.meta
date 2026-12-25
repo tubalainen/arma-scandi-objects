@@ -1,0 +1,53 @@
+MetaFileClass {
+ Name "{86956F365176A072}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Skyltstolpe_NO.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{47D2BD5F8807A047}" {
+     SourceMaterial "SO_Hus6_Betong"
+     AssignedMaterial "{693AC421FD11CADD}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Betong.emat"
+    }
+    MaterialAssignClass "{F7E5FBB5BE37A0F3}" {
+     SourceMaterial "SO_Hus6_Stal"
+     AssignedMaterial "{317630FA2535DFD0}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Stal.emat"
+    }
+    MaterialAssignClass "{F28810F11CE37C2C}" {
+     SourceMaterial "SO_Hus6_PolisSvart"
+     AssignedMaterial "{03B3026524D4F7FD}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_PolisSvart.emat"
+    }
+    MaterialAssignClass "{94A2ACE6FE4B4038}" {
+     SourceMaterial "SO_Skylt_PolisNO"
+     AssignedMaterial "{ECA9C7722971035A}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisNO.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Skyltstolpe_NO {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Skyltstolpe_NO {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

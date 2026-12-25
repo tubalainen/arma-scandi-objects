@@ -1,0 +1,35 @@
+GenericEntity : "{C8C17ACC15366F98}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Vitt.et" {
+ ID "D1E51D9DDE287452"
+ components {
+  SCR_EditableEntityComponent "{98B8763F93B22228}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, vägghylla, vitt vin (wall shelf, white wine)"
+    m_Image "{02BB679E6668B1A5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Vagghylla_Vitt.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{002C96285CD440BC}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{46B600EEEEB99F63}" {
+     m_iParentID -1
+     m_Mesh "{6446B796F29E76F5}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Vagghylla_Vitt.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

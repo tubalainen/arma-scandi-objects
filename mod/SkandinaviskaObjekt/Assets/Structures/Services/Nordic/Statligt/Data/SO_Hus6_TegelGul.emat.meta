@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1F186AF9AC8A0634}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_TegelGul.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

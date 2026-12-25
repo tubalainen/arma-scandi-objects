@@ -1,0 +1,35 @@
+GenericEntity : "{777617F987D7E6F7}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Flak.et" {
+ ID "760C9AE3FACE83C2"
+ components {
+  SCR_EditableEntityComponent "{FED1C470BAF622D6}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, ölflak på pall (beer trays)"
+    m_Image "{8AC71B43DF10BC8A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Flak.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0F04FD97980DFE85}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{570D1A36F32B36D9}" {
+     m_iParentID -1
+     m_Mesh "{4FE13F88A70A6868}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Flak.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et" {
+ ID "9FDF81C0955F4C13"
+ components {
+  SCR_EditableEntityComponent "{1D10E349CC3030B8}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Sverige, flagga (flag)"
+    m_Image "{A59128BE67E2BBD9}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Flagga_SE.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{694D5E2E6D1F55D6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{CCEB72F45A3CBB01}" {
+     m_iParentID -1
+     m_Mesh "{EFA65803825F12A9}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flagga_SE.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

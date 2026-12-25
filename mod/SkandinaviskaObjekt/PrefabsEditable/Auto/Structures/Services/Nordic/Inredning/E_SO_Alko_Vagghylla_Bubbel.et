@@ -1,0 +1,35 @@
+GenericEntity : "{9BFA0D7929F96DED}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Bubbel.et" {
+ ID "6854605B81532FB8"
+ components {
+  SCR_EditableEntityComponent "{1F19755ED0520A9E}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, vägghylla, bubbel (wall shelf, sparkling)"
+    m_Image "{1DA2F4D7F3B940C2}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Vagghylla_Bubbel.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{28F60E4546676711}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{334E06144B1C8B3D}" {
+     m_iParentID -1
+     m_Mesh "{F3FD052A1B8655B9}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Vagghylla_Bubbel.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

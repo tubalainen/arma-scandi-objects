@@ -1,0 +1,13 @@
+GenericEntity : "{335D3C121AF1A613}Prefabs/Props/Commercial/Posters/PosterSingle_A1.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{2E6FC107B2C39A9A}" {
+     SourceMaterial "Poster_A1_mat"
+     AssignedMaterial "{A7EDB1F685F0E7FE}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Juhannus.emat"
+    }
+   }
+  }
+ }
+}

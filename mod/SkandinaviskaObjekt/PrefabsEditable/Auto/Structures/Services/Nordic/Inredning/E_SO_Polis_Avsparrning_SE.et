@@ -1,0 +1,35 @@
+GenericEntity : "{A7D8FD67D0B2CE90}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_SE.et" {
+ ID "AA800A39912AD6C0"
+ components {
+  SCR_EditableEntityComponent "{CCB88033D556F450}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Sverige, avspärrning (barrier)"
+    m_Image "{9BB4AFF3CD581669}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Avsparrning_SE.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{500F3623CA0F144E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A9222DFB2BD951EB}" {
+     m_iParentID -1
+     m_Mesh "{61E741C477F86DE2}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Avsparrning_SE.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{591C3CF06C760C68}PrefabsEditable/Auto/Props/Decorations/Rekvisita/E_SO_Affisch_Cykellygte.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

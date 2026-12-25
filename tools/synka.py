@@ -20,7 +20,7 @@ UTAN = [
     "*.rdb", "*.pyc", "*__pycache__*", "*.log",
 ]
 # bildkällor som ligger i arbetsmappens .tmp
-MOTIV = [".tmp/tavlor/src/*", ".tmp/tavlor/src2/*", ".tmp/station/affisch.png", ".tmp/vattentorn/tex/koppar_raw.png"]
+MOTIV = [".tmp/tavlor/src/*", ".tmp/tavlor/src2/*", ".tmp/sexhus/ai/*.png", ".tmp/station/affisch.png", ".tmp/vattentorn/tex/koppar_raw.png"]
 TEXT = {".py", ".ps1", ".json", ".txt", ".md", ".c", ".et", ".emat", ".meta", ".layer", ".conf", ".gproj", ".csv", ".html", ".xml", ".yml", ".ini"}
 HEMLIGT = re.compile(
     r"gh[opsu]_\w{30}|github_pat_|\bsk-[\w-]{20}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|Bearer [\w.-]{16}"

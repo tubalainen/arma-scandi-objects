@@ -25,6 +25,9 @@ VARLD, VGUID, GM = "SO_Test_Utstallning", "5A07E57A11D1DA7A", "{77C41EA429B6AC35
 BARING, HORN, SLUT, MITT, HALVGATA = 74.5, np.array([1169.4, 2665.5]), 655.0, 38.5, 8.0
 _t = math.radians(BARING)
 US, UQ = np.array([math.sin(_t), math.cos(_t)]), np.array([-math.cos(_t), math.sin(_t)])
+# Systembolaget, Alko och polishusen får inte plats på banan: de står i Worlds/SO_Test_Sexhus (tools/sexhus/run_sexhus.py)
+EGEN_VARLD = re.compile("/Services/Nordic/")
+EGNA_AFF = {"SO_Affisch_" + n for n in re.findall(r'"(\w+)": \("(?:systembolaget|alko|polis_)', (ROOT / "tools/sexhus/affischer.py").read_text(encoding="utf-8"))}
 LUCKA = 1.0
 QMIN, QMAX, START = -1.0, 81.0, 4.0           # rörledningen vid s 66 ligger i kanterna och undviks av krocktestet
 VAGG = "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et"
@@ -33,7 +36,7 @@ BORD = "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
 MATT = {"vagg_yta": 0.125, "bord_hojd": 0.8, **(json.loads((HERE / "matt.json").read_text()) if (HERE / "matt.json").exists() else {})}
 
 KVARTER = [("bostader", "Bostäder"), ("garage_bodar", "Garage och bodar"), ("lantbruk", "Lantbruk"), ("industri", "Industri och vattentorn"),
-           ("samhalle", "Kyrka och skola"), ("handel", "Butik, mack och kiosk"), ("jarnvag", "Järnväg"), ("smaobjekt", "Småobjekt"), ("utemiljo", "Utemiljö"),
+           ("samhalle", "Kyrka, skola och polishus"), ("handel", "Butiker, mack och kiosk"), ("jarnvag", "Järnväg"), ("smaobjekt", "Småobjekt"), ("utemiljo", "Utemiljö"),
            ("nytt", "Nytt och övrigt"), ("inredning", "Tavlor, affischer, foton och mattor"), ("vatten", "Vid vattnet")]
 
 
@@ -43,7 +46,7 @@ def kvarter(p):
         return "vatten"
     if "/Utemiljo/" in (p.get("prefab") or ""):
         return "utemiljo"
-    for m, v in (("Bensin", "handel"), ("Vattentorn", "industri"), ("Perrong|Spar_|Stoppbock|Station_", "jarnvag"), ("Moraklocka", "smaobjekt")):
+    for m, v in (("Polishus", "samhalle"), ("Bensin", "handel"), ("Vattentorn", "industri"), ("Perrong|Spar_|Stoppbock|Station_", "jarnvag"), ("Moraklocka", "smaobjekt")):
         if re.search(m, n):
             return v
     return {"Building_House": "bostader", "Building_Farmhouse": "bostader", "Building_Apartments": "bostader", "Building_Garage": "garage_bodar",
@@ -237,9 +240,9 @@ class Gata:
 
 
 def stall_allt():
-    """Vanliga luckor mellan husen; får allt inte plats kryms de i två steg innan den ger upp."""
+    """Vanliga luckor mellan husen; får allt inte plats kryms de i tre steg innan den ger upp."""
     global LUCKA
-    for LUCKA in (1.0, .7, .45):
+    for LUCKA in (1.0, .7, .45, .3):
         try:
             ut = stall_en_gang()
             slut = max(p.ruta[2] for p in ut[0].platser if p.kv != "vatten")
@@ -254,6 +257,7 @@ def stall_allt():
 
 def stall_en_gang():
     hus, delar, saknar = G.poster()
+    hus, delar, saknar = ([p for p in v if not EGEN_VARLD.search(p["prefab"] or "") and p["namn"] not in EGNA_AFF] for v in (hus, delar, saknar))
     val = [p for p in hus + saknar if p["prefab"] and p["publik"]]
     planerade = [p["svenskt_namn"] for p in hus if not p["prefab"]]
     utan = [p["namn"] for p in hus + saknar + delar if p["prefab"] and not p["guid"]]

@@ -1,0 +1,35 @@
+GenericEntity : "{2230C516989AA8AC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_DK.et" {
+ ID "96B49DCE7DE4590D"
+ components {
+  SCR_EditableEntityComponent "{A9DE661DF8ECFBBB}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Danmark, fotovägg (mugshot wall)"
+    m_Image "{8485E9F43413B21C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Fotovagg_DK.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{53D06ADA5066D34A}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{00C37AC8BB39DDD8}" {
+     m_iParentID -1
+     m_Mesh "{8066BBB7FA72BE20}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Fotovagg_DK.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,67 @@
+MetaFileClass {
+ Name "{0C1979646D8F02FA}Assets/Structures/Services/Nordic/Statligt/SO_Systembolaget_01_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0887A0A9726E6C8F}" {
+     SourceMaterial "SO_Hus6_Betong"
+     AssignedMaterial "{693AC421FD11CADD}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Betong.emat"
+    }
+    MaterialAssignClass "{93E9DB1A68D174FA}" {
+     SourceMaterial "SO_Hus6_Sockel"
+     AssignedMaterial "{4802746C265CFFB7}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Sockel.emat"
+    }
+    MaterialAssignClass "{0C08EB686EE88206}" {
+     SourceMaterial "SO_Hus6_TegelGul"
+     AssignedMaterial "{1F186AF9AC8A0634}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_TegelGul.emat"
+    }
+    MaterialAssignClass "{BB0E382B1B0E91EA}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{0F09E64A0E7D164B}" {
+     SourceMaterial "SO_Hus6_TakPlat"
+     AssignedMaterial "{32E37752BD986E27}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_TakPlat.emat"
+    }
+    MaterialAssignClass "{F7B2DFC0E785A6FC}" {
+     SourceMaterial "SO_Hus6_INT_Tra"
+     AssignedMaterial "{C12CB984FC9D9F2B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Tra.emat"
+    }
+    MaterialAssignClass "{3F6E51DAD119A6F4}" {
+     SourceMaterial "SO_Hus6_Gron"
+     AssignedMaterial "{EBEF7B7FE27526F7}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Gron.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Systembolaget_01_Ruin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Systembolaget_01_Ruin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{B393F062AAE9EB74}Common/Materials/Game/brick.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

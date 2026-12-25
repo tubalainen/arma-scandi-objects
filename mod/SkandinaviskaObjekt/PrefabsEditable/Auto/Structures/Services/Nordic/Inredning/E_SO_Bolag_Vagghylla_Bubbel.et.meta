@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8AB6CD03438521C1}PrefabsEditable/Auto/Structures/Services/Nordic/Inredning/E_SO_Bolag_Vagghylla_Bubbel.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

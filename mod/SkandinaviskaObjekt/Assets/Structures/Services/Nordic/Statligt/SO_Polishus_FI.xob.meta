@@ -1,0 +1,118 @@
+MetaFileClass {
+ Name "{2FA84629E520842A}Assets/Structures/Services/Nordic/Statligt/SO_Polishus_FI.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{94FD5E551129ED74}" {
+     SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
+     AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
+    }
+    MaterialAssignClass "{0B0048504C7C1005}" {
+     SourceMaterial "PRT_130x142_A_EM_32EEDB65CD635FAA"
+     AssignedMaterial "{32EEDB65CD635FAA}Assets/_SharedMaterials/Portals/PRT_130x142_A_EM.emat"
+    }
+    MaterialAssignClass "{DFE6DF64C47A2128}" {
+     SourceMaterial "PRT_DOOR_INT_A_8E55D99EDC035CEA"
+     AssignedMaterial "{8E55D99EDC035CEA}Assets/_SharedMaterials/Portals/PRT_DOOR_INT_A.emat"
+    }
+    MaterialAssignClass "{D70686FAE2D34120}" {
+     SourceMaterial "SO_Hus6_Sockel"
+     AssignedMaterial "{4802746C265CFFB7}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Sockel.emat"
+    }
+    MaterialAssignClass "{6EA7A373FE3D5B3D}" {
+     SourceMaterial "SO_Hus6_INT_Vagg"
+     AssignedMaterial "{23657381D2A76A3C}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Vagg.emat"
+    }
+    MaterialAssignClass "{55D5E60249E1F22F}" {
+     SourceMaterial "SO_Hus6_KakelVit"
+     AssignedMaterial "{071602C00A4304E3}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_KakelVit.emat"
+    }
+    MaterialAssignClass "{5E72EDF02EBB99AA}" {
+     SourceMaterial "SO_Hus6_PlatBla"
+     AssignedMaterial "{CF09EE82A8C1F8DA}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_PlatBla.emat"
+    }
+    MaterialAssignClass "{48B8AB434190EC95}" {
+     SourceMaterial "SO_Hus6_INT_Cellvagg"
+     AssignedMaterial "{EA6F4C83268AE2B1}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Cellvagg.emat"
+    }
+    MaterialAssignClass "{FA1B8F1CF8C5D6C9}" {
+     SourceMaterial "SO_Hus6_Betong"
+     AssignedMaterial "{693AC421FD11CADD}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Betong.emat"
+    }
+    MaterialAssignClass "{319BEBE5E204AEE7}" {
+     SourceMaterial "SO_Hus6_INT_Linoleum"
+     AssignedMaterial "{73087EB4DCBF0F3D}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Linoleum.emat"
+    }
+    MaterialAssignClass "{E7A7D679A484AA2E}" {
+     SourceMaterial "SO_Hus6_INT_Tak"
+     AssignedMaterial "{611698C7A8DF3265}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Tak.emat"
+    }
+    MaterialAssignClass "{31750ACC10C28424}" {
+     SourceMaterial "SO_Hus6_TakPapp"
+     AssignedMaterial "{1218502C9B0495A0}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_TakPapp.emat"
+    }
+    MaterialAssignClass "{096BB8A9357E5F8A}" {
+     SourceMaterial "SO_Hus6_Mork"
+     AssignedMaterial "{A8DF3E5F7BBF409B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Mork.emat"
+    }
+    MaterialAssignClass "{5665F64DA8071517}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{2E154748FCBC947C}" {
+     SourceMaterial "SO_Hus6_Stal"
+     AssignedMaterial "{317630FA2535DFD0}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Stal.emat"
+    }
+    MaterialAssignClass "{B39B4A162BFDE9B1}" {
+     SourceMaterial "SO_Skylt_PolisFI"
+     AssignedMaterial "{0AF546F3555E33E3}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisFI.emat"
+    }
+    MaterialAssignClass "{EFE4D686676526DF}" {
+     SourceMaterial "SO_Hus6_INT_Stal"
+     AssignedMaterial "{F306EC3953F66171}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polishus_FI {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polishus_FI {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_SO_Polishus_FI_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

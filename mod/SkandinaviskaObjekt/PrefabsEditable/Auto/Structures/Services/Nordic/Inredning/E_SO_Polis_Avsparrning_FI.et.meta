@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A081246AC0B849D9}PrefabsEditable/Auto/Structures/Services/Nordic/Inredning/E_SO_Polis_Avsparrning_FI.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

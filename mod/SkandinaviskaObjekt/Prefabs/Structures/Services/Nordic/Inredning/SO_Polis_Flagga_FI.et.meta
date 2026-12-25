@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6361D6D7E52F5B7D}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_FI.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

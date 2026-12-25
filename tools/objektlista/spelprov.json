@@ -1,4 +1,10 @@
 {
+ "SO_Alko_01": {
+  "dag": "2026-12-25 11:35",
+  "fel": [],
+  "ok": true,
+  "text": "6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
  "SO_Anslagstavla_01": {
   "dag": "2026-12-22 16:57",
   "fel": [],
@@ -215,6 +221,30 @@
   "ok": true,
   "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
  },
+ "SO_Polishus_DK": {
+  "dag": "2026-12-25 11:35",
+  "fel": [],
+  "ok": true,
+  "text": "12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Polishus_FI": {
+  "dag": "2026-12-25 11:35",
+  "fel": [],
+  "ok": true,
+  "text": "12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Polishus_NO": {
+  "dag": "2026-12-25 11:35",
+  "fel": [],
+  "ok": true,
+  "text": "12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Polishus_SE": {
+  "dag": "2026-12-25 11:35",
+  "fel": [],
+  "ok": true,
+  "text": "12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
  "SO_Postlada_Gul": {
   "dag": "2026-12-22 16:57",
   "fel": [],
@@ -244,6 +274,12 @@
   "fel": [],
   "ok": true,
   "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Systembolaget_01": {
+  "dag": "2026-12-25 11:35",
+  "fel": [],
+  "ok": true,
+  "text": "6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
  },
  "SO_Telefonkiosk_01": {
   "dag": "2026-12-22 16:57",

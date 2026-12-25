@@ -1,4 +1,4 @@
-// Game Master: a tab of our own, "Svenska objekt", in the content browser.
+// Game Master: a tab of our own, "Scandi objects", in the content browser.
 // Everything is added from script. No game prefab is overridden, so the mod can run next to other
 // mods that change the Game Master (SFP Objects overrides EditorModeEdit.et, for example).
 // Installed by tools\gm\run_gm.py; the list itself is Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf.
@@ -41,7 +41,7 @@ modded class SCR_PlacingEditorComponentClass
 // BaseContainerProps attribute can no longer be read from the game's .conf files)
 class SO_SvenskaObjektLabel : SCR_EditableEntityCoreLabelSetting
 {
-	protected ref SCR_UIInfo m_SO_Info = SCR_UIInfo.CreateInfo("Svenska objekt");
+	protected ref SCR_UIInfo m_SO_Info = SCR_UIInfo.CreateInfo("Scandi objects");
 
 	override SCR_UIInfo GetInfo()
 	{
@@ -117,7 +117,7 @@ modded class SCR_ContentBrowserEditorComponent
 		if (mode && mode.GetModeType() == EEditorMode.EDIT && m_aContentBrowserTabStates && !m_SO_Tab)
 		{
 			m_SO_Tab = new SO_SvenskaObjektTab();
-			m_SO_Tab.SO_Setup("Svenska objekt", SO_TAB_ICON);
+			m_SO_Tab.SO_Setup("Scandi objects", SO_TAB_ICON);
 			m_aContentBrowserTabStates.Insert(m_SO_Tab);
 		}
 		super.EOnEditorInit();

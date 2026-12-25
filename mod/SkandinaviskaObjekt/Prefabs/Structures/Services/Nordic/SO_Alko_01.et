@@ -1,0 +1,132 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{7A7FB162567D276B}Assets/Structures/Services/Nordic/Statligt/SO_Alko_01.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{338825D8CBBFD3A4}" : "{CBF503591C054345}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Brick_Large.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{8B9AF4765EC698AD}Prefabs/Structures/Services/Nordic/Dst/SO_Alko_01_Ruin.et"
+    }
+   }
+   m_aInteriorQueryBoundingBoxes {
+    SCR_InteriorBoundingBox "{CD728237AD01F9D6}" {
+     m_vCenter PointInfo "{F9D64FE9AFF350DF}" {
+      Offset 0 1.93 0
+     }
+     m_vScale 17.4 3.54 11.4
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{2B2276EC3CC1EF50}Prefabs/Structures/BuildingParts/Windows/Glass_290x162/Glass_290x162.et" {
+   ID "3A526F57A4AAB817"
+   coords 6.6 1.676 -5.85
+  }
+  GenericEntity : "{1A408ACB9121A808}Prefabs/Structures/BuildingParts/Windows/Glass_54x140/Glass_54x140.et" {
+   ID "A9A1897CF934F0BF"
+   coords 5.856 2.835 -5.85
+   angles 0 0 90
+  }
+  GenericEntity : "{1A408ACB9121A808}Prefabs/Structures/BuildingParts/Windows/Glass_54x140/Glass_54x140.et" {
+   ID "8E6A70F313057BD2"
+   coords 7.344 2.835 -5.85
+   angles 0 0 90
+  }
+  GenericEntity : "{2B2276EC3CC1EF50}Prefabs/Structures/BuildingParts/Windows/Glass_290x162/Glass_290x162.et" {
+   ID "BF534A49A6E53673"
+   coords 3 1.676 -5.85
+  }
+  GenericEntity : "{1A408ACB9121A808}Prefabs/Structures/BuildingParts/Windows/Glass_54x140/Glass_54x140.et" {
+   ID "9B0B402557F88FF9"
+   coords 2.256 2.835 -5.85
+   angles 0 0 90
+  }
+  GenericEntity : "{1A408ACB9121A808}Prefabs/Structures/BuildingParts/Windows/Glass_54x140/Glass_54x140.et" {
+   ID "74AC43F1C1726929"
+   coords 3.744 2.835 -5.85
+   angles 0 0 90
+  }
+  GenericEntity : "{2B2276EC3CC1EF50}Prefabs/Structures/BuildingParts/Windows/Glass_290x162/Glass_290x162.et" {
+   ID "E28D6766870C3B1D"
+   coords -0.6 1.676 -5.85
+  }
+  GenericEntity : "{1A408ACB9121A808}Prefabs/Structures/BuildingParts/Windows/Glass_54x140/Glass_54x140.et" {
+   ID "3FC699880AA2A7E0"
+   coords -1.344 2.835 -5.85
+   angles 0 0 90
+  }
+  GenericEntity : "{1A408ACB9121A808}Prefabs/Structures/BuildingParts/Windows/Glass_54x140/Glass_54x140.et" {
+   ID "9BCEA6F854E2A8B1"
+   coords 0.144 2.835 -5.85
+   angles 0 0 90
+  }
+  GenericEntity : "{C97D2037C275C757}Prefabs/Structures/BuildingParts/Doors/DoorSet_ShopModern_E_EXT_A.et" {
+   ID "91B4A1C84B0B5C15"
+   coords -6.2 0.16 -5.85
+   angles 0 180 0
+  }
+  GenericEntity : "{96FE174FB59A3532}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_EXT_ST_B_brown.et" {
+   ID "DC5BA8FB516AD01D"
+   coords 6.5 0.16 5.85
+  }
+  Building : "{77FC91AED697C759}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_130x72_2_B.et" {
+   ID "F73DB78905891592"
+   components {
+    Hierarchy "{EF30D54743825302}" {
+    }
+   }
+   coords 4.75 2.42 5.85
+   angles 0 180 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "4E1FED8AC6F87302"
+   components {
+    Hierarchy "{958AD55D3047C6C1}" {
+    }
+   }
+   coords -4.5 1.82 5.85
+   angles 0 180 0
+  }
+  Building : "{47133483B8582332}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_90x72_1_B.et" {
+   ID "02EA21D2AAA5FF64"
+   components {
+    Hierarchy "{79CCF1B447C2DA08}" {
+    }
+   }
+   coords -7.3 2.02 5.85
+   angles 0 180 0
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "AE9C1517BE691147"
+   coords 4 0.16 2.6
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "3F42202C4678A287"
+   coords -3 0.16 2.6
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "6900AB708AC9E95C"
+   coords -5.6 0.16 4.6
+   angles 0 270 0
+  }
+  GenericEntity : "{046BDB12C1497055}Prefabs/Structures/Services/Nordic/Furniture/SO_Alko_01_furniture_01.et" {
+   ID "006BE1498FEBE85B"
+   coords 0 0 0
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "7AAC82D802CE9D01"
+   coords 0 1.96 -1.9
+  }
+ }
+}

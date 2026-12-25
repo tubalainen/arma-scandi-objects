@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "97E08AAD2BF4962A"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{2F2FA7E341B553CA}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Vagghylla_Ol.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

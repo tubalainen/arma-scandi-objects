@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "BA38D624152327FD"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{619340DB74BB7569}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Whiteboard_FI.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

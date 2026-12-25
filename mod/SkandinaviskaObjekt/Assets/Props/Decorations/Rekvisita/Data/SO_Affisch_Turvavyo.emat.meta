@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8A692297BF892D11}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Turvavyo.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

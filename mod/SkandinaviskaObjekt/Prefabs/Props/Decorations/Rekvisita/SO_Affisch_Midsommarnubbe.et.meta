@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{66C3A30AD577A87A}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommarnubbe.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

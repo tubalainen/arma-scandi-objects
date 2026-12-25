@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{9B5013FB04A9131C}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Gondol_Ol.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7CE4C39A3C69E41C}" {
+     SourceMaterial "SO_Hus6_INT_HyllaMork"
+     AssignedMaterial "{A1374A84477C333D}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_HyllaMork.emat"
+    }
+    MaterialAssignClass "{37398C2B462CF808}" {
+     SourceMaterial "SO_Hus6_INT_Mork"
+     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
+    }
+    MaterialAssignClass "{7EA91151D9B25698}" {
+     SourceMaterial "SO_Skylt_Alko"
+     AssignedMaterial "{26344CF9D51A08B6}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Alko.emat"
+    }
+    MaterialAssignClass "{95B633E7AAABD900}" {
+     SourceMaterial "SO_Skylt_Flaskor"
+     AssignedMaterial "{F3EBA72827408D83}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Flaskor.emat"
+    }
+    MaterialAssignClass "{02F9ED25CB16980B}" {
+     SourceMaterial "SO_Hus6_Rod"
+     AssignedMaterial "{02B581FEE409DE63}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Rod.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Alko_Gondol_Ol {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Alko_Gondol_Ol {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

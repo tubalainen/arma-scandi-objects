@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4D3D98D775EBED89}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Cykellygte.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

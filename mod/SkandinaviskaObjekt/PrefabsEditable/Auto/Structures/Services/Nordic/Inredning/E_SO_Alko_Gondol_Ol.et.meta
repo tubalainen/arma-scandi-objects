@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{34CD73160F4A80C6}PrefabsEditable/Auto/Structures/Services/Nordic/Inredning/E_SO_Alko_Gondol_Ol.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

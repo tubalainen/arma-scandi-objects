@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{001E28EECECB0A45}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_V.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

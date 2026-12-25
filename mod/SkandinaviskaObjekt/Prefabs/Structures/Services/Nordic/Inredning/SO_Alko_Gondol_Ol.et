@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "649BDD2E70E3A497"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{9B5013FB04A9131C}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Gondol_Ol.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{EEF9F05E75D55AFC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Brits.et" {
+ ID "2C224EE1A6C25B2B"
+ components {
+  SCR_EditableEntityComponent "{5EE0C890D0143758}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis, cellbrits (cell bunk)"
+    m_Image "{281587A6764F4C20}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Brits.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B5C37086174551BE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DA07EE3C73153499}" {
+     m_iParentID -1
+     m_Mesh "{E78833ABCCF7C47A}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Brits.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

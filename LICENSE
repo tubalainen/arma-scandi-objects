@@ -41,6 +41,14 @@ relative to mod/SkandinaviskaObjekt/.
 - Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et
 - Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et
 
+The names, logos and emblems of Systembolaget, Alko and the police of Sweden,
+Norway, Denmark and Finland belong to their owners and are not licensed here
+(Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_* and the posters that
+show them). The Swedish police emblem is by Koyos, based on Lokal_Profil's
+"Polisen vapen.svg", from Wikimedia Commons, licensed under CC BY-SA 2.5
+(https://creativecommons.org/licenses/by-sa/2.5/). It has been scaled down and
+placed in signs and posters.
+
 The MIT License also does not cover the Arvikafestivalen 2004 poster, the
 public domain paintings listed in README.md, or game content shown in
 screenshots.

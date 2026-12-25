@@ -36,7 +36,9 @@ MORKA = re.compile(r"/Nordic/Falu/Data/|SO_Villa60_PanelBrun_")          # var r
 VAGG = '"{5A0C8E11B7A37001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Vagg_BCR.edds"'
 ALLMAN = '"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds"'
 SLITAGE = {"SO_Bensin_Panel": VAGG, "SO_Bensin_Trim": VAGG, "SO_Bensin_Vit": ALLMAN, "SO_Bensin_Teal": ALLMAN, "SO_Bensin_Gul": ALLMAN,
-           "SO_Smaobjekt_Panel": VAGG, "SO_Smaobjekt_Trim": VAGG, "SO_Smaobjekt_Vit": ALLMAN, "SO_Smaobjekt_Rod": ALLMAN}
+           "SO_Smaobjekt_Panel": VAGG, "SO_Smaobjekt_Trim": VAGG, "SO_Smaobjekt_Vit": ALLMAN, "SO_Smaobjekt_Rod": ALLMAN,
+           **{"SO_Hus6_" + k: VAGG for k in ("PutsLjus", "PanelRod", "PanelBrun", "KakelVit")},
+           **{"SO_Hus6_" + k: ALLMAN for k in ("Vit", "Trapanel", "PlatBla", "Gron", "Rod", "PolisBla", "PolisSvart", "PolisMarin")}}
 SLITMEDEL = np.array([.87, .87, .867])
 # "inte lika slitna och nedgångna som vanillahusen, detta är Sverige" (ägaren 2026-12-23): mindre smuts, ingen mossa på taket
 VARDAT = {"SO_Ladu_": {"DirtOpacity": .5, "MudOpacity": .6}, "SO_Skola_Walls_Tegel": {"DirtOpacity": .5, "MudOpacity": .5},

@@ -316,7 +316,7 @@ W under_taket -6 1.2 0 6 1.2 0
 - Körningen är steget `test` i `tools\utstallning\run_utstallning.py` (provad i Workbench 2026-12-22 10:04 till 10:17, 17 hus på 8 min).
 - Resultat per hus: `speltest\resultat.md`, bilder i `.tmp\speltest\shots`. Rivningen sker bara i spelläget och sparas aldrig i världen.
 
-### Samlat speltest: Game Master-fliken "Svenska objekt"
+### Samlat speltest: Game Master-fliken "Scandi objects"
 - Körs av den samlade körningen, medan den håller låset: `python tools\gm\run_gm.py nu spel`. En egen Workbench-start, cirka 5 min. Kräver att turen nordic-gmmeny är klar (`.tmp\gmmeny\gm_test.txt` finns).
 - Det går på den privata kopian `.tmp\gmmeny\mod`, inte på `mod\`: fliken läggs in i `mod\` först när testet är godkänt (`run_gm.py nu installera`).
 - Provar: Game Master öppnas, fliken öppnas och visar rätt antal, varje objekt placeras, flyttas och vrids så att alla delar följer med, tas bort utan rester. Bild på fliken i `.tmp\gmmeny\shots\flik.png`.
@@ -487,3 +487,15 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Att rätta i generatorn: plan yta under `SO_Bensinstation_Mackapar` är cirka 13 x 21 m men prefaben 28,2 x 31,7 m; macken i delar saknar asfalt under taket; busskurerna behöver plan mark (0,15 till 0,26 m över golvet mot vägen).
 - Objekt för objekt 21:52, `prestanda\ensamma.md` (nio av varje): dyrast av våra är båthuset 1,41 ms (oförklarat, mät om), skolan 1,35 (spelets 0,60), fabriken 1,01 (0,99), bensinstationen 0,87 (0,62) och radhusen 0,86 (0,32). Orsaken är inte fastställd: de här kostnaderna förklarar inte hela byskillnaden, och avstånd (LOD) är inte provat, se filens punkter. Villor och trähus kostar som spelets. Städningen fungerar: 21 456 entiteter före, 21 460 efter.
 - Omprov med ProvstadObjekt2 (PR 771), 22:21: mackarna och busskurerna är rättade och bekräftade, kvar är en staketstump där radhusraderna möts. Uppmätt: garageporten på SO_Villa60 sitter 4,43 till 8,51 m till höger om origo sett framifrån (alla tre varianterna), ytterdörren 3,2 till 4,8 m till vänster. Underlag i `.tmp\provkarta771\leverans\`.
+
+## Systembolaget, Alko och fyra polishus (2026-12-25)
+
+- `Prefabs/Structures/Services/Nordic/`: `SO_Systembolaget_01`, `SO_Alko_01`, `SO_Polishus_SE|NO|DK|FI`, ruiner i `Dst/`, 67 egna inredningsobjekt i `Inredning/`. 18 A1-affischer ligger bland de andra (`SO_Affisch_*`). Butikerna 18 x 12 m, polishusen 22 x 13 m. Framsidan är -Z, golvet 0,16 m, norska, finska och Alko-huset är spegelvända.
+- Verktyg i `tools\sexhus\`: `data.py` (mått, öppningar, möblering), `modell.py` (Blender), `grafik.py` (skyltar), `affischer.py`, `gen.py` (kontroller, `--mat` före importen, `--prefab` efter), `run_sexhus.py` (hela Workbench-turen under ett lås, könamn nordic-sexhus). Kör `gen.py` utan växel efter varje ändring i `data.py`: krockar, dörrsvep, 90 cm gångväg till varje rum och tavlor på hel vägg.
+- Första importen gick utan fel eftersom alla material och kopplingar skrevs före den. 79 modeller och 25 texturer på 2 minuter.
+- Speltest 11:23 (GM-läge, egen testvärld `SO_Test_Sexhus`): alla sex godkända, 60 dörrar, 80 gångvägar, bara ruinen kvar efter rivning. `DoorSet_PrisonCell_L_EXT_B` med yaw 0 i innerväggen går upp in i cellen.
+- Vanilla `WallMap_01` är en tom vit duk, ingen karta. `Rack_01_Long` har hyllplan på 0,385, 0,88 och 1,38 m.
+- Varumärken: ägaren har tillstånd för Systembolaget, Alko och polisens märken (2026-12-25). Det är inte ett ja till en ny Workshop-version. Svenska polisens vapen är CC BY-SA 2.5 och ska anges: "Koyos, efter Lokal_Profils Polisen vapen.svg" (Wikimedia Commons), beskuret och nedskalat. Uppgiften ska med i Workshop-texten om husen publiceras.
+- Affischbilderna `.tmp\sexhus\ai\` är gjorda med PixelDojo (12 krediter).
+- Andra turen 2026-12-25 11:35 med mer inredning: alla sex godkända igen. Game Master-fliken "Scandi objects": 276 objekt, provet 93 av 93. Miniatyrer som skyms av gräs tas om med `GM_BARA=<namn,...>`, eller med ett prefabnamn per rad i `.tmp\gmmeny\ta_om.txt`.
+- Utställningsvärlden rymmer inte de sex husen (gatan tar slut vid 655 m). `utstallning.py` hoppar över dem och deras affischer. De står i `SO_Test_Sexhus`.

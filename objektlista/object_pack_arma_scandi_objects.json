@@ -700,6 +700,108 @@
     8.8
    ]
   },
+  "Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et": {
+   "guid": "8C8EFD55DDC2E0B9",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -9.7,
+    -1.0,
+    -8.9
+   ],
+   "maxs": [
+    9.7,
+    6.449,
+    7.9
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Services/Nordic/SO_Alko_01.et": {
+   "guid": "E4D1AA6C09E84EAE",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -11.0,
+    -1.0,
+    -8.9
+   ],
+   "maxs": [
+    9.086,
+    4.88,
+    7.9
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et": {
+   "guid": "9D1506EFF4B503E6",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -12.7,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    11.6,
+    10.942,
+    7.22
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et": {
+   "guid": "F496E0A252FFB109",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -11.6,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    12.7,
+    11.706,
+    7.22
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et": {
+   "guid": "E226DFD3AD42C0FF",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -12.7,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    11.35,
+    9.267,
+    6.97
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et": {
+   "guid": "63437261D436FE27",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -11.05,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    12.7,
+    10.08,
+    6.572
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
   "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et": {
    "guid": "DF53ECD63C6C54A6",
    "class": "SCR_DestructibleBuildingEntity",

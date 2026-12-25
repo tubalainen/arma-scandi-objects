@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FC8ECAA5CFF3DA56}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Langning.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

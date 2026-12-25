@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "3FF57E76C3371C3D"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{7B91452868FC371A}Assets/Structures/Services/Nordic/Statligt/SO_Polishus_NO_Ruin.xob"
+  }
+ }
+}

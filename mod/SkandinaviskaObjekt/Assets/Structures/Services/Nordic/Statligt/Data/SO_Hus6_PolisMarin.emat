@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.0109 0.0169 0.0613 1
+ BCR_1 "{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds"
+ NMO_1 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{6861FCEE633EDFA1}" {
+  TilingU 0.5
+  TilingV 0.5
+ }
+ Metalness_1 0
+}

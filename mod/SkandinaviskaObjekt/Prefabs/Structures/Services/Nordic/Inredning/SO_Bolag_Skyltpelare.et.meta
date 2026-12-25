@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6E218E01447CE977}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Skyltpelare.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

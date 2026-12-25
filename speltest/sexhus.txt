@@ -1,0 +1,135 @@
+# skrivs av tools\sexhus\gen.py. Husens egna koordinater, golv 0.16, kulans mitt 1.36.
+H SO_Systembolaget_01.et
+D 6
+W dorr_entre 6.2 1.36 -7.1 6.2 1.36 -4.6
+W dorr_ytter -6.5 1.36 7.1 -6.5 1.36 4.6
+W dorr_lager -4 1.36 3.85 -4 1.36 1.35
+W dorr_personal 3 1.36 3.85 3 1.36 1.35
+W dorr_wc 6.55 1.36 4.6 4.65 1.36 4.6
+W gang_viner -7.75 1.36 -4.6 -7.75 1.36 1.5
+W gang_bak -7.2 1.36 1.5 2 1.36 1.5
+W kassagang 1.8 1.36 -1.7 1.8 1.36 -5.4
+X kassadisk 3.2 0.8 -1.5 3.2 0.8 -5.8
+X skyltfonster -3 1.6 -9 -3 1.6 -5
+C ute_fram -13 2.6 -19 0.55 0 0.8
+C ute_entre 11 2.2 -15 -0.42 0.03 0.9
+C in_butik 7.6 2.4 -5 -0.9 -0.16 0.42
+C in_hyllor -1.2 1.9 1.7 -0.95 -0.1 -0.45
+C in_lager 0.6 1.9 4.7 -1 -0.08 -0.1
+C in_personal 4.8 1.9 3.6 -0.85 -0.12 0.45
+B
+H SO_Alko_01.et
+D 6
+W dorr_entre -6.2 1.36 -7.1 -6.2 1.36 -4.6
+W dorr_ytter 6.5 1.36 7.1 6.5 1.36 4.6
+W dorr_lager 4 1.36 3.85 4 1.36 1.35
+W dorr_personal -3 1.36 3.85 -3 1.36 1.35
+W dorr_wc -6.55 1.36 4.6 -4.65 1.36 4.6
+W gang_viner 7.75 1.36 -4.6 7.75 1.36 1.5
+W gang_bak 7.2 1.36 1.5 -2 1.36 1.5
+W kassagang -1.8 1.36 -1.7 -1.8 1.36 -5.4
+X kassadisk -3.2 0.8 -1.5 -3.2 0.8 -5.8
+X skyltfonster 3 1.6 -9 3 1.6 -5
+C ute_fram 13 2.6 -19 -0.55 0 0.8
+C ute_entre -11 2.2 -15 0.42 0.03 0.9
+C in_butik -7.6 2.4 -5 0.9 -0.16 0.42
+C in_hyllor 1.2 1.9 1.7 0.95 -0.1 -0.45
+C in_lager -0.6 1.9 4.7 1 -0.08 -0.1
+C in_personal -4.8 1.9 3.6 0.85 -0.12 0.45
+B
+H SO_Polishus_SE.et
+D 12
+W dorr_glas_R -0.66 1.36 -7.6 -0.66 1.36 -5.1
+W dorr_glas_L 0.66 1.36 -7.6 0.66 1.36 -5.1
+W dorr_ytter -12.1 1.36 1 -9.6 1.36 1
+W dorr_kontor -5.2 1.36 -1.25 -5.2 1.36 1.25
+W dorr_reception 2.9 1.36 -1.25 2.9 1.36 1.25
+W dorr_forhor 5.9 1.36 -1.25 5.9 1.36 1.25
+W dorr_utrustning 9.1 1.36 -1.25 9.1 1.36 1.25
+W dorr_arkiv -5.3 1.36 3.25 -5.3 1.36 0.75
+W dorr_personal -1.5 1.36 3.25 -1.5 1.36 0.75
+W dorr_wc 3.6 1.36 2.95 3.6 1.36 1.05
+W dorr_cell_2 6.4 1.36 3.25 6.4 1.36 0.75
+W dorr_cell_1 9.3 1.36 3.25 9.3 1.36 0.75
+W korridor -9.8 1.36 1 9.6 1.36 1
+X receptionsdisk 0 0.8 -4.6 0 0.8 -1.8
+X cellfonster 6.4 2.1 4.8 6.4 2.1 8
+C ute_fram -13 3 -21 0.55 -0.02 0.8
+C ute_entre 7.5 2.2 -16 -0.6 0.02 0.85
+C in_reception -3.4 1.85 -5.8 0.55 -0.08 0.8
+C in_kontor -4.8 1.95 -0.5 -0.75 -0.16 -0.7
+C in_utrustning 8.2 1.9 -0.5 0.35 -0.1 -1
+C in_arrest 10.2 1.9 2.4 -0.35 -0.18 1
+B
+H SO_Polishus_NO.et
+D 12
+W dorr_glas_L 0.66 1.36 -7.6 0.66 1.36 -5.1
+W dorr_glas_R -0.66 1.36 -7.6 -0.66 1.36 -5.1
+W dorr_ytter 12.1 1.36 1 9.6 1.36 1
+W dorr_kontor 5.2 1.36 -1.25 5.2 1.36 1.25
+W dorr_reception -2.9 1.36 -1.25 -2.9 1.36 1.25
+W dorr_forhor -5.9 1.36 -1.25 -5.9 1.36 1.25
+W dorr_utrustning -9.1 1.36 -1.25 -9.1 1.36 1.25
+W dorr_arkiv 5.3 1.36 3.25 5.3 1.36 0.75
+W dorr_personal 1.5 1.36 3.25 1.5 1.36 0.75
+W dorr_wc -3.6 1.36 2.95 -3.6 1.36 1.05
+W dorr_cell_2 -6.4 1.36 3.25 -6.4 1.36 0.75
+W dorr_cell_1 -9.3 1.36 3.25 -9.3 1.36 0.75
+W korridor -9.8 1.36 1 9.6 1.36 1
+X receptionsdisk 0 0.8 -4.6 0 0.8 -1.8
+X cellfonster -6.4 2.1 4.8 -6.4 2.1 8
+C ute_fram 13 3 -21 -0.55 -0.02 0.8
+C ute_entre -7.5 2.2 -16 0.6 0.02 0.85
+C in_reception 3.4 1.85 -5.8 -0.55 -0.08 0.8
+C in_kontor 4.8 1.95 -0.5 0.75 -0.16 -0.7
+C in_utrustning -8.2 1.9 -0.5 -0.35 -0.1 -1
+C in_arrest -10.2 1.9 2.4 0.35 -0.18 1
+B
+H SO_Polishus_DK.et
+D 12
+W dorr_glas_R -0.66 1.36 -7.6 -0.66 1.36 -5.1
+W dorr_glas_L 0.66 1.36 -7.6 0.66 1.36 -5.1
+W dorr_ytter -12.1 1.36 1 -9.6 1.36 1
+W dorr_kontor -5.2 1.36 -1.25 -5.2 1.36 1.25
+W dorr_reception 2.9 1.36 -1.25 2.9 1.36 1.25
+W dorr_forhor 5.9 1.36 -1.25 5.9 1.36 1.25
+W dorr_utrustning 9.1 1.36 -1.25 9.1 1.36 1.25
+W dorr_arkiv -5.3 1.36 3.25 -5.3 1.36 0.75
+W dorr_personal -1.5 1.36 3.25 -1.5 1.36 0.75
+W dorr_wc 3.6 1.36 2.95 3.6 1.36 1.05
+W dorr_cell_2 6.4 1.36 3.25 6.4 1.36 0.75
+W dorr_cell_1 9.3 1.36 3.25 9.3 1.36 0.75
+W korridor -9.8 1.36 1 9.6 1.36 1
+X receptionsdisk 0 0.8 -4.6 0 0.8 -1.8
+X cellfonster 6.4 2.1 4.8 6.4 2.1 8
+C ute_fram -13 3 -21 0.55 -0.02 0.8
+C ute_entre 7.5 2.2 -16 -0.6 0.02 0.85
+C in_reception -3.4 1.85 -5.8 0.55 -0.08 0.8
+C in_kontor -4.8 1.95 -0.5 -0.75 -0.16 -0.7
+C in_utrustning 8.2 1.9 -0.5 0.35 -0.1 -1
+C in_arrest 10.2 1.9 2.4 -0.35 -0.18 1
+B
+H SO_Polishus_FI.et
+D 12
+W dorr_glas_L 0.66 1.36 -7.6 0.66 1.36 -5.1
+W dorr_glas_R -0.66 1.36 -7.6 -0.66 1.36 -5.1
+W dorr_ytter 12.1 1.36 1 9.6 1.36 1
+W dorr_kontor 5.2 1.36 -1.25 5.2 1.36 1.25
+W dorr_reception -2.9 1.36 -1.25 -2.9 1.36 1.25
+W dorr_forhor -5.9 1.36 -1.25 -5.9 1.36 1.25
+W dorr_utrustning -9.1 1.36 -1.25 -9.1 1.36 1.25
+W dorr_arkiv 5.3 1.36 3.25 5.3 1.36 0.75
+W dorr_personal 1.5 1.36 3.25 1.5 1.36 0.75
+W dorr_wc -3.6 1.36 2.95 -3.6 1.36 1.05
+W dorr_cell_2 -6.4 1.36 3.25 -6.4 1.36 0.75
+W dorr_cell_1 -9.3 1.36 3.25 -9.3 1.36 0.75
+W korridor -9.8 1.36 1 9.6 1.36 1
+X receptionsdisk 0 0.8 -4.6 0 0.8 -1.8
+X cellfonster -6.4 2.1 4.8 -6.4 2.1 8
+C ute_fram 13 3 -21 -0.55 -0.02 0.8
+C ute_entre -7.5 2.2 -16 0.6 0.02 0.85
+C in_reception 3.4 1.85 -5.8 -0.55 -0.08 0.8
+C in_kontor 4.8 1.95 -0.5 0.75 -0.16 -0.7
+C in_utrustning -8.2 1.9 -0.5 -0.35 -0.1 -1
+C in_arrest -10.2 1.9 2.4 0.35 -0.18 1
+B

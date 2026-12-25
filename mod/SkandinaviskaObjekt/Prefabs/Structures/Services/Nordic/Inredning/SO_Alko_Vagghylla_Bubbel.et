@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "6854605B81532FB8"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{F3FD052A1B8655B9}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Vagghylla_Bubbel.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

@@ -1,0 +1,66 @@
+MetaFileClass {
+ Name "{6320974B9D23F405}Assets/Structures/Services/Nordic/Statligt/SO_Alko_01_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{03EBA80938E12102}" {
+     SourceMaterial "SO_Hus6_Betong"
+     AssignedMaterial "{693AC421FD11CADD}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Betong.emat"
+    }
+    MaterialAssignClass "{FA09040219E76E31}" {
+     SourceMaterial "SO_Hus6_Sockel"
+     AssignedMaterial "{4802746C265CFFB7}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Sockel.emat"
+    }
+    MaterialAssignClass "{01B72062B43D5197}" {
+     SourceMaterial "SO_Hus6_PutsLjus"
+     AssignedMaterial "{02CB8B8D966CAA5E}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_PutsLjus.emat"
+    }
+    MaterialAssignClass "{6C456797CA814ADA}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{2869B68D25FD9886}" {
+     SourceMaterial "SO_Hus6_TakPapp"
+     AssignedMaterial "{1218502C9B0495A0}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_TakPapp.emat"
+    }
+    MaterialAssignClass "{719A819EF5B603C1}" {
+     SourceMaterial "SO_Hus6_INT_Tra"
+     AssignedMaterial "{C12CB984FC9D9F2B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Tra.emat"
+    }
+    MaterialAssignClass "{9538CCB6521A95AF}" {
+     SourceMaterial "SO_Hus6_Rod"
+     AssignedMaterial "{02B581FEE409DE63}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Rod.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Alko_01_Ruin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Alko_01_Ruin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

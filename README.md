@@ -30,6 +30,8 @@ Repot fylls på löpande.
 | Ladugård med brutet tak | `Agriculture/Nordic/Ladugard/` | egen modell |
 | Bensinstation Mackapär | `SO_Bensinstation_*`, `SO_Bensinpump_01` | egen modell |
 | Livsmedelsbutik CIPCA och korvkiosk | `SO_Lanthandel_01`, `SO_Korvkiosk_01` | egna modeller |
+| Systembolaget och Alko | `SO_Systembolaget_01`, `SO_Alko_01`, med egna hyllor, kassor och skyltar | egna modeller |
+| Polishus i Sverige, Norge, Danmark och Finland | `SO_Polishus_SE`, `_NO`, `_DK`, `_FI`, med reception, arrest och egen inredning | egna modeller |
 | Järnvägsstation Älgsjö | `Station/`, med perrong, spår och reklamaffischer | egen modell |
 | Vattentorn, betong och tegel | `SO_Vattentorn_*` | egna modeller |
 | Maskinhall och fabrik | `SO_Maskinhall_*`, `SO_Fabrik` | vanilla-hallar, nya färger, skyltar och egna påbyggnader |
@@ -37,7 +39,7 @@ Repot fylls på löpande.
 | Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
-| Flik i Game Master, "Svenska objekt" | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
+| Flik i Game Master, "Scandi objects" | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 
 Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
@@ -82,6 +84,12 @@ MIT gäller **inte**:
   - `Cultural/Nordic/SO_Kyrka_Landsort.et` och `Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et`
 - **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och
   affischen är inte våra att licensiera.
+- **Verkliga varumärken och vapen**: Systembolagets och Alkos märken samt polisens märken i Sverige, Norge, Danmark och Finland.
+  De tillhör sina ägare och licensieras inte här. Det gäller `Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_*` och
+  affischerna med samma märken. Husen är inte kopplade till eller godkända av bolagen eller myndigheterna. Svenska polisens
+  vapen är ritat av Koyos, efter Lokal_Profils `Polisen vapen.svg`
+  ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Polisen_vapen_bra.svg)), licens
+  [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Bilden är ändrad: nedskalad och inlagd i skyltar och affischer.
 - **Skärmbilderna**, i den mån de visar spelets innehåll och Workbench.
 - **Målningarna** nedan. De är i public domain och fria att använda, men är inte våra att licensiera.
 
@@ -95,6 +103,6 @@ MIT gäller **inte**:
 | `bauer_tuvstarr.jpg` | John Bauer, Ännu sitter Tuvstarr kvar (1913) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg) |
 
 En del bilder är gjorda med AI (via PixelDojo): reklamaffischerna i `tools/station/reklam/`, matbilderna i
-`tools/butik/motiv/`, delar av `tools/smaobjekt/kalla/`, `motiv/affisch.png` och `motiv/koppar_raw.png`. Varumärkena på dem är påhittade.
+`tools/butik/motiv/`, åtta affischbilder för Systembolaget, Alko och polisen (`motiv/`), delar av `tools/smaobjekt/kalla/`, `motiv/affisch.png` och `motiv/koppar_raw.png`. Varumärkena på dem är påhittade, utom på affischerna för Systembolaget, Alko och polisen.
 
 Socialmoderaterna är ett påhittat parti. Projektet är inte kopplat till eller godkänt av Bohemia Interactive.

@@ -1,0 +1,234 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{999C87B1813776D9}Assets/Structures/Services/Nordic/Statligt/SO_Polishus_DK.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{00F6CAF97C96969C}" : "{CBF503591C054345}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Brick_Large.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{31484CD3699604C9}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_DK_Ruin.et"
+    }
+   }
+   m_aInteriorQueryBoundingBoxes {
+    SCR_InteriorBoundingBox "{89030A4AEEF5B7E5}" {
+     m_vCenter PointInfo "{F0E5844A33A78F6B}" {
+      Offset 0 1.56 0
+     }
+     m_vScale 21.4 2.8 12.4
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{F38930DC06BC7778}Prefabs/Structures/BuildingParts/Doors/DoorSet_Office_E_Balcony_R_SPE.et" {
+   ID "E90CB2596A448C0C"
+   coords -0.78 0.16 -6.35
+   angles 0 180 0
+  }
+  GenericEntity : "{6737D0D3B83CFBAD}Prefabs/Structures/BuildingParts/Doors/DoorSet_Office_E_Balcony_L_SPE.et" {
+   ID "B0B018D989AE128E"
+   coords 0.78 0.16 -6.35
+   angles 0 180 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "A7482B628688773A"
+   components {
+    Hierarchy "{4BA1C44EA42FDDEA}" {
+    }
+   }
+   coords -9.2 1.82 -6.35
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "97B4FA67FE3DABFC"
+   components {
+    Hierarchy "{74A83B5A34503A65}" {
+    }
+   }
+   coords -6.4 1.82 -6.35
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "083F9ECEFBDF78EB"
+   components {
+    Hierarchy "{3B1C0F999F026694}" {
+    }
+   }
+   coords -2.9 1.82 -6.35
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "25548E076C6430C4"
+   components {
+    Hierarchy "{580ADAC0A234DC25}" {
+    }
+   }
+   coords 2.9 1.82 -6.35
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "C0AB9A1361BE3572"
+   components {
+    Hierarchy "{B1E4086DD6FA3353}" {
+    }
+   }
+   coords 5.9 1.82 -6.35
+  }
+  Building : "{77FC91AED697C759}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_130x72_2_B.et" {
+   ID "C558FDD7AA2DA1D3"
+   components {
+    Hierarchy "{77EC3F7F941226FB}" {
+    }
+   }
+   coords 9.2 2.22 -6.35
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "8C58132BE20D0076"
+   components {
+    Hierarchy "{9DB08FD078EBD68A}" {
+    }
+   }
+   coords -9 1.82 6.35
+   angles 0 180 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "07C9729C0C285324"
+   components {
+    Hierarchy "{496605C0F83E4063}" {
+    }
+   }
+   coords -6.2 1.82 6.35
+   angles 0 180 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "EEFAB87CF3CC7E13"
+   components {
+    Hierarchy "{B80DD2872D1315BA}" {
+    }
+   }
+   coords -2.9 1.82 6.35
+   angles 0 180 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "D684CF0A52FCB5AE"
+   components {
+    Hierarchy "{217D12DBF31DE5FB}" {
+    }
+   }
+   coords 0.2 1.82 6.35
+   angles 0 180 0
+  }
+  Building : "{47133483B8582332}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_90x72_1_B.et" {
+   ID "7228004AED517071"
+   components {
+    Hierarchy "{8007F7338D0A90FA}" {
+    }
+   }
+   coords 3.6 2.02 6.35
+   angles 0 180 0
+  }
+  Building : "{47133483B8582332}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_90x72_1_B.et" {
+   ID "919B8EF88C3A9EC5"
+   components {
+    Hierarchy "{E8683CB14664152B}" {
+    }
+   }
+   coords 6.4 2.27 6.35
+   angles 0 180 0
+  }
+  Building : "{47133483B8582332}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_90x72_1_B.et" {
+   ID "794F54C0CF9D0BE0"
+   components {
+    Hierarchy "{0CC0EB9AA8E219DD}" {
+    }
+   }
+   coords 9.3 2.27 6.35
+   angles 0 180 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "C67A81FC31CD0E08"
+   components {
+    Hierarchy "{BAEDD3B4CE62F1C8}" {
+    }
+   }
+   coords -10.85 1.82 -3.2
+   angles 0 90 0
+  }
+  Building : "{5264A6B356447D10}Prefabs/Structures/BuildingParts/Windows/Win_WoodenHouse_E/Win_woodenhouse_130x142_0_B.et" {
+   ID "5FEBE7A285ACE293"
+   components {
+    Hierarchy "{4A4510AAD44E37E6}" {
+    }
+   }
+   coords -10.85 1.82 4.2
+   angles 0 90 0
+  }
+  Building : "{77FC91AED697C759}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_130x72_2_B.et" {
+   ID "64DE6ED64EC9E0FF"
+   components {
+    Hierarchy "{E9A6778BC5B52032}" {
+    }
+   }
+   coords 10.85 2.22 -3.2
+   angles 0 270 0
+  }
+  GenericEntity : "{96FE174FB59A3532}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_EXT_ST_B_brown.et" {
+   ID "FC2C28B7EE366C79"
+   coords -10.85 0.16 1
+   angles 0 270 0
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "C189C385DDEB4D35"
+   coords -5.2 0.16 0
+   angles 0 180 0
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "EC1A3B858BC3BCAF"
+   coords 2.9 0.16 0
+   angles 0 180 0
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "B000FEE72E37B0C7"
+   coords 5.9 0.16 0
+   angles 0 180 0
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "E318A017391037E0"
+   coords 9.1 0.16 0
+   angles 0 180 0
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "F76464AA7A70CB35"
+   coords -5.3 0.16 2
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "1E3B9306AD7ADDC9"
+   coords -1.5 0.16 2
+  }
+  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+   ID "B284FFA4BC108E7A"
+   coords 3.6 0.16 2
+  }
+  GenericEntity : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+   ID "3A5141E75E96F2C9"
+   coords 6.4 0.16 2
+  }
+  GenericEntity : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+   ID "A0E0E523968D3583"
+   coords 9.3 0.16 2
+  }
+  GenericEntity : "{5DEB31B69E0DFB9D}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_DK_furniture_01.et" {
+   ID "0454DB0165517DC8"
+   coords 0 0 0
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "EDF5286ACC5B84B4"
+   coords 0 1.96 -1.9
+  }
+ }
+}

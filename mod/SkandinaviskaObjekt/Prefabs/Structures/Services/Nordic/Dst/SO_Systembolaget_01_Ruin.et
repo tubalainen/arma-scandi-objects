@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "56DDA3B2855675BA"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{0C1979646D8F02FA}Assets/Structures/Services/Nordic/Statligt/SO_Systembolaget_01_Ruin.xob"
+  }
+ }
+}

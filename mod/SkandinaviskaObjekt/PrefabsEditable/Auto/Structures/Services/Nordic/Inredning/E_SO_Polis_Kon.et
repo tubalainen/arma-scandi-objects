@@ -1,0 +1,35 @@
+GenericEntity : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+ ID "42C012D8A8D3982F"
+ components {
+  SCR_EditableEntityComponent "{AECC47045B72E652}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis, trafikkon (traffic cone)"
+    m_Image "{F4366CAFE4F14EA8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Kon.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{2CC4D12F0A7BD1D5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{38EC74F4E1FEF31F}" {
+     m_iParentID -1
+     m_Mesh "{860FA065AB9D4DF5}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Kon.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

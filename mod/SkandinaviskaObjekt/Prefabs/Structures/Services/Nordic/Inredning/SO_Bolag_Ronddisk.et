@@ -1,0 +1,12 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "953965BEDBFDD5E2"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{6E8D1B6351FA10D1}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Ronddisk.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

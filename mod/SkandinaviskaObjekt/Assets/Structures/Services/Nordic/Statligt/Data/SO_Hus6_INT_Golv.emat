@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.4645 0.465 0.4465 1
+ BCR_1 "{A83CB1EA60A20F84}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_BCR.edds"
+ NMO_1 "{90E40A78B9D55D1A}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{0212ECE0DFFEA6D8}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{C12EF05DA959F3A4}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_FI.et" {
+ ID "73F4297AA3788D97"
+ components {
+  SCR_EditableEntityComponent "{01E62A9CFFE8DF6F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Finland, receptionsdisk (front desk)"
+    m_Image "{0B85C3C6196A4F7C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Disk_FI.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E60A8B459C888C4C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{B5C235ECEB1B95A6}" {
+     m_iParentID -1
+     m_Mesh "{1B00632A55120F14}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Disk_FI.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

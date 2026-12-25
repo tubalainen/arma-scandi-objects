@@ -1,0 +1,35 @@
+GenericEntity : "{A299A9DF88BD9BAB}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_NO.et" {
+ ID "EFCD5E16CE1A272A"
+ components {
+  SCR_EditableEntityComponent "{0DEA31BECF6C1E78}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Norge, skyltstolpe (sign post)"
+    m_Image "{B3CD1804AE3139ED}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Skyltstolpe_NO.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{FD3D16FA608D3EA3}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7D2F09F9E069A270}" {
+     m_iParentID -1
+     m_Mesh "{86956F365176A072}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Skyltstolpe_NO.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

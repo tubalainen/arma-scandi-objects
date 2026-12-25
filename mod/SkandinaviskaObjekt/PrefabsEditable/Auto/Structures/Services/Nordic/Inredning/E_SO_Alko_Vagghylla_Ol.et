@@ -1,0 +1,35 @@
+GenericEntity : "{75C81506E1C43F05}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Ol.et" {
+ ID "9C305F427E475326"
+ components {
+  SCR_EditableEntityComponent "{5CBEB862B50B3735}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, vägghylla, öl (wall shelf, beer)"
+    m_Image "{0D641F75C437468D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Vagghylla_Ol.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{48D0589DBE9133DD}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{79947377E0F3DC16}" {
+     m_iParentID -1
+     m_Mesh "{75EE12B5C344F1E3}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Vagghylla_Ol.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

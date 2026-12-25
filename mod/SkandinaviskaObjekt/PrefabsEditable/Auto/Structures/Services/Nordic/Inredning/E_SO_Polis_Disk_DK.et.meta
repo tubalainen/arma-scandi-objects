@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{15C258B030B0A1A6}PrefabsEditable/Auto/Structures/Services/Nordic/Inredning/E_SO_Polis_Disk_DK.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

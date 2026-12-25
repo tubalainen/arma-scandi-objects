@@ -1,0 +1,6 @@
+SO_Systembolaget_01: 4303 kontroller, 0 fel, 120 delar
+SO_Alko_01: 4303 kontroller, 0 fel, 120 delar
+SO_Polishus_SE: 6718 kontroller, 0 fel, 150 delar
+SO_Polishus_NO: 6718 kontroller, 0 fel, 150 delar
+SO_Polishus_DK: 6718 kontroller, 0 fel, 150 delar
+SO_Polishus_FI: 6718 kontroller, 0 fel, 150 delar

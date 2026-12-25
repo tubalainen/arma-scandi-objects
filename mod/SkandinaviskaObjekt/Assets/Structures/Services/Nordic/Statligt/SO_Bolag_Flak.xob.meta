@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{E8F5B996F8EB30F4}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Flak.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1F97CA6C4F698D58}" {
+     SourceMaterial "SO_Hus6_INT_Tra"
+     AssignedMaterial "{C12CB984FC9D9F2B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Tra.emat"
+    }
+    MaterialAssignClass "{BFC8614FFCA8B5BC}" {
+     SourceMaterial "SO_Hus6_INT_Plast"
+     AssignedMaterial "{C0F6E431FEC224D9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Plast.emat"
+    }
+    MaterialAssignClass "{266D75C7DF52C010}" {
+     SourceMaterial "SO_Skylt_Bolag"
+     AssignedMaterial "{F2DD8284547DC9EF}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Bolag.emat"
+    }
+    MaterialAssignClass "{63F3950900AA6A8D}" {
+     SourceMaterial "SO_Skylt_Flaskor"
+     AssignedMaterial "{F3EBA72827408D83}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Flaskor.emat"
+    }
+    MaterialAssignClass "{79A48F84337AC597}" {
+     SourceMaterial "SO_Hus6_INT_Mork"
+     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
+    }
+    MaterialAssignClass "{1FD19D5BF4876F31}" {
+     SourceMaterial "SO_Hus6_Mork"
+     AssignedMaterial "{A8DF3E5F7BBF409B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Mork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Bolag_Flak {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Bolag_Flak {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

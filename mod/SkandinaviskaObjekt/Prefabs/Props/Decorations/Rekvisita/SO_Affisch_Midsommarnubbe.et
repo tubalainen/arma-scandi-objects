@@ -1,0 +1,13 @@
+GenericEntity : "{335D3C121AF1A613}Prefabs/Props/Commercial/Posters/PosterSingle_A1.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{52F6F654EA1185DE}" {
+     SourceMaterial "Poster_A1_mat"
+     AssignedMaterial "{D88288A5A5AD649A}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Midsommarnubbe.emat"
+    }
+   }
+  }
+ }
+}

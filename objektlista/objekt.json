@@ -1,6 +1,6 @@
 {
  "format": 1,
- "genererad": "2026-12-23",
+ "genererad": "2026-12-25",
  "addon": {
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
@@ -1605,6 +1605,282 @@
    "variantgrupp": null,
    "status": "skript",
    "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Systembolaget_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et",
+   "guid": "8C8EFD55DDC2E0B9",
+   "resurs": "{8C8EFD55DDC2E0B9}Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Nordic/Statligt/SO_Systembolaget_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -9.7,
+    -1.0,
+    -8.9
+   ],
+   "maxs": [
+    9.7,
+    6.449,
+    7.9
+   ],
+   "bredd_x": 19.4,
+   "djup_z": 16.8,
+   "hojd": 6.4,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    0.0,
+    -0.5
+   ],
+   "yta_m2": 326,
+   "svenskt_namn": "Systembolaget, butik (Sverige)",
+   "kategori": "Building_Commercial",
+   "osm": [
+    "shop=alcohol"
+   ],
+   "lantmateriet": [
+    "Verksamhet"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.16,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Alko_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Alko_01.et",
+   "guid": "E4D1AA6C09E84EAE",
+   "resurs": "{E4D1AA6C09E84EAE}Prefabs/Structures/Services/Nordic/SO_Alko_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Nordic/Statligt/SO_Alko_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -11.0,
+    -1.0,
+    -8.9
+   ],
+   "maxs": [
+    9.086,
+    4.88,
+    7.9
+   ],
+   "bredd_x": 20.1,
+   "djup_z": 16.8,
+   "hojd": 4.9,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    -0.96,
+    -0.5
+   ],
+   "yta_m2": 337,
+   "svenskt_namn": "Alko, butik (Finland)",
+   "kategori": "Building_Commercial",
+   "osm": [
+    "shop=alcohol"
+   ],
+   "lantmateriet": [
+    "Verksamhet"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.16,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Polishus_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et",
+   "guid": "9D1506EFF4B503E6",
+   "resurs": "{9D1506EFF4B503E6}Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Nordic/Statligt/SO_Polishus_SE.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -12.7,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    11.6,
+    10.942,
+    7.22
+   ],
+   "bredd_x": 24.3,
+   "djup_z": 16.6,
+   "hojd": 10.9,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    -0.55,
+    -1.09
+   ],
+   "yta_m2": 404,
+   "svenskt_namn": "Polishus, Sverige",
+   "kategori": "Building_Civic",
+   "osm": [
+    "amenity=police"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Polisstation"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.16,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Polishus_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et",
+   "guid": "F496E0A252FFB109",
+   "resurs": "{F496E0A252FFB109}Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Nordic/Statligt/SO_Polishus_NO.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -11.6,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    12.7,
+    11.706,
+    7.22
+   ],
+   "bredd_x": 24.3,
+   "djup_z": 16.6,
+   "hojd": 11.7,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    0.55,
+    -1.09
+   ],
+   "yta_m2": 404,
+   "svenskt_namn": "Polishus, Norge",
+   "kategori": "Building_Civic",
+   "osm": [
+    "amenity=police"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Polisstation"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.16,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Polishus_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et",
+   "guid": "E226DFD3AD42C0FF",
+   "resurs": "{E226DFD3AD42C0FF}Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Nordic/Statligt/SO_Polishus_DK.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -12.7,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    11.35,
+    9.267,
+    6.97
+   ],
+   "bredd_x": 24.0,
+   "djup_z": 16.4,
+   "hojd": 9.3,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    -0.67,
+    -1.22
+   ],
+   "yta_m2": 394,
+   "svenskt_namn": "Polishus, Danmark",
+   "kategori": "Building_Civic",
+   "osm": [
+    "amenity=police"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Polisstation"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.16,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Polishus_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et",
+   "guid": "63437261D436FE27",
+   "resurs": "{63437261D436FE27}Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Nordic/Statligt/SO_Polishus_FI.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -11.05,
+    -1.0,
+    -9.4
+   ],
+   "maxs": [
+    12.7,
+    10.08,
+    6.572
+   ],
+   "bredd_x": 23.8,
+   "djup_z": 16.0,
+   "hojd": 10.1,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    0.82,
+    -1.41
+   ],
+   "yta_m2": 379,
+   "svenskt_namn": "Polishus, Finland",
+   "kategori": "Building_Civic",
+   "osm": [
+    "amenity=police"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Polisstation"
+   ],
+   "framsida_grader": 180,
+   "golv_m": 0.16,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -3918,6 +4194,30 @@
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
   {
+   "namn": "SO_Affisch_Balte",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et",
+   "guid": "6DA34C3DC2602BD8",
+   "resurs": "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Belte",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Belte.et",
+   "guid": "DD9C156F70CDC03A",
+   "resurs": "{DD9C156F70CDC03A}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Belte.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Cykellygte",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Cykellygte.et",
+   "guid": "7B93A3E13B7D92B9",
+   "resurs": "{7B93A3E13B7D92B9}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Cykellygte.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
    "namn": "SO_Affisch_Dansband",
    "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et",
    "guid": "C423C01FEAD064E1",
@@ -3934,10 +4234,58 @@
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
   {
+   "namn": "SO_Affisch_Fjellvett",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fjellvett.et",
+   "guid": "14C5006E157A0BA1",
+   "resurs": "{14C5006E157A0BA1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fjellvett.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Hirvivaara",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Hirvivaara.et",
+   "guid": "3A2A4CE0B7848B73",
+   "resurs": "{3A2A4CE0B7848B73}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Hirvivaara.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Ikaraja",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Ikaraja.et",
+   "guid": "AC4AE5CC03655363",
+   "resurs": "{AC4AE5CC03655363}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Ikaraja.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Inbrott",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et",
+   "guid": "8FC6672D99FD6DD6",
+   "resurs": "{8FC6672D99FD6DD6}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Juhannus",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Juhannus.et",
+   "guid": "FF6C316702E85CEE",
+   "resurs": "{FF6C316702E85CEE}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Juhannus.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
    "namn": "SO_Affisch_Kraftskiva",
    "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et",
    "guid": "3691392D38380317",
    "resurs": "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Langning",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Langning.et",
+   "guid": "FC8ECAA5CFF3DA56",
+   "resurs": "{FC8ECAA5CFF3DA56}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Langning.et",
    "publik": true,
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
@@ -3958,6 +4306,14 @@
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
   {
+   "namn": "SO_Affisch_Midsommarnubbe",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommarnubbe.et",
+   "guid": "66C3A30AD577A87A",
+   "resurs": "{66C3A30AD577A87A}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommarnubbe.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
    "namn": "SO_Affisch_Nationaldag",
    "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et",
    "guid": "B7E85F66BE9FFFFF",
@@ -3974,10 +4330,74 @@
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
   {
+   "namn": "SO_Affisch_Sele",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Sele.et",
+   "guid": "A4FEA65A10FE9934",
+   "resurs": "{A4FEA65A10FE9934}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Sele.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
    "namn": "SO_Affisch_Socialmoderaterna",
    "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et",
    "guid": "698EDD5C2791CE61",
    "resurs": "{698EDD5C2791CE61}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Tip",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tip.et",
+   "guid": "6E93081F999E9C8E",
+   "resurs": "{6E93081F999E9C8E}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tip.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Tips",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et",
+   "guid": "8D2FCC03E290C0D0",
+   "resurs": "{8D2FCC03E290C0D0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_TipsNO",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_TipsNO.et",
+   "guid": "A2DD9A35A6CE125E",
+   "resurs": "{A2DD9A35A6CE125E}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_TipsNO.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Turvavyo",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Turvavyo.et",
+   "guid": "79BA65ACDA58D9AE",
+   "resurs": "{79BA65ACDA58D9AE}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Turvavyo.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Vihje",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vihje.et",
+   "guid": "05255E7ADCD6E1F2",
+   "resurs": "{05255E7ADCD6E1F2}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vihje.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Viinimessut",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Viinimessut.et",
+   "guid": "C892D9C49E1020CE",
+   "resurs": "{C892D9C49E1020CE}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Viinimessut.et",
+   "publik": true,
+   "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
+  },
+  {
+   "namn": "SO_Affisch_Vinprovning",
+   "prefab": "Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vinprovning.et",
+   "guid": "CFF9A63457809C35",
+   "resurs": "{CFF9A63457809C35}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vinprovning.et",
    "publik": true,
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
@@ -6090,6 +6510,638 @@
    "prefab": "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et",
    "guid": "A76716BE8581A67A",
    "resurs": "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_01_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Alko_01_Ruin.et",
+   "guid": "8B9AF4765EC698AD",
+   "resurs": "{8B9AF4765EC698AD}Prefabs/Structures/Services/Nordic/Dst/SO_Alko_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Polishus_DK_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_DK_Ruin.et",
+   "guid": "31484CD3699604C9",
+   "resurs": "{31484CD3699604C9}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_DK_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Polishus_FI_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_FI_Ruin.et",
+   "guid": "9E43CB5363CB3564",
+   "resurs": "{9E43CB5363CB3564}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_FI_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Polishus_NO_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_NO_Ruin.et",
+   "guid": "E692FA9A399D7CB4",
+   "resurs": "{E692FA9A399D7CB4}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_NO_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Polishus_SE_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Ruin.et",
+   "guid": "1BFD204066AF9313",
+   "resurs": "{1BFD204066AF9313}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Systembolaget_01_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Systembolaget_01_Ruin.et",
+   "guid": "CD004DC316DCAFEC",
+   "resurs": "{CD004DC316DCAFEC}Prefabs/Structures/Services/Nordic/Dst/SO_Systembolaget_01_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Alko_01_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Alko_01_furniture_01.et",
+   "guid": "046BDB12C1497055",
+   "resurs": "{046BDB12C1497055}Prefabs/Structures/Services/Nordic/Furniture/SO_Alko_01_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Polishus_DK_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_DK_furniture_01.et",
+   "guid": "5DEB31B69E0DFB9D",
+   "resurs": "{5DEB31B69E0DFB9D}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_DK_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Polishus_FI_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_FI_furniture_01.et",
+   "guid": "76AA88EF8134222F",
+   "resurs": "{76AA88EF8134222F}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_FI_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Polishus_NO_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_NO_furniture_01.et",
+   "guid": "1D481FE321F47306",
+   "resurs": "{1D481FE321F47306}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_NO_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Polishus_SE_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_furniture_01.et",
+   "guid": "74636C4898F1F3AA",
+   "resurs": "{74636C4898F1F3AA}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Systembolaget_01_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Systembolaget_01_furniture_01.et",
+   "guid": "A032084A39607259",
+   "resurs": "{A032084A39607259}Prefabs/Structures/Services/Nordic/Furniture/SO_Systembolaget_01_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Broschyrstall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Broschyrstall.et",
+   "guid": "20997AC0DCF10AE4",
+   "resurs": "{20997AC0DCF10AE4}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Broschyrstall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Flak",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Flak.et",
+   "guid": "777617F987D7E6F7",
+   "resurs": "{777617F987D7E6F7}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Flak.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Gondol_Ol",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Gondol_Ol.et",
+   "guid": "CDA8302B3EC7F210",
+   "resurs": "{CDA8302B3EC7F210}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Gondol_Ol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Gondol_Vin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Gondol_Vin.et",
+   "guid": "697EA1BB88A41BFC",
+   "resurs": "{697EA1BB88A41BFC}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Gondol_Vin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Kassa_H",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_H.et",
+   "guid": "1F789EE31F86DD2E",
+   "resurs": "{1F789EE31F86DD2E}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_H.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Kassa_V",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_V.et",
+   "guid": "4F839044D516DE70",
+   "resurs": "{4F839044D516DE70}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_V.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Ronddisk",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Ronddisk.et",
+   "guid": "0F2D1F6F6091D493",
+   "resurs": "{0F2D1F6F6091D493}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Ronddisk.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Skyltpelare",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Skyltpelare.et",
+   "guid": "B784BB33D859C509",
+   "resurs": "{B784BB33D859C509}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Skyltpelare.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Vagghylla_Alkoholfritt",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Alkoholfritt.et",
+   "guid": "2C7F81B663E47F74",
+   "resurs": "{2C7F81B663E47F74}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Alkoholfritt.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Vagghylla_Bubbel",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Bubbel.et",
+   "guid": "9BFA0D7929F96DED",
+   "resurs": "{9BFA0D7929F96DED}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Bubbel.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Vagghylla_Ol",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Ol.et",
+   "guid": "75C81506E1C43F05",
+   "resurs": "{75C81506E1C43F05}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Ol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Vagghylla_Rott",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Rott.et",
+   "guid": "0FDBEB94658D2266",
+   "resurs": "{0FDBEB94658D2266}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Rott.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Vagghylla_Sprit",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Sprit.et",
+   "guid": "E62742BE20C3CE0D",
+   "resurs": "{E62742BE20C3CE0D}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Sprit.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Alko_Vagghylla_Vitt",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Vitt.et",
+   "guid": "A8A3BD843BBF5CF1",
+   "resurs": "{A8A3BD843BBF5CF1}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Vitt.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Broschyrstall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Broschyrstall.et",
+   "guid": "00B0B26200402E9F",
+   "resurs": "{00B0B26200402E9F}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Broschyrstall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Flak",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Flak.et",
+   "guid": "44827FA3C313EDD1",
+   "resurs": "{44827FA3C313EDD1}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Flak.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Gondol_Ol",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Ol.et",
+   "guid": "0042C7413C783C47",
+   "resurs": "{0042C7413C783C47}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Ol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Gondol_Vin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Vin.et",
+   "guid": "A27E28C402015AA3",
+   "resurs": "{A27E28C402015AA3}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Vin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Kassa_H",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_H.et",
+   "guid": "53A6378289DC7253",
+   "resurs": "{53A6378289DC7253}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_H.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Kassa_V",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_V.et",
+   "guid": "001E28EECECB0A45",
+   "resurs": "{001E28EECECB0A45}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_V.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Ronddisk",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Ronddisk.et",
+   "guid": "2717967E3CD9DBBD",
+   "resurs": "{2717967E3CD9DBBD}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Ronddisk.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Skyltpelare",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Skyltpelare.et",
+   "guid": "6E218E01447CE977",
+   "resurs": "{6E218E01447CE977}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Skyltpelare.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Vagghylla_Alkoholfritt",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Alkoholfritt.et",
+   "guid": "2CDB70ABD85A715B",
+   "resurs": "{2CDB70ABD85A715B}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Alkoholfritt.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Vagghylla_Bubbel",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Bubbel.et",
+   "guid": "95D95DC51A9AB1B3",
+   "resurs": "{95D95DC51A9AB1B3}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Bubbel.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Vagghylla_Ol",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Ol.et",
+   "guid": "601DBBDE28D562D5",
+   "resurs": "{601DBBDE28D562D5}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Ol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Vagghylla_Rott",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Rott.et",
+   "guid": "DE8DFCF998065198",
+   "resurs": "{DE8DFCF998065198}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Rott.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Vagghylla_Sprit",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Sprit.et",
+   "guid": "E5EF471D593DA63D",
+   "resurs": "{E5EF471D593DA63D}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Sprit.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bolag_Vagghylla_Vitt",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Vitt.et",
+   "guid": "C8C17ACC15366F98",
+   "resurs": "{C8C17ACC15366F98}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Vitt.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Anslagstavla_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_DK.et",
+   "guid": "7B7120603001F250",
+   "resurs": "{7B7120603001F250}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Anslagstavla_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_FI.et",
+   "guid": "77762221045889EC",
+   "resurs": "{77762221045889EC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Anslagstavla_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_NO.et",
+   "guid": "F4779B0EE9BA38DF",
+   "resurs": "{F4779B0EE9BA38DF}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Anslagstavla_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et",
+   "guid": "50B550EE1D1E90CE",
+   "resurs": "{50B550EE1D1E90CE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Avsparrning_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_DK.et",
+   "guid": "720E5F55E44997AC",
+   "resurs": "{720E5F55E44997AC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Avsparrning_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_FI.et",
+   "guid": "2890EE000AD9E983",
+   "resurs": "{2890EE000AD9E983}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Avsparrning_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_NO.et",
+   "guid": "19A4B799460346EA",
+   "resurs": "{19A4B799460346EA}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Avsparrning_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_SE.et",
+   "guid": "A7D8FD67D0B2CE90",
+   "resurs": "{A7D8FD67D0B2CE90}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Brits",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Brits.et",
+   "guid": "EEF9F05E75D55AFC",
+   "resurs": "{EEF9F05E75D55AFC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Brits.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Celltoalett",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Celltoalett.et",
+   "guid": "9BE19FFD1B76F3CA",
+   "resurs": "{9BE19FFD1B76F3CA}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Celltoalett.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Disk_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_DK.et",
+   "guid": "F9674C942371AB03",
+   "resurs": "{F9674C942371AB03}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Disk_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_FI.et",
+   "guid": "C12EF05DA959F3A4",
+   "resurs": "{C12EF05DA959F3A4}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Disk_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_NO.et",
+   "guid": "59235AF22D4E1BA1",
+   "resurs": "{59235AF22D4E1BA1}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Disk_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_SE.et",
+   "guid": "4753ACB4E7C745CF",
+   "resurs": "{4753ACB4E7C745CF}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Flagga_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_DK.et",
+   "guid": "547376A43140915F",
+   "resurs": "{547376A43140915F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Flagga_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_FI.et",
+   "guid": "6361D6D7E52F5B7D",
+   "resurs": "{6361D6D7E52F5B7D}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Flagga_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_NO.et",
+   "guid": "FA107D854298EC1C",
+   "resurs": "{FA107D854298EC1C}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Flagga_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et",
+   "guid": "D6081809EC29847F",
+   "resurs": "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Forhorsbord",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Forhorsbord.et",
+   "guid": "829ACAF1F0E58614",
+   "resurs": "{829ACAF1F0E58614}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Forhorsbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Fotovagg_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_DK.et",
+   "guid": "2230C516989AA8AC",
+   "resurs": "{2230C516989AA8AC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Fotovagg_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_FI.et",
+   "guid": "DC79400985094D00",
+   "resurs": "{DC79400985094D00}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Fotovagg_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_NO.et",
+   "guid": "06BDB5D30EA26D02",
+   "resurs": "{06BDB5D30EA26D02}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Fotovagg_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_SE.et",
+   "guid": "99A84863A0C7E819",
+   "resurs": "{99A84863A0C7E819}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Klappskap",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et",
+   "guid": "A3E27119AC3016E3",
+   "resurs": "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Kon",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et",
+   "guid": "E1E6337D0E1A1C49",
+   "resurs": "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Radiobord_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_DK.et",
+   "guid": "4CEB54900DDC8B75",
+   "resurs": "{4CEB54900DDC8B75}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Radiobord_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_FI.et",
+   "guid": "C87E42630C7B2A7D",
+   "resurs": "{C87E42630C7B2A7D}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Radiobord_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_NO.et",
+   "guid": "3041BE83C103D80F",
+   "resurs": "{3041BE83C103D80F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Radiobord_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_SE.et",
+   "guid": "FEEF930B43D0DFB5",
+   "resurs": "{FEEF930B43D0DFB5}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Skyltstolpe_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_DK.et",
+   "guid": "DF6FB35D9FC60C62",
+   "resurs": "{DF6FB35D9FC60C62}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Skyltstolpe_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_FI.et",
+   "guid": "D614109C404F8528",
+   "resurs": "{D614109C404F8528}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Skyltstolpe_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_NO.et",
+   "guid": "A299A9DF88BD9BAB",
+   "resurs": "{A299A9DF88BD9BAB}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Skyltstolpe_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et",
+   "guid": "F2654B92B74E6AE2",
+   "resurs": "{F2654B92B74E6AE2}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Vantbank",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et",
+   "guid": "50B8BF2AF7B11502",
+   "resurs": "{50B8BF2AF7B11502}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Vapenskap",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vapenskap.et",
+   "guid": "D07D4C0D4EF9B702",
+   "resurs": "{D07D4C0D4EF9B702}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vapenskap.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Whiteboard_DK",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_DK.et",
+   "guid": "70B600A56A97F9BC",
+   "resurs": "{70B600A56A97F9BC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_DK.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Whiteboard_FI",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_FI.et",
+   "guid": "32486770F6C1499A",
+   "resurs": "{32486770F6C1499A}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_FI.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Whiteboard_NO",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_NO.et",
+   "guid": "123DF4114E6D2F30",
+   "resurs": "{123DF4114E6D2F30}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_NO.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Whiteboard_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_SE.et",
+   "guid": "AB6438024B705CED",
+   "resurs": "{AB6438024B705CED}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_SE.et",
    "publik": true,
    "typ": "byggdel eller butiksinredning, ingår i huset"
   }

@@ -1,0 +1,35 @@
+GenericEntity : "{A8A3BD843BBF5CF1}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Vagghylla_Vitt.et" {
+ ID "E087C7E6F74FA4C8"
+ components {
+  SCR_EditableEntityComponent "{A5A93BE6F8868F70}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Alko, vägghylla, vitt vin (wall shelf, white wine)"
+    m_Image "{3E0A15177DEFA41B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alko_Vagghylla_Vitt.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7E8FC434358533B6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{6E20DCFB2C2B0ED9}" {
+     m_iParentID -1
+     m_Mesh "{37C1FE5B808E37AD}Assets/Structures/Services/Nordic/Statligt/SO_Alko_Vagghylla_Vitt.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{44827FA3C313EDD1}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Flak.et" {
+ ID "1E89D430ECE20897"
+ components {
+  SCR_EditableEntityComponent "{874587E44BB9EE39}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Systembolaget, ölflak på pall (beer trays)"
+    m_Image "{1079500FE25D921C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bolag_Flak.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C73CB06C3F383B96}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{49434B9EBE09635B}" {
+     m_iParentID -1
+     m_Mesh "{E8F5B996F8EB30F4}Assets/Structures/Services/Nordic/Statligt/SO_Bolag_Flak.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

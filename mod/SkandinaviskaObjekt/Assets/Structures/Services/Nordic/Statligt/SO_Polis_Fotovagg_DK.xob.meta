@@ -1,0 +1,44 @@
+MetaFileClass {
+ Name "{8066BBB7FA72BE20}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Fotovagg_DK.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E2E0DF9DB04F1A20}" {
+     SourceMaterial "SO_Hus6_Vit"
+     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
+    }
+    MaterialAssignClass "{4BE78CA48F9FFD5C}" {
+     SourceMaterial "SO_Skylt_PolisDK"
+     AssignedMaterial "{44845E6B14CD0465}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisDK.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Fotovagg_DK {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Fotovagg_DK {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

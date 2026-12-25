@@ -1,0 +1,35 @@
+GenericEntity : "{70B600A56A97F9BC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_DK.et" {
+ ID "3AE0BF9CF83B1080"
+ components {
+  SCR_EditableEntityComponent "{4ECFEE36D3CBD069}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Polis Danmark, whiteboard"
+    m_Image "{E68C7D0E64A1E6F3}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Polis_Whiteboard_DK.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_SERVICES ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{33917233AE583647}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AD8E02D6131F7F7E}" {
+     m_iParentID -1
+     m_Mesh "{8BE464CD83728030}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Whiteboard_DK.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}
