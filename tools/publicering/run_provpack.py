@@ -35,15 +35,20 @@ def oppna():
 
 
 def publicera(version, kommentar):
-    """Laddar upp det packade som en ny version. Bild, beskrivning, taggar, licens och synlighet anges inte: Workbench hämtar de förra.
+    """Laddar upp det packade som en ny version. Beskrivning, taggar, licens och synlighet anges inte: Workbench hämtar de förra.
     Workbench svarar 0 även när det misslyckas, så loggen avgör. Ägarens egen profil används, för där finns inloggningen."""
     import wb
     fil = Path(kommentar).resolve()
+    bilder = []                                 # skarmbilder\ (1920x1080 jpg) och omslag.jpg bredvid ändringstexten byts också
+    if (fil.parent / "skarmbilder").is_dir() and any((fil.parent / "skarmbilder").iterdir()):
+        bilder += ["-publishAddonScreenshots", str(fil.parent / "skarmbilder")]
+    if (fil.parent / "omslag.jpg").exists():
+        bilder += ["-publishAddonPreviewImage", str(fil.parent / "omslag.jpg")]
     i = wb.Install()
     fore = set(LOGGAR.glob("logs_*"))
     with wb.WorkbenchLock(Path("Q:/Claude/wb/wb.lock"), ME):
         p = wb.launch(i, ["-wbModule=ResourceManager", "-gproj", str(UT / "addon.gproj"), "-addonsDir", str(i.game_addons), "-publishAddon",
-                          "-publishAddonDir", str(PACK), "-publishAddonVersion", version, "-publishAddonChangeNoteFile", str(fil)])
+                          "-publishAddonDir", str(PACK), "-publishAddonVersion", version, "-publishAddonChangeNoteFile", str(fil), *bilder])
         print("UPPLADDNING", version, "pid", p.pid, flush=True)
         slut, t = time.time() + 1800, ""
         while p.poll() is None and time.time() < slut:
