@@ -1,0 +1,33 @@
+SCR_DestructibleBuildingEntity : "{3563739CB818DE80}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{8155D23B26281A98}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Bensinstation, prisskylt (price sign)"
+    m_Image "{290735A8075E441D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bensinstation_Prisskylt.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{4B2A0716773B0BEE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7CE40B29C8574317}" {
+     m_iParentID -1
+     m_Mesh "{F81C11F0FBD2CD8E}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Prisskylt.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

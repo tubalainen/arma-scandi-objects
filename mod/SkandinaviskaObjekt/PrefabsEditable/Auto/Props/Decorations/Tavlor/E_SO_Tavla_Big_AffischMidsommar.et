@@ -1,0 +1,35 @@
+GenericEntity : "{7D60451951115596}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{F49C28C9692F6C68}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Inramad affisch, Midsommar (framed poster)"
+    m_Image "{74C9CE17FA330B2C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Tavla_Big_AffischMidsommar.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{466BBE0319D18DAE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{2425AFE3268C36C8}" {
+     m_iParentID -1
+     m_Mesh "{853D71CA8E480063}Assets/Props/Decorations/PaintingBig_02_550x770/PaintingBig_02.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

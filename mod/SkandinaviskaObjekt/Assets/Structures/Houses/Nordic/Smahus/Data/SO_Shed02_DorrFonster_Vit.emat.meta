@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C7FEE35CFBF43047}Assets/Structures/Houses/Nordic/Smahus/Data/SO_Shed02_DorrFonster_Vit.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,4 @@
+MatPBRBasic : "{6B8F1F3B06763CCF}Assets/Props/Commercial/Posters/Data/Poster_motoservisnehoda02.emat" {
+ Color 0.346 0.346 0.346 1
+ BCRMap "{42BA19C6E93A6B35}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Skogsnet_BCR.edds"
+}

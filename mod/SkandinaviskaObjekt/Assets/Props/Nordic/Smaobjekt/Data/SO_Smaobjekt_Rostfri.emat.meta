@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{95090CED67C4AD35}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rostfri.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

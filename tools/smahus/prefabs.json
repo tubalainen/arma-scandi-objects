@@ -1,0 +1,14 @@
+{
+ "garage_vit": "{93E6A88CE0F9BFA4}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Vit.et",
+ "garage_gul": "{B27CDD3B44BE5CF1}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Gul.et",
+ "forrad_falu": "{B514AEC87CC1CFB2}Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Falu.et",
+ "friggebod_falu": "{1B05FD65F1D04163}Prefabs/Structures/Houses/Nordic/Smahus/SO_Friggebod_Falu.et",
+ "forrad2_falu": "{318B247608829855}Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Liten_Falu.et",
+ "vedbod_falu": "{3515DA87B3274E18}Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et",
+ "garage_dbg": "{AB0D83EF34D92F2A}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Garage_Debug.et",
+ "forrad_dbg": "{511B1374412576F9}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Debug.et",
+ "friggebod_dbg": "{0D2402CF017BB18C}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Friggebod_Debug.et",
+ "forrad2_dbg": "{F6EEB9378DB46BB7}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Liten_Debug.et",
+ "vedbod_dbg": "{41FFC5E8D338263D}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Vedbod_Debug.et",
+ "carport": "{8E0972EA7C9F9901}Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et"
+}

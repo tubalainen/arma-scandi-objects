@@ -1,0 +1,32 @@
+GenericEntity : "{87F22F465FC2929E}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Tidningar.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{E14FD2270625EECD}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Återvinning, tidningar (recycling, newspapers)"
+    m_Image "{44EFEF5D9087E565}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Atervinning_Tidningar.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{BCD0BA72E5A24604}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{56471C7D744FFD70}" {
+     m_iParentID -1
+     m_Mesh "{88B84F6788CD887B}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Tidningar.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

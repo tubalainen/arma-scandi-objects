@@ -1,0 +1,518 @@
+{
+ "BenchStreet_01_green": {
+  "b": [
+   -1.001,
+   -0.002,
+   -0.449,
+   1.004,
+   1.01,
+   0.363
+  ],
+  "cls": "GenericEntity",
+  "ref": "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et"
+ },
+ "BreadSlicer_01_orange": {
+  "b": [
+   -0.128,
+   0.0,
+   -0.194,
+   0.312,
+   0.247,
+   0.238
+  ],
+  "cls": "GenericEntity",
+  "ref": "{E23822E8E7F4A2DA}Prefabs/Props/Civilian/BreadSlicer_01_orange.et"
+ },
+ "Broom_01": {
+  "b": [
+   -0.147,
+   0.0,
+   -0.057,
+   0.145,
+   1.58,
+   0.058
+  ],
+  "cls": "GenericEntity",
+  "ref": "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et"
+ },
+ "Bucket_01": {
+  "b": [
+   -0.214,
+   -0.001,
+   -0.206,
+   0.214,
+   0.4,
+   0.207
+  ],
+  "cls": "GenericEntity",
+  "ref": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+ },
+ "CardboardBoxStack_01": {
+  "b": [
+   -0.328,
+   0.0,
+   -0.423,
+   0.354,
+   0.834,
+   0.409
+  ],
+  "cls": "GenericEntity",
+  "ref": "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et"
+ },
+ "CardboardBox_01": {
+  "b": [
+   -0.198,
+   0.0,
+   -0.332,
+   0.2,
+   0.423,
+   0.334
+  ],
+  "cls": "GenericEntity",
+  "ref": "{1284F9C5D25E263E}Prefabs/Props/Crates/CardboardBox/CardboardBox_01.et"
+ },
+ "CardboardBox_02": {
+  "b": [
+   -0.202,
+   0.0,
+   -0.337,
+   0.2,
+   0.431,
+   0.341
+  ],
+  "cls": "GenericEntity",
+  "ref": "{2BEA74B1FA12B7C4}Prefabs/Props/Crates/CardboardBox/CardboardBox_02.et"
+ },
+ "CardboardBox_03": {
+  "b": [
+   -0.247,
+   0.0,
+   -0.336,
+   0.247,
+   0.411,
+   0.331
+  ],
+  "cls": "GenericEntity",
+  "ref": "{CE763848F6F720AF}Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et"
+ },
+ "CardboardBox_05": {
+  "b": [
+   -0.201,
+   0.0,
+   -0.334,
+   0.198,
+   0.426,
+   0.332
+  ],
+  "cls": "GenericEntity",
+  "ref": "{16DE51898F7E3EF3}Prefabs/Props/Crates/CardboardBox/CardboardBox_05.et"
+ },
+ "CardboardBox_07": {
+  "b": [
+   -0.2,
+   0.0,
+   -0.332,
+   0.2,
+   0.435,
+   0.334
+  ],
+  "cls": "GenericEntity",
+  "ref": "{9F1629903F5F26B6}Prefabs/Props/Crates/CardboardBox/CardboardBox_07.et"
+ },
+ "ChairOld_01": {
+  "b": [
+   -0.229,
+   0.001,
+   -0.246,
+   0.255,
+   1.0,
+   0.317
+  ],
+  "cls": "GenericEntity",
+  "ref": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et"
+ },
+ "ClockPunch_01": {
+  "b": [
+   -0.357,
+   0.692,
+   -0.005,
+   0.311,
+   1.164,
+   0.363
+  ],
+  "cls": "GenericEntity",
+  "ref": "{E7EA9EA108001D70}Prefabs/Props/Civilian/ClockPunch_01.et"
+ },
+ "ClockWall_01": {
+  "b": [
+   -0.203,
+   -0.208,
+   0.0,
+   0.197,
+   0.215,
+   0.045
+  ],
+  "cls": "GenericEntity",
+  "ref": "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et"
+ },
+ "CoatRack_01": {
+  "b": [
+   -0.284,
+   -0.0,
+   -0.281,
+   0.278,
+   1.967,
+   0.285
+  ],
+  "cls": "GenericEntity",
+  "ref": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+ },
+ "CoffeeGrinderShop_01": {
+  "b": [
+   -0.11,
+   -0.0,
+   -0.274,
+   0.11,
+   0.592,
+   0.24
+  ],
+  "cls": "GenericEntity",
+  "ref": "{75740637080EB024}Prefabs/Props/Commercial/CoffeeGrinderShop_01.et"
+ },
+ "CoolingBoxShop_01": {
+  "b": [
+   -0.968,
+   0.0,
+   -0.662,
+   0.967,
+   1.213,
+   0.468
+  ],
+  "cls": "GenericEntity",
+  "ref": "{613F68B39D0A4A64}Prefabs/Props/Commercial/CoolingBoxShop_01.et"
+ },
+ "Crate_01_green": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "cls": "GenericEntity",
+  "ref": "{AA3D2C0BB0D2B56B}Prefabs/Props/Crates/Crate_01_green.et"
+ },
+ "Crate_01_red": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "cls": "GenericEntity",
+  "ref": "{C8C36ADC9DFC5FBB}Prefabs/Props/Crates/Crate_01_red.et"
+ },
+ "Crate_01_white": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "cls": "GenericEntity",
+  "ref": "{6435D97D7A23D208}Prefabs/Props/Crates/Crate_01_white.et"
+ },
+ "Crate_01_yellow": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "cls": "GenericEntity",
+  "ref": "{9545DA837C6C4E3F}Prefabs/Props/Crates/Crate_01_yellow.et"
+ },
+ "Desk_01_short": {
+  "b": [
+   -1.701,
+   0.0,
+   0.0,
+   0.0,
+   0.907,
+   0.747
+  ],
+  "cls": "GenericEntity",
+  "ref": "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et"
+ },
+ "FireExtinguisher_01": {
+  "b": [
+   -0.2,
+   -0.0,
+   -0.111,
+   0.105,
+   0.657,
+   0.102
+  ],
+  "cls": "GenericEntity",
+  "ref": "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et"
+ },
+ "FirstAidBox_01": {
+  "b": [
+   -0.195,
+   -0.0,
+   -0.074,
+   0.195,
+   0.52,
+   0.097
+  ],
+  "cls": "GenericEntity",
+  "ref": "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et"
+ },
+ "Fridge_01": {
+  "b": [
+   -0.017,
+   -0.008,
+   -0.009,
+   0.789,
+   1.861,
+   0.697
+  ],
+  "cls": "GenericEntity",
+  "ref": "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et"
+ },
+ "Kitchen_02": {
+  "b": [
+   -2.22,
+   -0.001,
+   -0.001,
+   0.001,
+   2.176,
+   0.744
+  ],
+  "cls": "GenericEntity",
+  "ref": "{E1D3E7F0A1833454}Prefabs/Props/Furniture/Kitchen_02.et"
+ },
+ "LampFluorescent_01": {
+  "b": [
+   -0.66,
+   -0.086,
+   -0.105,
+   0.66,
+   -0.003,
+   0.105
+  ],
+  "cls": "GenericEntity",
+  "ref": "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et"
+ },
+ "LampFluorescent_01_exterior": {
+  "b": [
+   -0.66,
+   -0.078,
+   -0.105,
+   0.66,
+   -0.003,
+   0.105
+  ],
+  "cls": "GenericEntity",
+  "ref": "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et"
+ },
+ "LampFluorescent_02": {
+  "b": [
+   -0.6,
+   -0.086,
+   -0.25,
+   0.6,
+   0.001,
+   0.25
+  ],
+  "cls": "GenericEntity",
+  "ref": "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et"
+ },
+ "Mailbox_02": {
+  "b": [
+   -0.243,
+   -1.0,
+   -0.156,
+   0.243,
+   1.006,
+   0.213
+  ],
+  "cls": "GenericEntity",
+  "ref": "{3AC9CDFE7E068E5E}Prefabs/Props/Services/Post/Mailbox_02.et"
+ },
+ "MirrorBathroom_01": {
+  "b": [
+   -0.293,
+   0.0,
+   -0.002,
+   0.294,
+   0.441,
+   0.163
+  ],
+  "cls": "GenericEntity",
+  "ref": "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et"
+ },
+ "NewspaperStand_01": {
+  "b": [
+   -0.25,
+   0.0,
+   -0.2,
+   0.25,
+   2.021,
+   0.2
+  ],
+  "cls": "GenericEntity",
+  "ref": "{EA34FD3A068E550A}Prefabs/Props/Commercial/NewspaperStand_01.et"
+ },
+ "PalletJack_01": {
+  "b": [
+   -0.28,
+   -0.0,
+   -0.752,
+   0.28,
+   1.279,
+   0.65
+  ],
+  "cls": "GenericEntity",
+  "ref": "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et"
+ },
+ "Pallet_01": {
+  "b": [
+   -0.415,
+   -0.002,
+   -0.603,
+   0.399,
+   0.141,
+   0.627
+  ],
+  "cls": "GenericEntity",
+  "ref": "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et"
+ },
+ "Rack_01_Long": {
+  "b": [
+   -2.442,
+   -0.003,
+   -0.027,
+   0.025,
+   2.189,
+   0.737
+  ],
+  "cls": "GenericEntity",
+  "ref": "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et"
+ },
+ "Rack_01_Short": {
+  "b": [
+   -1.832,
+   -0.003,
+   -0.029,
+   0.024,
+   2.189,
+   0.717
+  ],
+  "cls": "GenericEntity",
+  "ref": "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et"
+ },
+ "ScaleShop_01_white": {
+  "b": [
+   -0.16,
+   0.003,
+   -0.288,
+   0.159,
+   0.854,
+   0.285
+  ],
+  "cls": "GenericEntity",
+  "ref": "{B300963815A0AFAF}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_white.et"
+ },
+ "ShoppingBasket_01_pile": {
+  "b": [
+   -0.163,
+   -0.001,
+   -0.231,
+   0.163,
+   0.166,
+   0.228
+  ],
+  "cls": "GenericEntity",
+  "ref": "{10D896F6F525B210}Prefabs/Props/Commercial/ShoppingBasket_01_pile.et"
+ },
+ "ShoppingBasket_01_red": {
+  "b": [
+   -0.163,
+   -0.001,
+   -0.231,
+   0.163,
+   0.166,
+   0.228
+  ],
+  "cls": "GenericEntity",
+  "ref": "{078B9372FC15735D}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_red.et"
+ },
+ "ShoppingCart_01": {
+  "b": [
+   -0.275,
+   -0.001,
+   -0.438,
+   0.275,
+   1.112,
+   0.438
+  ],
+  "cls": "GenericEntity",
+  "ref": "{EEC781AC391B7400}Prefabs/Props/Commercial/ShoppingCart_01.et"
+ },
+ "Sink_01": {
+  "b": [
+   -0.412,
+   0.4,
+   -0.074,
+   0.412,
+   0.939,
+   0.609
+  ],
+  "cls": "GenericEntity",
+  "ref": "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et"
+ },
+ "TableKitchen_01": {
+  "b": [
+   -0.668,
+   -0.0,
+   -0.43,
+   0.668,
+   1.002,
+   0.43
+  ],
+  "cls": "GenericEntity",
+  "ref": "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et"
+ },
+ "Toilet_02": {
+  "b": [
+   -0.347,
+   -0.0,
+   -0.035,
+   0.488,
+   2.45,
+   0.87
+  ],
+  "cls": "GenericEntity",
+  "ref": "{63728F331E1BED60}Prefabs/Props/Furniture/Toilet_02.et"
+ },
+ "TrashBin_02": {
+  "b": [
+   -0.329,
+   -0.0,
+   -0.313,
+   0.306,
+   1.09,
+   0.353
+  ],
+  "cls": "GenericEntity",
+  "ref": "{5E99DD1E8377D27F}Prefabs/Props/Garbage/Bins/TrashBin_02.et"
+ }
+}

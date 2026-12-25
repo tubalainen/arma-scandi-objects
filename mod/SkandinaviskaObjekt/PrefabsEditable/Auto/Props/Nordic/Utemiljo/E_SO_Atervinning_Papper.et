@@ -1,0 +1,32 @@
+GenericEntity : "{BC441A0E1DBE10C4}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Papper.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{2603045F8CADEAEB}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Återvinning, papper (recycling, paper)"
+    m_Image "{442B035A3E9B5CB8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Atervinning_Papper.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{249407B36146AEE6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DA4FB8F8BBBA5144}" {
+     m_iParentID -1
+     m_Mesh "{3C6ED7A34E8038CE}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Papper.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
+ ID "6093E737DAF723A7"
+ components {
+  SCR_EditableEntityComponent "{A1DEC366CEF6F749}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Tavla, Stadshuset (picture)"
+    m_Image "{C8775921DA278786}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Tavla_Big_Stadshuset.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1FA66972781E9458}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8C2703CD3F6CD6C8}" {
+     m_iParentID -1
+     m_Mesh "{56546629AD592566}Assets/Props/Decorations/PaintingBig_01_620x1000/PaintingBig_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

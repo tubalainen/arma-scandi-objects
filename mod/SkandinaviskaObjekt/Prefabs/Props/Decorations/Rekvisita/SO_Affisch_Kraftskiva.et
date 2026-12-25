@@ -1,0 +1,13 @@
+GenericEntity : "{BA95440BAAD0BE56}Prefabs/Props/Commercial/Posters/PosterSingle_A3.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{5D7D559BB04C2228}" {
+     SourceMaterial "Poster_A3_mat"
+     AssignedMaterial "{5C38735B11635476}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Kraftskiva.emat"
+    }
+   }
+  }
+ }
+}

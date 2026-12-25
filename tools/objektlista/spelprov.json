@@ -1,0 +1,290 @@
+{
+ "SO_Anslagstavla_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Anslagstavla_Landsbygd_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Anslagstavla_Tatort_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Anslagstavla_Tatort_01_Sliten": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Atervinningsstation_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria."
+ },
+ "SO_Bathus_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Bensinstation_Butik": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Bensinstation_Prisskylt": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Bensinstation_Skarmtak": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Brevlada_01_Svart": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Brevlada_Rad6": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Busskur_Glas_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Busskur_Tra_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Carport_01": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria."
+ },
+ "SO_Dass_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Fabrik": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat."
+ },
+ "SO_FarmHouse_E_1L01_Falu": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat."
+ },
+ "SO_Flaggstang_Flagga": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Flaggstang_Vimpel": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp."
+ },
+ "SO_Forrad_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Forrad_Liten_Falu": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Friggebod_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat."
+ },
+ "SO_Garage_Vit": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat."
+ },
+ "SO_Hallplats_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_House_Wooden_E_1I01_Falu": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat."
+ },
+ "SO_Kakelugn_Rak_Vit": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp."
+ },
+ "SO_Kakelugn_Rund_Vit": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp."
+ },
+ "SO_Korvkiosk_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Kyrka_Landsort": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat."
+ },
+ "SO_Ladugard_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Lamellhus_3van": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat."
+ },
+ "SO_Lanthandel_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Lekplats_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Maskinhall_Falu": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Mjolkpall_01_Kannor": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Moraklocka_Bla": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Postlada_Gul": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål."
+ },
+ "SO_Radhus_4": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Redan godkänt (2026-12-22 09:15 GM-läge: 28 dörrar, 72 gångvägar, rivning (bara ruinen kvar))."
+ },
+ "SO_Sjobod_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Skola_Tegel": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat."
+ },
+ "SO_Station_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Telefonkiosk_01": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Vattentorn_Svamp": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Vattentorn_Tegel": {
+  "dag": "2026-12-22 16:57",
+  "fel": [],
+  "ok": true,
+  "text": "Godkänt i en tidigare samlad körning, oförändrat."
+ },
+ "SO_Vedbod_Falu": {
+  "dag": "2026-12-22 10:17",
+  "fel": [],
+  "ok": true,
+  "text": "0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat."
+ },
+ "SO_Villa60_PanelBrun": {
+  "dag": "2026-12-22 18:49",
+  "fel": [],
+  "ok": true,
+  "text": "11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat."
+ },
+ "SO_Villa60_PanelGul": {
+  "dag": "2026-12-22 18:49",
+  "fel": [],
+  "ok": true,
+  "text": "11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat."
+ },
+ "SO_Villa60_TegelRod": {
+  "dag": "2026-12-22 18:49",
+  "fel": [],
+  "ok": true,
+  "text": "11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat."
+ }
+}

@@ -1,0 +1,89 @@
+GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
+ ID "1B724FB513FAA83F"
+ {
+  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
+   ID "E324613453F3067B"
+   coords -0.898 1.559 -3.958
+  }
+  GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
+   ID "CECEF36A550C3365"
+   coords 0.902 1.559 -3.958
+  }
+  GenericEntity : "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et" {
+   ID "9449A72E78E09B3D"
+   coords 2.17 1.609 0.489
+   angles 0 270 0
+  }
+  GenericEntity : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
+   ID "9E0B7C0B27361648"
+   coords -0.996 0.06 -2.832
+   angles 0 90 0
+  }
+  GenericEntity : "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et" {
+   ID "99CEC50B7515369C"
+   coords -1.789 0.009 -0.583
+   angles 0 90 0
+  }
+  GenericEntity : "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et" {
+   ID "B81A4E7B02B0DA1A"
+   coords -2.07 0.009 1.035
+   angles 0 90 0
+  }
+  GenericEntity : "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et" {
+   ID "ACD129574C4819F3"
+   coords -1.948 0.009 1.499
+   angles 0 90 0
+  }
+  GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
+   ID "BFACD0FC6F7EAE1B"
+   coords -1.931 0.01 1.872
+   angles 0 90 0
+  }
+  GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
+   ID "F103F5660C4038A8"
+   coords -1.768 1.009 0.019
+   angles 0 90 0
+  }
+  GenericEntity : "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et" {
+   ID "189BF23625E45C78"
+   coords -1.725 1.008 -1.085
+   angles 0 90 0
+  }
+  GenericEntity : "{CE763848F6F720AF}Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et" {
+   ID "DB32EC2A5CB7D7AB"
+   coords -1.766 1.009 -0.583
+   angles 0 105 0
+  }
+
+  GenericEntity : "{0E43D5546330841F}Prefabs/Structures/BuildingParts/Industrial/ToolRack_01_tool_01.et" {
+   ID "5B18E4066275FFE7"
+   coords -2.098 0.003 -0.547
+   angles 0 -92.093 0
+  }
+  GenericEntity : "{190101E6E60E7C47}Prefabs/Props/Civilian/BeerBottle_01_empty_green.et" {
+   ID "5B18E4066275C09A"
+   coords 1.637 0.003 -3.863
+  }
+  GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
+   ID "5B18E4066275C0C2"
+   coords 1.964 0.003 -1.937
+   angles 0 90 0
+  }
+  $grp GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+   {
+    ID "5B18E4066275C0D7"
+    coords 1.115 0.003 -3.806
+    angles 0 -87.423 0
+   }
+   {
+    ID "5B18E4066275FF83"
+    coords 1.415 0.003 -3.798
+   }
+  }
+  GenericEntity : "{530705FBB61026D2}Prefabs/Props/Garbage/Cardboard/Cardboard_Pile_03.et" {
+   ID "5B18E4066275FF90"
+   coords 1.212 0.003 -0.943
+   angles 0 -79.707 0
+  }
+  }
+}

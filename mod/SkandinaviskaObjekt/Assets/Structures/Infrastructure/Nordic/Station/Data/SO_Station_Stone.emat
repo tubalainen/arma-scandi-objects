@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.3229 0.3039 0.2547 1
+ BCR_1 "{F930728B97FD53D0}Assets/_SharedData/Floor/ST_Floor_Granite_Polished_01_BCR.edds"
+ NMO_1 "{C1E8C9194E8A014E}Assets/_SharedData/Floor/ST_Floor_Granite_Polished_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{CF09E92B25C73C47}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

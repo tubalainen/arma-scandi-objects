@@ -1,0 +1,100 @@
+SCR_DestructibleBuildingEntity : "{3515DA87B3274E18}Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{E07C2E5A1DA8998B}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Vedbod (woodshed)"
+    m_Image "{F47E805284D30C7F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Vedbod_Falu.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{442A305E8A18E19E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{848AF59457D57205}" {
+     m_iParentID -1
+     m_Mesh "{5071BCB7F29A6C14}Assets/Structures/Houses/Shed/Shed_03/Shed_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GenericEntity {
+   ID "A8B6CDB202502947"
+   components {
+    Hierarchy "{D09FE233E3BA57E9}" {
+    }
+   }
+   {
+    GenericEntity {
+     ID "CD5F30AA4FF2E9BB"
+     components {
+      Hierarchy "{10E9413C6F8CD72F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "88783B340727CB7C"
+     components {
+      Hierarchy "{C18BEE3BB815D8DB}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "E77C52A07CEAFED5"
+     components {
+      Hierarchy "{B18503741A8969DE}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2A624B4C64BA394D"
+     components {
+      Hierarchy "{6DA9E7EFBD71642F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D50257D579F18263"
+     components {
+      Hierarchy "{555E41B49CAEDE57}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "445D9030605525C2"
+     components {
+      Hierarchy "{9886700E45DDC6AD}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B1BE42EB3A945D1A"
+     components {
+      Hierarchy "{5421D8B3A0569E9A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "530A4F48E76AAECB"
+     components {
+      Hierarchy "{0672992E25A3C61F}" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

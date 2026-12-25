@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1EAFD2A603D1866B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Kefflo.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

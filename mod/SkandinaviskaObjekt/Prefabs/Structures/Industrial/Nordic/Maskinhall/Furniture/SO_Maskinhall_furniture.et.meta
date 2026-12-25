@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C9F3D4A22C89C331}Prefabs/Structures/Industrial/Nordic/Maskinhall/Furniture/SO_Maskinhall_furniture.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EF25EC0EC0E9A4E6}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_roof.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

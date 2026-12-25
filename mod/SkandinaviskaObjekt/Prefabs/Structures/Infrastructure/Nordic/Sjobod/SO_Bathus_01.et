@@ -1,0 +1,118 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "E6E385ECB259A556"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{0CA5A8940EB27713}Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.xob"
+   LODFactors {
+    500 75 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{76CC5E8182DEEA94}" : "{C8A780CB94131214}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Wood_Large.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{E5B4F7EDCA630191}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Bathus_01_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{E5F28149BF63CA0C}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_Port.et" {
+   ID "90B34D078B26898B"
+   coords 0 0.12 -4.9
+   angles 0 180 0
+  }
+  GenericEntity : "{E7EC6671E87FDFBC}Prefabs/Structures/BuildingParts/Doors/DoorSet_Cowshed_R_EXT_B.et" {
+   ID "070CB404BF1F0548"
+   coords -2.4 0.5 4.9
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "B7F1D7F78B1263B8"
+   components {
+    Hierarchy "{624EE6CAFC149B0F}" {
+    }
+   }
+   coords 1.9 2.16 4.95
+   angles 0 180 0
+  }
+  Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
+   ID "6067C8C1B4803E84"
+   components {
+    Hierarchy "{85FE441FBCE5524E}" {
+    }
+   }
+   coords 0 4.46 4.95
+   angles 0 180 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "D3D0631E2433828A"
+   components {
+    Hierarchy "{47921D6E4512183E}" {
+    }
+   }
+   coords 0 4.98 -4.95
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "B3C638D0C09F7BF5"
+   components {
+    Hierarchy "{9E59C253F5BAB418}" {
+    }
+   }
+   coords -3.95 2.26 -3
+   angles 0 90 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "793FB66ACEE34666"
+   components {
+    Hierarchy "{FC48710538D67125}" {
+    }
+   }
+   coords 3.95 2.26 -3
+   angles 0 270 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "FA3154B4C35FCB1B"
+   components {
+    Hierarchy "{6268D051638326B3}" {
+    }
+   }
+   coords -3.95 2.26 0.2
+   angles 0 90 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "FF7E86DDB58AD793"
+   components {
+    Hierarchy "{0DEDEC84ED7AC28A}" {
+    }
+   }
+   coords 3.95 2.26 0.2
+   angles 0 270 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "B7A3492076FF2416"
+   components {
+    Hierarchy "{CF18F3D9B9D15572}" {
+    }
+   }
+   coords -3.95 2.26 3.3
+   angles 0 90 0
+  }
+  Building : "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et" {
+   ID "0652D2E1414E42F5"
+   components {
+    Hierarchy "{EA35F3A241089063}" {
+    }
+   }
+   coords 3.95 2.26 3.3
+   angles 0 270 0
+  }
+  GenericEntity : "{74A2CDA5A9CBAF5B}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Bathus_01_furniture.et" {
+   ID "EFFEFF70490FA7B4"
+   coords 0 0 0
+  }
+ }
+}

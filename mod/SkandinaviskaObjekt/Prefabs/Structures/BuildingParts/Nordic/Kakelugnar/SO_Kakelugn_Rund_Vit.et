@@ -1,0 +1,18 @@
+GenericEntity : "{533AC2E8A0F5272A}Prefabs/Structures/BuildingParts/BuildingParts_Base.et" {
+ ID "5111E74D4E7A8DB6"
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Object "{73D28E205164D75D}Assets/Props/Nordic/Smaobjekt/SO_Kakelugn_Rund.xob"
+   LODFactors {
+    20 5 1
+   }
+  }
+  RigidBody "{5111E74C06F5C1E1}" {
+   ResponseIndex "HugeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  RplComponent "{58F896B4A67424D9}" {
+  }
+ }
+}

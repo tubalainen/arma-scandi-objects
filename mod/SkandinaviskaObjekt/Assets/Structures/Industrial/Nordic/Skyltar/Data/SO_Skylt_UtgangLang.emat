@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.426 0.426 0.426 1
+ RoughnessScale 0.6
+ MetalnessScale 0
+ BCRMap "{66AEDBBC66E793F4}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_UtgangLang_BCR.edds"
+}

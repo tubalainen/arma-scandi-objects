@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DFD1A328752EF89B}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Door.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

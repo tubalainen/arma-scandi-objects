@@ -1,0 +1,98 @@
+MetaFileClass {
+ Name "{0753B5C030988F29}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2CA06726857D9D}" {
+     SourceMaterial "SO_VTorn_Stair"
+     AssignedMaterial "{7011286666704A50}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Stair.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857DAA}" {
+     SourceMaterial "SO_VTorn_Inner"
+     AssignedMaterial "{E166ED9555AE0E3B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Inner.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857DA6}" {
+     SourceMaterial "SO_VTorn_Steel"
+     AssignedMaterial "{6E30AA9212FD09BF}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Steel.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857DA3}" {
+     SourceMaterial "SO_VTorn_Floor"
+     AssignedMaterial "{BADFF1B6C58C8105}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Floor.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857DBF}" {
+     SourceMaterial "SO_VTorn_Concrete"
+     AssignedMaterial "{3CAA5285870A566B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Concrete.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857DB7}" {
+     SourceMaterial "SO_VTorn_Roof"
+     AssignedMaterial "{DAF8C54D144588C1}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Roof.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857DB2}" {
+     SourceMaterial "SO_VTorn_Flash"
+     AssignedMaterial "{7DB04049001BCFCB}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Flash.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857E4E}" {
+     SourceMaterial "SO_VTorn_White"
+     AssignedMaterial "{C2816031779A0E67}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_White.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857E4A}" {
+     SourceMaterial "SO_VTorn_Red"
+     AssignedMaterial "{170F8D9F6997BD80}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Red.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857E40}" {
+     SourceMaterial "SO_VTorn_Pipe"
+     AssignedMaterial "{2F09BDD742339A3B}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Pipe.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857E5B}" {
+     SourceMaterial "SO_VTorn_Streak"
+     AssignedMaterial "{6DED8FFA57F12C63}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Streak.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857E57}" {
+     SourceMaterial "PRT_130x142_A_EM_32EEDB65CD635FAA"
+     AssignedMaterial "{32EEDB65CD635FAA}Assets/_SharedMaterials/Portals/PRT_130x142_A_EM.emat"
+    }
+    MaterialAssignClass "{6B2CA06726857E6F}" {
+     SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
+     AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
+    }
+   }
+   MeshParams {
+    MeshParam VTorn {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_VTorn {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_VTorn_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

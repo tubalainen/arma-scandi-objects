@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{78DE8027F6400542}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Dorr.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

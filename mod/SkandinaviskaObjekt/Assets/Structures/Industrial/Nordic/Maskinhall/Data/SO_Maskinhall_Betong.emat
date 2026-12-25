@@ -1,0 +1,8 @@
+MatPBRMulti : "{055C0349645542D9}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_concrete_V2.emat" {
+ Color_4 0.2297 0.2081 0.1865 1
+ Color_3 0.3751 0.3672 0.3586 1
+ Color_2 0.4493 0.4349 0.4075 1
+ Color_1 0.3751 0.3622 0.3391 1
+ MudOpacity 0.28
+ DirtOpacity 0.25
+}

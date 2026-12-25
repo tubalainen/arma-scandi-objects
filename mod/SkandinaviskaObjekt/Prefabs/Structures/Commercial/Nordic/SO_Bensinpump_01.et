@@ -1,0 +1,18 @@
+GenericEntity : "{4D869EE5C19F98D9}Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/HouseAddons/FuelStation_E_01_tankpistol_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{27EC5EF4A02EC1FB}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob"
+  }
+  SCR_FuelSupportStationComponent "{8408F1F1634D935C}" : "{85736C070896F361}Prefabs/Components/SupportStations/Fuel/FuelSupportStation_FuelPump.ct" {
+   m_bUseRangeBoundingBox 1
+  }
+ }
+ {
+  SCR_FuelNozzle : "{486D45EE6885B589}Prefabs/Props/Commercial/FuelNozzle_01.et" {
+   ID "ADE46610BDEDB84F"
+   coords -0.6 1.25 -0.12
+   angles 0 90 0
+  }
+ }
+}

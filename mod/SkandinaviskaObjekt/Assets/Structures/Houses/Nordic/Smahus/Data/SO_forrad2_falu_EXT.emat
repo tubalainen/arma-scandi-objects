@@ -1,0 +1,5 @@
+MatPBRMulti : "{BA392D8BD8B05F93}Assets/Structures/Houses/Shed/Shed_01/Data/Shed_01_base_EXT.emat" {
+ Color_1 0.2655 0.0531 0.0338 1
+ MudOpacity 0.2
+ DirtOpacity 0.1
+}

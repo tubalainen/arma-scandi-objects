@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{78F234E2BA4C3CD0}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Panel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

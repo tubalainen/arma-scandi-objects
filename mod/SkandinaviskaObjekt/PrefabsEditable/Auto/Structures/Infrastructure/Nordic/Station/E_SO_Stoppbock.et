@@ -1,0 +1,34 @@
+GenericEntity : "{F21881531F77C206}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.et" {
+ ID "5FDE3508C312B590"
+ components {
+  SCR_EditableEntityComponent "{A46FF87E357753F8}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Stoppbock (buffer stop)"
+    m_Image "{6BC20299726B0AE0}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Stoppbock.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_INFRASTRUCTURE ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5E893455C3781A44}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9DD3E4A1394DCB09}" {
+     m_iParentID -1
+     m_Mesh "{4BF3E1294AE92E09}Assets/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{4ABC8AE85D6A5608}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

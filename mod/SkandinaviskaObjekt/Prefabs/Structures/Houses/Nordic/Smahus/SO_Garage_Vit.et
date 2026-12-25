@@ -1,0 +1,61 @@
+SCR_DestructibleBuildingEntity : "{B1C6B4A379D1BB77}Prefabs/Structures/Houses/Garage/Garage_E_01/Garage_E_01_Base.et" {
+ ID "591B677B0142FAA0"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{75E208EA118A5D7A}" {
+     SourceMaterial "Garage_E_01_multi02"
+     AssignedMaterial "{0AB85584D797A266}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_EXT.emat"
+    }
+    MaterialAssignClass "{997D2B3EF537502F}" {
+     SourceMaterial "Garage_E_01_multi03"
+     AssignedMaterial "{DFD1A328752EF89B}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Door.emat"
+    }
+    MaterialAssignClass "{F9A3EE769C089E7B}" {
+     SourceMaterial "Garage_E_01_MLOD"
+     AssignedMaterial "{3FD89C2E88E4272E}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_MLOD.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5DA6E18364273678}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{F9A47769ECFABFEA}Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Garage_Vit_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "5566F7B6D62F071B"
+   components {
+    MeshObject "{309366462BDAFB24}" {
+     Materials {
+      MaterialAssignClass "{3AF331E61D10C429}" {
+       SourceMaterial "door"
+       AssignedMaterial "{DFD1A328752EF89B}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Door.emat"
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "5566F7B6D62F07F6"
+   components {
+    MeshObject "{309366462BDAFB24}" {
+     Materials {
+      MaterialAssignClass "{2479F54CD02923C5}" {
+       SourceMaterial "door"
+       AssignedMaterial "{DFD1A328752EF89B}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Door.emat"
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{ED1ADDE043A4C7BF}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et" {
+   ID "83066650645DBB50"
+   coords 0 0 0
+  }
+ }
+}

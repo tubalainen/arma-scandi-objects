@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{310D1CBA974F9C12}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladu_Raw.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,14 @@
+StaticModelEntity {
+ ID "066C13594F561C8A"
+ components {
+  MeshObject "{B4B0512724172A76}" {
+   Object "{4268DE6FCBB832AF}Assets/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Entretak.xob"
+  }
+  RigidBody "{2181A6FF48E2CE0D}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{A6F7EEC8E951423D}" {
+  }
+ }
+}

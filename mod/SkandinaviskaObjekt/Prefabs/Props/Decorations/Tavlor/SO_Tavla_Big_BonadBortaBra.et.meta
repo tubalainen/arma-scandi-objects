@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,35 @@
+GenericEntity : "{B49199D9ABDAC311}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{77E5BD250F4F3EEF}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Inramad affisch, Dansband (framed poster)"
+    m_Image "{DEB1DCD66BC1BAC7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Tavla_Big_AffischDansband.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{50CC8C3FEA64557D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{13DBFD88D6B7D2D7}" {
+     m_iParentID -1
+     m_Mesh "{853D71CA8E480063}Assets/Props/Decorations/PaintingBig_02_550x770/PaintingBig_02.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

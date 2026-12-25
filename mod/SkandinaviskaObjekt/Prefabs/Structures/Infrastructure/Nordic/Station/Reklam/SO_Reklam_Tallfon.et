@@ -1,0 +1,13 @@
+GenericEntity : "{335D3C121AF1A613}Prefabs/Props/Commercial/Posters/PosterSingle_A1.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{F1FC02D3211A2123}" {
+     SourceMaterial "Poster_A1_mat"
+     AssignedMaterial "{840E31DAA1D3F377}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Tallfon.emat"
+    }
+   }
+  }
+ }
+}

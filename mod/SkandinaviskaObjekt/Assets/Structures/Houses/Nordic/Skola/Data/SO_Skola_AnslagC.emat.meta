@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{71B06E147954D11E}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_AnslagC.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

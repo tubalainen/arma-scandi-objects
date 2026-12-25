@@ -1,0 +1,249 @@
+SCR_DestructibleBuildingEntity : "{8E796437146BA2D2}Prefabs/Structures/Cultural/Churches/ChurchSmall_E_01/ChurchSmall_E_01_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{4F0D3677798BB1DB}" {
+     SourceMaterial "ChurchSmall_01_walls"
+     AssignedMaterial "{D1666A2F883A191F}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_walls.emat"
+    }
+    MaterialAssignClass "{84DB2F1EA6D521A3}" {
+     SourceMaterial "ChurchSmall_01_roof"
+     AssignedMaterial "{EF25EC0EC0E9A4E6}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_roof.emat"
+    }
+    MaterialAssignClass "{C28D0C47D9F5888E}" {
+     SourceMaterial "ChurchSmall_01_int"
+     AssignedMaterial "{A3AE16E8EE123A2C}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_int.emat"
+    }
+    MaterialAssignClass "{2F54651F0F613094}" {
+     SourceMaterial "ChurchSmall_01_Ext_MLOD"
+     AssignedMaterial "{518BF851B8A3F47C}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Ext_MLOD.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5D7AD09D522C0868}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{DDB884CFCE667286}Prefabs/Structures/Cultural/Nordic/Dst/SO_Kyrka_Landsort_Ruin.et"
+    }
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  StaticSoundComponent "{627D5123B6B7902E}" {
+   Filenames {
+    "{782837DE617F4AD4}Sounds/Structures/Cultural/Churches/ChurchSmall_E_01/Structures_ChurchSmall_E_01.acp"
+   }
+   Signals 0 0x1
+  }
+ }
+ {
+  Building : "{07687F7FF1CF5071}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_40x80_B.et" {
+   ID "59BAD64434610BDC"
+   components {
+    Hierarchy "{59BAD64434617E27}" {
+     Enabled 1
+     PivotID "socket_win4_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{4EB06A608309241B}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_124x196_B.et" {
+   ID "59BAD64434610BEC"
+   components {
+    Hierarchy "{59BAD64434619FA2}" {
+     Enabled 1
+     PivotID "socket_win3_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  $grp GenericEntity : "{5C3CEA6DCBD6DE98}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_shutter_left.et" {
+   {
+    ID "59BAD64434610A0C"
+    components {
+     Hierarchy "{7642683606C70747}" {
+      Enabled 1
+      PivotID "socekt_shutter_left_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "59BAD64434610A18"
+    components {
+     Hierarchy "{7642683606C70747}" {
+      Enabled 1
+      PivotID "socekt_shutter_left_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "59BAD64434610AFF"
+    components {
+     Hierarchy "{7642683606C70747}" {
+      Enabled 1
+      PivotID "socekt_shutter_left_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GenericEntity : "{5CDC0E8061312C1D}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_shutter_right.et" {
+   {
+    ID "59BAD64434610A25"
+    components {
+     Hierarchy "{7642683606C70747}" {
+      Enabled 1
+      PivotID "socekt_shutter_right_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "59BAD64434610A33"
+    components {
+     Hierarchy "{7642683606C70747}" {
+      Enabled 1
+      PivotID "socekt_shutter_right_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "59BAD64434610A5E"
+    components {
+     Hierarchy "{7642683606C70747}" {
+      Enabled 1
+      PivotID "socekt_shutter_right_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GameEntity : "{5DA5DF7405DF4B7D}Prefabs/Structures/BuildingParts/Ladders/Ladder_ChurchSmall_E_435_B.et" {
+   {
+    ID "59BAD64434610B83"
+    components {
+     Hierarchy "{557E8CF8B87AB6F6}" {
+      Enabled 1
+      PivotID "socket_ladder_02"
+      AutoTransform 1
+     }
+    }
+   }
+   {
+    ID "59BAD64434610BAE"
+    components {
+     Hierarchy "{557E8CF8B87AB6F6}" {
+      Enabled 1
+      PivotID "socket_ladder_01"
+      AutoTransform 1
+     }
+    }
+   }
+  }
+  GenericEntity : "{672B49902D484FBE}Prefabs/Structures/BuildingParts/Doors/Door_ChurchSmall_E_01_left_EXT_COV.et" {
+   ID "59BAD64434610A74"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange 100
+    }
+    Hierarchy "{7642683606C70747}" {
+     Enabled 1
+     PivotID "socket_door_ext_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  StaticModelEntity : "{69A8FFE5527CB776}Prefabs/Structures/BuildingParts/Entry/Entry_Direct_01.et" {
+   ID "59BAD64434610BB5"
+   components {
+    Hierarchy "{5488F0388A297CDE}" {
+     Enabled 1
+     PivotID "socket_entry_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  $grp Building : "{B4C09E3EB1924833}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_118x319_B.et" {
+   {
+    ID "59BAD64434610B03"
+    components {
+     Hierarchy "{59BAD6443461F429}" {
+      Enabled 1
+      PivotID "socket_win1_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "59BAD64434610B11"
+    components {
+     Hierarchy "{59BAD644346217AA}" {
+      Enabled 1
+      PivotID "socket_win1_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "59BAD64434610B45"
+    components {
+     Hierarchy "{59BAD644346201B2}" {
+      Enabled 1
+      PivotID "socket_win1_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  Building : "{BA6FC8B28508DD4A}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_74x159_B.et" {
+   ID "59BAD64434610BF6"
+   components {
+    Hierarchy "{59BAD6443461A21E}" {
+     Enabled 1
+     PivotID "socket_win2_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   angles 0 0 0
+  }
+  GenericEntity : "{EAE10A0BD7754047}Prefabs/Structures/BuildingParts/Doors/Door_ChurchSmall_E_01_right_EXT_COV.et" {
+   ID "59BAD64434610A68"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange -100
+    }
+    Hierarchy "{7642683606C70747}" {
+     Enabled 1
+     PivotID "socket_door_ext_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+   GenericEntity : "{967171D2790E65D3}Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et" {
+   ID "0BFF3B125508D72A"
+   coords 0 0 0
+  }
+}
+}

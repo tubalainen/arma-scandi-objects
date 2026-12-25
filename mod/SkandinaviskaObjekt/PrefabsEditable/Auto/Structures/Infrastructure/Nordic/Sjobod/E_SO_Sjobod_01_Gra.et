@@ -1,0 +1,771 @@
+SCR_DestructibleBuildingEntity : "{830B751A70973D59}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et" {
+ ID "969E27B4B0CB64F6"
+ components {
+  SCR_EditableEntityComponent "{8425AF519E515D76}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Sjöbod, grå (fishing shed, grey)"
+    m_Image "{E43CEEA8738D2C5D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Sjobod_01_Gra.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_INFRASTRUCTURE ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{49A13EA5EC8C9D2E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{751DBBEED23721E2}" {
+     m_iParentID -1
+     m_Mesh "{765B56C666948A93}Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7FA1B780030A8D80}" {
+     m_iParentID 0
+     m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.85 0.35 -3.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{D10DAB8D1EBA703C}" {
+     m_iParentID 1
+     m_Mesh "{E79783BD4DB8C9C8}Assets/Structures/BuildingsParts/Doors/Door_Cowshed_E_01/Door_Cowshed_Right_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6FFFD6670E46B822}" {
+     m_iParentID 0
+     m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.6 0.35 3.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FC1E936B10DA5F17}" {
+     m_iParentID 3
+     m_Mesh "{E79783BD4DB8C9C8}Assets/Structures/BuildingsParts/Doors/Door_Cowshed_E_01/Door_Cowshed_Right_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B1C0E5ECD2AAEB7B}" {
+     m_iParentID 0
+     m_Mesh "{128CE160DD487B12}Assets/Structures/BuildingsParts/Windows/win_cowshed_e_130x142_11_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.35 2.01 -3.45
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{69B5C2AB09067769}" {
+     m_iParentID 5
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{42773635B95E4F7F}" {
+     m_iParentID 5
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1BFCE7DBA009D6E4}" {
+     m_iParentID 0
+     m_Mesh "{600F6DF8F9C0683C}Assets/Structures/BuildingsParts/Windows/win_cowshed_e_130x72_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.45 2.16 3.45
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{F9E8545B09018210}" {
+     m_iParentID 8
+     m_Mesh "{D0DD5B383EC3FD8E}Assets/Structures/BuildingsParts/Windows/Glass_112x54/Glass_01_112x54.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Glass_112x54_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{636C5CA948CF98BC}" {
+     m_iParentID 0
+     m_Mesh "{128CE160DD487B12}Assets/Structures/BuildingsParts/Windows/win_cowshed_e_130x142_11_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.55 2.01 -1.3
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{68D848D6AA38394D}" {
+     m_iParentID 10
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{31FCBE78BC2E4CF0}" {
+     m_iParentID 10
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C630070CA08BE87F}" {
+     m_iParentID 0
+     m_Mesh "{600F6DF8F9C0683C}Assets/Structures/BuildingsParts/Windows/win_cowshed_e_130x72_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.55 2.01 -2.35
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{66B7D0713FE5C58D}" {
+     m_iParentID 13
+     m_Mesh "{D0DD5B383EC3FD8E}Assets/Structures/BuildingsParts/Windows/Glass_112x54/Glass_01_112x54.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Glass_112x54_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{74EFFA2CE82AEEB4}" {
+     m_iParentID 0
+     m_Mesh "{128CE160DD487B12}Assets/Structures/BuildingsParts/Windows/win_cowshed_e_130x142_11_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.62 -3.45
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0DF7E3190D76C5EB}" {
+     m_iParentID 15
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AC46B37EACA984C1}" {
+     m_iParentID 15
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{ABB15CFC0E9AEF9F}" {
+     m_iParentID 0
+     m_Mesh "{128CE160DD487B12}Assets/Structures/BuildingsParts/Windows/win_cowshed_e_130x142_11_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.62 3.45
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{B79528ED8AFC8B9C}" {
+     m_iParentID 18
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4748479D9DAECDA8}" {
+     m_iParentID 18
+     m_Mesh "{A24A64D47615D169}Assets/Structures/BuildingsParts/Windows/Glass_118x60/Glass_01_118x60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_118x60_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GenericEntity {
+   ID "92D9B81C097541B2"
+   {
+    GenericEntity {
+     ID "15BDD4D6362286DA"
+     components {
+      Hierarchy "{E4B564486CF6705B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "EDF6D35587A0BD25"
+     components {
+      Hierarchy "{362B6A811B741507}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "528192654C7619B1"
+     components {
+      Hierarchy "{C4DA4AA2A13106B7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "445C4AD7AFB60599"
+     components {
+      Hierarchy "{BC0DB51C6A76E3BD}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "298719F9710461DB"
+     components {
+      Hierarchy "{975EB2796A6407C6}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "964AECBA40420431"
+     components {
+      Hierarchy "{6211349A42647DBB}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "874EEE7FE3AE877E"
+     components {
+      Hierarchy "{696A466D56BA70D0}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "C23D24C7998CAB2E"
+     components {
+      Hierarchy "{47848E563BC53BB9}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "211E29466BA54C76"
+     components {
+      Hierarchy "{E095E3F8C82F4684}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9F317889AED6137F"
+     components {
+      Hierarchy "{67927389904D3C4B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A2423828B1C01B50"
+     components {
+      Hierarchy "{541DFC264F64B27A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D4149F1B3DC1C577"
+     components {
+      Hierarchy "{810D6D0A66235071}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "6AD225BAE3442A23"
+     components {
+      Hierarchy "{33BB752E28EF570B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "65343296B85D5EA9"
+     components {
+      Hierarchy "{3D860958BFE739C1}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "54637E5DDAEB7C95"
+     components {
+      Hierarchy "{98D28938611B15B0}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "AD827817A3A39A6B"
+     components {
+      Hierarchy "{20CE24DBE0DF6DB4}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "C6591EC721E7BA47"
+     components {
+      Hierarchy "{D3C2F1142E8B592D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8ED4B05EB73474A0"
+     components {
+      Hierarchy "{9147C18A99ADC9BF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56D42D983A22FFD4"
+     components {
+      Hierarchy "{27154BFC65A5372F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8EFC2846FA4CEAFF"
+     components {
+      Hierarchy "{F4047764D3544EFC}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7087F2983331682E"
+     components {
+      Hierarchy "{AFFD0CDB4CAFF2FF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "891DAC78CD71AF6B"
+     components {
+      Hierarchy "{3D6585E69361F0E4}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2C99651BF73AD4EB"
+     components {
+      Hierarchy "{037529466C0150B2}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "66962D6DF8310F07"
+     components {
+      Hierarchy "{37A3D9E605F92D9C}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9D6B214B17D2E808"
+     components {
+      Hierarchy "{64ABD3BB76FA0D57}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8659BD3AAFD3D34B"
+     components {
+      Hierarchy "{2601ABD98B7A5C62}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "30B84950FB45B4DF"
+     components {
+      Hierarchy "{2203B78D418B6B19}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "4F9DB385B7D5CB67"
+     components {
+      Hierarchy "{C7C410C5D70B3267}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "4371F5CD8C8D4B22"
+     components {
+      Hierarchy "{A01305CBB0AD4FAF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8513647D77B4C993"
+     components {
+      Hierarchy "{96C5288EEC402221}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A58A15538D204AFB"
+     components {
+      Hierarchy "{748B34A06BB93D15}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "3D9CB4A0FA3FF741"
+     components {
+      Hierarchy "{D23EC3CEF54DA754}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "0718731227568226"
+     components {
+      Hierarchy "{3B7246BDE10E74C9}" {
+      }
+     }
+     {
+      GenericEntity {
+       ID "55367752553631F1"
+       components {
+        Hierarchy "{8DDBB9FECBE3A853}" {
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "769D8EEF21A3E1CC"
+     components {
+      Hierarchy "{CC463ACCFFCA24A1}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2013541582E6B918"
+     components {
+      Hierarchy "{3B0F3F1A99BC9A9B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "29E938D30AB19B79"
+     components {
+      Hierarchy "{D348D367F365AF69}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A740AC5F4EAF431E"
+     components {
+      Hierarchy "{71ED45A611A6EC68}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "78F4665CB76CD3FC"
+     components {
+      Hierarchy "{300A0656E9F7CF9E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "26767A8A827B4E3A"
+     components {
+      Hierarchy "{1FD23BEC53DE28F3}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "85D604D77DCF1CDC"
+     components {
+      Hierarchy "{DF9E7AB575D9DCE0}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9A5B8EC36226CF4F"
+     components {
+      Hierarchy "{E0900BA84EF9DFA9}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "9C1097F394B78BDE"
+     components {
+      Hierarchy "{4DB0FE6D677EC868}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "AD9DCF2DCD50FC79"
+     components {
+      Hierarchy "{9499F0810D2953BD}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "97A4210FA992EFF8"
+     components {
+      Hierarchy "{446B724BCF07EB4D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "23F623F563DAE6D2"
+     components {
+      Hierarchy "{AA89AE558B1239B2}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5507152C217D8CD7"
+     components {
+      Hierarchy "{BD593339879B1B4E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "26C359F0BDB246A1"
+     components {
+      Hierarchy "{F7E7E5B1D077A2F2}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5FB0DAD90FCC998B"
+     components {
+      Hierarchy "{8E69D9D6F66527DC}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "274519D0F01DA04C"
+     components {
+      Hierarchy "{6DECBDF4B68E9839}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "C7F97E304D47D0BC"
+     components {
+      Hierarchy "{AB68B1214EAD87F8}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5A1DADF2BBDCA1F1"
+     components {
+      Hierarchy "{7D3BDF833AD25BC8}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "17A8EE34CCBA3CBD"
+     components {
+      Hierarchy "{D60DD39411423DD5}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "67A497B460C64E89"
+     components {
+      Hierarchy "{61AAF0B3444E9E67}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "75A3129447D2657C"
+     components {
+      Hierarchy "{270B594734D07C17}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "454AB303E549AA50"
+     components {
+      Hierarchy "{F6318E5E46A8E25B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "B27B0BB0B85BC75B"
+     components {
+      Hierarchy "{523D94B753DFD65A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "1655C587EBD1E42F"
+     components {
+      Hierarchy "{BFB98EF47D2B98CF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "07F9E54BD3179ECF"
+     components {
+      Hierarchy "{B089069F83DBD9FB}" {
+      }
+     }
+     {
+      GenericEntity {
+       ID "55367752553631F1"
+       components {
+        Hierarchy "{9AD7E23C1F2729E0}" {
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "8D0B456D08E2CA93"
+     components {
+      Hierarchy "{92DBD2E86724BAA8}" {
+      }
+     }
+     {
+      GenericEntity {
+       ID "55367752553631F1"
+       components {
+        Hierarchy "{010E1E4E8B480937}" {
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "19377DA015668469"
+     components {
+      Hierarchy "{BA85EA1C67AE5867}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "821EB0A90308AA5A"
+     components {
+      Hierarchy "{569787CE212CD12E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "D5381900F76F764A"
+     components {
+      Hierarchy "{4572723592865CEB}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "E3C7CFA68AFA5EAB"
+     components {
+      Hierarchy "{D7A965E1382881ED}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "190162FF509A4AD4"
+     components {
+      Hierarchy "{83AB61219D404AE7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A42F30D423D49DA8"
+     components {
+      Hierarchy "{E0BEFA646FE13671}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "BF0F06A3FB54EC56"
+     components {
+      Hierarchy "{EB48861A354FC6EA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "399A7A93242A9517"
+     components {
+      Hierarchy "{F2D421F4D8D1A1EF}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "E59488CA91165C1B"
+     components {
+      Hierarchy "{D87DE4C10A11B657}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5BD9DB1D025B7153"
+     components {
+      Hierarchy "{D03A1A8F4D2962A1}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "8BA4E456BD78C4B2"
+     components {
+      Hierarchy "{5C64542A959B943D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "EF77BC2DF5F4DA8C"
+     components {
+      Hierarchy "{05BBE509FB4612C4}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "4945B7AC006E6E59"
+     components {
+      Hierarchy "{5FAB2FEE1BC7B64A}" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

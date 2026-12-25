@@ -1,0 +1,35 @@
+GenericEntity : "{7154CF3117CB5192}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_C.et" {
+ ID "07C86B2FAE7A3793"
+ components {
+  SCR_EditableEntityComponent "{63DCD6E2F09CEB6B}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Butikshylla C (shop shelf)"
+    m_Image "{0974B9B2F61747C6}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Butik_Gondol_C.edds"
+    m_aAuthoredLabels {
+     401100 102
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C751961DA9B6E42E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DD5A01316D655CCA}" {
+     m_iParentID -1
+     m_Mesh "{507224C3591A334C}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Gondol_C.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

@@ -1,0 +1,17 @@
+StaticModelEntity : "{5CB8A53DA9559013}Prefabs/Structures/Houses/Wooden/House_Wooden_E_1I01/Dst/House_Wooden_E_1I01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{D31DBCBA57213A04}" {
+     SourceMaterial "House_Wooden_E_1I01_EXT"
+     AssignedMaterial "{668D252F83B23BF3}Assets/Structures/Houses/Nordic/Falu/Data/SO_House_Wooden_E_1I01_EXT_Ruin_Falu.emat"
+    }
+    MaterialAssignClass "{C7D54FE3899BC228}" {
+     SourceMaterial "House_Wooden_E_1I01_Ruin_MLOD"
+     AssignedMaterial "{356938947B58885B}Assets/Structures/Houses/Nordic/Falu/Data/SO_House_Wooden_E_1I01_Ruin_MLOD_Falu.emat"
+    }
+   }
+  }
+ }
+}

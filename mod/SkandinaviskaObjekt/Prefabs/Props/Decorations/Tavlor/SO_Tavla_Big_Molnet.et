@@ -1,0 +1,17 @@
+GenericEntity : "{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingBig_02_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{39E09F7F337DABD7}" {
+     SourceMaterial "PaintingBig_02"
+     AssignedMaterial "{3343E6695BF26F53}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_Molnet.emat"
+    }
+    MaterialAssignClass "{A2AA6D15BF23807D}" {
+     SourceMaterial "PaintingBig_02_MLOD"
+     AssignedMaterial "{5F0D919E02E25F73}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_Molnet_MLOD.emat"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+MatPBRMulti : "{1CCC56D3315B13AA}Assets/Structures/Industrial/Houses/FactoryHall_E_01/Data/FactoryHall_E_01_Ext_03.emat" {
+ Color_1 0.0584 0.0629 0.0674 1
+ Color_2 0.0584 0.0629 0.0674 1
+ BCR_2 "{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds"
+ Color_3 0.0584 0.0629 0.0674 1
+ BCR_3 "{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds"
+ MudOpacity 0.28
+ DirtOpacity 0.25
+}

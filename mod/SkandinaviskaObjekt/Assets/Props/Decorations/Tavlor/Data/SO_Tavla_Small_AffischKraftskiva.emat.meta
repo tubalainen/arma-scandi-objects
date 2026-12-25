@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BEDA5C7D5D075A49}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AffischKraftskiva.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

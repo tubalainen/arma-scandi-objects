@@ -1,0 +1,152 @@
+[
+ {
+  "prefab": "{D9A091E4539AAA16}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et",
+  "kind": "A1",
+  "what": "affisch A1 (vägg)",
+  "title": "Midsommarfest i bygdegården"
+ },
+ {
+  "prefab": "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et",
+  "kind": "A1",
+  "what": "affisch A1 (vägg)",
+  "title": "Norrland – midnattssolens land (reseaffisch)"
+ },
+ {
+  "prefab": "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et",
+  "kind": "A1",
+  "what": "affisch A1 (vägg)",
+  "title": "Dansbandskväll i Folkets park"
+ },
+ {
+  "prefab": "{B7E85F66BE9FFFFF}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et",
+  "kind": "A1",
+  "what": "affisch A1 (vägg)",
+  "title": "Sveriges nationaldag 6 juni (flagga)"
+ },
+ {
+  "prefab": "{698EDD5C2791CE61}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et",
+  "kind": "A1",
+  "what": "affisch A1 (vägg)",
+  "title": "Valaffisch: Socialmoderaterna (fiktivt parti)"
+ },
+ {
+  "prefab": "{D820B133CD2D8382}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Arvikafestivalen2004.et",
+  "kind": "A1",
+  "what": "affisch A1 (vägg)",
+  "title": "Arvikafestivalen 2004 (ägarens bild, festivalens OK)"
+ },
+ {
+  "prefab": "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et",
+  "kind": "A3",
+  "what": "affisch A3 (vägg)",
+  "title": "Kräftskiva"
+ },
+ {
+  "prefab": "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et",
+  "kind": "A3",
+  "what": "affisch A3 (vägg)",
+  "title": "Allemansrätten"
+ },
+ {
+  "prefab": "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et",
+  "kind": "A3",
+  "what": "affisch A3 (vägg)",
+  "title": "Loppis i ladan"
+ },
+ {
+  "prefab": "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et",
+  "kind": "A3",
+  "what": "affisch A3 (vägg)",
+  "title": "Dags för fika"
+ },
+ {
+  "prefab": "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Fotoram: Sommarstugan (röd stuga, flagga)"
+ },
+ {
+  "prefab": "{8B114F7B408EB824}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Fotoram: Hälsningar från Dalarna (dalahäst)"
+ },
+ {
+  "prefab": "{D9326F2F56DA0C86}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Midsommar.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Fotoram: Midsommarstång"
+ },
+ {
+  "prefab": "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Norrsken över granskogen"
+ },
+ {
+  "prefab": "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Fyren vid havet"
+ },
+ {
+  "prefab": "{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Älgen på myren"
+ },
+ {
+  "prefab": "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Segelbåt i skärgården"
+ },
+ {
+  "prefab": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Luciatåg"
+ },
+ {
+  "prefab": "{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: God Jul (röd stuga i snö)"
+ },
+ {
+  "prefab": "{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Blåbär och lingon"
+ },
+ {
+  "prefab": "{793E17DD3E088D4C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Höst i björkskogen"
+ },
+ {
+  "prefab": "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Midnattssol över fjällen"
+ },
+ {
+  "prefab": "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et",
+  "kind": "Foto",
+  "what": "fotoram (bord/hylla)",
+  "title": "Bordstavla: Sommar vid sjön (eka och brygga)"
+ },
+ {
+  "prefab": "{01A1D3F2E32FD0C0}Prefabs/Props/Decorations/Rekvisita/SO_Matta_BlaVit.et",
+  "kind": "Matta",
+  "what": "matta (golv)",
+  "title": "Trasmatta blå/vit"
+ },
+ {
+  "prefab": "{628F12C872C483B6}Prefabs/Props/Decorations/Rekvisita/SO_Matta_RodGra.et",
+  "kind": "Matta",
+  "what": "matta (golv)",
+  "title": "Trasmatta röd/grå/grön"
+ }
+]

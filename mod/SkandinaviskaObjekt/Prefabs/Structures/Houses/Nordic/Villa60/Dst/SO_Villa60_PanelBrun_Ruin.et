@@ -1,0 +1,17 @@
+StaticModelEntity : "{33C1244FFB940CDF}Prefabs/Structures/Houses/Village/House_Village_E_1I04/Dst/House_Village_E_1I04sf_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{286BB247052101AC}" {
+     SourceMaterial "House_Village_E_1I04_walls_Ruin"
+     AssignedMaterial "{7B2EC940A149F92A}Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_PanelBrun_Ruin_walls.emat"
+    }
+    MaterialAssignClass "{4231FF6ABEC06099}" {
+     SourceMaterial "House_Village_E_1I04sf_Ruin_MLOD"
+     AssignedMaterial "{8BBF45CDD7E361C1}Assets/Structures/Houses/Nordic/Villa60/Data/SO_Villa60_PanelBrun_Ruin_mlod.emat"
+    }
+   }
+  }
+ }
+}

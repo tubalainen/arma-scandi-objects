@@ -1,0 +1,51 @@
+OK  inga möbler i varandra
+OK  90 cm gångväg från entrén till entréhall
+OK  90 cm gångväg från entrén till frukt
+OK  90 cm gångväg från entrén till frysar
+OK  90 cm gångväg från entrén till bröd
+OK  90 cm gångväg från entrén till mejeri
+OK  90 cm gångväg från entrén till gång 1
+OK  90 cm gångväg från entrén till gång 2
+OK  90 cm gångväg från entrén till gång 3
+OK  90 cm gångväg från entrén till gång 4
+OK  90 cm gångväg från entrén till väggång väst
+OK  90 cm gångväg från entrén till kassagång
+OK  90 cm gångväg från entrén till kassör 1
+OK  90 cm gångväg från entrén till kassör 2
+OK  90 cm gångväg från entrén till utgång efter kassan
+OK  90 cm gångväg från entrén till lager
+OK  90 cm gångväg från entrén till varuintag
+OK  90 cm gångväg från entrén till personalrum
+OK  90 cm gångväg från entrén till pentry
+OK  90 cm gångväg från entrén till skrivbord
+OK  90 cm gångväg från entrén till WC
+OK  90 cm gångväg från entrén till toalett
+OK  slagyta fri: entré utåt
+OK  slagyta fri: varuintag utåt
+OK  slagyta fri: lagerdörr
+OK  slagyta fri: personaldörr
+OK  slagyta fri: WC-dörr
+OK  aff:Midsommar på hel och fri vägg [] []
+OK  aff:Dansband på hel och fri vägg [] []
+OK  aff:stn:Lingona på hel och fri vägg [] []
+OK  aff:stn:Algkaffe på hel och fri vägg [] []
+OK  aff:stn:Polarglass på hel och fri vägg [] []
+OK  aff:Loppis på hel och fri vägg [] []
+OK  aff:Fika på hel och fri vägg [] []
+OK  aff:Kraftskiva på hel och fri vägg [] []
+OK  aff:Allemansratten på hel och fri vägg [] []
+OK  reklam bullar ut []
+OK  reklam kaffe ut []
+OK  reklam falukorv ut []
+OK  reklam fredagsmys ut []
+OK  reklam konserver ut []
+OK  reklam konserver in []
+OK  reklam fredagsmys in []
+OK  reklam godis in []
+OK  reklam mjolk in []
+OK  reklam sill in []
+OK  reklam knacke in []
+OK  reklam bullar in []
+OK  reklam glass in []
+OK  reklam applen in []
+OK  reklam pant in []

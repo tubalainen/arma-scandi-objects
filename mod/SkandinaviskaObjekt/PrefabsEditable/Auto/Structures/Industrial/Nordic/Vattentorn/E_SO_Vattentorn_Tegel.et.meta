@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CC6D2767ECA8804C}PrefabsEditable/Auto/Structures/Industrial/Nordic/Vattentorn/E_SO_Vattentorn_Tegel.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

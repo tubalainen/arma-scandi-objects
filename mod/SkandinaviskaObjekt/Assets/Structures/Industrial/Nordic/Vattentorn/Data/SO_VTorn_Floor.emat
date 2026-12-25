@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.2062 0.202 0.1938 1
+ BCR_1 "{029A84113517FD09}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_BCR.edds"
+ NMO_1 "{3A423F83EC60AF97}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{5D3FF272BDA1799C}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

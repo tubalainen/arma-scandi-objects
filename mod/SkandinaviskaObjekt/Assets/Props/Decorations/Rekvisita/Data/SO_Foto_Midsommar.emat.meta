@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{446EB7C2F04F8D35}Assets/Props/Decorations/Rekvisita/Data/SO_Foto_Midsommar.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,32 @@
+GenericEntity : "{5AA6FD51185E23A2}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Landsbygd_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{4C44DF39B3B99EB2}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Anslagstavla, landsbygd (notice board, village)"
+    m_Image "{664E4F9312748B83}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Anslagstavla_Landsbygd_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{47F1EA737F842210}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E73F2B6FEA3B4ECD}" {
+     m_iParentID -1
+     m_Mesh "{67E13C7CD40251C7}Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla_Land.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

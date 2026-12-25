@@ -1,0 +1,82 @@
+MetaFileClass {
+ Name "{F7A8A69AA3F8FDD6}Assets/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C956265943A8F}" {
+     SourceMaterial "SO_Smaobjekt_Tra_E4CE9C3F16C5C030"
+     AssignedMaterial "{E4CE9C3F16C5C030}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Tra.emat"
+    }
+    MaterialAssignClass "{6B2C956265943A9E}" {
+     SourceMaterial "SO_Smaobjekt_Svart_6D2BF14FFC8EF3F6"
+     AssignedMaterial "{6D2BF14FFC8EF3F6}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Svart.emat"
+    }
+    MaterialAssignClass "{6B2C956265943A99}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2C956265943A96}" {
+     SourceMaterial "SO_Smaobjekt_Grafik_19365C116986FB31"
+     AssignedMaterial "{19365C116986FB31}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat"
+    }
+    MaterialAssignClass "{6B2C956265943A91}" {
+     SourceMaterial "SO_Smaobjekt_Gron_43758CA491D7D60D"
+     AssignedMaterial "{43758CA491D7D60D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gron.emat"
+    }
+    MaterialAssignClass "{6B2C956265943AAD}" {
+     SourceMaterial "SO_Smaobjekt_Vit_FCFF38A410B1FBFC"
+     AssignedMaterial "{FCFF38A410B1FBFC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat"
+    }
+    MaterialAssignClass "{6B2C956265943AA4}" {
+     SourceMaterial "SO_Smaobjekt_Rod_37C79D1EC9A18E5B"
+     AssignedMaterial "{37C79D1EC9A18E5B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rod.emat"
+    }
+    MaterialAssignClass "{6B2C956265943AA1}" {
+     SourceMaterial "SO_Smaobjekt_Bla_7066020829C58F4A"
+     AssignedMaterial "{7066020829C58F4A}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Bla.emat"
+    }
+    MaterialAssignClass "{6B2C956265943ABE}" {
+     SourceMaterial "SO_Smaobjekt_Papp_96DA5A6DB24AF81B"
+     AssignedMaterial "{96DA5A6DB24AF81B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papp.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Brevlada_Rad6 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Brevlada_Rad6 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Brevlada_Rad6_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

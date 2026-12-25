@@ -1,0 +1,5 @@
+# moraklocka: visarna ska visa spelets tid, tickljud, rivning
+H SO_Moraklocka_Bla.et
+C mora 0 1.35 2.2 0 -0.1 -0.995
+C mora_tavla 0 1.745 0.75 0 0 -1
+B

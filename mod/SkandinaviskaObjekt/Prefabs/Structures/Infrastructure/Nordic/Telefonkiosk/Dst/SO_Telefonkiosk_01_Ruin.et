@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "9F402CF2914C86DB"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{E146C737F5F4E80F}Assets/Props/Nordic/Smaobjekt/SO_Telefonkiosk_Ruin.xob"
+  }
+ }
+}

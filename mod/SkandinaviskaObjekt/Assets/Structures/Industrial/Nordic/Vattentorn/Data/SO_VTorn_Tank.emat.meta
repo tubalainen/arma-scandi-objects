@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1D4C4D55E7AC7AF9}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Tank.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

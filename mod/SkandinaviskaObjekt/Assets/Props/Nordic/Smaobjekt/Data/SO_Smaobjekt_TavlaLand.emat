@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.2711 0.2711 0.267 1
+ MetalnessScale 0
+ BCRMap "{AC386B99A90BBAD0}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaLand_BCR.edds"
+}

@@ -1,0 +1,32 @@
+GenericEntity : "{4528E6602D745660}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Skrap.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{5DEF3208FE1974E3}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Återvinning, skräp (recycling, litter)"
+    m_Image "{4E3F69A94B9F829D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Atervinning_Skrap.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{326A724FEC8E6D22}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1A88E58048787A14}" {
+     m_iParentID -1
+     m_Mesh "{FA1D94BB851FC3E7}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Skrap.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{39D43BBA84F4B727}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_BonadBortaBra_MLOD.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

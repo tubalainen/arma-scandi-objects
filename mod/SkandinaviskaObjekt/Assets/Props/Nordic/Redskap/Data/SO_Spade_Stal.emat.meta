@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AB699C3B0D4519D3}Assets/Props/Nordic/Redskap/Data/SO_Spade_Stal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,1652 @@
+{
+ "AirMattress_01_RedStripes": {
+  "b": [
+   -0.362,
+   -0.0,
+   -1.016,
+   0.369,
+   0.153,
+   1.03
+  ],
+  "ref": "{2996ABC9B8D758BF}Prefabs/Props/Recreation/Beach/AirMattress_01/AirMattress_01_RedStripes.et"
+ },
+ "AlarmClock_01_red_V1": {
+  "b": [
+   -0.072,
+   -0.0,
+   -0.071,
+   0.072,
+   0.16,
+   0.037
+  ],
+  "ref": "{8EB2B3B2F3572805}Prefabs/Props/Civilian/AlarmClock_01/AlarmClock_01_red_V1.et"
+ },
+ "Anchor_01": {
+  "b": [
+   -0.688,
+   -0.005,
+   -0.856,
+   1.085,
+   0.491,
+   1.573
+  ],
+  "ref": "{A487BAE38AC706DC}Prefabs/Props/Naval/Anchor_01/Anchor_01.et"
+ },
+ "Ashtray_01_clear": {
+  "b": [
+   -0.087,
+   -0.0,
+   -0.087,
+   0.087,
+   0.046,
+   0.087
+  ],
+  "ref": "{C2C1A49E6EACAA64}Prefabs/Props/Civilian/Ashtray_01_clear.et"
+ },
+ "BarrelMetal_01_blue": {
+  "b": [
+   -0.379,
+   -0.017,
+   -0.381,
+   0.379,
+   1.085,
+   0.379
+  ],
+  "ref": "{7D52C517720EF2F5}Prefabs/Props/Industrial/BarrelMetal_01_blue.et"
+ },
+ "BasketLaundry_01": {
+  "b": [
+   -0.373,
+   0.001,
+   -0.246,
+   0.371,
+   0.57,
+   0.246
+  ],
+  "ref": "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et"
+ },
+ "BasketWicker_01": {
+  "b": [
+   -0.32,
+   -0.0,
+   -0.317,
+   0.33,
+   0.523,
+   0.309
+  ],
+  "ref": "{D5C3CF5996B43A27}Prefabs/Props/Civilian/BasketWicker_01.et"
+ },
+ "Bed_01": {
+  "b": [
+   -0.562,
+   -0.0,
+   -1.15,
+   0.562,
+   0.512,
+   1.15
+  ],
+  "ref": "{0164749D6EAA4518}Prefabs/Props/Furniture/Bed_01.et"
+ },
+ "BeerBottle_01_brown": {
+  "b": [
+   -0.043,
+   -0.001,
+   -0.041,
+   0.039,
+   0.258,
+   0.041
+  ],
+  "ref": "{8963CD1DC1CDB614}Prefabs/Props/Civilian/BeerBottle_01_brown.et"
+ },
+ "BeerBottle_01_empty_brown": {
+  "b": [
+   -0.043,
+   -0.001,
+   -0.04,
+   0.039,
+   0.257,
+   0.04
+  ],
+  "ref": "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et"
+ },
+ "BeerBottle_01_empty_green": {
+  "b": [
+   -0.043,
+   -0.001,
+   -0.04,
+   0.039,
+   0.257,
+   0.04
+  ],
+  "ref": "{190101E6E60E7C47}Prefabs/Props/Civilian/BeerBottle_01_empty_green.et"
+ },
+ "BeerBottle_01_group": {
+  "b": [
+   -0.224,
+   0.008,
+   -0.162,
+   0.22,
+   0.287,
+   0.161
+  ],
+  "ref": "{8FE6D62204173656}Prefabs/Props/Civilian/BeerBottle_01_group.et"
+ },
+ "BenchWooden_01": {
+  "b": [
+   -0.725,
+   0.0,
+   -0.195,
+   0.725,
+   0.515,
+   0.198
+  ],
+  "ref": "{8BB5855208F77724}Prefabs/Props/Furniture/BenchWooden_01.et"
+ },
+ "BenchWooden_02_Painted": {
+  "b": [
+   -1.2,
+   0.0,
+   -0.353,
+   1.2,
+   1.097,
+   0.275
+  ],
+  "ref": "{929B6EC874633702}Prefabs/Props/Furniture/BenchWooden_02_Painted.et"
+ },
+ "Birdhouse_01": {
+  "b": [
+   -0.141,
+   -0.215,
+   -0.147,
+   0.142,
+   0.226,
+   0.167
+  ],
+  "ref": "{C4444C5766E5387C}Prefabs/Props/Civilian/Birdhouse_01/Birdhouse_01.et"
+ },
+ "BlanketFolded_01_green": {
+  "b": [
+   -0.244,
+   -0.002,
+   -0.182,
+   0.185,
+   0.066,
+   0.15
+  ],
+  "ref": "{7A93743E525734C5}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_green.et"
+ },
+ "BlanketFolded_01_orange": {
+  "b": [
+   -0.244,
+   -0.002,
+   -0.182,
+   0.185,
+   0.066,
+   0.15
+  ],
+  "ref": "{E5EED95AE7D32F58}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_orange.et"
+ },
+ "BoatShed_01": {
+  "b": [
+   -3.392,
+   -5.0,
+   -4.332,
+   3.576,
+   5.712,
+   4.342
+  ],
+  "ref": "{2B165B5BF9FE270D}Prefabs/Structures/Infrastructure/Naval/Sheds/BoatShed_01/BoatShed_01.et"
+ },
+ "BoatTrailer_01": {
+  "b": [
+   -1.556,
+   -0.033,
+   -3.225,
+   0.994,
+   0.771,
+   2.991
+  ],
+  "ref": "{05C216FAF8F7C8D9}Prefabs/Props/Civilian/BoatTrailer_01/BoatTrailer_01.et"
+ },
+ "BoatWreck_01": {
+  "b": [
+   -0.703,
+   0.0,
+   -2.57,
+   0.703,
+   0.803,
+   2.557
+  ],
+  "ref": "{4923E218F59644B9}Prefabs/Props/Wrecks/BoatWreck_01/BoatWreck_01.et"
+ },
+ "BoxWooden_01": {
+  "b": [
+   -0.249,
+   0.0,
+   -0.186,
+   0.255,
+   0.28,
+   0.182
+  ],
+  "ref": "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et"
+ },
+ "Broom_01": {
+  "b": [
+   -0.147,
+   0.0,
+   -0.057,
+   0.145,
+   1.58,
+   0.058
+  ],
+  "ref": "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et"
+ },
+ "Bucket_01": {
+  "b": [
+   -0.214,
+   -0.001,
+   -0.206,
+   0.214,
+   0.4,
+   0.207
+  ],
+  "ref": "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et"
+ },
+ "Bucket_02": {
+  "b": [
+   -0.214,
+   -0.001,
+   -0.206,
+   0.214,
+   0.4,
+   0.207
+  ],
+  "ref": "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et"
+ },
+ "CandleHolderDecorative_01": {
+  "b": [
+   -0.077,
+   0.0,
+   -0.077,
+   0.077,
+   0.367,
+   0.077
+  ],
+  "ref": "{F5B5608E37C75332}Prefabs/Props/Civilian/CandleHolderDecorative_01/CandleHolderDecorative_01.et"
+ },
+ "CardboardBox_01": {
+  "b": [
+   -0.198,
+   0.0,
+   -0.332,
+   0.2,
+   0.423,
+   0.334
+  ],
+  "ref": "{1284F9C5D25E263E}Prefabs/Props/Crates/CardboardBox/CardboardBox_01.et"
+ },
+ "CardboardBox_03": {
+  "b": [
+   -0.247,
+   0.0,
+   -0.336,
+   0.247,
+   0.411,
+   0.331
+  ],
+  "ref": "{CE763848F6F720AF}Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et"
+ },
+ "Carpet_03_base": {
+  "b": [
+   -1.535,
+   0.0,
+   -1.109,
+   1.655,
+   0.032,
+   1.1
+  ],
+  "ref": "{56FB185A7697E02A}Prefabs/Props/Furniture/Carpet_03_base.et"
+ },
+ "CarrierFood_01": {
+  "b": [
+   -0.119,
+   0.0,
+   -0.103,
+   0.119,
+   0.399,
+   0.103
+  ],
+  "ref": "{627F29E940C7A12A}Prefabs/Props/Civilian/CarrierFood_01/CarrierFood_01.et"
+ },
+ "ChairOld_01": {
+  "b": [
+   -0.229,
+   0.001,
+   -0.246,
+   0.255,
+   1.0,
+   0.317
+  ],
+  "ref": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et"
+ },
+ "ChairOld_02": {
+  "b": [
+   -0.234,
+   0.0,
+   -0.234,
+   0.234,
+   0.999,
+   0.23
+  ],
+  "ref": "{4A4B245D7CAC341B}Prefabs/Props/Furniture/ChairOld_02.et"
+ },
+ "ChairRecreation_01_white": {
+  "b": [
+   -0.249,
+   -0.001,
+   -0.305,
+   0.249,
+   0.965,
+   0.303
+  ],
+  "ref": "{8D01E253FD83E46F}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_white.et"
+ },
+ "Chest_01": {
+  "b": [
+   -0.4,
+   -0.0,
+   -0.212,
+   0.4,
+   0.421,
+   0.214
+  ],
+  "ref": "{0BB4B21E4F560431}Prefabs/Props/Furniture/Chest_01.et"
+ },
+ "ClockUniversal_01": {
+  "b": [
+   -0.186,
+   -0.001,
+   -0.049,
+   0.226,
+   0.409,
+   0.051
+  ],
+  "ref": "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et"
+ },
+ "ClockWall_01": {
+  "b": [
+   -0.203,
+   -0.208,
+   0.0,
+   0.197,
+   0.215,
+   0.045
+  ],
+  "ref": "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et"
+ },
+ "CoatHook_01": {
+  "b": [
+   -0.4,
+   -0.0,
+   -0.0,
+   0.4,
+   0.152,
+   0.165
+  ],
+  "ref": "{01E3612B337477CC}Prefabs/Props/Civilian/CoatHook_01.et"
+ },
+ "CoatRack_01": {
+  "b": [
+   -0.284,
+   -0.0,
+   -0.281,
+   0.278,
+   1.967,
+   0.285
+  ],
+  "ref": "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et"
+ },
+ "CoatRack_02": {
+  "b": [
+   -0.426,
+   0.001,
+   -0.038,
+   0.424,
+   1.826,
+   0.06
+  ],
+  "ref": "{76E3962626F4B633}Prefabs/Props/Furniture/CoatRack_02.et"
+ },
+ "CoatRack_03": {
+  "b": [
+   -0.432,
+   -0.0,
+   0.0,
+   0.434,
+   1.944,
+   0.149
+  ],
+  "ref": "{937FDADF2A112158}Prefabs/Props/Furniture/CoatRack_03.et"
+ },
+ "CoatRack_04": {
+  "b": [
+   -0.304,
+   -0.0,
+   -0.306,
+   0.308,
+   1.9,
+   0.306
+  ],
+  "ref": "{AE4BFFE75F7DA86F}Prefabs/Props/Furniture/CoatRack_04.et"
+ },
+ "CrateWooden_01_base": {
+  "b": [
+   -0.439,
+   0.001,
+   -0.726,
+   0.438,
+   0.833,
+   0.728
+  ],
+  "ref": "{7030822F7A54F479}Prefabs/Props/Crates/CrateWooden_01_base.et"
+ },
+ "Crate_01_orange": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "ref": "{0174739265ED5155}Prefabs/Props/Crates/Crate_01_orange.et"
+ },
+ "Crate_01_white": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "ref": "{6435D97D7A23D208}Prefabs/Props/Crates/Crate_01_white.et"
+ },
+ "Crate_01_yellow": {
+  "b": [
+   -0.304,
+   -0.003,
+   -0.207,
+   0.306,
+   0.223,
+   0.206
+  ],
+  "ref": "{9545DA837C6C4E3F}Prefabs/Props/Crates/Crate_01_yellow.et"
+ },
+ "CupboardOld_01_small": {
+  "b": [
+   -1.34,
+   0.001,
+   -0.0,
+   -0.002,
+   1.064,
+   0.708
+  ],
+  "ref": "{547D462165B175C2}Prefabs/Props/Furniture/CupboardOld_01/CupboardOld_01_small.et"
+ },
+ "Cupboard_01_A": {
+  "b": [
+   -1.501,
+   -0.001,
+   -0.0,
+   0.0,
+   0.5,
+   0.808
+  ],
+  "ref": "{1ED9E780B8829B78}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_A.et"
+ },
+ "CurtainWindow_01_V1_folded_left_V1": {
+  "b": [
+   -0.535,
+   -0.832,
+   -0.078,
+   0.029,
+   1.067,
+   0.022
+  ],
+  "ref": "{838E18B40B505F52}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainWindow_01_V1_folded_left_V1.et"
+ },
+ "CurtainsWindow_01_V1_medium_folded_V1": {
+  "b": [
+   -1.0,
+   0.966,
+   -0.087,
+   1.0,
+   1.116,
+   0.063
+  ],
+  "ref": "{B6D924A254B09F14}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainsWindow_01_V1_medium_folded_V1.et"
+ },
+ "CurtainsWindow_01_medium_base": {
+  "b": [
+   -1.0,
+   0.966,
+   -0.087,
+   1.0,
+   1.116,
+   0.063
+  ],
+  "ref": "{EC1728CD01038207}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainsWindow_01_medium_base.et"
+ },
+ "CurtainsWindow_01_small_V1": {
+  "b": [
+   -0.875,
+   0.966,
+   -0.087,
+   0.875,
+   1.116,
+   0.064
+  ],
+  "ref": "{2352CDA5DE899D42}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainsWindow_01_small_V1.et"
+ },
+ "Dartboard_01": {
+  "b": [
+   -0.249,
+   -0.25,
+   -0.0,
+   0.249,
+   0.249,
+   0.271
+  ],
+  "ref": "{D9C33CE6093E1208}Prefabs/Props/Civilian/Dartboard_01/Dartboard_01.et"
+ },
+ "DeckChair_01_greenstripe": {
+  "b": [
+   -0.377,
+   0.0,
+   -0.547,
+   0.377,
+   1.149,
+   0.457
+  ],
+  "ref": "{B73423FE52121937}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_greenstripe.et"
+ },
+ "DeckChair_01_ochre": {
+  "b": [
+   -0.377,
+   0.0,
+   -0.547,
+   0.377,
+   1.149,
+   0.457
+  ],
+  "ref": "{F7E3B5AB8E8D8B48}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_ochre.et"
+ },
+ "DeckChair_01_turquoise": {
+  "b": [
+   -0.377,
+   0.0,
+   -0.547,
+   0.377,
+   1.149,
+   0.457
+  ],
+  "ref": "{BC1F6A91A8756582}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_turquoise.et"
+ },
+ "DoorSet_Cowshed_R_EXT_B": {
+  "b": [
+   -0.805,
+   0.0,
+   -0.092,
+   0.805,
+   2.553,
+   0.092
+  ],
+  "ref": "{E7EC6671E87FDFBC}Prefabs/Structures/BuildingParts/Doors/DoorSet_Cowshed_R_EXT_B.et"
+ },
+ "DoorSet_Hayloft_01_woodgate_Base": {
+  "b": [
+   -2.25,
+   0.0,
+   -0.119,
+   2.25,
+   4.06,
+   0.058
+  ],
+  "ref": "{21281E39D3B69394}Prefabs/Structures/BuildingParts/Doors/DoorSet_Hayloft_01_woodgate_Base.et"
+ },
+ "Door_BoatShed_01_A_RIGHT_EXT_COV_B": {
+  "b": [
+   -0.01,
+   -0.009,
+   -0.076,
+   1.3,
+   2.68,
+   0.022
+  ],
+  "ref": "{27E6A33EF99706A4}Prefabs/Structures/BuildingParts/Doors/Door_BoatShed_01_A_RIGHT_EXT_COV_B.et"
+ },
+ "Dresser_01": {
+  "b": [
+   -1.501,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.757
+  ],
+  "ref": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et"
+ },
+ "E_LampKerosene_01_green": {
+  "b": [
+   -0.098,
+   -0.002,
+   -0.089,
+   0.098,
+   0.396,
+   0.085
+  ],
+  "ref": "{5677EE6E49945412}PrefabsEditable/Auto/Props/Civilian/LampKerosene_01/E_LampKerosene_01_green.et"
+ },
+ "FireExtinguisher_01": {
+  "b": [
+   -0.2,
+   -0.0,
+   -0.111,
+   0.105,
+   0.657,
+   0.102
+  ],
+  "ref": "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et"
+ },
+ "FirstAidBox_01": {
+  "b": [
+   -0.195,
+   -0.0,
+   -0.074,
+   0.195,
+   0.52,
+   0.097
+  ],
+  "ref": "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et"
+ },
+ "FishingBuoy_01": {
+  "b": [
+   -0.192,
+   -0.02,
+   -0.242,
+   0.217,
+   0.217,
+   0.198
+  ],
+  "ref": "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et"
+ },
+ "FishingNet_01": {
+  "b": [
+   -1.317,
+   -0.025,
+   -0.853,
+   1.227,
+   0.433,
+   0.848
+  ],
+  "ref": "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et"
+ },
+ "FishingNet_02": {
+  "b": [
+   -2.09,
+   -0.038,
+   -1.683,
+   2.034,
+   1.51,
+   1.714
+  ],
+  "ref": "{F8704CA8838B25F6}Prefabs/Props/Naval/FishingNet_02.et"
+ },
+ "FishingNet_03": {
+  "b": [
+   -1.268,
+   -0.054,
+   -1.01,
+   1.193,
+   1.088,
+   1.183
+  ],
+  "ref": "{C5446990F6E7ACC1}Prefabs/Props/Naval/FishingNet_03.et"
+ },
+ "FishingRope_01": {
+  "b": [
+   -0.481,
+   -0.007,
+   -0.246,
+   0.481,
+   0.086,
+   0.246
+  ],
+  "ref": "{33D5102FA67E1B46}Prefabs/Props/Naval/FishingRope_01.et"
+ },
+ "FlowerpotPelargonia_01_red": {
+  "b": [
+   -0.696,
+   0.0,
+   -0.225,
+   0.674,
+   0.513,
+   0.296
+  ],
+  "ref": "{0BE3BDE3910436F2}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_red.et"
+ },
+ "FlowerpotPelargonia_01_white": {
+  "b": [
+   -0.696,
+   0.0,
+   -0.225,
+   0.674,
+   0.513,
+   0.296
+  ],
+  "ref": "{397B34254E55F7B6}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_white.et"
+ },
+ "FlowerpotStreet_01_rect_long_begonia_red": {
+  "b": [
+   -0.743,
+   -0.005,
+   -0.33,
+   0.743,
+   0.808,
+   0.333
+  ],
+  "ref": "{06ABA7878E8CC278}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia_red.et"
+ },
+ "FlowerpotStreet_01_rect_short_begonia_red": {
+  "b": [
+   -0.42,
+   -0.003,
+   -0.33,
+   0.453,
+   0.802,
+   0.33
+  ],
+  "ref": "{E47DD94A7A3AACDE}Prefabs/Props/Decorations/Flowerpots/FlowerpotStreet_01/FlowerpotStreet_01_rect_short_begonia_red.et"
+ },
+ "Freezer_01": {
+  "b": [
+   -0.349,
+   -0.01,
+   -0.361,
+   0.349,
+   0.84,
+   0.385
+  ],
+  "ref": "{9A0A7B399D8AEEA0}Prefabs/Props/Civilian/Freezer_01.et"
+ },
+ "FridgeSmall_01": {
+  "b": [
+   -0.354,
+   0.001,
+   -0.37,
+   0.354,
+   1.0,
+   0.374
+  ],
+  "ref": "{BBF415EE68294A4E}Prefabs/Props/Furniture/FridgeSmall_01.et"
+ },
+ "GasTank_01_blue": {
+  "b": [
+   -0.169,
+   -0.0,
+   -0.169,
+   0.169,
+   0.639,
+   0.171
+  ],
+  "ref": "{10C5A45290A9EEED}Prefabs/Props/Industrial/GasTank_01_blue.et"
+ },
+ "GasTank_02_blue": {
+  "b": [
+   -0.153,
+   0.001,
+   -0.153,
+   0.153,
+   1.3,
+   0.153
+  ],
+  "ref": "{1EDBE01AAD5EE137}Prefabs/Props/Industrial/GasTank_02_blue.et"
+ },
+ "GlassBeer_01": {
+  "b": [
+   -0.05,
+   0.0,
+   -0.05,
+   0.102,
+   0.159,
+   0.05
+  ],
+  "ref": "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et"
+ },
+ "GlassBeer_01_set": {
+  "b": [
+   -0.265,
+   -0.0,
+   -0.065,
+   0.278,
+   0.317,
+   0.107
+  ],
+  "ref": "{16BC46CCF2EFF50A}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01_set.et"
+ },
+ "Guitar_01": {
+  "b": [
+   -0.216,
+   -0.001,
+   -0.589,
+   0.221,
+   0.119,
+   0.586
+  ],
+  "ref": "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et"
+ },
+ "HarborWinch_01": {
+  "b": [
+   -0.599,
+   -0.003,
+   -0.626,
+   1.01,
+   1.593,
+   0.622
+  ],
+  "ref": "{618BDE854B335713}Prefabs/Props/Naval/HarborWinch_01.et"
+ },
+ "Heater_02": {
+  "b": [
+   -0.299,
+   -0.291,
+   -0.031,
+   0.458,
+   0.318,
+   0.249
+  ],
+  "ref": "{1709BBC3AA6ABC61}Prefabs/Props/Civilian/Heater_02/Heater_02.et"
+ },
+ "Jerrycan_01": {
+  "b": [
+   -0.079,
+   0.0,
+   -0.189,
+   0.083,
+   0.517,
+   0.185
+  ],
+  "ref": "{62B2ADC4243454F9}Prefabs/Props/Civilian/Jerrycan_01.et"
+ },
+ "LadderWooden_01": {
+  "b": [
+   -0.245,
+   -0.001,
+   -0.046,
+   0.245,
+   2.961,
+   0.046
+  ],
+  "ref": "{FE47006C7C7869FE}Prefabs/Props/Civilian/LadderWooden_01.et"
+ },
+ "Ladder_Pier_520_B": {
+  "b": [
+   -0.294,
+   -4.497,
+   -0.22,
+   0.294,
+   0.71,
+   0.18
+  ],
+  "ref": "{FCC9A062B697948E}Prefabs/Structures/BuildingParts/Ladders/Ladder_Pier_520_B.et"
+ },
+ "LampFluorescent_01": {
+  "b": [
+   -0.66,
+   -0.086,
+   -0.105,
+   0.66,
+   -0.003,
+   0.105
+  ],
+  "ref": "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et"
+ },
+ "LampIndustrial_02": {
+  "b": [
+   -0.347,
+   0.0,
+   -0.347,
+   0.347,
+   1.427,
+   0.347
+  ],
+  "ref": "{5EF5C5129B116115}Prefabs/Structures/BuildingParts/Lights/LampIndustrial_02.et"
+ },
+ "LampInterior_01": {
+  "b": [
+   -0.253,
+   -0.003,
+   -0.245,
+   0.253,
+   1.53,
+   0.256
+  ],
+  "ref": "{FA81E4DDBA1189AF}Prefabs/Props/Furniture/LampInterior_01.et"
+ },
+ "LampInterior_02_Yellow": {
+  "b": [
+   -0.413,
+   -0.003,
+   -0.193,
+   0.349,
+   1.834,
+   0.31
+  ],
+  "ref": "{ABE2F09DE90C218A}Prefabs/Props/Furniture/LampInterior_02/LampInterior_02_Yellow.et"
+ },
+ "LampKerosene_01_blue": {
+  "b": [
+   -0.098,
+   -0.002,
+   -0.089,
+   0.098,
+   0.396,
+   0.085
+  ],
+  "ref": "{EC645B2E2123131F}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_blue.et"
+ },
+ "LampKerosene_01_green": {
+  "b": [
+   -0.098,
+   -0.002,
+   -0.089,
+   0.098,
+   0.396,
+   0.085
+  ],
+  "ref": "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et"
+ },
+ "LifeBuoy_01": {
+  "b": [
+   -0.379,
+   -0.006,
+   -0.365,
+   0.379,
+   0.148,
+   0.365
+  ],
+  "ref": "{89534EF0A1EEE176}Prefabs/Props/Naval/LifeBuoy_01.et"
+ },
+ "LifeBuoy_01_set": {
+  "b": [
+   -0.375,
+   -0.002,
+   -0.148,
+   0.375,
+   1.5,
+   0.241
+  ],
+  "ref": "{FEC4DAC172001095}Prefabs/Props/Naval/LifeBuoy_01_set.et"
+ },
+ "LightWall_01": {
+  "b": [
+   -0.148,
+   -0.2,
+   -0.015,
+   0.146,
+   0.089,
+   0.307
+  ],
+  "ref": "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et"
+ },
+ "LobsterTrapWooden_01": {
+  "b": [
+   -0.466,
+   0.0,
+   -0.239,
+   0.464,
+   0.378,
+   0.238
+  ],
+  "ref": "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et"
+ },
+ "LobsterTrapWooden_02": {
+  "b": [
+   -0.462,
+   -0.001,
+   -0.348,
+   0.461,
+   0.435,
+   0.343
+  ],
+  "ref": "{FF2749200E6FF14C}Prefabs/Props/Naval/LobsterTrapWooden_02.et"
+ },
+ "LogChopping_01": {
+  "b": [
+   -0.239,
+   0.0,
+   -0.235,
+   0.234,
+   0.72,
+   0.252
+  ],
+  "ref": "{6105032F794BA64B}Prefabs/Props/Civilian/LogChopping_01.et"
+ },
+ "MiningLantern_01": {
+  "b": [
+   -0.071,
+   -0.002,
+   -0.037,
+   0.037,
+   0.42,
+   0.043
+  ],
+  "ref": "{53B76331BB3E6024}Prefabs/Props/Industrial/Mine/MiningLantern_01/MiningLantern_01.et"
+ },
+ "MooringBuoy_01": {
+  "b": [
+   -10.072,
+   -25.582,
+   -10.061,
+   10.06,
+   3.332,
+   10.071
+  ],
+  "ref": "{95274C6C9B84E104}Prefabs/Props/Naval/MooringBuoy_01.et"
+ },
+ "NetHanger_01_long": {
+  "b": [
+   -0.568,
+   0.001,
+   -3.477,
+   0.377,
+   1.944,
+   3.522
+  ],
+  "ref": "{5FA05CC09D57A6CF}Prefabs/Props/Naval/NetHanger_01_long.et"
+ },
+ "NetHanger_01_short": {
+  "b": [
+   -0.128,
+   -0.499,
+   -1.52,
+   0.219,
+   1.845,
+   1.504
+  ],
+  "ref": "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et"
+ },
+ "NetHanger_01_stick_A": {
+  "b": [
+   -0.049,
+   -0.499,
+   -0.119,
+   0.079,
+   1.768,
+   0.093
+  ],
+  "ref": "{A3DD2610DD5451B6}Prefabs/Props/Naval/NetHanger_01_stick_A.et"
+ },
+ "Nightstand_01": {
+  "b": [
+   -0.22,
+   -0.0,
+   -0.199,
+   0.22,
+   0.88,
+   0.2
+  ],
+  "ref": "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et"
+ },
+ "NoticeBoardCork_01": {
+  "b": [
+   -0.891,
+   0.0,
+   -0.019,
+   0.91,
+   1.1,
+   0.001
+  ],
+  "ref": "{9ABAFFCBC76D824B}Prefabs/Props/Civilian/NoticeBoardCork_01.et"
+ },
+ "Paddle_01": {
+  "b": [
+   -0.112,
+   -0.01,
+   -0.843,
+   0.112,
+   0.056,
+   0.858
+  ],
+  "ref": "{A69BB7C6843357BA}Prefabs/Props/Recreation/Beach/Paddle_01/Paddle_01.et"
+ },
+ "PaintCan_01": {
+  "b": [
+   -0.15,
+   -0.001,
+   -0.157,
+   0.152,
+   0.296,
+   0.147
+  ],
+  "ref": "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et"
+ },
+ "PedalBoat_01_blue": {
+  "b": [
+   -1.15,
+   -0.018,
+   -2.745,
+   1.15,
+   1.353,
+   2.748
+  ],
+  "ref": "{F513D99A28A5E5E3}Prefabs/Props/Recreation/Beach/PedalBoat_01/PedalBoat_01_blue.et"
+ },
+ "PicnicTable_01": {
+  "b": [
+   -0.994,
+   -0.07,
+   -1.184,
+   0.994,
+   0.902,
+   1.195
+  ],
+  "ref": "{C8A5C92E74ABB5EA}Prefabs/Props/Civilian/PicnicTable/PicnicTable_01.et"
+ },
+ "PierShed_01": {
+  "b": [
+   -6.669,
+   -1.1,
+   -7.441,
+   6.941,
+   6.444,
+   7.387
+  ],
+  "ref": "{3961F81016AAE7CD}Prefabs/Structures/Infrastructure/Naval/Sheds/PierShed_01/PierShed_01.et"
+ },
+ "Pier_Tires_01": {
+  "b": [
+   -0.435,
+   -1.363,
+   -0.173,
+   0.435,
+   0.078,
+   1.468
+  ],
+  "ref": "{5BA952DAADCB9C5B}Prefabs/Structures/Infrastructure/Naval/Piers/Pier_Tires_01.et"
+ },
+ "PotOld_01": {
+  "b": [
+   -0.195,
+   0.0,
+   -0.161,
+   0.195,
+   0.255,
+   0.161
+  ],
+  "ref": "{F1C5AA461DC6ECCE}Prefabs/Props/Civilian/PotOld_01.et"
+ },
+ "RadioSmall_01_red": {
+  "b": [
+   -0.185,
+   0.001,
+   -0.038,
+   0.179,
+   0.3,
+   0.051
+  ],
+  "ref": "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et"
+ },
+ "SackUniversal_01": {
+  "b": [
+   -0.401,
+   -0.063,
+   -0.24,
+   0.39,
+   1.296,
+   0.302
+  ],
+  "ref": "{F4CA533A99B20DAE}Prefabs/Props/Civilian/SackUniversal_01.et"
+ },
+ "Samovar_01": {
+  "b": [
+   -0.16,
+   0.0,
+   -0.116,
+   0.16,
+   0.408,
+   0.172
+  ],
+  "ref": "{471046A9A5FFE6DF}Prefabs/Props/Civilian/Samovar_01/Samovar_01.et"
+ },
+ "ScaleShop_01_white": {
+  "b": [
+   -0.16,
+   0.003,
+   -0.288,
+   0.159,
+   0.854,
+   0.285
+  ],
+  "ref": "{B300963815A0AFAF}Prefabs/Props/Commercial/ScaleShop_01/ScaleShop_01_white.et"
+ },
+ "ScrubBrush_01": {
+  "b": [
+   -0.087,
+   -0.018,
+   -0.026,
+   0.09,
+   0.019,
+   0.035
+  ],
+  "ref": "{6B3D1C4288DE5DD2}Prefabs/Props/Civilian/ScrubBrush_01/ScrubBrush_01.et"
+ },
+ "SheetMusicBook_E_01_open_V1": {
+  "b": [
+   -0.211,
+   0.001,
+   -0.15,
+   0.214,
+   0.021,
+   0.155
+  ],
+  "ref": "{D59EB33D6E33BAD5}Prefabs/Props/Civilian/SheetMusicBook_E_01_open_V1.et"
+ },
+ "ShelfOld_01": {
+  "b": [
+   -0.501,
+   -0.021,
+   -0.002,
+   0.502,
+   0.683,
+   0.269
+  ],
+  "ref": "{5E6C47DF7D75F949}Prefabs/Props/Furniture/ShelfOld_01.et"
+ },
+ "ShelfOld_01_small": {
+  "b": [
+   -0.366,
+   -0.0,
+   -0.002,
+   0.366,
+   0.551,
+   0.197
+  ],
+  "ref": "{081107D1147FDBE0}Prefabs/Props/Furniture/ShelfOld_01_small.et"
+ },
+ "ShelfUniversal_01_narrow": {
+  "b": [
+   -1.025,
+   -0.0,
+   -0.0,
+   0.0,
+   2.592,
+   0.489
+  ],
+  "ref": "{1E84244AFD39A88E}Prefabs/Props/Commercial/ShelfUniversal_01_narrow.et"
+ },
+ "ShelfUniversal_01_wide": {
+  "b": [
+   -1.445,
+   -0.001,
+   -0.0,
+   0.001,
+   2.592,
+   0.489
+  ],
+  "ref": "{D6E93EF9D3232D16}Prefabs/Props/Commercial/ShelfUniversal_01_wide.et"
+ },
+ "Shelf_01": {
+  "b": [
+   -0.487,
+   -0.008,
+   -0.085,
+   0.416,
+   0.255,
+   0.173
+  ],
+  "ref": "{A84A73E9D9D4B20E}Prefabs/Props/Furniture/Shelf_01.et"
+ },
+ "Shelf_01_long": {
+  "b": [
+   -0.792,
+   -0.008,
+   -0.085,
+   0.71,
+   0.255,
+   0.173
+  ],
+  "ref": "{7251C9DFEC27E1AB}Prefabs/Props/Furniture/Shelf_01_long.et"
+ },
+ "ShoeCabinetOld_01": {
+  "b": [
+   -1.209,
+   0.001,
+   0.0,
+   -0.001,
+   0.608,
+   0.494
+  ],
+  "ref": "{8557BF971CC721B0}Prefabs/Props/Furniture/ShoeCabinetOld_01.et"
+ },
+ "SkewerGrill_01": {
+  "b": [
+   -0.677,
+   0.0,
+   -0.206,
+   0.677,
+   0.874,
+   0.206
+  ],
+  "ref": "{C9FF63225FD6B69D}Prefabs/Props/Furniture/SkewerGrill_01/SkewerGrill_01.et"
+ },
+ "Slipway_01_winch": {
+  "b": [
+   -2.088,
+   -0.079,
+   -1.085,
+   2.188,
+   1.948,
+   1.18
+  ],
+  "ref": "{AB93A765E4B83BD7}Prefabs/Structures/Infrastructure/Naval/Slipway_01/Slipway_01_winch.et"
+ },
+ "SodaBottle_01": {
+  "b": [
+   -0.072,
+   -0.0,
+   -0.06,
+   0.109,
+   0.358,
+   0.077
+  ],
+  "ref": "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et"
+ },
+ "StepladderWooden_01": {
+  "b": [
+   -0.301,
+   0.0,
+   -0.067,
+   0.301,
+   1.909,
+   0.065
+  ],
+  "ref": "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et"
+ },
+ "Stool_01": {
+  "b": [
+   -0.206,
+   0.001,
+   -0.205,
+   0.205,
+   0.502,
+   0.206
+  ],
+  "ref": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et"
+ },
+ "Stool_02": {
+  "b": [
+   -0.225,
+   -0.001,
+   -0.225,
+   0.225,
+   0.509,
+   0.249
+  ],
+  "ref": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et"
+ },
+ "Suitcase_01": {
+  "b": [
+   -0.355,
+   -0.001,
+   -0.099,
+   0.355,
+   0.474,
+   0.148
+  ],
+  "ref": "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et"
+ },
+ "Sunshade_01_blue": {
+  "b": [
+   -1.095,
+   -0.0,
+   -1.143,
+   1.095,
+   2.505,
+   1.143
+  ],
+  "ref": "{C74D4D40987089AB}Prefabs/Props/Furniture/Sunshade_01/Sunshade_01_blue.et"
+ },
+ "TableKitchen_01": {
+  "b": [
+   -0.668,
+   -0.0,
+   -0.43,
+   0.668,
+   1.002,
+   0.43
+  ],
+  "ref": "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et"
+ },
+ "TableOld_01_white": {
+  "b": [
+   -0.849,
+   -0.003,
+   -0.45,
+   0.861,
+   0.901,
+   0.457
+  ],
+  "ref": "{8FB2845D48F4E02A}Prefabs/Props/Furniture/TableOld_01/TableOld_01_white.et"
+ },
+ "TablePhotoFrame_01_base": {
+  "b": [
+   -0.078,
+   -0.0,
+   -0.045,
+   0.083,
+   0.207,
+   0.037
+  ],
+  "ref": "{1A08789B13DFBAB5}Prefabs/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01_base.et"
+ },
+ "TablePhotoFrame_01_horizontal": {
+  "b": [
+   -0.106,
+   0.0,
+   -0.073,
+   0.106,
+   0.161,
+   0.009
+  ],
+  "ref": "{F34FC18258C5AD27}Prefabs/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01_horizontal.et"
+ },
+ "TableRecreation_01_red": {
+  "b": [
+   -0.603,
+   0.0,
+   -0.605,
+   0.603,
+   0.899,
+   0.605
+  ],
+  "ref": "{F5BFC5E30035C5D1}Prefabs/Props/Furniture/TableRecreation_01/TableRecreation_01_red.et"
+ },
+ "TableSink_01": {
+  "b": [
+   -0.265,
+   -0.003,
+   -0.288,
+   0.305,
+   0.98,
+   0.256
+  ],
+  "ref": "{97FF4DA84258FBAF}Prefabs/Props/Civilian/TableSink_01.et"
+ },
+ "TableSmall_01_LightWood": {
+  "b": [
+   -0.35,
+   -0.001,
+   -0.35,
+   0.348,
+   0.7,
+   0.348
+  ],
+  "ref": "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et"
+ },
+ "Table_01": {
+  "b": [
+   -0.792,
+   -0.0,
+   -0.588,
+   0.795,
+   0.915,
+   0.59
+  ],
+  "ref": "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et"
+ },
+ "ToolBox_01_red": {
+  "b": [
+   -0.275,
+   0.0,
+   -0.119,
+   0.277,
+   0.358,
+   0.117
+  ],
+  "ref": "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et"
+ },
+ "ToolBox_02_lightblue": {
+  "b": [
+   -0.226,
+   0.001,
+   -0.108,
+   0.226,
+   0.051,
+   0.108
+  ],
+  "ref": "{4BC3BE99653BECCE}Prefabs/Props/Industrial/ToolBox_02/ToolBox_02_lightblue.et"
+ },
+ "TowelRack_01": {
+  "b": [
+   -0.348,
+   -0.59,
+   -0.035,
+   0.348,
+   0.051,
+   0.09
+  ],
+  "ref": "{8AC23039E7EC0375}Prefabs/Props/Furniture/TowelRack_01.et"
+ },
+ "WallMap_01": {
+  "b": [
+   -0.721,
+   -0.097,
+   -0.014,
+   0.721,
+   1.39,
+   0.011
+  ],
+  "ref": "{DCBC472CDA3EA9B2}Prefabs/Props/Civilian/WallMap_01.et"
+ },
+ "WateringCan_01": {
+  "b": [
+   -0.168,
+   0.0,
+   -0.229,
+   0.166,
+   0.583,
+   0.587
+  ],
+  "ref": "{D5247F493225CA91}Prefabs/Props/Civilian/WateringCan_01.et"
+ },
+ "WeighingScale_01_blue": {
+  "b": [
+   -0.301,
+   0.0,
+   -1.022,
+   0.302,
+   0.911,
+   0.596
+  ],
+  "ref": "{C324D14D97FF13CB}Prefabs/Props/Agriculture/WeighingScale_01_blue.et"
+ },
+ "Win_cowshed_e_130x142_11_B_white": {
+  "b": [
+   -0.69,
+   -0.75,
+   -0.279,
+   0.69,
+   0.75,
+   0.233
+  ],
+  "ref": "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et"
+ },
+ "WoodKindling_01": {
+  "b": [
+   -0.219,
+   -0.01,
+   -0.273,
+   0.237,
+   0.155,
+   0.379
+  ],
+  "ref": "{BA8BCF7C77F24A56}Prefabs/Props/Civilian/WoodKindling_01.et"
+ },
+ "WoodKindling_Crate_01": {
+  "b": [
+   -0.287,
+   0.006,
+   -0.195,
+   0.282,
+   0.151,
+   0.215
+  ],
+  "ref": "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et"
+ },
+ "Workbench_01": {
+  "b": [
+   -1.3,
+   0.0,
+   -0.493,
+   1.296,
+   1.195,
+   0.636
+  ],
+  "ref": "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et"
+ },
+ "Workbench_02": {
+  "b": [
+   -1.237,
+   -0.0,
+   -0.348,
+   1.235,
+   1.0,
+   0.389
+  ],
+  "ref": "{64A37FE9287F1A77}Prefabs/Props/Industrial/Workbench_02.et"
+ },
+ "Workbench_Vice_01": {
+  "b": [
+   -0.124,
+   -0.1,
+   -0.198,
+   0.122,
+   0.204,
+   0.247
+  ],
+  "ref": "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et"
+ },
+ "win_cowshed_e_130x72_1_B_white": {
+  "b": [
+   -0.69,
+   -0.4,
+   -0.033,
+   0.69,
+   0.4,
+   0.106
+  ],
+  "ref": "{165694CE1E4E9740}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/win_cowshed_e_130x72_1_B_white.et"
+ }
+}

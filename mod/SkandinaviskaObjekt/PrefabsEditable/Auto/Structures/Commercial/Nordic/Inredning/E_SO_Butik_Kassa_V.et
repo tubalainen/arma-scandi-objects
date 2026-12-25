@@ -1,0 +1,35 @@
+GenericEntity : "{72DC0A1498828991}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_V.et" {
+ ID "69369B5DC8C52B55"
+ components {
+  SCR_EditableEntityComponent "{C34FE79BF9542CE8}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kassadisk, vänster (checkout, left)"
+    m_Image "{7A47BBB542386393}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Butik_Kassa_V.edds"
+    m_aAuthoredLabels {
+     401100 102
+    }
+    m_aAutoLabels {
+     THEME_COMMERCIAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8093628DCE39F80A}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{CAA667EC9FE2EA2F}" {
+     m_iParentID -1
+     m_Mesh "{4DCE76E74B0D5F53}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Kassa_V.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

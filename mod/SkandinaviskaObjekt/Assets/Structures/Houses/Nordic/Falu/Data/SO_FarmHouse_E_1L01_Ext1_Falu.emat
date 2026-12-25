@@ -1,0 +1,6 @@
+MatPBRMulti : "{3AF7F26E53E5224E}Assets/Structures/Houses/Farm/FarmHouse_E_1L01/Data/FarmHouse_E_1L01_Ext1_wood.emat" {
+ MudOpacity 0.45
+ Color_1 0.3964 0.0944 0.0661 1
+ Color_2 0.3964 0.0944 0.0661 1
+ Color_3 0.4385 0.4176 0.3675 1
+}

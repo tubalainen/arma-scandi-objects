@@ -1,0 +1,72 @@
+MetaFileClass {
+ Name "{56A07E4342807E2B}Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla_Sliten.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9562662C6B71}" {
+     SourceMaterial "SO_Smaobjekt_Mork_985E7582D1026A42"
+     AssignedMaterial "{985E7582D1026A42}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Mork.emat"
+    }
+    MaterialAssignClass "{6B2C9562662C6B00}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2C9562662C6B1D}" {
+     SourceMaterial "SO_Smaobjekt_Skivgra_55F2510446F4C3CF"
+     AssignedMaterial "{55F2510446F4C3CF}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Skivgra.emat"
+    }
+    MaterialAssignClass "{6B2C9562662C6B18}" {
+     SourceMaterial "SO_Smaobjekt_TavlaSliten_CEFC7C20017EAD91"
+     AssignedMaterial "{CEFC7C20017EAD91}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten.emat"
+    }
+    MaterialAssignClass "{6B2C9562662C6B14}" {
+     SourceMaterial "SO_Smaobjekt_Papper_512074F6F0A56A36"
+     AssignedMaterial "{512074F6F0A56A36}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papper.emat"
+    }
+    MaterialAssignClass "{6B2C9562662C6B10}" {
+     SourceMaterial "SO_Smaobjekt_Pase_D792DEFE939946E0"
+     AssignedMaterial "{D792DEFE939946E0}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Pase.emat"
+    }
+    MaterialAssignClass "{6B2C9562662C6B13}" {
+     SourceMaterial "SO_Smaobjekt_Grafik_19365C116986FB31"
+     AssignedMaterial "{19365C116986FB31}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Anslagstavla_Sliten {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Anslagstavla_Sliten {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Anslagstavla_Sliten_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

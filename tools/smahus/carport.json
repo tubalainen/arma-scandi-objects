@@ -1,0 +1,30 @@
+{
+ "W": 3.6,
+ "D": 6.0,
+ "clear_front": 2.55,
+ "clear_back": 2.4,
+ "posts_z": [
+  -2.75,
+  0.0,
+  2.75
+ ],
+ "slab_top": 0.05,
+ "coplanar": [
+  0,
+  0
+ ],
+ "bounds": [
+  -2.09,
+  -0.3,
+  -3.29,
+  2.09,
+  3.0182499999999997,
+  3.29
+ ],
+ "tris": {
+  "Carport_LOD0": 372,
+  "Carport_LOD1": 168,
+  "UTM_Carport": 120,
+  "UTM_Carport_FireGeo": 120
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{053C9E76273DE6FF}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gul.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.282 0.2099 0.1115 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{3BE9DEEB9E8938E4}" {
+  TilingU 1.0
+  TilingV 1.0
+ }
+ Metalness_1 0
+}

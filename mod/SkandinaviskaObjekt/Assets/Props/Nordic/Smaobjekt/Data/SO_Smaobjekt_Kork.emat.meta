@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{58E6A8DE0CFF6EEC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kork.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

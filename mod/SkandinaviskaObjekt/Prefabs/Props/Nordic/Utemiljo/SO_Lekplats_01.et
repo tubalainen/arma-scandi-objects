@@ -1,0 +1,69 @@
+GenericEntity {
+ ID "D2C56EE8D3ADD2C9"
+ components {
+  Hierarchy "{868E88F1377B9180}" {
+  }
+ }
+ {
+  GenericEntity : "{C9B877FDCBC70B72}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Gungor.et" {
+   ID "2637078E2EE81ED6"
+   components {
+    Hierarchy "{18F64F11F5E217FD}" {
+    }
+   }
+   coords -3.6 0 -1.2
+  }
+  GenericEntity : "{26A008B04521889D}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Torn.et" {
+   ID "447409753205CF6A"
+   components {
+    Hierarchy "{95B97346BB7E68B7}" {
+    }
+   }
+   coords 2 0 -2.8
+  }
+  GenericEntity : "{1DD79A79B3C6FB92}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Sandlada.et" {
+   ID "C90F1FFEA06A4B9D"
+   components {
+    Hierarchy "{B1B1B85EEB79F80C}" {
+    }
+   }
+   coords 2.9 0 3.2
+  }
+  GenericEntity : "{8457BE4A8684285B}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Alg.et" {
+   ID "9B37BDA1F8352FB8"
+   components {
+    Hierarchy "{93E65207D3AD58A3}" {
+    }
+   }
+   coords -0.6 0 2.4
+   angles 0 25 0
+  }
+  GenericEntity : "{8457BE4A8684285B}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Alg.et" {
+   ID "336F6A8D3FD3159D"
+   components {
+    Hierarchy "{B3B23A54F3103883}" {
+    }
+   }
+   coords -2.1 0 3
+   angles 0 340 0
+  }
+  GenericEntity : "{8AA54014129361EB}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Skylt.et" {
+   ID "2FD2D441F8079098"
+   components {
+    Hierarchy "{5E4516C48D3F7F24}" {
+    }
+   }
+   coords -5.6 0 3.6
+   angles 0 20 0
+  }
+  GenericEntity : "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et" {
+   ID "0CE34377C0BD974F"
+   components {
+    Hierarchy "{5F366FAB9058DA42}" {
+    }
+   }
+   coords 5.6 0 3.2
+   angles 0 270 0
+  }
+ }
+}

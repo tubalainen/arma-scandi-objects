@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BCA1A8DF51380130}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrglas.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

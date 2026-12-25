@@ -1,0 +1,17 @@
+GenericEntity : "{A0683DD8CEF09277}Prefabs/Props/Decorations/Paintings/PaintingBig_01_base.et" {
+ ID "6093E737DAF723A7"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{502229E4677E4B04}" {
+     SourceMaterial "PaintingBig_01"
+     AssignedMaterial "{AEFDD858066F446B}Assets/Props/Decorations/Kyrka/Data/SO_Kyrkkonst_Bonad_Herde.emat"
+    }
+    MaterialAssignClass "{C7159C258F50009B}" {
+     SourceMaterial "PaintingBig_01_MLOD"
+     AssignedMaterial "{2380491CC7984B2A}Assets/Props/Decorations/Kyrka/Data/SO_Kyrkkonst_Bonad_Herde_MLOD.emat"
+    }
+   }
+  }
+ }
+}

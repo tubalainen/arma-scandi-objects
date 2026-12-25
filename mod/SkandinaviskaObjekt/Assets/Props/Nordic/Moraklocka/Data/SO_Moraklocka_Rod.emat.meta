@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9F3214E9FABF7A47}Assets/Props/Nordic/Moraklocka/Data/SO_Moraklocka_Rod.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

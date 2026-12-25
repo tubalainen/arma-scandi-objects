@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CCB6600EC1EE2E80}PrefabsEditable/Auto/Structures/Houses/Nordic/Villa60/E_SO_Villa60_TegelRod.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

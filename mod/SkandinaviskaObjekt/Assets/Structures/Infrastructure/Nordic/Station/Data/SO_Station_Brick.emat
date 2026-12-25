@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.3615 0.3615 0.3615 1
+ BCR_1 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_1 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{505CB579D431FC91}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

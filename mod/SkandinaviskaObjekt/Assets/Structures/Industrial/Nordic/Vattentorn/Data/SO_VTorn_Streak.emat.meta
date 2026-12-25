@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6DED8FFA57F12C63}Assets/Structures/Industrial/Nordic/Vattentorn/Data/SO_VTorn_Streak.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

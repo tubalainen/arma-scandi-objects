@@ -1,0 +1,44 @@
+MetaFileClass {
+ Name "{5F5A13C9AAD18CC7}Assets/Props/Nordic/Redskap/SO_Grep.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C846C50BFDA4C}" {
+     SourceMaterial "SO_Grep_Tra"
+     AssignedMaterial "{4B486A8D48B9DCBC}Assets/Props/Nordic/Redskap/Data/SO_Grep_Tra.emat"
+    }
+    MaterialAssignClass "{6B2C846C50BFDA43}" {
+     SourceMaterial "SO_Grep_Stal"
+     AssignedMaterial "{D194E336867D1B8B}Assets/Props/Nordic/Redskap/Data/SO_Grep_Stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Grep {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Grep {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

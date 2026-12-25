@@ -1,0 +1,17 @@
+StaticModelEntity : "{735A5F89B907F214}Prefabs/Structures/Industrial/Houses/FactoryHall_E_01/Dst/FactoryHall_E_01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{65794E96E7A1AC5E}" {
+     SourceMaterial "FactoryHall_E_01_Ext_01"
+     AssignedMaterial "{0A95BB6A6483A2C3}Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_Ext_01.emat"
+    }
+    MaterialAssignClass "{9EA342AC05C23238}" {
+     SourceMaterial "FactoryHall_E_01_Ext_03"
+     AssignedMaterial "{CE1737D76DA5326E}Assets/Structures/Industrial/Nordic/Fabrik/Data/SO_Fabrik_Ext_03.emat"
+    }
+   }
+  }
+ }
+}

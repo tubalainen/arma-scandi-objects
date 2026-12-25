@@ -1,0 +1,32 @@
+GenericEntity : "{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{9BCD5986CA761284}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Skylt, rökning förbjuden (sign, no smoking)"
+    m_Image "{D42431F88E531E87}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Skylt_Rokning.edds"
+    m_aAuthoredLabels {
+     401100 106
+    }
+    m_aAutoLabels {
+     THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1101A48060945512}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{C953D6044F8D787C}" {
+     m_iParentID -1
+     m_Mesh "{1D6904AF26A12A24}Assets/Props/Signs/Industrial/SignIndustrial_30x20_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

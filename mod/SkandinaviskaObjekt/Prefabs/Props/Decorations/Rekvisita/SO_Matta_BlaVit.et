@@ -1,0 +1,13 @@
+GenericEntity : "{56FB185A7697E02A}Prefabs/Props/Furniture/Carpet_03_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{CB65E30624648E24}" {
+     SourceMaterial "Carpet_03"
+     AssignedMaterial "{42AE6441C3595AA6}Assets/Props/Decorations/Rekvisita/Data/SO_Matta_BlaVit.emat"
+    }
+   }
+  }
+ }
+}

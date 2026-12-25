@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1A4C5A6ADDADD7D2}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Sjobod_01_furniture.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

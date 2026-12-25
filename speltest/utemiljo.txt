@@ -1,0 +1,31 @@
+# utemiljo: busskurar, hallplats, flaggstang, atervinningsstation, lekplats, dass
+H SO_Dass_01.et
+D 1
+W dorr-in 0 1.25 -2.2 0 1.25 -0.05
+W dorrblad-ute 0 1.25 -2.2 0 1.25 -1.3
+C dass_ute 1.6 1.7 -3.6 -0.41 -0.06 0.91
+C dass_inne 0 1.8 -0.75 0 -0.45 0.89
+B
+H SO_Busskur_Glas_01.et
+W under-taket 0 1.1 2.2 0 1.1 0.15
+C busskur 2.6 1.7 4.2 -0.53 -0.06 -0.85
+B
+H SO_Busskur_Tra_01.et
+W under-taket 0 1.15 2.2 0 1.15 0.05
+C busskur_tra 2.4 1.7 4.0 -0.51 -0.06 -0.86
+B
+H SO_Flaggstang_Flagga.et
+C flagga 6 1.7 9 -0.42 0.55 -0.72
+C flagga_vind1 5 8.6 -1.5 -1 0 0
+C flagga_vind2 5 8.6 -1.5 -1 0 0
+B
+H SO_Flaggstang_Vimpel.et
+C vimpel_vind1 6 8.8 -1.9 -1 0 0
+C vimpel_vind2 6 8.8 -1.9 -1 0 0
+H SO_Atervinningsstation_01.et
+W framfor -5.5 1.1 1.8 5.5 1.1 1.8
+C atervinning 0 1.7 7 0 -0.08 -0.997
+H SO_Lekplats_01.et
+C lekplats 0 1.8 9 0 -0.08 -0.997
+H SO_Hallplats_01.et
+B

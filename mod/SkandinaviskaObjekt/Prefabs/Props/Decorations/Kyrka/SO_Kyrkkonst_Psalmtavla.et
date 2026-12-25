@@ -1,0 +1,13 @@
+GenericEntity : "{0F12FAFA2E6655E6}Prefabs/Props/Decorations/Paintings/PaintingBig_02_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{75BE56F7E03F87AE}" {
+     SourceMaterial "PaintingBig_02"
+     AssignedMaterial "{3FA9F2A777808A65}Assets/Props/Decorations/Kyrka/Data/SO_Kyrkkonst_Psalmtavla.emat"
+    }
+   }
+  }
+ }
+}

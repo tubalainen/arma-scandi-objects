@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AE9CAD4574B60368}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Ofargat.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,4 @@
+MatPBRBasic {
+ Color 0.351 0.351 0.351 1
+ BCRMap "{0C9CDE74BBA3010B}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt_BCR.edds"
+}

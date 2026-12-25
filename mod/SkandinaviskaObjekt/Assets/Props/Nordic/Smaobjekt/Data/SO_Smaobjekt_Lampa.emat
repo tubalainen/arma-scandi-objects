@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.95 0.95 0.9 1
+ MetalnessScale 0
+ Emissive 1 0.97 0.9 1
+ EmissiveLV 3
+}

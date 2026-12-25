@@ -1,0 +1,116 @@
+MetaFileClass {
+ Name "{ACF225466FEC3F80}Assets/Structures/Infrastructure/Nordic/Station/SO_Station_01_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9CE223A94F3D}" {
+     SourceMaterial "SO_Station_Plinth"
+     AssignedMaterial "{C7289C0F76D12B72}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Plinth.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FE5}" {
+     SourceMaterial "SO_Station_Trim"
+     AssignedMaterial "{21025850BE485FDD}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Trim.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FFD}" {
+     SourceMaterial "SO_Station_Panel"
+     AssignedMaterial "{713ECD19065638CE}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Panel.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FF8}" {
+     SourceMaterial "SO_Station_IntWall"
+     AssignedMaterial "{E7F8EF307FB100A2}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_IntWall.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FF0}" {
+     SourceMaterial "SO_Station_Wainscot"
+     AssignedMaterial "{B95A2043D3D8FC60}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Wainscot.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94F9D}" {
+     SourceMaterial "SO_Station_Floor"
+     AssignedMaterial "{AFF0D5A09A9E9550}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Floor.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FAC}" {
+     SourceMaterial "SO_Station_Stone"
+     AssignedMaterial "{30866CD2A06319AF}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Stone.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FAA}" {
+     SourceMaterial "SO_Station_Edge"
+     AssignedMaterial "{BD687A8AFC81BC8C}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Edge.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FA6}" {
+     SourceMaterial "SO_Station_Brick"
+     AssignedMaterial "{774DB7034D37F424}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Brick.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94FA2}" {
+     SourceMaterial "SO_Station_Asphalt"
+     AssignedMaterial "{40CEA23A4C3FC076}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Asphalt.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A9405C}" {
+     SourceMaterial "SO_Station_Line"
+     AssignedMaterial "{82B8E0B1570B04D1}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Line.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94057}" {
+     SourceMaterial "SO_Station_AsphaltOld"
+     AssignedMaterial "{C38A1EBF074EAD2C}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_AsphaltOld.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94053}" {
+     SourceMaterial "SO_Station_Steel"
+     AssignedMaterial "{7B1F8E844DEF1DEA}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Steel.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A9406F}" {
+     SourceMaterial "SO_Station_Wood"
+     AssignedMaterial "{E8CE35806B610F00}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Wood.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A9406A}" {
+     SourceMaterial "SO_Station_Roof"
+     AssignedMaterial "{500C97839F28F915}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Roof.emat"
+    }
+    MaterialAssignClass "{6B2C9CE223A94063}" {
+     SourceMaterial "SO_Station_Metal"
+     AssignedMaterial "{BC59E79F8D15E7D8}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Metal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Station_01_Ruin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Station_01_Ruin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{D0043AC39640A2C5}Common/Materials/Game/brick_plastered.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Station_01_Ruin_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{D0043AC39640A2C5}Common/Materials/Game/brick_plastered.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

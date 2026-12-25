@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{840E31DAA1D3F377}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Tallfon.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

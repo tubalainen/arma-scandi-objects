@@ -1,0 +1,13 @@
+GenericEntity : "{BE040FF3E42C9D24}Prefabs/Structures/BuildingParts/Graffiti/Graffiti_Everon_V1.et" {
+ ID "5E047E6807CD4EE2"
+ components {
+  MeshObject "{5E047E6807CD4ED7}" {
+   Materials {
+    MaterialAssignClass "{21BC3C0150F57A1A}" {
+     SourceMaterial "Graffiti_01"
+     AssignedMaterial "{6066031870D4E92B}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_TextJ_Rod.emat"
+    }
+   }
+  }
+ }
+}

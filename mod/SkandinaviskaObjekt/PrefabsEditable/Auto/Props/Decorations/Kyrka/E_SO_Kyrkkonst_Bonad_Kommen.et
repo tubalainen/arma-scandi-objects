@@ -1,0 +1,35 @@
+GenericEntity : "{60F64DBA6103E8F2}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Kommen.et" {
+ ID "6093E737DAF723A7"
+ components {
+  SCR_EditableEntityComponent "{D742FF1D8C1CDFDB}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kyrkbonad, kommen (church tapestry)"
+    m_Image "{DD880370A88EB4FB}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kyrkkonst_Bonad_Kommen.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{87CEC71EC83CD763}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AFA3045935C3291C}" {
+     m_iParentID -1
+     m_Mesh "{56546629AD592566}Assets/Props/Decorations/PaintingBig_01_620x1000/PaintingBig_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

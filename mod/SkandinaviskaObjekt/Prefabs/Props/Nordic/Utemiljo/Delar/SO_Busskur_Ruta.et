@@ -1,0 +1,11 @@
+GenericEntity : "{86834A0D5920F32F}Prefabs/Structures/Core/DestructibleGlass_Base.et" {
+ ID "51C4DA20FAD8904E"
+ components {
+  MeshObject "{51C4DA208DB0E200}" {
+   Object "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+  }
+  RigidBody "{51C4DA2091875CD5}" {
+   ResponseIndex "TinyDestructible"
+  }
+ }
+}

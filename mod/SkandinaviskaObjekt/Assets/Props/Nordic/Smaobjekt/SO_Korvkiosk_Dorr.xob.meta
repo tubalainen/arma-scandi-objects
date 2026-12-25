@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{E49AA71A5AD1312C}Assets/Props/Nordic/Smaobjekt/SO_Korvkiosk_Dorr.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2CB01F539FB626}" {
+     SourceMaterial "SO_Smaobjekt_Vit_FCFF38A410B1FBFC"
+     AssignedMaterial "{FCFF38A410B1FBFC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat"
+    }
+    MaterialAssignClass "{6B2CB01F539FB632}" {
+     SourceMaterial "SO_Smaobjekt_Panel_A6A6012C3D5F0EDC"
+     AssignedMaterial "{A6A6012C3D5F0EDC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Panel.emat"
+    }
+    MaterialAssignClass "{6B2CB01F539FB6CD}" {
+     SourceMaterial "SO_Smaobjekt_Rod_37C79D1EC9A18E5B"
+     AssignedMaterial "{37C79D1EC9A18E5B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rod.emat"
+    }
+    MaterialAssignClass "{6B2CB01F539FB6CF}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2CB01F539FB6C9}" {
+     SourceMaterial "SO_Smaobjekt_Rostfri_95090CED67C4AD35"
+     AssignedMaterial "{95090CED67C4AD35}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rostfri.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Korvkiosk_Dorr {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Korvkiosk_Dorr {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

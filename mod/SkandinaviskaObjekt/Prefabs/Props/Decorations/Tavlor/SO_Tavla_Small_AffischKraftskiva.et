@@ -1,0 +1,17 @@
+GenericEntity : "{EAEF48AB7A0B6420}Prefabs/Props/Decorations/Paintings/PaintingSmall_01_base.et" {
+ ID "6093E737D53E5603"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{AF444BD8DD9368B5}" {
+     SourceMaterial "PaintingSmall_01"
+     AssignedMaterial "{BEDA5C7D5D075A49}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AffischKraftskiva.emat"
+    }
+    MaterialAssignClass "{5C33717869ED11DA}" {
+     SourceMaterial "PaintingSmall_01_MLOD"
+     AssignedMaterial "{42B69B80FCFF0B16}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AffischKraftskiva_MLOD.emat"
+    }
+   }
+  }
+ }
+}

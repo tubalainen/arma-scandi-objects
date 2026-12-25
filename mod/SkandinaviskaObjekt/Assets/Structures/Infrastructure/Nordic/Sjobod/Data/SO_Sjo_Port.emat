@@ -1,0 +1,6 @@
+MatPBRMulti : "{660A6B53B8CCD935}Assets/Structures/BuildingsParts/Doors/Data/Door_Hayloft_Woodgate.emat" {
+ Color_1 0.0951 0.1569 0.1141 1
+ Color_2 0.0913 0.1506 0.1095 1
+ MudOpacity 0.15
+ DirtOpacity 0.1
+}

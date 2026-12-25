@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{53E095B29C5172FC}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Rail.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

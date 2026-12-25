@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{500C97839F28F915}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Roof.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,32 @@
+GenericEntity : "{E8DA23D6F9765F55}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Metall.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{B51FBEBE9C4993D7}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Återvinning, metall (recycling, metal)"
+    m_Image "{BD178F8B5534AD5B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Atervinning_Metall.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{60D618E047C9B523}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{66216487CDD29488}" {
+     m_iParentID -1
+     m_Mesh "{CA1B900E33E7234C}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Metall.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

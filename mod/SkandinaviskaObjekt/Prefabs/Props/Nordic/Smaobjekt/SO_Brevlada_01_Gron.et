@@ -1,0 +1,33 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{8C7E275D8818529A}Assets/Props/Nordic/Smaobjekt/SO_Brevlada.xob"
+   Materials {
+    MaterialAssignClass "{487D88C426B92BB6}" {
+     SourceMaterial "SO_Smaobjekt_Lada_2AD0A4AC1FAB50A5"
+     AssignedMaterial "{43758CA491D7D60D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gron.emat"
+    }
+   }
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Mass 25
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" {
+   Enabled 1
+   m_fBaseHealth 150
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{85048ADC3C1C5105}" {
+     m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_METAL
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}

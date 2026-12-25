@@ -1,0 +1,184 @@
+[
+ {
+  "prefab": "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et",
+  "frame": "PaintingBig_01",
+  "size_mm": "1000 x 620 (liggande)",
+  "title": "Älgar i vinterlandskap (1922)",
+  "artist": "Bruno Liljefors (1860–1939)"
+ },
+ {
+  "prefab": "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et",
+  "frame": "PaintingBig_01",
+  "size_mm": "1000 x 620 (liggande)",
+  "title": "Stadshuset i skymning (egen tolkning)",
+  "artist": "own, drawn by tools/tavlor/egna_motiv.py"
+ },
+ {
+  "prefab": "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et",
+  "frame": "PaintingSmall_02",
+  "size_mm": "650 x 450 (liggande)",
+  "title": "Älg vid skogsbrynet (1920)",
+  "artist": "Bruno Liljefors (1860–1939)"
+ },
+ {
+  "prefab": "{57FD22F9E6B08F98}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_RottHus.et",
+  "frame": "PaintingSmall_02",
+  "size_mm": "650 x 450 (liggande)",
+  "title": "Rött hus, Dalarö (1895)",
+  "artist": "Carl Larsson (1853–1919)"
+ },
+ {
+  "prefab": "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Midsommardans (1897)",
+  "artist": "Anders Zorn (1860–1920)"
+ },
+ {
+  "prefab": "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Dalahäst (egen tolkning, eget kurbitsmönster)",
+  "artist": "own, drawn by tools/tavlor/egna_motiv.py"
+ },
+ {
+  "prefab": "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Molnet (1896)",
+  "artist": "Prins Eugen (1865–1947)"
+ },
+ {
+  "prefab": "{C8172128D90EC282}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Tuvstarr.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Ännu sitter Tuvstarr kvar och ser ner i vattnet (1913)",
+  "artist": "John Bauer (1882–1918)"
+ },
+ {
+  "prefab": "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et",
+  "frame": "PaintingBig_01",
+  "size_mm": "1000 x 620 (liggande)",
+  "title": "Bonad: Borta bra men hemma bäst",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et",
+  "frame": "PaintingBig_01",
+  "size_mm": "1000 x 620 (liggande)",
+  "title": "Bonad: Där det finns hjärterum finns det stjärterum",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{EC1D93D4CE5EABAF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et",
+  "frame": "PaintingSmall_02",
+  "size_mm": "650 x 450 (liggande)",
+  "title": "Bonad: Egen härd är guld värd",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et",
+  "frame": "PaintingSmall_02",
+  "size_mm": "650 x 450 (liggande)",
+  "title": "Bonad: Morgonstund har guld i mund",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{AC3E1D857BD0B48A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadVantar.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Bonad: Den som väntar på något gott väntar aldrig för länge",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Bonad: En svensk tiger (egen tolkning, egen tiger; inte 1941 års affisch av Bertil Almqvist, som är skyddad till 2042)",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et",
+  "frame": "PaintingBig_01",
+  "size_mm": "1000 x 620 (liggande)",
+  "title": "Bonad: Håll truten! (näve med stryptag runt trutens hals)",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{C9BCAD0F8D191D00}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTrutenNabb.et",
+  "frame": "PaintingBig_01",
+  "size_mm": "1000 x 620 (liggande)",
+  "title": "Bonad: Håll truten! (näve håller ihop trutens näbb)",
+  "artist": "own cross-stitch, drawn by tools/tavlor/bonader.py"
+ },
+ {
+  "prefab": "{7D60451951115596}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Inramad affisch: Midsommarfest i bygdegården",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{B71FED526CFEAC77}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNorrland.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Inramad affisch: Norrland – midnattssolens land",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{B49199D9ABDAC311}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Inramad affisch: Dansbandskväll i Folkets park",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{36316BDF08005AC4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNationaldag.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Inramad affisch: Sveriges nationaldag 6 juni",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{52DCC00575E3C89D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Inramad affisch: Socialmoderaterna (fiktivt parti)",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Inramad affisch: Kräftskiva",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{130E5378948183F4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Inramad affisch: Allemansrätten",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Inramad affisch: Loppis i ladan",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{0A9131CE6BBF6C22}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et",
+  "frame": "PaintingSmall_01",
+  "size_mm": "400 x 600 (stående)",
+  "title": "Inramad affisch: Dags för fika",
+  "artist": "own, drawn by tools/tavlor/omgang2.py"
+ },
+ {
+  "prefab": "{B16D21541A02695F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischArvikafestivalen2004.et",
+  "frame": "PaintingBig_02",
+  "size_mm": "550 x 770 (stående)",
+  "title": "Inramad affisch: Arvikafestivalen 2004",
+  "artist": "festival poster supplied by the owner"
+ }
+]

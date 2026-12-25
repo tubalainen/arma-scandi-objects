@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A354AEB955E3842F}Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Port.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

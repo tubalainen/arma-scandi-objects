@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DD2F75347E9074F8}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Atervinning_Metall.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

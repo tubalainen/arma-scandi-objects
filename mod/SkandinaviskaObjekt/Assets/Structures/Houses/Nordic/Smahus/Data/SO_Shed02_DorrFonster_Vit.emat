@@ -1,0 +1,6 @@
+MatPBRMulti : "{1143A12A92CAEBD2}Assets/Structures/BuildingsParts/Doors/Data/Shed_02_doors_windows_painted.emat" {
+ Color_1 0.3187 0.3187 0.3099 1
+ Color_2 0.236 0.2248 0.1923 1
+ MudOpacity 0.2
+ DirtOpacity 0.1
+}

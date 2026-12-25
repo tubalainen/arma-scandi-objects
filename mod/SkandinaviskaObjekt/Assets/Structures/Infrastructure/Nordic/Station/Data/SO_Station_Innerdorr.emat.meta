@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AF9C975F0CCF0348}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Innerdorr.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

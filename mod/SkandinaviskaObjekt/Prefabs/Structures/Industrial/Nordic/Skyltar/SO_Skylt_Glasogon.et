@@ -1,0 +1,13 @@
+GenericEntity : "{FCB5046DAC190C9A}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_Glasses.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{5AC2793482221ED2}" {
+     SourceMaterial "SignIndustrial_01_Vertical_46BD5E84F69AAB12"
+     AssignedMaterial "{0D46B9C6EBDDE5D8}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Glasogon.emat"
+    }
+   }
+  }
+ }
+}

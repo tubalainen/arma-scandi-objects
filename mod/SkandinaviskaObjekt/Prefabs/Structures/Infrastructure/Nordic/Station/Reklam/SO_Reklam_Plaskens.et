@@ -1,0 +1,13 @@
+GenericEntity : "{335D3C121AF1A613}Prefabs/Props/Commercial/Posters/PosterSingle_A1.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{94BB33C8F72F13A2}" {
+     SourceMaterial "Poster_A1_mat"
+     AssignedMaterial "{ABF93553E1821C7E}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Reklam_Plaskens.emat"
+    }
+   }
+  }
+ }
+}

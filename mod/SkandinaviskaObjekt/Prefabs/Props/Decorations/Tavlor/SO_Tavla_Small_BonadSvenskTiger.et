@@ -1,0 +1,17 @@
+GenericEntity : "{EAEF48AB7A0B6420}Prefabs/Props/Decorations/Paintings/PaintingSmall_01_base.et" {
+ ID "6093E737D53E5603"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{7DCB332654C543B8}" {
+     SourceMaterial "PaintingSmall_01"
+     AssignedMaterial "{D5AC373AB106C1BF}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_BonadSvenskTiger.emat"
+    }
+    MaterialAssignClass "{10E719FD21E5FF7A}" {
+     SourceMaterial "PaintingSmall_01_MLOD"
+     AssignedMaterial "{69D436C3ED45AD88}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_BonadSvenskTiger_MLOD.emat"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AEDF48021913B282}Prefabs/Structures/Infrastructure/Nordic/Sjobod/Dst/SO_Sjobod_01_Vit_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

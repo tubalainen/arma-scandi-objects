@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1B05FD65F1D04163}Prefabs/Structures/Houses/Nordic/Smahus/SO_Friggebod_Falu.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

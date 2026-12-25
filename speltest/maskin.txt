@@ -1,0 +1,22 @@
+# maskinhallen och fabriken
+H SO_Maskinhall_Falu.et
+D 4
+W port_ost 20 1.3 0 -16.5 1.3 0
+W port_norr -13.3 1.3 10 -13.3 1.3 0
+W korbana_norr -16.5 1.3 1.6 15 1.3 1.6
+W korbana_soder -16.5 1.3 -1.6 15 1.3 -1.6
+C mh_verkstad 9 2.2 1.5 0.35 -0.25 0.9
+C mh_fika 14.3 2.0 -2.6 0.05 -0.35 -0.93
+C mh_portar -2 3 0 1 -0.05 0
+C mh_ute 30 5 -18 -0.8 -0.1 0.55
+B
+H SO_Fabrik.et
+D 23
+W port_norr_1 -2.6 1.3 22 -2.6 1.3 15
+W port_norr_2 1.8 1.3 22 1.8 1.3 15
+W port_ost 22 1.3 0.4 16.3 1.3 0.4
+C fabrik_syd 0 6 -32 0 0.02 1
+C fabrik_nord 0 6 42 0 0.02 -1
+C fabrik_bank 3.2 1.8 -3.2 -0.55 -0.25 -0.8
+C fabrik_kontor -11 7.9 -1.5 -0.7 -0.2 -0.7
+B

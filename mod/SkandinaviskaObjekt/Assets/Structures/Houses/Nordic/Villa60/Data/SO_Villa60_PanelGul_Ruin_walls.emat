@@ -1,0 +1,20 @@
+MatPBRMulti : "{391807C51B402038}Assets/Structures/Houses/Village/House_Village_E_1I04/Data/House_Village_E_1I04sf_Ruin_walls.emat" {
+ Color_1 0.2839 0.2208 0.1136 1
+ BCR_1 "{2F62948847C4D093}Assets/_SharedData/Wood/ST_WoodPlanks_01_Paint_BCR.edds"
+ NMO_1 "{32129ACB7B31034F}Assets/_SharedData/Wood/ST_WoodPlanks_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{9F90576DAD8C43B6}" {
+  TilingU 1
+  TilingV 1
+ }
+ Color_2 0.2762 0.2631 0.2242 1
+ BCR_2 "{2F62948847C4D093}Assets/_SharedData/Wood/ST_WoodPlanks_01_Paint_BCR.edds"
+ NMO_2 "{32129ACB7B31034F}Assets/_SharedData/Wood/ST_WoodPlanks_01_NMO.edds"
+ UVTransform_2 MatUVTransform "{2CF1FBA22A9306C6}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_3 0
+ Enabled_4 0
+ DirtOpacity 0.05
+ MudOpacity 0.12
+}

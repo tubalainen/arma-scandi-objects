@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "8CBB81B2CBD443A9"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{D55D1A9BD2970F15}Assets/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp_Ruin.xob"
+  }
+ }
+}

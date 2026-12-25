@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AF8665790E01A37D}Assets/Props/Decorations/Rekvisita/Data/SO_Foto_Sommarstugan.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

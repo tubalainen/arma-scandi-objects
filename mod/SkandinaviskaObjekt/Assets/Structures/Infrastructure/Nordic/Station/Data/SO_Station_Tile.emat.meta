@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3F230220FBF5CA8A}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Tile.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

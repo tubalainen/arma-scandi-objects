@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D37F7DF1B70D7391}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Alg.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

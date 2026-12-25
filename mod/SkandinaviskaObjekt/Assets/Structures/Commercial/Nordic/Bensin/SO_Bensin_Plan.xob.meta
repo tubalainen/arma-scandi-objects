@@ -1,0 +1,114 @@
+MetaFileClass {
+ Name "{1BE4D6219D38BA0C}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Plan.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C8A6A7C22CCF7}" {
+     SourceMaterial "SO_Bensin_Asfalt_D2B43E1809A7C176"
+     AssignedMaterial "{D2B43E1809A7C176}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Asfalt.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C22CC85}" {
+     SourceMaterial "SO_Bensin_Linje_FC2862C8046BDFD7"
+     AssignedMaterial "{FC2862C8046BDFD7}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Linje.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C22CC81}" {
+     SourceMaterial "SO_Bensin_Betong_28B187050A009A63"
+     AssignedMaterial "{28B187050A009A63}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Betong.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C22CC83}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C22CC9E}" {
+     SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
+     AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C22CC9A}" {
+     SourceMaterial "SO_Bensin_Grafik_FDAD997DD7E2660E"
+     AssignedMaterial "{FDAD997DD7E2660E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7D2D}" {
+     SourceMaterial "OilStain_01_medium_41DE74B7DB7251C9"
+     AssignedMaterial "{41DE74B7DB7251C9}Assets/Decals/Fluids/Oil/data/OilStain_01_medium.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7D3A}" {
+     SourceMaterial "OilStain_01_small_F8A5E711DCBE5C38"
+     AssignedMaterial "{F8A5E711DCBE5C38}Assets/Decals/Fluids/Oil/data/OilStain_01_small.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7D37}" {
+     SourceMaterial "OilStain_01_large_85F1723ED36DD8CD"
+     AssignedMaterial "{85F1723ED36DD8CD}Assets/Decals/Fluids/Oil/data/OilStain_01_large.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7D33}" {
+     SourceMaterial "PetrolStain_01_1B9DA79D13646862"
+     AssignedMaterial "{1B9DA79D13646862}Assets/Decals/Fluids/Petrol/Data/PetrolStain_01.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7DC8}" {
+     SourceMaterial "PetrolStain_02_13DDAF57B1C9A70B"
+     AssignedMaterial "{13DDAF57B1C9A70B}Assets/Decals/Fluids/Petrol/Data/PetrolStain_02.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7DC7}" {
+     SourceMaterial "Decal_Asphalt_Cracks_01_5F1171424E9C30DF"
+     AssignedMaterial "{5F1171424E9C30DF}Assets/Decals/Asphalt/Damage/Data/Decal_Asphalt_Cracks_01.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7DDD}" {
+     SourceMaterial "Decal_Asphalt_Cracks_03_F5F11F99FCCCD6A4"
+     AssignedMaterial "{F5F11F99FCCCD6A4}Assets/Decals/Asphalt/Damage/Data/Decal_Asphalt_Cracks_03.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7DD5}" {
+     SourceMaterial "Decal_Asphalt_Patch_Blob_01_E83A241E3710C32F"
+     AssignedMaterial "{E83A241E3710C32F}Assets/Decals/Asphalt/Patch/Data/Decal_Asphalt_Patch_Blob_01.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7DD2}" {
+     SourceMaterial "Decal_Asphalt_Manhole_01_4E422E381165CDC5"
+     AssignedMaterial "{4E422E381165CDC5}Assets/Decals/Asphalt/Manhole/Data/Decal_Asphalt_Manhole_01.emat"
+    }
+    MaterialAssignClass "{6B2C8DE2511A7DEE}" {
+     SourceMaterial "Decal_DirtPatch_02_6C121A51D12D3E78"
+     AssignedMaterial "{6C121A51D12D3E78}Assets/Decals/Dirt/Patch/Data/Decal_DirtPatch_02.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Plan {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Plan {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Plan_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

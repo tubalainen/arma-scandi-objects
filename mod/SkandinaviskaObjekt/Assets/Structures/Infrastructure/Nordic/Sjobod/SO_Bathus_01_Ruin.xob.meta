@@ -1,0 +1,76 @@
+MetaFileClass {
+ Name "{54985A2DB0F02025}Assets/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Ruin.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C9A1D0BF67212}" {
+     SourceMaterial "SO_Sjo_Stone"
+     AssignedMaterial "{3527D2DC24882871}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Stone.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0BF6723E}" {
+     SourceMaterial "SO_Sjo_Deck"
+     AssignedMaterial "{BD8A162E19FC3FD9}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Deck.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0BF67239}" {
+     SourceMaterial "SO_Sjo_Beam"
+     AssignedMaterial "{D10F0CE95E4F8CF8}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Beam.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0BF67234}" {
+     SourceMaterial "SO_Sjo_Trim"
+     AssignedMaterial "{01CB831F4FED77E7}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Trim.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0BF67236}" {
+     SourceMaterial "SO_Sjo_Panel"
+     AssignedMaterial "{749F731782BD0910}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0BF672CC}" {
+     SourceMaterial "SO_Sjo_Raw"
+     AssignedMaterial "{F94D7C82089725A5}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Raw.emat"
+    }
+    MaterialAssignClass "{6B2C9A1D0BF672CE}" {
+     SourceMaterial "SO_Sjo_Papp"
+     AssignedMaterial "{8FB46E149C7397A5}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Papp.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bathus_Ruin {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bathus_Ruin {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bathus_Ruin_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{C727F17C8DD315A7}Common/Materials/Game/wood_floor.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

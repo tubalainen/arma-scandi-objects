@@ -1,0 +1,17 @@
+GenericEntity : "{EAEF48AB7A0B6420}Prefabs/Props/Decorations/Paintings/PaintingSmall_01_base.et" {
+ ID "6093E737D53E5603"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{E0C7A6AEC8BD6A22}" {
+     SourceMaterial "PaintingSmall_01"
+     AssignedMaterial "{24790D33BB20D98F}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AffischAllemansratten.emat"
+    }
+    MaterialAssignClass "{DBBADAC2E9A1F264}" {
+     SourceMaterial "PaintingSmall_01_MLOD"
+     AssignedMaterial "{690304D771EC2885}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Small_AffischAllemansratten_MLOD.emat"
+    }
+   }
+  }
+ }
+}

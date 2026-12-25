@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "FD7227CFBAF198D9"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{A0B27B41960166C5}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Butik_Ruin.xob"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+GenericEntity : "{DC693014BD68C080}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{033DF678101D186E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Anslagstavla, tätort (notice board, town)"
+    m_Image "{E908106B298782F4}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Anslagstavla_Tatort_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{504CC1C7EDEDB360}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9FB6A7CDCF364CB0}" {
+     m_iParentID -1
+     m_Mesh "{88CDA64AF09CB409}Assets/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

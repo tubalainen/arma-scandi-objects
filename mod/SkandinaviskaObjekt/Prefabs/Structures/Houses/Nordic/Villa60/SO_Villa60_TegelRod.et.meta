@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A4B9C0AAA313755E}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_TegelRod.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

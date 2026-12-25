@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.426 0.426 0.426 1
+ RoughnessScale 0.6
+ MetalnessScale 0
+ BCRMap "{9184017A4B8655DC}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Horselskydd_BCR.edds"
+}

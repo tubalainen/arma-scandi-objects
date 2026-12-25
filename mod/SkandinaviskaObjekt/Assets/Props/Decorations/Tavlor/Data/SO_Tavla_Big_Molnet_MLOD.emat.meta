@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5F0D919E02E25F73}Assets/Props/Decorations/Tavlor/Data/SO_Tavla_Big_Molnet_MLOD.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

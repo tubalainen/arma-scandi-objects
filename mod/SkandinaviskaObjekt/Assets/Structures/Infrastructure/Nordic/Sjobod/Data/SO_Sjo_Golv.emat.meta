@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6BDE1D541E847032}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Golv.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

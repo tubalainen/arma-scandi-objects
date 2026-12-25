@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{89141149092587BF}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Gul_furniture.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

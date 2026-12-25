@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EE98475DCBA015B9}Assets/Structures/Industrial/Nordic/Fabrik/Pabyggnad/Data/SO_HA_Skylt.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

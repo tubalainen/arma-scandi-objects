@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.391 0.391 0.391 1
+ MetalnessScale 0
+ BCRMap "{0883C5BA9B23D493}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Grafik_BCR.edds"
+}

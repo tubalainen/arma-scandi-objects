@@ -1,0 +1,154 @@
+GenericEntity : "{F253346C691A9742}Prefabs/Props/Nordic/Utemiljo/SO_Atervinningsstation_01.et" {
+ ID "7BABC1F3C2881EA7"
+ components {
+  SCR_EditableEntityComponent "{BDB72FB217A9381F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Återvinningsstation (recycling station)"
+    m_Image "{3189D880B63716A4}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Atervinningsstation_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7480139A055430EF}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{BC4F81FCC2DFFA5B}" {
+     m_iParentID -1
+     m_Mesh ""
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{65764095A0359A77}" {
+     m_iParentID 0
+     m_Mesh "{3C6ED7A34E8038CE}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Papper.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.9 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8D17B600EE6D1E84}" {
+     m_iParentID 0
+     m_Mesh "{6644816D635FCD72}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Plast.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1FB58051465BADC7}" {
+     m_iParentID 0
+     m_Mesh "{CA1B900E33E7234C}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Metall.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.1 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9B240F45DD86680A}" {
+     m_iParentID 0
+     m_Mesh "{88B84F6788CD887B}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Tidningar.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.8 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DB9B5AB113D7ABA7}" {
+     m_iParentID 0
+     m_Mesh "{9013FE64F2468DB7}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Fargat.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.75 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CDAB8B28B044524D}" {
+     m_iParentID 0
+     m_Mesh "{244F6ABDE59C8952}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Ofargat.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.55 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C140AB6E3242A6B8}" {
+     m_iParentID 0
+     m_Mesh "{46912FABAA19127F}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Plank.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.5 0 -1.15
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D3351FA0C0EAC2C4}" {
+     m_iParentID 0
+     m_Mesh "{46912FABAA19127F}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Plank.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.5 0 -1.15
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9AC5F1B5F2EC8BFE}" {
+     m_iParentID 0
+     m_Mesh "{46912FABAA19127F}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Plank.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.5 0 -1.15
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DA93DC329FDD2ECB}" {
+     m_iParentID 0
+     m_Mesh "{46912FABAA19127F}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Plank.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.5 0 -1.15
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{844194CDC398CB8B}" {
+     m_iParentID 0
+     m_Mesh "{4BB1535EF2FAEED5}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Tavla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.7 0 0.3
+     m_vAngles 0 340 0
+    }
+    SCR_BasePreviewEntry "{E6992713B762C0EF}" {
+     m_iParentID 0
+     m_Mesh "{FA1D94BB851FC3E7}Assets/Props/Nordic/Utemiljo/SO_Atervinning_Skrap.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.95 0 0.95
+     m_vAngles 0 15 0
+    }
+   }
+  }
+  RplComponent "{67BA7C54C03CE0C4}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

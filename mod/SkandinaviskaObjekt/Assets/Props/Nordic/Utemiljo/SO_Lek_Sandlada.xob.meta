@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{59C11C5CFC794639}Assets/Props/Nordic/Utemiljo/SO_Lek_Sandlada.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2CC45356DEA721}" {
+     SourceMaterial "SO_Utemiljo_TraLark_891413D64ED2126B"
+     AssignedMaterial "{891413D64ED2126B}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_TraLark.emat"
+    }
+    MaterialAssignClass "{6B2CC45356DEA730}" {
+     SourceMaterial "SO_Utemiljo_Sand_A46589733AAC0B0C"
+     AssignedMaterial "{A46589733AAC0B0C}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Sand.emat"
+    }
+    MaterialAssignClass "{6B2CC45356DEA7CC}" {
+     SourceMaterial "SO_Smaobjekt_Rod_37C79D1EC9A18E5B"
+     AssignedMaterial "{37C79D1EC9A18E5B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rod.emat"
+    }
+    MaterialAssignClass "{6B2CC45356DEA7C9}" {
+     SourceMaterial "SO_Smaobjekt_Bla_7066020829C58F4A"
+     AssignedMaterial "{7066020829C58F4A}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Bla.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Lek_Sandlada {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Lek_Sandlada {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Lek_Sandlada_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

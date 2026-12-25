@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{DFFEA212B6A27BA7}Assets/Props/Nordic/Utemiljo/SO_Lek_Gungor.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2CC453572AAAB7}" {
+     SourceMaterial "SO_Utemiljo_TraLark_891413D64ED2126B"
+     AssignedMaterial "{891413D64ED2126B}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_TraLark.emat"
+    }
+    MaterialAssignClass "{6B2CC453572AAB47}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2CC453572AAB5C}" {
+     SourceMaterial "SO_Smaobjekt_Mork_985E7582D1026A42"
+     AssignedMaterial "{985E7582D1026A42}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Mork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Lek_Gungor {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Lek_Gungor {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Lek_Gungor_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

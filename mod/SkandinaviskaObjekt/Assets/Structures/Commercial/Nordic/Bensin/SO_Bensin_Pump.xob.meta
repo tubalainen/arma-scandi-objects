@@ -1,0 +1,66 @@
+MetaFileClass {
+ Name "{27EC5EF4A02EC1FB}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Pump.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C8A6A7C6FE3FA}" {
+     SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
+     AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C6FE388}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C6FE38B}" {
+     SourceMaterial "SO_Bensin_Vit_F4CCAF339300FA16"
+     AssignedMaterial "{F4CCAF339300FA16}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vit.emat"
+    }
+    MaterialAssignClass "{6B2C8A6A7C6FE385}" {
+     SourceMaterial "SO_Bensin_Grafik_FDAD997DD7E2660E"
+     AssignedMaterial "{FDAD997DD7E2660E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Pump {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Pump {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Pump_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{4D354EFA1F2688D2}Common/Materials/Game/asphalt_roof.gamemat"
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

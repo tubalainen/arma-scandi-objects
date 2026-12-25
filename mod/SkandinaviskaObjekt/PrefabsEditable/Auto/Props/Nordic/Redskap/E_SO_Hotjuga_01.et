@@ -1,0 +1,34 @@
+GenericEntity : "{628D80D56B48249F}Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et" {
+ ID "2C0031BD20BE72F8"
+ components {
+  SCR_EditableEntityComponent "{5DFEA927DB001830}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Högaffel (hay fork)"
+    m_Image "{E1778ADFC0518A2C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Hotjuga_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{363635E7DEA32C5B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3E826F726D58847C}" {
+     m_iParentID -1
+     m_Mesh "{37F53C87AA1A7BD7}Assets/Props/Nordic/Redskap/SO_Hotjuga.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{63E91AE364620310}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

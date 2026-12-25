@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C95AF8A8260B28D2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

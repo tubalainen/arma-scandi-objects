@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.39 0.39 0.375 1
+ BCR_1 "{D992B4EC0AA4AB34}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_KakelVit_BCR.edds"
+ NMO_1 "{E83AFF589DF4BC86}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Kakel_NMO.edds"
+ UVTransform_1 MatUVTransform "{E3EB4EE14DCD35AC}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

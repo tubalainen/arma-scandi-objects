@@ -1,0 +1,32 @@
+GenericEntity : "{4E4369A6DB600D20}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{61CB106CEDBCA34E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Mjölkpall (milk churn stand)"
+    m_Image "{AE629B9ABCBC5445}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Mjolkpall_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1086D74366B866F3}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{428DD3E7D3C9FAC1}" {
+     m_iParentID -1
+     m_Mesh "{787A48ADE532D0E0}Assets/Props/Nordic/Smaobjekt/SO_Mjolkpall.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

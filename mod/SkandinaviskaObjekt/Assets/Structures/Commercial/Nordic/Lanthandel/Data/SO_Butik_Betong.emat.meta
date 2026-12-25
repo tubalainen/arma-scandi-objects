@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4708BE26DDAB1C35}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Betong.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

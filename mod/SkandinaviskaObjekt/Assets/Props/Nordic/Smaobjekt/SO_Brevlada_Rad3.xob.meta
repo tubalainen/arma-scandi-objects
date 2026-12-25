@@ -1,0 +1,70 @@
+MetaFileClass {
+ Name "{4DA4FC9C4C84C10F}Assets/Props/Nordic/Smaobjekt/SO_Brevlada_Rad3.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B2C956265BA6841}" {
+     SourceMaterial "SO_Smaobjekt_Tra_E4CE9C3F16C5C030"
+     AssignedMaterial "{E4CE9C3F16C5C030}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Tra.emat"
+    }
+    MaterialAssignClass "{6B2C956265BA686C}" {
+     SourceMaterial "SO_Smaobjekt_Svart_6D2BF14FFC8EF3F6"
+     AssignedMaterial "{6D2BF14FFC8EF3F6}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Svart.emat"
+    }
+    MaterialAssignClass "{6B2C956265BA6869}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2C956265BA6860}" {
+     SourceMaterial "SO_Smaobjekt_Grafik_19365C116986FB31"
+     AssignedMaterial "{19365C116986FB31}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat"
+    }
+    MaterialAssignClass "{6B2C956265BA687D}" {
+     SourceMaterial "SO_Smaobjekt_Gron_43758CA491D7D60D"
+     AssignedMaterial "{43758CA491D7D60D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gron.emat"
+    }
+    MaterialAssignClass "{6B2C956265BA6876}" {
+     SourceMaterial "SO_Smaobjekt_Vit_FCFF38A410B1FBFC"
+     AssignedMaterial "{FCFF38A410B1FBFC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Brevlada_Rad3 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Brevlada_Rad3 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Brevlada_Rad3_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

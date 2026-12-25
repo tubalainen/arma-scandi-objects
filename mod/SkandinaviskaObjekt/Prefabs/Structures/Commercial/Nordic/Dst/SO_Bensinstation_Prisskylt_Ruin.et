@@ -1,0 +1,8 @@
+StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {
+ ID "376C1AEC90850CDD"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Object "{E3ACA0BE0E536894}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_Prisskylt_Ruin.xob"
+  }
+ }
+}

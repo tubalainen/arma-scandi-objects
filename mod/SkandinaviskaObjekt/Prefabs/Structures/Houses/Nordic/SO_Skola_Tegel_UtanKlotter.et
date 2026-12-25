@@ -1,0 +1,2749 @@
+SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/Houses/Barracks_E_03/Barracks_03_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{E2090221919580EA}" {
+     SourceMaterial "EXT_Barracks_E_03_Walls"
+     AssignedMaterial "{67196BD1E5B68CA1}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_Walls_Tegel.emat"
+    }
+    MaterialAssignClass "{ECDC5B8799F6A19A}" {
+     SourceMaterial "EXT_Barracks_E_03_MLOD"
+     AssignedMaterial "{560770BDBF8BA6F2}Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_MLOD_Tegel.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{65A0DE3117AEAC85}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_sRuinsPrefab "{0F38631E34BD2574}Prefabs/Structures/Houses/Nordic/Dst/SO_Skola_Tegel_Ruin.et"
+    }
+   }
+  }
+ }
+ SlotBoneMappings {
+  SlotBoneMappingObject "{662AC23582E02817}" {
+   Prefab "{1DFF6697F798E1D3}Prefabs/Structures/Military/Houses/Barracks_E_03/Furniture/Barracks_USSR_03_furniture_01.et"
+  }
+  SlotBoneMappingObject "{662AC235828E1BE1}" {
+   Prefab "{238134E377F4E1C1}Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et"
+  }
+  SlotBoneMappingObject "{662AC235A480409B}" {
+   BonePrefix "Scene_Root"
+   Prefab "{63E11C5EFD541161}Prefabs/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_Windows_Concrete.et"
+  }
+  SlotBoneMappingObject "{662AC235CBA5D1F2}" {
+   BonePrefix "Scene_Root"
+   Prefab "{A499532E880B3F7E}Prefabs/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_INT_Details.et"
+  }
+ }
+ {
+  $grp GenericEntity : "{07848CA53FAD246B}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_02_R_INT_COV_B.et" {
+   {
+    ID "662AC235E50E5B29"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Cellar_Right_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5B3D"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Cellar_Right_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GenericEntity : "{178CEDDE3B7B90F5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_ST_B.et" {
+   {
+    ID "662AC235E50E5B00"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Shower_Left_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5B15"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Shower_Left_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5B1B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Shower_Left_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  GenericEntity : "{1DFF6697F798E1D3}Prefabs/Structures/Military/Houses/Barracks_E_03/Furniture/Barracks_USSR_03_furniture_01.et" {
+   ID "662AC235E50E5CCF"
+   components {
+    Hierarchy "{662AC235E575F2E6}" {
+     Enabled 1
+     PivotID "Scene_Root"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  $grp GenericEntity : "{291AB20AAC2FF9A7}Prefabs/Structures/BuildingParts/Doors/Door_Barracks_E_01/DoorSet_Barracks_02_INT_B_brown.et" {
+   {
+    ID "662AC235E50E5B50"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_DoubleDoors_Int_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5B68"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_DoubleDoors_Int_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5C8B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_DoubleDoors_Int_05"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5CA1"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_DoubleDoors_Int_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5CB8"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_DoubleDoors_Int_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5CFE"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_DoubleDoors_Int_06"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp Building : "{295424CCF0CB54CB}Prefabs/Structures/BuildingParts/Windows/Win_Soviet_E_A/Win_Soviet_E_A_170x182_2_B.et" {
+   {
+    ID "662AC235E50E4346"
+    components {
+     Hierarchy "{662AC235E57C4289}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E435D"
+    components {
+     Hierarchy "{662AC235E57C347D}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E436A"
+    components {
+     Hierarchy "{662AC235E57C251A}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4411"
+    components {
+     Hierarchy "{662AC235E57CA468}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_10"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E442D"
+    components {
+     Hierarchy "{662AC235E57C96EA}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_09"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E443B"
+    components {
+     Hierarchy "{662AC235E57C98AC}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_08"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E444A"
+    components {
+     Hierarchy "{662AC235E57CD018}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_13"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E446F"
+    components {
+     Hierarchy "{662AC235E57CC14B}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_12"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E447B"
+    components {
+     Hierarchy "{662AC235E57CB3E3}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_11"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4491"
+    components {
+     Hierarchy "{662AC235E57C6D78}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_05"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E44A8"
+    components {
+     Hierarchy "{662AC235E57C5F49}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E44D3"
+    components {
+     Hierarchy "{662AC235E57C897C}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_07"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E44E8"
+    components {
+     Hierarchy "{662AC235E57C7B10}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_06"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E450D"
+    components {
+     Hierarchy "{662AC235E57F51E1}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_21"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4522"
+    components {
+     Hierarchy "{662AC235E57F4118}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_20"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4543"
+    components {
+     Hierarchy "{662AC235E57F81E0}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_24"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4558"
+    components {
+     Hierarchy "{662AC235E57F71EE}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_23"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4577"
+    components {
+     Hierarchy "{662AC235E57F619E}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_22"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4594"
+    components {
+     Hierarchy "{662AC235E57F0122}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_16"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E45A0"
+    components {
+     Hierarchy "{662AC235E57CFE38}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_15"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E45BD"
+    components {
+     Hierarchy "{662AC235E57CEF30}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_14"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E45C7"
+    components {
+     Hierarchy "{662AC235E57F315D}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_19"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E45DA"
+    components {
+     Hierarchy "{662AC235E57F2292}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_18"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E45FE"
+    components {
+     Hierarchy "{662AC235E57F11EE}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_17"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4604"
+    components {
+     Hierarchy "{662AC235E57E17C0}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_33"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4613"
+    components {
+     Hierarchy "{662AC235E57E0693}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_32"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E462B"
+    components {
+     Hierarchy "{662AC235E57FF587}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_31"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4657"
+    components {
+     Hierarchy "{662AC235E57E4AA8}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_35"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E466E"
+    components {
+     Hierarchy "{662AC235E57E387B}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_34"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4682"
+    components {
+     Hierarchy "{662AC235E57FB2E2}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_27"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E469F"
+    components {
+     Hierarchy "{662AC235E57FA149}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_26"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E46B5"
+    components {
+     Hierarchy "{662AC235E57F9122}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_25"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E46C7"
+    components {
+     Hierarchy "{662AC235E57FE4CE}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_30"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E46D2"
+    components {
+     Hierarchy "{662AC235E57FD30E}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_29"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E46E8"
+    components {
+     Hierarchy "{662AC235E57FC3B2}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_28"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4703"
+    components {
+     Hierarchy "{662AC235E57EFD7A}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_45"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E471E"
+    components {
+     Hierarchy "{662AC235E57EEBAB}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_44"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E472B"
+    components {
+     Hierarchy "{662AC235E57ED87C}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_43"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4740"
+    components {
+     Hierarchy "{662AC235E57926EF}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_48"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4758"
+    components {
+     Hierarchy "{662AC235E57913D5}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_47"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4776"
+    components {
+     Hierarchy "{662AC235E579002A}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_46"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4785"
+    components {
+     Hierarchy "{662AC235E57E80CA}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_39"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4791"
+    components {
+     Hierarchy "{662AC235E57E7E1C}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_38"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E47AD"
+    components {
+     Hierarchy "{662AC235E57E6D96}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_37"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E47BB"
+    components {
+     Hierarchy "{662AC235E57E5B28}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_36"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E47C6"
+    components {
+     Hierarchy "{662AC235E57EB620}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_42"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E47D2"
+    components {
+     Hierarchy "{662AC235E57EA4C2}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_41"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E47EF"
+    components {
+     Hierarchy "{662AC235E57E92E9}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_40"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5811"
+    components {
+     Hierarchy "{662AC235E579D92D}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_56"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E582D"
+    components {
+     Hierarchy "{662AC235E579B536}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_55"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5844"
+    components {
+     Hierarchy "{662AC235E5782A95}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_60"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5850"
+    components {
+     Hierarchy "{662AC235E5780504}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_59"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E586D"
+    components {
+     Hierarchy "{662AC235E579F12D}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_58"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E587A"
+    components {
+     Hierarchy "{662AC235E579ED33}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_57"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5892"
+    components {
+     Hierarchy "{662AC235E5795C27}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_50"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E58A8"
+    components {
+     Hierarchy "{662AC235E57949CF}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_49"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E58C5"
+    components {
+     Hierarchy "{662AC235E579A166}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_54"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E58D3"
+    components {
+     Hierarchy "{662AC235E5799DE8}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_53"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E58EF"
+    components {
+     Hierarchy "{662AC235E5798977}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_52"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E58FB"
+    components {
+     Hierarchy "{662AC235E579656B}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_51"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5907"
+    components {
+     Hierarchy "{662AC235E578D7E7}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_69"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5913"
+    components {
+     Hierarchy "{662AC235E578C119}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_68"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5928"
+    components {
+     Hierarchy "{662AC235E578BCE0}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_67"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E594A"
+    components {
+     Hierarchy "{662AC235E57B0252}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_71"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5963"
+    components {
+     Hierarchy "{662AC235E578FD8A}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_70"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5980"
+    components {
+     Hierarchy "{662AC235E57868FC}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_63"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E599C"
+    components {
+     Hierarchy "{662AC235E57843C8}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_62"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E59A8"
+    components {
+     Hierarchy "{662AC235E5783E59}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_61"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E59C4"
+    components {
+     Hierarchy "{662AC235E5789646}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_66"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E59DC"
+    components {
+     Hierarchy "{662AC235E57882BA}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_65"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E59E9"
+    components {
+     Hierarchy "{662AC235E5787D98}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_64"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A10"
+    components {
+     Hierarchy "{662AC235E57BDF3C}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_80"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A2C"
+    components {
+     Hierarchy "{662AC235E57BB6C9}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_79"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A39"
+    components {
+     Hierarchy "{662AC235E57BAF27}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_78"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A46"
+    components {
+     Hierarchy "{662AC235E57A3DC8}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_84"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A52"
+    components {
+     Hierarchy "{662AC235E57A1562}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_83"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A6E"
+    components {
+     Hierarchy "{662AC235E57A0E87}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_82"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A7B"
+    components {
+     Hierarchy "{662AC235E57BE65F}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_81"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5A94"
+    components {
+     Hierarchy "{662AC235E57B45F0}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_74"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5AA0"
+    components {
+     Hierarchy "{662AC235E57B3E4A}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_73"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5ABD"
+    components {
+     Hierarchy "{662AC235E57B2875}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_72"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5AD6"
+    components {
+     Hierarchy "{662AC235E57B9841}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_77"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5AEE"
+    components {
+     Hierarchy "{662AC235E57B7297}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_76"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5AF9"
+    components {
+     Hierarchy "{662AC235E57B6B16}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_75"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5B82"
+    components {
+     Hierarchy "{662AC235E57A75E8}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_87"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5B9D"
+    components {
+     Hierarchy "{662AC235E57A6D85}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_86"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5BAA"
+    components {
+     Hierarchy "{662AC235E57A458E}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_85"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5BDB"
+    components {
+     Hierarchy "{662AC235E57AA69D}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_89"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5BF7"
+    components {
+     Hierarchy "{662AC235E57A9D30}" {
+      Enabled 1
+      PivotID "socket_Windows_182x170_88"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GenericEntity : "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et" {
+   {
+    ID "662AC235E50E4E0F"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E13"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E21"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E42"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_08"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E51"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_07"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E67"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_06"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E74"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_05"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E7B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F0C"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_22"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F1C"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_21"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F22"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_20"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F30"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_19"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F41"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_28"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F56"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_27"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F5B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_25"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F6A"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_24"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F7F"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_23"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F86"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_13"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F8B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_12"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4F9F"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_11"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FAD"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_10"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FBC"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_09"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FC7"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_18"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FCB"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_17"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FD8"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_16"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FED"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_15"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4FF2"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_14"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  GenericEntity : "{238134E377F4E1C1}Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et" {
+   ID "662AC235E50E52C7"
+   components {
+    Hierarchy "{662AC235E5763622}" {
+     Enabled 1
+     PivotID "Scene_Root"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{63E11C5EFD541161}Prefabs/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_Windows_Concrete.et" {
+   ID "662AC235E50E5232"
+   components {
+    Hierarchy "{612AE78C95E98EEB}" {
+     Enabled 1
+     PivotID "Scene_Root"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  $grp GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   {
+    ID "662AC235E50E4D03"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_06"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D10"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_05"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D26"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D37"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D4F"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_10"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D5D"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_09"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D6D"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_08"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4D7C"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_07"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4DC4"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4DCA"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E36"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_23"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E3A"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_22"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E87"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_15"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E94"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_14"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4E9B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_13"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4EAA"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_12"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4EBA"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_11"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4EC9"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_21"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4EDE"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_20"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4EED"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_17"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4EF2"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Left_16"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GenericEntity : "{7376D9FB3E343A9C}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_EXT_COV_B.et" {
+   {
+    ID "662AC235E50E4D91"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Ext_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4DDA"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Ext_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4DE9"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Ext_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4DFB"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Ext_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GenericEntity : "{81629CC060EFF293}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.et" {
+   {
+    ID "662AC235E50E408E"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_1stFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 -0.023
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4091"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_1stFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E40A4"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_1stFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E40CD"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_3rdFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 -0.024
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E40D7"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_3rdFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.2
+   }
+   {
+    ID "662AC235E50E40DA"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_3rdFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E40EF"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_2rdFloor_10"
+      AutoTransform 1
+     }
+    }
+    coords 0.008 0 -0.024
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E40F1"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_2ndFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.199
+   }
+   {
+    ID "662AC235E50E40FB"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_130_2ndFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  GenericEntity : "{A499532E880B3F7E}Prefabs/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_INT_Details.et" {
+   ID "662AC235E50E522F"
+   components {
+    Hierarchy "{612AE78C95E98EEB}" {
+     Enabled 1
+     PivotID "Scene_Root"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  $grp GenericEntity : "{A7E2685F2EC63A0D}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.et" {
+   {
+    ID "662AC235E50E4005"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_5"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4008"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_4"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4011"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.179
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E401B"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.18
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E402E"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_11"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.179
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4030"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_10"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E403B"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.179
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4040"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_10"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4049"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E405D"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_9"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4060"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_8"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.178
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4069"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_7"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4073"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_1stFloor_6"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4101"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_6"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E410B"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_5"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E411C"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_4"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4125"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E412F"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.178
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4132"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_12"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.173
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E416C"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_9"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.179
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4177"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_8"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4178"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_7"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4180"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_5"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.174
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E418B"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_4"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4193"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E41A4"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E41A8"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_12"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41BE"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_11"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41C4"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_11"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41CE"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_10"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41D7"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_3rdFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.181
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41D8"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_9"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.168
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41E1"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_8"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41EB"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_7"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.172
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E41FD"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_65_2ndFloor_6"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.178
+    angles 0 180 0
+   }
+  }
+  $grp Building : "{B3EBC1B47C7591F0}Prefabs/Structures/BuildingParts/Windows/Win_Soviet_E_A/Win_Soviet_A_130x182_1_B.et" {
+   {
+    ID "662AC235E50E4244"
+    components {
+     Hierarchy "{662AC235E57DA983}" {
+      Enabled 1
+      PivotID "socket_Windows_130x182_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4252"
+    components {
+     Hierarchy "{662AC235E57D9A3E}" {
+      Enabled 1
+      PivotID "socket_Windows_130x182_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4391"
+    components {
+     Hierarchy "{662AC235E57DB3D4}" {
+      Enabled 1
+      PivotID "socket_Windows_130x182_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E43AE"
+    components {
+     Hierarchy "{662AC235E57DA69E}" {
+      Enabled 1
+      PivotID "socket_Windows_130x182_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E43E3"
+    components {
+     Hierarchy "{662AC235E57DDD3D}" {
+      Enabled 1
+      PivotID "socket_Windows_130x182_06"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E43FA"
+    components {
+     Hierarchy "{662AC235E57DC0D4}" {
+      Enabled 1
+      PivotID "socket_Windows_130x182_05"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  GenericEntity : "{C177267ED6135A9A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Barracks_01_EXT_brown.et" {
+   ID "662AC235E50E40A8"
+   components {
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_DoubleDoors_Ext_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  $grp Building : "{C4BC7E4E19BB7E11}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_170x142_2_B.et" {
+   {
+    ID "662AC235E50E4301"
+    components {
+     Hierarchy "{662AC235E57C1208}" {
+      Enabled 1
+      PivotID "socket_Windows_170x142_06"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4317"
+    components {
+     Hierarchy "{662AC235E57C1989}" {
+      Enabled 1
+      PivotID "socket_Windows_170x142_05"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4320"
+    components {
+     Hierarchy "{662AC235E57C0F1E}" {
+      Enabled 1
+      PivotID "socket_Windows_170x142_04"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4330"
+    components {
+     Hierarchy "{662AC235E57DF551}" {
+      Enabled 1
+      PivotID "socket_Windows_170x142_03"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E43C2"
+    components {
+     Hierarchy "{662AC235E57DFCDA}" {
+      Enabled 1
+      PivotID "socket_Windows_170x142_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E43D2"
+    components {
+     Hierarchy "{662AC235E57DE1C6}" {
+      Enabled 1
+      PivotID "socket_Windows_170x142_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+  $grp GenericEntity : "{DAFA84A74B550694}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.et" {
+   {
+    ID "662AC235E50E4144"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_4"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.022 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E414F"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.022 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4150"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E415B"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4202"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_6"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.174
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E420B"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_5"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E421D"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_4"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.174
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4227"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.174
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4228"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4232"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4277"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_8"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.174
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4278"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_3rdFloor_7"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E4280"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_2"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4289"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_1"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E4293"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_8"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.028 0.177
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42A0"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_7"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.026 0.178
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42AA"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_6"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.026 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42BC"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_1stFloor_5"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.03 0.176
+    angles 0 -180 0
+   }
+   {
+    ID "662AC235E50E42C5"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_8"
+      AutoTransform 1
+     }
+    }
+    coords 0 0.01 0.178
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42CF"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_7"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.176
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42D3"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_6"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.178
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42E6"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_5"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.173
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42F4"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_4"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+   {
+    ID "662AC235E50E42FF"
+    components {
+     Hierarchy "{612AE78C95E98EEB}" {
+      Enabled 1
+      PivotID "socket_Radiator_95_2ndFloor_3"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0.175
+    angles 0 180 0
+   }
+  }
+  $grp GenericEntity : "{EA47C7B9C65402F8}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_02_L_INT_COV_B.et" {
+   {
+    ID "662AC235E50E5BC2"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Cellar_Left_02"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+   {
+    ID "662AC235E50E5BD6"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Cellar_Left_01"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+   }
+  }
+ }
+}

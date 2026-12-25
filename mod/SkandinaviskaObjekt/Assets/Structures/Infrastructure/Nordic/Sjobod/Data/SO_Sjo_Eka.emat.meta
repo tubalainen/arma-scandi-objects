@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{469024BEDE862F6F}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Eka.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.2898 0.276 0.2429 1
+ MetalnessScale 0
+ BCRMap "{B245D8A5060A7D9F}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Grafik_BCR.edds"
+}

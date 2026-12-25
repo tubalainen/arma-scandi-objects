@@ -1,0 +1,29 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{7AB25B188E7F7534}Assets/Props/Nordic/Utemiljo/SO_Dass.xob"
+   LODFactors {
+    300 60 3
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{0A372E19E3DCF357}" : "{957063F762FFC8C8}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Wood_Small.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{C569E01F61D84A9B}Prefabs/Structures/Houses/Nordic/Dass/Dst/SO_Dass_01_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{9F69116885269D82}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et" {
+   ID "5928CCD55CF86C9B"
+   coords -0.455 0.228 -0.902
+  }
+ }
+}
