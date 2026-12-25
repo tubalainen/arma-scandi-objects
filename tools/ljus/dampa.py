@@ -8,7 +8,7 @@ Det går att köra hur många gånger som helst: dampning.json minns varje fils 
     python tools\ljus\dampa.py kontroll    -> skriver inget, exit 1 om något återstår
     python tools\ljus\dampa.py lista       -> ljushet per färgrad: ursprung, 1.0.2, nu
 
-Regeln (mätt i Workbench mot en gråskala, 21 bilder med våra hus bredvid spelets, .tmp\ljus2):
+Regeln (mätt i Workbench mot en gråskala, 21 bilder med våra hus bredvid spelets, tools\ljus\matning):
 ytans ljushet L = Color x texturens medel. Spelets putsade och målade fasader ligger på 0.13 till 0.24, de vitaste på 0.24 till 0.33,
 plåt på 0.09 till 0.16. Våra låg på 0.22 till 0.42 och saknar spelets smutslager. L halveras och pressas sedan ihop mot TAK:
 L' = TAK (1 - e^(-L / TAK)). Mörka färger rörs knappt, vitt hamnar kring 0.2. Neutralt ljusa ytor får spelets varma ton.
