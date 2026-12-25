@@ -1,4 +1,7 @@
 MatPBRMulti : "{BDB0AEE3083E9B68}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_metal_Grey_V2.emat" {
+ Metalness_3 0.3
+ Roughness_3 2
+ Color_3 0.671 0.671 0.671 1
  Color_1 0.2389 0.2275 0.1927 1
  Color_2 0.2389 0.2275 0.1927 1
  BCR_2 "{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds"

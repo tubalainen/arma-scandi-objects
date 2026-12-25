@@ -43,7 +43,11 @@ VARDAT = {"SO_Ladu_": {"DirtOpacity": .5, "MudOpacity": .6}, "SO_Skola_Walls_Teg
           "SO_House_Wooden_E_1I01_EXT_Falu": {"DirtOpacity": .5}, "SO_FarmHouse_E_1L01_Ext1_Falu": {"MudOpacity": .5},
           "SO_Kyrka_walls": {"DirtOpacity": .5, "MudOpacity": .5}}
 UTAN_MOSSA = {"SO_Ladu_Roof"}
-ARVFARG = {"SO_Maskinhall_Betong": .72}     # taket: samma färg som spelets men utan dess smuts, alltså ljusare
+ARVFARG = {"SO_Maskinhall_Betong": .72}     # sockeln: samma färg som spelets men utan dess smuts, alltså ljusare
+# Maskinhallens tak är lager 3 i "metal" (blank plåt, ärvd). Utan spelets rost speglar den solen: 0.55 mot 0.33 för spelets hall.
+# Med detta 0.325 mot 0.319 från solsidan och 0.167 mot 0.172 från andra sidan (12 bilder 2026-12-25).
+FAST = {"SO_Maskinhall_Ljusgra_Detaljer": {"Color_3": "0.671 0.671 0.671 1", "Roughness_3": "2", "Metalness_3": "0.3"}}
+FAST["SO_Maskinhall_Falu_Detaljer"] = FAST["SO_Maskinhall_Ljusgra_Detaljer"]
 LUM = np.array([.2126, .7152, .0722])
 
 
@@ -56,7 +60,7 @@ def fil(rel):
 @lru_cache(None)
 def medel(rel):
     """Texturens linjära medelfärg, ur en liten mipnivå."""
-    d = fil(rel)
+    d = fil(rel) if rel else None
     if d is None:
         return None
     h, w = struct.unpack_from("<II", d, 12)
@@ -120,6 +124,8 @@ def varda(namn, t):
                     t = satt(t, k, f"{float(m[1]) * f:.3f}".rstrip("0"))
     if namn in UTAN_MOSSA:
         t = satt(t, "Enabled_2", "0")
+    for k, v in FAST.get(namn, {}).items():
+        t = satt(t, k, v)
     if namn in ARVFARG:
         for i in "1234":
             m = arv(t, rf"^ Color_{i} ([\d.]+) ([\d.]+) ([\d.]+)")

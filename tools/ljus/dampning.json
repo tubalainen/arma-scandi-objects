@@ -736,7 +736,7 @@
   "ursprung": "MatPBRMulti : \"{055C0349645542D9}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_concrete_V2.emat\" {\n MudOpacity 0.28\n DirtOpacity 0.25\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_Detaljer.emat": {
-  "efter": "50e074fcf7bf0fc0da42d724650f7c53",
+  "efter": "66a498eda5d26cb76633c0b714063386",
   "ursprung": "MatPBRMulti : \"{BDB0AEE3083E9B68}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_metal_Grey_V2.emat\" {\n Color_1 0.8 0.8 0.77 1\n Color_2 0.8 0.8 0.77 1\n BCR_2 \"{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds\"\n Metalness_2 0\n MudOpacity 0.28\n DirtOpacity 0.25\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Falu_MLOD.emat": {
@@ -764,7 +764,7 @@
   "ursprung": "MatPBRMulti : \"{395CB9F1F0839857}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_inner_metal_Grey.emat\" {\n Color_1 0.3 0.31 0.32 1\n Color_2 0.55 0.56 0.55 1\n MudOpacity 0.3\n DirtOpacity 0.3\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_Detaljer.emat": {
-  "efter": "2c031c70e13dc09de403556e658dff53",
+  "efter": "b362691f8b6922f150a338e92deaa28d",
   "ursprung": "MatPBRMulti : \"{BDB0AEE3083E9B68}Assets/Structures/Industrial/Houses/Warehouse_01/Data/warehouse_01_metal_Grey_V2.emat\" {\n Color_1 0.09 0.095 0.1 1\n Color_2 0.09 0.095 0.1 1\n BCR_2 \"{BB440784A103CB06}Assets/_SharedData/Metal/ST_MetalPaint_Coated_1m_BCR.edds\"\n Metalness_2 0\n MudOpacity 0.28\n DirtOpacity 0.25\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Maskinhall/Data/SO_Maskinhall_Ljusgra_MLOD.emat": {
