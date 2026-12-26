@@ -203,6 +203,9 @@ mappen laddas av Workbench utan registrering [V]. Tomt x 1605–1670, z 2895 (f�
   - Höbalar: staplingen räknade med gränslådan, som tar med löst strå. Balarnas fasta kropp är 0.03 till 1.12 (stor) och 0.08 till 0.44 (liten) över origo. Stapla med 1.10 och 0.36.
   - Ladugården: innerväggen x = -9.3 är öppen för |z| < 0.84 (korridoren). Häng inget där.
   - `SO_Skola_Tegel_UtanKlotter` skrivs av `gen_skola.py`: samma hus, egen möblering utan de 73 klotterdekalerna (skylten SKOLA är kvar).
+- **1.0.5 publicerad 2026-12-26 12:53** (ägarens ja samma dag: "Allt ser bra, gör en ny release på workshoppen"). 332 MB, 453 prefabs. Vända dörrar som blockerade, låsbara celler, `SO_Polishus_SE_Villa`, två skyltar, fliken har 279 objekt. Före släpp: dämpning 0 kvar, 0 fel, Game Master-prov 281 av 281, beroendeprov 453 av 453. Bilder och omslag är oförändrade sedan 1.0.4.
+  - Köslot för GM-provet: `python tools\gm\run_gm.py slot gen,spel` (första ordet måste stå med). Kopian byggs före med `run_gm.py nu kopia,gen`.
+  - Sidans korta text och beskrivning säger fortfarande "over 180 objects". Ny text för ägaren: `publicering_1.0.5\1_summary.txt` och `2_description.txt` (ersätter dem i 1.0.4).
 - **1.0.4 publicerad 2026-12-25 13:59** (ägarens ja samma dag: "Gör en ny release till workshopen", "Uppdatera också med nya bilder"). 332 MB, 446 prefabs. Systembolaget, Alko, fyra polishus, 67 inredningsobjekt, 18 affischer, fliken "Scandi objects" med 276 objekt, maskinhallarnas tak. Speltest 278 av 278 (två är spelets egna), beroendeprov 446 av 446.
   - Omslag och tio skärmbilder byttes från kommandoraden: `-publishAddonPreviewImage <jpg>` och `-publishAddonScreenshots <mapp>`. Mappen ersätter alla gamla. `run_provpack.py` tar med `omslag.jpg` och `skarmbilder\` om de ligger bredvid ändringstexten.
   - Bilderna tas i spelläget: `tools\publicering\foto\` (`foto.py`, `slot.py`, `valj.py`). Glaskulan i Workbench-bilder är husets miljöprob och syns bara i editorn.
