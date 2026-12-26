@@ -31,7 +31,7 @@ def varld():
     (B.TMP / "platser.json").write_text(json.dumps(plats), encoding="utf-8"); (B.TMP / "shots.txt").write_text("\n".join(S) + "\n", encoding="utf-8"); print(len(S), "bilder; hus vid", x, z, "vridning", yaw, "lyft", lyft)
 
 
-def cell():
+def cell(mp=False):
     """Prova låset på celldörren i spelläget med celltestet i tools\\celler: en celldörr i vårt hus (huset står vridet, så karmens sida provas inte mot husets axlar)."""
     sys.path.insert(0, str(ROOT / "tools/celler")); namn = B.SESSION
     import run_celler as C, os
@@ -44,14 +44,42 @@ def cell():
             t = t.replace(a, b)
         return t
     C.skriv, C.testkod = (lambda f, t: skriv(f, t.replace(" 2 Z\n", " 1 X\n") if f.name == "celltest.txt" else t)), vand
+    if mp:
+        return mpkor(C)
     C.celltest()
 
 
+def mpkor(C):
+    """Server och spelets klient på samma dator (UDP 2001): celltestets mp-prov, men med spelets polisstation och exakt den överskrivna celldörr som vårt hus har."""
+    import re, utstallning as U
+    t = (B.MOD / "Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et").read_text(encoding="utf-8")
+    bas, dorr = re.search(r'^SCR_DestructibleBuildingEntity : "([^"]+)"', t)[1], re.search(r'^  GenericEntity \{\n   ID "5572C8BE5DA39A3D"\n.*?^  \}\n', t, re.S | re.M)[0]; assert "SO_CellLockComponent" in dorr and "m_bCellOnMinusZ 1" in dorr
+    hus = f'SCR_DestructibleBuildingEntity : "{bas}" {{\n ID "F0DBA538AC2A0552"\n {{\n{dorr} }}\n}}\n'; x, z = C.PLATS; STEG = 40
+    lager = "".join(f'SCR_DestructibleBuildingEntity SO_D{i} : "{C.HUSREF}" {{\n coords {x + STEG * i:g} {U.mark(x + STEG * i, z):.3f} {z:g}\n}}\n' for i in (0, 1)); skriv, kod = C.skriv, C.testkod
+    C.skriv = lambda f, s: skriv(f, hus if f.name == "SO_CellMpHus.et" else lager if f.name == "default.layer" else s)
+
+    def glest(h):                       # husen är 15 m breda: 40 m mellan dörrarna i stället för 4, och bladet letas på alla djup
+        s = kod(h)
+        for a, b in (("QueryEntitiesBySphere(p, 12, Samla)", f"QueryEntitiesBySphere(p, {STEG * 3}, Samla)"), ("- p[0]) / 4)", f"- p[0]) / {STEG})"), ('p + "8 0 0"', f'p + "{STEG * 2} 0 0"'),
+                     ("\t\t\talla.Insert(e);\n\t\t\tIEntity c = e.GetChildren();", "\t\t\tif (!SCR_DestructibleBuildingEntity.Cast(e))\n\t\t\t\tcontinue;\n\t\t\tAllaBarn(e, alla);\n\t\t\tIEntity c;"),
+                     ("\tstatic void MpHitta()\n", "\tstatic void AllaBarn(IEntity e, array<IEntity> ut)\n\t{\n\t\tIEntity c = e.GetChildren();\n\t\twhile (c)\n\t\t{\n\t\t\tif (!ut.Contains(c))\n\t\t\t\tut.Insert(c);\n\t\t\tAllaBarn(c, ut);\n\t\t\tc = c.GetSibling();\n\t\t}\n\t}\n\n\tstatic void MpHitta()\n"),
+                     ("while (c && djup < 4)", "while (c && djup < 0)")):
+            assert s.count(a) == 1, a
+            s = s.replace(a, b)
+        return s
+    C.testkod = glest
+    if "--torrmp" in sys.argv:
+        (B.TMP / "mp_torr.c").write_text(glest(C.HUSREF), encoding="utf-8"); (B.TMP / "mp_torr.et").write_text(hus + lager, encoding="utf-8"); return
+    C.mp()
+
+
 G = [B.PY, HERE / "gen.py"]
-B.STEG |= {"mat": lambda: B.must(G), "prefab": lambda: B.must(G + ["--prefab"]), "varld": varld, "cell": cell}
+B.STEG |= {"mat": lambda: B.must(G), "prefab": lambda: B.must(G + ["--prefab"]), "varld": varld, "cell": cell, "mp": lambda: cell(True)}
 if __name__ == "__main__":
     if sys.argv[1] == "torr":
         B.MOD = B.TMP / "mod"; varld(); raise SystemExit
+    if "--torrmp" in sys.argv:
+        cell(True); raise SystemExit
     steg = sys.argv[1].split(","); assert all(s in B.STEG for s in steg), steg
     while not B.min_tur():
         time.sleep(3)
