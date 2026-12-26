@@ -214,11 +214,11 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    ID "B284FFA4BC108E7A"
    coords 3.6 0.16 2
   }
-  GenericEntity : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+  GenericEntity : "{4E13833A988AECD0}Prefabs/Structures/Services/Nordic/Doors/SO_DoorSet_Cell.et" {
    ID "3A5141E75E96F2C9"
    coords 6.4 0.16 2
   }
-  GenericEntity : "{78AAA6575E980AE4}Prefabs/Structures/BuildingParts/Doors/DoorSet_PrisonCell_L_EXT_B.et" {
+  GenericEntity : "{4E13833A988AECD0}Prefabs/Structures/Services/Nordic/Doors/SO_DoorSet_Cell.et" {
    ID "A0E0E523968D3583"
    coords 9.3 0.16 2
   }

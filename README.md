@@ -31,7 +31,7 @@ Repot fylls på löpande.
 | Bensinstation Mackapär | `SO_Bensinstation_*`, `SO_Bensinpump_01` | egen modell |
 | Livsmedelsbutik CIPCA och korvkiosk | `SO_Lanthandel_01`, `SO_Korvkiosk_01` | egna modeller |
 | Systembolaget och Alko | `SO_Systembolaget_01`, `SO_Alko_01`, med egna hyllor, kassor och skyltar | egna modeller |
-| Polishus i Sverige, Norge, Danmark och Finland | `SO_Polishus_SE`, `_NO`, `_DK`, `_FI`, med reception, arrest och egen inredning | egna modeller |
+| Polishus i Sverige, Norge, Danmark och Finland | `SO_Polishus_SE`, `_NO`, `_DK`, `_FI`, med reception, arrest med låsbara celler (låset går att dyrka upp inifrån) och egen inredning | egna modeller |
 | Järnvägsstation Älgsjö | `Station/`, med perrong, spår och reklamaffischer | egen modell |
 | Vattentorn, betong och tegel | `SO_Vattentorn_*` | egna modeller |
 | Maskinhall och fabrik | `SO_Maskinhall_*`, `SO_Fabrik` | vanilla-hallar, nya färger, skyltar och egna påbyggnader |

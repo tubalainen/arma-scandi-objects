@@ -502,4 +502,16 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Varumärken: ägaren har tillstånd för Systembolaget, Alko och polisens märken (2026-12-25). Publicerat i 1.0.4. Svenska polisens vapen är CC BY-SA 2.5 och ska anges: "Koyos, efter Lokal_Profils Polisen vapen.svg" (Wikimedia Commons), beskuret och nedskalat. Uppgiften ska med i Workshop-texten om husen publiceras.
 - Affischbilderna `.tmp\sexhus\ai\` är gjorda med PixelDojo (12 krediter).
 - Andra turen 2026-12-25 11:35 med mer inredning: alla sex godkända igen. Game Master-fliken "Scandi objects": 276 objekt, provet 93 av 93. Miniatyrer som skyms av gräs tas om med `GM_BARA=<namn,...>`, eller med ett prefabnamn per rad i `.tmp\gmmeny\ta_om.txt`.
-- Utställningsvärlden rymmer inte de sex husen (gatan tar slut vid 655 m). `utstallning.py` hoppar över dem och deras affischer. De står i `SO_Test_Sexhus`.
+- De sex husen, deras 67 inredningsobjekt och 18 affischer står sedan 2026-12-26 även i `SO_Test_Utstallning`, på banans västra del (s -190 till -25), lagda av `nyheter()` i `utstallning.py`. Gatans kvarter i övrigt är oförändrade.
+
+## Lås på cellerna i polishusen (2026-12-26)
+
+- Spelet har inget lås på husdörrar och ingen dyrkning. `SCR_BaseLockComponent` gäller bara fordonssäten. Låset är därför vårt: `Scripts/Game/SkandinaviskaObjekt/SO_CellLock.c`, på dörrbladet i `Doors/SO_DoorSet_Cell.et` (ärver spelets `DoorSet_PrisonCell_L_EXT_B`). Alla åtta celler i `SO_Polishus_SE|NO|DK|FI` använder den. Inga av spelets prefabs skrivs över, men `SCR_DoorUserAction` är moddad (`modded class`) och svarar som vanligt för dörrar utan låset.
+- Så fungerar det: "Lock cell" och "Unlock cell" från korridoren (1 s, dörren måste vara stängd). "Pick the lock" inifrån (håll in 20 s, inget verktyg krävs). Cellerna är olåsta från början. `m_bStartLocked` på komponenten låser dem från start, för den som bygger en karta.
+- Cellen är dörrkarmens +Z. En dörr åt andra hållet får `m_bCellOnMinusZ`. `tools/celler/las.py`, `blad(gid, minus_z, indrag)`, skriver bladet och används av både `sexhus/gen.py` och `polis_reskin/gen.py`.
+- Bladets `RplComponent` har `RuntimeOnly 0` (spelets dörrblad har 1), annars synkas inte låset i hus som ligger i kartan.
+- Kör: `python tools\celler\run_celler.py install,check,celltest,speltest,mp` (könamn nordic-celler). `celltest` provar varje cell i spelläget, `mp` startar två spel på datorn (server och klient) med en liten provmodd. Provskriptet ligger aldrig i modden.
+- Resultat: celltest 125 av 125. Speltest godkänt för alla fyra husen. Flerspelarprov 10:50 med server och klient: låset syns rätt på klienten både för dörrar i kartan och för ett hus som sätts ut under spelet, även för den som ansluter efter låsningen. Klienten höll in "Pick the lock" i 20 s och låset gick upp på båda sidor (provat på en dörr i kartan).
+- Begränsningar: AI kan inte öppna en låst cell och låser inte in någon. Dörren öppnas inåt, så den som dyrkat upp får ta ett steg bakåt, som i spelets egna celler.
+- Fälla: `sexhus/gen.py --prefab` skriver butikernas och polisens skyltmaterial odämpade. Kör `tools/ljus/dampa.py` efteråt (`run_celler.py install` gör det).
+- Fälla: en dörrsats som barn i en prefab måste ha `coords`, även `0 0 0`. Annars ärvs gamla koordinater ur spelets prefab, och dörren hamnar flera hundra meter bort utan fel i loggen.

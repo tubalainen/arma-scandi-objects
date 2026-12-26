@@ -14,7 +14,7 @@ INFO = json.loads((HERE / "modell.json").read_text(encoding="utf-8")); MATT = js
 BND = {n: v["b"] for n, v in MATT.items()} | INFO["props"] | {"aff": [-.297, -.421, 0, .297, .421, .002]}
 for _n, _g in (("RodGra", "628F12C872C483B6"), ("BlaVit", "01A1D3F2E32FD0C0")):                 # våra trasmattor, mått ur tools/gm/matt.txt
     MATT["SO_Matta_" + _n] = dict(ref=f"{{{_g}}}Prefabs/Props/Decorations/Rekvisita/SO_Matta_{_n}.et"); BND["SO_Matta_" + _n] = [-1.536, 0, -1.11, 1.656, .033, 1.101]
-SLOT = "nordic-sexhus"
+SLOT = os.environ.get("SO_SLOT", "nordic-sexhus")
 
 
 def rot(x, z, yaw):
@@ -269,7 +269,10 @@ WIN = {"130x142": ("{5264A6B356447D10}" + WP + "Windows/Win_WoodenHouse_E/Win_wo
        "90x72": ("{47133483B8582332}" + WP + "Windows/Win_village_e_a_90x72_1_B.et", .36)}
 WIN["cell"] = WIN["90x72"]
 DORR = {"entre": "{C97D2037C275C757}" + WP + "Doors/DoorSet_ShopModern_E_EXT_A.et", "ytter": "{96FE174FB59A3532}" + WP + "Doors/DoorSet_Village_E_01_R_EXT_ST_B_brown.et", "glas_L": "{6737D0D3B83CFBAD}" + WP + "Doors/DoorSet_Office_E_Balcony_L_SPE.et",
-        "glas_R": "{F38930DC06BC7778}" + WP + "Doors/DoorSet_Office_E_Balcony_R_SPE.et", "cell": "{78AAA6575E980AE4}" + WP + "Doors/DoorSet_PrisonCell_L_EXT_B.et"}
+        "glas_R": "{F38930DC06BC7778}" + WP + "Doors/DoorSet_Office_E_Balcony_R_SPE.et"}
+sys.path.insert(0, str(ROOT / "tools/celler"))
+import las  # noqa: E402
+DORR["cell"] = write(f"{PD}/Doors/SO_DoorSet_Cell.et", f'GenericEntity : "{las.DORR}" {{\n {{\n{las.blad(gid)} }}\n}}\n', EP)          # celldörren med lås
 INRE = "{1623DE74CC2B83E5}" + WP + "Doors/DoorSet_Village_E_01_R_INT_ST_B.et"
 LOS, HREF, test, shots = {}, {}, ["# skrivs av tools\\sexhus\\gen.py. Husens egna koordinater, golv 0.16, kulans mitt 1.36."], []
 for namn, (h, O, ops) in HUSEN.items():
@@ -335,7 +338,7 @@ for namn, (h, O, ops) in HUSEN.items():
     if h["typ"] == "butik":
         test += [f"W gang_viner {f3((-7.75 * s, 1.36, -4.6))} {f3((-7.75 * s, 1.36, 1.5))}", f"W gang_bak {f3((-7.2 * s, 1.36, 1.5))} {f3((2 * s, 1.36, 1.5))}", f"W kassagang {f3((1.8 * s, 1.36, -1.7))} {f3((1.8 * s, 1.36, -5.4))}",
                  f"X kassadisk {f3((3.2 * s, .8, -1.5))} {f3((3.2 * s, .8, -5.8))}", f"X skyltfonster {f3((-3 * s, 1.6, -9))} {f3((-3 * s, 1.6, -5.0))}"]
-        C = [("ute_fram", (-13, 2.6, -19), (.55, .0, .8)), ("ute_entre", (11, 2.2, -15), (-.42, .03, .9)), ("in_butik", (7.6, 2.4, -5.0), (-.9, -.16, .42)), ("in_hyllor", (-1.2, 1.9, 1.7), (-.95, -.1, -.45)), ("in_lager", (-6.3, 1.9, 3.1), (.85, -.08, .5)), ("in_personal", (4.8, 1.9, 3.6), (-.85, -.12, .45))]
+        C = [("ute_fram", (-13, 2.6, -19), (.55, .0, .8)), ("ute_entre", (11, 2.2, -15), (-.42, .03, .9)), ("in_butik", (7.6, 2.4, -5.0), (-.9, -.16, .42)), ("in_hyllor", (-1.2, 1.9, 1.7), (-.95, -.1, -.45)), ("in_lager", (.6, 1.9, 4.7), (-1, -.08, -.1)), ("in_personal", (4.8, 1.9, 3.6), (-.85, -.12, .45))]
     else:
         test += [f"W korridor {f3((-9.8, 1.36, 1))} {f3((9.6, 1.36, 1))}", f"X receptionsdisk {f3((0, .8, -4.6))} {f3((0, .8, -1.8))}", f"X cellfonster {f3((6.4 * s, 2.1, 4.8))} {f3((6.4 * s, 2.1, 8.0))}"]
         C = [("ute_fram", (-13, 3, -21), (.55, -.02, .8)), ("ute_entre", (7.5, 2.2, -16), (-.6, .02, .85)), ("in_reception", (-3.4, 1.85, -5.8), (.55, -.08, .8)), ("in_kontor", (-4.8, 1.95, -.5), (-.75, -.16, -.7)), ("in_utrustning", (8.2, 1.9, -.5), (.35, -.1, -1)), ("in_arrest", (10.2, 1.9, 2.4), (-.35, -.18, 1))]
