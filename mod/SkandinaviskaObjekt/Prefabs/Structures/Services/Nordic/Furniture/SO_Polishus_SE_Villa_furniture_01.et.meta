@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9EB7421A5247D1FA}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -134,6 +134,19 @@ def tid(kor):
     return 100 + sum(8 + 5 * sum(r[0] == "C" for r in h["rader"]) + 8 * h["riv"] for h in kor) + 50 * any(h["riv"] for h in kor)
 
 
+@lru_cache(None)
+def ruinens(prefab):
+    """{(prefab, x, y, z)} för delarna som ruinprefaben själv placerar ut (spelets egna ruiner har trappsteg kvar): de är inga rester."""
+    sys.path.insert(0, str(ROOT / "tools/butik"))
+    import hier
+    f = next(iter((MOD / "Prefabs").rglob(prefab)), None)
+    m = re.search(r'm_sRuinsPrefab "\{\w+\}([^"]+)"', f.read_text(encoding="utf-8-sig")) if f else None
+    ut = set()
+    for g in re.finditer(r'^  (?:\$grp )?\w+ : "\{\w+\}([^"]+)" \{\n(.*?)^  \}', hier.chain(m[1]).replace("\r", "") if m else "", re.S | re.M):
+        ut |= {(g[1], *(round(float(x), 1) for x in c)) for c in re.findall(r"coords (\S+) (\S+) (\S+)", g[2])}
+    return ut
+
+
 def bedom(h, rader):
     """(fel, uppgifter) ur husets loggrader."""
     fel, info, kvar = [], [], Counter()
@@ -184,7 +197,7 @@ def bedom(h, rader):
             for v in (r.split(None, 4) for r in rader if r.startswith("kvar ")):
                 if "Prefabs/Animals/" in v[4]:              # ett bi som flög förbi, inte en rest
                     continue
-                if "_Ruin" in v[4] or "/Dst/" in v[4] or "ebris" in v[4]:
+                if "_Ruin" in v[4] or "/Dst/" in v[4] or "ebris" in v[4] or (v[4].split("}")[-1], *(round(float(x), 1) for x in v[1:4])) in ruinens(h["prefab"]):
                     ruin += 1
                 else:
                     kvar[(Path(v[4]).stem, "under marken" if float(v[2]) < -.5 else "synligt")] += 1

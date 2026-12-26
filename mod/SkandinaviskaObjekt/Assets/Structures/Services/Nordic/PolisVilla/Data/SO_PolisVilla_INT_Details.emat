@@ -1,0 +1,5 @@
+MatPBRMulti : "{9014C0A698989178}Assets/Structures/Houses/Villa/Villa_E_2I01/Data/Villa_E_2I01_Int_Details_Police.emat" {
+ Color_2 .33 .4 .48 1
+ Color_3 .88 .97 1 1
+ DirtOpacity .25
+}

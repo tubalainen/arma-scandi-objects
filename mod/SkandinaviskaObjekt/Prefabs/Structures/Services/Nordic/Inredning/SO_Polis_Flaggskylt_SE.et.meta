@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{40BFDCB2AD179BDC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flaggskylt_SE.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

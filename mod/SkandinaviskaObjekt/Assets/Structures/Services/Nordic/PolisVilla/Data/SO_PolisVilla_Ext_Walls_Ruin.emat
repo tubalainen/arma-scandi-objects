@@ -1,0 +1,6 @@
+MatPBRMulti : "{900F5301EBC5CD42}Assets/Structures/Houses/Villa/Villa_E_2I01/Dst/Data/Villa_E_2I01_Ext_Walls_Ruin.emat" {
+ Color_1 .71 .54 .285 1
+ Color_3 .787 .6 .315 1
+ Color_4 .787 .6 .315 1
+ MudColor .6 .47 .28 1
+}

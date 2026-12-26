@@ -1,0 +1,17 @@
+# Omklädd polisstation (tools\polis_reskin). Husets egna koordinater, golv 0.0, övervåning 3.8, framsidan mot +z.
+H SO_Polishus_SE_Villa.et
+D 8
+W entre -0.5 1.2 5.0 -0.5 1.2 2.6
+W bakdorr -0.6 1.2 -2.8 -0.6 1.2 -4.9
+W celldorr -1.0 1.2 -1.85 -3.1 1.2 -1.85
+W kontor 0.0 1.2 0.45 2.0 1.2 0.45
+W kok 2.85 1.2 2.4 2.85 1.2 4.3
+X cellfonster -5.6 2.5 -3.0 -5.6 2.5 -4.8
+X cellvagg -3.5 1.7 -1.6 -3.5 1.7 0.4
+C ute_fram -9 3.5 21 0.42 0.02 -0.9
+C ute_entre 3.6 2.2 14 -0.42 0.08 -0.9
+C in_hall -1.6 1.8 3.0 0.35 -0.1 -0.93
+C in_celldorr 0.4 1.7 -0.3 -0.85 -0.1 -0.52
+C in_cell -2.5 1.75 -3.2 -0.86 -0.16 0.5
+C in_kontor 1.6 1.85 2.9 0.42 -0.14 -0.9
+B

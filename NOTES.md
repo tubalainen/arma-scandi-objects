@@ -515,3 +515,12 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Begränsningar: AI kan inte öppna en låst cell och låser inte in någon. Dörren öppnas inåt, så den som dyrkat upp får ta ett steg bakåt, som i spelets egna celler.
 - Fälla: `sexhus/gen.py --prefab` skriver butikernas och polisens skyltmaterial odämpade. Kör `tools/ljus/dampa.py` efteråt (`run_celler.py install` gör det).
 - Fälla: en dörrsats som barn i en prefab måste ha `coords`, även `0 0 0`. Annars ärvs gamla koordinater ur spelets prefab, och dörren hamnar flera hundra meter bort utan fel i loggen.
+
+## Spelets polisstation omklädd till svensk (2026-12-26)
+
+- `SO_Polishus_SE_Villa` ärver spelets enda polisstation, `Villa_E_2I01_Police_Base`. Planlösning, cell, galler och cellmöbler är spelets. Nytt: tio material (`Assets/Structures/Services/Nordic/PolisVilla/Data`), egen möbelprefab (16 möbler bort, 14 nya), väggskylt, flaggskylt, skyltstolpe, flagga och egen ruin i samma puts.
+- Verktyg: `tools\polis_reskin\` (`gen.py --torr` kontrollerar på en sekund utan Workbench, `run.py` kör turen, könamn nordic-polisreskin). Testvärld `SO_Test_PolisVilla`: spelets hus och vårt sida vid sida.
+- Celldörren har vårt lås. Här ligger cellen på karmens -Z (`minus_z=True`), tvärtom mot de egna polishusen. Celltestet utgår från att cellen är +Z och gick därför igenom även när låset satt åt fel håll. Det syntes bara på husets koordinater i loggen och på bilden. `run.py cell` vänder provet och kollar sidan mot husets x-axel.
+- Speltest 11:03: 8 av 8 dörrar, 7 av 7 gångvägar, bara ruinen kvar efter rivning. Celltest 24 av 24. Låset är inte provat med server och klient i just det här huset, bara i `SO_CellMp` med samma dörrblad.
+- Spelets ruin `Villa_E_2I01_Ruin` har själv kvar trappsteg (`Entry_Direct_01`, `Entry_Block_Platform_01_3x12`). `speltest.py` räknar därför delar som ruinprefaben själv placerar ut som ruin.
+- `dampa.py` hoppar över `PolisVilla`: materialen ärver spelets och har redan spelets ljushet.

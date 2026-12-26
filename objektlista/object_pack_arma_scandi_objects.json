@@ -802,6 +802,23 @@
    "tree_mins": null,
    "tree_maxs": null
   },
+  "Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et": {
+   "guid": "BC9270CA034B6EDE",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -8.123,
+    -4.9,
+    -4.961
+   ],
+   "maxs": [
+    7.146,
+    14.682,
+    7.755
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
   "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et": {
    "guid": "DF53ECD63C6C54A6",
    "class": "SCR_DestructibleBuildingEntity",

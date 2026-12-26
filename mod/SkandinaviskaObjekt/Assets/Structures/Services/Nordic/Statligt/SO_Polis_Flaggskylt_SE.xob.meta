@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{1D51434340E44655}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flaggskylt_SE.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EF32BF9E21D18320}" {
+     SourceMaterial "SO_Hus6_Stal"
+     AssignedMaterial "{317630FA2535DFD0}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Stal.emat"
+    }
+    MaterialAssignClass "{508E5BF53C2C3F23}" {
+     SourceMaterial "SO_Hus6_PolisBla"
+     AssignedMaterial "{5C52EB59FFB017A6}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_PolisBla.emat"
+    }
+    MaterialAssignClass "{09A277965FB995EC}" {
+     SourceMaterial "SO_Skylt_PolisSE"
+     AssignedMaterial "{45408567BA4003A3}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_PolisSE.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Polis_Flaggskylt_SE {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Polis_Flaggskylt_SE {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -78,6 +78,7 @@ NAMN = {
  "SO_Grep_01": "Grep (pitchfork)", "SO_Hotjuga_01": "Högaffel (hay fork)",
  "SO_Skyffel_01": "Skyffel (shovel)", "SO_Spade_01": "Spade",
  "SO_Systembolaget_01": "Systembolaget (Swedish liquor store)", "SO_Alko_01": "Alko (Finnish liquor store)",
+ "SO_Polishus_SE_Villa": "Polisstation med arrest, Sverige (police station with cell, Sweden)",
  "SO_Polishus_SE": "Polishus, Sverige (police station, Sweden)", "SO_Polishus_NO": "Politistasjon, Norge (police station, Norway)",
  "SO_Polishus_DK": "Politistation, Danmark (police station, Denmark)", "SO_Polishus_FI": "Poliisiasema, Finland (police station, Finland)",
 }
@@ -152,7 +153,8 @@ DELAR = {
    "Skyltstolpe": "skyltstolpe (sign post)", "Flagga": "flagga (flag)", "Radiobord": "radiobord (radio desk)", "Whiteboard": "whiteboard"}.items()},
   "SO_Polis_Brits": "Polis, cellbrits (cell bunk)", "SO_Polis_Celltoalett": "Polis, celltoalett (cell toilet)", "SO_Polis_Vapenskap": "Polis, vapenskåp (gun locker)",
   "SO_Polis_Klappskap": "Polis, klädskåp (lockers)", "SO_Polis_Vantbank": "Polis, väntbänk (waiting bench)", "SO_Polis_Kon": "Polis, trafikkon (traffic cone)",
-  "SO_Polis_Forhorsbord": "Polis, förhörsbord (interview table)"}),
+  "SO_Polis_Forhorsbord": "Polis, förhörsbord (interview table)",
+  "SO_Polis_Vaggskylt_SE": "Polis Sverige, väggskylt (wall sign)", "SO_Polis_Flaggskylt_SE": "Polis Sverige, flaggskylt (projecting sign)"}),
  "Props/Decorations/Kyrka": (103, "vagg", {
   "SO_Kyrkkonst_Altartavla": "Altartavla (altarpiece)", "SO_Kyrkkonst_Psalmtavla": "Psalmtavla (hymn board)",
   "SO_Kyrkkonst_Bonad_Barnen": "Kyrkbonad, barnen (church tapestry)", "SO_Kyrkkonst_Bonad_Frid": "Kyrkbonad, frid (church tapestry)",
@@ -230,7 +232,7 @@ def lista(mod=MOD):
     for d, (tema, typ, namn) in DELAR.items():
         for p in sorted((mod / "Prefabs" / d).glob("SO_*.et")):
             if p.stem in namn:
-                add(p, namn[p.stem], tema, 180, typ)
+                add(p, namn[p.stem], tema, 180, "vagg" if p.stem.startswith(("SO_Polis_Vaggskylt", "SO_Polis_Flaggskylt")) else typ)     # väggskyltar fotas på 1,5 m höjd, inte i gräset
             elif p.stem not in kanda and p.stem not in NAMN and p.stem not in INTE:
                 saknas.append(f"{p.stem}: namn saknas i DELAR, tas inte med")
     for d in ("Rekvisita", "Tavlor"):

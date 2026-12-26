@@ -147,7 +147,7 @@ def skriv(namn, v, slut):
 def rakna(rel, t, faktorer=None):
     """Ny text ur ursprungstexten, eller None om filen ska lämnas."""
     namn = Path(rel).stem
-    if "MatPBRDecal" in t.split("{")[0]:
+    if "MatPBRDecal" in t.split("{")[0] or "/Nordic/PolisVilla/" in rel:   # omklädda polisstationen: spelets lager med samma ljushet och spelets smuts kvar
         return None
     if LJUSSKYLT.match(namn):                              # lyser på natten, men ska inte vara vitare än spelets skyltar på dagen
         return re.sub(r"\{(\r?\n)", lambda m: "{" + m[1] + " Color 0.35 0.35 0.35 1" + m[1], t, count=1) if not RAD.search(t) else None

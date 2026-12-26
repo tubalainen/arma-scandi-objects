@@ -80,6 +80,7 @@ KATALOG = {
        for n, t in {"SO_Systembolaget_01": "Systembolaget, butik (Sverige)", "SO_Alko_01": "Alko, butik (Finland)"}.items()},
     **{f"SO_Polishus_{l}": dict(namn=f"Polishus, {t}", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=180, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
        for l, t in {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland"}.items()},
+    "SO_Polishus_SE_Villa": dict(namn="Polisstation med arrest, Sverige", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=0, golv=0.0, golv_kalla=V, trappa=True, status="speltestad", bevis="Spelets polisstation (Villa_E_2I01_Police) med svenska material, skyltar och möbler. Speltestad 2026-12-26: 8 dörrar, 7 gångvägar, rivning och cellåset."),
     "SO_Bensinstation_Butik": dict(namn="Bensinstation MACKAPÄR, butik", kat="Building_Commercial", osm=["amenity=fuel (byggnaden)"], lm=[], front=180, golv=None, trappa=None, **NY),
     "SO_Bensinstation_Skarmtak": dict(namn="Bensinstation, skärmtak", kat="objekt", osm=["amenity=fuel + building=roof"], lm=[], front=180, golv=0.0, golv_kalla="inget golv", golv_fast=True, trappa=None, **NY),
     "SO_Bensinstation_Prisskylt": dict(OBJ, namn="Bensinstation, prisskylt", osm=["amenity=fuel (vid vägen)"], front=None, ingen_front=True, anm="Skylten är bred längs x, så kortsidan ska stå mot vägen för att den ska läsas i färdriktningen."),

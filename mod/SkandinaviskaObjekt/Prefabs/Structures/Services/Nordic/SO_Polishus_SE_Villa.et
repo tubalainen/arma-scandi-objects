@@ -1,0 +1,123 @@
+SCR_DestructibleBuildingEntity : "{29CABA57BEA2A188}Prefabs/Structures/Houses/Villa/Villa_E_2I01/Villa_E_2I01_Police_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  BaseSlotComponent "{525488655F35AB59}" {
+   EntityPrefab "{40BFDCB2AD179BDC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flaggskylt_SE.et"
+  }
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{511069976E36E6B6}" {
+     SourceMaterial "Villa_E_2I01_Int"
+     AssignedMaterial "{799C55249A84457F}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_INT.emat"
+    }
+    MaterialAssignClass "{511069976E36E6A5}" {
+     SourceMaterial "Villa_E_2I01_Int_Details"
+     AssignedMaterial "{89EF9C97F84C9427}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_INT_Details.emat"
+    }
+    MaterialAssignClass "{E6DA62F4F5EFCE11}" {
+     SourceMaterial "Villa_E_2I01_Ext_Walls"
+     AssignedMaterial "{963FDDA180230D7B}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext_Walls.emat"
+    }
+    MaterialAssignClass "{AB1012D3DCD11B02}" {
+     SourceMaterial "Villa_E_2I01_Ext"
+     AssignedMaterial "{5EA08E72DC874EEE}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext.emat"
+    }
+    MaterialAssignClass "{D6C6242159D6F381}" {
+     SourceMaterial "Villa_E_2I01_Ext_Details"
+     AssignedMaterial "{53A098DC271CEEDD}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext_Details.emat"
+    }
+    MaterialAssignClass "{1B578D8D73874351}" {
+     SourceMaterial "Villa_E_2I01_Ext_mlod"
+     AssignedMaterial "{C2886EE56A06CE2B}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext_mlod.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5DA867F4FAB3ABC4}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{BD6A088409582CCC}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Villa_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "55747253E98008E1"
+   {
+    GenericEntity {
+     ID "568ABA4FA880CC91"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange -95
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{9EB7421A5247D1FA}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et" {
+   ID "E453A1BD762DE497"
+   coords 0 0 0
+  }
+  GenericEntity : "{BF93563544731CCE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vaggskylt_SE.et" {
+   ID "73B8A4C3F2356E35"
+   components {
+    Hierarchy "{7588400F001E870C}" {
+    }
+   }
+   coords -1 3.95 6.895
+  }
+  GenericEntity : "{F2654B92B74E6AE2}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et" {
+   ID "E91422DB34678E0F"
+   components {
+    Hierarchy "{F96E14B6AB7E4434}" {
+    }
+   }
+   coords 3 0 8.6
+  }
+  GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et" {
+   ID "98B7C667DB5C8ACC"
+   components {
+    Hierarchy "{C81119336CFD9208}" {
+    }
+   }
+   coords -5.4 0 5.7
+   angles 0 180 0
+  }
+  GenericEntity {
+   ID "5572C8BE5DA39A3D"
+   {
+    GenericEntity : "{B597177F09247CE9}Prefabs/Structures/BuildingParts/Doors/Door_PrisonCell_E_A_Left_INT_ST_B.et" {
+     ID "568ABA5656ABBD13"
+     components {
+      SO_CellLockComponent "{7EC65E9D3393FA31}" {
+       m_bCellOnMinusZ 1
+      }
+      ActionsManagerComponent "{F32B667C3C823800}" {
+       additionalActions {
+        SO_CellLockAction "{E568F7D6CBD50E77}" {
+         ParentContextList {
+          "SCR_DoorUserAction"
+         }
+         Duration 1
+        }
+        SO_CellPickLockAction "{C4F67A75373B0A5F}" {
+         ParentContextList {
+          "SCR_DoorUserAction"
+         }
+         Duration 20
+        }
+       }
+      }
+      RplComponent "{9532A705752C8DA8}" {
+       RuntimeOnly 0
+      }
+      Hierarchy "{7642683606C70747}" {
+       PivotID "socket_door_int_left_01"
+      }
+     }
+    }
+   }
+  }
+ }
+}

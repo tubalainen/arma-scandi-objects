@@ -1,6 +1,6 @@
 {
  "format": 1,
- "genererad": "2026-12-25",
+ "genererad": "2026-12-26",
  "addon": {
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
@@ -1881,6 +1881,52 @@
    "variantgrupp": null,
    "status": "skript",
    "bevis": "Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Polishus_SE_Villa",
+   "prefab": "Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et",
+   "guid": "BC9270CA034B6EDE",
+   "resurs": "{BC9270CA034B6EDE}Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Villa/Villa_E_2I01/Villa_E_2I01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -8.123,
+    -4.9,
+    -4.961
+   ],
+   "maxs": [
+    7.146,
+    14.682,
+    7.755
+   ],
+   "bredd_x": 15.3,
+   "djup_z": 12.7,
+   "hojd": 14.7,
+   "grund_m": 4.9,
+   "centrum_xz": [
+    -0.49,
+    1.4
+   ],
+   "yta_m2": 194,
+   "svenskt_namn": "Polisstation med arrest, Sverige",
+   "kategori": "Building_Civic",
+   "osm": [
+    "amenity=police"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Polisstation"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": true,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Spelets polisstation (Villa_E_2I01_Police) med svenska material, skyltar och möbler. Speltestad 2026-12-26: 8 dörrar, 7 gångvägar, rivning och cellåset.",
    "saknas": []
   },
   {
@@ -6514,6 +6560,14 @@
    "typ": "byggdel eller butiksinredning, ingår i huset"
   },
   {
+   "namn": "SO_DoorSet_Cell",
+   "prefab": "Prefabs/Structures/Services/Nordic/Doors/SO_DoorSet_Cell.et",
+   "guid": "4E13833A988AECD0",
+   "resurs": "{4E13833A988AECD0}Prefabs/Structures/Services/Nordic/Doors/SO_DoorSet_Cell.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
    "namn": "SO_Alko_01_Ruin",
    "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Alko_01_Ruin.et",
    "guid": "8B9AF4765EC698AD",
@@ -6550,6 +6604,14 @@
    "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Ruin.et",
    "guid": "1BFD204066AF9313",
    "resurs": "{1BFD204066AF9313}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Ruin.et",
+   "publik": true,
+   "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Polishus_SE_Villa_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Villa_Ruin.et",
+   "guid": "BD6A088409582CCC",
+   "resurs": "{BD6A088409582CCC}Prefabs/Structures/Services/Nordic/Dst/SO_Polishus_SE_Villa_Ruin.et",
    "publik": true,
    "typ": "ras, byts in av huset när det förstörs"
   },
@@ -6598,6 +6660,14 @@
    "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_furniture_01.et",
    "guid": "74636C4898F1F3AA",
    "resurs": "{74636C4898F1F3AA}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_furniture_01.et",
+   "publik": true,
+   "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Polishus_SE_Villa_furniture_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et",
+   "guid": "9EB7421A5247D1FA",
+   "resurs": "{9EB7421A5247D1FA}Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et",
    "publik": true,
    "typ": "möblering, ingår i huset"
   },
@@ -6978,6 +7048,14 @@
    "typ": "byggdel eller butiksinredning, ingår i huset"
   },
   {
+   "namn": "SO_Polis_Flaggskylt_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flaggskylt_SE.et",
+   "guid": "40BFDCB2AD179BDC",
+   "resurs": "{40BFDCB2AD179BDC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flaggskylt_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
    "namn": "SO_Polis_Forhorsbord",
    "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Forhorsbord.et",
    "guid": "829ACAF1F0E58614",
@@ -7094,6 +7172,14 @@
    "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et",
    "guid": "F2654B92B74E6AE2",
    "resurs": "{F2654B92B74E6AE2}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Polis_Vaggskylt_SE",
+   "prefab": "Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vaggskylt_SE.et",
+   "guid": "BF93563544731CCE",
+   "resurs": "{BF93563544731CCE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vaggskylt_SE.et",
    "publik": true,
    "typ": "byggdel eller butiksinredning, ingår i huset"
   },

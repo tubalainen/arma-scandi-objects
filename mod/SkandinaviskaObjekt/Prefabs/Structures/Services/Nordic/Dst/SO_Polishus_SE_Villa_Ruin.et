@@ -1,0 +1,33 @@
+StaticModelEntity : "{5AB1675A279FB6F4}Prefabs/Structures/Houses/Villa/Villa_E_2I01/Dst/Villa_E_2I01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{55FD3DFB18712310}" {
+     SourceMaterial "Villa_E_2I01_Ext_Walls"
+     AssignedMaterial "{7EB36344BE86A0B2}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext_Walls_Ruin.emat"
+    }
+    MaterialAssignClass "{3F0B0252D6DEEFE4}" {
+     SourceMaterial "Villa_E_2I01_Ext"
+     AssignedMaterial "{5EA08E72DC874EEE}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext.emat"
+    }
+    MaterialAssignClass "{6BE0B5D7437F692A}" {
+     SourceMaterial "Villa_E_2I01_Ext_Details"
+     AssignedMaterial "{53A098DC271CEEDD}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext_Details.emat"
+    }
+    MaterialAssignClass "{E6A1CFD1DE073AB9}" {
+     SourceMaterial "Villa_E_2I01_Int"
+     AssignedMaterial "{2398D3AC583A502F}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_INT_Ruin.emat"
+    }
+    MaterialAssignClass "{BF07133B38972ECD}" {
+     SourceMaterial "Villa_E_2I01_Int_Details"
+     AssignedMaterial "{8EB6B979FD235B80}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_INT_Details_Ruin.emat"
+    }
+    MaterialAssignClass "{CD1D33D1C36938B6}" {
+     SourceMaterial "Villa_E_2I01_Ruin_MLOD"
+     AssignedMaterial "{15BD4B3521774CB6}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ruin_mlod.emat"
+    }
+   }
+  }
+ }
+}

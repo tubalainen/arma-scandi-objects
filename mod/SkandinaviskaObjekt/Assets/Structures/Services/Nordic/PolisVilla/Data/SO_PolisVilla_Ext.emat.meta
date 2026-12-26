@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5EA08E72DC874EEE}Assets/Structures/Services/Nordic/PolisVilla/Data/SO_PolisVilla_Ext.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -333,3 +333,6 @@ M|{79BA65ACDA58D9AE}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Turvavyo.et|G
 M|{05255E7ADCD6E1F2}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vihje.et|GenericEntity|0|-0.2970 -0.4210 0.0000|0.2970 0.4210 0.0010
 M|{C892D9C49E1020CE}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Viinimessut.et|GenericEntity|0|-0.2970 -0.4210 0.0000|0.2970 0.4210 0.0010
 M|{CFF9A63457809C35}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vinprovning.et|GenericEntity|0|-0.2970 -0.4210 0.0000|0.2970 0.4210 0.0010
+M|{BC9270CA034B6EDE}Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et|SCR_DestructibleBuildingEntity|1|-8.1230 -4.9000 -4.9610|7.1460 14.6820 7.7550
+M|{40BFDCB2AD179BDC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flaggskylt_SE.et|GenericEntity|0|-0.0500 0.0500 0.0000|0.0500 0.6700 0.7400
+M|{BF93563544731CCE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vaggskylt_SE.et|GenericEntity|0|-1.3000 -0.2540 0.0000|1.3000 0.2540 0.1100

@@ -32,6 +32,7 @@ Repot fylls på löpande.
 | Livsmedelsbutik CIPCA och korvkiosk | `SO_Lanthandel_01`, `SO_Korvkiosk_01` | egna modeller |
 | Systembolaget och Alko | `SO_Systembolaget_01`, `SO_Alko_01`, med egna hyllor, kassor och skyltar | egna modeller |
 | Polishus i Sverige, Norge, Danmark och Finland | `SO_Polishus_SE`, `_NO`, `_DK`, `_FI`, med reception, arrest med låsbara celler (låset går att dyrka upp inifrån) och egen inredning | egna modeller |
+| Svensk polisstation i spelets villa | `SO_Polishus_SE_Villa`, spelets polisstation med arrest, omklädd | vanilla-hus, nya färger, skyltar och möbler, vårt lås på celldörren |
 | Järnvägsstation Älgsjö | `Station/`, med perrong, spår och reklamaffischer | egen modell |
 | Vattentorn, betong och tegel | `SO_Vattentorn_*` | egna modeller |
 | Maskinhall och fabrik | `SO_Maskinhall_*`, `SO_Fabrik` | vanilla-hallar, nya färger, skyltar och egna påbyggnader |
@@ -82,6 +83,7 @@ MIT gäller **inte**:
   - `Houses/Nordic/SO_Skola_Tegel*.et` och `Houses/Nordic/Furniture/SO_Skola_Tegel*_furniture.et`
   - `Houses/Nordic/Smahus/Furniture/SO_Garage_*_furniture.et`
   - `Cultural/Nordic/SO_Kyrka_Landsort.et` och `Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et`
+  - `Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et`
 - **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och
   affischen är inte våra att licensiera.
 - **Verkliga varumärken och vapen**: Systembolagets och Alkos märken samt polisens märken i Sverige, Norge, Danmark och Finland.

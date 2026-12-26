@@ -1,0 +1,8 @@
+MatPBRMulti : "{47340F500B6E8B4C}Assets/Structures/Houses/Villa/Villa_E_2I01/Data/Villa_E_2I01_Ext_Details.emat" {
+ BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ Color_1 .5 .49 .45 1
+ Color_2 .75 .42 .33 1
+ Color_3 .235 .09 .062 1
+ MudOpacity .25
+ DirtOpacity .35
+}

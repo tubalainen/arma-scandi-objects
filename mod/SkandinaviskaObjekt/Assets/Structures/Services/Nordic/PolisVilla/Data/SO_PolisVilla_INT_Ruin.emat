@@ -1,0 +1,7 @@
+MatPBRMulti : "{A73B3C7BAC8F4693}Assets/Structures/Houses/Villa/Villa_E_2I01/Dst/Data/Villa_E_2I01_Int_Ruin.emat" {
+ Color_1 .83 .82 .77 1
+ Color_2 .73 .72 .61 1
+ BCR_2 "{DCA6AE7323E0A4C6}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_02_BCR.edds"
+ BCR_3 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ Color_3 .8 .74 .62 1
+}
