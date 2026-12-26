@@ -594,7 +594,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 3 0.15 -2.6
-     m_vAngles 0 90 0
+     m_vAngles 0 270 0
     }
     SCR_BasePreviewEntry "{36FBE5F1A3B72C2D}" {
      m_iParentID 57

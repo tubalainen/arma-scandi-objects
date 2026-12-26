@@ -136,7 +136,7 @@ add("door_ext", "door", "left", 0.0, F0, 1.42, 2.45, 270)
 GATE_X = 8.0
 add("door_ext", "gate", "front", GATE_X, F0, 4.30, 3.98, 180)
 add("door_ext", "gate", "back", GATE_X, F0, 4.30, 3.98, 0)
-add("door_int", "idoor", "x3.0", -2.6, F0, 1.42, 2.45, 90)       # fähus -> loge
+add("door_int", "idoor", "x3.0", -2.6, F0, 1.42, 2.45, 270)      # fähus -> loge: slår in i fähuset, annars framför logens trappa (tools\dorrar)
 add("door_int", "idoor", "x-9.3", -2.8, F0, 1.42, 2.45, 270)     # mjölkrum, slår in i rummet
 add("door_int", "idoor", "x-9.3", 2.8, F0, 1.42, 2.45, 270)      # foderkammare
 ops = lambda w: [o for o in openings if o["wall"] == w]        # noqa: E731

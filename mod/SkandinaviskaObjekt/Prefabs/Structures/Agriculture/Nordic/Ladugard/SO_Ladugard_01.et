@@ -227,7 +227,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
   GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
    ID "7F2CB08F65E11C43"
    coords 3 0.15 -2.6
-   angles 0 90 0
+   angles 0 270 0
   }
   GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
    ID "79EC910B3944E076"

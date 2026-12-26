@@ -1,13 +1,7 @@
-# Samlat speltest 2026-12-22 18:49
+# Samlat speltest 2026-12-26 12:04
 
-## SO_Villa60_TegelRod: godkänt
-Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
-
-## SO_Villa60_PanelBrun: godkänt
-Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
-
-## SO_Villa60_PanelGul: godkänt
-Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
+## SO_Skola_Tegel: godkänt
+Testfil: speltest\skola.txt. 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.
 
 ## Inte körda
 - SO_Bensinstation_Butik: godkänt i en tidigare samlad körning, oförändrat
@@ -18,14 +12,20 @@ Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fri
 - SO_Ladugard_01: godkänt i en tidigare samlad körning, oförändrat
 - SO_Maskinhall_Falu: godkänt i en tidigare samlad körning, oförändrat
 - SO_Fabrik: godkänt i en tidigare samlad körning, oförändrat
-- SO_Moraklocka_Bla: godkänt i en tidigare samlad körning, oförändrat
+- SO_Moraklocka_Bla: står inte i utställningen
+- SO_Polishus_SE_Villa: står inte i utställningen
 - SO_Lamellhus_3van: godkänt i en tidigare samlad körning, oförändrat
 - SO_House_Wooden_E_1I01_Falu: godkänt i en tidigare samlad körning, oförändrat
 - SO_FarmHouse_E_1L01_Falu: godkänt i en tidigare samlad körning, oförändrat
-- SO_Radhus_4: redan godkänt (2026-12-22 09:15 GM-läge: 28 dörrar, 72 gångvägar, rivning (bara ruinen kvar))
+- SO_Radhus_4: godkänt i en tidigare samlad körning, oförändrat
+- SO_Systembolaget_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Alko_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Polishus_SE: godkänt i en tidigare samlad körning, oförändrat
+- SO_Polishus_NO: godkänt i en tidigare samlad körning, oförändrat
+- SO_Polishus_DK: godkänt i en tidigare samlad körning, oförändrat
+- SO_Polishus_FI: godkänt i en tidigare samlad körning, oförändrat
 - SO_Sjobod_01: godkänt i en tidigare samlad körning, oförändrat
 - SO_Bathus_01: godkänt i en tidigare samlad körning, oförändrat
-- SO_Skola_Tegel: godkänt i en tidigare samlad körning, oförändrat
 - SO_Garage_Vit: godkänt i en tidigare samlad körning, oförändrat
 - SO_Friggebod_Falu: godkänt i en tidigare samlad körning, oförändrat
 - SO_Forrad_Falu: godkänt i en tidigare samlad körning, oförändrat
@@ -55,3 +55,6 @@ Testfil: speltest\villa.txt. 11 av 11 dörrar går upp. 12 av 12 gångvägar fri
 - SO_Hallplats_01: godkänt i en tidigare samlad körning, oförändrat
 - SO_Vattentorn_Svamp: godkänt i en tidigare samlad körning, oförändrat
 - SO_Vattentorn_Tegel: godkänt i en tidigare samlad körning, oförändrat
+- SO_Villa60_TegelRod: godkänt i en tidigare samlad körning, oförändrat
+- SO_Villa60_PanelBrun: godkänt i en tidigare samlad körning, oförändrat
+- SO_Villa60_PanelGul: godkänt i en tidigare samlad körning, oförändrat

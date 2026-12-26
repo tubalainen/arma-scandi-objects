@@ -526,7 +526,8 @@ if (HERE / "fabrik_plac.json").exists():      # [namn, x, y, z, yaw] ur mätning
             FA_KIDS += child(ref, f"fa:kid{n}:{nm}", (x, y, z), yaw, skala=sk[0] if sk else 1)
 FA_DORR = {"garage": (("57132DCB367C8C2D", "57132DCB367C8C48", "57132DCB367C8C63"), (("5D627BD4F3FA84AB", 90), ("5D627BD4F3FA854B", -90))),
            "metal": (("58C87882355526E6", "58C87882DD2714AF"), (("568AF712D1ABDA6B", 90),)),
-           "village": (("57132DCB367C84E6",), (("5564931ADBF597B6", -90),))}
+           "village": (("57132DCB367C84E6",), (("5564931ADBF597B6", -90),)),
+           "inner": (("57132DCB367C873A",), (("55649319921183B4", -90),))}   # A_03: avsatsen vid trappan, spärrade gången (tools\dorrar)
 if (HERE / "fabrik_dorr.json").exists():      # [typ, nr] för dörrar som slår inåt
     for typ, nr in json.loads((HERE / "fabrik_dorr.json").read_text()):
         ids, blad = FA_DORR[typ]

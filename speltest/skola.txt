@@ -1,8 +1,17 @@
-# Skolan (tegelskola 60-70-tal). Golv 0.9 / 4.3 / 7.8, korridor z -1.27..1.0, entre norr x 11.5
+# Skolan (tegelskola 60-70-tal). Golv 0.9 / 4.3 / 7.8, korridor z -1.27..1.0, entre norr x 11.5. Klassrumsdörrarna (x 18.7) slår ut i korridoren: 1,1 m fritt bredvid det öppna bladet
 H SO_Skola_Tegel.et
-W korridor_plan0 -24 2.1 -0.1 24 2.1 -0.1
-W korridor_plan1 -24 5.5 -0.1 24 5.5 -0.1
-W korridor_plan2 -24 9.0 -0.1 24 9.0 -0.1
+W korridor_plan0 -24 2.1 -0.1 17.2 2.1 -0.1
+W korridor_plan0:svang 17.2 2.1 -0.1 17.8 2.1 0.4
+W korridor_plan0:forbi_dorren 17.8 2.1 0.4 24 2.1 -0.1
+W klassrum_plan0 18.0 2.1 0.3 18.0 2.1 -2.2
+W korridor_plan1 -24 5.5 -0.1 17.2 5.5 -0.1
+W korridor_plan1:svang 17.2 5.5 -0.1 17.8 5.5 0.4
+W korridor_plan1:forbi_dorren 17.8 5.5 0.4 24 5.5 -0.1
+W klassrum_plan1 18.0 5.5 0.3 18.0 5.5 -2.2
+W korridor_plan2 -24 9.0 -0.1 17.2 9.0 -0.1
+W korridor_plan2:svang 17.2 9.0 -0.1 17.8 9.0 0.4
+W korridor_plan2:forbi_dorren 17.8 9.0 0.4 24 9.0 -0.1
+W klassrum_plan2 18.0 9.0 0.3 18.0 9.0 -2.2
 W entre_norr 11.5 2.1 7 11.5 2.1 -0.1
 X ytterwall_soder -4 2.1 -0.1 -4 2.1 -10
 C hjartat -15 5.8 -1.0 0 0 1

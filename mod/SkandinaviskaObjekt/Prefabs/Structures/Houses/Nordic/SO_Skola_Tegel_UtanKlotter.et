@@ -1322,6 +1322,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange 90
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F6A"
@@ -1399,6 +1409,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange 90
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FC7"
@@ -1410,6 +1430,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange 90
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FCB"
@@ -1733,6 +1763,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "59C89781C6ED43DE"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange -90
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4DE9"
@@ -1744,6 +1784,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "59C89781C6ED43DE"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange -90
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4DFB"

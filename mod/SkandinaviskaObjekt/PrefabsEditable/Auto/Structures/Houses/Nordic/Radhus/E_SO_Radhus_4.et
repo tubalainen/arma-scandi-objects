@@ -638,10 +638,10 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{9C0A0AE41138BD55}" {
      m_iParentID 61
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{D03E843E516F32EF}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_door_RIGHT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -1278,10 +1278,10 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{A0C652EE77D545A5}" {
      m_iParentID 125
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{D03E843E516F32EF}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_door_RIGHT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0

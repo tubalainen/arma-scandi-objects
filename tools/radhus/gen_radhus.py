@@ -493,13 +493,16 @@ for n, (t, col) in MATS.items():
 # ------------------------------------------------------------------ innerdörr: vanilla Door_Metal_02 (0.93 m blad) i vit träfärg
 dm = write(f"{DIR}/Data/SO_Radhus_Innerdorr.emat", emat(METAL, "0.9 0.9 0.87 1", "Innerdorr"), gid("res:innerdorr.emat"), "EMATResourceClass")
 DP = "Prefabs/Structures/BuildingParts/Doors/"
-idoor = write(f"{PDIR}/SO_Radhus_Innerdorr.et", f'''GenericEntity : "{ref(DP + "DoorSet_Base.et")}" {{
- ID "{gid("ent:idoor")}"
+
+
+def innerdorr(namn: str, k: str, blad: str, sockel: str, vinkel: str = "") -> str:
+    return write(f"{PDIR}/{namn}.et", f'''GenericEntity : "{ref(DP + "DoorSet_Base.et")}" {{
+ ID "{gid(f"ent:{k}")}"
  components {{
   MeshObject "{{61B367470698533A}}" {{
    Object "{ref("Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob")}"
    Materials {{
-    MaterialAssignClass "{{{gid("ma:idoor1")}}}" {{
+    MaterialAssignClass "{{{gid(f"ma:{k}1")}}}" {{
      SourceMaterial "Door_Metal_B"
      AssignedMaterial "{dm}"
     }}
@@ -507,28 +510,33 @@ idoor = write(f"{PDIR}/SO_Radhus_Innerdorr.et", f'''GenericEntity : "{ref(DP + "
   }}
  }}
  {{
-  GenericEntity : "{ref(DP + "Door_Metal_02_LEFT_INT_COV_B.et")}" {{
-   ID "{gid("ent:idoorleaf")}"
+  GenericEntity : "{ref(DP + blad)}" {{
+   ID "{gid(f"ent:{k}leaf")}"
    components {{
-    DoorComponent "{{221C667A9F7D4B69}}" {{
+    DoorComponent "{{221C667A9F7D4B69}}" {{{vinkel}
      SoundFilename "{{20BF71F689270E57}}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
     }}
     MeshObject "{{309366462BDAFB24}}" {{
      Materials {{
-      MaterialAssignClass "{{{gid("ma:idoor2")}}}" {{
+      MaterialAssignClass "{{{gid(f"ma:{k}2")}}}" {{
        SourceMaterial "Door_Metal_B"
        AssignedMaterial "{dm}"
       }}
      }}
     }}
     Hierarchy "{{7642683606C70747}}" {{
-     PivotID "socket_door_LEFT"
+     PivotID "{sockel}"
     }}
    }}
   }}
  }}
 }}
-''', gid("res:innerdorr.et"), "EntityPrefabResourceClass")
+''', gid("res:innerdorr.et" if k == "idoor" else f"res:{k}.et"), "EntityPrefabResourceClass")
+
+
+idoor = innerdorr("SO_Radhus_Innerdorr", "idoor", "Door_Metal_02_LEFT_INT_COV_B.et", "socket_door_LEFT")
+# gångjärn på andra sidan: stora sovrummet i två av de fyra (speglade) hemmen, där bladet annars stängde av golvet vid sängen (tools\dorrar)
+idoor_h = innerdorr("SO_Radhus_Innerdorr_H", "idoorh", "Door_Metal_02_RIGHT_INT_COV_B.et", "socket_door_RIGHT", "\n     AngleRange -90")
 
 # ------------------------------------------------------------------ fönster och dörrar
 WD = "Prefabs/Structures/BuildingParts/Windows/Win_Office_E_A/"
@@ -547,7 +555,8 @@ for n, o in enumerate(INFO["openings"], 1):
     if k == "door_int":                      # karmen är 11 cm djup (z -0.014..0.100): centrera i väggen
         r = rot(-0.0095, 0.043, yw)
         x, z = x - r[0], z - r[1]
-    kids.append(child("GenericEntity", PART[k], f"part:{n}", (x, y, z), yw))
+    hoger = k == "door_int" and o["at"] == 7.05 and o["unit"] in (1, 3)
+    kids.append(child("GenericEntity", idoor_h if hoger else PART[k], f"part:{n}", (x, y, z), yw))
 nparts = len(kids)
 for i in range(P.N):
     r = write(f"{PDIR}/Furniture/SO_Radhus_4_furniture_{i + 1:02d}.et",

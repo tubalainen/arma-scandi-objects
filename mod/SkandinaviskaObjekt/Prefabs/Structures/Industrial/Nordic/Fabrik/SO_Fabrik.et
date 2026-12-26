@@ -762,6 +762,19 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    }
   }
   GenericEntity {
+   ID "57132DCB367C873A"
+   {
+    GenericEntity {
+     ID "55649319921183B4"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange 90
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
    ID "57132DCB5CEA6D51"
    {
     GenericEntity {

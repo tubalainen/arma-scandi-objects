@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{012AB4C9E3E7672E}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr_H.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

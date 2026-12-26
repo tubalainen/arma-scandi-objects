@@ -181,7 +181,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords -2.507 3.3 0.91
    angles 0 270 0
   }
-  GenericEntity : "{0B4FEC5FBA0D3B3E}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr.et" {
+  GenericEntity : "{012AB4C9E3E7672E}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr_H.et" {
    ID "6B23EC4859C8ED89"
    coords -2.507 3.3 2.71
    angles 0 270 0
@@ -351,7 +351,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords 10.693 3.3 0.91
    angles 0 270 0
   }
-  GenericEntity : "{0B4FEC5FBA0D3B3E}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr.et" {
+  GenericEntity : "{012AB4C9E3E7672E}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr_H.et" {
    ID "EAC35541BC7BD25B"
    coords 10.693 3.3 2.71
    angles 0 270 0

@@ -1,6 +1,5 @@
-# Husets filer är oförändrade sedan provet. Ta bort GODKAND-raden när prefabbarna skrivs om (t.ex. nya bordstavlor).
+# Dörrarna vända 2026-12-26 (tools\dorrar): provas om i det samlade speltestet.
 H SO_Radhus_4.et
-GODKAND 2026-12-22 09:15 GM-läge: 28 dörrar, 72 gångvägar, rivning (bara ruinen kvar)
 D 28
 W hus1:porch-hall -11.900 1.320 -6.850 -11.900 1.320 -4.350
 W hus1:hall-korridor -11.850 1.320 -4.050 -11.330 1.320 -3.250

@@ -273,6 +273,7 @@ DORR = {"entre": "{C97D2037C275C757}" + WP + "Doors/DoorSet_ShopModern_E_EXT_A.e
 sys.path.insert(0, str(ROOT / "tools/celler"))
 import las  # noqa: E402
 DORR["cell"] = write(f"{PD}/Doors/SO_DoorSet_Cell.et", f'GenericEntity : "{las.DORR}" {{\n {{\n{las.blad(gid)} }}\n}}\n', EP)          # celldörren med lås
+INRE_V = "{178CEDDE3B7B90F5}" + WP + "Doors/DoorSet_Village_E_01_L_INT_ST_B.et"      # gångjärn på andra sidan: i speglade hus stod dörren annars mot möblerna (tools\\dorrar)
 INRE = "{1623DE74CC2B83E5}" + WP + "Doors/DoorSet_Village_E_01_R_INT_ST_B.et"
 LOS, HREF, test, shots = {}, {}, ["# skrivs av tools\\sexhus\\gen.py. Husens egna koordinater, golv 0.16, kulans mitt 1.36."], []
 for namn, (h, O, ops) in HUSEN.items():
@@ -291,7 +292,7 @@ for namn, (h, O, ops) in HUSEN.items():
         elif o["kind"] == "window":
             r, up = WIN[o["name"]]; kids.append(child("Building", r, key, (p[0], p[1] + up, p[2]), o["yaw"], True))
         else:
-            kids.append(child("GenericEntity", DORR["cell"] if o["name"].startswith("cell_") else DORR.get(o["name"], INRE), key, p, o["yaw"]))
+            kids.append(child("GenericEntity", DORR["cell"] if o["name"].startswith("cell_") else DORR.get(o["name"], INRE_V if s < 0 and h["typ"] == "polis" and o["name"] in ("kontor", "personal") else INRE), key, p, o["yaw"]))
     kids += [child("GenericEntity", fref, k_ + "furnchild", (0, 0, 0), 0), child("GameEnvironmentProbeEntity", "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et", k_ + "probe", (0, F0 + 1.8, -1.9), 0)]
     rref = write(f"{PD}/Dst/{namn}_Ruin.et", f'StaticModelEntity : "{{A7C1BCA45681EB56}}Prefabs/Structures/Core/BuildingRuin_base.et" {{\n ID "{gid(k_ + "ruin")}"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n   Object "{xref(namn + "_Ruin")}"\n  }}\n }}\n}}\n', EP)
     HREF[namn] = write(f"{PD}/{namn}.et", f'''SCR_DestructibleBuildingEntity : "{{A43A100E3C377DB2}}Prefabs/Structures/Core/Building_Base.et" {{

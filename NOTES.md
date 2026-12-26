@@ -524,3 +524,21 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Speltest 11:03: 8 av 8 dörrar, 7 av 7 gångvägar, bara ruinen kvar efter rivning. Celltest 24 av 24. Server och klient 11:20 (`run.py mp`): godkänt med spelets polisstation och samma överskrivna celldörr i ett litet provaddon. Klienten såg låsen rätt, även det som låstes innan den anslöt och i ett hus som sattes ut under spelet, dyrkade upp inifrån på 20 s och öppnade dörren.
 - Spelets ruin `Villa_E_2I01_Ruin` har själv kvar trappsteg (`Entry_Direct_01`, `Entry_Block_Platform_01_3x12`). `speltest.py` räknar därför delar som ruinprefaben själv placerar ut som ruin.
 - `dampa.py` hoppar över `PolisVilla`: materialen ärver spelets och har redan spelets ljushet.
+
+## Dörrar som inte står i vägen (2026-12-26, ägarens önskemål)
+
+- Regel: en helt öppen dörr får inte stå framför en trappa, en annan dörr eller gången. Går det inte ihop vänds dörren.
+- Mätt i spelläget i alla 35 husmodeller: `tools\dorrar\dorrar.py [hus,hus]` (könamn nordic-dorrar, modden ändras inte), sedan
+  `tools\dorrar\bedom.py [hus]` utan Workbench -> `.tmp\dorrar\resultat.md` och planritningar i `.tmp\dorrar\bild`.
+  `bedom.py forslag <hus> <nr,nr>` provar dörren åt andra hållet (B), på andra karmsidan (C) och båda (D). Kör detta för varje nytt hus.
+- Vända, i generatorerna: 60-talsvillorna PanelGul/PanelBrun (dörren till garaget stod framför garageporten), Radhus_4 (stora sovrummet i två
+  av fyra hem, `SO_Radhus_Innerdorr_H`), Ladugard_01 (fähus-loge, stod framför trappan), Fabrik (avsatsen vid trappan), Skola_Tegel med och utan
+  klotter (två bakdörrar utåt, en klassrumsdörr per våning ut i korridoren), Polishus NO och FI (kontor och personalrum, gångjärn på andra sidan).
+- Provspelade 2026-12-26: alla ändrade hus godkända (dörrar, gångvägar, rivning). Skolans klassrumsdörr lämnar 1,1 m fritt i korridoren när den är öppen.
+- Lämnade med flit: ytterdörrar som slår ut över sin egen farstutrappa eller uteplats (radhusen, båthuset, fabrikens tak). Regeln "entrén utåt" gäller och gången är fri.
+  Stationens magasinsport (dörr 10) flaggas för "trappsteg" som är en pall med lådor i hörnet, ingen trappa. Stationens och korvkioskens smala innerdörrar är trånga åt alla håll.
+- Vanillas DoorSet slår mot sin lokala +Z. Omvänt tecken på bladets `AngleRange` = andra hållet, samma karmsida. yaw + 180 = andra hållet och andra karmsidan.
+  L/R-varianten = andra karmsidan, samma håll. Blad: R_INT_COV_B `55649319921183B4` (-90), L_EXT_COV_B `59C89781C6ED43DE` (+90).
+- Barnen i en `$grp` kommer i OMVÄND ordning i spelet (GetChildren) mot filen. Gissa inte sockel ur ordningen utan mät om efteråt.
+- `gen_villa`, `gen_radhus`, `gen_ladugard`, `gen_hallar` och `gen_skola` skriver över de dämpade färgerna (`tools\ljus\dampa.py`) i sina `.emat`: kör dampa efteråt eller
+  lägg tillbaka materialen. `gen_radhus` väljer dessutom om fotona i möbelfilerna när fler foton finns.

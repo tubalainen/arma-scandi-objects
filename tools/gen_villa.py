@@ -325,7 +325,10 @@ for model, src in MODELS.items():
     assert OLD_FURN in t, src
     t = t.replace(OLD_FURN, FURN)
     for vref, new in DOOR_SWAP.items():
-        t = t.replace(vref, new)
+        # Bara ytterdörrarna: samma dörrset på en innersockel (huset -> garaget i sf/sr) ska slå in i huset,
+        # annars står den öppna dörren framför garageporten (dörrmätningen 2026-12-26, tools\dorrar).
+        d = t.split(vref)
+        t = d[0] + "".join((vref if re.search(r'PivotID "(socket_\w+)"', x)[1].startswith("socket_door_internal") else new) + x for x in d[1:])
     bases[model] = write(P + f"Base/SO_Villa60_{model}_Sv.et", t, "EntityPrefabResourceClass")
 
 

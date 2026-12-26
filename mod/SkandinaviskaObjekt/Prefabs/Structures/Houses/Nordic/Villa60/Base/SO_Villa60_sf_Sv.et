@@ -212,7 +212,7 @@ SCR_DestructibleBuildingEntity : "{578B698AE1F03DE9}Prefabs/Structures/Houses/Vi
    ID "5C56E4ABC89E9A48"
    coords 0 0 0
   }
-  GenericEntity : "{02F3B95B9968AD82}Prefabs/Structures/Houses/Nordic/Villa60/Doors/SO_DoorSet_Village_E_01_R_EXT_COV_B_brown_Ut.et" {
+  GenericEntity : "{CC6B92AEE60F0AAC}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_EXT_COV_B_brown.et" {
    ID "59BB0A13CF4E7A83"
    components {
     MeshObject "{61B367470698533A}" {

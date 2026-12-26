@@ -688,10 +688,10 @@ SCR_DestructibleBuildingEntity : "{63437261D436FE27}Prefabs/Structures/Services/
     }
     SCR_BasePreviewEntry "{92B16C2BE14A8024}" {
      m_iParentID 66
-     m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
+     m_Mesh "{252089941250A5F5}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_RIGHT"
+     m_iPivotID "socket_door_LEFT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -701,7 +701,7 @@ SCR_DestructibleBuildingEntity : "{63437261D436FE27}Prefabs/Structures/Services/
      m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "Socket_Glass_102x58_RIGHT"
+     m_iPivotID "Socket_Glass_102x58_LEFT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -838,10 +838,10 @@ SCR_DestructibleBuildingEntity : "{63437261D436FE27}Prefabs/Structures/Services/
     }
     SCR_BasePreviewEntry "{02518F76E80F48CC}" {
      m_iParentID 81
-     m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
+     m_Mesh "{252089941250A5F5}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_RIGHT"
+     m_iPivotID "socket_door_LEFT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -851,7 +851,7 @@ SCR_DestructibleBuildingEntity : "{63437261D436FE27}Prefabs/Structures/Services/
      m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "Socket_Glass_102x58_RIGHT"
+     m_iPivotID "Socket_Glass_102x58_LEFT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
