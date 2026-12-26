@@ -545,3 +545,16 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Barnen i en `$grp` kommer i OMVÄND ordning i spelet (GetChildren) mot filen. Gissa inte sockel ur ordningen utan mät om efteråt.
 - `gen_villa`, `gen_radhus`, `gen_ladugard`, `gen_hallar` och `gen_skola` skriver över de dämpade färgerna (`tools\ljus\dampa.py`) i sina `.emat`: kör dampa efteråt eller
   lägg tillbaka materialen. `gen_radhus` väljer dessutom om fotona i möbelfilerna när fler foton finns.
+
+## Fabriken kastade ut klienter (2026-12-26)
+
+- Fel hos ägaren på Garphyttan: när `SO_Fabrik` sattes ut i Game Master kastades klienten ut. Klientloggen: `RplCreationError: Number of items mismatch.
+  expected=2, created=3` på `Door_FactoryHall_E_01_elevator_Left_COV_B.xob`. Serverloggen visar bara att klienten försvinner.
+- Felet finns i spelets egen `FactoryHall_E_01`: hissdörrarna nere har `DoorComponent Enabled 1`, samma dörrar uppe `Enabled 0`. Spelets fabrik utsatt under spelet
+  ger exakt samma fel. Samma sak när lägena skrivs ut uttryckligt som 1 nere och 0 uppe. Lika läge på alla fyra blad fungerar (både 1 och 0).
+- Rättat i `gen_hallar.py` (HISS) och `SO_Fabrik.et`: alla fyra av. På vore fel: uppe öppnar dörren mot ett tomt schakt, 3,6 m ned till korgens tak.
+  Följd: hissdörrarna nere, som gick att öppna till korgen, är nu stängda. 21 dörrar går att använda i stället för 23.
+- Regel: slå aldrig på eller av `DoorComponent` på bara några av flera likadana dörrar i ett hus. Tester i Workbench, spelläget och på en ensam server visar inte felet.
+- Prov: `tools\mpprov\run_mpprov.py` (könamn nordic-fabrik) kör `ArmaReforgerServerDiag.exe` som dedikerad server och spelets Diag som klient, med ett litet provaddon.
+  Klient 1 är inne när huset sätts ut, klient 2 ansluter efteråt och har Game Master öppet när ett andra hus sätts ut. Kör det för nya hus som ärver spelets.
+- Packad mod provad 22:27: inga fel, klienten ser 21 dörrar som servern. Inte provat: Garphyttan, ägarens server och de 17 moddarna.

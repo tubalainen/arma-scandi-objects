@@ -775,6 +775,48 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    }
   }
   GenericEntity {
+   ID "57132DCB367C8608"
+   {
+    GenericEntity {
+     ID "568C838F54E32476"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       Enabled 0
+      }
+     }
+    }
+    GenericEntity {
+     ID "568C838F54E3245F"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       Enabled 0
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "57132DCB367C866A"
+   {
+    GenericEntity {
+     ID "568C838F54E32476"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       Enabled 0
+      }
+     }
+    }
+    GenericEntity {
+     ID "568C838F54E3245F"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       Enabled 0
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
    ID "57132DCB5CEA6D51"
    {
     GenericEntity {

@@ -536,6 +536,14 @@ if (HERE / "fabrik_dorr.json").exists():      # [typ, nr] för dörrar som slår
             continue
         FA_KIDS += (f'  GenericEntity {{\n   ID "{ids[nr]}"\n   {{\n' + "".join(
             f'    GenericEntity {{\n     ID "{b}"\n     components {{\n{dorr(-a, "      ")}     }}\n    }}\n' for b, a in blad) + "   }\n  }\n")
+# Hissdörrarna: spelet slår på dörrkomponenten per dörrsats (nere på, uppe av), och då räknar server och klient olika: klienten kastas ut
+# (RplCreationError) när fabriken sätts ut. Alla fyra bladen måste ha SAMMA läge (nere 1, uppe 0 faller också). Av, för uppe är schaktet tomt.
+# Provat med tools\mpprov.
+HISS = (("57132DCB367C8608", 0), ("57132DCB367C866A", 0))      # dörrsats nere vid korgen, dörrsats uppe mot tomt schakt
+for sats, lage in HISS:
+    FA_KIDS += f'  GenericEntity {{\n   ID "{sats}"\n   {{\n' + "".join(
+        f'    GenericEntity {{\n     ID "{b}"\n     components {{\n      DoorComponent "{{221C667A9F7D4B69}}" {{\n       Enabled {lage}\n      }}\n     }}\n    }}\n'
+        for b in ("568C838F54E32476", "568C838F54E3245F")) + "   }\n  }\n"
 FA_KIDS += fabriksskyltar()
 WD = "Maskinhall/Data/SO_Maskinhall_"
 PREFABS: dict[str, str] = {}
