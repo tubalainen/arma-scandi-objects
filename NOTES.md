@@ -203,6 +203,8 @@ mappen laddas av Workbench utan registrering [V]. Tomt x 1605–1670, z 2895 (f�
   - Höbalar: staplingen räknade med gränslådan, som tar med löst strå. Balarnas fasta kropp är 0.03 till 1.12 (stor) och 0.08 till 0.44 (liten) över origo. Stapla med 1.10 och 0.36.
   - Ladugården: innerväggen x = -9.3 är öppen för |z| < 0.84 (korridoren). Häng inget där.
   - `SO_Skola_Tegel_UtanKlotter` skrivs av `gen_skola.py`: samma hus, egen möblering utan de 73 klotterdekalerna (skylten SKOLA är kvar).
+- **1.0.7 publicerad 2026-12-27 11:40** (ägarens ja 10:07: "Kör hela vägen in till nya releaser. Först fabriken sen det andra."). 37 vända objekt, 122 av 1856 filer skiljer mot 1.0.6.
+  Speltest, celltest, Game Master-prov 281 av 281, beroendeprov 453 av 453 och server med två klienter för sex hus på samma paket. Miniatyrbilderna i fliken är inte omtagna.
 - **1.0.6 publicerad 2026-12-27 10:11** (ägarens ja: "Ja, fabriken först"). Innehåller bara `SO_Fabrik.et` utöver 1.0.5, byggd ur en egen kopia av main (`tools\riktning\snabbslapp.py`),
   jämförd fil för fil med det släppta 1.0.5-paketet och provad med server och två klienter på samma paket. De vända husen hör till 1.0.7.
 - **1.0.5 publicerad 2026-12-26 12:53** (ägarens ja samma dag: "Allt ser bra, gör en ny release på workshoppen"). 332 MB, 453 prefabs. Vända dörrar som blockerade, låsbara celler, `SO_Polishus_SE_Villa`, två skyltar, fliken har 279 objekt. Före släpp: dämpning 0 kvar, 0 fel, Game Master-prov 281 av 281, beroendeprov 453 av 453. Bilder och omslag är oförändrade sedan 1.0.4.
