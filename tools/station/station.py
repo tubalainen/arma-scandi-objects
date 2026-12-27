@@ -667,6 +667,8 @@ def asset(name, items, check=True, ops=()):
     for ob in bpy.context.scene.objects:
         ob.select_set(ob.name.startswith(pre) and not (ob.name.startswith(f"UTM_{name}") and ob.name not in (f"UTM_{name}", f"UTM_{name}_FireGeo")))
     OUT.mkdir(parents=True, exist_ok=True)
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "riktning")); import riktning  # noqa: E401,E702
+    riktning.vrid_scen(str(OUT / f"SO_{name}.fbx"))                          # framsidan mot +Z (pilen), se tools/riktning/riktning.py
     bpy.ops.export_scene.fbx(filepath=str(OUT / f"SO_{name}.fbx"), use_selection=True, object_types={"MESH"}, use_custom_props=True,
                              add_leaf_bones=False, bake_anim=False, apply_unit_scale=True, global_scale=1.0, mesh_smooth_type="FACE")
 

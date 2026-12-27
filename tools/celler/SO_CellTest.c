@@ -144,7 +144,7 @@ class SO_CellTest
 				vector kant = hus.CoordToLocal(m[3]);
 				Print("[SO] CT info " + v[1] + " karm " + kant.ToString() + " +Z-sidan " + inne.ToString());
 				if (v.Count() > 5)
-					Kolla(v[1] + " cellen pa karmens +Z", inne[2] > kant[2]);
+					Kolla(v[1] + " cellen pa karmens +Z", inne[2] < kant[2]);
 			}
 		}
 		if (f)

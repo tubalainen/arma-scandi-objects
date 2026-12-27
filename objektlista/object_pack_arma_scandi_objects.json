@@ -140,22 +140,22 @@
    "mins": [
     -12.5,
     -0.5,
-    -6.4
+    -7.1
    ],
    "maxs": [
     12.5,
     12.852,
-    7.1
+    6.4
    ],
    "tree_mins": [
     -12.5,
     -0.5,
-    -6.4
+    -7.1
    ],
    "tree_maxs": [
     12.5,
     12.852,
-    7.1
+    6.4
    ]
   },
   "Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et": {
@@ -165,22 +165,22 @@
    "mins": [
     -13.7,
     -0.6,
-    -7.95
+    -9.2
    ],
    "maxs": [
     13.7,
     9.735,
-    9.2
+    7.95
    ],
    "tree_mins": [
     -13.7,
     -0.6,
-    -7.95
+    -9.2
    ],
    "tree_maxs": [
     13.7,
     9.735,
-    9.2
+    7.95
    ]
   },
   "Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Vit.et": {
@@ -365,22 +365,22 @@
    "mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ],
    "tree_mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "tree_maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et": {
@@ -390,22 +390,22 @@
    "mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ],
    "tree_mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "tree_maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et": {
@@ -415,22 +415,22 @@
    "mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ],
    "tree_mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "tree_maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Vit.et": {
@@ -440,22 +440,22 @@
    "mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ],
    "tree_mins": [
     -2.87,
     -3.2,
-    -5.9
+    -4.3
    ],
    "tree_maxs": [
     2.87,
     7.254,
-    4.3
+    5.9
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et": {
@@ -465,22 +465,22 @@
    "mins": [
     -4.32,
     -3.2,
-    -5.395
+    -6.25
    ],
    "maxs": [
     4.32,
     6.379,
-    6.25
+    5.395
    ],
    "tree_mins": [
     -4.32,
     -3.2,
-    -5.395
+    -6.25
    ],
    "tree_maxs": [
     4.32,
     6.379,
-    6.25
+    5.395
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Gra.et": {
@@ -490,22 +490,22 @@
    "mins": [
     -4.32,
     -3.2,
-    -5.395
+    -6.25
    ],
    "maxs": [
     4.32,
     6.379,
-    6.25
+    5.395
    ],
    "tree_mins": [
     -4.32,
     -3.2,
-    -5.395
+    -6.25
    ],
    "tree_maxs": [
     4.32,
     6.379,
-    6.25
+    5.395
    ]
   },
   "Prefabs/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.et": {
@@ -513,22 +513,22 @@
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -14.55,
+    -13.39,
     -0.5,
     -7.25
    ],
    "maxs": [
-    13.39,
+    14.55,
     10.683,
     7.25
    ],
    "tree_mins": [
-    -14.55,
+    -13.39,
     -0.5,
     -7.25
    ],
    "tree_maxs": [
-    13.39,
+    14.55,
     10.683,
     7.25
    ]
@@ -672,8 +672,16 @@
     19.773,
     9.935
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -26.697,
+    -6.017,
+    -7.724
+   ],
+   "tree_maxs": [
+    26.961,
+    19.773,
+    9.935
+   ]
   },
   "Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et": {
    "guid": "1987DCCD622E0AC2",
@@ -682,22 +690,22 @@
    "mins": [
     -11.6,
     -1.0,
-    -10.6
+    -8.8
    ],
    "maxs": [
     11.6,
     6.067,
-    8.8
+    10.6
    ],
    "tree_mins": [
     -11.6,
     -1.0,
-    -10.6
+    -8.8
    ],
    "tree_maxs": [
     11.6,
     6.067,
-    8.8
+    10.6
    ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et": {
@@ -707,100 +715,148 @@
    "mins": [
     -9.7,
     -1.0,
-    -8.9
+    -7.9
    ],
    "maxs": [
     9.7,
     6.449,
-    7.9
+    8.9
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -11.3,
+    -1.0,
+    -7.9
+   ],
+   "tree_maxs": [
+    9.7,
+    6.449,
+    8.9
+   ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Alko_01.et": {
    "guid": "E4D1AA6C09E84EAE",
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -11.0,
+    -9.086,
     -1.0,
-    -8.9
+    -7.9
    ],
    "maxs": [
-    9.086,
+    11.0,
     4.88,
-    7.9
+    8.9
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -9.086,
+    -1.0,
+    -7.9
+   ],
+   "tree_maxs": [
+    11.3,
+    4.88,
+    8.9
+   ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et": {
    "guid": "9D1506EFF4B503E6",
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -12.7,
+    -11.6,
     -1.0,
-    -9.4
+    -7.22
    ],
    "maxs": [
-    11.6,
+    12.7,
     10.942,
-    7.22
+    9.4
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -11.6,
+    -1.0,
+    -7.22
+   ],
+   "tree_maxs": [
+    12.7,
+    10.942,
+    9.85
+   ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et": {
    "guid": "F496E0A252FFB109",
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -11.6,
+    -12.7,
     -1.0,
-    -9.4
+    -7.22
    ],
    "maxs": [
-    12.7,
+    11.6,
     11.706,
-    7.22
+    9.4
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -12.7,
+    -1.0,
+    -7.22
+   ],
+   "tree_maxs": [
+    11.6,
+    11.706,
+    9.85
+   ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et": {
    "guid": "E226DFD3AD42C0FF",
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -12.7,
+    -11.35,
     -1.0,
-    -9.4
+    -6.97
    ],
    "maxs": [
-    11.35,
+    12.7,
     9.267,
-    6.97
+    9.4
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -11.35,
+    -1.0,
+    -6.97
+   ],
+   "tree_maxs": [
+    12.7,
+    9.267,
+    9.85
+   ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et": {
    "guid": "63437261D436FE27",
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -11.05,
+    -12.7,
     -1.0,
-    -9.4
+    -6.572
    ],
    "maxs": [
-    12.7,
+    11.05,
     10.08,
-    6.572
+    9.4
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -12.7,
+    -1.0,
+    -6.629
+   ],
+   "tree_maxs": [
+    11.129,
+    10.08,
+    9.85
+   ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et": {
    "guid": "BC9270CA034B6EDE",
@@ -816,32 +872,40 @@
     14.682,
     7.755
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -8.383,
+    -6.191,
+    -11.206
+   ],
+   "tree_maxs": [
+    7.146,
+    14.682,
+    11.273
+   ]
   },
   "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et": {
    "guid": "DF53ECD63C6C54A6",
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -7.9,
+    -8.22,
     -0.5,
-    -7.3
+    -7.0
    ],
    "maxs": [
-    8.22,
+    7.9,
     4.73,
-    7.0
+    7.3
    ],
    "tree_mins": [
-    -7.9,
+    -8.22,
     -0.5,
-    -7.3
+    -7.0
    ],
    "tree_maxs": [
-    8.22,
+    7.9,
     4.73,
-    7.0
+    7.3
    ]
   },
   "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et": {
@@ -926,22 +990,22 @@
    "mins": [
     -14.1,
     -0.5,
-    -22.1
+    -9.6
    ],
    "maxs": [
     14.1,
     1.55,
-    9.6
+    22.1
    ],
    "tree_mins": [
     -14.1,
     -0.5,
-    -22.1
+    -9.6
    ],
    "tree_maxs": [
     14.1,
     6.06,
-    9.6
+    22.1
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et": {
@@ -951,22 +1015,22 @@
    "mins": [
     -20.0,
     -0.8,
-    -7.08
+    -9.5
    ],
    "maxs": [
     20.0,
     11.052,
-    9.5
+    7.08
    ],
    "tree_mins": [
     -20.0,
     -0.8,
-    -7.08
+    -9.5
    ],
    "tree_maxs": [
     20.0,
     11.052,
-    9.5
+    7.08
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01_Rod.et": {
@@ -976,22 +1040,22 @@
    "mins": [
     -20.0,
     -0.8,
-    -7.08
+    -9.5
    ],
    "maxs": [
     20.0,
     11.052,
-    9.5
+    7.08
    ],
    "tree_mins": [
     -20.0,
     -0.8,
-    -7.08
+    -9.5
    ],
    "tree_maxs": [
     20.0,
     11.052,
-    9.5
+    7.08
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_20m.et": {
@@ -1074,24 +1138,24 @@
    "class": "GenericEntity",
    "relative_y": false,
    "mins": [
-    -0.375,
+    -1.3,
     0.05,
-    -1.3
+    -1.6
    ],
    "maxs": [
-    1.6,
+    1.3,
     1.25,
-    1.3
+    0.375
    ],
    "tree_mins": [
-    -0.375,
+    -1.3,
     0.05,
-    -1.3
+    -1.6
    ],
    "tree_maxs": [
-    1.6,
+    1.3,
     1.25,
-    1.3
+    0.375
    ]
   },
   "Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.et": {
@@ -1101,22 +1165,22 @@
    "mins": [
     -10.86,
     -0.6,
-    -11.23
+    -10.86
    ],
    "maxs": [
     10.86,
     31.6,
-    10.86
+    11.23
    ],
    "tree_mins": [
     -10.86,
     -0.6,
-    -11.23
+    -10.86
    ],
    "tree_maxs": [
     10.86,
     31.6,
-    10.86
+    11.23
    ]
   },
   "Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Tegel.et": {
@@ -1149,24 +1213,24 @@
    "class": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "mins": [
-    -2.443,
+    -3.55,
     -0.5,
-    -2.7
+    -1.543
    ],
    "maxs": [
-    3.55,
+    2.443,
     3.889,
-    1.543
+    2.7
    ],
    "tree_mins": [
-    -2.443,
+    -3.55,
     -0.5,
-    -2.7
+    -1.543
    ],
    "tree_maxs": [
-    3.55,
+    2.443,
     3.889,
-    1.543
+    2.7
    ]
   },
   "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_01.et": {
@@ -1458,8 +1522,16 @@
     2.115,
     1.68
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -6.0,
+    -0.6,
+    -1.25
+   ],
+   "tree_maxs": [
+    7.321,
+    2.115,
+    1.68
+   ]
   },
   "Prefabs/Props/Nordic/Utemiljo/SO_Lekplats_01.et": {
    "guid": "D373F930AC62B828",
@@ -1475,8 +1547,16 @@
     2.825,
     4.47
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -5.868,
+    -0.6,
+    -3.993
+   ],
+   "tree_maxs": [
+    6.049,
+    2.825,
+    4.47
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et": {
    "guid": "A24C427DE1FF027F",
@@ -1485,22 +1565,22 @@
    "mins": [
     -0.99,
     -0.4,
-    -1.32
+    -1.1
    ],
    "maxs": [
     0.99,
     2.562,
-    1.1
+    1.32
    ],
    "tree_mins": [
     -0.99,
     -0.4,
-    -1.32
+    -1.1
    ],
    "tree_maxs": [
     0.99,
     2.562,
-    1.1
+    1.32
    ]
   },
   "Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et": {

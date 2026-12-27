@@ -54,7 +54,12 @@ def put(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel: str, text: str, guid: str, cls: str) -> str:
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     put(MOD / rel, text)
     lines = ["MetaFileClass {", f' Name "{{{guid}}}{rel}"', " Configurations {"]
     for i, p in enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]):
@@ -594,8 +599,8 @@ WALK = [("gata-vantsal", (0.78, R0, -6.0), (0.78, R0, -3.2)), ("vantsal-perrong"
 fmt = lambda c: " ".join(f"{x:.3f}" for x in c)  # noqa: E731
 PLAYV = ("perrong", "vantsal_kiosk", "trappa", "forvaring", "vardagsrum", "badrum")
 STOP = [("kioskdisk", (-4.1, R0, -2.2), (-5.9, R0, -2.2)), ("trappracke-uppe", (5.0, R1, 0.0), (3.7, R1, 0.0)), ("perrongracke", (-18.8, RP, 5.4), (-18.8, RP, 3.9))]
-put(ROOT / "speltest/station.txt", "\n".join(["# skrivs av tools/station/gen_station.py. Röd variant har samma modell", "H SO_Station_01.et"] + [f"W {n} {fmt(a)} {fmt(b)}" for n, a, b in WALK]
-                                          + [f"X {n} {fmt(a)} {fmt(b)}" for n, a, b in STOP] + [f"C {n} {fmt(VIEWS[n][0])} {fmt(VIEWS[n][1])}" for n in PLAYV] + ["B"]) + "\n")
+put(ROOT / "speltest/station.txt", riktning.speltest("\n".join(["# skrivs av tools/station/gen_station.py. Röd variant har samma modell", "H SO_Station_01.et"] + [f"W {n} {fmt(a)} {fmt(b)}" for n, a, b in WALK]
+                                          + [f"X {n} {fmt(a)} {fmt(b)}" for n, a, b in STOP] + [f"C {n} {fmt(VIEWS[n][0])} {fmt(VIEWS[n][1])}" for n in PLAYV] + ["B"]) + "\n"))
 if SITE.exists():
     sx, sz, sy, _ = json.loads(SITE.read_text())
     TZ = 9.5 + 1.62                          # spårmitt 1.62 m från perrongkanten
@@ -605,8 +610,8 @@ if SITE.exists():
             ("GenericEntity", "SO_Perrongslut", MODS["Perrong_Ramp"], 20, 0, 9.5, 0)]
     # y räknas från marken för huset (RELATIVE_Y) men är absolut för modulerna (Props_Base saknar flaggan). Lägg alla delar på samma absoluta höjd så att spår och perrong passar ihop
     from tomt import ground
-    put(MOD / "Worlds/SO_Test_GM_Layers/station.layer", "".join(
-        f'{c} {n} : "{p}" {{\n coords {num(sx + x)} {num(sy + y - (ground(sx + x, sz + z) if c.startswith("SCR_") else 0))} {num(sz + z)}\n' + (f" angles 0 {a} 0\n" if a else "") + "}\n" for c, n, p, x, y, z, a in ent))
+    put(MOD / "Worlds/SO_Test_GM_Layers/station.layer", riktning.lager("".join(
+        f'{c} {n} : "{p}" {{\n coords {num(sx + x)} {num(sy + y - (ground(sx + x, sz + z) if c.startswith("SCR_") else 0))} {num(sz + z)}\n' + (f" angles 0 {a} 0\n" if a else "") + "}\n" for c, n, p, x, y, z, a in ent)))
     (TMP / "shots.txt").write_text("".join(f"{n}|{sx + p[0]:.2f} {sy + p[1]:.2f} {sz + p[2]:.2f}|{fmt(d)}\n" for n, (p, d) in VIEWS.items()), encoding="utf-8")
     print("tomt", sx, sz, "mark", sy, "bilder", len(VIEWS), "gångprov", len(WALK))
 GUIDS.write_text(json.dumps(guids, indent=1, sort_keys=True), encoding="utf-8")

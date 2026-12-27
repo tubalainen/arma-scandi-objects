@@ -143,6 +143,8 @@ class Model:
                     print("  HAL", s.name, o, b[:2])
         for o in bpy.context.scene.objects:
             o.select_set(True)
+        import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "riktning")); import riktning  # noqa: E401,E702
+        riktning.vrid_scen(f"{OUT}/SO_Bensin_{s.name}.fbx")                          # framsidan mot +Z (pilen), se tools/riktning/riktning.py
         bpy.ops.export_scene.fbx(filepath=f"{OUT}/SO_Bensin_{s.name}.fbx", use_selection=True, object_types={"MESH", "EMPTY"},
                                  use_custom_props=True, add_leaf_bones=False, bake_anim=False, apply_unit_scale=True,
                                  global_scale=1.0, mesh_smooth_type="FACE")

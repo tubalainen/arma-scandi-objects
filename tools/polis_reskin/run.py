@@ -39,7 +39,7 @@ def cell(mp=False):
 
     def vand(hus):                      # cellen ligger på karmens -Z här, i de egna husen på +Z: provet ställer gubbarna tvärtom och kollar sidan mot husets x-axel
         t = kod(hus)
-        for a, b in (("vector ut = k[2];", "vector ut = -k[2];"), ("\t\t\tut = -k[2];", "\t\t\tut = k[2];"), ('" cellen pa karmens +Z", inne[2] > kant[2]', '" cellen pa karmens -Z", inne[0] > kant[0] && kant[0] < -2')):
+        for a, b in (("vector ut = k[2];", "vector ut = -k[2];"), ("\t\t\tut = -k[2];", "\t\t\tut = k[2];"), ('" cellen pa karmens +Z", inne[2] < kant[2]', '" cellen pa karmens -Z", inne[0] > kant[0] && kant[0] < -2')):
             assert t.count(a) == 1, a
             t = t.replace(a, b)
         return t

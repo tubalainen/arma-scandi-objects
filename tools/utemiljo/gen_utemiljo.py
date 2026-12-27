@@ -40,7 +40,12 @@ def put(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     put(MOD / rel, text)
     if not (MOD / (rel + ".meta")).exists():
         m = ["MetaFileClass {", f' Name "{{{gid(rel)}}}{rel}"', " Configurations {"]
@@ -168,7 +173,7 @@ H SO_Hallplats_01.et
 B
 """
 if "UTE_MOD" not in os.environ:
-    put(ROOT / "speltest/utemiljo.txt", SPEL)                           # hus som inte är importerade än hoppas över av speltestet
+    put(ROOT / "speltest/utemiljo.txt", riktning.speltest(SPEL))                           # hus som inte är importerade än hoppas över av speltestet
 if "dry" in ARG:
     save()
     sys.exit(bool(bad))
@@ -374,7 +379,7 @@ for k, x, z, yaw in (("KurGlas", -9, -8, 180), ("Hallplats", -6.2, -8.8, 180), (
     hus = k == "Dass"
     L.append(f'{"SCR_DestructibleBuildingEntity" if hus else "GenericEntity"} SO_UTE_{k.upper()} : "{P[k]}" {{\n coords {num(S["x"] + x)} {0 if hus else num(mark(S["x"] + x, S["z"] + z))} {num(S["z"] + z)}\n'
              + (f" angles 0 {yaw} 0\n" if yaw else "") + "}\n")
-put(MOD / "Worlds/SO_Test_GM_Layers/utemiljo.layer", "".join(L))
+put(MOD / "Worlds/SO_Test_GM_Layers/utemiljo.layer", riktning.lager("".join(L)))
 SH = {"kur_glas": ((-11.4, 1.7, -12.2), (-8.6, 1.2, -8)), "kur_tra": ((-5.0, 1.7, -12.2), (-3, 1.25, -8)), "kur_tra_bak": ((-.2, 1.8, -4.4), (-3, 1.2, -8)), "hallplats": ((-6.8, 1.7, -11), (-6.2, 1.8, -8.8)),
       "flaggor": ((3, 1.7, -14), (3, 6.4, -4)), "flagga_nara": ((3.5, 9.5, -8), (.8, 9.1, -4)), "dass": ((8.2, 1.7, -11.8), (10, 1.2, -8)), "dass_bak": ((12.6, 1.8, -4.4), (10, 1.2, -8)), "dass_inne": ((10, 1.9, -8.8), (9.95, .95, -7.4)),
       "atervinning": ((-5.4, 2.4, -6.2), (-6.4, 1.0, 4.5)), "glas_fram": ((-10.4, 1.5, .9), (-10.0, .85, 4.5)), "glas_sida": ((-13.2, 1.5, 2.0), (-10.4, .8, 4.5)), "atervinning_sida": ((.8, 1.8, .4), (-6, .9, 4.4)), "lekplats": ((6.5, 2.2, -5), (6.8, 1.0, 5)), "lek_torn": ((8.6, 1.7, 2.6), (5, 1.3, 7.4)), "lek_alg": ((6.2, 1.4, -.4), (8.2, .7, 2.4)),

@@ -27,7 +27,8 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
     Hierarchy "{BCBA7EB3EE403F14}" {
     }
    }
-   coords 0.55 1.05 -0.94
+   coords -0.55 1.05 0.94
+   angles 0 180 0
   }
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
    ID "E42C4E62A5FE18A7"
@@ -35,7 +36,8 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
     Hierarchy "{12EE757B6975E557}" {
     }
    }
-   coords -0.9 2.549 0
+   coords 0.9 2.549 0
+   angles 0 180 0
   }
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
    ID "61F1ADC6B68E65FF"
@@ -43,7 +45,8 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
     Hierarchy "{B4FAE59AB6D36412}" {
     }
    }
-   coords 0.9 2.549 0
+   coords -0.9 2.549 0
+   angles 0 180 0
   }
   GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
    ID "9B8973E076E912E9"
@@ -51,12 +54,13 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
     Hierarchy "{5C5F3CF2AB73A5AD}" {
     }
    }
-   coords 1.99 0.65 -1.165
+   coords -1.99 0.65 1.165
+   angles 0 180 0
   }
   GenericEntity : "{29240819C2965817}Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_Dorr.et" {
    ID "EBA9C1F0153C6342"
-   coords 2.302 0.15 -0.5
-   angles 0 270 0
+   coords -2.302 0.15 0.5
+   angles 0 90 0
   }
  }
 }

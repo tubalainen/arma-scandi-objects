@@ -53,7 +53,12 @@ def put(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel: str, text: str, guid: str, cls: str) -> str:
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     put(MOD / rel, text)
     lines = ["MetaFileClass {", f' Name "{{{guid}}}{rel}"', " Configurations {"]
     for i, p in enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]):
@@ -641,8 +646,8 @@ fmt = lambda c: " ".join(f"{x:.3f}" for x in c)
                                            + [f"C fore {fmt(VIEWS[0][1])} {fmt(VIEWS[0][2])}", "B"]) + "\n", encoding="utf-8")
 if SITE.exists():
     sx, sz, sy, _ = json.loads(SITE.read_text())
-    put(MOD / "Worlds/SO_Test_GM_Layers/radhus.layer",
-        f'SCR_DestructibleBuildingEntity SO_Radhus_1 : "{house}" {{\n coords {num(sx)} 0 {num(sz)}\n}}\n')
+    put(MOD / "Worlds/SO_Test_GM_Layers/radhus.layer", riktning.lager(
+        f'SCR_DestructibleBuildingEntity SO_Radhus_1 : "{house}" {{\n coords {num(sx)} 0 {num(sz)}\n}}\n'))
     (TMP / "shots.txt").write_text("".join(f"{n}|{sx + p[0]:.2f} {sy + p[1]:.2f} {sz + p[2]:.2f}|{fmt(d)}\n" for n, p, d in VIEWS), encoding="utf-8")
     print("tomt", sx, sz, "mark", sy, "bilder", len(VIEWS), "gångprov", len(walk))
 GUIDS.write_text(json.dumps(guids, indent=1, sort_keys=True), encoding="utf-8")

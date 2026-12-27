@@ -658,6 +658,8 @@ for n, o in enumerate(openings, 1):
 # prefaben placerar fönster/dörrar från JSON. Exportera bara LOD, kolliders och portaler.
 for ob in bpy.context.scene.objects:
     ob.select_set(ob.name.startswith(("Lamell_", "UTM_", "PRT_")))
+import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "riktning")); import riktning  # noqa: E401,E702
+riktning.vrid_scen(OUT_FBX)                          # framsidan mot +Z (pilen), se tools/riktning/riktning.py
 bpy.ops.export_scene.fbx(filepath=OUT_FBX, use_selection=True, object_types={"MESH", "EMPTY"},
                          use_custom_props=True, add_leaf_bones=False, bake_anim=False,
                          apply_unit_scale=True, global_scale=1.0, mesh_smooth_type="FACE")
@@ -691,6 +693,8 @@ if len(argv) > 2 and argv[2] == "--variants":
     for gname, pred in groups.items():
         for o in bpy.context.scene.objects:
             o.select_set(pred(o))
+        import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "riktning")); import riktning  # noqa: E401,E702
+        riktning.vrid_scen(os.path.join(vdir, f"SO_Dbg_{gname}.fbx"))                          # framsidan mot +Z (pilen), se tools/riktning/riktning.py
         bpy.ops.export_scene.fbx(filepath=os.path.join(vdir, f"SO_Dbg_{gname}.fbx"), use_selection=True,
                                  object_types={"MESH", "EMPTY"}, use_custom_props=True, add_leaf_bones=False,
                                  bake_anim=False, global_scale=1.0, mesh_smooth_type="FACE")
@@ -828,6 +832,8 @@ if len(argv) > 4 and argv[2] == "--ruin":
     print("RUIN BOUNDS", [round(v, 2) for v in bb[0]], [round(v, 2) for v in bb[1]], "INOM HUSET" if inside else "UTANFÖR!")
     for ob in bpy.context.scene.objects:
         ob.select_set(ob.name.startswith(("LamellRuin_", "UTM_LamellRuin")))
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "riktning")); import riktning  # noqa: E401,E702
+    riktning.vrid_scen(RUIN_FBX)                          # framsidan mot +Z (pilen), se tools/riktning/riktning.py
     bpy.ops.export_scene.fbx(filepath=RUIN_FBX, use_selection=True, object_types={"MESH"},
                              use_custom_props=True, add_leaf_bones=False, bake_anim=False,
                              apply_unit_scale=True, global_scale=1.0, mesh_smooth_type="FACE")

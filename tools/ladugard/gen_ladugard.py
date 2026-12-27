@@ -38,7 +38,12 @@ def put_file(path, text):
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls, guid=None):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     guid = guid or gid("res:" + rel)
     cfg = "".join(f"  {cls} {p}{'' if i == 0 else ' : PC'} {{\n  }}\n" for i, p in
                   enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]))
@@ -511,7 +516,7 @@ if eg:
     S = TMP / "site.json"
     if S.exists():
         x, z, y = json.loads(S.read_text())
-        put_file(MOD / "Worlds/SO_Test_GM_Layers/ladugard.layer", f'SCR_DestructibleBuildingEntity SO_LADUGARD : "{ref}" {{\n coords {num(x)} 0 {num(z)}\n}}\n')
+        put_file(MOD / "Worlds/SO_Test_GM_Layers/ladugard.layer", riktning.lager(f'SCR_DestructibleBuildingEntity SO_LADUGARD : "{ref}" {{\n coords {num(x)} 0 {num(z)}\n}}\n'))
         sh = [("U_sydvast", (-23, 6, -21), (0, 4, 0)), ("U_nordost", (22, 6, 21), (0, 4, 0)), ("U_soder", (3, 3, -21), (1, 4, 0)), ("U_port", (8, 1.8, -10.5), (7.6, 2.4, 0)),
               ("U_dorr", (-6.4, 1.8, -9), (-8.8, 1.6, -4)), ("U_gavel", (-22, 5, 2), (0, 4.6, 0)), ("U_100m", (-60, 12, -80), (0, 3, 0)),
               ("I_foderbord", (2.6, 1.75, 0.2), (-9, 1.0, -.3)), ("I_bas", (-8.4, 1.75, -4.1), (0, .7, -1)), ("I_mjolkrum", (-9.7, 1.8, -1.3), (-12, .9, -4)),

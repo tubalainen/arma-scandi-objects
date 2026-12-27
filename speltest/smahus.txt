@@ -21,9 +21,9 @@ W in_genom_dorren -0.47 1.2 4 -0.47 1.2 0.3
 C forrad_liten_inne -0.47 1.7 0.9 0.2 -0.3 -1
 B
 H SO_Vedbod_Falu.et
-W in_fran_oppna_sidan 0 1.2 -5 0 1.2 0
-C vedbod -1 1.8 -5 0.2 -0.2 1
+W in_fran_oppna_sidan 0 1.2 5 0 1.2 0
+C vedbod 1 1.8 5 -0.2 -0.2 -1
 B
 H SO_Carport_01.et
-W kor_in 0 1.2 -6 0 1.2 2
-C carport 0 1.8 -7 0 -0.15 1
+W kor_in 0 1.2 6 0 1.2 -2
+C carport 0 1.8 7 0 -0.15 -1

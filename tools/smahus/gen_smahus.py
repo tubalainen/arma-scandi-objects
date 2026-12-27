@@ -54,7 +54,12 @@ def meta(rel: str, guid: str, cls: str) -> str:
     return "\n".join(lines + [" }", "}", ""])
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel: str, text: str, cls: str, guid: str | None = None) -> str:
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     guid = guid or gid("res:" + rel)
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True)
     for path, body in ((MOD / rel, text), (MOD / (rel + ".meta"), meta(rel, guid, cls))):
@@ -856,7 +861,7 @@ def layer() -> list[str]:
             relp = PR.get("rel", {}).get(pref_name(PREFABS.get(sib, ref)), 1)
             y = 0.0 if relp else site_y(x, z)
             ents.append(f'SCR_DestructibleBuildingEntity SO_SH_{key} : "{ref}" {{\n coords {f3((x, y, z))}\n}}\n')
-    WORLD_LAYER.write_text("".join(ents), encoding="utf-8", newline="\n")
+    WORLD_LAYER.write_text(riktning.lager("".join(ents)), encoding="utf-8", newline="\n")
     # bilder: översikt från sydost och nordväst, varje byggnad snett framifrån (söder) och bakifrån
     gy = site_y(SITE[0] + 28, SITE[1] + 10)
     shots.append(f"S_oversikt_syd|{SITE[0] + 28} {gy + 22} {SITE[1] - 22}|0 -0.55 0.83")

@@ -36,7 +36,12 @@ def put(p, t):
         p.write_text(t, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, guid, cls):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     put(MOD / rel, text)
     ls = ["MetaFileClass {", f' Name "{{{guid}}}{rel}"', " Configurations {"]
     for i, p in enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]):
@@ -455,8 +460,8 @@ GF.write_text(json.dumps(guids, indent=1, sort_keys=True), encoding="utf-8")
 if "--layer" in sys.argv:
     s = json.loads((TMP / "site.json").read_text())
     (hx, hz, hy), (rx, rz, ry) = s["hus"], s["ruin"]
-    put(MOD / "Worlds/SO_Test_GM_Layers/butik.layer",
-        f'SCR_DestructibleBuildingEntity SO_BU_Lanthandel : "{bref}" {{\n coords {hx} 0 {hz}\n}}\nStaticModelEntity SO_BU_Ruin : "{rref}" {{\n coords {rx} {ry} {rz}\n}}\n')
+    put(MOD / "Worlds/SO_Test_GM_Layers/butik.layer", riktning.lager(
+        f'SCR_DestructibleBuildingEntity SO_BU_Lanthandel : "{bref}" {{\n coords {hx} 0 {hz}\n}}\nStaticModelEntity SO_BU_Ruin : "{rref}" {{\n coords {rx} {ry} {rz}\n}}\n'))
     SH = [("ute_entre", (3.5, 1.9, -21), (0, .02, 1)), ("ute_snett", (17, 4.5, -17), (-.72, -.12, .7)), ("ute_vast", (-19, 3, -11), (.85, -.02, .5)),
           ("ute_bak", (-13, 3.2, 17), (.6, -.08, -.8)), ("ute_langt", (30, 9, -115), (-.25, -.04, 1)), ("entre_nara", (8.0, 1.75, -11.5), (-.45, .06, 1)),
           ("in_entre", (5.6, 1.8, -6.2), (.12, -.06, 1)), ("in_kassa", (1.4, 1.8, .9), (.12, -.12, -1)), ("in_gang", (-2.1, 1.75, -3.5), (-1, -.08, -.03)),
@@ -470,5 +475,5 @@ if "--layer" in sys.argv:
           "W personal .2 1.15 5.6 2.0 1.15 5.6", "W wc 7.2 1.15 5.6 9.0 1.15 5.6"]
     pick = ["ute_entre", "in_entre", "in_kassa", "in_gang", "in_mejeri", "in_lager", "in_personal", "ute_snett"]
     pt += [f"C {n} {f3(p)} {f3(d)}" for k in pick for n, p, d in SH if n == k] + ["B"]
-    (TMP / "butiktest.txt").write_text("\n".join(pt) + "\n", encoding="utf-8")
+    (TMP / "butiktest.txt").write_text(riktning.speltest("H SO_Lanthandel_01.et\n" + "\n".join(pt) + "\n").split("\n", 1)[1], encoding="utf-8")
     print("lager, bildlista och speltest skrivna")

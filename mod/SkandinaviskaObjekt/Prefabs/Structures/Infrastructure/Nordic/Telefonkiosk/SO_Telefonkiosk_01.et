@@ -24,17 +24,18 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
  {
   GenericEntity : "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et" {
    ID "37DBD51E5F33042B"
-   coords 0.55 1.53 0
-   angles 0 90 0
-  }
-  GenericEntity : "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et" {
-   ID "23624ACA15AAB8E6"
    coords -0.55 1.53 0
    angles 0 270 0
   }
+  GenericEntity : "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et" {
+   ID "23624ACA15AAB8E6"
+   coords 0.55 1.53 0
+   angles 0 90 0
+  }
   GenericEntity : "{78DE8027F6400542}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Dorr.et" {
    ID "96135D3F2F377C0C"
-   coords -0.475 0.14 -0.568
+   coords 0.475 0.14 0.568
+   angles 0 180 0
   }
  }
 }

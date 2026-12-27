@@ -24,19 +24,23 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
  {
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
    ID "E560FB9721C994C8"
-   coords -4 4.719 -2.6
+   coords 4 4.719 2.6
+   angles 0 180 0
   }
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
    ID "D88B8980981B57A2"
-   coords 4 4.719 -2.6
+   coords -4 4.719 2.6
+   angles 0 180 0
   }
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
    ID "7EF556FA0CB2C608"
-   coords -4 4.719 2.6
+   coords 4 4.719 -2.6
+   angles 0 180 0
   }
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
    ID "9B0382A91A996D95"
-   coords 4 4.719 2.6
+   coords -4 4.719 -2.6
+   angles 0 180 0
   }
  }
 }

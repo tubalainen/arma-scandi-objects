@@ -41,7 +41,12 @@ def put_file(path, text):
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls, guid=None):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     guid = guid or gid("res:" + rel)
     cfg = "".join(f"  {cls} {p}{'' if i == 0 else ' : PC'} {{\n  }}\n" for i, p in
                   enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]))
@@ -746,10 +751,10 @@ for kd in ("svamp", "tegel"):
     tower(kd)
 material()
 if layer:
-    put_file(MOD / "Worlds/SO_Test_GM_Layers/vattentorn.layer", "".join(layer))
+    put_file(MOD / "Worlds/SO_Test_GM_Layers/vattentorn.layer", riktning.lager("".join(layer)))
     (TMP / "shots.txt").write_text("\n".join(shots_all) + "\n", encoding="utf-8")
     print("lager,", len(shots_all), "bilder")
-put_file(ROOT / "speltest" / "vattentorn.txt", "# skrivs av tools\\vattentorn\\gen_vattentorn.py\n" + "\n".join(play_all) + "\n")
+put_file(ROOT / "speltest" / "vattentorn.txt", "# skrivs av tools\\vattentorn\\gen_vattentorn.py\n" + riktning.speltest("\n".join(play_all) + "\n"))
 print(len(play_all), "speltestrader")
 put_file(HERE / "kontroll.txt", "\n".join(report) + "\n")
 put_file(GF, json.dumps(guids, indent=1, sort_keys=True))

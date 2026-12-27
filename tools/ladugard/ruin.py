@@ -145,6 +145,8 @@ for n_, us_ in (("UTM_LadugardRuin", "Building"), ("UTM_LadugardRuin_FireGeo", "
     obs.append(ob)
 for ob in obs:
     ob.select_set(True)
+import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "riktning")); import riktning  # noqa: E401,E702
+riktning.vrid_scen(OUT_FBX.replace("_01.fbx", "_01_Ruin.fbx"))                          # framsidan mot +Z (pilen), se tools/riktning/riktning.py
 bpy.ops.export_scene.fbx(filepath=OUT_FBX.replace("_01.fbx", "_01_Ruin.fbx"), use_selection=True, object_types={"MESH"}, use_custom_props=True,
                          add_leaf_bones=False, bake_anim=False, apply_unit_scale=True, global_scale=1.0, mesh_smooth_type="FACE")
 if PREV:

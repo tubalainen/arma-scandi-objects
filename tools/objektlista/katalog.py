@@ -19,8 +19,8 @@ VILLA = dict(namn="Villa, 1960-tal", kat="Building_House", osm=["building=detach
              bevis="Bilder i Workbench 2026-12-22. Ytterdörrarna som går utåt och raset är inte sedda i spelet.")
 HALL = dict(status="otestad", bevis="Inte mätt eller fotad än, väntar på sin Workbench-tid.")
 NY = dict(status="otestad", bevis="Byggs i en annan tråd, inte importerad än.")
-SJO = dict(kat="Building_Shed", front=180, vatten="vattensidan är -Z", **NY)
-VT = dict(kat="landmark", osm=["man_made=water_tower"], lm=[], front=180, golv=None, trappa=None, **NY)
+SJO = dict(kat="Building_Shed", front=0, vatten="vattensidan är +Z", **NY)
+VT = dict(kat="landmark", osm=["man_made=water_tower"], lm=[], front=0, golv=None, trappa=None, **NY)
 OBJ = dict(kat="objekt", lm=[], golv=0.0, golv_kalla=S, trappa=False, **NY)
 
 KATALOG = {
@@ -35,24 +35,24 @@ KATALOG = {
     "SO_Villa60_PanelBrun": dict(VILLA, farg="brun panel"),
     "SO_Villa60_PanelGul": dict(VILLA, farg="gul panel"),
     "SO_Lamellhus_3van": dict(namn="Lamellhus, 3 våningar", kat="Building_Apartments", osm=["building=apartments"], lm=["Bostad;Flerfamiljshus"],
-        front=180, golv=0.45, golv_kalla=S, trappa=True, status="speltestad",
+        front=0, golv=0.45, golv_kalla=S, trappa=True, status="speltestad",
         bevis="Provspelat av ägaren i Game Master i flera omgångar 2026-12-21. Raset är inte provat."),
     "SO_Radhus_4": dict(namn="Radhuslänga, 4 bostäder", kat="Building_House", osm=["building=terrace", "building=semidetached_house"],
-        lm=["Bostad;Småhus radhus", "Bostad;Småhus kedjehus"], front=180, golv=0.30, golv_kalla=S, trappa=None, rad=dict(bostader=4, delning_m=6.60),
+        lm=["Bostad;Småhus radhus", "Bostad;Småhus kedjehus"], front=0, golv=0.30, golv_kalla=S, trappa=None, rad=dict(bostader=4, delning_m=6.60),
         status="delvis", bevis="Rivet i spelläge av byggtråden 2026-12-22, bara raset blev kvar. Inte provspelat av ägaren."),
     # komplementbyggnader
     "SO_Garage_Vit": dict(namn="Garage, vit puts", kat="Building_Garage", osm=["building=garage", "building=garages"], lm=["Komplementbyggnad"],
         front=0, golv=0.0, golv_kalla="porten och golvet står på 0.00 (mätt i Workbench); rampen utanför är lägre", golv_fast=True, trappa=False, grupp="garage", **SMA),
     "SO_Garage_Gul": dict(namn="Garage, gul puts", kat="Building_Garage", osm=["building=garage", "building=garages"], lm=["Komplementbyggnad"],
         front=0, golv=0.0, golv_kalla="porten och golvet står på 0.00 (mätt i Workbench); rampen utanför är lägre", golv_fast=True, trappa=False, grupp="garage", **SMA),
-    "SO_Carport_01": dict(namn="Carport", kat="Building_Garage", osm=["building=carport"], lm=[], front=180, golv=0.0, golv_kalla="öppen mot marken, plattan mätt till 0.05", golv_fast=True, trappa=False, **SMA),
+    "SO_Carport_01": dict(namn="Carport", kat="Building_Garage", osm=["building=carport"], lm=[], front=0, golv=0.0, golv_kalla="öppen mot marken, plattan mätt till 0.05", golv_fast=True, trappa=False, **SMA),
     "SO_Friggebod_Falu": dict(namn="Friggebod, faluröd", kat="Building_Shed", osm=["building=shed", "building=hut"], lm=["Komplementbyggnad"],
         front=0, golv=0.12, golv_kalla="dörrens höjd (mätt i Workbench)", trappa=None, **SMA),
     "SO_Forrad_Falu": dict(namn="Förråd, falurött", kat="Building_Shed", osm=["building=shed"], lm=["Komplementbyggnad"],
         front=270, golv=0.13, golv_kalla="dörrens höjd (mätt i Workbench)", trappa=None, **SMA),
     "SO_Forrad_Liten_Falu": dict(namn="Litet förråd, falurött", kat="Building_Shed", osm=["building=shed"], lm=["Komplementbyggnad"],
         front=0, golv=0.04, golv_kalla="dörrens höjd (mätt i Workbench)", trappa=None, **SMA),
-    "SO_Vedbod_Falu": dict(namn="Vedbod, faluröd", kat="Building_Shed", osm=["building=shed"], lm=["Komplementbyggnad"], front=180,
+    "SO_Vedbod_Falu": dict(namn="Vedbod, faluröd", kat="Building_Shed", osm=["building=shed"], lm=["Komplementbyggnad"], front=0,
         golv=0.0, golv_kalla="inget golv, marken syns", golv_fast=True, trappa=False, **SMA),
     **{f"SO_Sjobod_01{s}": dict(SJO, namn="Sjöbod, " + f, osm=["building=boathouse", "building=shed nära vatten"], lm=["Komplementbyggnad nära vatten"],
         golv=None, lag_del=True, trappa=None, grupp="sjobod") for s, f in (("", "faluröd"), ("_Gul", "gul"), ("_Gra", "grå"), ("_Vit", "vit"))},
@@ -60,7 +60,7 @@ KATALOG = {
         hojd_origo="vattenytan", anm="Origo är vattenytan, inte marken. Får bara stå i strandkanten.") for s, f in (("", "falurött"), ("_Gra", "grått"))},
     # lantbruk och industri
     "SO_Ladugard_01": dict(namn="Ladugård med brutet tak", kat="Building_Barn", osm=["building=barn", "building=cowshed", "building=stable"], lm=["Ekonomibyggnad"],
-        front=180, golv=None, trappa=False, anm="Logen har portar på båda långsidorna.", status="bilder", bevis="Importerad och fotad i Workbench 2026-12-22. Inte provad i spelet."),
+        front=0, golv=None, trappa=False, anm="Logen har portar på båda långsidorna.", status="bilder", bevis="Importerad och fotad i Workbench 2026-12-22. Inte provad i spelet."),
     "SO_Maskinhall_Falu": dict(namn="Maskinhall, faluröd", kat="Building_Barn", osm=["building=farm_auxiliary (stor)", "building=barn (stor)"], lm=["Ekonomibyggnad"],
         front=0, golv=-0.13, golv_kalla=V + "; vår median är 0.02, ramperna ligger lägre", golv_fast=True, trappa=None, grupp="maskinhall", **HALL),
     "SO_Maskinhall_Ljusgra": dict(namn="Maskinhall, ljusgrå", kat="Building_Industrial", osm=["building=warehouse", "building=industrial", "building=farm_auxiliary (stor)"],
@@ -75,31 +75,31 @@ KATALOG = {
     "SO_Skola_Tegel_UtanKlotter": dict(namn="Skola, tegel, utan klotter", kat="Building_School", osm=["building=school", "building=kindergarten"], lm=["Samhällsfunktion;Skola"],
         front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="bilder", bevis="Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23."),
     "SO_Lanthandel_01": dict(namn="Livsmedelsbutik CIPCA", kat="Building_Commercial", osm=["building=supermarket", "shop=supermarket", "shop=convenience"],
-        lm=["Verksamhet"], front=180, golv=None, trappa=None, **NY),
-    **{n: dict(namn=t, kat="Building_Commercial", osm=["shop=alcohol"], lm=["Verksamhet"], front=180, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
+        lm=["Verksamhet"], front=0, golv=None, trappa=None, **NY),
+    **{n: dict(namn=t, kat="Building_Commercial", osm=["shop=alcohol"], lm=["Verksamhet"], front=0, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
        for n, t in {"SO_Systembolaget_01": "Systembolaget, butik (Sverige)", "SO_Alko_01": "Alko, butik (Finland)"}.items()},
-    **{f"SO_Polishus_{l}": dict(namn=f"Polishus, {t}", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=180, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
+    **{f"SO_Polishus_{l}": dict(namn=f"Polishus, {t}", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=0, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
        for l, t in {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland"}.items()},
     "SO_Polishus_SE_Villa": dict(namn="Polisstation med arrest, Sverige", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=0, golv=0.0, golv_kalla=V, trappa=True, status="speltestad", bevis="Spelets polisstation (Villa_E_2I01_Police) med svenska material, skyltar och möbler. Speltestad 2026-12-26: 8 dörrar, 7 gångvägar, rivning och cellåset."),
-    "SO_Bensinstation_Butik": dict(namn="Bensinstation MACKAPÄR, butik", kat="Building_Commercial", osm=["amenity=fuel (byggnaden)"], lm=[], front=180, golv=None, trappa=None, **NY),
-    "SO_Bensinstation_Skarmtak": dict(namn="Bensinstation, skärmtak", kat="objekt", osm=["amenity=fuel + building=roof"], lm=[], front=180, golv=0.0, golv_kalla="inget golv", golv_fast=True, trappa=None, **NY),
+    "SO_Bensinstation_Butik": dict(namn="Bensinstation MACKAPÄR, butik", kat="Building_Commercial", osm=["amenity=fuel (byggnaden)"], lm=[], front=0, golv=None, trappa=None, **NY),
+    "SO_Bensinstation_Skarmtak": dict(namn="Bensinstation, skärmtak", kat="objekt", osm=["amenity=fuel + building=roof"], lm=[], front=0, golv=0.0, golv_kalla="inget golv", golv_fast=True, trappa=None, **NY),
     "SO_Bensinstation_Prisskylt": dict(OBJ, namn="Bensinstation, prisskylt", osm=["amenity=fuel (vid vägen)"], front=None, ingen_front=True, anm="Skylten är bred längs x, så kortsidan ska stå mot vägen för att den ska läsas i färdriktningen."),
     "SO_Bensinpump_01": dict(OBJ, namn="Bensinpump", osm=["amenity=fuel (under skärmtaket)"], front=None, ingen_front=True, anm="Bred längs x."),
-    "SO_Bensinstation_Mackapar": dict(namn="Bensinstation MACKAPÄR, hela macken", kat="landmark", osm=["amenity=fuel (punkt eller yta)"], lm=[], front=180, golv=None, trappa=None,
+    "SO_Bensinstation_Mackapar": dict(namn="Bensinstation MACKAPÄR, hela macken", kat="landmark", osm=["amenity=fuel (punkt eller yta)"], lm=[], front=0, golv=None, trappa=None,
         anm="Enklast för kartan: en prefab för hela macken.", **NY),
     **{n: dict(namn="Järnvägsstation, " + f, kat="Building_Civic", osm=["building=train_station", "railway=station"], lm=["Samhällsfunktion;Järnvägsstation"],
-        front=180, golv=None, trappa=None, grupp="station", anm="Gatan ligger mot -Z och spåret mot +Z, så huset ska vridas efter spåret.", **NY)
+        front=0, golv=None, trappa=None, grupp="station", anm="Gatan ligger mot +Z och spåret mot -Z, så huset ska vridas efter spåret.", **NY)
         for n, f in (("SO_Station_01", "ljus"), ("SO_Station_01_Rod", "röd"))},
     "SO_Perrong_20m": dict(OBJ, namn="Perrong, 20 m", osm=["railway=platform"], front=0),
     "SO_Perrong_Ramp": dict(OBJ, namn="Perrongramp", osm=["railway=platform (ändarna)"], front=0),
     "SO_Spar_20m": dict(OBJ, namn="Järnvägsspår, 20 m", osm=["railway=rail"], front=None, ingen_front=True, anm="Ligger längs x och följer spåret."),
-    "SO_Stoppbock": dict(OBJ, namn="Stoppbock", osm=["railway=buffer_stop"], front=270, anm="Framsidan är bomsidan: spåret kommer från -X."),
+    "SO_Stoppbock": dict(OBJ, namn="Stoppbock", osm=["railway=buffer_stop"], front=0, anm="Framsidan är bomsidan: spåret kommer från +Z."),
     "SO_Vattentorn_Svamp": dict(VT, namn="Vattentorn, svampformat"),
     "SO_Vattentorn_Tegel": dict(VT, namn="Vattentorn, tegel"),
     # småobjekt
     "SO_Korvkiosk_01": dict(namn="Korvkiosk", kat="Building_Kiosk", osm=["amenity=fast_food (fristående punkt)", "building=kiosk", "shop=kiosk"], lm=[],
-        front=180, golv=None, trappa=None, **NY),
-    "SO_Telefonkiosk_01": dict(OBJ, namn="Telefonkiosk", osm=["amenity=telephone", "emergency=phone"], front=180),
+        front=0, golv=None, trappa=None, **NY),
+    "SO_Telefonkiosk_01": dict(OBJ, namn="Telefonkiosk", osm=["amenity=telephone", "emergency=phone"], front=0),
     **{"SO_Anslagstavla_" + n: dict(OBJ, namn="Anslagstavla, " + f, osm=o, front=0) for n, f, o in (
         ("01", "tom", ["information=board"]), ("Landsbygd_01", "landsbygd", ["information=board (utanför tätort)"]),
         ("Tatort_01", "tätort", ["information=board (i tätort)"]), ("Tatort_01_Sliten", "tätort, sliten", ["information=board (i tätort)"]))},
@@ -111,7 +111,7 @@ KATALOG = {
         ("Flagga", "med flagga", "vid skola, kyrka och bondgård"), ("Vimpel", "med vimpel", "på villatomter"), ("Tom", "utan flagga", "på villatomter"))},
     "SO_Atervinningsstation_01": dict(OBJ, namn="Återvinningsstation", osm=["amenity=recycling + recycling_type=container"], front=0, krav="Plan mark under hela ytan.", anm="Cirka 14 × 3 m. Framsidan mot vägen eller parkeringen."),
     "SO_Lekplats_01": dict(OBJ, namn="Lekplats", osm=["leisure=playground (minst cirka 12 × 9 m)"], front=0, krav="Plan mark under hela ytan.", anm="Cirka 12 × 9 m. Mindre lekplatser kan få enstaka redskap (SO_Lek_*)."),
-    "SO_Dass_01": dict(namn="Dass", kat="Building_Shed", osm=["building=toilets (på landet)", "amenity=toilets (på landet)", "vid fritidshus och sjöbodar"], lm=[], front=180, golv=None, trappa=None, **NY),
+    "SO_Dass_01": dict(namn="Dass", kat="Building_Shed", osm=["building=toilets (på landet)", "amenity=toilets (på landet)", "vid fritidshus och sjöbodar"], lm=[], front=0, golv=None, trappa=None, **NY),
     **{f"SO_Brevlada_01_{f}": dict(OBJ, namn=f"Brevlåda, {t}", osm=["vid infarten till villor"], front=0, grupp="brevlada")
        for f, t in (("Svart", "svart"), ("Gron", "grön"), ("Vit", "vit"), ("Rod", "röd"))},
     "SO_Brevlada_Rad3": dict(OBJ, namn="Brevlådor, rad med 3", osm=["där en mindre väg möter en större"], front=0),

@@ -25,62 +25,62 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Villa, 1960-tal, rött tegel | `SO_Villa60_TegelRod` | 20.1 × 11.1, 11.3 | 5.05 | 0.0 | -Z | House | `building=detached`<br>`building=house` | Provkörd av skript i spelet |
 | Villa, 1960-tal, brun panel | `SO_Villa60_PanelBrun` | 21.1 × 11.1, 11.3 | 5.05 | 0.0 | -Z | House | `building=detached`<br>`building=house` | Provkörd av skript i spelet |
 | Villa, 1960-tal, gul panel | `SO_Villa60_PanelGul` | 21.1 × 11.1, 11.3 | 5.05 | 0.0 | -Z | House | `building=detached`<br>`building=house` | Provkörd av skript i spelet |
-| Lamellhus, 3 våningar | `SO_Lamellhus_3van` | 25.0 × 13.5, 12.9 | 0.5 | 0.45 | -Z | Apartments | `building=apartments` | Provad i spelet |
-| Radhuslänga, 4 bostäder | `SO_Radhus_4` | 27.4 × 17.1, 9.7 | 0.6 | 0.3 | -Z | House | `building=terrace`<br>`building=semidetached_house` | Provkörd av skript i spelet |
+| Lamellhus, 3 våningar | `SO_Lamellhus_3van` | 25.0 × 13.5, 12.9 | 0.5 | 0.45 | +Z | Apartments | `building=apartments` | Provad i spelet |
+| Radhuslänga, 4 bostäder | `SO_Radhus_4` | 27.4 × 17.1, 9.7 | 0.6 | 0.3 | +Z | House | `building=terrace`<br>`building=semidetached_house` | Provkörd av skript i spelet |
 | Garage, vit puts | `SO_Garage_Vit` | 4.9 × 9.9, 3.3 | 1.21 | 0.0 | +Z | Garage | `building=garage`<br>`building=garages` | Provkörd av skript i spelet |
 | Garage, gul puts | `SO_Garage_Gul` | 4.9 × 9.9, 3.3 | 1.21 | 0.0 | +Z | Garage | `building=garage`<br>`building=garages` | Provkörd av skript i spelet |
-| Carport | `SO_Carport_01` | 4.2 × 6.6, 3.0 | 0.3 | 0.0 | -Z | Garage | `building=carport` | Provkörd av skript i spelet |
+| Carport | `SO_Carport_01` | 4.2 × 6.6, 3.0 | 0.3 | 0.0 | +Z | Garage | `building=carport` | Provkörd av skript i spelet |
 | Friggebod, faluröd | `SO_Friggebod_Falu` | 4.4 × 3.7, 2.7 | 1.88 | 0.1 | +Z | Shed | `building=shed`<br>`building=hut` | Provkörd av skript i spelet |
 | Förråd, falurött | `SO_Forrad_Falu` | 3.5 × 2.6, 2.7 | 1.87 | 0.11 | -X | Shed | `building=shed` | Provkörd av skript i spelet |
 | Litet förråd, falurött | `SO_Forrad_Liten_Falu` | 3.6 × 2.7, 2.7 | 1.42 | 0.03 | +Z | Shed | `building=shed` | Provkörd av skript i spelet |
-| Vedbod, faluröd | `SO_Vedbod_Falu` | 6.8 × 3.9, 3.7 | 1.02 | 0.0 | -Z | Shed | `building=shed` | Provkörd av skript i spelet |
-| Sjöbod, faluröd | `SO_Sjobod_01` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | -Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
-| Sjöbod, gul | `SO_Sjobod_01_Gul` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | -Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
-| Sjöbod, grå | `SO_Sjobod_01_Gra` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | -Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
-| Sjöbod, vit | `SO_Sjobod_01_Vit` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | -Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
-| Båthus, falurött | `SO_Bathus_01` | 8.6 × 11.6, 6.4 | 3.2 | 0.5 | -Z | Shed | `building=boathouse` | Provkörd av skript i spelet |
-| Båthus, grått | `SO_Bathus_01_Gra` | 8.6 × 11.6, 6.4 | 3.2 | 0.5 | -Z | Shed | `building=boathouse` | Provkörd av skript i spelet |
-| Ladugård med brutet tak | `SO_Ladugard_01` | 27.9 × 14.5, 10.7 | 0.5 | 0.15 | -Z | Barn | `building=barn`<br>`building=cowshed`<br>`building=stable` | Provkörd av skript i spelet |
+| Vedbod, faluröd | `SO_Vedbod_Falu` | 6.8 × 3.9, 3.7 | 1.02 | 0.0 | +Z | Shed | `building=shed` | Provkörd av skript i spelet |
+| Sjöbod, faluröd | `SO_Sjobod_01` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | +Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
+| Sjöbod, gul | `SO_Sjobod_01_Gul` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | +Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
+| Sjöbod, grå | `SO_Sjobod_01_Gra` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | +Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
+| Sjöbod, vit | `SO_Sjobod_01_Vit` | 5.7 × 10.2, 7.3 | 3.2 | 0.16 | +Z | Shed | `building=boathouse`<br>`building=shed nära vatten` | Provkörd av skript i spelet |
+| Båthus, falurött | `SO_Bathus_01` | 8.6 × 11.6, 6.4 | 3.2 | 0.5 | +Z | Shed | `building=boathouse` | Provkörd av skript i spelet |
+| Båthus, grått | `SO_Bathus_01_Gra` | 8.6 × 11.6, 6.4 | 3.2 | 0.5 | +Z | Shed | `building=boathouse` | Provkörd av skript i spelet |
+| Ladugård med brutet tak | `SO_Ladugard_01` | 27.9 × 14.5, 10.7 | 0.5 | 0.15 | +Z | Barn | `building=barn`<br>`building=cowshed`<br>`building=stable` | Provkörd av skript i spelet |
 | Maskinhall, faluröd | `SO_Maskinhall_Falu` | 41.3 × 19.2, 7.1 | 3.95 | -0.13 | +Z | Barn | `building=farm_auxiliary (stor)`<br>`building=barn (stor)` | Provkörd av skript i spelet |
 | Maskinhall, ljusgrå | `SO_Maskinhall_Ljusgra` | 41.3 × 19.2, 7.1 | 3.95 | -0.13 | +Z | Industrial | `building=warehouse`<br>`building=industrial`<br>`building=farm_auxiliary (stor)` | Provkörd av skript i spelet |
 | Fabrik | `SO_Fabrik` | 39.3 × 26.2, 19.6 | 3.9 | 0.1 | +Z | Industrial | `building=industrial`<br>`building=manufacture`<br>`building=factory` | Provkörd av skript i spelet |
 | Kyrka (Landsort) | `SO_Kyrka_Landsort` | 15.5 × 22.3, 24.0 | 1.94 | 0.19 | +Z | Church | `building=church`<br>`building=chapel` | Provkörd av skript i spelet |
 | Skola, tegel | `SO_Skola_Tegel` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Provkörd av skript i spelet |
 | Skola, tegel, utan klotter | `SO_Skola_Tegel_UtanKlotter` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Bara bilder i Workbench |
-| Livsmedelsbutik CIPCA | `SO_Lanthandel_01` | 23.2 × 19.4, 6.1 | 1.0 | 0.16 | -Z | Commercial | `building=supermarket`<br>`shop=supermarket`<br>`shop=convenience` | Provkörd av skript i spelet |
-| Systembolaget, butik (Sverige) | `SO_Systembolaget_01` | 19.4 × 16.8, 6.4 | 1.0 | 0.16 | -Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
-| Alko, butik (Finland) | `SO_Alko_01` | 20.1 × 16.8, 4.9 | 1.0 | 0.16 | -Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
-| Polishus, Sverige | `SO_Polishus_SE` | 24.3 × 16.6, 10.9 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
-| Polishus, Norge | `SO_Polishus_NO` | 24.3 × 16.6, 11.7 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
-| Polishus, Danmark | `SO_Polishus_DK` | 24.0 × 16.4, 9.3 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
-| Polishus, Finland | `SO_Polishus_FI` | 23.8 × 16.0, 10.1 | 1.0 | 0.16 | -Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Livsmedelsbutik CIPCA | `SO_Lanthandel_01` | 23.2 × 19.4, 6.1 | 1.0 | 0.16 | +Z | Commercial | `building=supermarket`<br>`shop=supermarket`<br>`shop=convenience` | Provkörd av skript i spelet |
+| Systembolaget, butik (Sverige) | `SO_Systembolaget_01` | 19.4 × 16.8, 6.4 | 1.0 | 0.16 | +Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
+| Alko, butik (Finland) | `SO_Alko_01` | 20.1 × 16.8, 4.9 | 1.0 | 0.16 | +Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
+| Polishus, Sverige | `SO_Polishus_SE` | 24.3 × 16.6, 10.9 | 1.0 | 0.16 | +Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Polishus, Norge | `SO_Polishus_NO` | 24.3 × 16.6, 11.7 | 1.0 | 0.16 | +Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Polishus, Danmark | `SO_Polishus_DK` | 24.0 × 16.4, 9.3 | 1.0 | 0.16 | +Z | Civic | `amenity=police` | Provkörd av skript i spelet |
+| Polishus, Finland | `SO_Polishus_FI` | 23.8 × 16.0, 10.1 | 1.0 | 0.16 | +Z | Civic | `amenity=police` | Provkörd av skript i spelet |
 | Polisstation med arrest, Sverige | `SO_Polishus_SE_Villa` | 15.3 × 12.7, 14.7 | 4.9 | 0.0 | +Z | Civic | `amenity=police` | Provad i spelet |
-| Bensinstation MACKAPÄR, butik | `SO_Bensinstation_Butik` | 16.1 × 14.3, 4.7 | 0.5 | 0.15 | -Z | Commercial | `amenity=fuel (byggnaden)` | Provkörd av skript i spelet |
-| Järnvägsstation, ljus | `SO_Station_01` | 40.0 × 16.6, 11.1 | 0.8 | 0.53 | -Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
-| Järnvägsstation, röd | `SO_Station_01_Rod` | 40.0 × 16.6, 11.1 | 0.8 | 0.53 | -Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
-| Korvkiosk | `SO_Korvkiosk_01` | 6.0 × 4.2, 3.9 | 0.5 | 0.15 | -Z | Kiosk | `amenity=fast_food (fristående punkt)`<br>`building=kiosk`<br>`shop=kiosk` | Provkörd av skript i spelet |
-| Dass | `SO_Dass_01` | 2.0 × 2.4, 2.6 | 0.4 | 0.22 | -Z | Shed | `building=toilets (på landet)`<br>`amenity=toilets (på landet)`<br>`vid fritidshus och sjöbodar` | Provkörd av skript i spelet |
+| Bensinstation MACKAPÄR, butik | `SO_Bensinstation_Butik` | 16.1 × 14.3, 4.7 | 0.5 | 0.15 | +Z | Commercial | `amenity=fuel (byggnaden)` | Provkörd av skript i spelet |
+| Järnvägsstation, ljus | `SO_Station_01` | 40.0 × 16.6, 11.1 | 0.8 | 0.55 | +Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
+| Järnvägsstation, röd | `SO_Station_01_Rod` | 40.0 × 16.6, 11.1 | 0.8 | 0.55 | +Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
+| Korvkiosk | `SO_Korvkiosk_01` | 6.0 × 4.2, 3.9 | 0.5 | 0.15 | +Z | Kiosk | `amenity=fast_food (fristående punkt)`<br>`building=kiosk`<br>`shop=kiosk` | Provkörd av skript i spelet |
+| Dass | `SO_Dass_01` | 2.0 × 2.4, 2.6 | 0.4 | 0.22 | +Z | Shed | `building=toilets (på landet)`<br>`amenity=toilets (på landet)`<br>`vid fritidshus och sjöbodar` | Provkörd av skript i spelet |
 
 ## Landmärken och hela anläggningar
 
 | Namn | Prefab | Mått x × z, höjd (m) | Grund under origo | Golv | Framsida | Kategori | Kartdata (OSM) | Läge |
 |---|---|---|---|---|---|---|---|---|
-| Bensinstation MACKAPÄR, hela macken | `SO_Bensinstation_Mackapar` | 28.2 × 31.7, 1.6 | 0.5 | 0.04 | -Z | landmark | `amenity=fuel (punkt eller yta)` | Inte testad |
-| Vattentorn, svampformat | `SO_Vattentorn_Svamp` | 21.7 × 22.1, 31.6 | 0.6 | 0.15 | -Z | landmark | `man_made=water_tower` | Provkörd av skript i spelet |
-| Vattentorn, tegel | `SO_Vattentorn_Tegel` | 10.3 × 10.3, 28.2 | 0.6 | 0.15 | -Z | landmark | `man_made=water_tower` | Provkörd av skript i spelet |
+| Bensinstation MACKAPÄR, hela macken | `SO_Bensinstation_Mackapar` | 28.2 × 31.7, 1.6 | 0.5 | 0.04 | +Z | landmark | `amenity=fuel (punkt eller yta)` | Inte testad |
+| Vattentorn, svampformat | `SO_Vattentorn_Svamp` | 21.7 × 22.1, 31.6 | 0.6 | 0.15 | +Z | landmark | `man_made=water_tower` | Provkörd av skript i spelet |
+| Vattentorn, tegel | `SO_Vattentorn_Tegel` | 10.3 × 10.3, 28.2 | 0.6 | 0.15 | +Z | landmark | `man_made=water_tower` | Provkörd av skript i spelet |
 
 ## Fristående objekt
 
 | Namn | Prefab | Mått x × z, höjd (m) | Grund under origo | Golv | Framsida | Kategori | Kartdata (OSM) | Läge |
 |---|---|---|---|---|---|---|---|---|
-| Bensinstation, skärmtak | `SO_Bensinstation_Skarmtak` | 16.0 × 9.0, 5.6 | 0.5 | 0.0 | -Z | objekt | `amenity=fuel + building=roof` | Provkörd av skript i spelet |
+| Bensinstation, skärmtak | `SO_Bensinstation_Skarmtak` | 16.0 × 9.0, 5.6 | 0.5 | 0.0 | +Z | objekt | `amenity=fuel + building=roof` | Provkörd av skript i spelet |
 | Bensinstation, prisskylt | `SO_Bensinstation_Prisskylt` | 2.5 × 0.9, 6.1 | 0.5 | 0.0 | ? | objekt | `amenity=fuel (vid vägen)` | Provkörd av skript i spelet |
 | Bensinpump | `SO_Bensinpump_01` | 1.3 × 0.6, 2.1 | 0 | 0.0 | ? | objekt | `amenity=fuel (under skärmtaket)` | Inte testad |
 | Perrong, 20 m | `SO_Perrong_20m` | 20.0 × 4.0, 3.1 | 0.8 | 0.0 | +Z | objekt | `railway=platform` | Inte testad |
 | Perrongramp | `SO_Perrong_Ramp` | 5.0 × 3.9, 0.5 | 0.8 | 0.0 | +Z | objekt | `railway=platform (ändarna)` | Inte testad |
 | Järnvägsspår, 20 m | `SO_Spar_20m` | 20.0 × 3.7, 0.3 | 0.5 | 0.0 | ? | objekt | `railway=rail` | Inte testad |
-| Stoppbock | `SO_Stoppbock` | 2.0 × 2.6, 1.2 | 0 | 0.0 | -X | objekt | `railway=buffer_stop` | Inte testad |
-| Telefonkiosk | `SO_Telefonkiosk_01` | 1.3 × 1.3, 2.5 | 0.5 | 0.0 | -Z | objekt | `amenity=telephone`<br>`emergency=phone` | Provkörd av skript i spelet |
+| Stoppbock | `SO_Stoppbock` | 2.6 × 2.0, 1.2 | 0 | 0.0 | +Z | objekt | `railway=buffer_stop` | Inte testad |
+| Telefonkiosk | `SO_Telefonkiosk_01` | 1.3 × 1.3, 2.5 | 0.5 | 0.0 | +Z | objekt | `amenity=telephone`<br>`emergency=phone` | Provkörd av skript i spelet |
 | Anslagstavla, tom | `SO_Anslagstavla_01` | 2.5 × 0.9, 2.3 | 0.7 | 0.0 | +Z | objekt | `information=board` | Provkörd av skript i spelet |
 | Anslagstavla, landsbygd | `SO_Anslagstavla_Landsbygd_01` | 4.0 × 0.9, 2.2 | 0.7 | 0.0 | +Z | objekt | `information=board (utanför tätort)` | Provkörd av skript i spelet |
 | Anslagstavla, tätort | `SO_Anslagstavla_Tatort_01` | 2.7 × 0.3, 2.6 | 0.6 | 0.0 | +Z | objekt | `information=board (i tätort)` | Provkörd av skript i spelet |
@@ -215,7 +215,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 - **Maskinhall, ljusgrå** (`SO_Maskinhall_Ljusgra`): Färgvarianten SO_Maskinhall_Falu provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
 - **Fabrik** (`SO_Fabrik`): Skriptat speltest 2026-12-22 10:17: 23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat.
 - **Kyrka (Landsort)** (`SO_Kyrka_Landsort`): Skriptat speltest 2026-12-22 10:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.
-- **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-22 10:17: 79 av 79 dörrar går upp. 5 av 5 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
+- **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-26 12:04: 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
 - **Skola, tegel, utan klotter** (`SO_Skola_Tegel_UtanKlotter`): Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23.
 - **Livsmedelsbutik CIPCA** (`SO_Lanthandel_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
 - **Systembolaget, butik (Sverige)** (`SO_Systembolaget_01`): Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
@@ -273,7 +273,7 @@ Inget.
 
 ## Nya prefabs utan uppgifter i katalogen
 
-Inga.
+- `Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr_H.et`
 
 ## Placeras aldrig av kartan
 

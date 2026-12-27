@@ -6,8 +6,8 @@ bilder  .tmp\sexhus\shots; test = det samlade speltestet men bara dessa hus -> .
 import json, math, os, shutil, subprocess, sys, threading, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; KIT = ROOT.parent / "workbench-api-baseline/tools"
-sys.path[:0] = [str(HERE), str(KIT), str(ROOT / "tools/utstallning"), str(ROOT / "tools/speltest")]
-import wb, data as D, affischer  # noqa: E401,E402
+sys.path[:0] = [str(HERE), str(KIT), str(ROOT / "tools/utstallning"), str(ROOT / "tools/speltest"), str(ROOT / "tools/riktning")]
+import wb, data as D, affischer, riktning  # noqa: E401,E402
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 SESSION, WBQ, TMP, PY, MOD = "nordic-sexhus", Path(r"Q:\Claude\wb"), ROOT / ".tmp/sexhus", sys.executable, ROOT / "mod/SkandinaviskaObjekt"
 VNAMN, VGUID = "SO_Test_Sexhus", "5A07E57A11D1DA90"
@@ -83,7 +83,7 @@ def varld():
                       ("i_forhor", (4.6, 1.95, -.4), (.35, -.16, -1)), ("i_utrustning", (8.1, 1.95, -.4), (.4, -.12, -1)), ("i_omkladning", (-4.7, 1.95, 2.5), (-1, -.12, .55)), ("i_personal", (-3.8, 1.95, 2.5), (.85, -.12, .6)), ("i_arrest", (10.3, 1.95, 2.4), (-.4, -.2, 1)), ("i_korridor", (-10.2, 1.9, 1.0), (1, -.06, 0))):
                 bild(*q)
     klasser = "".join(f"  ENTResourceClass {k}{'' if k == 'PC' else ' : PC'} {{\n  }}\n" for k in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); W = MOD / "Worlds"
-    U.skriv(W / f"{VNAMN}.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n'); U.skriv(W / f"{VNAMN}.ent.meta", f'MetaFileClass {{\n Name "{VARLD}"\n Configurations {{\n{klasser} }}\n}}\n'); U.skriv(W / f"{VNAMN}_Layers/default.layer", "".join(lager))
+    U.skriv(W / f"{VNAMN}.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n'); U.skriv(W / f"{VNAMN}.ent.meta", f'MetaFileClass {{\n Name "{VARLD}"\n Configurations {{\n{klasser} }}\n}}\n'); U.skriv(W / f"{VNAMN}_Layers/default.layer", riktning.lager("".join(lager)))
     (TMP / "platser.json").write_text(json.dumps(plats), encoding="utf-8"); (TMP / "shots.txt").write_text("\n".join(S) + "\n", encoding="utf-8"); print(len(plats), "hus,", len(S), "bilder")
 
 

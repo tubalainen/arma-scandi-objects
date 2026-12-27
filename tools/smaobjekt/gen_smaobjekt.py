@@ -36,7 +36,12 @@ def put(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     put(MOD / rel, text)
     if not (MOD / (rel + ".meta")).exists():
         m = ["MetaFileClass {", f' Name "{{{gid(rel)}}}{rel}"', " Configurations {"]
@@ -369,7 +374,7 @@ if sf.exists():
         gy = mark(S["x"] + x, S["z"] + z)
         L.append(f'{cls} SO_SMA_{k.upper()} : "{P[k]}" {{\n coords {num(S["x"] + x)} {0 if hus else num(gy)} {num(S["z"] + z)}\n'
                  + (f" angles 0 {yaw} 0\n" if yaw else "") + "}\n")
-    put(MOD / "Worlds/SO_Test_GM_Layers/smaobjekt.layer", "".join(L))
+    put(MOD / "Worlds/SO_Test_GM_Layers/smaobjekt.layer", riktning.lager("".join(L)))
     SH = {"korv_sv": ((-6, 2.2, -7.5), (.2, 1.6, 0)), "korv_fram": ((-.4, 1.75, -4.6), (-.4, 1.75, 0)), "korv_no": ((7, 3.2, 6), (0, 1.4, 0)),
           "korv_inne": ((1.75, 1.8, .1), (-1.6, 1.15, -.1)), "korv_inne2": ((-1.7, 1.8, 0), (2.1, 1.15, .1)), "telefon": ((8.2, 1.7, -4.2), (6.45, 1.3, -.5)), "telefon_bak": ((4.6, 1.7, 2.4), (6.5, 1.3, -.5)),
           "telefon_nara": ((6.5, 1.7, -2.2), (6.5, 1.4, .2)), "postlador": ((4.5, 1.4, -3.4), (4.95, 1.0, -1.2)), "brevlador": ((-8.9, 1.6, -10.4), (-8.6, .9, -7)),

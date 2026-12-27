@@ -1,7 +1,7 @@
-# Samlat speltest 2026-12-26 12:04
+# Samlat speltest 2026-12-27 10:49
 
-## SO_Skola_Tegel: godkänt
-Testfil: speltest\skola.txt. 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.
+## SO_Vedbod_Falu: godkänt
+Testfil: speltest\smahus.txt. 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.
 
 ## Inte körda
 - SO_Bensinstation_Butik: godkänt i en tidigare samlad körning, oförändrat
@@ -26,11 +26,11 @@ Testfil: speltest\skola.txt. 79 av 79 dörrar går upp. 14 av 14 gångvägar fri
 - SO_Polishus_FI: godkänt i en tidigare samlad körning, oförändrat
 - SO_Sjobod_01: godkänt i en tidigare samlad körning, oförändrat
 - SO_Bathus_01: godkänt i en tidigare samlad körning, oförändrat
+- SO_Skola_Tegel: godkänt i en tidigare samlad körning, oförändrat
 - SO_Garage_Vit: godkänt i en tidigare samlad körning, oförändrat
 - SO_Friggebod_Falu: godkänt i en tidigare samlad körning, oförändrat
 - SO_Forrad_Falu: godkänt i en tidigare samlad körning, oförändrat
 - SO_Forrad_Liten_Falu: godkänt i en tidigare samlad körning, oförändrat
-- SO_Vedbod_Falu: godkänt i en tidigare samlad körning, oförändrat
 - SO_Carport_01: godkänt i en tidigare samlad körning, oförändrat
 - SO_Korvkiosk_01: godkänt i en tidigare samlad körning, oförändrat
 - SO_Telefonkiosk_01: godkänt i en tidigare samlad körning, oförändrat

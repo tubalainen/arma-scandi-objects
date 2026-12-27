@@ -167,8 +167,13 @@ def put(p, t):
         p.write_text(t, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls):
     """Skriver filen, och .meta bara om den saknas: ett GUID byts aldrig."""
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     m = MOD / (rel + ".meta"); put(MOD / rel, text)
     if m.exists():
         return namn_i(m)
@@ -346,5 +351,5 @@ for namn, (h, O, ops) in HUSEN.items():
     test += [f"C {n} {f3((p[0] * s, *p[1:]))} {f3((d[0] * s, *d[1:]))}" for n, p, d in C] + ["B"]
 spara()
 sp = (TMP / "torr_sexhus.txt") if "SEXHUS_MOD" in os.environ else ROOT / "speltest/sexhus.txt"
-put(sp, "\n".join(test) + "\n"); (TMP / "prefabs.json").write_text(json.dumps(dict(hus=HREF, delar={n: REF[n] for n in D.PROPS}, affischer={a: REF["aff:" + a] for a in affischer.A}), indent=1), encoding="utf-8")
+put(sp, riktning.speltest("\n".join(test) + "\n")); (TMP / "prefabs.json").write_text(json.dumps(dict(hus=HREF, delar={n: REF[n] for n in D.PROPS}, affischer={a: REF["aff:" + a] for a in affischer.A}), indent=1), encoding="utf-8")
 print("egen Hierarchy på:", ", ".join(sorted(k for k, v in LOS.items() if v))); print(len(HREF), "hus,", len(D.PROPS), "delar,", len(affischer.A), "affischer,", len(test), "testrader")

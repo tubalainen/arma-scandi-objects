@@ -203,6 +203,8 @@ mappen laddas av Workbench utan registrering [V]. Tomt x 1605–1670, z 2895 (f�
   - Höbalar: staplingen räknade med gränslådan, som tar med löst strå. Balarnas fasta kropp är 0.03 till 1.12 (stor) och 0.08 till 0.44 (liten) över origo. Stapla med 1.10 och 0.36.
   - Ladugården: innerväggen x = -9.3 är öppen för |z| < 0.84 (korridoren). Häng inget där.
   - `SO_Skola_Tegel_UtanKlotter` skrivs av `gen_skola.py`: samma hus, egen möblering utan de 73 klotterdekalerna (skylten SKOLA är kvar).
+- **1.0.6 publicerad 2026-12-27 10:11** (ägarens ja: "Ja, fabriken först"). Innehåller bara `SO_Fabrik.et` utöver 1.0.5, byggd ur en egen kopia av main (`tools\riktning\snabbslapp.py`),
+  jämförd fil för fil med det släppta 1.0.5-paketet och provad med server och två klienter på samma paket. De vända husen hör till 1.0.7.
 - **1.0.5 publicerad 2026-12-26 12:53** (ägarens ja samma dag: "Allt ser bra, gör en ny release på workshoppen"). 332 MB, 453 prefabs. Vända dörrar som blockerade, låsbara celler, `SO_Polishus_SE_Villa`, två skyltar, fliken har 279 objekt. Före släpp: dämpning 0 kvar, 0 fel, Game Master-prov 281 av 281, beroendeprov 453 av 453. Bilder och omslag är oförändrade sedan 1.0.4.
   - Köslot för GM-provet: `python tools\gm\run_gm.py slot gen,spel` (första ordet måste stå med). Kopian byggs före med `run_gm.py nu kopia,gen`.
   - Sidans korta text och beskrivning säger fortfarande "over 180 objects". Ny text för ägaren: `publicering_1.0.5\1_summary.txt` och `2_description.txt` (ersätter dem i 1.0.4).
@@ -335,14 +337,14 @@ W under_taket -6 1.2 0 6 1.2 0
 ## Järnvägsstation "Älgsjö" (2026-12-22)
 - `Prefabs/Structures/Infrastructure/Nordic/Station/`: `SO_Station_01.et` (ockra), `SO_Station_01_Rod.et` (falurött, samma modell), moduler `SO_Perrong_20m`, `SO_Perrong_Ramp`, `SO_Spar_20m`, `SO_Stoppbock` och 12 fristående A1-affischer `Reklam/SO_Reklam_*.et` (påhittade märken, går att hänga i andra hus). Prefabarna skrivs av generatorn först efter importen i kö-slotten nordic-station.
 - Verktyg i `tools\station\`: `bygg.sh` (Blender -> FBX + station.json), `make_grafik.py` (skyltatlas), `make_reklam.py` (affischer ur `reklam\`), `detaljer.py` (smådetaljer), `gen_station.py` (prefabs; `--check` = ritningskontroller utan Workbench), `tomt.py`, `run_station.py`. Testpunkter: `speltest\station.txt` (skrivs av generatorn).
-- Spårmitt ligger 11.12 m från husets origo mot perrongsidan (+Z), 1.62 m från perrongkanten. Modulerna läggs med 20 m delning.
+- Spårmitt ligger 11.12 m från husets origo mot perrongsidan (-Z sedan 2026-12-27, gatan är framsidan), 1.62 m från perrongkanten. Modulerna läggs med 20 m delning.
 - Lärdom: kör hela generatorn torrt mot påhittade .meta-filer före turen. Det hittade att `.tmp\ladugard\probe_out.txt` hade skrivits över, så använd en egen kopia av mätdata från andra trådar.
 - Importerad 2026-12-22 utan fel; rättvänt och ej speglat enligt bilderna. INTE provat i spel än: dörrarnas riktning, gångvägar, rivning (samlat speltest).
 - Fälla: prefabs som ärver `Props_Base`/`DestructibleMultiPhase_Props_Base` har `Flags 0x403` utan RELATIVE_Y (0x80000), så lagrets y är ABSOLUT höjd. `Building_Base` har 0x80403 (y räknas från marken). Spår- och perrongmodulerna är alltså absoluta.
 - `ST_roofing_tiles_ceramic_03` är grå och ser ut som träspån när den tonas röd. Rött tegel: `ST_roofing_tiles_ceramic_02` (BCR + NMO). `ST_WoodPlanks_Floor_01` är grå, och `ST_WoodPlain_*` saknar brädfogar (ledstänger, lister). Titta på en textur: `tools\tavlor\edds2png.py`.
 
 ## Vattentorn: betongsvamp och tegeltorn (2026-12-22)
-- `Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.et` (60-tal, 31.6 m, r 10.8, driftrum i söder) och `SO_Vattentorn_Tegel.et` (1910-tal, 28 m, r 5.2, koppartak). Entré i söder (lokala -Z). Ruiner i `Dst/`. Inte importerade eller provade i Workbench när detta skrevs.
+- `Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.et` (60-tal, 31.6 m, r 10.8, driftrum i söder) och `SO_Vattentorn_Tegel.et` (1910-tal, 28 m, r 5.2, koppartak). Entrén är framsidan, lokala +Z (sedan 2026-12-27). Ruiner i `Dst/`. Inte importerade eller provade i Workbench när detta skrevs.
 - Första importen (2026-12-22 11:02) kraschade Workbench: access violation vid "Finalizing material" av `SO_VTorn_Pipe.emat`, som importen själv skapat ett ögonblick tidigare. Orsaken är inte fastställd (andra hus importeras utan krasch på samma sätt). `gen_vattentorn.py --mat` skriver därför alla `.emat` och `MaterialAssigns` i `.xob.meta` FÖRE importen, så att Workbench inte behöver skapa några. Andra importen 12:20 gick igenom utan krasch, på 3 min.
 - Bekräftat i Workbenchs bilder: egna split-normaler ger mjuka runda väggar, rinnmärken med MatPBRDecal på egna ytor syns, 130x72-fönstret vridet 90 grader (roll) sitter rätt, tavlor och affischer vetter inåt, bordsfoton står rätt. INTE provat: dörrar, gång i trappan, rivning (väntar på det samlade speltestet) och LOD på långt håll för svampen (skymd av träd).
 - Verktyg i `tools\vattentorn\`: `vattentorn.py` (Blender, `svamp|tegel|svamp_ruin|tegel_ruin`; `bygg.sh` kör alla), `make_tex.py` (egen koppar och rinnmärken), `gen_vattentorn.py` (prefabs, inredning, kontroller, `speltest\vattentorn.txt`; utan .xob.meta bara kontroller och speltestfil), `rendera.py` (Cycles-provbilder med spelets texturer), `tomt.py` (tomter ur spelets terrängfiler, utan Workbench), `run_vattentorn.py` (könamn nordic-vattentorn: `import,site,gen,capture,stop`).
@@ -379,7 +381,7 @@ Skript i `tools\smaobjekt\`. `bygg.sh` bygger och kontrollerar utan Workbench, `
 - Rader i `tools\objektlista\katalog.py` läggs in av tråden för objektlistan.
 
 ## Sjöbod, båthus och eka (2026-12-22)
-- `Prefabs/Structures/Infrastructure/Nordic/Sjobod/`: `SO_Sjobod_01` (röd, `_Gul`, `_Gra`, `_Vit`), `SO_Bathus_01` (röd, `_Gra`), `SO_Eka_01`, `SO_Bathus_Port`. Ruiner i `Dst/`. Lokal -Z är vattensidan. Båthusets och ekans y=0 är vattenlinjen.
+- `Prefabs/Structures/Infrastructure/Nordic/Sjobod/`: `SO_Sjobod_01` (röd, `_Gul`, `_Gra`, `_Vit`), `SO_Bathus_01` (röd, `_Gra`), `SO_Eka_01`, `SO_Bathus_Port`. Ruiner i `Dst/`. Lokal +Z är vattensidan (sedan 2026-12-27). Båthusets och ekans y=0 är vattenlinjen.
 - Verktyg i `tools\sjobod\`: `bygg.sh` (Blender), `matt.py` (mått på vanillas prefabs utan Workbench), `gen_sjobod.py` (material, prefabs, möbler, kontroller; miljövariabeln `SO_MOD` = torrkörning mot en kopia), `SO_SjoStrandPlugin.c` (mäter strandlinjen och höjden på bord och hyllor), `tomt.py`, `run_sjobod.py` (könamn nordic-sjobod; `SJO_FBX` och `SJO_SHOTS` begränsar import och bilder).
 - Ärvt dörrblad som skrivs över i en egen DoorSet: ta med `Hierarchy "{7642683606C70747}" { PivotID "Socket_door_left" }` (resp. right). Utan den hamnade båda portbladen vid karmens origo, ovanpå varandra. Rättat och kontrollerat på bild 13:04.
 - Havsytan syns inne i en öppen båt: durken måste vara tät och ligga över vattenlinjen (13 cm här). Rättat och kontrollerat på bild 13:04.
@@ -558,3 +560,24 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Prov: `tools\mpprov\run_mpprov.py` (könamn nordic-fabrik) kör `ArmaReforgerServerDiag.exe` som dedikerad server och spelets Diag som klient, med ett litet provaddon.
   Klient 1 är inne när huset sätts ut, klient 2 ansluter efteråt och har Game Master öppet när ett andra hus sätts ut. Kör det för nya hus som ärver spelets.
 - Packad mod provad 22:27: inga fel, klienten ser 21 dörrar som servern. Inte provat: Garphyttan, ägarens server och de 17 moddarna.
+
+## Framsidan mot pilen (2026-12-27, ägarens önskemål)
+
+- Regel: objektets framsida ska vara lokal **+Z**. Pilen vid utplacering i Game Master och Workbench pekar åt objektets +Z (spelets `SCR_PreviewEntityEditorUIComponent.c`,
+  kontrollerat på bild med spelets egen `DirIndicator.et`). Nya hus byggs så från början.
+- Alla 279 objekt i fliken granskade: 225 rätt, 37 vridna kring samma origo, 16 utan framsida, 1 inte åtgärdad (`SO_Forrad_Falu`, spelets skjul med dörren på gaveln).
+  Tabell `objektlista\riktning.md`, mått och dörrar före och efter `objektlista\riktning.json`. Namn, GUID och sökvägar är oförändrade.
+- Vridna hus vrids även i redan byggda kartor: nytt yaw = gammalt yaw - `vriden_grader`.
+- `tools\riktning\riktning.py` är enda stället med graderna (GRAD). Husens ritningar har kvar sina gamla koordinater. Generatorerna vrider när de skriver:
+  `vrid_scen` före FBX-exporten i Blender, `prefab(rel, text)`, `lager(text)` och `speltest(text)` i `gen_*.py`. Ändra alltså i ritningen som förut och tänk på att filen i `mod\` är vriden.
+- `run_riktning.py sattin` vred de färdiga filerna en gång. Kör den aldrig igen: det vrider tillbaka. Den har en spärr i `.tmp\riktning\satt_in.klar`.
+- Fälla: ett barn utan egen `angles`-rad ärver vinkeln från sin prefabs rot (många av spelets saker har `0 68 0`). Ny rad = ärvd vinkel + vridningen, inte bara vridningen.
+- Fälla: dörrar och möbler vars egen prefab också är vriden (kassorna) ska ha förälderns vridning minus sin egen.
+- Vedboden (`Shed_03`) är öppen åt alla fyra hållen, bara innehållet är vridet. 60-talsvillorna har entré och garage på båda långsidorna och är inte vridna.
+- Fälla: vrid aldrig möbelfilen som grupp (`angles 0 180 0` på barnet i huset). I spelet står saker med egen `Hierarchy` kvar på gamla platsen, trots att räkningen på papper stämmer.
+  Möbelfilen vrids därför sak för sak (`riktning.grad` på `*_furniture*`). Hittades av speltestet 2026-12-27: 10 av 23 hus hade stopp i gångvägarna.
+- Provat 2026-12-27: speltest på alla 23 hus och byggnader (dörrar, gångvägar, rivning), celltest 125 av 125, öppna dörrar samma anmärkningar som i 1.0.5 fast spegelvända.
+  Färgvarianterna delar modell och inredning med huvudvarianten och är inte provspelade var för sig. Kartgeneratorn räknar om vinklarna i versioner efter 3.1.4 (PR 868).
+- Fälla: Workshop-sidan mellanlagras i timmar (Cloudflare). Läs den med ett slumpat `?x=...` i adressen, annars ser en ny version ut att saknas.
+- Släpp av de vända husen: stegen `publikpack,vandamp` (packar, server och två klienter för sex hus) och sedan `vandaut` (laddar upp det provade paketet).
+- Bilder med pilen: `run_riktning.py pilalla` (könamn nordic-riktning) tar alla vridna objekt i en enda Workbench-start.

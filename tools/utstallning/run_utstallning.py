@@ -99,7 +99,7 @@ def varld():
             bild("bord", x, z, 1.7, (p["x"], .9, p["z"]))
     for p in P:
         if p["kv"] == "vatten":
-            t = math.radians(p["yaw"] + 180 + 35)           # snett från vattensidan (-Z)
+            t = math.radians(p["yaw"] + 35)                 # snett från vattensidan (+Z)
             x, z = p["x"] + 17 * math.sin(t), p["z"] + 17 * math.cos(t)
             bild(p["namn"], x, z, 4.5, (p["x"], 2, p["z"]))
     (TMP / "shots.txt").write_text("\n".join(S) + "\n", encoding="utf-8")

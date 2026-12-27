@@ -33,8 +33,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -11 1.81 -4.9
-     m_vAngles 0 0 0
+     m_vPosition 11 1.81 4.9
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{7037D1D528060C1D}" {
      m_iParentID 1
@@ -53,8 +53,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -6 1.81 -4.9
-     m_vAngles 0 0 0
+     m_vPosition 6 1.81 4.9
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{7F96B7083A6EDD8D}" {
      m_iParentID 3
@@ -73,8 +73,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -4 1.81 -4.9
-     m_vAngles 0 0 0
+     m_vPosition 4 1.81 4.9
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{64C42168C0522AE0}" {
      m_iParentID 5
@@ -93,8 +93,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -2 1.81 -4.9
-     m_vAngles 0 0 0
+     m_vPosition 2 1.81 4.9
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{64610AFC004D9B85}" {
      m_iParentID 7
@@ -113,8 +113,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 0 1.81 -4.9
-     m_vAngles 0 0 0
+     m_vPosition 0 1.81 4.9
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{F5C472BE3A934821}" {
      m_iParentID 9
@@ -133,8 +133,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -11 1.81 4.9
-     m_vAngles 0 180 0
+     m_vPosition 11 1.81 -4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{9A6247DF2C6DA92A}" {
      m_iParentID 11
@@ -153,8 +153,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -8 1.81 4.9
-     m_vAngles 0 180 0
+     m_vPosition 8 1.81 -4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{BDF85ADFF39A3FC6}" {
      m_iParentID 13
@@ -173,8 +173,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -6 1.81 4.9
-     m_vAngles 0 180 0
+     m_vPosition 6 1.81 -4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{B251A31B9826CB8A}" {
      m_iParentID 15
@@ -193,8 +193,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -4 1.81 4.9
-     m_vAngles 0 180 0
+     m_vPosition 4 1.81 -4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{085D8113AE7F21FC}" {
      m_iParentID 17
@@ -213,8 +213,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -2 1.81 4.9
-     m_vAngles 0 180 0
+     m_vPosition 2 1.81 -4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{2EB9E6DD996A922C}" {
      m_iParentID 19
@@ -233,8 +233,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 0 1.81 4.9
-     m_vAngles 0 180 0
+     m_vPosition 0 1.81 -4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{E9864D4B522741FA}" {
      m_iParentID 21
@@ -253,8 +253,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -12.9 1.81 -2.8
-     m_vAngles 0 90 0
+     m_vPosition 12.9 1.81 2.8
+     m_vAngles 0 270 0
     }
     SCR_BasePreviewEntry "{FF8E5508E6CABBAE}" {
      m_iParentID 23
@@ -273,8 +273,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -12.9 1.81 2.8
-     m_vAngles 0 90 0
+     m_vPosition 12.9 1.81 -2.8
+     m_vAngles 0 270 0
     }
     SCR_BasePreviewEntry "{19A527425C16CA14}" {
      m_iParentID 25
@@ -293,8 +293,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -12.9 5.71 -1.4
-     m_vAngles 0 90 0
+     m_vPosition 12.9 5.71 1.4
+     m_vAngles 0 270 0
     }
     SCR_BasePreviewEntry "{580DCEF3EE40A888}" {
      m_iParentID 27
@@ -323,8 +323,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -12.9 5.71 1.4
-     m_vAngles 0 90 0
+     m_vPosition 12.9 5.71 -1.4
+     m_vAngles 0 270 0
     }
     SCR_BasePreviewEntry "{8E748C911DB47E3B}" {
      m_iParentID 30
@@ -353,8 +353,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -12.9 8.21 0
-     m_vAngles 0 90 0
+     m_vPosition 12.9 8.21 0
+     m_vAngles 0 270 0
     }
     SCR_BasePreviewEntry "{9D51398D2509B5AF}" {
      m_iParentID 33
@@ -373,8 +373,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 12.9 1.81 -2.8
-     m_vAngles 0 270 0
+     m_vPosition -12.9 1.81 2.8
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{926D4C10C32C97C7}" {
      m_iParentID 35
@@ -393,8 +393,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 12.9 1.81 2.8
-     m_vAngles 0 270 0
+     m_vPosition -12.9 1.81 -2.8
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{C46827C8733C73C0}" {
      m_iParentID 37
@@ -413,8 +413,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 12.9 5.71 -1.4
-     m_vAngles 0 270 0
+     m_vPosition -12.9 5.71 1.4
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{6260EDC007B68F7E}" {
      m_iParentID 39
@@ -443,8 +443,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 12.9 5.71 1.4
-     m_vAngles 0 270 0
+     m_vPosition -12.9 5.71 -1.4
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{E3B3ECF30538F29C}" {
      m_iParentID 42
@@ -473,8 +473,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 12.9 8.21 0
-     m_vAngles 0 270 0
+     m_vPosition -12.9 8.21 0
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{C1B86D0D9A9C5D63}" {
      m_iParentID 45
@@ -493,8 +493,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -8.35 0.15 -4.9
-     m_vAngles 0 180 0
+     m_vPosition 8.35 0.15 4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{858AC37EE583F6AA}" {
      m_iParentID 47
@@ -513,8 +513,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -12.9 0.15 0
-     m_vAngles 0 270 0
+     m_vPosition 12.9 0.15 0
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{E75FF4E867F4E68E}" {
      m_iParentID 49
@@ -533,8 +533,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 8 0.15 -4.9
-     m_vAngles 0 180 0
+     m_vPosition -8 0.15 4.9
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D4887FAD78DC88EB}" {
      m_iParentID 51
@@ -563,8 +563,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 8 0.15 4.9
-     m_vAngles 0 0 0
+     m_vPosition -8 0.15 -4.9
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{A5BCBEE69329A57D}" {
      m_iParentID 54
@@ -593,8 +593,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 3 0.15 -2.6
-     m_vAngles 0 270 0
+     m_vPosition -3 0.15 2.6
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{36FBE5F1A3B72C2D}" {
      m_iParentID 57
@@ -623,8 +623,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -9.3 0.15 -2.8
-     m_vAngles 0 270 0
+     m_vPosition 9.3 0.15 2.8
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{A5256AF2AB130A20}" {
      m_iParentID 60
@@ -653,8 +653,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -9.3 0.15 2.8
-     m_vAngles 0 270 0
+     m_vPosition 9.3 0.15 -2.8
+     m_vAngles 0 90 0
     }
     SCR_BasePreviewEntry "{21EF0540534D3311}" {
      m_iParentID 63

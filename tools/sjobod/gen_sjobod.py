@@ -53,7 +53,12 @@ def put_file(path, text):
         path.write_text(text, encoding="utf-8", newline="\n")
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls, guid=None):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     guid = guid or gid("res:" + rel)
     cfg = "".join(f"  {cls} {p}{'' if i == 0 else ' : PC'} {{\n  }}\n" for i, p in
                   enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]))
@@ -566,7 +571,7 @@ if READY and (TMP / "site.json").exists():
             (cx, cz), d = rot(c[0], c[2], yaw), direction(c, t)
             dx, dz = rot(d[0], d[2], yaw)
             shots.append(f"{k}_{vn}|{s['x'] + cx:.2f} {s['y'] + c[1]:.2f} {s['z'] + cz:.2f}|{dx:.3f} {d[1]:.3f} {dz:.3f}")
-    put_file(MOD / "Worlds/SO_Test_GM_Layers/sjobod.layer", lager)
+    put_file(MOD / "Worlds/SO_Test_GM_Layers/sjobod.layer", riktning.lager(lager))
     (TMP / "shots.txt").write_text("\n".join(shots) + "\n", encoding="utf-8")
     print("lager och", len(shots), "bilder")
 GF.write_text(json.dumps(guids, indent=1, sort_keys=True), encoding="utf-8")

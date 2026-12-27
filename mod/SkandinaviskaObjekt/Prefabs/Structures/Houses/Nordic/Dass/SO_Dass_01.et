@@ -23,7 +23,8 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
  {
   GenericEntity : "{9F69116885269D82}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et" {
    ID "5928CCD55CF86C9B"
-   coords -0.455 0.228 -0.902
+   coords 0.455 0.228 0.902
+   angles 0 180 0
   }
  }
 }

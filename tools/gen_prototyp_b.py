@@ -51,7 +51,12 @@ def _put(path, text: str) -> None:
         pass
     path.write_text(text, encoding="utf-8", newline="\n")
 
+sys.path.append(str(Path(__file__).resolve().parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel: str, text: str, guid: str, cls: str) -> str:
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True)
     _put(MOD / rel, text)
     _put(MOD / (rel + ".meta"), meta(rel, guid, cls))

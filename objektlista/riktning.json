@@ -1,0 +1,9060 @@
+{
+ "om": "Objekt vars innehåll vridits medurs kring samma origo. Redan byggda kartor: lägg till -vriden_grader på yaw för att huset ska stå som förut.",
+ "objekt": [
+  {
+   "namn": "SO_Lamellhus_3van",
+   "prefab": "{F812A0AD63E4A48A}Prefabs/Structures/Houses/Nordic/SO_Lamellhus_3van.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "trapphusdörrarna",
+   "fore": {
+    "mins": [
+     -12.5,
+     -0.5,
+     -6.4
+    ],
+    "maxs": [
+     12.5,
+     12.852,
+     7.1
+    ],
+    "golv_m": 0.45,
+    "dorrar": [
+     {
+      "modell": "HatchDoor_Lightbeacon_L_EXT_COV_B.xob",
+      "pos": [
+       -1.566,
+       9.947,
+       -4.398
+      ],
+      "z_axel": [
+       0.0,
+       0.927,
+       -0.375
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.0,
+       0.45,
+       -4.85
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+      "pos": [
+       0.638,
+       0.45,
+       -4.952
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       7.3,
+       6.45,
+       1.0
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       7.392,
+       6.45,
+       1.658
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       1.6,
+       6.45,
+       -3.4
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       1.692,
+       6.45,
+       -2.742
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       4.2,
+       6.45,
+       4.854
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       4.85,
+       6.45,
+       4.75
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -7.3,
+       6.45,
+       1.0
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -7.208,
+       6.45,
+       1.658
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -1.6,
+       6.45,
+       -3.4
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -1.692,
+       6.45,
+       -4.058
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -4.2,
+       6.45,
+       4.854
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -3.55,
+       6.45,
+       4.75
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       7.3,
+       3.45,
+       1.0
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       7.392,
+       3.45,
+       1.658
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       1.6,
+       3.45,
+       -3.4
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       1.692,
+       3.45,
+       -2.742
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       4.2,
+       3.45,
+       4.854
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       4.85,
+       3.45,
+       4.75
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -7.3,
+       3.45,
+       1.0
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -7.208,
+       3.45,
+       1.658
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -1.6,
+       3.45,
+       -3.4
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -1.692,
+       3.45,
+       -4.058
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -4.2,
+       3.45,
+       4.854
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -3.55,
+       3.45,
+       4.75
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       7.3,
+       0.45,
+       1.0
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       7.392,
+       0.45,
+       1.658
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       1.6,
+       0.45,
+       -3.4
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       1.692,
+       0.45,
+       -2.742
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       4.2,
+       0.45,
+       4.854
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       4.85,
+       0.45,
+       4.75
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -7.3,
+       0.45,
+       1.0
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -7.208,
+       0.45,
+       1.658
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -1.6,
+       0.45,
+       -3.4
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -1.692,
+       0.45,
+       -4.058
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -4.2,
+       0.45,
+       4.854
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -3.55,
+       0.45,
+       4.75
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -12.5,
+    -0.5,
+    -7.1
+   ],
+   "maxs": [
+    12.5,
+    12.852,
+    6.4
+   ],
+   "golv_m": 0.45,
+   "dorrar": [
+    {
+     "modell": "HatchDoor_Lightbeacon_L_EXT_COV_B.xob",
+     "pos": [
+      1.566,
+      9.947,
+      4.398
+     ],
+     "z_axel": [
+      0.0,
+      0.927,
+      0.375
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      0.0,
+      0.45,
+      4.85
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      -0.638,
+      0.45,
+      4.952
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -7.3,
+      6.45,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -7.392,
+      6.45,
+      -1.658
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -1.6,
+      6.45,
+      3.4
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -1.692,
+      6.45,
+      2.742
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -4.2,
+      6.45,
+      -4.854
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -4.85,
+      6.45,
+      -4.75
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      7.3,
+      6.45,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      7.208,
+      6.45,
+      -1.658
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      1.6,
+      6.45,
+      3.4
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      1.692,
+      6.45,
+      4.058
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      4.2,
+      6.45,
+      -4.854
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      3.55,
+      6.45,
+      -4.75
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -7.3,
+      3.45,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -7.392,
+      3.45,
+      -1.658
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -1.6,
+      3.45,
+      3.4
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -1.692,
+      3.45,
+      2.742
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -4.2,
+      3.45,
+      -4.854
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -4.85,
+      3.45,
+      -4.75
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      7.3,
+      3.45,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      7.208,
+      3.45,
+      -1.658
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      1.6,
+      3.45,
+      3.4
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      1.692,
+      3.45,
+      4.058
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      4.2,
+      3.45,
+      -4.854
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      3.55,
+      3.45,
+      -4.75
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -7.3,
+      0.45,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -7.392,
+      0.45,
+      -1.658
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -1.6,
+      0.45,
+      3.4
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -1.692,
+      0.45,
+      2.742
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -4.2,
+      0.45,
+      -4.854
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -4.85,
+      0.45,
+      -4.75
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      7.3,
+      0.45,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      7.208,
+      0.45,
+      -1.658
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      1.6,
+      0.45,
+      3.4
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      1.692,
+      0.45,
+      4.058
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      4.2,
+      0.45,
+      -4.854
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      3.55,
+      0.45,
+      -4.75
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Radhus_4",
+   "prefab": "{1B3F8776164164AA}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entréerna",
+   "fore": {
+    "mins": [
+     -13.7,
+     -0.6,
+     -7.95
+    ],
+    "maxs": [
+     13.7,
+     9.735,
+     9.2
+    ],
+    "golv_m": 0.3,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       11.29,
+       3.3,
+       -1.367
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       10.827,
+       3.3,
+       -1.411
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       10.693,
+       3.3,
+       2.71
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       10.649,
+       3.3,
+       3.174
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       10.693,
+       3.3,
+       0.91
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       10.649,
+       3.3,
+       1.374
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       10.693,
+       3.3,
+       -0.78
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       10.649,
+       3.3,
+       -0.316
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       10.693,
+       0.3,
+       0.41
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       10.649,
+       0.3,
+       0.874
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       8.45,
+       0.3,
+       5.7
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       7.8,
+       0.3,
+       5.804
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       11.9,
+       0.3,
+       -4.5
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+      "pos": [
+       12.538,
+       0.3,
+       -4.602
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       1.89,
+       3.3,
+       -2.567
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       1.427,
+       3.3,
+       -2.611
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       2.507,
+       3.3,
+       1.49
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       2.551,
+       3.3,
+       1.026
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       2.507,
+       3.3,
+       -0.309
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       2.551,
+       3.3,
+       -0.772
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       2.507,
+       3.3,
+       -1.999
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       2.551,
+       3.3,
+       -2.462
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       2.507,
+       0.3,
+       -0.809
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       2.551,
+       0.3,
+       -1.272
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       4.75,
+       0.3,
+       4.5
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       4.099,
+       0.3,
+       4.604
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       1.3,
+       0.3,
+       -5.7
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+      "pos": [
+       1.938,
+       0.3,
+       -5.802
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -1.909,
+       3.3,
+       -1.367
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.373,
+       3.3,
+       -1.411
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -2.507,
+       3.3,
+       2.71
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.551,
+       3.3,
+       3.174
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -2.507,
+       3.3,
+       0.91
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.551,
+       3.3,
+       1.374
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -2.507,
+       3.3,
+       -0.78
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.551,
+       3.3,
+       -0.316
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -2.507,
+       0.3,
+       0.41
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.551,
+       0.3,
+       0.874
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -4.75,
+       0.3,
+       5.7
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -5.401,
+       0.3,
+       5.804
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -1.3,
+       0.3,
+       -4.5
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+      "pos": [
+       -0.661,
+       0.3,
+       -4.602
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -11.309,
+       3.3,
+       -2.567
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -11.772,
+       3.3,
+       -2.611
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -10.693,
+       3.3,
+       1.49
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -10.649,
+       3.3,
+       1.026
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -10.693,
+       3.3,
+       -0.309
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -10.649,
+       3.3,
+       -0.772
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -10.693,
+       3.3,
+       -1.999
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -10.649,
+       3.3,
+       -2.462
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -10.693,
+       0.3,
+       -0.809
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -10.649,
+       0.3,
+       -1.272
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -8.45,
+       0.3,
+       4.5
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -9.1,
+       0.3,
+       4.604
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -11.9,
+       0.3,
+       -5.7
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+      "pos": [
+       -11.262,
+       0.3,
+       -5.802
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -13.7,
+    -0.6,
+    -9.2
+   ],
+   "maxs": [
+    13.7,
+    9.735,
+    7.95
+   ],
+   "golv_m": 0.3,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -11.29,
+      3.3,
+      1.367
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -10.827,
+      3.3,
+      1.411
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -10.693,
+      3.3,
+      -2.71
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_RIGHT_INT_COV_B.xob",
+     "pos": [
+      -10.649,
+      3.3,
+      -2.233
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -10.693,
+      3.3,
+      -0.91
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -10.649,
+      3.3,
+      -1.374
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -10.693,
+      3.3,
+      0.78
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -10.649,
+      3.3,
+      0.316
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -10.693,
+      0.3,
+      -0.41
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -10.649,
+      0.3,
+      -0.874
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -8.45,
+      0.3,
+      -5.7
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -7.8,
+      0.3,
+      -5.804
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -11.9,
+      0.3,
+      4.5
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      -12.538,
+      0.3,
+      4.602
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -1.89,
+      3.3,
+      2.567
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -1.427,
+      3.3,
+      2.611
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -2.507,
+      3.3,
+      -1.49
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -2.551,
+      3.3,
+      -1.026
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -2.507,
+      3.3,
+      0.309
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -2.551,
+      3.3,
+      0.772
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -2.507,
+      3.3,
+      1.999
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -2.551,
+      3.3,
+      2.462
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -2.507,
+      0.3,
+      0.809
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -2.551,
+      0.3,
+      1.272
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -4.75,
+      0.3,
+      -4.5
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -4.099,
+      0.3,
+      -4.604
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -1.3,
+      0.3,
+      5.7
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      -1.938,
+      0.3,
+      5.802
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      1.909,
+      3.3,
+      1.367
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      2.373,
+      3.3,
+      1.411
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      2.507,
+      3.3,
+      -2.71
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_RIGHT_INT_COV_B.xob",
+     "pos": [
+      2.551,
+      3.3,
+      -2.233
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      2.507,
+      3.3,
+      -0.91
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      2.551,
+      3.3,
+      -1.374
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      2.507,
+      3.3,
+      0.78
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      2.551,
+      3.3,
+      0.316
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      2.507,
+      0.3,
+      -0.41
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      2.551,
+      0.3,
+      -0.874
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      4.75,
+      0.3,
+      -5.7
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      5.401,
+      0.3,
+      -5.804
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      1.3,
+      0.3,
+      4.5
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      0.661,
+      0.3,
+      4.602
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      11.309,
+      3.3,
+      2.567
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      11.772,
+      3.3,
+      2.611
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      10.693,
+      3.3,
+      -1.49
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      10.649,
+      3.3,
+      -1.026
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      10.693,
+      3.3,
+      0.309
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      10.649,
+      3.3,
+      0.772
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      10.693,
+      3.3,
+      1.999
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      10.649,
+      3.3,
+      2.462
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      10.693,
+      0.3,
+      0.809
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      10.649,
+      0.3,
+      1.272
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      8.45,
+      0.3,
+      -4.5
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      9.1,
+      0.3,
+      -4.604
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      11.9,
+      0.3,
+      5.7
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      11.262,
+      0.3,
+      5.802
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Carport_01",
+   "prefab": "{8E0972EA7C9F9901}Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "infarten",
+   "fore": {
+    "mins": [
+     -2.085,
+     -0.3,
+     -3.285
+    ],
+    "maxs": [
+     2.085,
+     3.018,
+     3.285
+    ],
+    "golv_m": 0.0,
+    "dorrar": []
+   },
+   "mins": [
+    -2.085,
+    -0.3,
+    -3.285
+   ],
+   "maxs": [
+    2.085,
+    3.018,
+    3.285
+   ],
+   "golv_m": 0.0,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Vedbod_Falu",
+   "prefab": "{3515DA87B3274E18}Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et",
+   "vriden_grader": 180,
+   "bara_inredningen": true,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "öppet skjul: bara inredningen vrids, modellen är spelets egen",
+   "fore": {
+    "mins": [
+     -3.42,
+     -1.023,
+     -1.944
+    ],
+    "maxs": [
+     3.42,
+     3.66,
+     1.944
+    ],
+    "golv_m": 0.0,
+    "dorrar": []
+   },
+   "mins": [
+    -3.42,
+    -1.023,
+    -1.944
+   ],
+   "maxs": [
+    3.42,
+    3.66,
+    1.944
+   ],
+   "golv_m": 0.0,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Sjobod_01",
+   "prefab": "{27C6B551D1388454}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "vattensidan (dörren, bryggdäcket)",
+   "fore": {
+    "mins": [
+     -2.87,
+     -3.2,
+     -5.9
+    ],
+    "maxs": [
+     2.87,
+     7.254,
+     4.3
+    ],
+    "golv_m": 0.16,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.6,
+       0.35,
+       3.4
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -0.038,
+       0.35,
+       3.502
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.85,
+       0.35,
+       -3.4
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       1.488,
+       0.35,
+       -3.502
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -2.87,
+    -3.2,
+    -4.3
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    5.9
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.6,
+      0.35,
+      -3.4
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      0.038,
+      0.35,
+      -3.502
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.85,
+      0.35,
+      3.4
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      -1.488,
+      0.35,
+      3.502
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01_Gul",
+   "prefab": "{715375215A044190}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "vattensidan (dörren, bryggdäcket)",
+   "fore": {
+    "mins": [
+     -2.87,
+     -3.2,
+     -5.9
+    ],
+    "maxs": [
+     2.87,
+     7.254,
+     4.3
+    ],
+    "golv_m": 0.16,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.6,
+       0.35,
+       3.4
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -0.038,
+       0.35,
+       3.502
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.85,
+       0.35,
+       -3.4
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       1.488,
+       0.35,
+       -3.502
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -2.87,
+    -3.2,
+    -4.3
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    5.9
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.6,
+      0.35,
+      -3.4
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      0.038,
+      0.35,
+      -3.502
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.85,
+      0.35,
+      3.4
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      -1.488,
+      0.35,
+      3.502
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01_Gra",
+   "prefab": "{830B751A70973D59}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "vattensidan (dörren, bryggdäcket)",
+   "fore": {
+    "mins": [
+     -2.87,
+     -3.2,
+     -5.9
+    ],
+    "maxs": [
+     2.87,
+     7.254,
+     4.3
+    ],
+    "golv_m": 0.16,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.6,
+       0.35,
+       3.4
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -0.038,
+       0.35,
+       3.502
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.85,
+       0.35,
+       -3.4
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       1.488,
+       0.35,
+       -3.502
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -2.87,
+    -3.2,
+    -4.3
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    5.9
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.6,
+      0.35,
+      -3.4
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      0.038,
+      0.35,
+      -3.502
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.85,
+      0.35,
+      3.4
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      -1.488,
+      0.35,
+      3.502
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Sjobod_01_Vit",
+   "prefab": "{49F3C7564C3634A6}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Vit.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "vattensidan (dörren, bryggdäcket)",
+   "fore": {
+    "mins": [
+     -2.87,
+     -3.2,
+     -5.9
+    ],
+    "maxs": [
+     2.87,
+     7.254,
+     4.3
+    ],
+    "golv_m": 0.16,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.6,
+       0.35,
+       3.4
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -0.038,
+       0.35,
+       3.502
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.85,
+       0.35,
+       -3.4
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       1.488,
+       0.35,
+       -3.502
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -2.87,
+    -3.2,
+    -4.3
+   ],
+   "maxs": [
+    2.87,
+    7.254,
+    5.9
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.6,
+      0.35,
+      -3.4
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      0.038,
+      0.35,
+      -3.502
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -0.85,
+      0.35,
+      3.4
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      -1.488,
+      0.35,
+      3.502
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Bathus_01",
+   "prefab": "{5CC38D41D61DBAE8}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "vattensidan (stora båtporten)",
+   "fore": {
+    "mins": [
+     -4.32,
+     -3.2,
+     -5.395
+    ],
+    "maxs": [
+     4.32,
+     6.379,
+     6.25
+    ],
+    "golv_m": 0.5,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -2.4,
+       0.5,
+       4.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -3.038,
+       0.5,
+       5.002
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+      "pos": [
+       0.0,
+       0.12,
+       -4.9
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+      "pos": [
+       -2.14,
+       0.12,
+       -4.946
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       2.139,
+       0.12,
+       -4.946
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -4.32,
+    -3.2,
+    -6.25
+   ],
+   "maxs": [
+    4.32,
+    6.379,
+    5.395
+   ],
+   "golv_m": 0.5,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      2.4,
+      0.5,
+      -4.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      3.038,
+      0.5,
+      -5.002
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+     "pos": [
+      0.0,
+      0.12,
+      4.9
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+     "pos": [
+      2.14,
+      0.12,
+      4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -2.139,
+      0.12,
+      4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Bathus_01_Gra",
+   "prefab": "{8A3209B001815528}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Gra.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "vattensidan (stora båtporten)",
+   "fore": {
+    "mins": [
+     -4.32,
+     -3.2,
+     -5.395
+    ],
+    "maxs": [
+     4.32,
+     6.379,
+     6.25
+    ],
+    "golv_m": 0.5,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -2.4,
+       0.5,
+       4.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -3.038,
+       0.5,
+       5.002
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+      "pos": [
+       0.0,
+       0.12,
+       -4.9
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+      "pos": [
+       -2.14,
+       0.12,
+       -4.946
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       2.139,
+       0.12,
+       -4.946
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -4.32,
+    -3.2,
+    -6.25
+   ],
+   "maxs": [
+    4.32,
+    6.379,
+    5.395
+   ],
+   "golv_m": 0.5,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      2.4,
+      0.5,
+      -4.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      3.038,
+      0.5,
+      -5.002
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+     "pos": [
+      0.0,
+      0.12,
+      4.9
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+     "pos": [
+      2.14,
+      0.12,
+      4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -2.139,
+      0.12,
+      4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Ladugard_01",
+   "prefab": "{774F86EF952F39EB}Prefabs/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "stora porten och stalldörrarna",
+   "fore": {
+    "mins": [
+     -14.55,
+     -0.5,
+     -7.25
+    ],
+    "maxs": [
+     13.39,
+     10.683,
+     7.25
+    ],
+    "golv_m": 0.15,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -9.3,
+       0.15,
+       2.8
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -9.392,
+       0.15,
+       2.142
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -9.3,
+       0.15,
+       -2.8
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -9.392,
+       0.15,
+       -3.458
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       3.0,
+       0.15,
+       -2.6
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       3.092,
+       0.15,
+       -1.942
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+      "pos": [
+       8.0,
+       0.15,
+       4.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+      "pos": [
+       10.14,
+       0.15,
+       4.946
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       5.861,
+       0.15,
+       4.946
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+      "pos": [
+       8.0,
+       0.15,
+       -4.9
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+      "pos": [
+       5.86,
+       0.15,
+       -4.946
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       10.139,
+       0.15,
+       -4.946
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -12.9,
+       0.15,
+       0.0
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -13.002,
+       0.15,
+       -0.638
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -8.35,
+       0.15,
+       -4.9
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       -7.712,
+       0.15,
+       -5.002
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -13.39,
+    -0.5,
+    -7.25
+   ],
+   "maxs": [
+    14.55,
+    10.683,
+    7.25
+   ],
+   "golv_m": 0.15,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      9.3,
+      0.15,
+      -2.8
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      9.392,
+      0.15,
+      -2.142
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      9.3,
+      0.15,
+      2.8
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      9.392,
+      0.15,
+      3.458
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -3.0,
+      0.15,
+      2.6
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -2.908,
+      0.15,
+      3.258
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+     "pos": [
+      -8.0,
+      0.15,
+      -4.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+     "pos": [
+      -10.14,
+      0.15,
+      -4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -5.861,
+      0.15,
+      -4.946
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_hayloft_Woodgate_EXT_B.xob",
+     "pos": [
+      -8.0,
+      0.15,
+      4.9
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_LEFT_EXT_COV_B.xob",
+     "pos": [
+      -5.86,
+      0.15,
+      4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -10.139,
+      0.15,
+      4.946
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      12.9,
+      0.15,
+      0.0
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      13.002,
+      0.15,
+      0.638
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      8.35,
+      0.15,
+      4.9
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      7.712,
+      0.15,
+      5.002
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Lanthandel_01",
+   "prefab": "{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -11.6,
+     -1.0,
+     -10.6
+    ],
+    "maxs": [
+     11.6,
+     6.067,
+     8.8
+    ],
+    "golv_m": 0.16,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       8.05,
+       0.16,
+       5.6
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       8.142,
+       0.16,
+       6.258
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       1.05,
+       0.16,
+       5.6
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       1.142,
+       0.16,
+       6.258
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -5.5,
+       0.16,
+       2.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -6.158,
+       0.16,
+       2.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       -3.0,
+       0.16,
+       6.85
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+      "pos": [
+       -3.638,
+       0.16,
+       6.952
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+      "pos": [
+       5.5,
+       0.16,
+       -6.85
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+      "pos": [
+       6.801,
+       0.16,
+       -6.914
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+      "pos": [
+       4.199,
+       0.16,
+       -6.914
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -11.6,
+    -1.0,
+    -8.8
+   ],
+   "maxs": [
+    11.6,
+    6.067,
+    10.6
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -8.05,
+      0.16,
+      -5.6
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -8.142,
+      0.16,
+      -6.258
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -1.05,
+      0.16,
+      -5.6
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -1.142,
+      0.16,
+      -6.258
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.5,
+      0.16,
+      -2.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      6.158,
+      0.16,
+      -2.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      3.0,
+      0.16,
+      -6.85
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      3.638,
+      0.16,
+      -6.952
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+     "pos": [
+      -5.5,
+      0.16,
+      6.85
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+     "pos": [
+      -6.801,
+      0.16,
+      6.914
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+     "pos": [
+      -4.199,
+      0.16,
+      6.914
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Systembolaget_01",
+   "prefab": "{8C8EFD55DDC2E0B9}Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -9.7,
+     -1.0,
+     -8.9
+    ],
+    "maxs": [
+     9.7,
+     6.449,
+     7.9
+    ],
+    "golv_m": 0.16,
+    "dorrar": []
+   },
+   "mins": [
+    -9.7,
+    -1.0,
+    -7.9
+   ],
+   "maxs": [
+    9.7,
+    6.449,
+    8.9
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.6,
+      0.16,
+      -4.6
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -5.692,
+      0.16,
+      -5.258
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -3.0,
+      0.16,
+      -2.6
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -2.342,
+      0.16,
+      -2.692
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      4.0,
+      0.16,
+      -2.6
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.658,
+      0.16,
+      -2.692
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      6.5,
+      0.16,
+      -5.85
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      7.138,
+      0.16,
+      -5.952
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+     "pos": [
+      -6.2,
+      0.16,
+      5.85
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+     "pos": [
+      -7.5,
+      0.16,
+      5.914
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+     "pos": [
+      -4.9,
+      0.16,
+      5.914
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Alko_01",
+   "prefab": "{E4D1AA6C09E84EAE}Prefabs/Structures/Services/Nordic/SO_Alko_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -11.0,
+     -1.0,
+     -8.9
+    ],
+    "maxs": [
+     9.086,
+     4.88,
+     7.9
+    ],
+    "golv_m": 0.16,
+    "dorrar": []
+   },
+   "mins": [
+    -9.086,
+    -1.0,
+    -7.9
+   ],
+   "maxs": [
+    11.0,
+    4.88,
+    8.9
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.6,
+      0.16,
+      -4.6
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      5.692,
+      0.16,
+      -3.942
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      3.0,
+      0.16,
+      -2.6
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      3.658,
+      0.16,
+      -2.692
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -4.0,
+      0.16,
+      -2.6
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -3.342,
+      0.16,
+      -2.692
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -6.5,
+      0.16,
+      -5.85
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      -5.862,
+      0.16,
+      -5.952
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+     "pos": [
+      6.2,
+      0.16,
+      5.85
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+     "pos": [
+      4.9,
+      0.16,
+      5.914
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+     "pos": [
+      7.5,
+      0.16,
+      5.914
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Polishus_SE",
+   "prefab": "{9D1506EFF4B503E6}Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -12.7,
+     -1.0,
+     -9.4
+    ],
+    "maxs": [
+     11.6,
+     10.942,
+     7.22
+    ],
+    "golv_m": 0.16,
+    "dorrar": []
+   },
+   "mins": [
+    -11.6,
+    -1.0,
+    -7.22
+   ],
+   "maxs": [
+    12.7,
+    10.942,
+    9.4
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      -9.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      -9.937,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      -6.4,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      -7.037,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -3.6,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -2.942,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      1.5,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      2.158,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      5.958,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -9.1,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -9.758,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -6.558,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -2.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -3.558,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.2,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.542,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      10.85,
+      0.16,
+      -1.0
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      10.952,
+      0.16,
+      -0.362
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Polishus_NO",
+   "prefab": "{F496E0A252FFB109}Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -11.6,
+     -1.0,
+     -9.4
+    ],
+    "maxs": [
+     12.7,
+     11.706,
+     7.22
+    ],
+    "golv_m": 0.16,
+    "dorrar": []
+   },
+   "mins": [
+    -12.7,
+    -1.0,
+    -7.22
+   ],
+   "maxs": [
+    11.6,
+    11.706,
+    9.4
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      9.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      8.663,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      6.4,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      5.763,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      3.6,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.258,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -1.5,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_LEFT_INT_ST_B.xob",
+     "pos": [
+      -2.155,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -4.642,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      9.1,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      8.442,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      5.242,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      2.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      2.242,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.2,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_LEFT_INT_ST_B.xob",
+     "pos": [
+      -4.546,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -10.85,
+      0.16,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      -10.952,
+      0.16,
+      -1.638
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Polishus_DK",
+   "prefab": "{E226DFD3AD42C0FF}Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -12.7,
+     -1.0,
+     -9.4
+    ],
+    "maxs": [
+     11.35,
+     9.267,
+     6.97
+    ],
+    "golv_m": 0.16,
+    "dorrar": []
+   },
+   "mins": [
+    -11.35,
+    -1.0,
+    -6.97
+   ],
+   "maxs": [
+    12.7,
+    9.267,
+    9.4
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      -9.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      -9.937,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      -6.4,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      -7.037,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -3.6,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -2.942,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      1.5,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      2.158,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      5.958,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -9.1,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -9.758,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -6.558,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -2.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -3.558,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.2,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.542,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      10.85,
+      0.16,
+      -1.0
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      10.952,
+      0.16,
+      -0.362
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Polishus_FI",
+   "prefab": "{63437261D436FE27}Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -11.05,
+     -1.0,
+     -9.4
+    ],
+    "maxs": [
+     12.7,
+     10.08,
+     6.572
+    ],
+    "golv_m": 0.16,
+    "dorrar": []
+   },
+   "mins": [
+    -12.7,
+    -1.0,
+    -6.572
+   ],
+   "maxs": [
+    11.05,
+    10.08,
+    9.4
+   ],
+   "golv_m": 0.16,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      9.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      8.663,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_PrisonCell_E_A_INT_ST_B.xob",
+     "pos": [
+      6.4,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_PrisonCell_E_A_Left_INT_ST_B.xob",
+     "pos": [
+      5.763,
+      0.16,
+      -1.997
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      3.6,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.258,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -1.5,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_LEFT_INT_ST_B.xob",
+     "pos": [
+      -2.155,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.3,
+      0.16,
+      -2.0
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -4.642,
+      0.16,
+      -2.092
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      9.1,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      8.442,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      5.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      5.242,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      2.9,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      2.242,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.2,
+      0.16,
+      0.0
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_LEFT_INT_ST_B.xob",
+     "pos": [
+      -4.546,
+      0.16,
+      0.092
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      -10.85,
+      0.16,
+      -1.0
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_EXT_ST_B.xob",
+     "pos": [
+      -10.952,
+      0.16,
+      -1.638
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.16,
+      6.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.16,
+      6.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Bensinstation_Butik",
+   "prefab": "{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "entrén och skylten",
+   "fore": {
+    "mins": [
+     -7.9,
+     -0.5,
+     -7.3
+    ],
+    "maxs": [
+     8.22,
+     4.73,
+     7.0
+    ],
+    "golv_m": 0.15,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       5.9,
+       0.15,
+       1.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       5.242,
+       0.15,
+       1.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       0.6,
+       0.15,
+       1.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -0.058,
+       0.15,
+       1.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -3.9,
+       0.15,
+       1.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -4.558,
+       0.15,
+       1.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+      "pos": [
+       -5.9,
+       0.15,
+       5.35
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+      "pos": [
+       -6.825,
+       0.15,
+       5.318
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       -4.974,
+       0.15,
+       5.318
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+      "pos": [
+       1.2,
+       0.15,
+       -5.35
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+      "pos": [
+       2.5,
+       0.15,
+       -5.414
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+      "pos": [
+       -0.1,
+       0.15,
+       -5.414
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -8.22,
+    -0.5,
+    -7.0
+   ],
+   "maxs": [
+    7.9,
+    4.73,
+    7.3
+   ],
+   "golv_m": 0.15,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.9,
+      0.15,
+      -1.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -5.242,
+      0.15,
+      -1.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -0.6,
+      0.15,
+      -1.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      0.058,
+      0.15,
+      -1.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      3.9,
+      0.15,
+      -1.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.558,
+      0.15,
+      -1.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+     "pos": [
+      5.9,
+      0.15,
+      -5.35
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+     "pos": [
+      6.825,
+      0.15,
+      -5.318
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      4.974,
+      0.15,
+      -5.318
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+     "pos": [
+      -1.2,
+      0.15,
+      5.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+     "pos": [
+      -2.5,
+      0.15,
+      5.414
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+     "pos": [
+      0.1,
+      0.15,
+      5.414
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Bensinstation_Skarmtak",
+   "prefab": "{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "sidan med skylten, mot vägen",
+   "fore": {
+    "mins": [
+     -8.02,
+     -0.5,
+     -4.52
+    ],
+    "maxs": [
+     8.02,
+     5.6,
+     4.52
+    ],
+    "golv_m": 0.0,
+    "dorrar": []
+   },
+   "mins": [
+    -8.02,
+    -0.5,
+    -4.52
+   ],
+   "maxs": [
+    8.02,
+    5.6,
+    4.52
+   ],
+   "golv_m": 0.0,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Bensinstation_Mackapar",
+   "prefab": "{43B183B7A4F5C96C}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Mackapar.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "pumparna och infarten, mot vägen",
+   "fore": {
+    "mins": [
+     -14.1,
+     -0.5,
+     -22.1
+    ],
+    "maxs": [
+     14.1,
+     1.55,
+     9.6
+    ],
+    "golv_m": 0.04,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       5.9,
+       0.15,
+       1.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       5.242,
+       0.15,
+       1.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       0.6,
+       0.15,
+       1.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -0.058,
+       0.15,
+       1.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Village_E_A_INT_B.xob",
+      "pos": [
+       -3.9,
+       0.15,
+       1.9
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+      "pos": [
+       -4.558,
+       0.15,
+       1.992
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+      "pos": [
+       -5.9,
+       0.15,
+       5.35
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+      "pos": [
+       -6.825,
+       0.15,
+       5.318
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       -4.974,
+       0.15,
+       5.318
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+      "pos": [
+       1.2,
+       0.15,
+       -5.35
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+      "pos": [
+       2.5,
+       0.15,
+       -5.414
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+      "pos": [
+       -0.1,
+       0.15,
+       -5.414
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -14.1,
+    -0.5,
+    -9.6
+   ],
+   "maxs": [
+    14.1,
+    1.55,
+    22.1
+   ],
+   "golv_m": 0.04,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -5.9,
+      0.15,
+      -1.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      -5.242,
+      0.15,
+      -1.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      -0.6,
+      0.15,
+      -1.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      0.058,
+      0.15,
+      -1.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Village_E_A_INT_B.xob",
+     "pos": [
+      3.9,
+      0.15,
+      -1.9
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Village_E_A_RIGHT_INT_ST_B.xob",
+     "pos": [
+      4.558,
+      0.15,
+      -1.992
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+     "pos": [
+      5.9,
+      0.15,
+      -5.35
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+     "pos": [
+      6.825,
+      0.15,
+      -5.318
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      4.974,
+      0.15,
+      -5.318
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_ShopModern_E_EXT_A.xob",
+     "pos": [
+      -1.2,
+      0.15,
+      5.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_RIGHT_A.xob",
+     "pos": [
+      -2.5,
+      0.15,
+      5.414
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_ShopModern_E_bars_LEFT_A.xob",
+     "pos": [
+      0.1,
+      0.15,
+      5.414
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Station_01",
+   "prefab": "{49B10C32EF765876}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "gatuentrén; spårsidan ligger nu mot -Z",
+   "fore": {
+    "mins": [
+     -20.0,
+     -0.8,
+     -7.08
+    ],
+    "maxs": [
+     20.0,
+     11.052,
+     9.5
+    ],
+    "golv_m": 0.53,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -2.837,
+       4.05,
+       1.409
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.881,
+       4.05,
+       1.873
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       5.617,
+       4.05,
+       0.991
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       5.661,
+       4.05,
+       0.528
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       5.617,
+       4.05,
+       -2.409
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       5.661,
+       4.05,
+       -2.873
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       2.983,
+       4.05,
+       3.11
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       2.939,
+       4.05,
+       3.573
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       4.417,
+       0.55,
+       -3.409
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       4.461,
+       0.55,
+       -3.873
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -5.641,
+       0.55,
+       -0.593
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -5.177,
+       0.55,
+       -0.549
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -4.857,
+       0.55,
+       3.36
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -4.901,
+       0.55,
+       3.823
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       8.807,
+       0.55,
+       2.441
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       8.851,
+       0.55,
+       1.978
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+      "pos": [
+       12.5,
+       0.55,
+       3.275
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+      "pos": [
+       11.575,
+       0.55,
+       3.243
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       13.426,
+       0.55,
+       3.243
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+      "pos": [
+       12.5,
+       0.55,
+       -3.275
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+      "pos": [
+       13.425,
+       0.55,
+       -3.243
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       11.574,
+       0.55,
+       -3.243
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       0.78,
+       0.55,
+       4.35
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       0.13,
+       0.55,
+       4.454
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+      "pos": [
+       0.78,
+       0.55,
+       -4.35
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+      "pos": [
+       0.13,
+       0.55,
+       -4.454
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+      "pos": [
+       -0.78,
+       0.55,
+       4.35
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+      "pos": [
+       -0.13,
+       0.55,
+       4.454
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -0.78,
+       0.55,
+       -4.35
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -0.13,
+       0.55,
+       -4.454
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -20.0,
+    -0.8,
+    -9.5
+   ],
+   "maxs": [
+    20.0,
+    11.052,
+    7.08
+   ],
+   "golv_m": 0.55,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      2.837,
+      4.05,
+      -1.409
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      2.881,
+      4.05,
+      -1.873
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -5.617,
+      4.05,
+      -0.991
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -5.661,
+      4.05,
+      -0.528
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -5.617,
+      4.05,
+      2.409
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -5.661,
+      4.05,
+      2.873
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -2.983,
+      4.05,
+      -3.11
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -2.939,
+      4.05,
+      -3.573
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -4.417,
+      0.55,
+      3.409
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -4.461,
+      0.55,
+      3.873
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      5.641,
+      0.55,
+      0.593
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      5.177,
+      0.55,
+      0.549
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      4.857,
+      0.55,
+      -3.36
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      4.901,
+      0.55,
+      -3.823
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -8.807,
+      0.55,
+      -2.441
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -8.851,
+      0.55,
+      -1.978
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+     "pos": [
+      -12.5,
+      0.55,
+      -3.275
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+     "pos": [
+      -11.575,
+      0.55,
+      -3.243
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -13.426,
+      0.55,
+      -3.243
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+     "pos": [
+      -12.5,
+      0.55,
+      3.275
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+     "pos": [
+      -13.425,
+      0.55,
+      3.243
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -11.574,
+      0.55,
+      3.243
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.55,
+      -4.35
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.55,
+      -4.454
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.55,
+      4.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.55,
+      4.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.55,
+      -4.35
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.55,
+      -4.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.55,
+      4.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.55,
+      4.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Station_01_Rod",
+   "prefab": "{F3F8D8EBC0E694D8}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01_Rod.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "gatuentrén; spårsidan ligger nu mot -Z",
+   "fore": {
+    "mins": [
+     -20.0,
+     -0.8,
+     -7.08
+    ],
+    "maxs": [
+     20.0,
+     11.052,
+     9.5
+    ],
+    "golv_m": 0.53,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -2.837,
+       4.05,
+       1.409
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -2.881,
+       4.05,
+       1.873
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       5.617,
+       4.05,
+       0.991
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       5.661,
+       4.05,
+       0.528
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       5.617,
+       4.05,
+       -2.409
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       5.661,
+       4.05,
+       -2.873
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       2.983,
+       4.05,
+       3.11
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       2.939,
+       4.05,
+       3.573
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       4.417,
+       0.55,
+       -3.409
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       4.461,
+       0.55,
+       -3.873
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -5.641,
+       0.55,
+       -0.593
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -5.177,
+       0.55,
+       -0.549
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       -4.857,
+       0.55,
+       3.36
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       -4.901,
+       0.55,
+       3.823
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+      "pos": [
+       8.807,
+       0.55,
+       2.441
+      ],
+      "z_axel": [
+       1.0,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+      "pos": [
+       8.851,
+       0.55,
+       1.978
+      ],
+      "z_axel": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+      "pos": [
+       12.5,
+       0.55,
+       3.275
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+      "pos": [
+       11.575,
+       0.55,
+       3.243
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       13.426,
+       0.55,
+       3.243
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+      "pos": [
+       12.5,
+       0.55,
+       -3.275
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+      "pos": [
+       13.425,
+       0.55,
+       -3.243
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       11.574,
+       0.55,
+       -3.243
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       0.78,
+       0.55,
+       4.35
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       0.13,
+       0.55,
+       4.454
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+      "pos": [
+       0.78,
+       0.55,
+       -4.35
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+      "pos": [
+       0.13,
+       0.55,
+       -4.454
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+      "pos": [
+       -0.78,
+       0.55,
+       4.35
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+      "pos": [
+       -0.13,
+       0.55,
+       4.454
+      ],
+      "z_axel": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+      "pos": [
+       -0.78,
+       0.55,
+       -4.35
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+      "pos": [
+       -0.13,
+       0.55,
+       -4.454
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -20.0,
+    -0.8,
+    -9.5
+   ],
+   "maxs": [
+    20.0,
+    11.052,
+    7.08
+   ],
+   "golv_m": 0.55,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      2.837,
+      4.05,
+      -1.409
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      2.881,
+      4.05,
+      -1.873
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -5.617,
+      4.05,
+      -0.991
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -5.661,
+      4.05,
+      -0.528
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -5.617,
+      4.05,
+      2.409
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -5.661,
+      4.05,
+      2.873
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -2.983,
+      4.05,
+      -3.11
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -2.939,
+      4.05,
+      -3.573
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -4.417,
+      0.55,
+      3.409
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -4.461,
+      0.55,
+      3.873
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      5.641,
+      0.55,
+      0.593
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      5.177,
+      0.55,
+      0.549
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      4.857,
+      0.55,
+      -3.36
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      4.901,
+      0.55,
+      -3.823
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_02_INT_COV_B.xob",
+     "pos": [
+      -8.807,
+      0.55,
+      -2.441
+     ],
+     "z_axel": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_02_LEFT_INT_COV_B.xob",
+     "pos": [
+      -8.851,
+      0.55,
+      -1.978
+     ],
+     "z_axel": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+     "pos": [
+      -12.5,
+      0.55,
+      -3.275
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+     "pos": [
+      -11.575,
+      0.55,
+      -3.243
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -13.426,
+      0.55,
+      -3.243
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Metal_01_A_EXT_B.xob",
+     "pos": [
+      -12.5,
+      0.55,
+      3.275
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_LEFT_EXT_COV_B.xob",
+     "pos": [
+      -13.425,
+      0.55,
+      3.243
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Metal_01_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -11.574,
+      0.55,
+      3.243
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.55,
+      -4.35
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.55,
+      -4.454
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      -0.78,
+      0.55,
+      4.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      -0.13,
+      0.55,
+      4.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Left_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.55,
+      -4.35
+     ],
+     "z_axel": [
+      -0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Left_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.55,
+      -4.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_Office_E_Balcony_Right_SPE_B.xob",
+     "pos": [
+      0.78,
+      0.55,
+      4.35
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Office_E_Balcony_Right_SPE_ST_B.xob",
+     "pos": [
+      0.13,
+      0.55,
+      4.454
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Stoppbock",
+   "prefab": "{F21881531F77C206}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.et",
+   "vriden_grader": 90,
+   "bara_inredningen": false,
+   "framsida_fore": 270,
+   "framsida_nu": 0,
+   "framsida": "bommen",
+   "fore": {
+    "mins": [
+     -0.375,
+     0.05,
+     -1.3
+    ],
+    "maxs": [
+     1.6,
+     1.25,
+     1.3
+    ],
+    "golv_m": 0.0,
+    "dorrar": []
+   },
+   "mins": [
+    -1.3,
+    0.05,
+    -1.6
+   ],
+   "maxs": [
+    1.3,
+    1.25,
+    0.375
+   ],
+   "golv_m": 0.0,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Vattentorn_Svamp",
+   "prefab": "{BBF7B41DC920F06B}Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "dörren",
+   "fore": {
+    "mins": [
+     -10.86,
+     -0.6,
+     -11.23
+    ],
+    "maxs": [
+     10.86,
+     31.6,
+     10.86
+    ],
+    "golv_m": 0.15,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_door_metal_A_RIGHT_EXT_B.xob",
+      "pos": [
+       -0.85,
+       0.15,
+       -7.3
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_metal_A_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       -0.191,
+       0.15,
+       -7.354
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "DoorFrame_door_metal_A_RIGHT_EXT_B.xob",
+      "pos": [
+       0.0,
+       26.65,
+       -2.9
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_metal_A_RIGHT_EXT_COV_B.xob",
+      "pos": [
+       0.659,
+       26.65,
+       -2.955
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -10.86,
+    -0.6,
+    -10.86
+   ],
+   "maxs": [
+    10.86,
+    31.6,
+    11.23
+   ],
+   "golv_m": 0.15,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_door_metal_A_RIGHT_EXT_B.xob",
+     "pos": [
+      0.85,
+      0.15,
+      7.3
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_metal_A_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      0.191,
+      0.15,
+      7.354
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "DoorFrame_door_metal_A_RIGHT_EXT_B.xob",
+     "pos": [
+      0.0,
+      26.65,
+      2.9
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_metal_A_RIGHT_EXT_COV_B.xob",
+     "pos": [
+      -0.659,
+      26.65,
+      2.955
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Vattentorn_Tegel",
+   "prefab": "{1FB8B526DDDB4F8E}Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Tegel.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "dörren",
+   "fore": {
+    "mins": [
+     -5.16,
+     -0.6,
+     -5.16
+    ],
+    "maxs": [
+     5.16,
+     28.152,
+     5.16
+    ],
+    "golv_m": 0.15,
+    "dorrar": [
+     {
+      "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+      "pos": [
+       0.0,
+       0.15,
+       -3.38
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+      "pos": [
+       0.638,
+       0.15,
+       -3.482
+      ],
+      "z_axel": [
+       -0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ]
+   },
+   "mins": [
+    -5.16,
+    -0.6,
+    -5.16
+   ],
+   "maxs": [
+    5.16,
+    28.152,
+    5.16
+   ],
+   "golv_m": 0.15,
+   "dorrar": [
+    {
+     "modell": "DoorFrame_Village_E_A_EXT_B.xob",
+     "pos": [
+      0.0,
+      0.15,
+      3.38
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "modell": "Door_Cowshed_Right_EXT_COV_B.xob",
+     "pos": [
+      -0.638,
+      0.15,
+      3.482
+     ],
+     "z_axel": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "namn": "SO_Korvkiosk_01",
+   "prefab": "{CDE788908E08EECF}Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "serveringsluckan",
+   "fore": {
+    "mins": [
+     -2.443,
+     -0.5,
+     -2.7
+    ],
+    "maxs": [
+     3.55,
+     3.889,
+     1.543
+    ],
+    "golv_m": 0.15,
+    "dorrar": []
+   },
+   "mins": [
+    -3.55,
+    -0.5,
+    -1.543
+   ],
+   "maxs": [
+    2.443,
+    3.889,
+    2.7
+   ],
+   "golv_m": 0.15,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Telefonkiosk_01",
+   "prefab": "{E34E1E3EF2549805}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "dörren",
+   "fore": {
+    "mins": [
+     -0.655,
+     -0.5,
+     -0.655
+    ],
+    "maxs": [
+     0.655,
+     2.5,
+     0.655
+    ],
+    "golv_m": 0.0,
+    "dorrar": []
+   },
+   "mins": [
+    -0.655,
+    -0.5,
+    -0.655
+   ],
+   "maxs": [
+    0.655,
+    2.5,
+    0.655
+   ],
+   "golv_m": 0.0,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Dass_01",
+   "prefab": "{A24C427DE1FF027F}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "dörren",
+   "fore": {
+    "mins": [
+     -0.99,
+     -0.4,
+     -1.32
+    ],
+    "maxs": [
+     0.99,
+     2.562,
+     1.1
+    ],
+    "golv_m": 0.22,
+    "dorrar": []
+   },
+   "mins": [
+    -0.99,
+    -0.4,
+    -1.1
+   ],
+   "maxs": [
+    0.99,
+    2.562,
+    1.32
+   ],
+   "golv_m": 0.22,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Butik_Kassa_H",
+   "prefab": "{D04D19273101E0A6}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_H.et",
+   "vriden_grader": 270,
+   "bara_inredningen": false,
+   "framsida_fore": 90,
+   "framsida_nu": 0,
+   "framsida": "kundsidan",
+   "fore": {
+    "mins": [
+     -0.42,
+     0.0,
+     -1.32
+    ],
+    "maxs": [
+     0.42,
+     1.36,
+     1.32
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -1.32,
+    0.0,
+    -0.42
+   ],
+   "maxs": [
+    1.32,
+    1.36,
+    0.42
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Butik_Kassa_V",
+   "prefab": "{72DC0A1498828991}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_V.et",
+   "vriden_grader": 90,
+   "bara_inredningen": false,
+   "framsida_fore": 270,
+   "framsida_nu": 0,
+   "framsida": "kundsidan",
+   "fore": {
+    "mins": [
+     -0.42,
+     0.0,
+     -1.32
+    ],
+    "maxs": [
+     0.42,
+     1.36,
+     1.32
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -1.32,
+    0.0,
+    -0.42
+   ],
+   "maxs": [
+    1.32,
+    1.36,
+    0.42
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Alko_Flak",
+   "prefab": "{777617F987D7E6F7}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Flak.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "sidan mot kunden",
+   "fore": {
+    "mins": [
+     -0.401,
+     0.0,
+     -0.6
+    ],
+    "maxs": [
+     0.401,
+     2.048,
+     0.629
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -0.401,
+    0.0,
+    -0.629
+   ],
+   "maxs": [
+    0.401,
+    2.048,
+    0.6
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Alko_Kassa_H",
+   "prefab": "{1F789EE31F86DD2E}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_H.et",
+   "vriden_grader": 270,
+   "bara_inredningen": false,
+   "framsida_fore": 90,
+   "framsida_nu": 0,
+   "framsida": "kundsidan",
+   "fore": {
+    "mins": [
+     -0.42,
+     0.0,
+     -1.32
+    ],
+    "maxs": [
+     0.438,
+     1.36,
+     1.32
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -1.32,
+    0.0,
+    -0.42
+   ],
+   "maxs": [
+    1.32,
+    1.36,
+    0.438
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Alko_Kassa_V",
+   "prefab": "{4F839044D516DE70}Prefabs/Structures/Services/Nordic/Inredning/SO_Alko_Kassa_V.et",
+   "vriden_grader": 90,
+   "bara_inredningen": false,
+   "framsida_fore": 270,
+   "framsida_nu": 0,
+   "framsida": "kundsidan",
+   "fore": {
+    "mins": [
+     -0.438,
+     0.0,
+     -1.32
+    ],
+    "maxs": [
+     0.42,
+     1.36,
+     1.32
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -1.32,
+    0.0,
+    -0.42
+   ],
+   "maxs": [
+    1.32,
+    1.36,
+    0.438
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Bolag_Flak",
+   "prefab": "{44827FA3C313EDD1}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Flak.et",
+   "vriden_grader": 180,
+   "bara_inredningen": false,
+   "framsida_fore": 180,
+   "framsida_nu": 0,
+   "framsida": "sidan mot kunden",
+   "fore": {
+    "mins": [
+     -0.401,
+     0.0,
+     -0.6
+    ],
+    "maxs": [
+     0.401,
+     2.048,
+     0.629
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -0.401,
+    0.0,
+    -0.629
+   ],
+   "maxs": [
+    0.401,
+    2.048,
+    0.6
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Bolag_Kassa_H",
+   "prefab": "{53A6378289DC7253}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_H.et",
+   "vriden_grader": 270,
+   "bara_inredningen": false,
+   "framsida_fore": 90,
+   "framsida_nu": 0,
+   "framsida": "kundsidan",
+   "fore": {
+    "mins": [
+     -0.42,
+     0.0,
+     -1.32
+    ],
+    "maxs": [
+     0.438,
+     1.36,
+     1.32
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -1.32,
+    0.0,
+    -0.42
+   ],
+   "maxs": [
+    1.32,
+    1.36,
+    0.438
+   ],
+   "golv_m": null,
+   "dorrar": []
+  },
+  {
+   "namn": "SO_Bolag_Kassa_V",
+   "prefab": "{001E28EECECB0A45}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_V.et",
+   "vriden_grader": 90,
+   "bara_inredningen": false,
+   "framsida_fore": 270,
+   "framsida_nu": 0,
+   "framsida": "kundsidan",
+   "fore": {
+    "mins": [
+     -0.438,
+     0.0,
+     -1.32
+    ],
+    "maxs": [
+     0.42,
+     1.36,
+     1.32
+    ],
+    "golv_m": null,
+    "dorrar": []
+   },
+   "mins": [
+    -1.32,
+    0.0,
+    -0.42
+   ],
+   "maxs": [
+    1.32,
+    1.36,
+    0.438
+   ],
+   "golv_m": null,
+   "dorrar": []
+  }
+ ]
+}

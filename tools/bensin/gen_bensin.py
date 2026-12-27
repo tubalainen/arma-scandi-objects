@@ -25,7 +25,12 @@ def gid(k):
     return G.setdefault(k, secrets.token_hex(8).upper())
 
 
+sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
+import riktning  # noqa: E402
+
+
 def write(rel, text, cls):
+    text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True)
     (MOD / rel).write_text(text, encoding="utf-8", newline="\n")
     m = ["MetaFileClass {", f' Name "{{{gid(rel)}}}{rel}"', " Configurations {"]
@@ -472,15 +477,15 @@ L += [f"X disken 1.75 {num(F + .8)} -1.4 1.75 {num(F + .8)} .75", cam("butik", (
       cam("mack_ute", (-17, 7, -30), (0, 1, -7)), cam("glas_60m", (-8, 3, -62), (-2, 1.8, -5)), cam("glas_100m", (-8, 4, -102), (-2, 1.8, -5)), cam("entre", (3.5, 1.9, -9.6), (.5, 1.9, -5)), "B", "H SO_Bensinstation_Skarmtak.et", "W korfil 0 1.2 -7 0 1.2 7", "W vid-pumpen -4 1.2 -1.6 4 1.2 -1.6",
       cam("tak", (-12, 3, -12), (0, 2, 0)), "B", "H SO_Bensinstation_Prisskylt.et", cam("skylt", (-2, 2.5, -9), (0, 2.5, 0)), "B"]
 (ROOT / "speltest").mkdir(exist_ok=True)
-(ROOT / "speltest/bensin.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+(ROOT / "speltest/bensin.txt").write_text(riktning.speltest("\n".join(L) + "\n"), encoding="utf-8")
 
 # ------------------------------------------------------------------ testlager + bilder
 pl = HERE / "tomt.json"
 if pl.exists():
     s = json.loads(pl.read_text())
     X0, Y0, Z0 = s["x"], s["y"], s["z"]
-    (MOD / "Worlds/SO_Test_GM_Layers/bensin.layer").write_text(
-        f'SCR_DestructibleBuildingEntity SO_BENSIN : "{st}" {{\n coords {num(X0)} 0 {num(Z0)}\n}}\n', encoding="utf-8", newline="\n")
+    (MOD / "Worlds/SO_Test_GM_Layers/bensin.layer").write_text(riktning.lager(
+        f'SCR_DestructibleBuildingEntity SO_BENSIN : "{st}" {{\n coords {num(X0)} 0 {num(Z0)}\n}}\n'), encoding="utf-8", newline="\n")
     SH = {"B_ute_sv": ((-20, 5, -33), (1, 1.5, -7)), "B_ute_so": ((17, 3, -25), (-1, 2.4, -8)), "B_entre": ((3.5, 1.9, -9.6), (.5, 1.9, -5)),
           "B_pump": ((-7.2, 1.7, -16.6), (-4.6, 1.3, -13.5)), "B_pris": ((-20, 2, -24), (-11.5, 3.3, -19.5)), "B_bak": ((-13, 4, 15), (0, 1.5, 4)),
           "I_butik_v": ((1.2, 1.9, -4.8), (-5, 1.0, .5)), "I_butik_o": ((-1.4, 1.9, .9), (6, 1.1, -3)), "I_kassa": ((1.6, 1.8, -3.9), (2.4, 1.4, 2)),
