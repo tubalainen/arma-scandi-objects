@@ -197,6 +197,7 @@ for n, b in RB.items():
 MODEL = {"w72": "win_cowshed_e_130x72_1_B_white", "w142": "Win_cowshed_e_130x142_11_B_white", "door": "DoorSet_Cowshed_R_EXT_B",
          "gate": "DoorSet_Hayloft_01_woodgate_Base", "idoor": "DoorSet_Village_E_01_R_INT_ST_B"}
 kids, checks, sweeps = [], [], []
+sys.path.insert(0, str(HERE.parent / "dorrar")); import utat  # noqa: E402
 for n, o in enumerate(I["openings"]):
     out = 0 if o["wall"][0] == "x" else (1 if o["c"] > 0 else -1)
     shift = 0.05 if o["kind"] == "window" else o["t"] / 2 - 0.10      # karmen nära utsidan
@@ -204,9 +205,11 @@ for n, o in enumerate(I["openings"]):
     y = o["y"] + (o["h"] / 2 if o["kind"] == "window" else 0)
     pos = (o["u"], y, c) if o["axis"] == "x" else (c, y, o["u"])
     kids.append(child("Building" if o["kind"] == "window" else "GenericEntity", M[MODEL[o["model"]]]["ref"], f"open{n}", pos, o["yaw"]))
+    if o["wall"] == "x3.0":                                            # bladet slår in på logen i stället för tvärs över gången (issue #1)
+        kids[-1] = kids[-1][:-len("  }\n")] + utat.LADA_BLAD + "  }\n"
     if o["kind"] != "window":                                          # bladets slagyta på +Z-sidan
         r = 2.25 if o["model"] == "gate" else 1.42
-        fx, fz = rot(0, 1, o["yaw"])
+        fx, fz = rot(0, -1 if o["wall"] == "x3.0" else 1, o["yaw"])
         a, b = sorted((c, c + (fx + fz) * r))
         w = o["w"] / 2
         sweeps.append((f"{o['model']} {o['wall']} {o['u']}", (o["u"] - w, o["u"] + w, a, b) if o["axis"] == "x" else (a, b, o["u"] - w, o["u"] + w)))

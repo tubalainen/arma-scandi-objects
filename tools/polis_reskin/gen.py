@@ -174,7 +174,20 @@ hus = write(f"{HUS}/{NAMN}.et", f'''SCR_DestructibleBuildingEntity : "{{29CABA57
      ID "568ABA4FA880CC91"
      components {{
       DoorComponent "{{221C667A9F7D4B69}}" {{
-       AngleRange -95
+       AngleRange 90
+      }}
+     }}
+    }}
+   }}
+  }}
+  GenericEntity {{
+   ID "5572C8BE9D48873A"
+   {{
+    GenericEntity {{
+     ID "568ABA4E08EDA116"
+     components {{
+      DoorComponent "{{221C667A9F7D4B69}}" {{
+       AngleRange -90
       }}
      }}
     }}

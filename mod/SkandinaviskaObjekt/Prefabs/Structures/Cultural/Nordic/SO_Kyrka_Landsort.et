@@ -159,7 +159,7 @@ SCR_DestructibleBuildingEntity : "{8E796437146BA2D2}Prefabs/Structures/Cultural/
    ID "59BAD64434610A74"
    components {
     DoorComponent "{221C667A9F7D4B69}" {
-     AngleRange 100
+     AngleRange 90
     }
     Hierarchy "{7642683606C70747}" {
      Enabled 1
@@ -231,7 +231,7 @@ SCR_DestructibleBuildingEntity : "{8E796437146BA2D2}Prefabs/Structures/Cultural/
    ID "59BAD64434610A68"
    components {
     DoorComponent "{221C667A9F7D4B69}" {
-     AngleRange -100
+     AngleRange -90
     }
     Hierarchy "{7642683606C70747}" {
      Enabled 1

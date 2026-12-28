@@ -275,12 +275,12 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords -0.78 0.55 -4.35
    angles 0 180 0
   }
-  GenericEntity : "{82705E62BB2D247E}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_01_A_EXT_B.et" {
+  GenericEntity : "{D17921489D14C0DA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et" {
    ID "38AB40B3F1D6396F"
    coords -12.5 0.55 3.275
    angles 0 0 0
   }
-  GenericEntity : "{82705E62BB2D247E}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_01_A_EXT_B.et" {
+  GenericEntity : "{D17921489D14C0DA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et" {
    ID "E21371F59DBD4B29"
    coords -12.5 0.55 -3.275
    angles 0 180 0

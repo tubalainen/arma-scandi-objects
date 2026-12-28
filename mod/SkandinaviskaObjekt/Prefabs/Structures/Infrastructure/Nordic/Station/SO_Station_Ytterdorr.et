@@ -1,0 +1,27 @@
+GenericEntity : "{82705E62BB2D247E}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_01_A_EXT_B.et" {
+ ID "590ED3811ACFFFAA"
+ {
+  GenericEntity : "{72A74605EEEF1A8D}Prefabs/Structures/BuildingParts/Doors/Door_Metal_01_RIGHT_EXT_COV_B.et" {
+   ID "590ED3D5A6904849"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange 90
+    }
+    Hierarchy "{7642683606C70747}" {
+     PivotID "Socket_Door_Right"
+    }
+   }
+  }
+  GenericEntity : "{DCB6EBE6C061D7F2}Prefabs/Structures/BuildingParts/Doors/Door_Metal_01_LEFT_EXT_COV_B.et" {
+   ID "590ED3D5A6904869"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange -90
+    }
+    Hierarchy "{7642683606C70747}" {
+     PivotID "Socket_Door_Left"
+    }
+   }
+  }
+ }
+}

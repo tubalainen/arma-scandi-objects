@@ -62,6 +62,8 @@ def put(p, text: str, **_kw) -> bool:     # alltid utf-8 med \n; övriga argumen
 
 
 def write(rel: str, text: str, cls: str) -> str:
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parents[1] / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter
     p = MOD / rel
     if put(p, text):
         print("skrev", rel)
@@ -588,6 +590,7 @@ btxt = vanilla("Prefabs/Structures/Cultural/Churches/ChurchSmall_E_01/ChurchSmal
 n0 = 0
 if FLIP:
     btxt = btxt.replace("AngleRange -100", "AngleRange @P").replace("AngleRange 100", "AngleRange -100").replace("AngleRange @P", "AngleRange 100")
+btxt = btxt.replace("AngleRange -100", "AngleRange -90").replace("AngleRange 100", "AngleRange 90")   # ägaren 2026-12-28: alla dörrar öppnar 90 grader
 mats = [("ChurchSmall_01_walls", M_WALLS), ("ChurchSmall_01_roof", M_ROOF), ("ChurchSmall_01_int", M_INT)]
 if M_MLOD:
     mats.append(("ChurchSmall_01_Ext_MLOD", M_MLOD))

@@ -486,9 +486,14 @@ idoor = write(f"{PDIR}/SO_Station_Innerdorr.et", f'''GenericEntity : "{ref(DP + 
 }}
 ''', gid("res:innerdorr.et"), "EntityPrefabResourceClass")
 
+# bakdörrarna: spelets plåtdörrar slår inåt, våra utåt
+sys.path.append(str(ROOT / "tools/dorrar"))
+import utat  # noqa: E402
+YDORR = write(f"{PDIR}/SO_Station_Ytterdorr.et", utat.metall(ref(DP + "DoorSet_Metal_01_A_EXT_B.et")), gid("res:ytterdorr.et"), "EntityPrefabResourceClass")
+
 # ------------------------------------------------------------------ fönster, dörrar, möbler, ruin, byggnad
 WD = "Prefabs/Structures/BuildingParts/Windows/Win_village_E_A/Win_village_e_a_130x"
-PART = {"w182": ref(WD + "182_2_B.et"), "w142": ref(WD + "142_2_B.et"), "w72": ref(WD + "72_2_B.et"), "metal": ref(DP + "DoorSet_Metal_01_A_EXT_B.et"), "inner": idoor,
+PART = {"w182": ref(WD + "182_2_B.et"), "w142": ref(WD + "142_2_B.et"), "w72": ref(WD + "72_2_B.et"), "metal": YDORR, "inner": idoor,
         "R": ref(DP + "DoorSet_Office_E_Balcony_R_SPE.et"), "L": ref(DP + "DoorSet_Office_E_Balcony_L_SPE.et")}
 kids = []
 for n, o in enumerate(INFO["openings"], 1):

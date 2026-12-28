@@ -68,7 +68,7 @@ SCR_DestructibleBuildingEntity : "{578B698AE1F03DE9}Prefabs/Structures/Houses/Vi
      ID "568279071FAD28C4"
      components {
       DoorComponent "{221C667A9F7D4B69}" {
-       AngleRange 100
+       AngleRange 90
       }
      }
     }
@@ -113,7 +113,7 @@ SCR_DestructibleBuildingEntity : "{578B698AE1F03DE9}Prefabs/Structures/Houses/Vi
      ID "566A72C534DB0844"
      components {
       DoorComponent "{221C667A9F7D4B69}" {
-       AngleRange -110
+       AngleRange -90
       }
      }
     }

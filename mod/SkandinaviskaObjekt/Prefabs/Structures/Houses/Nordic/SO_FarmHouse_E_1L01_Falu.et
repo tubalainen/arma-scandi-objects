@@ -19,5 +19,31 @@ SCR_DestructibleBuildingEntity : "{23ED22AC15AA9EE7}Prefabs/Structures/Houses/Fa
    ID "5B18E406282C2435"
    coords 0 0 0
   }
+  GenericEntity {
+   ID "5690E48E37C4741B"
+   {
+    GenericEntity {
+     ID "5682790023B8AF6E"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange -90
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "5690E48C117926FA"
+   {
+    GenericEntity {
+     ID "568279007B95913E"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange -90
+      }
+     }
+    }
+   }
+  }
  }
 }

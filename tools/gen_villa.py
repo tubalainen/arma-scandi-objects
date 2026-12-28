@@ -329,6 +329,7 @@ for model, src in MODELS.items():
         # annars står den öppna dörren framför garageporten (dörrmätningen 2026-12-26, tools\dorrar).
         d = t.split(vref)
         t = d[0] + "".join((vref if re.search(r'PivotID "(socket_\w+)"', x)[1].startswith("socket_door_internal") else new) + x for x in d[1:])
+    t = re.sub(r"AngleRange (-?)1[01]0\b", r"AngleRange \g<1>90", t)          # ägaren 2026-12-28: alla dörrar öppnar 90 grader
     bases[model] = write(P + f"Base/SO_Villa60_{model}_Sv.et", t, "EntityPrefabResourceClass")
 
 

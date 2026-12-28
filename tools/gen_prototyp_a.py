@@ -325,9 +325,10 @@ HW_PREFAB = write(P + "Base/SO_House_Wooden_E_1I01_Sv.et", _hw_text.replace(_old
 for k, v in SWAPPED.items():
     print(k, len(v), "tavlor bytta:", "; ".join(v))
 
+_sys.path.insert(0, str(ROOT / "tools/dorrar")); import utat  # noqa: E402  ytterdörrarna slår utåt
 hw_falu = house(P + "SO_House_Wooden_E_1I01_Falu.et", HW_PREFAB,
                 [("House_Wooden_E_1I01_EXT", hw_ext), ("House_Wooden_E_1I01_EXT_MLOD", hw_mlod)],
-                "hwfalu", ruin_ref, None)
+                "hwfalu", ruin_ref, None, utat.TRAHUS)
 hw_debug = house(P + "SO_House_Wooden_E_1I01_Debug.et", HW_PREFAB,
                  [("House_Wooden_E_1I01_EXT", hw_dbg)], "hwdbg", None, None)
 
@@ -349,7 +350,7 @@ fh_dbg = emat(A + "SO_FarmHouse_E_1L01_Ext1_Debug.emat", "MatPBRMulti", FH_WOOD,
               {f"Color_{k}": v for k, v in DEBUG.items()})
 fh_falu = house(P + "SO_FarmHouse_E_1L01_Falu.et", FH_PREFAB,
                 [("FarmHouse_E_1L01_Ext1", fh_ext), ("FarmHouse_E_1L01_EXT_MLOD", fh_mlod)],
-                "fhfalu", None, None, FH_FURN)
+                "fhfalu", None, None, FH_FURN + utat.BONDGARD)
 fh_debug = house(P + "SO_FarmHouse_E_1L01_Debug.et", FH_PREFAB,
                  [("FarmHouse_E_1L01_Ext1", fh_dbg)], "fhdbg", None, None, FH_FURN)
 

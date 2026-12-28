@@ -71,7 +71,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords -1.2 0.15 5.35
    angles 0 0 0
   }
-  GenericEntity : "{82705E62BB2D247E}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_01_A_EXT_B.et" {
+  GenericEntity : "{C35CF9A0B648CD4D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Bakdorr.et" {
    ID "82221D12FC39A221"
    coords 5.9 0.15 -5.35
    angles 0 180 0
