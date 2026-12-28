@@ -551,7 +551,7 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 
 ## Spelets polisstation omklädd till svensk (2026-12-26)
 
-- `SO_Polishus_SE_Villa` ärver spelets enda polisstation, `Villa_E_2I01_Police_Base`. Planlösning, cell, galler och cellmöbler är spelets. Nytt: tio material (`Assets/Structures/Services/Nordic/PolisVilla/Data`), egen möbelprefab (16 möbler bort, 14 nya), väggskylt, flaggskylt, skyltstolpe, flagga och egen ruin i samma puts.
+- `SO_Polishus_SE_Villa` ärver spelets enda polisstation, `Villa_E_2I01_Police_Base`. Planlösning, cell, galler och cellmöbler är spelets. Nytt: tio material (`Assets/Structures/Services/Nordic/PolisVilla/Data`), egen möbelprefab (16 möbler bort, 14 nya), väggskylt, flaggskylt, skyltstolpe, flagga (sedan 2026-12-28 den rörliga flaggstången, issue #10) och egen ruin i samma puts.
 - Verktyg: `tools\polis_reskin\` (`gen.py --torr` kontrollerar på en sekund utan Workbench, `run.py` kör turen, könamn nordic-polisreskin). Testvärld `SO_Test_PolisVilla`: spelets hus och vårt sida vid sida.
 - Celldörren har vårt lås. Här ligger cellen på karmens -Z (`minus_z=True`), tvärtom mot de egna polishusen. Celltestet utgår från att cellen är +Z och gick därför igenom även när låset satt åt fel håll. Det syntes bara på husets koordinater i loggen och på bilden. `run.py cell` vänder provet och kollar sidan mot husets x-axel.
 - Speltest 11:03: 8 av 8 dörrar, 7 av 7 gångvägar, bara ruinen kvar efter rivning. Celltest 24 av 24. Server och klient 11:20 (`run.py mp`): godkänt med spelets polisstation och samma överskrivna celldörr i ett litet provaddon. Klienten såg låsen rätt, även det som låstes innan den anslöt och i ett hus som sattes ut under spelet, dyrkade upp inifrån på 20 s och öppnade dörren.
@@ -659,6 +659,6 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Den stillastående flaggan `SO_Polis_Flagga_SE` fanns på tre ställen: `SO_Polishus_SE` (möbelprefaben), `SO_Polishus_SE_Villa` och som eget objekt i Game Master. Alla använder nu `SO_Flaggstang_Flagga`.
 - `SO_Polis_Flagga_SE` har kvar sökväg, GUID och namn men ärver flaggstången, så att kartor som använder den fungerar. Modellen `SO_Polis_Flagga_SE.xob` används inte längre.
 - Stången är 10,2 m och duken 3 m lång på 7,6 till 9,4 m höjd. Duken vrider sig med vinden, så stången ska stå fritt åt alla håll. I villan flyttades den därför från `-5.4 0 5.7` till `-7.6 0 9.4`, annars går den genom skärmtaket.
-- Prov 2026-12-28: `tools\flagga\flagga.py slot` (könamn nordic-flagga, 9 min, startar spelet). Workbench: duken rör sig i fyra vindriktningar, alla dörrar och gångvägar fria, stång och duk borta efter rivning och radering.
+- Prov 2026-12-28: `tools\flagga\flagga.py slot` (könamn nordic-flagga, 9 min, startar spelet). Workbench: duken rör sig i fyra vindriktningar, alla dörrar och gångvägar fria, stång och duk borta efter rivning och radering. Minsta avstånd mellan duk och hus i alla uppmätta lägen: villan 1,7 m, polishuset 2,1 m.
   Server och två klienter: 100 jämförelser, högst 0,04 m skillnad, även efter vridning och för den som ansluter sent. Provet gjordes med husen som kopior i ett litet provaddon ovanpå 1.0.8.
 - Bytet ligger i `mod\` men inte i 1.0.8.
