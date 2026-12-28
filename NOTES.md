@@ -413,6 +413,7 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Miljövariabeln `SMA=<modeller>` till `run_utemiljo.py` importerar småobjekt från `.tmp\smaobjekt\in` i samma tur.
 - **Lekplatsen omgjord 2026-12-28** (issue #7). De fem `SO_Lek_*`-modellerna ägs nu av `lekplats.py` (modeller), `lek_mat.py` (material), `make_lekplats.py` (texturer ur `kalla\lek_*_nb3.png`, Nano Banana 3), `gen_lekplats.py pre|dry|lagg` och `run_lekplats.py lagg,import,capture` (könamn nordic-lekplats). `utemiljo.py` bygger dem inte längre. `lek_preview.py` ger närbilder i Cycles med de riktiga texturerna.
   - Alla material heter `SO_Utemiljo_Lek*` och används bara av lekplatsen: ändringar där påverkar inget annat. Modellernas GUID, namn och framsida (+Z) är oförändrade.
+  - Bygg med `bygg_lekplats.sh` (till `.tmp\lekplats`, GUID-tabellen `mats.json` skrivs av `gen_lekplats.py pre`). Mått och material per modell sparas i `lek_info.json`, som `gen_utemiljo.py` läser.
   - Trä ska ha fibrerna längs virket: varje del får egen UV efter sin längdaxel, och ändytorna eget material med årsringar. `ADRING`-raden i bygget räknar ytor där fibrerna går fel (ska vara 0).
   - `dampa.py` räknar ljusheten ur `.edds`. Körs den före första importen av en ny textur räknas texturen som vit, och färgen hoppar när skriptet körs nästa gång. Därför körs den både före och efter importen i `run_lekplats.py`.
   - `dampa.py` har inget `--help`: allt utom `kontroll` och `lista` skriver i mod\. Kör den bara med Workbench-låset.
