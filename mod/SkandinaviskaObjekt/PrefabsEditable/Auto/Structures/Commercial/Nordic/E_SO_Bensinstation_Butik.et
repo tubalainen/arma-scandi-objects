@@ -468,15 +468,145 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
     }
     SCR_BasePreviewEntry "{462B759D0EC4E80B}" {
      m_iParentID 0
-     m_Mesh "{0D628EB319605081}Assets/Props/Furniture/Table_02/Table_02.xob"
+     m_Mesh "{243039883C576CD5}Assets/Props/Furniture/TableSmall_01/TableSmall_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -4.5 0.15 3.75
+     m_vPosition -3.801 0.151 4.239
      m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{07AF0607C12DFFCC}" {
+     m_iParentID 0
+     m_Mesh "{243039883C576CD5}Assets/Props/Furniture/TableSmall_01/TableSmall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.351 0.151 4.239
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{8262415F51D6E8AA}" {
+     m_iParentID 0
+     m_Mesh "{054BC9F5E41C4D2C}Assets/Props/Furniture/Chair_03/Chair_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.8 0.16 4.889
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A2C4E5214E02F751}" {
+     m_iParentID 0
+     m_Mesh "{054BC9F5E41C4D2C}Assets/Props/Furniture/Chair_03/Chair_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.84 0.16 3.531
+     m_vAngles 0 188 0
+    }
+    SCR_BasePreviewEntry "{8F6BC74EA031370D}" {
+     m_iParentID 0
+     m_Mesh "{054BC9F5E41C4D2C}Assets/Props/Furniture/Chair_03/Chair_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.35 0.16 4.879
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{73EB2C14DD3F7BB9}" {
+     m_iParentID 0
+     m_Mesh "{054BC9F5E41C4D2C}Assets/Props/Furniture/Chair_03/Chair_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.3 0.16 3.521
+     m_vAngles 0 172 0
+    }
+    SCR_BasePreviewEntry "{1BC7A7595446A3D9}" {
+     m_iParentID 0
+     m_Mesh "{12AC4C69CE9B4240}Assets/Props/Furniture/PlantRoom_03/PlantRoom_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.799 0.85 4.233
+     m_vAngles 0 220 0
+    }
+    SCR_BasePreviewEntry "{E83701A5A90D79CD}" {
+     m_iParentID 0
+     m_Mesh "{12AC4C69CE9B4240}Assets/Props/Furniture/PlantRoom_03/PlantRoom_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.353 0.85 4.246
+     m_vAngles 0 20 0
+    }
+    SCR_BasePreviewEntry "{509E10020527D82A}" {
+     m_iParentID 0
+     m_Mesh "{F3E2E8C688840E5D}Assets/Props/Furniture/PlantRoom_02/PlantRoom_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.879 0.149 4.854
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{FEC5CB88D20FF5B3}" {
+     m_iParentID 0
+     m_Mesh "{0901A14ADA1ADAF6}Assets/Props/Furniture/TableCoffee_01/TableCoffee_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.3 0.15 4.88
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{D43514BF219AE2A6}" {
+     m_iParentID 0
+     m_Mesh "{BD57163F0F5B9F0C}Assets/Props/Decorations/FlowerpotPelargonia_01/FlowerpotPelargonia_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.289 0.75 4.915
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{A84FE732352ABAA5}" {
+     m_iParentID 0
+     m_Mesh "{C199EEB97393558F}Assets/Props/Decorations/FlowerpotFlowers/FlowerpotFlowers_01_begonia.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.282 0.149 4.919
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{F574B99326107BF2}" {
+     m_iParentID 0
+     m_Mesh "{6FC15D8A92D1C794}Assets/Props/Decorations/FlowerpotFlowers/FlowerpotFlowers_01_tagetes.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.648 0.149 4.898
+     m_vAngles 0 230 0
+    }
+    SCR_BasePreviewEntry "{DC0238177605D2F1}" {
+     m_iParentID 0
+     m_Mesh "{B8506F2043AD3154}Assets/Props/Civilian/BasketWicker_01/BasketWicker_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.265 0.15 4.866
+     m_vAngles 0 248 0
+    }
+    SCR_BasePreviewEntry "{1A7E98EEDBC8EFCF}" {
      m_iParentID 0
      m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
      m_Flags 0
@@ -486,7 +616,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -6.952 0.159 4.922
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{8262415F51D6E8AA}" {
+    SCR_BasePreviewEntry "{3D5D25C36F85A602}" {
      m_iParentID 0
      m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
      m_Flags 0
@@ -496,8 +626,8 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.75 0.151 4.748
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A2C4E5214E02F751}" {
-     m_iParentID 47
+    SCR_BasePreviewEntry "{907AD3ECFF43F25A}" {
+     m_iParentID 60
      m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -506,8 +636,8 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0 0.067 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8F6BC74EA031370D}" {
-     m_iParentID 47
+    SCR_BasePreviewEntry "{C051ECCDB8955EFE}" {
+     m_iParentID 60
      m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -516,8 +646,8 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0 0.086 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{73EB2C14DD3F7BB9}" {
-     m_iParentID 47
+    SCR_BasePreviewEntry "{A9B3D9D93A7BBE18}" {
+     m_iParentID 60
      m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -526,8 +656,8 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0 0.051 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{1BC7A7595446A3D9}" {
-     m_iParentID 47
+    SCR_BasePreviewEntry "{AB52DD58942A4893}" {
+     m_iParentID 60
      m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -536,7 +666,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0 0.028 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E83701A5A90D79CD}" {
+    SCR_BasePreviewEntry "{C658807BCE61E86E}" {
      m_iParentID 0
      m_Mesh "{FBF4CB6139DDA041}Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob"
      m_Flags 0
@@ -546,7 +676,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -6.876 0.149 -1.073
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{509E10020527D82A}" {
+    SCR_BasePreviewEntry "{C79FEAF8DFBA4891}" {
      m_iParentID 0
      m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
      m_Flags 0
@@ -556,7 +686,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -6.853 0.65 -1.729
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FEC5CB88D20FF5B3}" {
+    SCR_BasePreviewEntry "{F86E3369DA3107F8}" {
      m_iParentID 0
      m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
      m_Flags 0
@@ -566,7 +696,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 2.7 1.7 -1.834
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D43514BF219AE2A6}" {
+    SCR_BasePreviewEntry "{870EB588C101B5FA}" {
      m_iParentID 0
      m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
      m_Flags 0
@@ -576,7 +706,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.7 1.7 -1.834
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{A84FE732352ABAA5}" {
+    SCR_BasePreviewEntry "{5D2729D592C24607}" {
      m_iParentID 0
      m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
      m_Flags 0
@@ -586,7 +716,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.7 1.7 -1.834
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{F574B99326107BF2}" {
+    SCR_BasePreviewEntry "{1B135CBFC378CF6A}" {
      m_iParentID 0
      m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
      m_Flags 0
@@ -596,7 +726,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.194 1.7 -1.1
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{DC0238177605D2F1}" {
+    SCR_BasePreviewEntry "{20CD58DA69AEBD40}" {
      m_iParentID 0
      m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
      m_Flags 0
@@ -606,7 +736,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.194 1.7 -0.7
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{1A7E98EEDBC8EFCF}" {
+    SCR_BasePreviewEntry "{70314921980D688D}" {
      m_iParentID 0
      m_Mesh "{A73CB9207E04CA55}Assets/Props/Commercial/ShelfUniversal_01/ShelfUniversal_01_wide.xob"
      m_Flags 0
@@ -616,7 +746,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 4.472 0.151 -5.2
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{3D5D25C36F85A602}" {
+    SCR_BasePreviewEntry "{14FD8E575405EEF2}" {
      m_iParentID 0
      m_Mesh "{A73CB9207E04CA55}Assets/Props/Commercial/ShelfUniversal_01/ShelfUniversal_01_wide.xob"
      m_Flags 0
@@ -626,7 +756,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 3.012 0.151 -5.2
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{907AD3ECFF43F25A}" {
+    SCR_BasePreviewEntry "{9B5D0F7FEF7B560C}" {
      m_iParentID 0
      m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
      m_Flags 0
@@ -636,7 +766,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.033 0.15 -2.457
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C051ECCDB8955EFE}" {
+    SCR_BasePreviewEntry "{43FC60E45E68E96D}" {
      m_iParentID 0
      m_Mesh "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
      m_Flags 0
@@ -646,7 +776,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.112 0.152 -3.588
      m_vAngles 0 248 0
     }
-    SCR_BasePreviewEntry "{A9B3D9D93A7BBE18}" {
+    SCR_BasePreviewEntry "{FFD39D875D2611F9}" {
      m_iParentID 0
      m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
      m_Flags 0
@@ -656,7 +786,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.113 0.291 -3.613
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{AB52DD58942A4893}" {
+    SCR_BasePreviewEntry "{56C016DA66B0DEC5}" {
      m_iParentID 0
      m_Mesh "{0362A91A995E18ED}Assets/Props/Civilian/SackTruck_01/SackTruck_01.xob"
      m_Flags 0
@@ -666,7 +796,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.786 0.149 -2.35
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{C658807BCE61E86E}" {
+    SCR_BasePreviewEntry "{564DF57AA821030B}" {
      m_iParentID 0
      m_Mesh "{1012CD8635D9487A}Assets/Props/Civilian/Broom_01/Broom_01.xob"
      m_Flags 0
@@ -676,7 +806,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 5.199 0.15 -2.049
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C79FEAF8DFBA4891}" {
+    SCR_BasePreviewEntry "{CA9255D61C953F49}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -686,7 +816,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 5.6 0.151 -2.249
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{F86E3369DA3107F8}" {
+    SCR_BasePreviewEntry "{1785094F3D2071B7}" {
      m_iParentID 0
      m_Mesh "{F1FC734D73C916D2}Assets/Props/Furniture/Desk_01/Desk_01_long.xob"
      m_Flags 0
@@ -696,7 +826,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.479 0.15 -4.69
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{870EB588C101B5FA}" {
+    SCR_BasePreviewEntry "{5495DC7BCDC7D4C9}" {
      m_iParentID 0
      m_Mesh "{C215E3788A672644}Assets/Props/Furniture/ChairOffice_01/ChairOffice_01.xob"
      m_Flags 0
@@ -706,7 +836,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -3.304 0.15 -3.7
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{5D2729D592C24607}" {
+    SCR_BasePreviewEntry "{423CDD1439E43B46}" {
      m_iParentID 0
      m_Mesh "{C1E957596C59471E}Assets/Props/Civilian/Computer_E_01/Computer_E_01_Case.xob"
      m_Flags 0
@@ -716,8 +846,8 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.109 1.056 -3.449
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{1B135CBFC378CF6A}" {
-     m_iParentID 69
+    SCR_BasePreviewEntry "{7216820991883FDB}" {
+     m_iParentID 82
      m_Mesh "{C280EE8FD95F9B38}Assets/Props/Civilian/Computer_E_01/Computer_E_01_Monitor.xob"
      m_Flags 0
      m_Shape MESH
@@ -726,7 +856,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0 0.116 -0.08
      m_vAngles 0 -1.906 0
     }
-    SCR_BasePreviewEntry "{20CD58DA69AEBD40}" {
+    SCR_BasePreviewEntry "{9A70CF88FDB8AAFF}" {
      m_iParentID 0
      m_Mesh "{8709DD4724365C41}Assets/Props/Furniture/PhoneTable_01/PhoneTable_01.xob"
      m_Flags 0
@@ -736,7 +866,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.029 1.057 -4.266
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{70314921980D688D}" {
+    SCR_BasePreviewEntry "{87F59F29F7A6DD0F}" {
      m_iParentID 0
      m_Mesh "{95560BAA1C54BC9C}Assets/Props/Civilian/FileOffice_01/FileOffice_01_Stack.xob"
      m_Flags 0
@@ -746,7 +876,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.215 1.057 -2.946
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{14FD8E575405EEF2}" {
+    SCR_BasePreviewEntry "{FB713BD5FE16A494}" {
      m_iParentID 0
      m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
      m_Flags 0
@@ -756,7 +886,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.25 0.15 -3.95
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{9B5D0F7FEF7B560C}" {
+    SCR_BasePreviewEntry "{FF3B5D7BC6C135B6}" {
      m_iParentID 0
      m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
      m_Flags 0
@@ -766,7 +896,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.25 0.15 -4.75
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{43FC60E45E68E96D}" {
+    SCR_BasePreviewEntry "{2A419DD6E27B5DB8}" {
      m_iParentID 0
      m_Mesh "{243039883C576CD5}Assets/Props/Furniture/TableSmall_01/TableSmall_01.xob"
      m_Flags 0
@@ -776,7 +906,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.201 0.151 -4.551
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{FFD39D875D2611F9}" {
+    SCR_BasePreviewEntry "{3C7B0AB722C12CA3}" {
      m_iParentID 0
      m_Mesh "{16B8DF2B48A440A2}Assets/Props/Civilian/RadioSmall_01/RadioSmall_01.xob"
      m_Flags 0
@@ -786,7 +916,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.297 0.849 -4.726
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{56C016DA66B0DEC5}" {
+    SCR_BasePreviewEntry "{1AB2097B37B48A4E}" {
      m_iParentID 0
      m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
      m_Flags 0
@@ -796,7 +926,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -1.484 0.15 -4.55
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{564DF57AA821030B}" {
+    SCR_BasePreviewEntry "{769055113CE4E978}" {
      m_iParentID 0
      m_Mesh "{4F73099FB2E3BAC9}Assets/Props/Furniture/CoatRack_04/CoatRack_04.xob"
      m_Flags 0
@@ -806,7 +936,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -3.948 0.15 -2.34
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{CA9255D61C953F49}" {
+    SCR_BasePreviewEntry "{711294B1616E5698}" {
      m_iParentID 0
      m_Mesh "{62C27FEBF2823AE3}Assets/Props/Civilian/NoticeBoardCork_01/NoticeBoardCork_01.xob"
      m_Flags 0
@@ -816,7 +946,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.591 1.2 -1.979
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{1785094F3D2071B7}" {
+    SCR_BasePreviewEntry "{7281E8D89EE9C8FB}" {
      m_iParentID 0
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -826,7 +956,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.48 2.347 -3.553
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{5495DC7BCDC7D4C9}" {
+    SCR_BasePreviewEntry "{F313BB548364A0BA}" {
      m_iParentID 0
      m_Mesh "{476276BB781C0569}Assets/Props/Decorations/PaintingSmall_01_400x600/PaintingSmall_01.xob"
      m_Flags 0
@@ -836,7 +966,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -0.45 1.75 -5.2
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{423CDD1439E43B46}" {
+    SCR_BasePreviewEntry "{0F1A6D978602A022}" {
      m_iParentID 0
      m_Mesh "{BD8B1D1F2D82641B}Assets/Props/Furniture/Toilet_01/Toilet_01.xob"
      m_Flags 0
@@ -846,7 +976,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -5.316 0.151 -5.165
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7216820991883FDB}" {
+    SCR_BasePreviewEntry "{AAD2046C79ABF773}" {
      m_iParentID 0
      m_Mesh "{A8E70069FF549170}Assets/Props/Furniture/Sink_01/Sink_01.xob"
      m_Flags 0
@@ -856,7 +986,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.126 -0.25 -3.95
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{9A70CF88FDB8AAFF}" {
+    SCR_BasePreviewEntry "{AB02A71E68BBABF0}" {
      m_iParentID 0
      m_Mesh "{B9851CFAF3FAF523}Assets/Props/Furniture/MirrorBathroom_01/MirrorBathroom_01.xob"
      m_Flags 0
@@ -866,7 +996,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.198 1.5 -3.95
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{87F59F29F7A6DD0F}" {
+    SCR_BasePreviewEntry "{81D3FB8664DFCD8D}" {
      m_iParentID 0
      m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
      m_Flags 0
@@ -876,7 +1006,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -6.948 0.159 -4.898
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{FB713BD5FE16A494}" {
+    SCR_BasePreviewEntry "{54310922354B8642}" {
      m_iParentID 0
      m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
      m_Flags 0
@@ -886,7 +1016,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.606 1.7 -3.6
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{FF3B5D7BC6C135B6}" {
+    SCR_BasePreviewEntry "{324BE44C5C609375}" {
      m_iParentID 0
      m_Mesh "{41987028C51B1F6A}Assets/Props/Forest/DeerSkull_01/DeerSkull_01_board.xob"
      m_Flags 0
@@ -896,7 +1026,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.699 2.637 -1.841
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{2A419DD6E27B5DB8}" {
+    SCR_BasePreviewEntry "{4BB621693C69A11F}" {
      m_iParentID 0
      m_Mesh "{2ABEE23D1D32A4F1}Assets/Props/Commercial/NewspaperStand_01/NewspaperStand_01.xob"
      m_Flags 0
@@ -906,47 +1036,47 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -6.33 0.15 4.95
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{3C7B0AB722C12CA3}" {
+    SCR_BasePreviewEntry "{973516F477253B4B}" {
      m_iParentID 0
      m_Mesh "{E9D83D919F429231}Assets/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -1.602 1.171 0.36
+     m_vPosition 0.748 0.151 4.15
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{1AB2097B37B48A4E}" {
+    SCR_BasePreviewEntry "{429E4B011F99F0F1}" {
      m_iParentID 0
      m_Mesh "{B1764BE8456049D4}Assets/Props/Civilian/Fan_01/Fan_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -3.359 1.17 0.226
+     m_vPosition -2.609 1.17 -0.014
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{769055113CE4E978}" {
+    SCR_BasePreviewEntry "{BDA865D16573DE69}" {
      m_iParentID 0
      m_Mesh "{1E7E855124A9C21B}Assets/Props/Civilian/Notebook_01/Notebook_01_Open.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -1.622 1.171 -0.07
+     m_vPosition -2.292 1.171 -0.069
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{711294B1616E5698}" {
+    SCR_BasePreviewEntry "{16D86BE646CF8DBE}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -0.149 1.17 0.095
+     m_vPosition -4.319 1.17 -0.035
      m_vAngles 0 195 0
     }
-    SCR_BasePreviewEntry "{7281E8D89EE9C8FB}" {
+    SCR_BasePreviewEntry "{D2D2F14DD8E72375}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -956,7 +1086,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -3.875 1.056 -4.62
      m_vAngles 0 120 0
     }
-    SCR_BasePreviewEntry "{F313BB548364A0BA}" {
+    SCR_BasePreviewEntry "{443164FA08B2A6EB}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -966,7 +1096,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.461 0.85 -4.415
      m_vAngles 0 20 0
     }
-    SCR_BasePreviewEntry "{0F1A6D978602A022}" {
+    SCR_BasePreviewEntry "{04056AED027A7411}" {
      m_iParentID 0
      m_Mesh "{FEC338E88366A268}Assets/Items/Fuel/Jerrycan_01/Jerrycan_01.xob"
      m_Flags 0
@@ -976,7 +1106,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.748 1.75 -1.662
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{AAD2046C79ABF773}" {
+    SCR_BasePreviewEntry "{AD36E407FF09EFB6}" {
      m_iParentID 0
      m_Mesh "{FEC338E88366A268}Assets/Items/Fuel/Jerrycan_01/Jerrycan_01.xob"
      m_Flags 0
@@ -986,7 +1116,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.298 1.75 -1.662
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{AB02A71E68BBABF0}" {
+    SCR_BasePreviewEntry "{BCA1F4C34B237D72}" {
      m_iParentID 0
      m_Mesh "{DBEAA3CD4B3B08DF}Assets/Props/Industrial/ToolBox_01/ToolBox_01.xob"
      m_Flags 0
@@ -996,7 +1126,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 5.299 1.75 -1.659
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{81D3FB8664DFCD8D}" {
+    SCR_BasePreviewEntry "{E352F9F97E5A1656}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1006,7 +1136,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.861 0.153 4.92
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{54310922354B8642}" {
+    SCR_BasePreviewEntry "{94434F02AD609FBF}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1016,7 +1146,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.861 0.383 4.919
      m_vAngles 0 184 0
     }
-    SCR_BasePreviewEntry "{324BE44C5C609375}" {
+    SCR_BasePreviewEntry "{CDA6F65F171FFA81}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1026,7 +1156,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.851 0.613 4.92
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{4BB621693C69A11F}" {
+    SCR_BasePreviewEntry "{B3FDC21DC9807C57}" {
      m_iParentID 0
      m_Mesh "{2C2903391E74AAC9}Assets/Props/Crates/CardboardBox_01.xob"
      m_Flags 0
@@ -1036,7 +1166,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.821 2.35 3.899
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{973516F477253B4B}" {
+    SCR_BasePreviewEntry "{26F446E845A30358}" {
      m_iParentID 0
      m_Mesh "{2BEEF96878F2100A}Assets/Props/Crates/CardboardBox_06.xob"
      m_Flags 0
@@ -1046,7 +1176,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.841 2.35 3.001
      m_vAngles 0 264 0
     }
-    SCR_BasePreviewEntry "{429E4B011F99F0F1}" {
+    SCR_BasePreviewEntry "{95DA6179E7828A25}" {
      m_iParentID 0
      m_Mesh "{24610DCAB5FF658C}Assets/Props/Crates/CardboardBox_08.xob"
      m_Flags 0
@@ -1056,7 +1186,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.8 2.35 0.9
      m_vAngles 0 275 0
     }
-    SCR_BasePreviewEntry "{BDA865D16573DE69}" {
+    SCR_BasePreviewEntry "{1012DD62A07001F3}" {
      m_iParentID 0
      m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
      m_Flags 0
@@ -1066,7 +1196,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.4 2.5 -1.834
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{16D86BE646CF8DBE}" {
+    SCR_BasePreviewEntry "{00D9E5688E1BDD12}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1076,7 +1206,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.95 0.153 -3.351
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{D2D2F14DD8E72375}" {
+    SCR_BasePreviewEntry "{29177772AF5A357F}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1086,7 +1216,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.949 0.383 -3.351
      m_vAngles 0 273 0
     }
-    SCR_BasePreviewEntry "{443164FA08B2A6EB}" {
+    SCR_BasePreviewEntry "{284F69D109AD2EC0}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1096,7 +1226,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 6.95 0.613 -3.351
      m_vAngles 0 268 0
     }
-    SCR_BasePreviewEntry "{04056AED027A7411}" {
+    SCR_BasePreviewEntry "{814E44171644C1C9}" {
      m_iParentID 0
      m_Mesh "{B537BAA003939B59}Assets/Props/Crates/CardboardBox_02.xob"
      m_Flags 0
@@ -1106,7 +1236,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.919 0.15 -4.798
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{AD36E407FF09EFB6}" {
+    SCR_BasePreviewEntry "{22B90C8AB1C1B9B2}" {
      m_iParentID 0
      m_Mesh "{B2F040F16515219A}Assets/Props/Crates/CardboardBox_05.xob"
      m_Flags 0
@@ -1116,17 +1246,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.918 0.583 -4.801
      m_vAngles 0 186 0
     }
-    SCR_BasePreviewEntry "{BCA1F4C34B237D72}" {
-     m_iParentID 0
-     m_Mesh "{FE2FE021E0343374}Assets/Props/Civilian/LadderWooden_01/LadderWooden_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 2.75 0.151 -2.006
-     m_vAngles 0 248 0
-    }
-    SCR_BasePreviewEntry "{E352F9F97E5A1656}" {
+    SCR_BasePreviewEntry "{4A3702BE864FE868}" {
      m_iParentID 0
      m_Mesh "{68E32F1199AFD888}Assets/Props/Garbage/Cardboard/Cardboard_03.xob"
      m_Flags 0
@@ -1136,7 +1256,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 2.4 0.152 -3.1
      m_vAngles 0 205 0
     }
-    SCR_BasePreviewEntry "{94434F02AD609FBF}" {
+    SCR_BasePreviewEntry "{C5694E945B6559EE}" {
      m_iParentID 0
      m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
      m_Flags 0
@@ -1146,7 +1266,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 7.194 1.8 -3.4
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{CDA6F65F171FFA81}" {
+    SCR_BasePreviewEntry "{9A67329B3F188363}" {
      m_iParentID 0
      m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
      m_Flags 0
@@ -1156,7 +1276,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 7.194 1.75 -4.15
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{B3FDC21DC9807C57}" {
+    SCR_BasePreviewEntry "{DACD3C0DA81DA0D2}" {
      m_iParentID 0
      m_Mesh "{7F631FFAFF554FDA}Assets/Props/Signs/Industrial/SignIndustrial_10x30_01_v2.xob"
      m_Flags 0
@@ -1166,7 +1286,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.9 1.81 -1.96
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{26F446E845A30358}" {
+    SCR_BasePreviewEntry "{10F201A2FBB67844}" {
      m_iParentID 0
      m_Mesh "{09E6BA188F1EC458}Assets/Props/Civilian/ClockPunch_01/ClockPunch_01.xob"
      m_Flags 0
@@ -1176,7 +1296,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.495 0.148 -2.527
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{95DA6179E7828A25}" {
+    SCR_BasePreviewEntry "{0187FF2ECDD5CDE4}" {
      m_iParentID 0
      m_Mesh "{FA9406DC146F268E}Assets/Props/Civilian/ClockPunch_01/ClockPunch_01_board.xob"
      m_Flags 0
@@ -1186,7 +1306,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.499 0.15 -3.25
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{1012DD62A07001F3}" {
+    SCR_BasePreviewEntry "{FCB724EAD042DFF2}" {
      m_iParentID 0
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -1196,7 +1316,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.042 0.616 -5.199
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{00D9E5688E1BDD12}" {
+    SCR_BasePreviewEntry "{C939E1047DE3A743}" {
      m_iParentID 0
      m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
      m_Flags 0
@@ -1206,7 +1326,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.917 0.15 -4.62
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{29177772AF5A357F}" {
+    SCR_BasePreviewEntry "{6C6E238B9BBA878E}" {
      m_iParentID 0
      m_Mesh "{4FEC8649D8A516B8}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_EnameledCup.xob"
      m_Flags 0
@@ -1216,7 +1336,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.009 0.85 -4.429
      m_vAngles 0 220 0
     }
-    SCR_BasePreviewEntry "{284F69D109AD2EC0}" {
+    SCR_BasePreviewEntry "{41819734B06E42E1}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -1226,7 +1346,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -2.002 0.85 -4.712
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{814E44171644C1C9}" {
+    SCR_BasePreviewEntry "{5C0F33ECEAEF6EE8}" {
      m_iParentID 0
      m_Mesh "{789311902B5FF0FF}Assets/Props/Civilian/Notebook_01/Notebook_01_Single.xob"
      m_Flags 0
@@ -1236,7 +1356,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.025 1.055 -3.972
      m_vAngles 0 70 0
     }
-    SCR_BasePreviewEntry "{22B90C8AB1C1B9B2}" {
+    SCR_BasePreviewEntry "{C7F05C04A4BA7719}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -1246,7 +1366,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.297 1.056 -4.596
      m_vAngles 0 70 0
     }
-    SCR_BasePreviewEntry "{4A3702BE864FE868}" {
+    SCR_BasePreviewEntry "{B0C63AA9D218815F}" {
      m_iParentID 0
      m_Mesh "{74A0A675F1DD4092}Assets/Props/Civilian/Ashtray_01/Ashtray_01_Full.xob"
      m_Flags 0
@@ -1256,7 +1376,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -3.85 1.056 -3.05
      m_vAngles 0 248 0
     }
-    SCR_BasePreviewEntry "{C5694E945B6559EE}" {
+    SCR_BasePreviewEntry "{13BC6B6FC5DB8202}" {
      m_iParentID 0
      m_Mesh "{4FEC8649D8A516B8}Assets/Props/Garbage/Generic/LitterInterior_01/LitterInterior_01_EnameledCup.xob"
      m_Flags 0
@@ -1266,7 +1386,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -3.867 1.056 -2.812
      m_vAngles 0 300 0
     }
-    SCR_BasePreviewEntry "{9A67329B3F188363}" {
+    SCR_BasePreviewEntry "{69CF2E59973BDB44}" {
      m_iParentID 0
      m_Mesh "{639E1EC29FD13DF2}Assets/Props/Furniture/FirstAidBox_01/FirstAidBox_01.xob"
      m_Flags 0
@@ -1276,7 +1396,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -1.62 1.45 -2.034
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{DACD3C0DA81DA0D2}" {
+    SCR_BasePreviewEntry "{A2B460711FB3EEB2}" {
      m_iParentID 0
      m_Mesh "{FA84D9E402BB7F8B}Assets/Props/Decorations/PaintingSmall_02_450x650/PaintingSmall_02.xob"
      m_Flags 0
@@ -1286,7 +1406,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.48 1.85 -4.55
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{10F201A2FBB67844}" {
+    SCR_BasePreviewEntry "{BF9A90EF232631B7}" {
      m_iParentID 0
      m_Mesh "{5CE491E08C50FF7A}Assets/Props/Crates/CardboardBox_07.xob"
      m_Flags 0
@@ -1296,7 +1416,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -0.55 0.15 -4.849
      m_vAngles 0 185 0
     }
-    SCR_BasePreviewEntry "{0187FF2ECDD5CDE4}" {
+    SCR_BasePreviewEntry "{66FB052A7F1B44BC}" {
      m_iParentID 0
      m_Mesh "{B277A1F4822B50BB}Assets/Props/Furniture/TowelRack_01/TowelRack_01.xob"
      m_Flags 0
@@ -1306,7 +1426,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.165 1.49 -3.1
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{FCB724EAD042DFF2}" {
+    SCR_BasePreviewEntry "{2E0965892DDF607D}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -1316,7 +1436,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -4.85 0.151 -2.249
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C939E1047DE3A743}" {
+    SCR_BasePreviewEntry "{0CE97437E99DB59C}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -1326,7 +1446,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -5.896 0.168 -5.097
      m_vAngles 0 210 0
     }
-    SCR_BasePreviewEntry "{6C6E238B9BBA878E}" {
+    SCR_BasePreviewEntry "{0F2F925ADB92CA32}" {
      m_iParentID 0
      m_Mesh "{B2F040F16515219A}Assets/Props/Crates/CardboardBox_05.xob"
      m_Flags 0
@@ -1336,7 +1456,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 4.074 0.74 -4.949
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{41819734B06E42E1}" {
+    SCR_BasePreviewEntry "{B21AD10DD961A335}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1346,7 +1466,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 3.406 0.743 -4.95
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5C0F33ECEAEF6EE8}" {
+    SCR_BasePreviewEntry "{6FCE3A9722C0D4B9}" {
      m_iParentID 0
      m_Mesh "{5CE491E08C50FF7A}Assets/Props/Crates/CardboardBox_07.xob"
      m_Flags 0
@@ -1356,7 +1476,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 3.426 1.23 -4.95
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{C7F05C04A4BA7719}" {
+    SCR_BasePreviewEntry "{8C77BA3341371F19}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1366,7 +1486,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 4.096 1.233 -4.951
      m_vAngles 0 182 0
     }
-    SCR_BasePreviewEntry "{B0C63AA9D218815F}" {
+    SCR_BasePreviewEntry "{1DB6EAC66F198DE5}" {
      m_iParentID 0
      m_Mesh "{2C2903391E74AAC9}Assets/Props/Crates/CardboardBox_01.xob"
      m_Flags 0
@@ -1376,7 +1496,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 4.076 1.72 -4.951
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{13BC6B6FC5DB8202}" {
+    SCR_BasePreviewEntry "{320916519C79C169}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1386,7 +1506,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 3.406 1.723 -4.95
      m_vAngles 0 179 0
     }
-    SCR_BasePreviewEntry "{69CF2E59973BDB44}" {
+    SCR_BasePreviewEntry "{DF6003B8582AB586}" {
      m_iParentID 0
      m_Mesh "{2BEEF96878F2100A}Assets/Props/Crates/CardboardBox_06.xob"
      m_Flags 0
@@ -1396,7 +1516,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.966 0.74 -4.95
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{A2B460711FB3EEB2}" {
+    SCR_BasePreviewEntry "{0A635BC1FF710118}" {
      m_iParentID 0
      m_Mesh "{24610DCAB5FF658C}Assets/Props/Crates/CardboardBox_08.xob"
      m_Flags 0
@@ -1406,7 +1526,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 2.615 1.23 -4.95
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{BF9A90EF232631B7}" {
+    SCR_BasePreviewEntry "{4089B5272CAC743A}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1416,7 +1536,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.946 1.233 -4.95
      m_vAngles 0 178 0
     }
-    SCR_BasePreviewEntry "{66FB052A7F1B44BC}" {
+    SCR_BasePreviewEntry "{CE56B2519CDD73D6}" {
      m_iParentID 0
      m_Mesh "{B537BAA003939B59}Assets/Props/Crates/CardboardBox_02.xob"
      m_Flags 0
@@ -1426,7 +1546,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 1.967 1.72 -4.949
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{2E0965892DDF607D}" {
+    SCR_BasePreviewEntry "{958457C28B4D3885}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -1436,7 +1556,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 2.636 1.723 -4.95
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0CE97437E99DB59C}" {
+    SCR_BasePreviewEntry "{48DE58F298536A29}" {
      m_iParentID 0
      m_Mesh "{986F192B3393DA06}Assets/Props/Civilian/BenchStreet/BenchStreet_01.xob"
      m_Flags 0
@@ -1446,7 +1566,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 5.6 0.15 5.95
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{0F2F925ADB92CA32}" {
+    SCR_BasePreviewEntry "{1B4892BFE6E570D6}" {
      m_iParentID 0
      m_Mesh "{19C3766C966C9E8B}Assets/Props/Garbage/Bins/TrashBin_02/TrashBin_02.xob"
      m_Flags 0
@@ -1456,7 +1576,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 3.55 0.15 5.95
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B21AD10DD961A335}" {
+    SCR_BasePreviewEntry "{8A9F972A798EA379}" {
      m_iParentID 0
      m_Mesh "{19C3766C966C9E8B}Assets/Props/Garbage/Bins/TrashBin_02/TrashBin_02.xob"
      m_Flags 0
@@ -1466,7 +1586,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -3.75 0.15 5.95
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{6FCE3A9722C0D4B9}" {
+    SCR_BasePreviewEntry "{1AAC1AFE953FAC93}" {
      m_iParentID 0
      m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
      m_Flags 0
@@ -1476,7 +1596,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.9 0.06 3.2
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{8C77BA3341371F19}" {
+    SCR_BasePreviewEntry "{A66965776A2EAD3F}" {
      m_iParentID 0
      m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
      m_Flags 0
@@ -1486,7 +1606,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.9 0.06 2.85
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{1DB6EAC66F198DE5}" {
+    SCR_BasePreviewEntry "{E2F15ADCE7C22796}" {
      m_iParentID 0
      m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
      m_Flags 0
@@ -1496,7 +1616,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.9 0.06 2.5
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{320916519C79C169}" {
+    SCR_BasePreviewEntry "{75922EF6D2B49806}" {
      m_iParentID 0
      m_Mesh "{1D33C7B8DF39AA67}Assets/Props/Industrial/GasTank_02/GasTank_02.xob"
      m_Flags 0
@@ -1506,7 +1626,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -7.9 0.06 2.15
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{DF6003B8582AB586}" {
+    SCR_BasePreviewEntry "{CFE0D586AB5C46F0}" {
      m_iParentID 0
      m_Mesh "{3C6D0DCAA35A4DB8}Assets/Props/Decorations/FlowerpotStreet_01/FlowerpotStreet_01_rect_long_begonia.xob"
      m_Flags 0
@@ -1516,7 +1636,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition -6.85 0.15 6
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0A635BC1FF710118}" {
+    SCR_BasePreviewEntry "{6F608BC183CE003D}" {
      m_iParentID 0
      m_Mesh "{4E8CC5C32C75A22F}Assets/Props/Civilian/AshtrayStreet_01/AshtrayStreet_01.xob"
      m_Flags 0
@@ -1526,7 +1646,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vPosition 0.55 0.15 5.8
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{4089B5272CAC743A}" {
+    SCR_BasePreviewEntry "{5DD63E20160A0CF6}" {
      m_iParentID 0
      m_Mesh "{84D7135D7991769C}Assets/Props/Services/PhoneWall_01/PhoneWall_01.xob"
      m_Flags 0
@@ -1535,6 +1655,176 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
      m_vScale 1 1 1
      m_vPosition -7.5 1.35 4.6
      m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{D79AB4DFDCC67051}" {
+     m_iParentID 0
+     m_Mesh "{FE1BCF22409EB9E8}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Kyl.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 7.2 0.15 2.2
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{5CE05F0524C0E0F3}" {
+     m_iParentID 0
+     m_Mesh "{950A2DF7A78B11E2}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Gondol1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.04 0.15 2.5
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{CE2B7E49621FA168}" {
+     m_iParentID 0
+     m_Mesh "{F4D21A072F4C3C5A}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Gondol2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.96 0.15 1.62
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FFCD968CE2EF91A8}" {
+     m_iParentID 0
+     m_Mesh "{60D1F766D020A39D}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Bilvard.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.95 0.15 -1.84
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{50C80C2A67170AA1}" {
+     m_iParentID 0
+     m_Mesh "{57A31DBCDF4775B1}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Tidning.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.4 0.15 -1.84
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5B27F546D4E2FF57}" {
+     m_iParentID 0
+     m_Mesh "{5D76013F13749427}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Tobak.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.55 0.15 -1.84
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5F5238C405CB4B08}" {
+     m_iParentID 0
+     m_Mesh "{D5EF1248A0C0482C}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Disk.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.6 0.15 -0.15
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D7B865BD5496A4A8}" {
+     m_iParentID 0
+     m_Mesh "{3614391942411593}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Kampanj.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.35 0.15 3.55
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5C8F5050BDACC8DE}" {
+     m_iParentID 0
+     m_Mesh "{2FB09D50D587FFEF}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Gondol3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.96 0.15 -0.23
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E29F991EB0F3EE22}" {
+     m_iParentID 0
+     m_Mesh "{A29F6099356EA6CF}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Kampanj2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.72 0.15 2.3
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4205FCE98A39037E}" {
+     m_iParentID 0
+     m_Mesh "{BCFBE8CFACA667A9}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Balja.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.55 0.15 2.05
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{439464B4702E9A4E}" {
+     m_iParentID 0
+     m_Mesh "{B2130E4638171CC6}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Snurra.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.82 0.15 0.35
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{18FF37C21A974778}" {
+     m_iParentID 0
+     m_Mesh "{3DA3644C2DB279CA}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Fika.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -7.2 0.15 2.8
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{7B6BA141C34FB9FB}" {
+     m_iParentID 0
+     m_Mesh "{6636F273D54E0DEA}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Glassbox.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -7.2 0.15 0
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{F7F039E655731E01}" {
+     m_iParentID 0
+     m_Mesh "{B516FE114C803C59}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_UteSpolar.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.2 0.15 5.55
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{21132E753AA02F70}" {
+     m_iParentID 0
+     m_Mesh "{E8863A1E9D7FE5A5}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_UteVed.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.99 0.15 5.55
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F10B44EBD15895EE}" {
+     m_iParentID 0
+     m_Mesh "{E43142CD339386FA}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Pynt.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.15 0
+     m_vAngles 0 0 0
     }
    }
   }
@@ -1591,401 +1881,471 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
    }
   }
   GenericEntity {
-   ID "5A258EA9211AF19D"
+   ID "176627F09E0937C8"
    components {
-    Hierarchy "{40C131B7B2F0D443}" {
+    Hierarchy "{1F561BEA51887DF4}" {
     }
    }
   }
   GenericEntity {
-   ID "4D174AC29965D43A"
+   ID "C230F193AC2FAFDF"
    components {
-    Hierarchy "{4EB238B181F71DE5}" {
+    Hierarchy "{EDC00FC26DD11121}" {
     }
    }
   }
   GenericEntity {
-   ID "35FA62CCCE8C1FD0"
+   ID "4CE9C35891E266E0"
    components {
-    Hierarchy "{08F57064DEC34D74}" {
+    Hierarchy "{154396930FD259BA}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "696422FA252BD060"
+   components {
+    Hierarchy "{EC3C71AAAABDAF23}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "D13AF89B8E83E8FD"
+   components {
+    Hierarchy "{22EBCE22B08147D5}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "90371FD4834E2F28"
+   components {
+    Hierarchy "{CE7C1422EA32B2F3}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "C303D3F1A36BCC6C"
+   components {
+    Hierarchy "{50FD0D0F2A62A9E2}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "8B284527830D45EC"
+   components {
+    Hierarchy "{70739F5AF91B1526}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "6C211C147FF605C5"
+   components {
+    Hierarchy "{DF89D1B7CEBFDE75}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "6154008BBFEAB927"
+   components {
+    Hierarchy "{F1162666040A0643}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "FE7D28B1DCE94336"
+   components {
+    Hierarchy "{2445B25E20F2F380}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "1E936E30BEFEAF82"
+   components {
+    Hierarchy "{1EA7B9172F30111F}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "570EAEF062885DDA"
+   components {
+    Hierarchy "{9B4C4B0325638242}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "47641DD5B0101C09"
+   components {
+    Hierarchy "{8F8AFCA0907C38C4}" {
     }
    }
    {
     GenericEntity {
      ID "55DAD3EB503BBA00"
      components {
-      Hierarchy "{20CE7B604B964A5C}" {
+      Hierarchy "{DC2243B8A9C5D651}" {
       }
      }
     }
     GenericEntity {
      ID "55DAD3EB503BBA59"
      components {
-      Hierarchy "{5FF49A9CF7621134}" {
+      Hierarchy "{41FE2FFC70471B40}" {
       }
      }
     }
     GenericEntity {
      ID "55DAD3EB503B88A7"
      components {
-      Hierarchy "{315DF140CF2E789A}" {
+      Hierarchy "{BD46A7CAB43B1276}" {
       }
      }
     }
     GenericEntity {
      ID "55DAD3EB503B88FC"
      components {
-      Hierarchy "{B8D8378B580662C6}" {
+      Hierarchy "{7D17A961957688D3}" {
       }
      }
     }
    }
   }
   GenericEntity {
-   ID "B5C1D7343545762F"
+   ID "E258F9385EBF361A"
    components {
-    Hierarchy "{8EF8E3D8FEF6AB09}" {
+    Hierarchy "{0B8225737957058D}" {
     }
    }
   }
   GenericEntity {
-   ID "CDC3B53674831608"
+   ID "4490E0E4EC1AE8DC"
    components {
-    Hierarchy "{6C13BC8EBCFCE52A}" {
+    Hierarchy "{D49045EFC43FF2DD}" {
     }
    }
   }
   GenericEntity {
-   ID "6260BF9D77FA3FB0"
+   ID "5561239B2F904BEB"
    components {
-    Hierarchy "{8CEBE7D41F9FA716}" {
+    Hierarchy "{B6E7F2FC5882236B}" {
     }
    }
   }
   GenericEntity {
-   ID "A194A1D4E27E18AF"
+   ID "93A5D330F1F13CAA"
    components {
-    Hierarchy "{3695248E8725F788}" {
+    Hierarchy "{A582F468279F83BA}" {
     }
    }
   }
   GenericEntity {
-   ID "3FD7FD71A55F4E55"
+   ID "48FCB0F17C3F9BF4"
    components {
-    Hierarchy "{7F80EFCDA4272FAB}" {
+    Hierarchy "{86D60EDB0E4BE836}" {
     }
    }
   }
   GenericEntity {
-   ID "084931A918EE5537"
+   ID "AE6976BCB9F8F8C4"
    components {
-    Hierarchy "{DA8FC07F3DE0D8D6}" {
+    Hierarchy "{5FB82C91CE626AC1}" {
     }
    }
   }
   GenericEntity {
-   ID "9B6B524A7DFCBF28"
+   ID "C451FCBBBE6D343D"
    components {
-    Hierarchy "{ABFC61B70718E420}" {
+    Hierarchy "{30A0D127766B3399}" {
     }
    }
   }
   GenericEntity {
-   ID "8AD2DB04FFFD6215"
+   ID "2514F22420CD1B47"
    components {
-    Hierarchy "{47E3C4D41E9DC722}" {
+    Hierarchy "{E52AD368009C058C}" {
     }
    }
   }
   GenericEntity {
-   ID "756198F648BD0607"
+   ID "ED7A7786561E9D8A"
    components {
-    Hierarchy "{C6F9EE98E9D61013}" {
+    Hierarchy "{45F01BDCFF57422E}" {
     }
    }
   }
   GenericEntity {
-   ID "B133CE7AD050BBC5"
+   ID "E7EFC802C1DA69EB"
    components {
-    Hierarchy "{B682E92E90D03A07}" {
+    Hierarchy "{25717D66194401F6}" {
     }
    }
   }
   GenericEntity {
-   ID "52AACF1FEC045640"
+   ID "DA2B4D6A421E1EFA"
    components {
-    Hierarchy "{22B182D81A90EBF5}" {
+    Hierarchy "{26B4BC65ECB5B38B}" {
     }
    }
   }
   GenericEntity {
-   ID "0AF0913CCDF36614"
+   ID "336003F0ECE86D42"
    components {
-    Hierarchy "{D7141760424C9D49}" {
+    Hierarchy "{6D4C3A1487757995}" {
     }
    }
   }
   GenericEntity {
-   ID "44A4F0884B50C752"
+   ID "3B03FB2E6AFBBDE8"
    components {
-    Hierarchy "{0C0BB4F02C959DB7}" {
+    Hierarchy "{F6B79FFC2E6C3BD4}" {
     }
    }
   }
   GenericEntity {
-   ID "FBAF85F401AD2EFB"
+   ID "9E05628A5281CB4F"
    components {
-    Hierarchy "{5ABD0A82D572BC27}" {
+    Hierarchy "{69E8A35ABFEE5DE7}" {
     }
    }
   }
   GenericEntity {
-   ID "B5FA0414BBBB5D73"
+   ID "C57B365AD919F486"
    components {
-    Hierarchy "{B48BB1FE08602DBC}" {
+    Hierarchy "{03F3D0E2CDE7C105}" {
     }
    }
   }
   GenericEntity {
-   ID "DCC0A85669505D37"
+   ID "2BBAE8E26833944A"
    components {
-    Hierarchy "{76B0269494599468}" {
+    Hierarchy "{9B4427098316DB3B}" {
     }
    }
   }
   GenericEntity {
-   ID "8A05E8913C5F3C36"
+   ID "DB06D79EDD62592A"
    components {
-    Hierarchy "{F7E028C577A0D19A}" {
+    Hierarchy "{D4D58601E7177325}" {
     }
    }
   }
   GenericEntity {
-   ID "325FC59C804F113F"
+   ID "3CB0E0C5157A1829"
    components {
-    Hierarchy "{7BBC9416A826A609}" {
+    Hierarchy "{DCBD5392D61BC50D}" {
     }
    }
   }
   GenericEntity {
-   ID "6AEAA511FDC12164"
+   ID "CC1A628BB79A9D35"
    components {
-    Hierarchy "{E6ECEA89BBABC98D}" {
+    Hierarchy "{2C4ECC399D57F2F3}" {
     }
    }
   }
   GenericEntity {
-   ID "BC761EA45864FCB6"
+   ID "E92FF7100E85249C"
    components {
-    Hierarchy "{84652D36B9875DBE}" {
+    Hierarchy "{B69311F228B92297}" {
     }
    }
   }
   GenericEntity {
-   ID "8C35990537242CD3"
+   ID "51BE5BD6B2BBA4CF"
    components {
-    Hierarchy "{7F45F47039645436}" {
+    Hierarchy "{294FA1D0A7B7B9D5}" {
     }
    }
   }
   GenericEntity {
-   ID "7007A197CE917548"
+   ID "09AC6E36CEB1D922"
    components {
-    Hierarchy "{30AAA34A55FFE599}" {
+    Hierarchy "{14C3C4AC3E4C9094}" {
     }
    }
   }
   GenericEntity {
-   ID "7868D3C8CAE643CF"
+   ID "AF687CFB761FC642"
    components {
-    Hierarchy "{5A631E77CA835BB5}" {
+    Hierarchy "{2FCAF0F4022FDE61}" {
     }
    }
   }
   GenericEntity {
-   ID "14F2AEF4AD85A7C1"
+   ID "6B2630C7E5003EBB"
    components {
-    Hierarchy "{FB141F2C226440B7}" {
+    Hierarchy "{6F7A140DA1183E00}" {
     }
    }
   }
   GenericEntity {
-   ID "99F11E4B012F17DD"
+   ID "402ACDEF2E4075CB"
    components {
-    Hierarchy "{F751E3E3E894A6FC}" {
+    Hierarchy "{6D6455D1605854EA}" {
     }
    }
   }
   GenericEntity {
-   ID "B2A2750DA16485FB"
+   ID "DD6693EA16ABEAE6"
    components {
-    Hierarchy "{0EE0653C61D44496}" {
+    Hierarchy "{EE2D324D6D7B00F8}" {
     }
    }
   }
   GenericEntity {
-   ID "B9638DF748C4F101"
+   ID "1EDECECF77BE2F80"
    components {
-    Hierarchy "{A043AD582BDA0F92}" {
+    Hierarchy "{D731AF4BD3C17A67}" {
     }
    }
   }
   GenericEntity {
-   ID "6736AE495B31F10B"
+   ID "4A1BBB9B775DD290"
    components {
-    Hierarchy "{27DA0AFDA76FC6E7}" {
+    Hierarchy "{07AD0C9F73B56D13}" {
     }
    }
   }
   GenericEntity {
-   ID "EEE35E565D02CABA"
+   ID "0C35A2B305F4FE4B"
    components {
-    Hierarchy "{02BCAE9A87303E30}" {
+    Hierarchy "{5AA84F82F7322D61}" {
     }
    }
   }
   GenericEntity {
-   ID "596CD8E8F1B27590"
+   ID "DD994601C8D1E53D"
    components {
-    Hierarchy "{D7F8C52322DC1DB2}" {
+    Hierarchy "{44136D83B222946D}" {
     }
    }
   }
   GenericEntity {
-   ID "47E79F6B6AC97794"
+   ID "9A81329F6418560F"
    components {
-    Hierarchy "{51B7EAC2C8A7744F}" {
+    Hierarchy "{5BEBB0C5971DF6EC}" {
     }
    }
   }
   GenericEntity {
-   ID "55B8FFCD33F44731"
+   ID "E6F7055B8112ACC2"
    components {
-    Hierarchy "{9BC12D85F3594BCC}" {
+    Hierarchy "{9ED2313EAF2675AC}" {
     }
    }
   }
   GenericEntity {
-   ID "DD975B03F188E7B6"
+   ID "359C522AC24F304D"
    components {
-    Hierarchy "{D6CED786C88F6E40}" {
+    Hierarchy "{F70639181CDACCCA}" {
     }
    }
   }
   GenericEntity {
-   ID "3BD773AADEE541EF"
+   ID "C1E7C66C13076F4C"
    components {
-    Hierarchy "{54AAE457CB647603}" {
+    Hierarchy "{B98A930B99599875}" {
     }
    }
   }
   GenericEntity {
-   ID "CBD31F0FAA5D89AB"
+   ID "2BA4D297C859B841"
    components {
-    Hierarchy "{C4FEEDDD22B9F891}" {
+    Hierarchy "{7A0CC3D049F97450}" {
     }
    }
   }
   GenericEntity {
-   ID "C84122437195E2C2"
+   ID "3EB2DA7747710F5E"
    components {
-    Hierarchy "{D811B59E3083D5C9}" {
+    Hierarchy "{66E48DCE18227C7B}" {
     }
    }
   }
   GenericEntity {
-   ID "8A0FA1EF06AAA6EB"
+   ID "8402F18635388C6D"
    components {
-    Hierarchy "{048287F889464E25}" {
+    Hierarchy "{0A7EC6B1EF78F5E7}" {
     }
    }
   }
   GenericEntity {
-   ID "009F4F6E5BCBA29F"
+   ID "49486ACBCF2CA0E3"
    components {
-    Hierarchy "{BBD73A673E75104D}" {
+    Hierarchy "{83F6AF99972EEA21}" {
     }
    }
   }
   GenericEntity {
-   ID "7737706C2BF39609"
+   ID "0360936298269524"
    components {
-    Hierarchy "{DC855B2BB51BC363}" {
+    Hierarchy "{4D12FA4E8B7F28F4}" {
     }
    }
   }
   GenericEntity {
-   ID "7AFB73C28B8753DC"
+   ID "8473DCC252DCCCBA"
    components {
-    Hierarchy "{6A9F0BF1B6C15450}" {
+    Hierarchy "{E6A9A6CCD7EBA7E4}" {
     }
    }
   }
   GenericEntity {
-   ID "B5BCEA6C4D408BFF"
+   ID "9F19A931DE15F00A"
    components {
-    Hierarchy "{53174194412B3469}" {
+    Hierarchy "{32C86AF4537242D9}" {
     }
    }
   }
   GenericEntity {
-   ID "5B1AB429338D04A8"
+   ID "BA413DB82B6A7C40"
    components {
-    Hierarchy "{9289D7D1EF9095B2}" {
+    Hierarchy "{3857C7F693A98D41}" {
     }
    }
   }
   GenericEntity {
-   ID "509EA8A101AA5DAE"
+   ID "ACA16CBE954C4462"
    components {
-    Hierarchy "{1B17EB459A5A111E}" {
+    Hierarchy "{21A880C4DD0D7510}" {
     }
    }
   }
   GenericEntity {
-   ID "2894737A9A29DA06"
+   ID "DF5EF3078406A6EE"
    components {
-    Hierarchy "{73D0F42D7AEB7227}" {
+    Hierarchy "{950703E44965BF8D}" {
     }
    }
   }
   GenericEntity {
-   ID "E19B15D3F39C72FD"
+   ID "83B9D4315763D2A5"
    components {
-    Hierarchy "{B9E6DE65787B84A1}" {
+    Hierarchy "{09F6C99978CE8E48}" {
     }
    }
   }
   GenericEntity {
-   ID "943C21785BAAFE2A"
+   ID "175DF50ADF187B61"
    components {
-    Hierarchy "{595047D8C9693A67}" {
+    Hierarchy "{00118A3CADB96DBE}" {
     }
    }
   }
   GenericEntity {
-   ID "7BA96880D6456904"
+   ID "8C5B705C737F8EAA"
    components {
-    Hierarchy "{9EFDB5676C5023CF}" {
+    Hierarchy "{AFA355E4308BFEF4}" {
     }
    }
   }
   GenericEntity {
-   ID "7F41981144B587F5"
+   ID "E78B58017CCF4F8D"
    components {
-    Hierarchy "{33A87AF7D2E22740}" {
+    Hierarchy "{FD6D09599C29E0C4}" {
     }
    }
   }
   GenericEntity {
-   ID "F3663B5BB46E6F7A"
-   components {
-    Hierarchy "{999EDF9BF4C50B62}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "59C9E367986E8E45"
+   ID "0FA45EF78950549C"
    components {
     Hierarchy "{612AE78C95E98EEB}" {
      Enabled 1
@@ -1993,142 +2353,142 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
    }
   }
   GenericEntity {
-   ID "23DEB7ED41EE9398"
+   ID "698E2440783ADEED"
    components {
-    Hierarchy "{53D8AD2ABF776936}" {
+    Hierarchy "{8F9F39593E5DCC1B}" {
     }
    }
   }
   GenericEntity {
-   ID "0A3DFC45FB6435A2"
+   ID "F93060B1171B4A77"
    components {
-    Hierarchy "{296A0249D61B9178}" {
+    Hierarchy "{5A563846587D83EC}" {
     }
    }
   }
   GenericEntity {
-   ID "A7DBD696064133B2"
+   ID "4DF5AF9F36E82584"
    components {
-    Hierarchy "{4E1EDFA02B903AD9}" {
+    Hierarchy "{B47094BEB6306A0D}" {
     }
    }
   }
   GenericEntity {
-   ID "474E3507BDB07B08"
+   ID "EF305BE915428007"
    components {
-    Hierarchy "{90EC661897BC4E36}" {
+    Hierarchy "{EEE6BA8981FF7006}" {
     }
    }
   }
   GenericEntity {
-   ID "B516A6525E513B6D"
+   ID "7CFCE1C35440125B"
    components {
-    Hierarchy "{C5ECB564E92C31BF}" {
+    Hierarchy "{A7BFFA5B97AFB433}" {
     }
    }
   }
   GenericEntity {
-   ID "AD512B1B378EB71A"
+   ID "85202CED4CD72D0D"
    components {
-    Hierarchy "{E70CD92AD93A1D48}" {
+    Hierarchy "{2F473CC5047E67FE}" {
     }
    }
   }
   GenericEntity {
-   ID "D05E0C42850E3B86"
+   ID "5E17D31BEFA45BEE"
    components {
-    Hierarchy "{D90EEF814BE232AF}" {
+    Hierarchy "{EA3A6CFA68E518A2}" {
     }
    }
   }
   GenericEntity {
-   ID "678333217DFB7645"
+   ID "A5D783E872DAA118"
    components {
-    Hierarchy "{7407BBA05124AAD7}" {
+    Hierarchy "{B7998A7A5E19319C}" {
     }
    }
   }
   GenericEntity {
-   ID "8DA3B2F62ABB5AD2"
+   ID "A8447AAA27357BB6"
    components {
-    Hierarchy "{38EBA2E8ED0A47EC}" {
+    Hierarchy "{B9773983C1F8F655}" {
     }
    }
   }
   GenericEntity {
-   ID "DD1D376A76739F0A"
+   ID "7E933631A18CAA23"
    components {
-    Hierarchy "{0E19D807684886D0}" {
+    Hierarchy "{63E6359A4DD8AFF5}" {
     }
    }
   }
   GenericEntity {
-   ID "12E1F6FA037EAC2C"
+   ID "9525074D0BEFA7F9"
    components {
-    Hierarchy "{6071B9ECFF250F4E}" {
+    Hierarchy "{0C9BE83DAA34DAA7}" {
     }
    }
   }
   GenericEntity {
-   ID "6CCD7E091E01676D"
+   ID "4307C4AC44B94CF4"
    components {
-    Hierarchy "{EC1C66A3A6A472B1}" {
+    Hierarchy "{5F328741400A44A4}" {
     }
    }
   }
   GenericEntity {
-   ID "BA08E09D0F9D6D8D"
+   ID "A330388CEDB1B08B"
    components {
-    Hierarchy "{6903849256AFFDA0}" {
+    Hierarchy "{6ABDFAC0B305609D}" {
     }
    }
   }
   GenericEntity {
-   ID "5D9843BCF00773C5"
+   ID "3D318405D91D6948"
    components {
-    Hierarchy "{E219EC1DE9E6C257}" {
+    Hierarchy "{7B8E15AD2002931B}" {
     }
    }
   }
   GenericEntity {
-   ID "68E49CE2FFEBF333"
+   ID "377CA6AE60FD8428"
    components {
-    Hierarchy "{FC2D70940C3CFCF3}" {
+    Hierarchy "{CA2D0F39D2693C55}" {
     }
    }
   }
   GenericEntity {
-   ID "36B17840C8AAFB2A"
+   ID "301965FCE021103C"
    components {
-    Hierarchy "{4764808639B231F5}" {
+    Hierarchy "{FB6D712743B4612C}" {
     }
    }
   }
   GenericEntity {
-   ID "B97667F3A09EA6AD"
+   ID "814119AA58089A4A"
    components {
-    Hierarchy "{E632660330756683}" {
+    Hierarchy "{F9583D9EC45BB393}" {
     }
    }
   }
   GenericEntity {
-   ID "84C01939114CCD1B"
+   ID "ACDDD573911A3710"
    components {
-    Hierarchy "{CE91BBA846B37FA5}" {
+    Hierarchy "{1C0746EA005FFC23}" {
     }
    }
   }
   GenericEntity {
-   ID "89B15A535A4263AD"
+   ID "55AC87CAE1F209B0"
    components {
-    Hierarchy "{FAB499CD20577857}" {
+    Hierarchy "{AE1DEF2CB6E62D80}" {
     }
    }
   }
   GenericEntity {
-   ID "77CFF2745791847B"
+   ID "6675AA89B4D37C25"
    components {
-    Hierarchy "{AF0E3DD250218733}" {
+    Hierarchy "{CEFA8EC01D2FA245}" {
     }
    }
   }

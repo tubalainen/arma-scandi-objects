@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5FDBE32CC9CF80D5}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_UteVed.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

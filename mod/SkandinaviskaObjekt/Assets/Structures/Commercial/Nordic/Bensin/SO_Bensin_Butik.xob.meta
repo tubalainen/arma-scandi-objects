@@ -7,13 +7,13 @@ MetaFileClass {
      SourceMaterial "SO_Bensin_Betong_28B187050A009A63"
      AssignedMaterial "{28B187050A009A63}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Betong.emat"
     }
-    MaterialAssignClass "{6B2C8A6A7CB0B0AF}" {
-     SourceMaterial "SO_Bensin_Trim_E5572CF8DC42654F"
-     AssignedMaterial "{E5572CF8DC42654F}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Trim.emat"
+    MaterialAssignClass "{6B2C8DE251A4BDDB}" {
+     SourceMaterial "SO_Bensin_Alu_C95AF8A8260B28D2"
+     AssignedMaterial "{C95AF8A8260B28D2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat"
     }
-    MaterialAssignClass "{6B2C8A6A7CB0B0AB}" {
-     SourceMaterial "SO_Bensin_Panel_F89F0CFB979BD908"
-     AssignedMaterial "{F89F0CFB979BD908}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Panel.emat"
+    MaterialAssignClass "{6B2C8A6A7CB0B16D}" {
+     SourceMaterial "PRT_DOOR_INT_A_8E55D99EDC035CEA"
+     AssignedMaterial "{8E55D99EDC035CEA}Assets/_SharedMaterials/Portals/PRT_DOOR_INT_A.emat"
     }
     MaterialAssignClass "{6B2C8A6A7CB0B0A7}" {
      SourceMaterial "SO_Bensin_Vagg_C3BC3DCDB4C59A10"
@@ -39,9 +39,9 @@ MetaFileClass {
      SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
      AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
     }
-    MaterialAssignClass "{6B2C8A6A7CB0B14E}" {
-     SourceMaterial "SO_Bensin_Vit_F4CCAF339300FA16"
-     AssignedMaterial "{F4CCAF339300FA16}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vit.emat"
+    MaterialAssignClass "{6B2C8A6A7CB0B152}" {
+     SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
+     AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
     }
     MaterialAssignClass "{6B2C8A6A7CB0B145}" {
      SourceMaterial "SO_Bensin_Gul_0CB058F016BF85EF"
@@ -63,17 +63,33 @@ MetaFileClass {
      SourceMaterial "PRT_130x142_A_EM_32EEDB65CD635FAA"
      AssignedMaterial "{32EEDB65CD635FAA}Assets/_SharedMaterials/Portals/PRT_130x142_A_EM.emat"
     }
-    MaterialAssignClass "{6B2C8A6A7CB0B152}" {
-     SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
-     AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
+    MaterialAssignClass "{6B38AA9F383EFC4A}" {
+     SourceMaterial "SO_Bensin_Tegel_D19E1EBB7BDF9E2A"
+     AssignedMaterial "{D19E1EBB7BDF9E2A}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel.emat"
     }
-    MaterialAssignClass "{6B2C8A6A7CB0B16D}" {
-     SourceMaterial "PRT_DOOR_INT_A_8E55D99EDC035CEA"
-     AssignedMaterial "{8E55D99EDC035CEA}Assets/_SharedMaterials/Portals/PRT_DOOR_INT_A.emat"
+    MaterialAssignClass "{6B38AA9F383EFC55}" {
+     SourceMaterial "SO_Bensin_Innertak_3371DCDD6229F529"
+     AssignedMaterial "{3371DCDD6229F529}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Innertak.emat"
     }
-    MaterialAssignClass "{6B2C8DE251A4BDDB}" {
-     SourceMaterial "SO_Bensin_Alu_C95AF8A8260B28D2"
-     AssignedMaterial "{C95AF8A8260B28D2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat"
+    MaterialAssignClass "{6B38AA9F383EFC61}" {
+     SourceMaterial "SO_Bensin_Krom_8CDF1D9B657D99C7"
+     AssignedMaterial "{8CDF1D9B657D99C7}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Krom.emat"
+    }
+    MaterialAssignClass "{6B38AA9F383EFC7A}" {
+     SourceMaterial "SO_Bensin_PlatVit_182FB30B28CA3BF0"
+     AssignedMaterial "{182FB30B28CA3BF0}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_PlatVit.emat"
+    }
+    MaterialAssignClass "{6B38AA9F383EFC70}" {
+     SourceMaterial "SO_Bensin_Tra_A02FE4536E941FCB"
+     AssignedMaterial "{A02FE4536E941FCB}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tra.emat"
+    }
+    MaterialAssignClass "{6B38AA9F383EFC0F}" {
+     SourceMaterial "SO_Bensin_Undertak_0BFFE9DDDCEB1841"
+     AssignedMaterial "{0BFFE9DDDCEB1841}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Undertak.emat"
+    }
+    MaterialAssignClass "{6B38AA9F383EFC05}" {
+     SourceMaterial "SO_Bensin_VitInne_4790526D945FE771"
+     AssignedMaterial "{4790526D945FE771}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_VitInne.emat"
     }
    }
    MeshParams {

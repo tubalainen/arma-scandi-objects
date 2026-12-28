@@ -54,6 +54,17 @@
   ],
   "ref": "{DF3EF41CE4D441DE}Prefabs/Props/Industrial/BarrelMetal_01_rust.et"
  },
+ "BasketWicker_01": {
+  "b": [
+   -0.32,
+   -0.0,
+   -0.317,
+   0.33,
+   0.523,
+   0.309
+  ],
+  "ref": "{D5C3CF5996B43A27}Prefabs/Props/Civilian/BasketWicker_01.et"
+ },
  "BeerBottle_01_group": {
   "b": [
    -0.224,
@@ -384,6 +395,17 @@
   ],
   "ref": "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et"
  },
+ "ChairRecreation_01_red": {
+  "b": [
+   -0.249,
+   -0.001,
+   -0.305,
+   0.249,
+   0.965,
+   0.303
+  ],
+  "ref": "{D0E01CBC080D4F84}Prefabs/Props/Furniture/ChairRecreation_01/ChairRecreation_01_red.et"
+ },
  "Chair_01_blue": {
   "b": [
    -0.237,
@@ -427,6 +449,17 @@
    0.297
   ],
   "ref": "{C0CCCB68B7147DEC}Prefabs/Props/Furniture/Chair_02/Chair_02_Base.et"
+ },
+ "Chair_03_red": {
+  "b": [
+   -0.251,
+   -0.01,
+   -0.305,
+   0.251,
+   0.984,
+   0.307
+  ],
+  "ref": "{3B58A243F817AABB}Prefabs/Props/Furniture/Chair_03/Chair_03_red.et"
  },
  "ClockPunch_01": {
   "b": [
@@ -604,6 +637,17 @@
   ],
   "ref": "{5E7626D8E78566B4}Prefabs/Props/Furniture/Desk_01_long.et"
  },
+ "DispenserBeverage_W_01": {
+  "b": [
+   -0.154,
+   -0.0,
+   -0.25,
+   0.154,
+   0.561,
+   0.318
+  ],
+  "ref": "{7D17217711AAD0FB}Prefabs/Props/Military/Camps/DispenserBeverage_W_01/DispenserBeverage_W_01.et"
+ },
  "DoorFrame_ShopModern_E_EXT_A": {
   "b": [
    -1.39,
@@ -692,6 +736,50 @@
   ],
   "ref": "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et"
  },
+ "FlowerpotFlowers_01_begonia_red": {
+  "b": [
+   -0.137,
+   0.001,
+   -0.136,
+   0.141,
+   0.264,
+   0.134
+  ],
+  "ref": "{8393B4106B8D45A0}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_red.et"
+ },
+ "FlowerpotFlowers_01_tagetes_yellow": {
+  "b": [
+   -0.211,
+   0.001,
+   -0.223,
+   0.173,
+   0.426,
+   0.171
+  ],
+  "ref": "{33CDDFBCB4876D5F}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_tagetes_yellow.et"
+ },
+ "FlowerpotPelargonia_01_Red": {
+  "b": [
+   -0.696,
+   0.0,
+   -0.225,
+   0.674,
+   0.513,
+   0.296
+  ],
+  "ref": "{7990C717E09292FA}PrefabLibrary/DefaultLibrary/Props/Civilian/FlowerpotPelargonia_01_Red.et"
+ },
+ "FlowerpotPelargonia_01_pink": {
+  "b": [
+   -0.696,
+   0.0,
+   -0.225,
+   0.674,
+   0.513,
+   0.296
+  ],
+  "ref": "{F429E4F1B21A5054}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_pink.et"
+ },
  "FlowerpotPelargonia_01_red": {
   "b": [
    -0.696,
@@ -702,6 +790,17 @@
    0.296
   ],
   "ref": "{0BE3BDE3910436F2}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_red.et"
+ },
+ "FlowerpotPelargonia_01_white": {
+  "b": [
+   -0.696,
+   0.0,
+   -0.225,
+   0.674,
+   0.513,
+   0.296
+  ],
+  "ref": "{397B34254E55F7B6}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_white.et"
  },
  "FlowerpotStreet_01_rect_long_begonia_red": {
   "b": [
@@ -901,6 +1000,28 @@
   ],
   "ref": "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et"
  },
+ "LampInterior_02_Orange": {
+  "b": [
+   -0.413,
+   -0.003,
+   -0.193,
+   0.349,
+   1.834,
+   0.31
+  ],
+  "ref": "{3FD3598CF08D3EE0}Prefabs/Props/Furniture/LampInterior_02/LampInterior_02_Orange.et"
+ },
+ "LampInterior_02_Yellow": {
+  "b": [
+   -0.413,
+   -0.003,
+   -0.193,
+   0.349,
+   1.834,
+   0.31
+  ],
+  "ref": "{ABE2F09DE90C218A}Prefabs/Props/Furniture/LampInterior_02/LampInterior_02_Yellow.et"
+ },
  "LawnMower_01": {
   "b": [
    -0.359,
@@ -1066,6 +1187,17 @@
   ],
   "ref": "{641D6F151390FD47}Prefabs/Props/Furniture/PhoneTable_01_grey.et"
  },
+ "PhoneTable_01_red": {
+  "b": [
+   -0.136,
+   -0.001,
+   -0.162,
+   0.204,
+   0.119,
+   0.119
+  ],
+  "ref": "{67C2A2742A183D89}Prefabs/Props/Furniture/PhoneTable_01_red.et"
+ },
  "PhoneWall_01_blue": {
   "b": [
    -0.13,
@@ -1087,6 +1219,39 @@
    0.268
   ],
   "ref": "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et"
+ },
+ "PlantRoom_02": {
+  "b": [
+   -0.25,
+   0.001,
+   -0.298,
+   0.292,
+   1.019,
+   0.247
+  ],
+  "ref": "{CC26426052C1D1E6}Prefabs/Props/Furniture/PlantRoom_02.et"
+ },
+ "PlantRoom_03": {
+  "b": [
+   -0.146,
+   0.0,
+   -0.152,
+   0.156,
+   0.257,
+   0.142
+  ],
+  "ref": "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et"
+ },
+ "PlantRoom_04": {
+  "b": [
+   -0.161,
+   0.001,
+   -0.149,
+   0.157,
+   0.606,
+   0.179
+  ],
+  "ref": "{148E2BA12B48CFBA}Prefabs/Props/Furniture/PlantRoom_04.et"
  },
  "Rack_03": {
   "b": [
@@ -1385,6 +1550,17 @@
   ],
   "ref": "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et"
  },
+ "StepladderWooden_01_Open": {
+  "b": [
+   -0.301,
+   0.002,
+   -0.525,
+   0.301,
+   1.864,
+   0.528
+  ],
+  "ref": "{814C842990C8569A}Prefabs/Props/Civilian/StepladderWooden_01_Open.et"
+ },
  "Stool_01": {
   "b": [
    -0.206,
@@ -1395,6 +1571,28 @@
    0.206
   ],
   "ref": "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et"
+ },
+ "Stool_02": {
+  "b": [
+   -0.225,
+   -0.001,
+   -0.225,
+   0.225,
+   0.509,
+   0.249
+  ],
+  "ref": "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et"
+ },
+ "TableCoffee_01": {
+  "b": [
+   -0.75,
+   0.0,
+   -0.275,
+   0.75,
+   0.6,
+   0.275
+  ],
+  "ref": "{E3382F292BA2A27D}Prefabs/Props/Furniture/TableCoffee_01.et"
  },
  "TablePhotoFrame_01_V2": {
   "b": [
@@ -1549,6 +1747,17 @@
    0.404
   ],
   "ref": "{DA861447E6D426AE}Prefabs/Props/Industrial/Repair/VehicleGarbage_01_pile_small.et"
+ },
+ "WateringCan_01": {
+  "b": [
+   -0.168,
+   0.0,
+   -0.229,
+   0.166,
+   0.583,
+   0.587
+  ],
+  "ref": "{D5247F493225CA91}Prefabs/Props/Civilian/WateringCan_01.et"
  },
  "Win_ShopModern_E_A_305x240_1_B": {
   "b": [

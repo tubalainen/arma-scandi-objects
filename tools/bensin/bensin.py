@@ -9,6 +9,8 @@ import json, math, sys, collections
 from pathlib import Path
 import bmesh, bpy
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent / "varor"))
+from former import C, S, Former, rundrekt, rundel  # noqa: E402
 
 OUT, MATS, INFO = sys.argv[sys.argv.index("--") + 1:][:3]
 MAT = json.load(open(MATS))
@@ -26,6 +28,7 @@ info = {}
 class Model:
     def __init__(s, name):
         s.name, s.boxes, s.quads, s.col, s.ops = name, [], [], [], []
+        s.fr = Former()                          # rundade delar; former räknar z mot betraktaren framifrån, alltså -z här
 
     def box(s, x0, x1, y0, y1, z0, z1, mat, detail=False, col="metal"):
         """mat: ett namn eller dict {sida: namn, '*': namn}; sidor -x +x -y +y -z +z."""
@@ -35,6 +38,38 @@ class Model:
         s.boxes.append(((x0, y0, z0), (x1, y1, z1), m, detail))
         if col and not detail:
             s.col.append(((x0, y0, z0), (x1, y1, z1), GM[col]))
+
+    def kol(s, x0, x1, y0, y1, z0, z1, col="metal"):
+        """Bara kollider (den synliga formen är rundad och ligger i s.fr)."""
+        s.col.append(((x0, y0, z0), (x1, y1, z1), GM[col]))
+
+    def rundat(s, l):
+        """De rundade delarna för en LOD som eget nät med färdiga normaler."""
+        g = s.fr.g[l]
+        namn = sorted(g)
+        v, f, u, no, mi = [], [], [], [], []
+        for k, m in enumerate(namn):
+            P, F_, T_, N_ = g[m]
+            n = len(v)
+            v += [(x, -z, y) for x, y, z in P]
+            no += [(x, -z, y) for x, y, z in N_]
+            u += T_
+            f += [tuple(n + i for i in q) for q in F_]
+            mi += [k] * len(F_)
+        me = bpy.data.meshes.new(f"rund{l}")
+        me.from_pydata(v, [], f)
+        for m in namn:
+            me.materials.append(bpy.data.materials.get(MAT[m]) or bpy.data.materials.new(MAT[m]))
+        me.polygons.foreach_set("material_index", mi)
+        me.polygons.foreach_set("use_smooth", [True] * len(f))
+        ul = me.uv_layers.new(name="UVMap")
+        ul.data.foreach_set("uv", [c for lo in me.loops for c in u[lo.vertex_index]])
+        me.set_sharp_from_angle(angle=math.radians(50))
+        assert not me.validate(verbose=False), (s.name, l)
+        me.normals_split_custom_set([no[lo.vertex_index] for lo in me.loops])
+        ob = bpy.data.objects.new(me.name, me)
+        bpy.context.scene.collection.objects.link(ob)
+        return ob
 
     def bild(s, x, y, z, w, h, yaw, ruta, mat="Grafik", sub=(0, 1), detail=False):
         """Platt grafik, mitt i (x, y, z), vänd åt kompassriktning yaw."""
@@ -116,6 +151,13 @@ class Model:
             if l == 0:
                 for h in hits[:25]:
                     print("  CP", s.name, h)
+            if s.fr.g[l]:
+                r_ = s.rundat(l)
+                bpy.ops.object.select_all(action="DESELECT")
+                r_.select_set(True)
+                ob.select_set(True)
+                bpy.context.view_layer.objects.active = ob
+                bpy.ops.object.join()
         cb = [c for c in s.col if len(c[0]) == 3 and not isinstance(c[0][0], tuple)]
         cp = [(c[0], [(0, 0)] * len(c[0]), c[1], c[2]) for c in s.col if isinstance(c[0][0], tuple)]
         for nm, us in ((f"UTM_{s.name}", "Building"), (f"UTM_{s.name}_FireGeo", "FireGeo")):
@@ -197,6 +239,63 @@ def band(m, x0, x1, z0, z1, y0, y1, logos):
             m.bild(c[0] + dx, yc, c[1] + dz, r, h, yaw, "band_tom", "GrafikLjus")
 
 
+def takband(m, X_, Z_, y0, y1, r, logos, rt=.10, fram=0):
+    """Rundat plåtband runt ett tak: rullade kanter, hörnradie r, märkesbandet följer hörnen, logotyper på de raka sidorna."""
+    fo = rundrekt(-X_, X_, -Z_, Z_, r, r, r, r, 10)
+    m.fr.prisma(fo, y0, y1, "Teal", rt=rt, rb=rt, lock=False)
+    a, b = y0 + rt, y1 - rt
+    u0, v0, u1, v1 = UVR["band_tom"]
+    for l in (0, 1, 2):
+        O = fo(l)
+        O = O + O[:1]
+        P = [(x + nx * .004, y, z + nz * .004) for x, z, nx, nz in O for y in (a, b)]
+        N = [(nx, 0, nz) for x, z, nx, nz in O for _ in (0, 1)]
+        T_ = [((u0 + u1) / 2, v) for _ in O for v in (v0, v1)]
+        m.fr.add("GrafikLjus", P, [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(len(O) - 1)], T_, l, N)
+    for yaw in logos:
+        c = {180: (fram, -Z_ - .009), 0: (0, Z_ + .009), 270: (-X_ - .009, 0), 90: (X_ + .009, 0)}[yaw]
+        m.bild(c[0], (a + b) / 2, c[1], 8 * (b - a), b - a, yaw, "band", "GrafikLjus")
+    return fo
+
+
+def ringlock(m, fo, y, inne, rx, rz, mat, upp=True):
+    """Vågrät yta mellan bandets kant (inne = hur långt in rundningen når) och en rektangel rx x rz innanför."""
+    for l in (0, 1, 2):
+        O = [(x - nx * inne, z - nz * inne) for x, z, nx, nz in fo(l)]
+        O += O[:1]
+        P = [q for x, z in O for q in ((x, y, z), (max(-rx, min(rx, x)), y, max(-rz, min(rz, z))))]
+        F_ = [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(len(O) - 1)]
+        ut = []
+        for f in F_:
+            q = [P[i] for i in f]
+            q = [p for i, p in enumerate(q) if math.dist(p, q[i - 1]) > 1e-5]
+            if len(q) > 2:
+                n = sum(q[i - 1][0] * q[i][2] - q[i][0] * q[i - 1][2] for i in range(len(q)))      # vridning i (x, z)
+                if (n < 0) != upp:
+                    q = q[::-1]
+                m.fr.add(mat, q, [tuple(range(len(q)))], [(p[0] / TILE, p[2] / TILE) for p in q], l, [(0, 1 if upp else -1, 0)] * len(q))
+
+
+def yta(m, fo, y, inne, mat, upp=True):
+    """Hel vågrät yta innanför en kontur."""
+    for l in (0, 1, 2):
+        q = [(x - nx * inne, y, z - nz * inne) for x, z, nx, nz in fo(l)]
+        q = [p for i, p in enumerate(q) if math.dist(p, q[i - 1]) > 1e-5]
+        n = sum(q[i - 1][0] * q[i][2] - q[i][0] * q[i - 1][2] for i in range(len(q)))
+        if (n < 0) != upp:
+            q = q[::-1]
+        m.fr.add(mat, q, [tuple(range(len(q)))], [(p[0] / TILE, p[2] / TILE) for p in q], l, [(0, 1 if upp else -1, 0)] * len(q))
+
+
+def stupror(m, x, z, dx, dz, y1):
+    """Stuprör på vägg: (dx, dz) pekar ut från väggen (z mot betraktaren framifrån)."""
+    a = lambda d, y: (x + dx * d, y, z + dz * d)
+    m.fr.slang([a(.0, y1), a(.06, y1 - .06), a(.075, y1 - .16), a(.075, .42), a(.10, .30), a(.18, .24)], .042, "Metall", 12, lods=(0, 1, 2))
+    for y in (.9, 1.9, 2.9):
+        q = a(.045, y)
+        m.fr.box(q[0] - .055, q[0] + .055, y - .018, y + .018, q[2] - .055, q[2] + .055, "Metall", lods=(0,), rund=.006)
+
+
 # ================================================================== BUTIK
 m = Model("Butik")
 F, X, Z, T = .15, 7.5, 5.5, .30
@@ -213,7 +312,7 @@ front = [op("window", "x", x, F + .35, zf, 3.05, 2.40, "shopwin", 0) for x in (-
 front.append(op("door_ext", "x", 1.2, F, zf, 2.77, 3.17, "shopdoor", 180))
 back = [op("door_ext", "x", -5.9, F, zb, 2.05, 2.47, "metaldoor", 0), op("window", "x", 2.0, F + .95, zb, 1.30, 1.42, "win", 180)]
 part = [op("door_int", "x", x, F, zp, 1.42, 2.45, "intdoor", 0) for x in (-3.9, .6, 5.9)]
-EXT = lambda side: {"*": "Trim", {"s": "-z", "n": "+z", "v": "-x", "o": "+x"}[side]: "Panel", {"s": "+z", "n": "-z", "v": "+x", "o": "-x"}[side]: "Vagg"}
+EXT = lambda side: {"*": "Tegel", {"s": "-z", "n": "+z", "v": "-x", "o": "+x"}[side]: "Tegel", {"s": "+z", "n": "-z", "v": "+x", "o": "-x"}[side]: "Vagg"}
 PLI = {"*": "Betong"}
 for y0, y1, pl in ((-.5, F, True), (F, TOP, False)):
     m.wall("x", zf, T, -X, X, y0, y1, front, PLI if pl else EXT("s"))
@@ -227,108 +326,101 @@ for o in front[:3]:                      # egna karmar i ljus aluminium, vanilla
         m.box(x + a, x + b, y + c, y + d, zf - .045, zf + .045, "Alu")
 xi, zi = X - T, Z - T
 m.box(-xi, xi, F - .3, F, -zi, zi, {"*": "Betong", "+y": "Golv"}, col="concrete")
-m.box(-xi, xi, CEIL, SLABT, -zi, zi, {"*": "Vagg", "+y": "Tak"}, col="concrete")
+m.box(-xi, xi, CEIL, SLABT, -zi, zi, {"*": "Vagg", "-y": "Innertak", "+y": "Tak"}, col="concrete")
 m.wall("x", zp, tp, -xi, xi, F, CEIL, part, "Vagg")
 for x in (-.56, 4.54):
     m.wall("z", x, tp, zp + tp / 2, zi, F, CEIL, [], "Vagg")
-# krönplåt och märkesband
+# krönplåt, rundat takband
 ring(m, -X - .04, X + .04, -Z - .04, Z + .04, TOP, TOP + .05, T + .08, "Metall")
-ring(m, -X - .22, X + .22, -Z - .22, Z + .22, 3.52, 4.36, .22, "Teal")
-band(m, -X - .22, X + .22, -Z - .22, Z + .22, 3.52, 4.36, (180, 90, 270))
-# gångbana framför entrén och platta vid varuintaget
-m.box(-X - .4, X + .4, -.5, F, -Z - 1.8, -Z, "Betong", col="concrete")
+fo = takband(m, X + .30, Z + .30, 3.50, 4.40, .60, (180, 90, 270), fram=-3.9)                # namnet till vänster om entrétaket
+ringlock(m, fo, 4.40, .10, X, Z, "Teal")
+ringlock(m, fo, 3.50, .10, X - .01, Z - .01, "Undertak", False)
+m.kol(-X - .28, X + .28, 3.52, 4.38, -Z - .28, -Z)
+m.kol(-X - .28, X + .28, 3.52, 4.38, Z, Z + .28)
+m.kol(-X - .28, -X, 3.52, 4.38, -Z, Z)
+m.kol(X, X + .28, 3.52, 4.38, -Z, Z)
+# gångbana framför entrén (rundad kantsten) och platta vid varuintaget
+m.fr.prisma(rundrekt(-X - .4, X + .4, Z - .01, Z + 1.8, .7, .7), -.5, F, "Betong", rt=.025)
+m.kol(-X - .4, X + .4, -.5, F, -Z - 1.8, -Z, "concrete")
 m.box(-7.2, -4.6, -.5, F, Z, Z + 1.5, "Betong", col="concrete")
-# taket: ventilation
-m.box(-3.2, -1.6, SLABT, SLABT + .9, 1.0, 2.2, "Metall")
-m.box(-2.9, -1.9, SLABT + .9, SLABT + .98, 1.2, 2.0, "Mork", True)
-for x, z in ((3.0, 3.4), (5.9, 3.6), (5.6, -2.8)):
-    m.box(x - .1, x + .1, SLABT, SLABT + .75, z - .1, z + .1, "Metall")
-    m.box(x - .15, x + .15, SLABT + .75, SLABT + .82, z - .15, z + .15, "Metall", True)
-m.bild(-.48, F + 1.5, -Z - .015, .28, .364, 180, "s_oppet")
-
-# --- inredning (fast): kylvägg
-m.box(-xi, -6.45, F, F + 2.2, -4.6, .2, "Vit")
-m.bild(-6.43, F + 1.11, -2.2, 4.78, 2.10, 90, "kyl", "GrafikLjus")
+f_ = m.fr
+# murade pelare i hörnen och mellan fönstren, sockel
+for x0, x1 in ((-X - .06, -7.17), (7.17, X + .06), (6.07, 6.37), (2.62, 2.93)):
+    f_.box(x0, x1, -.5, 3.505, Z, Z + .065, "Tegel", rund=.004, utan="-z -y +y")
+for sx in (-1, 1):
+    for z0, z1 in ((Z - .33, Z + .06), (-Z - .06, -Z + .33)) + (((-1.95, -1.62),) if sx < 0 else ()):
+        x0, x1 = sorted((sx * X, sx * (X + .06)))
+        f_.box(x0, x1, -.5, 3.505, z0, z1, "Tegel", rund=.004, utan="-y +y " + ("+x" if sx < 0 else "-x"))
+for x0, x1 in ((-X - .06, -7.17), (7.17, X + .06), (.35, .75)):
+    f_.box(x0, x1, -.5, 3.505, -Z - .065, -Z, "Tegel", rund=.004, utan="+z -y +y")
+for x0, x1 in ((-7.16, -.20), (2.60, 7.16)):
+    f_.box(x0, x1, F, F + .13, Z, Z + .022, "Betong", utan="-z -y", rund=.008)
+# träpanel på väggen intill entrén
+for x0, x1 in ((-.755, -.205),):
+    n = 5
+    w = (x1 - x0) / n
+    for k in range(n):
+        f_.box(x0 + w * k + .005, x0 + w * (k + 1) - .005, F + .14, 3.505, Z, Z + .026, "Tra", rund=.006, utan="-z")
+# fönster: bleck, omfattning, spröjsens täcklister
+for o in front[:3]:
+    x, y = o["x"], o["y"]
+    f_.box(x - 1.60, x + 1.60, y - .035, y - .004, Z - .10, Z + .075, "Metall", rund=.010)
+    for x0, x1, y0, y1 in ((x - 1.585, x - 1.50, y, y + 2.45), (x + 1.50, x + 1.585, y, y + 2.45), (x - 1.585, x + 1.585, y + 2.385, y + 2.47)):
+        f_.box(x0, x1, y0, y1, Z - .11, Z + .022, "Alu", rund=.008)
+# entrétak: rundad framkant, gul kant, två smala stolpar
+e = rundrekt(-.55, 2.95, Z + .02, Z + 1.55, .75, .75, 0, 0, 10)
+f_.prisma(e, 3.34, 3.47, "Teal", rt=.03, rb=.02, lock=True)
+f_.prisma(rundrekt(-.556, 2.956, Z + .02, Z + 1.556, .756, .756, 0, 0, 10), 3.375, 3.405, "Gul", lock=False)
+yta(m, e, 3.34, .02, "Undertak", False)
+m.kol(-.55, 2.95, 3.34, 3.47, -Z - 1.55, -Z)
+for x in (-.38, 2.78):
+    f_.svarva(x, F, Z + 1.22, [(.085, 0), (.085, .012), (.040, .025), (.038, 3.13), (.038, 3.20)], "Krom", 16)
+    m.kol(x - .04, x + .04, F, 3.34, -Z - 1.26, -Z - 1.18)
+for x in (.35, 2.05):                                                      # runda armaturer under entrétaket
+    f_.svarva(x, 3.305, Z + .85, [(.001, 0), (.10, .003), (.115, .014), (.115, .036)], "VitInne", 20, lods=(0, 1))
+# stuprör
+for x, z, dx, dz in ((X + .0, Z - .75, 1, 0), (-X, Z - .75, -1, 0), (7.0, -Z, 0, -1), (-4.2, -Z, 0, -1)):
+    stupror(m, x, z, dx, dz, 3.52)
+# bakfasad och gavlar: dörrtak, lampor, ventilgaller, elskåp
+for x, w in ((-5.9, 2.6),):
+    m.box(x - w / 2, x + w / 2, 2.80, 2.86, Z, Z + .95, "Metall")
+def vagglampa(x, y, z, dx, dz):
+    """Oval väggarmatur."""
+    f_.svarva(x + dx * .06, y - .075, z + dz * .06, [(.001, 0), (.055, .008), (.082, .045), (.086, .085), (.07, .13), (.04, .15), (.001, .155)], "VitInne", 18, lods=(0, 1))
+    a_ = (.03, .10) if dx else (.10, .03)
+    f_.box(x - a_[0], x + a_[0], y - .10, y + .10, z - a_[1], z + a_[1], "Mork", lods=(0, 1), rund=.012)
+for x, y, z, dx, dz in ((-4.65, 2.45, -Z, 0, -1), (3.2, 2.7, -Z, 0, -1), (X, 2.75, 2.9, 1, 0), (-X, 2.75, .6, -1, 0)):
+    vagglampa(x, y, z, dx, dz)
+for x, z, sx in ((X, -2.2, 1), (-X, -3.2, -1), (-X, 3.0, -1)):              # ventilgaller
+    x0, x1 = sorted((x, x + sx * .03))
+    f_.box(x0, x1, 2.55, 2.95, z - .25, z + .25, "Metall", rund=.008, lods=(0, 1))
+    for k in range(6):
+        a0, a1 = sorted((x + sx * .03, x + sx * .042))
+        f_.box(a0, a1, 2.59 + k * .055, 2.62 + k * .055, z - .22, z + .22, "Mork", rund=0, lods=(0,))
+f_.box(-X - .20, -X, .75, 1.75, -4.4, -3.7, "PlatVit", rund=.02, utan="+x")   # elskåp på västra gaveln
+f_.slang([(-X - .06, 1.74, -4.05), (-X - .06, 3.5, -4.05)], .022, "Metall", 8, lods=(0, 1))
+m.kol(-X - .20, -X, .75, 1.75, 3.7, 4.4)
+# taket: ventilation, rundade huvar, kylaggregat med fläktar, antenn
+f_.box(-3.2, -1.6, SLABT, SLABT + .9, -2.2, -1.0, "Metall", rund=.05)
+m.kol(-3.2, -1.6, SLABT, SLABT + .9, 1.0, 2.2)
+for x in (-2.8, -2.0):
+    f_.svarva(x, SLABT + .89, -1.6, [(.33, 0), (.33, .07), (.30, .09), (.28, .05), (.001, .05)], "Mork", 24)
+for x, z, r in ((3.0, -3.4, .14), (5.9, -3.6, .14), (5.6, 2.8, .20), (4.9, 2.8, .10)):
+    f_.svarva(x, SLABT, z, [(r * 1.5, 0), (r, .10), (r, .62), (r * 1.7, .66), (r * 1.75, .74), (r * .9, .92), (.001, .97)], "Metall", 20)
+f_.slang([(-6.2, SLABT, -3.8), (-6.2, SLABT + 2.7, -3.8)], .022, "Metall", 8, lods=(0, 1))
 for k in range(5):
-    m.box(-6.43, -6.39, F + .9, F + 1.35, -4.6 + .955 * (k + 1) - .13, -4.6 + .955 * (k + 1) - .10, "Mork", True)
-# gondoler med hyllplan som sticker ut
-def gondol(xc, z0, z1, ost):
-    y0, h, w = F + .12, 1.5, .33
-    m.box(xc - .43, xc + .43, F, y0, z0, z1, "Mork")
-    m.box(xc - w, xc + w, y0, y0 + h, z0 + .02, z1 - .02, "Vit")
-    L, zc = z1 - z0 - .04, (z0 + z1) / 2
-    m.bild(xc - w - .01, y0 + h / 2, zc, L, h, 270, "gondol_a")
-    if ost == "godis":
-        m.bild(xc + w + .01, y0 + h / 2, z0 + .02 + 1.1, 2.2, h, 90, "godis")
-        m.bild(xc + w + .01, y0 + h / 2, z0 + .02 + 2.2 + (L - 2.2) / 2, L - 2.2, h, 90, "gondol_b", sub=(0, .8))
-    else:
-        m.bild(xc + w + .01, y0 + h / 2, zc, L, h, 90, "gondol_a")
-    for zz, yw in ((z0 + .01, 180), (z1 - .01, 0)):
-        m.bild(xc, y0 + h / 2, zz, 2 * w, h, yw, "gondol_b", sub=(.5, .95))
-    for k in range(4):
-        y = y0 + h * k / 4
-        for sg in (-1, 1):
-            if ost == "godis" and sg > 0:
-                m.box(xc + w + .01, xc + w + .09, y + .002, y + .03, z0 + 2.24, z1 - .02, "Vit", True)
-                continue
-            a, b = sorted((xc + sg * (w + .01), xc + sg * (w + .09)))
-            m.box(a, b, y + .002, y + .03, z0 + .02, z1 - .02, "Vit", True)
-    m.box(xc - .40, xc + .40, y0 + h, y0 + h + .04, z0, z1, "Teal")
+    f_.slang([(-6.2 - .30 + .03 * k, SLABT + 2.0 + .13 * k, -3.8), (-6.2 + .30 - .03 * k, SLABT + 2.0 + .13 * k, -3.8)], .007, "Metall", 5, lods=(0, 1))
+m.bild(-.48, F + 1.5, -Z - .0425, .28, .364, 180, "s_oppet")
+f_.box(-.635, -.325, F + 1.303, F + 1.697, Z + .02, Z + .040, "Alu", rund=.006)
 
-
-gondol(-4.9, -4.0, -.6, "")
-gondol(-2.75, -4.0, -.6, "godis")
-# kassadisk
-m.box(-.1, 3.6, F, F + .98, -.55, .15, {"*": "Vit", "-z": "Teal", "-x": "Teal", "+x": "Teal"})
-m.box(-.16, 3.66, F + .98, F + 1.02, -.62, .20, "Mork")
-m.box(-.1, 3.6, F + .78, F + .84, -.565, -.55, "Gul", True)
-m.bild(1.75, F + .40, -.57, .62, .62, 180, "logo")
-m.bild(.55, F + .40, -.57, .46, .624, 180, "s_bulle")
-m.bild(2.95, F + .40, -.57, .40, .617, 180, "s_jobb")
-for x in (.7, 2.5):       # kassaapparat med skärm, kortterminal
-    m.box(x - .22, x + .22, F + 1.02, F + 1.12, -.22, .14, "Mork")
-    m.box(x - .03, x + .03, F + 1.12, F + 1.24, -.05, .0, "Mork", True)
-    m.box(x - .19, x + .19, F + 1.22, F + 1.50, -.06, -.02, "Mork", True)
-    m.bild(x, F + 1.36, -.005, .34, .24, 0, "s_kassa", "GrafikLjus", detail=True)
-    m.box(x + .34, x + .43, F + 1.02, F + 1.07, -.50, -.32, "Mork", True)
+# --- inredningen är egna modeller med varor i 3D: varor\inredning.py, platserna i varor\plats.py
 # kassaskylt i taket
-m.box(1.2, 2.3, 2.72, 3.17, -.23, -.17, "Teal")
-for x in (1.35, 2.13):
+m.box(2.05, 3.15, 2.72, 3.17, -.23, -.17, "Teal")
+for x in (2.20, 2.98):
     m.box(x, x + .02, 3.17, CEIL, -.21, -.19, "Metall", True)
-m.bild(1.75, 2.945, -.25, 1.08, .43, 180, "s_kassa", "GrafikLjus")
-m.bild(1.75, 2.945, -.15, 1.08, .43, 0, "s_kassa", "GrafikLjus")
-# bakom kassan: snusskåp över bänk
-m.box(1.55, 3.55, F, F + .85, 1.39, zp - tp / 2, {"*": "Vit", "+y": "Mork"})
-m.box(1.55, 3.55, F + 1.05, F + 2.35, 1.56, zp - tp / 2, "Metall")
-m.bild(2.55, F + 1.70, 1.54, 1.98, 1.28, 180, "tobak", "GrafikLjus")
-# tidningsställ och bilvårdshylla mot mellanväggen
-m.box(3.85, 4.95, F, F + 1.70, 1.50, zp - tp / 2, "Metall")
-m.bild(4.40, F + .92, 1.48, 1.08, 1.44, 180, "tidning")
-for k in range(3):
-    m.box(3.87, 4.93, F + .92 - .72 + .02 + k * .437, F + .92 - .72 + .07 + k * .437, 1.40, 1.48, "Metall", True)
-m.box(-7.1, -4.8, F, F + 1.60, 1.48, zp - tp / 2, "Vit")
-m.bild(-5.95, F + .84, 1.46, 2.28, 1.40, 180, "bil")
-for k in range(3):
-    m.box(-7.08, -4.82, F + .14 + k * .406, F + .17 + k * .406, 1.38, 1.46, "Vit", True)
-# grill- och fikabänk
-m.box(6.5, xi, F, F + .90, -4.6, -1.0, "Vit")
-m.box(6.44, xi, F + .90, F + .94, -4.65, -.95, "Mork")
-m.box(6.485, 6.5, F + .72, F + .78, -4.6, -1.0, "Teal", True)
-for z in (-4.15, -3.55):
-    m.box(6.70, 7.15, F + .94, F + 1.59, z - .25, z + .25, "Mork")
-    m.bild(6.68, F + 1.265, z, .49, .637, 270, "kaffe", "GrafikLjus")
-m.box(6.62, 7.12, F + .94, F + 1.28, -2.95, -2.05, "Metall")
-m.bild(6.60, F + 1.11, -2.5, .86, .334, 270, "korv", "GrafikLjus")
-m.box(6.75, 7.15, F + .94, F + 1.24, -1.80, -1.25, "Mork")            # mikro
-m.box(6.735, 6.75, F + .97, F + 1.21, -1.77, -1.42, "Metall", True)
-for k in range(4):                                                     # muggar
-    m.box(6.60, 6.68, F + .94, F + 1.08 + .05 * (k % 2), -3.22 + k * .07 - .03, -3.22 + k * .07 + .03, "Vit", True)
+m.bild(2.60, 2.945, -.25, 1.08, .43, 180, "s_kassa", "GrafikLjus")
+m.bild(2.60, 2.945, -.15, 1.08, .43, 0, "s_kassa", "GrafikLjus")
 m.bild(xi - .02, F + 2.10, -2.8, 1.9, 1.04, 270, "meny", "GrafikLjus")
-# glassbox
-m.box(6.45, xi, F, F + .86, -.75, .75, "Vit")
-m.box(6.42, xi, F + .86, F + .91, -.78, .78, "Teal")
-m.box(6.52, 7.12, F + .91, F + .925, -.70, .70, "Mork", True)
-m.bild(6.43, F + .45, 0, 1.48, .60, 270, "glass")
 # dörrskyltar och glesare information
 for x, r, w in ((-3.9, "s_lager", .5), (.6, "s_personal", .6), (5.9, "s_wc", .5)):
     m.bild(x, F + 2.76, zp - tp / 2 - .015, w, w * .5 if r != "s_personal" else w * .41, 180, r)
@@ -353,56 +445,113 @@ m.build()
 # ================================================================== SKÄRMTAK
 m = Model("Skarmtak")
 Y0, Y1 = 4.7, 5.6
-m.box(-7.8, 7.8, Y0 + .02, Y1 - .12, -4.3, 4.3, {"*": "Vit", "+y": "Tak"})
-ring(m, -8, 8, -4.5, 4.5, Y0, Y1, .2, "Teal")
-band(m, -8, 8, -4.5, 4.5, Y0, Y1, (0, 90, 180, 270))
+f_ = m.fr
+fo = takband(m, 8.0, 4.5, Y0, Y1, 1.1, (0, 90, 180, 270), .12)
+yta(m, fo, Y0 + .012, .10, "Undertak", False)
+yta(m, fo, Y1 - .012, .10, "Tak")
+m.kol(-7.95, 7.95, Y0 + .02, Y1 - .02, -4.45, 4.45)
 nr = 0
 for xc in (-4, 4):
-    m.box(xc - 2.7, xc + 2.7, -.5, .15, -.6, .6, "Betong", col="concrete")
-    m.box(xc - 2.72, xc + 2.72, .04, .10, -.62, .62, "Gul", True)
+    o = rundrekt(xc - 2.9, xc + 2.9, -.62, .62, .6, .6, .6, .6, 10)
+    f_.prisma(o, -.5, .15, "Betong", rt=.03)
+    o = rundrekt(xc - 2.92, xc + 2.92, -.64, .64, .62, .62, .62, .62, 10)
+    f_.prisma(o, .03, .10, "Gul", lock=False)
+    m.kol(xc - 2.8, xc + 2.8, -.5, .15, -.6, .6, "concrete")
+    # servicestolpe: papper, hink med vindrutetvätt
+    f_.prisma(rundrekt(xc - .17, xc + .17, -.13, .13, .06, .06, .06, .06, 6), .15, 1.18, "Teal", rt=.03)
+    f_.box(xc - .13, xc + .13, .80, 1.10, .12, .20, "PlatVit", rund=.02)
+    f_.box(xc - .10, xc + .10, .835, .85, .19, .204, "Mork", lods=(0,), rund=0)
+    f_.svarva(xc, .42, .25, [(.085, 0), (.105, .24), (.112, .25), (.100, .245), (.095, .18), (.001, .18)], "Mork", 18, lods=(0, 1))
+    f_.slang([(xc - .02, .60, .27), (xc + .05, .95, .25)], .009, "Alu", 6, lods=(0, 1))
+    f_.box(xc - .06, xc + .16, .94, .97, .235, .265, "Gummi", lods=(0, 1), rund=.006)
+    m.kol(xc - .17, xc + .17, .15, 1.18, -.25, .13)
     for sg in (-1, 1):
         nr += 1
         x = xc + sg * 2.15
-        m.box(x - .15, x + .15, .15, Y0 + .02, -.15, .15, "Vit", col="metal")
-        m.box(x - .17, x + .17, .13, 1.1, -.17, .17, "Teal", True)
-        for yw, z in ((180, -.165), (0, .165)):
-            m.bild(x, 2.75, z, .28, .28, yw, f"nr{nr}", "GrafikLjus")
-            m.bild(x, 2.05, z, .28, .227, yw, "s_rok")
-        px = xc + sg * 2.55
-        m.box(px - .06, px + .06, .15, .95, .3, .42, "Gul")
-        m.box(px - .06, px + .06, .15, .95, -.42, -.3, "Gul")
+        f_.svarva(x, .15, 0, [(.17, 0), (.17, 4.30), (.20, 4.42), (.27, 4.50), (.30, 4.56)], "PlatVit", 24)
+        q_ = (.045,) * 4
+        f_.prisma(rundrekt(x - .25, x + .25, -.25, .25, *q_, 5), .14, 1.08, "Tegel", lock=False)          # murad fot i butikens tegel
+        f_.prisma(rundrekt(x - .275, x + .275, -.275, .275, .06, .06, .06, .06, 5), 1.08, 1.14, "Betong", rt=.02, botten=True)
+        m.kol(x - .25, x + .25, .15, 1.13, -.25, .25)
+        m.kol(x - .16, x + .16, .15, Y0 + .02, -.16, .16)
+        for yw, z in ((180, -.186), (0, .186)):
+            m.bild(x, 2.75, z, .26, .26, yw, f"nr{nr}", "GrafikLjus")
+            m.bild(x, 2.05, z, .26, .211, yw, "s_rok")
+        for y, h in ((2.75, .15), (2.05, .125)):
+            f_.box(x - .15, x + .15, y - h, y + h, -.183, .183, "Alu", rund=.008)
+        px = xc + sg * 2.62
+        for z in (-.36, .36):                                              # påkörningsskydd: rör med kupol och svarta ringar
+            f_.svarva(px, .15, z, [(.062, 0), (.062, .84), (.055, .885), (.034, .915), (.001, .926)], "Gul", 18)
+            for y in (.50, .68):
+                f_.svarva(px, .15 + y, z, [(.0635, 0), (.0635, .07)], "Mork", 18, lods=(0, 1))
+            m.kol(px - .06, px + .06, .15, 1.07, z - .06, z + .06)
+f_.slang([(-4 - 2.15 + .19, 4.55, .05), (-4 - 2.15 + .19, .9, .05), (-4 - 2.15 + .24, .3, .05)], .032, "Metall", 10, lods=(0, 1))
 m.build()
 
 # ================================================================== PUMP
 m = Model("Pump")
-m.box(-.46, .46, 0, .06, -.27, .27, "Mork")
-m.box(-.45, .45, .06, 2.05, -.25, .25, {"*": "Vit", "-x": "Teal", "+x": "Teal"})
-m.box(-.48, .48, 2.05, 2.12, -.29, .29, "Teal")
-for yw, z in ((180, -.265), (0, .265)):
-    m.bild(0, 1.055, z, .89, 1.97, yw, "pump")
-for sg in (-1, 1):                       # munstyckshållare och slangar på båda sidor
-    for z in (-.12, .12):
-        a, b = sorted((sg * .45, sg * .50))
-        m.box(a, b, .95, 1.40, z - .06, z + .06, "Mork", True)
-        if not (sg < 0 and z < 0):       # där sitter spelets eget munstycke
-            a, b = sorted((sg * .50, sg * .56))
-            m.box(a, b, 1.12, 1.36, z - .025, z + .025, "Mork", True)
-            a, b = sorted((sg * .505, sg * .66))
-            m.box(a, b, 1.30, 1.345, z - .02, z + .02, "Mork", True)
-        a, b = sorted((sg * .505, sg * .53))
-        m.box(a, b, .30, 1.94, z + .075, z + .10, "Mork", True)
-        m.box(a, b, .275, .30, z - .04, z + .10, "Mork", True)
-        m.box(a, b, .30, 1.10, z - .04, z - .015, "Mork", True)
+f_ = m.fr
+f_.prisma(rundrekt(-.47, .47, -.28, .28, .06, .06, .06, .06, 6), 0, .08, "Gummi", rt=.015)
+f_.prisma(rundrekt(-.45, .45, -.25, .25, .045, .045, .045, .045, 6), .08, 2.0, "PlatVit", lock=False)
+f_.prisma(rundrekt(-.50, .50, -.31, .31, .10, .10, .10, .10, 8), 1.97, 2.16, "Teal", rt=.06, rb=.02, botten=True)
+f_.prisma(rundrekt(-.505, .505, -.315, .315, .105, .105, .105, .105, 8), 2.02, 2.045, "Gul", lock=False)
+m.kol(-.47, .47, 0, 2.14, -.28, .28)
+for yw, z in ((180, -.2525), (0, .2525)):
+    m.bild(0, 1.03, z, .80, .80 * 1.97 / .89, yw, "pump")
+for sg in (-1, 1):                                                        # sidor: tealfärgad panel, munstycken i hållare, hängande slangar
+    a, b = sorted((sg * .445, sg * .457))
+    f_.box(a, b, .14, 1.93, -.20, .20, "Teal", rund=.004)
+    for z in (-.10, .10):                                                 # z mot betraktaren; spelets munstycke sitter i ritningens (-x, -z) = här z +
+        a, b = sorted((sg * .455, sg * .525))
+        f_.box(a, b, .98, 1.34, z - .055, z + .055, "Mork", rund=.02)
+        eget = not (sg < 0 and z > 0)
+        if eget:
+            f_.lut = (sg * .555, 1.20, z, 0, 0)
+            f_.box(-.028, .028, -.10, .09, -.022, .022, "Mork", rund=.014)
+            f_.lut = None
+            f_.slang([(sg * .555, 1.27, z), (sg * .60, 1.33, z), (sg * .67, 1.335, z), (sg * .73, 1.29, z)], .013, "Alu", 8)
+            f_.slang([(sg * .582, 1.24, z), (sg * .62, 1.20, z), (sg * .61, 1.13, z), (sg * .575, 1.11, z)], .006, "Mork", 6, lods=(0,))
+        y0_ = 1.10 if eget else 1.05
+        P = []
+        for k in range(17):                                               # slangen: upp till toppen, bukt nertill, tillbaka till munstycket
+            t = k / 16
+            y = 1.93 * (1 - t) ** 3 + 3 * .15 * (1 - t) ** 2 * t + 3 * -.32 * (1 - t) * t ** 2 + y0_ * t ** 3
+            u_ = sg * (.47 + .16 * math.sin(math.pi * t) + .075 * t)
+            P.append((u_, y, z + (.055 if z > 0 else -.055) * (1 - t) ** 2))
+        f_.slang(P, .014, "Gummi", 8, lods=(0, 1, 2))
+        f_.svarva(P[0][0], 1.90, P[0][2], [(.022, 0), (.026, .05), (.022, .09)], "Alu", 10, lods=(0,))
 m.build()
 
 # ================================================================== PRISSKYLT
 m = Model("Prisskylt")
-m.box(-1.25, 1.25, -.5, .20, -.45, .45, "Betong", col="concrete")
-m.box(-.96, .96, .20, 1.45, -.17, .17, "Metall")
-m.box(-1.0, 1.0, 1.45, 6.0, -.20, .20, "Teal")
-for yw, z in ((180, -.22), (0, .22)):
+f_ = m.fr
+f_.prisma(rundrekt(-1.42, 1.42, -.60, .60, .5, .5, .5, .5, 10), -.5, .52, "Tegel", lock=False)      # murad sockel i butikens tegel
+f_.prisma(rundrekt(-1.47, 1.47, -.65, .65, .55, .55, .55, .55, 10), .52, .60, "Betong", rt=.025, botten=True)
+m.kol(-1.42, 1.42, -.5, .60, -.60, .60, "concrete")
+for x in (-.72, .72):                                                     # två rör med fläns bär skylten
+    f_.svarva(x, .59, 0, [(.20, 0), (.20, .03), (.115, .05), (.115, .93)], "Metall", 24)
+    m.kol(x - .11, x + .11, .24, 1.5, -.11, .11)
+o = rundrekt(-1.16, 1.16, -.21, .21, .18, .18, .18, .18, 10)
+f_.prisma(o, 1.42, 6.02, "Teal", rb=.05, lock=False, botten=True)
+m.kol(-1.14, 1.14, 1.42, 6.2, -.20, .20)
+for yw, z in ((180, -.2135), (0, .2135)):
     m.bild(0, 3.72, z, 1.92, 4.40, yw, "pris", "GrafikLjus")
-m.box(-1.03, 1.03, 6.0, 6.06, -.23, .23, "Gul")
+for l, n in ((0, 24), (1, 12), (2, 6)):                                   # svängd topp i teal med gul list
+    B_ = [(-1.16 + 2.32 * k / n, 6.02 + .30 * math.sin(math.pi * k / n) ** .8) for k in range(n + 1)]
+    for z, nz in ((.21, 1), (-.21, -1)):
+        q = [(x, y, z) for x, y in B_] + [(1.16 - .0, 6.0, z), (-1.16, 6.0, z)]
+        q = q[::-1] if nz > 0 else q
+        f_.add("Teal", q, [tuple(range(len(q)))], [(p[0] / TILE, p[1] / TILE) for p in q], l, [(0, 0, nz)] * len(q))
+    P = [(x, y + d, z) for x, y in B_ for z, d in ((-.235, .0), (.235, .0), (.235, .05), (-.235, .05))]
+    N = []
+    for k in range(n + 1):
+        a_, b_ = B_[max(0, k - 1)], B_[min(n, k + 1)]
+        L_ = math.dist(a_, b_)
+        N.append((-(b_[1] - a_[1]) / L_, (b_[0] - a_[0]) / L_, 0))
+    for i0, i1, sida in ((3, 2, "upp"), (1, 0, "ner"), (2, 1, "fram"), (0, 3, "bak")):
+        Q_ = [P[4 * k + i] for k in range(n + 1) for i in (i0, i1)]
+        no = [{"upp": N[k], "ner": tuple(-c for c in N[k]), "fram": (0, 0, 1), "bak": (0, 0, -1)}[sida] for k in range(n + 1) for _ in (0, 1)]
+        f_.add("Gul", Q_, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n)], [(p[0] / TILE, p[2] / TILE) for p in Q_], l, no)
 m.build()
 
 # ================================================================== PLAN (asfalt, linjer, luft och vatten)
@@ -434,11 +583,17 @@ for n, x, z, w, yw, h in DEK:            # slitage: platta rutor med spelets egn
     a = math.radians(yw)
     P = [(x + w / 2 * (p * math.cos(a) + q * math.sin(a)), A + h, z + w / 2 * (q * math.cos(a) - p * math.sin(a))) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     m.quads.append((P, [(0, 0), (1, 0), (1, 1), (0, 1)], (0, 1, 0), n, False))
-m.box(9.6, 10.6, -.45, .16, -9.1, -8.3, "Betong", col="concrete")
-m.box(9.85, 10.35, .16, 1.55, -8.9, -8.5, "Teal")
+f_ = m.fr
+f_.prisma(rundrekt(9.55, 10.65, 8.2, 9.2, .3, .3, .3, .3, 8), -.45, .16, "Betong", rt=.03)
+m.kol(9.6, 10.6, -.45, .16, -9.1, -8.3, "concrete")
+f_.prisma(rundrekt(9.80, 10.40, 8.485, 8.915, .06, .06, .06, .06, 8), .16, 1.62, "Teal", rt=.06)
+m.kol(9.82, 10.38, .16, 1.60, -8.9, -8.5)
+for k in range(4):                                                        # luftslang i varv på en krok
+    f_.slang([(10.43 + .012 * k, .80 + (.20 + .012 * k) * C(2 * math.pi * q / 20), 8.70 + (.17 + .01 * k) * S(2 * math.pi * q / 20)) for q in range(21)], .011, "Gummi", 6)
+f_.box(10.39, 10.50, .97, 1.01, 8.66, 8.74, "Mork", rund=.01)
 for yw, z in ((180, -8.915), (0, -8.485)):
     m.bild(10.1, 1.22, z, .46, .46, yw, "s_luft")
-    m.box(9.95, 10.25, .55, .85, *sorted((z, z + (.03 if yw == 0 else -.03))), "Mork", True)
+    m.box(9.95, 10.25, .55, .85, *sorted((z + (-.006 if yw == 0 else .006), z + (.03 if yw == 0 else -.03))), "Mork", True)
 m.build()
 info["Butik"]["affischer"] = AFF
 
@@ -492,10 +647,10 @@ r.box(-7.9, 7.9, -.5, F - .005, -7.3, -5.505, "Betong", col="concrete")
 r.box(-7.2, -4.6, -.5, F - .005, 5.505, 7.0, "Betong", col="concrete")
 fr, ba = ([(o["x"] - o["w"] / 2, o["x"] + o["w"] / 2, .33 if o["kind"] == "window" and o["z"] < 0 else (.9 if o["kind"] == "window" else 0))
            for o in info["Butik"]["ops"] if (o["z"] < -5 if s_ < 0 else o["z"] > 5)] for s_ in (-1, 1))
-rest(r, "x", -5.35, -7.2, 7.2, .3, F, .3, 2.3, fr, {"*": "Betong", "-z": "Panel", "+z": "Vagg"})
-rest(r, "x", 5.35, -7.2, 7.2, .3, F, .5, 2.7, ba, {"*": "Betong", "+z": "Panel", "-z": "Vagg"})
-rest(r, "z", -7.35, -5.5, 5.5, .3, F, .4, 2.6, [], {"*": "Betong", "-x": "Panel", "+x": "Vagg"})
-rest(r, "z", 7.35, -5.5, 5.5, .3, F, .4, 2.6, [], {"*": "Betong", "+x": "Panel", "-x": "Vagg"})
+rest(r, "x", -5.35, -7.2, 7.2, .3, F, .3, 2.3, fr, {"*": "Betong", "-z": "Tegel", "+z": "Vagg"})
+rest(r, "x", 5.35, -7.2, 7.2, .3, F, .5, 2.7, ba, {"*": "Betong", "+z": "Tegel", "-z": "Vagg"})
+rest(r, "z", -7.35, -5.5, 5.5, .3, F, .4, 2.6, [], {"*": "Betong", "-x": "Tegel", "+x": "Vagg"})
+rest(r, "z", 7.35, -5.5, 5.5, .3, F, .4, 2.6, [], {"*": "Betong", "+x": "Tegel", "-x": "Vagg"})
 rest(r, "x", 1.90, -7.15, 7.15, .12, F, .1, 1.5, [(-4.61, -3.19, 0), (-.11, 1.31, 0), (5.19, 6.61, 0)], {"*": "Betong", "-z": "Vagg", "+z": "Vagg"})
 for _ in range(9):
     tilt(r, (R.uniform(-5, 5), F + R.uniform(.4, .8), R.uniform(-3.4, 3.4)), (R.uniform(2.4, 4.4), .22, R.uniform(2, 3.4)), R.uniform(0, 6.3), R.uniform(-.25, .25), R.uniform(-.25, .25), {"*": "Betong", "+y": "Tak"})
@@ -516,12 +671,12 @@ r = Model("Skarmtak_Ruin")
 for x in (-4, 4):
     r.box(x - 2.6, x + 2.6, -.5, .15, -.55, .55, "Betong", col="concrete")
     for dx, h in ((-2.15, R.uniform(.6, 1.4)), (2.15, R.uniform(.5, 1.0))):
-        r.box(x + dx - .15, x + dx + .15, .13, .15 + h, -.15, .15, "Vit")
-tilt(r, (-3.9, 2.62, .2), (7.4, .55, 8.4), .05, .50, .03, {"*": "Teal", "-y": "Vit", "+y": "Tak"}, "metal")
-tilt(r, (4.1, 2.66, -.2), (7.4, .55, 8.2), -.06, -.52, -.03, {"*": "Teal", "-y": "Vit", "+y": "Tak"}, "metal")
+        r.box(x + dx - .15, x + dx + .15, .13, .15 + h, -.15, .15, "PlatVit")
+tilt(r, (-3.9, 2.62, .2), (7.4, .55, 8.4), .05, .50, .03, {"*": "Teal", "-y": "Undertak", "+y": "Tak"}, "metal")
+tilt(r, (4.1, 2.66, -.2), (7.4, .55, 8.2), -.06, -.52, -.03, {"*": "Teal", "-y": "Undertak", "+y": "Tak"}, "metal")
 tilt(r, (4.5, .55, -5.9), (7.6, .10, 1.01), .08, .7, .05, "Teal", "metal", ("band", "Grafik"))
 for _ in range(16):
-    tilt(r, (R.uniform(-8, 8), R.uniform(.12, .3), R.choice((-1, 1)) * R.uniform(4.4, 6)), (R.uniform(.4, 1.8), .06, R.uniform(.1, .5)), R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2), R.choice(("Vit", "Teal", "Metall")), "metal")
+    tilt(r, (R.uniform(-8, 8), R.uniform(.12, .3), R.choice((-1, 1)) * R.uniform(4.4, 6)), (R.uniform(.4, 1.8), .06, R.uniform(.1, .5)), R.uniform(0, 6.3), R.uniform(-.2, .2), R.uniform(-.2, .2), R.choice(("PlatVit", "Teal", "Metall")), "metal")
 r.build()
 
 r = Model("Prisskylt_Ruin")

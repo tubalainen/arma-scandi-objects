@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0572EF9CA5F5A4E0}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Tobak.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

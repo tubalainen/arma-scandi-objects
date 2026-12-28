@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{B2130E4638171CC6}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Snurra.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B38AB313C3537EB}" {
+     SourceMaterial "SO_Bensin_Gummi_1AFDDAE4D4E1A5F2"
+     AssignedMaterial "{1AFDDAE4D4E1A5F2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Gummi.emat"
+    }
+    MaterialAssignClass "{6B38AB313C353787}" {
+     SourceMaterial "SO_Bensin_Krom_8CDF1D9B657D99C7"
+     AssignedMaterial "{8CDF1D9B657D99C7}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Krom.emat"
+    }
+    MaterialAssignClass "{6B38AB313C353795}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B38AB313C3537AE}" {
+     SourceMaterial "SO_Bensin_Varor_E3DA0F5B14AF7DA9"
+     AssignedMaterial "{E3DA0F5B14AF7DA9}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Snurra {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Snurra {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

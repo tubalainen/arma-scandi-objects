@@ -1,0 +1,9 @@
+MatPBRMulti {
+ Color_1 0.5 0.5 0.5 1
+ BCR_1 "{C4DD3B13BFCF709C}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Laminat_BCR.edds"
+ UVTransform_1 MatUVTransform "{8D056F0AE272514B}" {
+  TilingU 2
+  TilingV 2
+ }
+ Metalness_1 0
+}

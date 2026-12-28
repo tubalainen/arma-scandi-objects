@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.500 0.500 0.500 1
+ MetalnessScale 0
+ BCRMap "{A80BA93503D832D4}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor_BCR.edds"
+}

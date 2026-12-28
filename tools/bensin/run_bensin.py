@@ -22,6 +22,7 @@ WB = Path(r"Q:\Claude\wb")
 CMD = T / "cmd.txt"
 PY = sys.executable
 OK = {}
+NYTT = []
 
 
 def run(n, a):
@@ -34,11 +35,15 @@ def run(n, a):
 
 def imp():
     a = [PY, HARN / "import_asset.py", "--project", MOD, "--texture", A / "Data/SO_Bensin_Grafik_BCR.tif", "--texture", A / "Data/SO_Bensin_Reklam_BCR.tif"]
-    for n in ("Butik", "Skarmtak", "Pump", "Prisskylt", "Plan", "Butik_Ruin", "Skarmtak_Ruin", "Prisskylt_Ruin"):
+    alla = ["Butik", "Skarmtak", "Pump", "Prisskylt", "Plan", "Butik_Ruin", "Skarmtak_Ruin", "Prisskylt_Ruin"]
+    if NYTT:                                       # bara det som lades in av "lagg" i samma körning
+        a = a[:4] + sum((["--texture", A / "Data" / f.name] for f in NYTT if f.suffix == ".tif"), [])
+        alla = [f.stem[len("SO_Bensin_"):] for f in NYTT if f.suffix == ".fbx"]
+    for n in alla:
         a += ["--model", A / f"SO_Bensin_{n}.fbx"]
     OK["import_slut"] = False
     threading.Thread(target=stampla, args=(time.time(),), daemon=True).start()
-    ok = run("import", a + ["--work", T / "imp", "--session", S, "--timeout", "300"])
+    ok = run("import", a + ["--work", T / "imp", "--session", S, "--timeout", "900"])
     OK["import_slut"] = True
     return ok
 
@@ -112,8 +117,42 @@ def site(t):
         (HERE / "tomt.json").write_text(json.dumps({"x": x, "z": z, "y": y, "lutning": d}))
 
 
+def stada(fbx, meta):
+    """Tar bort MaterialAssigns för material som den nya FBX:en saknar: annars öppnar Workbench en dialog och importen stannar (project-files.md)."""
+    if not meta.exists():
+        return
+    t, data = meta.read_text(encoding="utf-8"), fbx.read_bytes()
+    bort = []
+
+    def byt(m):
+        if m[1].encode() in data:
+            return m[0]
+        bort.append(m[1])
+        return ""
+    ny = re.sub(r'^[ \t]*MaterialAssignClass "[^"]*" \{\s*?\n[ \t]*SourceMaterial "([^"]+)"[^{}]*?(?:"\{[0-9A-F]{16}\}[^"]*"[^{}]*)?\}[ \t]*\r?\n', byt, t, flags=re.M)
+    if bort:
+        meta.write_text(ny, encoding="utf-8", newline="")
+        print("MATERIAL BORT", meta.name, bort, flush=True)
+
+
+def lagg():
+    """Lägger in det som byggts färdigt i .tmp\\bensin\\in (fbx, tif) och material före importen: mod\\ rörs bara under eget lås."""
+    if not (T / "fore").exists():                          # läget före, om något måste backas
+        shutil.copytree(A, T / "fore/Bensin")
+        shutil.copytree(MOD / "Prefabs/Structures/Commercial/Nordic", T / "fore/Prefabs")
+    for f in sorted((T / "in").iterdir()):
+        mal = A / ("Data" if f.suffix == ".tif" else "") / f.name
+        if not mal.exists() or mal.read_bytes() != f.read_bytes() or "alla" in sys.argv[2:]:      # "alla": ta om en avbruten import
+            shutil.copyfile(f, mal)
+            NYTT.append(f)
+            if f.suffix == ".fbx":
+                stada(f, mal.with_suffix(".xob.meta"))
+    print("LAGT IN", [f.name for f in NYTT], flush=True)
+    return run("pre", [PY, HERE / "gen_bensin.py", "pre"])
+
+
 def gen():
-    return run("gen", [PY, HERE / "gen_bensin.py"])
+    return run("gen", [PY, HERE / "gen_bensin.py"]) and run("dampa", [PY, ROOT / "tools/ljus/dampa.py"])
 
 
 def capture():
@@ -183,7 +222,7 @@ def leave_queue():
     (WB / "queue.txt").write_bytes("".join(keep).encode("utf-8", errors="surrogateescape"))
 
 
-STEPS = {"play": play, "import": imp, "probe": probe, "gen": gen, "capture": capture}
+STEPS = {"lagg": lagg, "play": play, "import": imp, "probe": probe, "gen": gen, "capture": capture}
 if __name__ == "__main__":
     CMD.unlink(missing_ok=True)
     end = time.time() + 5 * 3600

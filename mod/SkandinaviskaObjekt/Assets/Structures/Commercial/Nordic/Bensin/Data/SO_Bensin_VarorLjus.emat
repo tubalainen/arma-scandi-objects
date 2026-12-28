@@ -1,0 +1,8 @@
+MatPBRBasic {
+ MetalnessScale 0
+ Color .35 .35 .35 1
+ Emissive .9 .9 .9 1
+ EmissiveLV 1
+ EmissiveMap "{A80BA93503D832D4}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor_BCR.edds"
+ BCRMap "{A80BA93503D832D4}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor_BCR.edds"
+}

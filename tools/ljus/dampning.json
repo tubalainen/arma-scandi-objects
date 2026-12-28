@@ -311,6 +311,10 @@
   "efter": "0154122105fe6a24bf35452b78975f8c",
   "ursprung": "MatPBRMulti {\n Color_1 0.75 0.74 0.72 1\n BCR_1 \"{029A84113517FD09}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_BCR.edds\"\n NMO_1 \"{3A423F83EC60AF97}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{7704A97A70F64063}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Bok.emat": {
+  "efter": "e63d21098b21ea389ae471bab2969c8a",
+  "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{B8497BC75D4BB0C1}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Bok_BCR.edds\"\n UVTransform_1 MatUVTransform \"{54247BF55C59ED25}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+ },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Golv.emat": {
   "efter": "b80a349557f0f7fafa85240a9a4389f3",
   "ursprung": "MatPBRMulti {\n Color_1 0.90 0.89 0.86 1\n BCR_1 \"{A83CB1EA60A20F84}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_BCR.edds\"\n NMO_1 \"{90E40A78B9D55D1A}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{FEDDB319C214DD1E}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
@@ -324,8 +328,28 @@
   "ursprung": "MatPBRBasic {\n MetalnessScale 0\n Emissive 1 1 1 1\n EmissiveLV 1\n EmissiveMap \"{5E8AAED1DC66F44E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik_BCR.edds\"\n BCRMap \"{5E8AAED1DC66F44E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Gul.emat": {
-  "efter": "37f8dd6fd0bf102957af2e1f7234022b",
-  "ursprung": "MatPBRMulti {\n Color_1 0.93 0.48 0.012 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{EB9AA95283C51278}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+  "efter": "82bd8ce97921c10f53195877bf87ebe5",
+  "ursprung": "MatPBRMulti {\n Color_1 0.86 0.43 0.012 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{EB9AA95283C51278}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Hylla.emat": {
+  "efter": "e5bc67ac3f5051341cc12eb6e09454e5",
+  "ursprung": "MatPBRMulti {\n Color_1 0.66 0.64 0.58 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{AF99BFC8BDB3E167}\" {\n  TilingU 0.5\n  TilingV 0.5\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Innertak.emat": {
+  "efter": "7f68e1cf2e26115f4a774570e24ef553",
+  "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{2E6402998ACF77BC}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Innertak_BCR.edds\"\n UVTransform_1 MatUVTransform \"{BC5A74D1B76D918A}\" {\n  TilingU 0.83333\n  TilingV 0.83333\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Kartong.emat": {
+  "efter": "39e8fcfc64c86405e7eca08870b4b002",
+  "ursprung": "MatPBRMulti {\n Color_1 0.48 0.33 0.20 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{889B804B6C215A1E}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Krom.emat": {
+  "efter": "93718cf010e42b9e0c5c4e14acbb6a4a",
+  "ursprung": "MatPBRMulti {\n Color_1 0.50 0.50 0.49 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{B1781CB8BBB9D4E9}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Laminat.emat": {
+  "efter": "543bcc72228873a84f94e7d7dca977a6",
+  "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{C4DD3B13BFCF709C}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Laminat_BCR.edds\"\n UVTransform_1 MatUVTransform \"{8D056F0AE272514B}\" {\n  TilingU 2\n  TilingV 2\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Linje.emat": {
   "efter": "94959f1cd5f0f6678af3e965d6558163",
@@ -343,29 +367,57 @@
   "efter": "11437a1b2d2e1b6256dbb07ca830cdac",
   "ursprung": "MatPBRMulti {\n Color_1 0.93 0.93 0.90 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{69E7E5CDC1DE24C4}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_PlatVit.emat": {
+  "efter": "0655f4a0e54c1e79c54f0cbd31fea427",
+  "ursprung": "MatPBRMulti {\n Color_1 0.72 0.70 0.63 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{2DD2D09D82C8D3A3}\" {\n  TilingU 0.5\n  TilingV 0.5\n }\n Metalness_1 0\n}\n"
+ },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Reklam.emat": {
   "efter": "82d6ddd1cc752bbe414557155f5ba09d",
   "ursprung": "MatPBRBasic {\n MetalnessScale 0\n BCRMap \"{3B742B2AAE936791}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Reklam_BCR.edds\"\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Rod.emat": {
+  "efter": "207f0f85476573ed5ea0ace308d88708",
+  "ursprung": "MatPBRMulti {\n Color_1 0.42 0.035 0.03 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{D8CCAF235D838FB5}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tak.emat": {
   "efter": "7e9938803b489e2127851096a84f9f49",
   "ursprung": "MatPBRMulti {\n Color_1 0.16 0.16 0.17 1\n BCR_1 \"{208181C817FCF0F2}Assets/_SharedData/Roof/ST_Roofing_Bitumen_01_BCR.edds\"\n NMO_1 \"{18593A5ACE8BA26C}Assets/_SharedData/Roof/ST_Roofing_Bitumen_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{EB64DCA612FDE485}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat": {
-  "efter": "2f02cf7fbad2adaa93f4f6c676163b0b",
-  "ursprung": "MatPBRMulti {\n Color_1 0.012 0.10 0.12 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{E9E574EA877D9C40}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+  "efter": "83ff5995df56fb2e78bf786502494221",
+  "ursprung": "MatPBRMulti {\n Color_1 0.014 0.112 0.135 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{E9E574EA877D9C40}\" {\n  TilingU 0.5\n  TilingV 0.5\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel.emat": {
+  "efter": "f10a0002752574862a33767856182d17",
+  "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{279A1C285AAD2FDC}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel_BCR.edds\"\n NMO_1 \"{1F42A7BA83DA7D42}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel_NMO.edds\"\n UVTransform_1 MatUVTransform \"{C6C420D0BA677117}\" {\n  TilingU 0.5\n  TilingV 0.5\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tra.emat": {
+  "efter": "d1ca68b25b460b35b9b0bdac52d52e88",
+  "ursprung": "MatPBRMulti {\n Color_1 0.42 0.29 0.17 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{F89D2C6B629ED101}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Trim.emat": {
   "efter": "932074aeae3246036bdfdc1cfcdc79bf",
   "ursprung": "MatPBRMulti {\n Color_1 0.80 0.81 0.80 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{1C98DF73D89459C3}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Undertak.emat": {
+  "efter": "3e3010517e0e17bf37ca5812ec5ca41c",
+  "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{AC8E74C8B4F6A7B5}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Undertak_BCR.edds\"\n NMO_1 \"{9456CF5A6D81F52B}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Undertak_NMO.edds\"\n UVTransform_1 MatUVTransform \"{6DECB954DA650ECF}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+ },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vagg.emat": {
-  "efter": "e4defab3af0300a81ed5f7bfce38d228",
-  "ursprung": "MatPBRMulti {\n Color_1 0.95 0.94 0.90 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{CC94552B11337FBC}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+  "efter": "e64ca2f40d963c232c08682df8b52c76",
+  "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{190F030D5C788DDD}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_InneVagg_BCR.edds\"\n NMO_1 \"{21D7B89F850FDF43}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_InneVagg_NMO.edds\"\n UVTransform_1 MatUVTransform \"{CC94552B11337FBC}\" {\n  TilingU 0.5\n  TilingV 0.5\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor.emat": {
+  "efter": "29853b25865848ce6610d391a6dfc32b",
+  "ursprung": "MatPBRBasic {\n MetalnessScale 0\n BCRMap \"{A80BA93503D832D4}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vit.emat": {
   "efter": "c0c9e9fc20d525d33b771378d8b6c2f5",
   "ursprung": "MatPBRMulti {\n Color_1 0.95 0.95 0.94 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{95E46E6DDE6BA4C3}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_VitInne.emat": {
+  "efter": "62e28b1809f534c5b6f65d21df2c697d",
+  "ursprung": "MatPBRMulti {\n Color_1 0.70 0.68 0.60 1\n BCR_1 \"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds\"\n UVTransform_1 MatUVTransform \"{DB2391378564A952}\" {\n  TilingU 0.5\n  TilingV 0.5\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Betong.emat": {
   "efter": "15a17037cb1663e2ef0bfc799068fd84",

@@ -1,0 +1,9 @@
+MatPBRMulti {
+ Color_1 0.5 0.5 0.5 1
+ BCR_1 "{2E6402998ACF77BC}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Innertak_BCR.edds"
+ UVTransform_1 MatUVTransform "{BC5A74D1B76D918A}" {
+  TilingU 0.83333
+  TilingV 0.83333
+ }
+ Metalness_1 0
+}

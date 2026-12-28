@@ -3,10 +3,6 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{6B2C8A6A7C9220C0}" {
-     SourceMaterial "SO_Bensin_Vit_F4CCAF339300FA16"
-     AssignedMaterial "{F4CCAF339300FA16}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Vit.emat"
-    }
     MaterialAssignClass "{6B2C8A6A7C9220D6}" {
      SourceMaterial "SO_Bensin_Tak_6D7AD40B304CDF9F"
      AssignedMaterial "{6D7AD40B304CDF9F}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tak.emat"
@@ -30,6 +26,34 @@ MetaFileClass {
     MaterialAssignClass "{6B2C8A6A7C9220E6}" {
      SourceMaterial "SO_Bensin_Grafik_FDAD997DD7E2660E"
      AssignedMaterial "{FDAD997DD7E2660E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE129C}" {
+     SourceMaterial "SO_Bensin_Alu_C95AF8A8260B28D2"
+     AssignedMaterial "{C95AF8A8260B28D2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Alu.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE12AE}" {
+     SourceMaterial "SO_Bensin_Gummi_1AFDDAE4D4E1A5F2"
+     AssignedMaterial "{1AFDDAE4D4E1A5F2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Gummi.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE12A4}" {
+     SourceMaterial "SO_Bensin_Metall_1E310062E7F95563"
+     AssignedMaterial "{1E310062E7F95563}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE12BC}" {
+     SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
+     AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE12BF}" {
+     SourceMaterial "SO_Bensin_PlatVit_182FB30B28CA3BF0"
+     AssignedMaterial "{182FB30B28CA3BF0}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_PlatVit.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE12B7}" {
+     SourceMaterial "SO_Bensin_Tegel_D19E1EBB7BDF9E2A"
+     AssignedMaterial "{D19E1EBB7BDF9E2A}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel.emat"
+    }
+    MaterialAssignClass "{6B38AB3122DE12B3}" {
+     SourceMaterial "SO_Bensin_Undertak_0BFFE9DDDCEB1841"
+     AssignedMaterial "{0BFFE9DDDCEB1841}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Undertak.emat"
     }
    }
    MeshParams {

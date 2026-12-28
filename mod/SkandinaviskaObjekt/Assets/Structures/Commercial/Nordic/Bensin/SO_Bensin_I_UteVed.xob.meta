@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{E8863A1E9D7FE5A5}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_UteVed.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B38AB3123A38F5A}" {
+     SourceMaterial "SO_Bensin_Metall_1E310062E7F95563"
+     AssignedMaterial "{1E310062E7F95563}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat"
+    }
+    MaterialAssignClass "{6B38AB3123A38F6B}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B38AB3123A38F67}" {
+     SourceMaterial "SO_Bensin_Varor_E3DA0F5B14AF7DA9"
+     AssignedMaterial "{E3DA0F5B14AF7DA9}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam UteVed {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_UteVed {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

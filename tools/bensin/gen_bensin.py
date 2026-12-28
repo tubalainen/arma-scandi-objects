@@ -4,17 +4,17 @@ r"""Bensinstation MACKAPÄR: material, prefabs, möblering, kontroller, testlage
     python tools\bensin\gen_bensin.py         efter import: textur-GUID i .emat, prefabs, kontroller, lager, bilder
 """
 from __future__ import annotations
-import collections, json, math, re, secrets, sys
+import collections, json, math, os, re, secrets, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-MOD = ROOT / "mod" / "SkandinaviskaObjekt"
+MOD = Path(os.environ.get("SO_MOD", ROOT / "mod" / "SkandinaviskaObjekt"))      # SO_MOD: torrkörning mot en kopia
 TMP = ROOT / ".tmp" / "bensin"
 GF = HERE / "guids.json"
 G = json.loads(GF.read_text()) if GF.exists() else {}
 LOCK = ROOT.parent / "wb" / "wb.lock"
-if "dry" not in sys.argv[1:] and LOCK.exists() and not LOCK.read_text(encoding="utf-8-sig").startswith("nordic-bensin|"):
+if "dry" not in sys.argv[1:] and "SO_MOD" not in os.environ and LOCK.exists() and not LOCK.read_text(encoding="utf-8-sig").startswith("nordic-bensin|"):
     sys.exit("STOPP: en annan tråd har Workbench öppet (" + LOCK.read_text(encoding="utf-8-sig").strip() + "). Skriv inte i mod\\ nu.")
 A = "Assets/Structures/Commercial/Nordic/Bensin"
 P = "Prefabs/Structures/Commercial/Nordic"
@@ -49,16 +49,30 @@ TEX = {
 }
 for n, bcr in (("asfalt", "{93550F53CF86DDA6}" + SD + "Asphalt/ST_Asphalt_01"), ("papp", "{208181C817FCF0F2}" + SD + "Roof/ST_Roofing_Bitumen_01")):
     TEX[n] = (bcr + "_BCR.edds", None)
+# egna ytor inomhus (make_inne.py): brutna kulörer och lätt slitage. Utan import än: ingen textur i materialet.
+def _egen(n):
+    f = MOD / f"{A}/Data/SO_Bensin_{n}.edds.meta"
+    return re.search(r'Name "(\{[0-9A-F]{16}\}[^"]+)"', f.read_text(encoding="utf-8-sig")).group(1) if f.exists() else None
+
+
+TEX["innevagg"], TEX["innertak"], TEX["bok"] = (_egen("InneVagg_BCR"), _egen("InneVagg_NMO")), (_egen("Innertak_BCR"), None), (_egen("Bok_BCR"), None)
+TEX["tegel"], TEX["undertak"] = (_egen("Tegel_BCR"), _egen("Tegel_NMO")), (_egen("Undertak_BCR"), _egen("Undertak_NMO"))
+TEX["laminat"] = (_egen("Laminat_BCR"), None)
+TEX["sliten"] = ("{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds", None)
 NMO = HERE / "nmo.json"
 if NMO.exists():
     for n, v in json.loads(NMO.read_text()).items():
         TEX[n] = (TEX[n][0], v)
 MATS = {   # namn: (textur, färg, upprepning per UV-enhet = 2 m)
-    "Panel": ("metall", "0.93 0.93 0.90 1", 1), "Trim": ("metall", "0.80 0.81 0.80 1", 1), "Vagg": ("puts", "0.95 0.94 0.90 1", 1),
+    "Panel": ("metall", "0.93 0.93 0.90 1", 1), "Trim": ("metall", "0.80 0.81 0.80 1", 1), "Vagg": ("innevagg", "1 1 1 1", .5),
     "Betong": ("betong", "0.75 0.74 0.72 1", 1), "Golv": ("granit", "0.90 0.89 0.86 1", 1), "Tak": ("papp", "0.16 0.16 0.17 1", 1),
-    "Teal": ("metall", "0.012 0.10 0.12 1", 1), "Gul": ("metall", "0.93 0.48 0.012 1", 1), "Vit": ("metall", "0.95 0.95 0.94 1", 1),
+    "Teal": ("sliten", "0.014 0.112 0.135 1", .5), "Gul": ("sliten", "0.86 0.43 0.012 1", 1), "Vit": ("metall", "0.95 0.95 0.94 1", 1),
     "Mork": ("metall", "0.035 0.037 0.04 1", 1), "Metall": ("metall", "0.42 0.44 0.46 1", 1), "Asfalt": ("asfalt", "0.75 0.75 0.75 1", 1),
     "Alu": ("metall", "0.62 0.64 0.65 1", 1), "Linje": ("metall", "0.88 0.88 0.86 1", 1),
+    "Hylla": ("sliten", "0.66 0.64 0.58 1", .5), "VitInne": ("sliten", "0.70 0.68 0.60 1", .5),
+    "Innertak": ("innertak", "1 1 1 1", .83333), "Bok": ("bok", "1 1 1 1", 1), "Laminat": ("laminat", "1 1 1 1", 2),
+    "Tegel": ("tegel", "1 1 1 1", .5), "Undertak": ("undertak", "1 1 1 1", 1), "PlatVit": ("sliten", "0.72 0.70 0.63 1", .5),
+    "Krom": ("sliten", "0.50 0.50 0.49 1", 1), "Gummi": ("sliten", "0.05 0.05 0.052 1", 1), "Rod": ("sliten", "0.42 0.035 0.03 1", 1), "Tra": ("puts", "0.42 0.29 0.17 1", 1), "Kartong": ("puts", "0.48 0.33 0.20 1", 1),
 }
 
 
@@ -66,14 +80,14 @@ MATS = {   # namn: (textur, färg, upprepning per UV-enhet = 2 m)
 DEKMAT = {"OljaL": "OilStain_01_large_85F1723ED36DD8CD", "OljaM": "OilStain_01_medium_41DE74B7DB7251C9", "OljaS": "OilStain_01_small_F8A5E711DCBE5C38",
           "Bensin1": "PetrolStain_01_1B9DA79D13646862", "Bensin2": "PetrolStain_02_13DDAF57B1C9A70B", "Spricka1": "Decal_Asphalt_Cracks_01_5F1171424E9C30DF",
           "Spricka3": "Decal_Asphalt_Cracks_03_F5F11F99FCCCD6A4", "Lagning": "Decal_Asphalt_Patch_Blob_01_E83A241E3710C32F",
-          "Brunn": "Decal_Asphalt_Manhole_01_4E422E381165CDC5", "Smuts": "Decal_DirtPatch_02_6C121A51D12D3E78"}
+          "Glas": "window_glass_0B8C2C6ABF80B7E4", "Brunn": "Decal_Asphalt_Manhole_01_4E422E381165CDC5", "Smuts": "Decal_DirtPatch_02_6C121A51D12D3E78"}
 
 
-def materials(tex=None, rek=None):
+def materials(tex=None, rek=None, var=None):
     full = {}
     for n, (t, c, k) in MATS.items():
         b, nm = TEX[t]
-        body = f' Color_1 {c}\n BCR_1 "{b}"\n' + (f' NMO_1 "{nm}"\n' if nm else "")
+        body = f' Color_1 {c}\n' + (f' BCR_1 "{b}"\n' if b else "") + (f' NMO_1 "{nm}"\n' if nm else "")
         body += f' UVTransform_1 MatUVTransform "{{{gid("uvt:" + n)}}}" {{\n  TilingU {k}\n  TilingV {k}\n }}\n Metalness_1 0\n'
         full[n] = write(f"{A}/Data/SO_Bensin_{n}.emat", "MatPBRMulti {\n" + body + "}\n", "EMATResourceClass")
     m = f' BCRMap "{tex}"\n' if tex else ""
@@ -82,6 +96,11 @@ def materials(tex=None, rek=None):
     full["Reklam"] = write(f"{A}/Data/SO_Bensin_Reklam.emat", "MatPBRBasic {\n MetalnessScale 0\n" + r + "}\n", "EMATResourceClass")
     e = f' Emissive 1 1 1 1\n EmissiveLV 1\n EmissiveMap "{tex}"\n' if tex else ""
     full["GrafikLjus"] = write(f"{A}/Data/SO_Bensin_GrafikLjus.emat", "MatPBRBasic {\n MetalnessScale 0\n" + e + m + "}\n", "EMATResourceClass")
+    # varorna (varor\atlas.py): vanliga, i kylen (svagt sken från lysrören) och hyllrubriker med ljus bakom
+    v = f' BCRMap "{var}"\n' if var else ""
+    for n, lv, c in (("Varor", None, ""), ("VarorKyl", ".30", ".5"), ("VarorLjus", ".9", ".35")):       # dampa.py rör inte material som lyser
+        e = f' Color {c} {c} {c} 1\n Emissive {lv} {lv} {lv} 1\n EmissiveLV 1\n EmissiveMap "{var}"\n' if var and lv else ""
+        full[n] = write(f"{A}/Data/SO_Bensin_{n}.emat", "MatPBRBasic {\n MetalnessScale 0\n" + e + v + "}\n", "EMATResourceClass")
     return {n: f"SO_Bensin_{n}_{v[1:17]}" for n, v in full.items()} | DEKMAT
 
 
@@ -91,11 +110,11 @@ def save():
 
 if "pre" in sys.argv[1:]:
     # behåll texturkopplingen när bilderna redan är importerade, annars blir all grafik vit i spelet
-    T_ = [f"{A}/Data/SO_Bensin_{n}_BCR.edds" for n in ("Grafik", "Reklam")]
+    T_ = [f"{A}/Data/SO_Bensin_{n}_BCR.edds" for n in ("Grafik", "Reklam", "Varor")]
     T_ = [(lambda t: re.search(r'Name "(\{[0-9A-F]{16}\}[^"]+)"', t).group(1))((MOD / (t + ".meta")).read_text(encoding="utf-8-sig")) if (MOD / (t + ".meta")).exists() else None for t in T_]
     (TMP / "mats.json").write_text(json.dumps(materials(*T_)), encoding="utf-8")
     save()
-    print("PRE OK", len(MATS) + 3, "material")
+    print("PRE OK", len(MATS) + 6, "material")
     sys.exit()
 
 
@@ -107,7 +126,7 @@ def refof(rel):
 
 DRY = "dry" in sys.argv[1:]            # utan import: bara möblering + kontroller
 if not DRY:
-    materials(refof(f"{A}/Data/SO_Bensin_Grafik_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Reklam_BCR.edds"))
+    materials(refof(f"{A}/Data/SO_Bensin_Grafik_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Reklam_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Varor_BCR.edds"))
 INFO = json.loads((TMP / "bensin.json").read_text())
 MATT = json.loads((HERE / "matt.json").read_text(encoding="utf-8"))
 OWN = {}
@@ -127,8 +146,9 @@ def rot(x, z, yaw):
     return x * math.cos(t) + z * math.sin(t), -x * math.sin(t) + z * math.cos(t)
 
 
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE / "varor")]
 import matt  # noqa: E402
+import plats  # noqa: E402
 LF = HERE / "hierarchy.json"
 LOOSE = json.loads(LF.read_text()) if LF.exists() else {}
 
@@ -196,6 +216,10 @@ if not DRY:
     ds = re.sub(r"^ coords [^\n]*\n", "", ds.replace("\r", "").replace(x, x + lack("karm", *KARM)), flags=re.M)
     OPS["shopdoor"] = ("GenericEntity", write(f"{P}/Delar/SO_Bensin_Dorrset.et", ds, "EntityPrefabResourceClass"))
 OPS["metaldoor"] = ("GenericEntity", next(v["ref"] for k, v in MATT.items() if k == "DoorSet_Metal_01_A_EXT_B"))
+if not DRY:                              # bakdörren: spelets slår inåt, vår utåt
+    sys.path.append(str(Path(__file__).resolve().parent.parent / "dorrar"))
+    import utat  # noqa: E402
+    OPS["metaldoor"] = ("GenericEntity", write(f"{P}/Delar/SO_Bensin_Bakdorr.et", utat.metall(OPS["metaldoor"][1]), "EntityPrefabResourceClass"))
 FLIP = json.loads((HERE / "dorrar.json").read_text()) if (HERE / "dorrar.json").exists() else {}
 butik = []
 for n, o in enumerate(INFO["Butik"]["ops"]):
@@ -215,9 +239,14 @@ for n, (x, z) in enumerate(((-3.8, -2.3), (1.75, -2.6), (5.2, -1.6), (2.6, .9), 
 
 # möbler: (namn, x, z, yaw, läge, höjd). wall = (x, z) på väggytan, yaw = väggens inåtriktning.
 XI, ZI, ZP = 7.2, 5.2, 1.96
+_D = plats.INNE["Disk"]
 MOB = [
     # butiken
-    ("Table_02", 4.5, -3.75, 0, "free", 0),
+    ("TableSmall_01_LightWood", 3.80, -4.24, 0, "free", 0), ("TableSmall_01_LightWood", 5.35, -4.24, 0, "free", 0),      # fikabord vid fönstret
+    ("Chair_03_red", 3.80, -4.89, 180, "free", 0), ("Chair_03_red", 3.84, -3.53, 8, "free", 0), ("Chair_03_red", 5.35, -4.88, 180, "free", 0), ("Chair_03_red", 5.30, -3.52, -8, "free", 0),
+    ("PlantRoom_03", 3.80, -4.24, 40, "free", .70), ("PlantRoom_03", 5.35, -4.24, 200, "free", .70), ("PlantRoom_02", 2.90, -4.88, 0, "free", 0),
+    ("TableCoffee_01", -2.30, -4.88, 0, "free", 0), ("FlowerpotPelargonia_01_red", -2.30, -4.88, 0, "free", .60),               # blommor till salu under fönstret
+    ("FlowerpotFlowers_01_begonia_red", -3.28, -4.92, 0, "free", 0), ("FlowerpotFlowers_01_tagetes_yellow", -3.68, -4.90, 50, "free", 0), ("BasketWicker_01", -4.26, -4.87, 0, "free", 0),
     ("BinInterior_01_red", 6.95, -4.92, 270, "wall?", 0),
     ("ShoppingBasket_01_pile", -.75, -4.75, 0, "free", 0),
     ("PlantRoom_01", 6.88, 1.09, 0, "free", 0),
@@ -263,18 +292,17 @@ MOB += [
     # butiken: varor, vardagsprylar och lite oreda
     ("DeerSkull_01_board", -1.7, 1.84, 0, "neg", 2.2),
     ("NewspaperStand_01", 6.33, -4.95, 0, "free", 0),
-    ("ShoppingBasket_01_red", 1.6, -.36, 90, "free", 1.02),
-    ("Fan_01", 3.35, -.25, 180, "free", 1.02),
-    ("Notebook_01_Open", 1.62, .02, 180, "free", 1.02),
-    ("SO_Foto_Algen", .15, -.1, 15, "free", 1.02), ("SO_Foto_Eka", 3.88, 4.62, 300, "free", .906), ("SO_Foto_GodJul", 2.46, 4.42, 200, "free", .70),
+    ("ShoppingBasket_01_red", -.75, -4.15, 90, "free", 0),
+    ("Fan_01", _D[0], _D[1] - .16, 180, "free", _D[5]),
+    ("Notebook_01_Open", _D[0] - .31, _D[1] - .13, 180, "free", _D[5]),
+    ("SO_Foto_Algen", _D[0] + 1.72, _D[1] - .12, 15, "free", _D[5]), ("SO_Foto_Eka", 3.88, 4.62, 300, "free", .906), ("SO_Foto_GodJul", 2.46, 4.42, 200, "free", .70),
     ("Jerrycan_01", -6.75, 1.66, 90, "free", 1.60), ("Jerrycan_01", -6.3, 1.66, 90, "free", 1.60), ("ToolBox_01_red", -5.3, 1.66, 180, "free", 1.60),
     ("Crate_01_red", -6.86, -4.92, 0, "free", 0), ("Crate_01_yellow", -6.86, -4.92, 4, "free", .23), ("Crate_01_red", -6.85, -4.92, -5, "free", .46),
     (B + "1", -6.82, -3.9, 90, "free", 2.20), (B + "6", -6.84, -3.0, 84, "free", 2.20), (B + "8", -6.8, -.9, 95, "free", 2.20),
     ("SO_Affisch_Midsommar", 4.4, 1.84, 180, "wall", ("c", 2.35)),
-    # lager: lådor, backar, stege, platt kartong
+    # lager: lådor, backar, platt kartong
     ("Crate_01_green", -6.95, 3.35, 90, "free", 0), ("Crate_01_green", -6.95, 3.35, 93, "free", .23), ("Crate_01_yellow", -6.95, 3.35, 88, "free", .46),
     (B + "2", -.92, 4.8, 0, "free", 0), (B + "5", -.92, 4.8, 6, "free", .433),
-    ("LadderWooden_01", -2.75, 1.96, 0, "wall", 0),
     ("Cardboard_03", -2.4, 3.1, 25, "free", 0),
     ("SO_Affisch_Norrland", -7.2, 3.4, 90, "wall", ("c", 1.65)), ("SO_Affisch_Kraftskiva", -7.2, 4.15, 90, "wall", ("c", 1.6)),
     ("SignIndustrial_10x30_1_NoSmoking", -1.9, 1.96, 0, "wall", 1.6),
@@ -341,6 +369,7 @@ def chk(ok, t):
 
 
 solid = [(f"fast{k}", b[0][0], b[1][0], b[0][2], b[1][2], b[0][1] - F, b[1][1] - F) for k, b in enumerate(INFO["Butik"]["boxes"])]
+solid += [("inredning " + n, *plats.ruta(n), 0, v[5]) for n, v in plats.INNE.items()]
 OBST = [o for o in solid + placed if o[5] < 1.9 and o[6] > .06 and "Affisch" not in o[0] and "Tavla" not in o[0]]
 STEP, R = .05, .45
 NX, NZ = int(14.4 / STEP), int(10.4 / STEP)
@@ -364,9 +393,20 @@ while dq:
         if 0 <= n[0] < NX and 0 <= n[1] < NZ and n not in seen and not occ[n[0]][n[1]]:
             seen.add(n)
             dq.append(n)
-for t, x, z in (("kylväggen", -5.85, -2.2), ("mellan gondolerna", -3.85, -2.3), ("öster om gondolerna", -1.7, -2.3), ("bilvårdshyllan", -5.9, .85),
-                ("kassan, kundsida", 1.75, -1.2), ("kassan, personal", 1.6, .75), ("tidningarna", 4.4, .8), ("fikabänken", 5.9, -2.8),
-                ("glassboxen", 5.9, 0), ("toaletten", 5.9, 3.2), ("handfatet", 6.0, 3.8), ("kontoret", 1.8, 3.2), ("skrivbordet", 2.4, 3.6),
+
+
+def framfor(n, d=.55):
+    """Punkten d meter framför en möbels framsida."""
+    x, z, yaw, _, dj, _ = plats.INNE[n]
+    dj = dj / 2 if n in plats.MITT else dj
+    a = math.radians(yaw)
+    return x + math.sin(a) * (dj + d), z + math.cos(a) * (dj + d)
+
+
+_g = plats.INNE["Gondol2"]
+for t, x, z in (("kylväggen", *framfor("Kyl", .47)), ("gondol 1, öster", *framfor("Gondol1", .5)), ("gondol 2, norr", _g[0], _g[1] + .92), ("gondol 3, norr", _g[0], plats.INNE["Gondol3"][1] + 1.0), ("kakbordet", plats.INNE["Kampanj2"][0] - 1.15, plats.INNE["Kampanj2"][1]), ("gondol 2, söder", _g[0] + 1.2, _g[1] - .93), ("kampanjbordet", plats.INNE["Kampanj"][0] + 1.05, plats.INNE["Kampanj"][1]), ("snurrstället", plats.INNE["Snurra"][0], plats.INNE["Snurra"][1] - .72), ("bilvårdshyllan", *framfor("Bilvard")),
+                ("kassan, kundsida", *framfor("Disk")), ("kassan, personal", _D[0] - .1, _D[1] + .6), ("tidningarna", *framfor("Tidning")), ("fikabänken", *framfor("Fika")),
+                ("glassboxen", *framfor("Glassbox")), ("toaletten", 5.9, 3.2), ("handfatet", 6.0, 3.8), ("kontoret", 1.8, 3.2), ("skrivbordet", 2.4, 3.6),
                 ("lagret", -3.6, 3.4), ("varuintaget", -5.9, 4.5)):
     chk(cell(x, z) in seen, f"gångväg 90 cm till {t}")
 R0 = lambda n, x0, x1, z0, z1: chk(not [o[0] for o in OBST if o[1] < x1 and o[2] > x0 and o[3] < z1 and o[4] > z0],
@@ -375,6 +415,23 @@ R0("lagerdörr (inåt)", -4.61, -3.19, 1.97, 3.38)
 R0("kontorsdörr (inåt)", -.11, 1.31, 1.97, 3.38)
 R0("toalettdörr (inåt)", 5.19, 6.61, 1.97, 3.38)
 R0("entré, 1.4 m innanför", -.1, 2.5, -5.19, -3.8)
+def yta(n, x, z, yaw):
+    b = MATT[n]["b"]
+    c = [rot(p, q, yaw) for p in (b[0], b[3]) for q in (b[2], b[5])]
+    return n, x + min(q[0] for q in c), x + max(q[0] for q in c), z + min(q[1] for q in c), z + max(q[1] for q in c)
+
+
+# utomhus framför butiken: fri entré, 90 cm gång längs hela fronten, inget i vartannat
+FR = [("BenchStreet_01_red", -5.6, -5.95, 180), ("TrashBin_02", -3.55, -5.95, 180), ("TrashBin_02", 3.75, -5.95, 180),
+      ("FlowerpotStreet_01_rect_long_begonia_red", 6.85, -6.0, 0), ("AshtrayStreet_01", -.55, -5.8, 0)]
+fr = [yta(*o) for o in FR] + [(n, *plats.ruta(n)) for n in plats.UTE]
+for n, x0, x1, z0, z1 in fr[len(FR):]:
+    chk(x1 < -.2 or x0 > 2.6, f"{n}: entrén fri")
+    chk(z0 - (-7.3) >= .9, f"{n}: gång {z0 + 7.3:.2f} m framför")
+    chk(z1 <= -5.5, f"{n}: utanför väggen")
+    for o in fr:
+        if o[0] != n:
+            chk(not (x0 < o[2] and o[1] < x1 and z0 < o[4] and o[3] < z1), f"{n} fri från {o[0]}")
 for i, a in enumerate(placed):
     for b in placed[i + 1:]:
         if a[1] < b[2] - .02 and b[1] < a[2] - .02 and a[3] < b[4] - .02 and b[3] < a[4] - .02 and a[5] < b[6] - .02 and b[5] < a[6] - .02:
@@ -441,6 +498,21 @@ UTE = [("BenchStreet_01_red", -5.6, F, -5.95, 180), ("TrashBin_02", -3.55, F, -5
 for n, x, y, z, yaw in UTE:
     (butik if y > Y + .06 and "Crate" not in n or y == .06 else ute).append(child("GenericEntity", V(n), f"st:ute:{n}:{x}:{z}", (x, y, z), yaw))
 E = "EntityPrefabResourceClass"
+for n, (x, z, yaw, *_) in (plats.INNE | plats.UTE | plats.PYNT).items():       # hyllor, kylar och diskar med varor (varor\\inredning.py)
+    r = write(f"{P}/Delar/SO_Bensin_I_{n}.et", f'''GenericEntity : "{{4CC2C69DE1AEF103}}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {{
+ ID "{gid("inr:" + n)}"
+ components {{
+  MeshObject "{{5872F0EB7FA40561}}" {{
+   Object "{refof(f"{A}/SO_Bensin_I_{n}.xob")}"
+  }}
+  RigidBody "{{5872F0EB7DFB5A9D}}" {{
+   ModelGeometry 1
+   Static 1
+  }}
+ }}
+}}
+''', E)
+    butik.append(child("GenericEntity", r, f"but:inr:{n}", (x, F, z), yaw, hier=True))
 but = write(f"{P}/SO_Bensinstation_Butik.et", building("Butik", butik), E)
 tak = write(f"{P}/SO_Bensinstation_Skarmtak.et", building("Skarmtak", [
     child("GenericEntity", LAMP, f"tak:lamp{n}", (x, 4.719, z)) for n, (x, z) in enumerate(((-4, -2.6), (4, -2.6), (-4, 2.6), (4, 2.6)))], " IsBuilding 0\n"), E)
@@ -459,10 +531,10 @@ st = write(f"{P}/SO_Bensinstation_Mackapar.et", building("Plan", ute, " IsBuildi
 print("prefab:", st, but, tak, sky, pump, sep="\n  ")
 
 # ------------------------------------------------------------------ punkter till det samlade speltestet (NOTES.md)
-W = [("entre", 1.2, -7.0, 1.2, -4.3), ("till-kassan", 1.2, -4.3, 1.75, -1.35), ("till-gondoler", 1.0, -4.45, -3.85, -4.45), ("mellan-gondoler", -3.85, -4.45, -3.85, .3),
-     ("kylen", -5.88, -4.3, -5.88, .5), ("bakom-gondoler", -5.88, .6, -1.0, .6), ("lagerdorr", -3.9, .9, -3.9, 3.2), ("lager-in", -3.9, 3.2, -3.9, 4.0), ("lager", -3.9, 4.0, -5.9, 4.0),
-     ("varuintag", -5.9, 4.0, -5.9, 6.7), ("kassa-personal", -1.0, .75, 3.3, .75), ("kontorsdorr", .6, .8, .6, 3.0), ("kontor", .6, 3.0, 2.4, 3.3),
-     ("fika", 1.75, -1.35, 5.8, -2.0), ("glass", 5.8, -2.0, 5.8, .8), ("wcdorr", 5.9, .8, 5.9, 3.0)]
+W = [("entre", 1.2, -7.0, 1.2, -4.3), ("till-kassan", .45, -4.0, .45, -1.15), ("till-gondoler", .45, -2.53, -4.13, -2.53), ("mellan-gondoler", -4.13, -2.53, -4.13, 1.2),
+     ("mellan-hyllorna", -4.13, -.70, .2, -.70), ("bakom-gondoler", -4.13, 1.22, .2, 1.22), ("kylen", -5.94, -4.3, -5.94, .7), ("lagerdorr", -3.9, 1.2, -3.9, 3.2), ("lager-in", -3.9, 3.2, -3.9, 4.0),
+     ("lager", -3.9, 4.0, -5.9, 4.0), ("varuintag", -5.9, 4.0, -5.9, 6.7), ("kassa-personal", .2, .77, 4.0, .77), ("kontorsdorr", .6, .8, .6, 3.0), ("kontor", .6, 3.0, 2.4, 3.3),
+     ("fika", .45, -1.15, 5.85, -1.15), ("glass", 5.85, -1.15, 5.85, .8), ("wcdorr", 5.9, .8, 5.9, 3.0)]
 
 
 def cam(n, a, b):
@@ -473,11 +545,12 @@ def cam(n, a, b):
 
 L = ["# bensinstationen MACKAPÄR, skrivs av tools/bensin/gen_bensin.py", "H SO_Bensinstation_Butik.et", "D 7"]
 L += [f"W {n} {a} {num(F + 1.02)} {b} {c} {num(F + 1.02)} {d}" for n, a, b, c, d in W]
-L += [f"X disken 1.75 {num(F + .8)} -1.4 1.75 {num(F + .8)} .75", cam("butik", (-1.4, 1.9, .9), (6, 1.1, -3)), cam("lagret", (-6.9, 1.9, 2.2), (-1.5, 1.0, 4.6)),
+L += [f"X disken 2.6 {num(F + .8)} -1.4 2.6 {num(F + .8)} .75", cam("butik", (-1.4, 1.9, .9), (6, 1.1, -3)), cam("lagret", (-6.9, 1.9, 2.2), (-1.5, 1.0, 4.6)),
       cam("mack_ute", (-17, 7, -30), (0, 1, -7)), cam("glas_60m", (-8, 3, -62), (-2, 1.8, -5)), cam("glas_100m", (-8, 4, -102), (-2, 1.8, -5)), cam("entre", (3.5, 1.9, -9.6), (.5, 1.9, -5)), "B", "H SO_Bensinstation_Skarmtak.et", "W korfil 0 1.2 -7 0 1.2 7", "W vid-pumpen -4 1.2 -1.6 4 1.2 -1.6",
       cam("tak", (-12, 3, -12), (0, 2, 0)), "B", "H SO_Bensinstation_Prisskylt.et", cam("skylt", (-2, 2.5, -9), (0, 2.5, 0)), "B"]
-(ROOT / "speltest").mkdir(exist_ok=True)
-(ROOT / "speltest/bensin.txt").write_text(riktning.speltest("\n".join(L) + "\n"), encoding="utf-8")
+ST = (MOD if "SO_MOD" in os.environ else ROOT) / "speltest"                      # torrkörning rör inte den delade testfilen
+ST.mkdir(exist_ok=True)
+(ST / "bensin.txt").write_text(riktning.speltest("\n".join(L) + "\n"), encoding="utf-8")
 
 # ------------------------------------------------------------------ testlager + bilder
 pl = HERE / "tomt.json"
@@ -488,9 +561,11 @@ if pl.exists():
         f'SCR_DestructibleBuildingEntity SO_BENSIN : "{st}" {{\n coords {num(X0)} 0 {num(Z0)}\n}}\n'), encoding="utf-8", newline="\n")
     SH = {"B_ute_sv": ((-20, 5, -33), (1, 1.5, -7)), "B_ute_so": ((17, 3, -25), (-1, 2.4, -8)), "B_entre": ((3.5, 1.9, -9.6), (.5, 1.9, -5)),
           "B_pump": ((-7.2, 1.7, -16.6), (-4.6, 1.3, -13.5)), "B_pris": ((-20, 2, -24), (-11.5, 3.3, -19.5)), "B_bak": ((-13, 4, 15), (0, 1.5, 4)),
-          "I_butik_v": ((1.2, 1.9, -4.8), (-5, 1.0, .5)), "I_butik_o": ((-1.4, 1.9, .9), (6, 1.1, -3)), "I_kassa": ((1.6, 1.8, -3.9), (2.4, 1.4, 2)),
+          "I_butik_v": ((1.2, 1.9, -4.8), (-5, 1.0, .5)), "I_butik_o": ((.35, 1.85, -.9), (6, 1.1, -3.2)), "I_kassa": ((1.6, 1.8, -3.9), (2.4, 1.4, 2)),
           "I_kontor": ((-.2, 1.9, 2.3), (4, 1.0, 4.6)), "I_kylen": ((-3.9, 1.8, -4.9), (-7, 1.2, 0)), "B_gard": ((-6, 2.6, 10.5), (2, .8, 6)), "I_lager": ((-6.9, 1.9, 2.2), (-1.5, 1.0, 4.6)), "I_wc": ((4.8, 1.9, 2.3), (6.6, 1.0, 5)),
-          "F_100m": ((77, 5, -72), (0, 2, -8)), "F_150m": ((123, 7, -94), (0, 2, -8)), "F_50m": ((28, 2.5, -48), (0, 2, -8)), "B_mark": ((-11, 3.2, -8.5), (-5, 0, -14)), "U_uppifran": ((0, 45, -8), (0, 0, -7.9))}
+          "F_100m": ((77, 5, -72), (0, 2, -8)), "F_150m": ((123, 7, -94), (0, 2, -8)), "F_50m": ((28, 2.5, -48), (0, 2, -8)), "B_mark": ((-11, 3.2, -8.5), (-5, 0, -14)), "I_smagodis": ((-2.1, 1.6, -3.0), (-2.75, .95, -1.9)), "I_los": ((-.6, 1.75, -3.6), (-2.4, 1.0, -1.9)), "I_kampanj": ((-.3, 1.7, -4.4), (-2.6, .8, -3.6)), "I_cafe": ((3.0, 1.75, -2.2), (4.9, .8, -4.6)), "I_blommor": ((-1.0, 1.7, -3.0), (-2.9, .5, -4.9)), "I_diskna": ((3.0, 1.65, -1.7), (3.6, 1.1, -.2)), "I_disk": ((2.6, 1.7, -3.0), (2.6, .9, 0)), "I_personal": ((.1, 1.9, 1.45), (3, 1.0, 0)), "I_tobak": ((2.55, 1.75, .35), (2.55, 1.6, 1.8)),
+          "I_bil": ((-5.6, 1.65, -.1), (-6.0, .95, 1.8)), "I_fika": ((5.3, 1.75, -2.0), (7.2, 1.15, -3.0)), "I_glass": ((5.7, 1.85, .7), (6.9, .8, -.1)), "I_dryck": ((-5.6, 1.6, -4.3), (-6.8, 1.15, -2.9)), "I_snacks": ((-1.0, 1.65, -.5), (-4.9, .9, -2.6)),
+          "B_varor": ((.4, 1.7, -9.0), (4.6, .8, -5.6)), "B_varor2": ((-.6, 1.7, -8.0), (-2.4, .8, -5.6)), "U_uppifran": ((0, 45, -8), (0, 0, -7.9))}
     out = []
     for k, (a, b) in SH.items():
         d = [b[i] - a[i] for i in range(3)]

@@ -35,9 +35,9 @@ MetaFileClass {
      SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
      AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
     }
-    MaterialAssignClass "{6B2CA8BB38134C6C}" {
-     SourceMaterial "SO_Bensin_Panel_F89F0CFB979BD908"
-     AssignedMaterial "{F89F0CFB979BD908}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Panel.emat"
+    MaterialAssignClass "{6B38AB313FB75941}" {
+     SourceMaterial "SO_Bensin_Tegel_D19E1EBB7BDF9E2A"
+     AssignedMaterial "{D19E1EBB7BDF9E2A}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel.emat"
     }
    }
    MeshParams {

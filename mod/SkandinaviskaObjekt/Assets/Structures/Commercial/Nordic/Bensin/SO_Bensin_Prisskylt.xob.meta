@@ -23,6 +23,10 @@ MetaFileClass {
      SourceMaterial "SO_Bensin_GrafikLjus_BCF3B02B11A766AD"
      AssignedMaterial "{BCF3B02B11A766AD}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_GrafikLjus.emat"
     }
+    MaterialAssignClass "{6B38AB3123586B23}" {
+     SourceMaterial "SO_Bensin_Tegel_D19E1EBB7BDF9E2A"
+     AssignedMaterial "{D19E1EBB7BDF9E2A}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel.emat"
+    }
    }
    MeshParams {
     MeshParam Prisskylt {

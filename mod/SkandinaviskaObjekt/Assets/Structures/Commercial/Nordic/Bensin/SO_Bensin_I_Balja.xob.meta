@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{BCFBE8CFACA667A9}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Balja.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B38AB313F87652F}" {
+     SourceMaterial "SO_Bensin_Gummi_1AFDDAE4D4E1A5F2"
+     AssignedMaterial "{1AFDDAE4D4E1A5F2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Gummi.emat"
+    }
+    MaterialAssignClass "{6B38AB313F87653F}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B38AB313F87653B}" {
+     SourceMaterial "SO_Bensin_Varor_E3DA0F5B14AF7DA9"
+     AssignedMaterial "{E3DA0F5B14AF7DA9}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor.emat"
+    }
+    MaterialAssignClass "{6B38AB313F876537}" {
+     SourceMaterial "SO_Bensin_VitInne_4790526D945FE771"
+     AssignedMaterial "{4790526D945FE771}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_VitInne.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Balja {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Balja {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

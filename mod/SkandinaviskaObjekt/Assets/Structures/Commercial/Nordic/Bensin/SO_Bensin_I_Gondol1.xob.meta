@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{950A2DF7A78B11E2}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Gondol1.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B38AB313E93B0D7}" {
+     SourceMaterial "SO_Bensin_Bok_EF4C4CCF7B678D5D"
+     AssignedMaterial "{EF4C4CCF7B678D5D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Bok.emat"
+    }
+    MaterialAssignClass "{6B38AB313E93B0FA}" {
+     SourceMaterial "SO_Bensin_Hylla_43850406EFD01690"
+     AssignedMaterial "{43850406EFD01690}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Hylla.emat"
+    }
+    MaterialAssignClass "{6B38AB313E93B08A}" {
+     SourceMaterial "SO_Bensin_Metall_1E310062E7F95563"
+     AssignedMaterial "{1E310062E7F95563}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat"
+    }
+    MaterialAssignClass "{6B38AB313E93B086}" {
+     SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
+     AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
+    }
+    MaterialAssignClass "{6B38AB313E93B09E}" {
+     SourceMaterial "SO_Bensin_Teal_2B74804F35A42996"
+     AssignedMaterial "{2B74804F35A42996}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Teal.emat"
+    }
+    MaterialAssignClass "{6B38AB313E93B0AF}" {
+     SourceMaterial "SO_Bensin_Varor_E3DA0F5B14AF7DA9"
+     AssignedMaterial "{E3DA0F5B14AF7DA9}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gondol1 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gondol1 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

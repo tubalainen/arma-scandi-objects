@@ -67,6 +67,10 @@ MetaFileClass {
      SourceMaterial "Decal_DirtPatch_02_6C121A51D12D3E78"
      AssignedMaterial "{6C121A51D12D3E78}Assets/Decals/Dirt/Patch/Data/Decal_DirtPatch_02.emat"
     }
+    MaterialAssignClass "{6B38AB31237EA8A4}" {
+     SourceMaterial "SO_Bensin_Gummi_1AFDDAE4D4E1A5F2"
+     AssignedMaterial "{1AFDDAE4D4E1A5F2}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Gummi.emat"
+    }
    }
    MeshParams {
     MeshParam Plan {

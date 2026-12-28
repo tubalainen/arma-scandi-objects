@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C7E32EDF19825DBA}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol2.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

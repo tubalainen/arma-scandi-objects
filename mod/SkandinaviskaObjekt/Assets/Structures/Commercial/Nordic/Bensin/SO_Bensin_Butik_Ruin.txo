@@ -13,7 +13,7 @@ $object "" {
   $material "SO_Bensin_Golv_E2165F763E64996C" {
    #UVset 0
   }
-  $material "SO_Bensin_Panel_F89F0CFB979BD908" {
+  $material "SO_Bensin_Tegel_D19E1EBB7BDF9E2A" {
    #UVset 0
   }
   $material "SO_Bensin_Vagg_C3BC3DCDB4C59A10" {

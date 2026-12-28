@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{5D76013F13749427}Assets/Structures/Commercial/Nordic/Bensin/SO_Bensin_I_Tobak.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B38AB3123EABC8E}" {
+     SourceMaterial "SO_Bensin_Bok_EF4C4CCF7B678D5D"
+     AssignedMaterial "{EF4C4CCF7B678D5D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Bok.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABCA6}" {
+     SourceMaterial "SO_Bensin_Hylla_43850406EFD01690"
+     AssignedMaterial "{43850406EFD01690}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Hylla.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABCBB}" {
+     SourceMaterial "SO_Bensin_Laminat_64C7B4946CA68E54"
+     AssignedMaterial "{64C7B4946CA68E54}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Laminat.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABCB1}" {
+     SourceMaterial "SO_Bensin_Metall_1E310062E7F95563"
+     AssignedMaterial "{1E310062E7F95563}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABD4C}" {
+     SourceMaterial "SO_Bensin_Mork_58D0FFD1996CB55D"
+     AssignedMaterial "{58D0FFD1996CB55D}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Mork.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABD5C}" {
+     SourceMaterial "SO_Bensin_Varor_E3DA0F5B14AF7DA9"
+     AssignedMaterial "{E3DA0F5B14AF7DA9}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Varor.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABD50}" {
+     SourceMaterial "SO_Bensin_VarorLjus_B950BEE54E16E568"
+     AssignedMaterial "{B950BEE54E16E568}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_VarorLjus.emat"
+    }
+    MaterialAssignClass "{6B38AB3123EABD6D}" {
+     SourceMaterial "SO_Bensin_VitInne_4790526D945FE771"
+     AssignedMaterial "{4790526D945FE771}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_VitInne.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Tobak {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Tobak {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

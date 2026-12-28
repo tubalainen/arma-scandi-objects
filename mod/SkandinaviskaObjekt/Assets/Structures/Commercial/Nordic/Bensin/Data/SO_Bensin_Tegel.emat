@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.4217 0.4217 0.4217 1
+ BCR_1 "{279A1C285AAD2FDC}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel_BCR.edds"
+ NMO_1 "{1F42A7BA83DA7D42}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel_NMO.edds"
+ UVTransform_1 MatUVTransform "{C6C420D0BA677117}" {
+  TilingU 0.5
+  TilingV 0.5
+ }
+ Metalness_1 0
+}
