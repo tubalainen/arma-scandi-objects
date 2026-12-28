@@ -1458,6 +1458,108 @@
     4.47
    ]
   },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01.et": {
+   "guid": "9CA0EC04C527EFE5",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -2.12,
+    -1.1,
+    -2.12
+   ],
+   "maxs": [
+    2.12,
+    2.355,
+    2.12
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Lov.et": {
+   "guid": "C31F0B8447CDB266",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -2.12,
+    -1.1,
+    -2.12
+   ],
+   "maxs": [
+    2.12,
+    2.355,
+    2.12
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen.et": {
+   "guid": "A6DE25729FBE0509",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.464,
+    -1.103,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    3.203,
+    0.716
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et": {
+   "guid": "3DF5E91467FEC16C",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.464,
+    -1.103,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    3.203,
+    0.716
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et": {
+   "guid": "BB917331F63B0719",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.464,
+    -1.539,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    2.403,
+    0.716
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et": {
+   "guid": "FCB28FA1A88A5B28",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.464,
+    -1.539,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    2.403,
+    0.716
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
   "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et": {
    "guid": "A24C427DE1FF027F",
    "class": "SCR_DestructibleBuildingEntity",

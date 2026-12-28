@@ -1,0 +1,43 @@
+StaticModelEntity : "{9CA0EC04C527EFE5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{2B7BC568B0B66AEA}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fontän, gjutjärn (fountain, cast iron)"
+    m_Image "{412328084083A3CD}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fontan_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F4A45DFCC473E5C7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{07D320C9B56FF6BC}" {
+     m_iParentID -1
+     m_Mesh "{9DF5C40E24EFFE33}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F67CBBDB77F4EB37}" {
+     m_iParentID 0
+     m_Mesh "{646236F36677ABD7}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Vatten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

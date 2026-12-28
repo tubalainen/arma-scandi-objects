@@ -41,6 +41,7 @@ Repot fylls på löpande.
 | Maskinhall och fabrik | `SO_Maskinhall_*`, `SO_Fabrik` | vanilla-hallar, nya färger, skyltar och egna påbyggnader |
 | Sjöbod, båthus och eka | `Sjobod/` | egna modeller |
 | Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
+| Fontän och statyn Lommannen | `Structures/Cultural/Nordic/Miljo/` | egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
 | Flik i Game Master, "Swedish Objects", med 225 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
@@ -87,6 +88,7 @@ MIT gäller **inte**:
   - `Houses/Nordic/Smahus/Furniture/SO_Garage_*_furniture.et`
   - `Cultural/Nordic/SO_Kyrka_Landsort.et` och `Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et`
   - `Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et`
+- **Fontänens ljudprojekt** (`Sounds/Nordic/SO_Fontan.acp` och mallen `tools/miljo/fontan_mall.acp`), som är spelets eget vattenfall med ändrade värden.
 - **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och
   affischen är inte våra att licensiera.
 - **Verkliga varumärken och vapen**: Systembolagets och svenska polisens märken, samt Alkos och de norska, danska och finska polisernas

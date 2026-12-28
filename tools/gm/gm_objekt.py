@@ -143,6 +143,10 @@ DELAR = {
   "SO_Polis_Klappskap": "Polis, klädskåp (lockers)", "SO_Polis_Vantbank": "Polis, väntbänk (waiting bench)", "SO_Polis_Kon": "Polis, trafikkon (traffic cone)",
   "SO_Polis_Forhorsbord": "Polis, förhörsbord (interview table)",
   "SO_Polis_Vaggskylt_SE": "Polis Sverige, väggskylt (wall sign)", "SO_Polis_Flaggskylt_SE": "Polis Sverige, flaggskylt (projecting sign)"}),
+ "Structures/Cultural/Nordic/Miljo": (107, "sak", {
+  "SO_Fontan_01": "Fontän, gjutjärn (fountain, cast iron)", "SO_Fontan_01_Lov": "Fontän, avstängd med höstlöv (fountain, off, autumn leaves)",
+  "SO_Lommannen": "Lommannen, staty (statue, the Loon Man)", "SO_Lommannen_Sno": "Lommannen, staty med snö (statue, the Loon Man, snow)",
+  "SO_Lommannen_Lag": "Lommannen, låg sten (statue, the Loon Man, low rock)", "SO_Lommannen_Lag_Sno": "Lommannen, låg sten med snö (statue, the Loon Man, low rock, snow)"}),
  "Props/Decorations/Kyrka": (103, "vagg", {
   "SO_Kyrkkonst_Altartavla": "Altartavla (altarpiece)", "SO_Kyrkkonst_Psalmtavla": "Psalmtavla (hymn board)",
   "SO_Kyrkkonst_Bonad_Barnen": "Kyrkbonad, barnen (church tapestry)", "SO_Kyrkkonst_Bonad_Frid": "Kyrkbonad, frid (church tapestry)",
@@ -155,7 +159,7 @@ DELAR = {
    "Algkaffe": "Älgkaffe", "Bavertand": "Bävertand", "Bergvall": "Bergvall", "Krasch": "Krasch", "Lingona": "Lingona", "Myggfritt": "Myggfritt",
    "Plaskens": "Plaskens", "Polarglass": "Polarglass", "Skogsnet": "Skogsnet", "Tallfon": "Tallfon", "TimmerTage": "Timmer-Tage", "Tuffsing": "Tuffsing"}.items()}),
 }
-INTE = {"SO_Dass_Dorr"}                                                 # lös dörr, hör till dasset
+INTE = {"SO_Dass_Dorr", "SO_Fontan_01_Torr"}                                                 # lös dörr, hör till dasset
 SMA = re.compile(r"SO_(Brevlada|Postlada|Mjolkpall|Bensinpump|Telefonkiosk|Stoppbock|Eka)_")   # fotas tätt i en gemensam värld
 TEMA = {"Building_House": 105, "Building_Farmhouse": 105, "Building_Apartments": 105, "Building_Garage": 105,
         "Building_Shed": 105, "Building_Barn": 100, "Building_Industrial": 106, "Building_Church": 103,

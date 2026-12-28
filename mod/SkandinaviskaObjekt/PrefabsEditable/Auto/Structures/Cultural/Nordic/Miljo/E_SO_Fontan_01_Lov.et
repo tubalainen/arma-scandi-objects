@@ -1,0 +1,43 @@
+StaticModelEntity : "{C31F0B8447CDB266}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Lov.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{9719F962BFBE0C9C}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fontän, avstängd med höstlöv (fountain, off, autumn leaves)"
+    m_Image "{78980201270F6172}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fontan_01_Lov.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A7D33003CBE6D7C8}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{578D0F5FB3000D85}" {
+     m_iParentID -1
+     m_Mesh "{9DF5C40E24EFFE33}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2C83EC936CB031B9}" {
+     m_iParentID 0
+     m_Mesh "{EF6F33E606AD0A1C}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Lov.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

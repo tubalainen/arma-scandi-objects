@@ -683,3 +683,18 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Nummer i mätningen är inte samma mellan körningar för saker med samma prefab. Jämför läget.
 - Efter ombyggd inredning: `python tools\vaggsaker\papper.py <hus>` (utan Workbench), sedan `vagg.py mat <omgång> <hus:alla> --farsk` (könamn nordic-tavlor) och `bedom.py <omgång>`.
 - Kvar som i vanilla: två speglar i skolan och tre anslag i fabriken hamnar bakom en öppen dörr, en väggkarta i fabriken står bakom skåp.
+
+## Fontän och Lommannen, prov av miljöobjekten (2026-12-28, issue #12)
+
+- Byggs av `tools\miljo\` (könamn nordic-miljo): `fontan.py` (fontän, vatten, löv), `lommannen.py` med `lom_pose.py` och `lom_huvud.py` (skulpturen), `lom_spel.py nat|baka_brons|baka_berg|export` (spelmodell och bakade kartor),
+  `lom_tex.py`, `gen_miljo.py in` (alla modfiler i `.tmp\miljo\in`), `run_miljo.py torr` och `slot import,spel,nat` (prov i eget litet addon), `in_i_mod.py slot` (in i `mod\` och Game Master-listan).
+- **Ojämn mark:** prefaberna ligger under `Prefabs\Structures` och står därför alltid lodrätt i Game Master (0,02 grader på 0 till 22 graders lutning). Saker under `Prefabs\Props\Nordic` lutar med marken: flaggstången lutade 15,5 grader.
+  Grunden går 1,1 m under marken för fontänen och Lommannen på sten, och 1,5 m för Lommannen på låg sten. Lovad gräns: 15 graders lutning.
+- **Gräs:** `ClutterOccluder 1` och `ClutterOccluderClipPlane 1` på modellen, annars växer gräset upp genom bassängen.
+- **Fälla: vända ytor.** `yta()` i `fontan.py` hade fel tecken, så gjutjärnet syntes bara inifrån. Blender visar det inte. Kör `baksidor.py` på varje ny modell: täta delar ska ge 0.
+- **Fälla i Blender:** en hämtad attributpekare dör när nästa attribut läggs till. Skriv värdena direkt efter `attributes.new`.
+- Vatten: egen modell för ytan och strålarna, och partiklarna `SO_Fontan.ptc` (cirka 155 levande, loopar, syns på nära håll). Partikeln är ett eget barn, `ParticleEffectEntity`, med `UseFrameEvent 1`.
+- Ljud: eget barn av `SoundSource_Base` med `Filenames` till `Sounds\Nordic\SO_Fontan.acp`. Det startar av sig självt. Mätt med `niva.ps1` (Workbenchs egen ljudnivå): 0,085 intill fontänen, 0,008 vid den avstängda, tyst efter rivning.
+  `StaticSoundComponent` syns inte med `FindComponent` i spelet, mät nivån i stället.
+- Lommannen är ett eget verk. Inga bilder av andras statyer har använts, och namnet på en annan konstnärs staty får inte användas i modden.
+- Snön är grå i kartan (0,28), annars blir den kritvit i solen.

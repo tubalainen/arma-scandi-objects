@@ -1,0 +1,35 @@
+StaticModelEntity : "{C4B286D57B025E8F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Torr.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "4FD256724BBC3DAE"
+   components {
+    MeshObject "{EF19DCBB1B049715}" {
+     Object "{646236F36677ABD7}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Vatten.xob"
+    }
+    Hierarchy "{947C0D573E04A7B8}" {
+    }
+   }
+   coords 0 0 0
+  }
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "2F92E31C79B81D55"
+   coords 0 0 0
+   UseFrameEvent 1
+   EffectPath "{9E37AE06C8EA0987}Particles/Nordic/SO_Fontan.ptc"
+  }
+  GenericEntity : "{11B3A6066129ABD6}Prefabs/Sounds/Sources/SoundSource_Base.et" {
+   ID "163C42ABB6F35D9B"
+   components {
+    StaticSoundComponent "{56B7086A4B90F246}" {
+     Filenames {
+      "{317E6606E0235545}Sounds/Nordic/SO_Fontan.acp"
+     }
+    }
+    Hierarchy "{66F27FF16E5836EA}" {
+    }
+   }
+   coords 0 .8 0
+  }
+ }
+}

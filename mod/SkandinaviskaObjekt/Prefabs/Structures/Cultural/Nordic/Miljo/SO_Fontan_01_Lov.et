@@ -1,0 +1,16 @@
+StaticModelEntity : "{C4B286D57B025E8F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Torr.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "D592A4CD97EE071E"
+   components {
+    MeshObject "{C4DED151FD70A7EE}" {
+     Object "{EF6F33E606AD0A1C}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Lov.xob"
+    }
+    Hierarchy "{BD02565CBF8ECF94}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

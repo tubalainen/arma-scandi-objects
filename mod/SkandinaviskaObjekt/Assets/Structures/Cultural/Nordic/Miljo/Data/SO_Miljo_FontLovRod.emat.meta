@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EAD6651FF92DBD80}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovRod.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

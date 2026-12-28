@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{EF6F33E606AD0A1C}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Lov.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{4B7A0A3718E1F32F}" {
+     SourceMaterial "SO_Miljo_FontLovBrun_492FEBC73329F4D5"
+     AssignedMaterial "{492FEBC73329F4D5}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovBrun.emat"
+    }
+    MaterialAssignClass "{632B1D07D3E844A7}" {
+     SourceMaterial "SO_Miljo_FontLovGul_CFAB7467F0F1C01F"
+     AssignedMaterial "{CFAB7467F0F1C01F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovGul.emat"
+    }
+    MaterialAssignClass "{BCBC8ED9AE81404D}" {
+     SourceMaterial "SO_Miljo_FontLovRod_EAD6651FF92DBD80"
+     AssignedMaterial "{EAD6651FF92DBD80}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovRod.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fontan_Lov {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

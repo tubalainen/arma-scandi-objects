@@ -6,7 +6,7 @@ Mod: **Swedish Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 
 | Läge | Antal |
 |---|---|
-| Provad i spelet | 2 |
+| Provad i spelet | 8 |
 | Provkörd av skript i spelet | 60 |
 | Delvis provad i spelet | 0 |
 | Provad i spelet, fel att rätta | 0 |
@@ -89,6 +89,12 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Flaggstång, utan flagga | `SO_Flaggstang_Tom` | 0.6 × 0.6, 10.2 | 0.5 | 0.0 | +Z | objekt | `man_made=flagpole`<br>`på villatomter` | Provkörd av skript i spelet |
 | Återvinningsstation | `SO_Atervinningsstation_01` | 13.3 × 2.9, 2.1 | 0.6 | 0.0 | +Z | objekt | `amenity=recycling + recycling_type=container` | Provkörd av skript i spelet |
 | Lekplats | `SO_Lekplats_01` | 11.9 × 8.5, 2.8 | 0.6 | 0.0 | +Z | objekt | `leisure=playground (minst cirka 12 × 9 m)` | Provkörd av skript i spelet |
+| Fontän, gjutjärn | `SO_Fontan_01` | 4.2 × 4.2, 2.4 | 1.1 | 0.0 | ? | objekt | `amenity=fountain` | Provad i spelet |
+| Fontän, avstängd med höstlöv | `SO_Fontan_01_Lov` | 4.2 × 4.2, 2.4 | 1.1 | 0.0 | ? | objekt | `amenity=fountain (höst och vinter)` | Provad i spelet |
+| Lommannen, staty på sten | `SO_Lommannen` | 3.1 × 1.7, 3.2 | 1.1 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
+| Lommannen, staty på sten, snö | `SO_Lommannen_Sno` | 3.1 × 1.7, 3.2 | 1.1 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
+| Lommannen, staty på låg sten | `SO_Lommannen_Lag` | 3.1 × 1.7, 2.4 | 1.54 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
+| Lommannen, staty på låg sten, snö | `SO_Lommannen_Lag_Sno` | 3.1 × 1.7, 2.4 | 1.54 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
 | Brevlåda, svart | `SO_Brevlada_01_Svart` | 0.5 × 0.4, 1.3 | 0.6 | 0.0 | +Z | objekt | `vid infarten till villor` | Provkörd av skript i spelet |
 | Brevlåda, grön | `SO_Brevlada_01_Gron` | 0.5 × 0.4, 1.3 | 0.6 | 0.0 | +Z | objekt | `vid infarten till villor` | Provkörd av skript i spelet |
 | Brevlåda, vit | `SO_Brevlada_01_Vit` | 0.5 × 0.4, 1.3 | 0.6 | 0.0 | +Z | objekt | `vid infarten till villor` | Provkörd av skript i spelet |
@@ -165,6 +171,12 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | SO_Flaggstang_Tom | `{5F38D262C2249DF6}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Tom.et` | GenericEntity | absolut höjd |
 | SO_Atervinningsstation_01 | `{F253346C691A9742}Prefabs/Props/Nordic/Utemiljo/SO_Atervinningsstation_01.et` | GenericEntity | absolut höjd |
 | SO_Lekplats_01 | `{D373F930AC62B828}Prefabs/Props/Nordic/Utemiljo/SO_Lekplats_01.et` | GenericEntity | absolut höjd |
+| SO_Fontan_01 | `{9CA0EC04C527EFE5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01.et` | StaticModelEntity | höjd över marken |
+| SO_Fontan_01_Lov | `{C31F0B8447CDB266}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Lov.et` | StaticModelEntity | höjd över marken |
+| SO_Lommannen | `{A6DE25729FBE0509}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen.et` | StaticModelEntity | höjd över marken |
+| SO_Lommannen_Sno | `{3DF5E91467FEC16C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et` | StaticModelEntity | höjd över marken |
+| SO_Lommannen_Lag | `{BB917331F63B0719}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et` | StaticModelEntity | höjd över marken |
+| SO_Lommannen_Lag_Sno | `{FCB28FA1A88A5B28}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et` | StaticModelEntity | höjd över marken |
 | SO_Dass_01 | `{A24C427DE1FF027F}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Brevlada_01_Svart | `{860A2E2DCCD9CEC2}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et` | GenericEntity | absolut höjd |
 | SO_Brevlada_01_Gron | `{F7D42B755946EC88}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Gron.et` | GenericEntity | absolut höjd |
@@ -182,77 +194,83 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 
 ## Vad som är testat
 
-- **Trähus, falurött** (`SO_House_Wooden_E_1I01_Falu`): Skriptat speltest 2026-12-22 16:57: 3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.
-- **Bondgård, falurött** (`SO_FarmHouse_E_1L01_Falu`): Skriptat speltest 2026-12-22 16:57: 7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.
-- **Villa, 1960-tal, rött tegel** (`SO_Villa60_TegelRod`): Skriptat speltest 2026-12-22 18:49: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
-- **Villa, 1960-tal, brun panel** (`SO_Villa60_PanelBrun`): Skriptat speltest 2026-12-22 18:49: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
-- **Villa, 1960-tal, gul panel** (`SO_Villa60_PanelGul`): Skriptat speltest 2026-12-22 18:49: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
-- **Lamellhus, 3 våningar** (`SO_Lamellhus_3van`): Skriptat speltest 2026-12-22 10:17: 20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Provspelat av ägaren i Game Master i flera omgångar 2026-12-21. Raset är inte provat.
-- **Radhuslänga, 4 bostäder** (`SO_Radhus_4`): Skriptat speltest 2026-12-22 16:57: Redan godkänt (2026-12-22 09:15 GM-läge: 28 dörrar, 72 gångvägar, rivning (bara ruinen kvar)). Dessförinnan: Rivet i spelläge av byggtråden 2026-12-22, bara raset blev kvar. Inte provspelat av ägaren.
-- **Garage, vit puts** (`SO_Garage_Vit`): Skriptat speltest 2026-12-22 10:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.
-- **Garage, gul puts** (`SO_Garage_Gul`): Färgvarianten SO_Garage_Vit provades: Skriptat speltest 2026-12-22 10:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.
-- **Carport** (`SO_Carport_01`): Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.
-- **Friggebod, faluröd** (`SO_Friggebod_Falu`): Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-- **Förråd, falurött** (`SO_Forrad_Falu`): Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-- **Litet förråd, falurött** (`SO_Forrad_Liten_Falu`): Skriptat speltest 2026-12-22 16:57: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-- **Vedbod, faluröd** (`SO_Vedbod_Falu`): Skriptat speltest 2026-12-27 10:49: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.
-- **Sjöbod, faluröd** (`SO_Sjobod_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Sjöbod, gul** (`SO_Sjobod_01_Gul`): Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Sjöbod, grå** (`SO_Sjobod_01_Gra`): Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Sjöbod, vit** (`SO_Sjobod_01_Vit`): Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Båthus, falurött** (`SO_Bathus_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Båthus, grått** (`SO_Bathus_01_Gra`): Färgvarianten SO_Bathus_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Ladugård med brutet tak** (`SO_Ladugard_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Maskinhall, faluröd** (`SO_Maskinhall_Falu`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Maskinhall, ljusgrå** (`SO_Maskinhall_Ljusgra`): Färgvarianten SO_Maskinhall_Falu provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Fabrik** (`SO_Fabrik`): Skriptat speltest 2026-12-22 10:17: 23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat.
-- **Kyrka (Landsort)** (`SO_Kyrka_Landsort`): Skriptat speltest 2026-12-22 10:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.
-- **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-26 12:04: 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
+- **Trähus, falurött** (`SO_House_Wooden_E_1I01_Falu`): Skriptat speltest 2026-12-28 14:17: 3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.
+- **Bondgård, falurött** (`SO_FarmHouse_E_1L01_Falu`): Skriptat speltest 2026-12-28 14:17: 7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.
+- **Villa, 1960-tal, rött tegel** (`SO_Villa60_TegelRod`): Skriptat speltest 2026-12-28 14:17: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
+- **Villa, 1960-tal, brun panel** (`SO_Villa60_PanelBrun`): Skriptat speltest 2026-12-28 14:17: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
+- **Villa, 1960-tal, gul panel** (`SO_Villa60_PanelGul`): Skriptat speltest 2026-12-28 14:17: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.
+- **Lamellhus, 3 våningar** (`SO_Lamellhus_3van`): Skriptat speltest 2026-12-28 14:17: 20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Provspelat av ägaren i Game Master i flera omgångar 2026-12-21. Raset är inte provat.
+- **Radhuslänga, 4 bostäder** (`SO_Radhus_4`): Skriptat speltest 2026-12-28 14:17: 28 av 28 dörrar går upp. 72 av 72 gångvägar fria. efter rivning: 1 ruindelar, 0 annat. Dessförinnan: Rivet i spelläge av byggtråden 2026-12-22, bara raset blev kvar. Inte provspelat av ägaren.
+- **Garage, vit puts** (`SO_Garage_Vit`): Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.
+- **Garage, gul puts** (`SO_Garage_Gul`): Färgvarianten SO_Garage_Vit provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.
+- **Carport** (`SO_Carport_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.
+- **Friggebod, faluröd** (`SO_Friggebod_Falu`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Förråd, falurött** (`SO_Forrad_Falu`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Litet förråd, falurött** (`SO_Forrad_Liten_Falu`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Vedbod, faluröd** (`SO_Vedbod_Falu`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.
+- **Sjöbod, faluröd** (`SO_Sjobod_01`): Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Sjöbod, gul** (`SO_Sjobod_01_Gul`): Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Sjöbod, grå** (`SO_Sjobod_01_Gra`): Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Sjöbod, vit** (`SO_Sjobod_01_Vit`): Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Båthus, falurött** (`SO_Bathus_01`): Skriptat speltest 2026-12-28 14:17: 3 av 3 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Båthus, grått** (`SO_Bathus_01_Gra`): Färgvarianten SO_Bathus_01 provades: Skriptat speltest 2026-12-28 14:17: 3 av 3 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Ladugård med brutet tak** (`SO_Ladugard_01`): Skriptat speltest 2026-12-28 14:17: 9 av 9 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.
+- **Maskinhall, faluröd** (`SO_Maskinhall_Falu`): Skriptat speltest 2026-12-28 14:17: 4 av 4 dörrar går upp. 4 av 4 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.
+- **Maskinhall, ljusgrå** (`SO_Maskinhall_Ljusgra`): Färgvarianten SO_Maskinhall_Falu provades: Skriptat speltest 2026-12-28 14:17: 4 av 4 dörrar går upp. 4 av 4 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.
+- **Fabrik** (`SO_Fabrik`): Skriptat speltest 2026-12-28 14:17: 21 av 21 dörrar går upp. 3 av 3 gångvägar fria. efter rivning: 27 ruindelar, 0 annat.
+- **Kyrka (Landsort)** (`SO_Kyrka_Landsort`): Skriptat speltest 2026-12-28 14:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.
+- **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-28 14:17: 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
 - **Skola, tegel, utan klotter** (`SO_Skola_Tegel_UtanKlotter`): Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23.
-- **Livsmedelsbutik CIPCA** (`SO_Lanthandel_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Systembolaget, butik (Sverige)** (`SO_Systembolaget_01`): Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-- **Polishus, Sverige** (`SO_Polishus_SE`): Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Livsmedelsbutik CIPCA** (`SO_Lanthandel_01`): Skriptat speltest 2026-12-28 14:17: 6 av 6 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Systembolaget, butik (Sverige)** (`SO_Systembolaget_01`): Skriptat speltest 2026-12-28 14:17: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Polishus, Sverige** (`SO_Polishus_SE`): Skriptat speltest 2026-12-28 14:17: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Polisstation med arrest, Sverige** (`SO_Polishus_SE_Villa`): Spelets polisstation (Villa_E_2I01_Police) med svenska material, skyltar och möbler. Speltestad 2026-12-26: 8 dörrar, 7 gångvägar, rivning och cellåset.
-- **Bensinstation MACKAPÄR, butik** (`SO_Bensinstation_Butik`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Bensinstation, skärmtak** (`SO_Bensinstation_Skarmtak`): Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
-- **Bensinstation, prisskylt** (`SO_Bensinstation_Prisskylt`): Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.
+- **Bensinstation MACKAPÄR, butik** (`SO_Bensinstation_Butik`): Skriptat speltest 2026-12-28 14:17: 7 av 7 dörrar går upp. 18 av 18 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Bensinstation, skärmtak** (`SO_Bensinstation_Skarmtak`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Bensinstation, prisskylt** (`SO_Bensinstation_Prisskylt`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.
 - **Bensinpump** (`SO_Bensinpump_01`): Finns i modden. Inte provad i spelet än.
 - **Bensinstation MACKAPÄR, hela macken** (`SO_Bensinstation_Mackapar`): Finns i modden. Inte provad i spelet än.
-- **Järnvägsstation, ljus** (`SO_Station_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Järnvägsstation, röd** (`SO_Station_01_Rod`): Färgvarianten SO_Station_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
+- **Järnvägsstation, ljus** (`SO_Station_01`): Skriptat speltest 2026-12-28 14:17: 16 av 16 dörrar går upp. 26 av 26 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Järnvägsstation, röd** (`SO_Station_01_Rod`): Färgvarianten SO_Station_01 provades: Skriptat speltest 2026-12-28 14:17: 16 av 16 dörrar går upp. 26 av 26 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Perrong, 20 m** (`SO_Perrong_20m`): Finns i modden. Inte provad i spelet än.
 - **Perrongramp** (`SO_Perrong_Ramp`): Finns i modden. Inte provad i spelet än.
 - **Järnvägsspår, 20 m** (`SO_Spar_20m`): Finns i modden. Inte provad i spelet än.
 - **Stoppbock** (`SO_Stoppbock`): Finns i modden. Inte provad i spelet än.
-- **Vattentorn, svampformat** (`SO_Vattentorn_Svamp`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Vattentorn, tegel** (`SO_Vattentorn_Tegel`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Korvkiosk** (`SO_Korvkiosk_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Telefonkiosk** (`SO_Telefonkiosk_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Anslagstavla, tom** (`SO_Anslagstavla_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Anslagstavla, landsbygd** (`SO_Anslagstavla_Landsbygd_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Anslagstavla, tätort** (`SO_Anslagstavla_Tatort_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Anslagstavla, tätort, sliten** (`SO_Anslagstavla_Tatort_01_Sliten`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Busskur, glas** (`SO_Busskur_Glas_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.
-- **Busskur, trä** (`SO_Busskur_Tra_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.
-- **Hållplats** (`SO_Hallplats_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Flaggstång, med flagga** (`SO_Flaggstang_Flagga`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Flaggstång, med vimpel** (`SO_Flaggstang_Vimpel`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp.
-- **Flaggstång, utan flagga** (`SO_Flaggstang_Tom`): Färgvarianten SO_Flaggstang_Vimpel provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp.
-- **Återvinningsstation** (`SO_Atervinningsstation_01`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.
-- **Lekplats** (`SO_Lekplats_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Dass** (`SO_Dass_01`): Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.
-- **Brevlåda, svart** (`SO_Brevlada_01_Svart`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Brevlåda, grön** (`SO_Brevlada_01_Gron`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Brevlåda, vit** (`SO_Brevlada_01_Vit`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Brevlåda, röd** (`SO_Brevlada_01_Rod`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Vattentorn, svampformat** (`SO_Vattentorn_Svamp`): Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 126 av 126 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Vattentorn, tegel** (`SO_Vattentorn_Tegel`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 75 av 75 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Korvkiosk** (`SO_Korvkiosk_01`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 3 av 3 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Telefonkiosk** (`SO_Telefonkiosk_01`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Anslagstavla, tom** (`SO_Anslagstavla_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Anslagstavla, landsbygd** (`SO_Anslagstavla_Landsbygd_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Anslagstavla, tätort** (`SO_Anslagstavla_Tatort_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Anslagstavla, tätort, sliten** (`SO_Anslagstavla_Tatort_01_Sliten`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Busskur, glas** (`SO_Busskur_Glas_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.
+- **Busskur, trä** (`SO_Busskur_Tra_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.
+- **Hållplats** (`SO_Hallplats_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Flaggstång, med flagga** (`SO_Flaggstang_Flagga`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Flaggstång, med vimpel** (`SO_Flaggstang_Vimpel`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp.
+- **Flaggstång, utan flagga** (`SO_Flaggstang_Tom`): Färgvarianten SO_Flaggstang_Vimpel provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp.
+- **Återvinningsstation** (`SO_Atervinningsstation_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.
+- **Lekplats** (`SO_Lekplats_01`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 5 av 5 gångvägar fria.
+- **Fontän, gjutjärn** (`SO_Fontan_01`): Provad i Workbench och med server och klient 2026-12-28.
+- **Fontän, avstängd med höstlöv** (`SO_Fontan_01_Lov`): Provad i Workbench och med server och klient 2026-12-28.
+- **Lommannen, staty på sten** (`SO_Lommannen`): Provad i Workbench och med server och klient 2026-12-28.
+- **Lommannen, staty på sten, snö** (`SO_Lommannen_Sno`): Provad i Workbench och med server och klient 2026-12-28.
+- **Lommannen, staty på låg sten** (`SO_Lommannen_Lag`): Provad i Workbench och med server och klient 2026-12-28.
+- **Lommannen, staty på låg sten, snö** (`SO_Lommannen_Lag_Sno`): Provad i Workbench och med server och klient 2026-12-28.
+- **Dass** (`SO_Dass_01`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
+- **Brevlåda, svart** (`SO_Brevlada_01_Svart`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Brevlåda, grön** (`SO_Brevlada_01_Gron`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Brevlåda, vit** (`SO_Brevlada_01_Vit`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Brevlåda, röd** (`SO_Brevlada_01_Rod`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
 - **Brevlådor, rad med 3** (`SO_Brevlada_Rad3`): Finns i modden. Inte provad i spelet än.
-- **Brevlådor, rad med 6** (`SO_Brevlada_Rad6`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Postlåda, gul** (`SO_Postlada_Gul`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Brevlådor, rad med 6** (`SO_Brevlada_Rad6`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Postlåda, gul** (`SO_Postlada_Gul`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
 - **Postlåda, blå** (`SO_Postlada_Bla`): Finns i modden. Inte provad i spelet än.
-- **Mjölkpall** (`SO_Mjolkpall_01`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Mjölkpall med kannor** (`SO_Mjolkpall_01_Kannor`): Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Mjölkpall, röd** (`SO_Mjolkpall_01_Rod`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
-- **Mjölkpall, röd med kannor** (`SO_Mjolkpall_01_Rod_Kannor`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Mjölkpall** (`SO_Mjolkpall_01`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Mjölkpall med kannor** (`SO_Mjolkpall_01_Kannor`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Mjölkpall, röd** (`SO_Mjolkpall_01_Rod`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
+- **Mjölkpall, röd med kannor** (`SO_Mjolkpall_01_Rod_Kannor`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
 - **Eka** (`SO_Eka_01`): Finns i modden. Inte provad i spelet än.
 
 ## Uppgifter som saknas
@@ -273,6 +291,7 @@ Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 - byggdel eller fast inredning (till exempel kakelugn), ingår i huset: 4 st
 - byggdel, ingår i huset: 15 st
 - enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig: 14 st
+- fontänens bas utan vatten, de andra fontänerna ärver den: 1 st
 - färgdebug, inte för spel: 8 st
 - inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 65 st
 - möbel (moraklocka), ställs inne i husen: 3 st

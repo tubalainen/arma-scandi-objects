@@ -1,0 +1,33 @@
+StaticModelEntity : "{3DF5E91467FEC16C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{EA48B7E19BA500B5}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Lommannen, staty med snö (statue, the Loon Man, snow)"
+    m_Image "{093B2EE4FEC4BC30}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Lommannen_Sno.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{9690BEA6374D8222}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{986661465432AD78}" {
+     m_iParentID -1
+     m_Mesh "{C04DDAF2554293B5}Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

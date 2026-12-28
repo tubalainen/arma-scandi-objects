@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{646236F36677ABD7}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Vatten.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{95543194317DECBB}" {
+     SourceMaterial "SO_Miljo_FontStrale_602E2CEDD07F6A4F"
+     AssignedMaterial "{602E2CEDD07F6A4F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontStrale.emat"
+    }
+    MaterialAssignClass "{90DA10D11BC9D685}" {
+     SourceMaterial "SO_Miljo_FontVatten_875C7360CC5F37A4"
+     AssignedMaterial "{875C7360CC5F37A4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontVatten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fontan_Vatten {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

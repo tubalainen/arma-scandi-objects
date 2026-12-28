@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{C04DDAF2554293B5}Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{74138C093CF6155C}" {
+     SourceMaterial "SO_Miljo_LomBerg_6C0AA90873CAA828"
+     AssignedMaterial "{6C0AA90873CAA828}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LomBerg.emat"
+    }
+    MaterialAssignClass "{0EF3A4CF875F2E43}" {
+     SourceMaterial "SO_Miljo_LomBrons_714691D445CF15D2"
+     AssignedMaterial "{714691D445CF15D2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LomBrons.emat"
+    }
+    MaterialAssignClass "{05E18A084F3C4302}" {
+     SourceMaterial "SO_Miljo_LomSkylt_FDF170B6EFBB433F"
+     AssignedMaterial "{FDF170B6EFBB433F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LomSkylt.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Lommannen {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Lommannen {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Lommannen_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

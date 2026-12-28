@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.074 0.1028 0.0802 1
+ BCR_1 "{9FD070C8FDF71A6D}Assets/_SharedData/Metal/ST_Metal_Hammer_01_BCR.edds"
+ NMO_1 "{A708CB5A248048F3}Assets/_SharedData/Metal/ST_Metal_Hammer_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{1C10FCC407173DEE}" {
+  TilingU 3
+  TilingV 3
+ }
+ Metalness_1 0.35
+}

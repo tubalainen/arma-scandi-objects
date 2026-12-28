@@ -1,0 +1,33 @@
+StaticModelEntity : "{A6DE25729FBE0509}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{04ED1DCD2B108554}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Lommannen, staty (statue, the Loon Man)"
+    m_Image "{0654987AE30616B8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Lommannen.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D21595B90CF2ADC5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{2A6675121A393026}" {
+     m_iParentID -1
+     m_Mesh "{C04DDAF2554293B5}Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

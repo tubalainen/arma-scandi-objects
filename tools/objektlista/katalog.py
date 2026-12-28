@@ -111,6 +111,12 @@ KATALOG = {
         ("Flagga", "med flagga", "vid skola, kyrka och bondgård"), ("Vimpel", "med vimpel", "på villatomter"), ("Tom", "utan flagga", "på villatomter"))},
     "SO_Atervinningsstation_01": dict(OBJ, namn="Återvinningsstation", osm=["amenity=recycling + recycling_type=container"], front=0, krav="Plan mark under hela ytan.", anm="Cirka 14 × 3 m. Framsidan mot vägen eller parkeringen."),
     "SO_Lekplats_01": dict(OBJ, namn="Lekplats", osm=["leisure=playground (minst cirka 12 × 9 m)"], front=0, krav="Plan mark under hela ytan.", anm="Cirka 12 × 9 m. Mindre lekplatser kan få enstaka redskap (SO_Lek_*)."),
+    **{n: dict(OBJ, namn=f, osm=o, front=None, ingen_front=True, krav="Högst 15 graders lutning.", status="speltestad", bevis="Provad i Workbench och med server och klient 2026-12-28.",
+        anm="4,3 m bred. Står alltid lodrätt. Grunden går 1,1 m under marken.") for n, f, o in (
+        ("SO_Fontan_01", "Fontän, gjutjärn", ["amenity=fountain"]), ("SO_Fontan_01_Lov", "Fontän, avstängd med höstlöv", ["amenity=fountain (höst och vinter)"]))},
+    **{"SO_Lommannen" + n: dict(OBJ, namn="Lommannen, " + f, osm=["tourism=artwork + artwork_type=statue"], front=0, krav="Högst 15 graders lutning.", status="speltestad",
+        bevis="Provad i Workbench och med server och klient 2026-12-28.", anm="Egen påhittad staty. Bara en per karta.") for n, f in (
+        ("", "staty på sten"), ("_Sno", "staty på sten, snö"), ("_Lag", "staty på låg sten"), ("_Lag_Sno", "staty på låg sten, snö"))},
     "SO_Dass_01": dict(namn="Dass", kat="Building_Shed", osm=["building=toilets (på landet)", "amenity=toilets (på landet)", "vid fritidshus och sjöbodar"], lm=[], front=0, golv=None, trappa=None, **NY),
     **{f"SO_Brevlada_01_{f}": dict(OBJ, namn=f"Brevlåda, {t}", osm=["vid infarten till villor"], front=0, grupp="brevlada")
        for f, t in (("Svart", "svart"), ("Gron", "grön"), ("Vit", "vit"), ("Rod", "röd"))},
@@ -125,6 +131,7 @@ KATALOG = {
 
 # Delar som andra prefabs bär med sig. Kartan ska aldrig placera dem själva. (mönster mot sökvägen, etikett)
 DELAR = [
+    ("Miljo/SO_Fontan_01_Torr", "fontänens bas utan vatten, de andra fontänerna ärver den"),
     ("/Debug/|_Debug\\.et$", "färgdebug, inte för spel"),
     ("/Dst/", "ras, byts in av huset när det förstörs"),
     ("/Furniture/", "möblering, ingår i huset"),

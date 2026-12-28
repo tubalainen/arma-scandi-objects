@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{492FEBC73329F4D5}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovBrun.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

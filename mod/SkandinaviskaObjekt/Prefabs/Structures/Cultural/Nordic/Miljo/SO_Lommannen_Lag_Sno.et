@@ -1,0 +1,17 @@
+StaticModelEntity : "{BB917331F63B0719}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Materials {
+    MaterialAssignClass "{8F7A496FDBA72AC8}" {
+     SourceMaterial "SO_Miljo_LomBrons_714691D445CF15D2"
+     AssignedMaterial "{450970ADD4131629}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LomBronsSno.emat"
+    }
+    MaterialAssignClass "{9F5A087383F0579B}" {
+     SourceMaterial "SO_Miljo_LomBerg_6C0AA90873CAA828"
+     AssignedMaterial "{E0180BAE8495F879}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LomBergSno.emat"
+    }
+   }
+  }
+ }
+}

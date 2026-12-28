@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{875C7360CC5F37A4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontVatten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{9DF5C40E24EFFE33}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{137E61B1863D7B07}" {
+     SourceMaterial "SO_Miljo_FontJarnKant_825B4AFBFB5D2CA0"
+     AssignedMaterial "{825B4AFBFB5D2CA0}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarnKant.emat"
+    }
+    MaterialAssignClass "{898C1DB12AA748BF}" {
+     SourceMaterial "SO_Miljo_FontJarn_B5A2AAEFC683B019"
+     AssignedMaterial "{B5A2AAEFC683B019}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarn.emat"
+    }
+    MaterialAssignClass "{DE5BB8709E936FBF}" {
+     SourceMaterial "SO_Miljo_FontStenVat_381DB9AB2503C546"
+     AssignedMaterial "{381DB9AB2503C546}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontStenVat.emat"
+    }
+    MaterialAssignClass "{49D635BC7E9BFE06}" {
+     SourceMaterial "SO_Miljo_FontSten_91512857D64A1A0A"
+     AssignedMaterial "{91512857D64A1A0A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fontan {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fontan {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fontan_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

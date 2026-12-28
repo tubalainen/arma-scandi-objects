@@ -64,7 +64,7 @@
    "trappa_ute": true,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 3 av 3 dörrar går upp. efter rivning: 7 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.",
    "saknas": []
   },
   {
@@ -120,7 +120,7 @@
    "trappa_ute": true,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 7 av 7 dörrar går upp. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Stod med när ägaren spelade i Game Master 2026-12-21, inga fel rapporterade. Raset är inte sett.",
    "saknas": []
   },
   {
@@ -177,7 +177,7 @@
    "trappa_ute": true,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 18:49: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.",
    "anm": "Entréer med trappa och garageportar finns på båda långsidorna, så 0 grader fungerar också.",
    "saknas": []
   },
@@ -235,7 +235,7 @@
    "trappa_ute": true,
    "variantgrupp": "villa60_panel",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 18:49: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.",
    "anm": "Entréer med trappa och garageportar finns på båda långsidorna, så 0 grader fungerar också.",
    "saknas": []
   },
@@ -293,7 +293,7 @@
    "trappa_ute": true,
    "variantgrupp": "villa60_panel",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 18:49: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 11 av 11 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 13 ruindelar, 0 annat.",
    "anm": "Entréer med trappa och garageportar finns på båda långsidorna, så 0 grader fungerar också.",
    "saknas": []
   },
@@ -350,7 +350,7 @@
    "trappa_ute": true,
    "variantgrupp": null,
    "status": "speltestad",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Provspelat av ägaren i Game Master i flera omgångar 2026-12-21. Raset är inte provat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 20 av 20 dörrar går upp. 13 av 13 gångvägar fria. efter rivning: 9 ruindelar, 0 annat. Dessförinnan: Provspelat av ägaren i Game Master i flera omgångar 2026-12-21. Raset är inte provat.",
    "saknas": []
   },
   {
@@ -408,7 +408,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Redan godkänt (2026-12-22 09:15 GM-läge: 28 dörrar, 72 gångvägar, rivning (bara ruinen kvar)). Dessförinnan: Rivet i spelläge av byggtråden 2026-12-22, bara raset blev kvar. Inte provspelat av ägaren.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 28 av 28 dörrar går upp. 72 av 72 gångvägar fria. efter rivning: 1 ruindelar, 0 annat. Dessförinnan: Rivet i spelläge av byggtråden 2026-12-22, bara raset blev kvar. Inte provspelat av ägaren.",
    "rad": {
     "bostader": 4,
     "delning_m": 6.6
@@ -469,7 +469,7 @@
    "trappa_ute": false,
    "variantgrupp": "garage",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -526,7 +526,7 @@
    "trappa_ute": false,
    "variantgrupp": "garage",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Garage_Vit provades: Skriptat speltest 2026-12-22 10:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.",
+   "bevis": "Färgvarianten SO_Garage_Vit provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 5 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -580,7 +580,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.",
    "saknas": []
   },
   {
@@ -637,7 +637,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -693,7 +693,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -749,7 +749,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -805,7 +805,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-27 10:49: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 2 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -862,7 +862,7 @@
    "trappa_ute": null,
    "variantgrupp": "sjobod",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "vatten": "vattensidan är +Z",
    "saknas": []
   },
@@ -920,7 +920,7 @@
    "trappa_ute": null,
    "variantgrupp": "sjobod",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "vatten": "vattensidan är +Z",
    "saknas": []
   },
@@ -978,7 +978,7 @@
    "trappa_ute": null,
    "variantgrupp": "sjobod",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "vatten": "vattensidan är +Z",
    "saknas": []
   },
@@ -1036,7 +1036,7 @@
    "trappa_ute": null,
    "variantgrupp": "sjobod",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Färgvarianten SO_Sjobod_01 provades: Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 8 av 8 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "vatten": "vattensidan är +Z",
    "saknas": []
   },
@@ -1091,7 +1091,7 @@
    "trappa_ute": null,
    "variantgrupp": "bathus",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 3 av 3 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "vatten": "vattensidan är +Z",
    "hojd_origo": "vattenytan",
    "anm": "Origo är vattenytan, inte marken. Får bara stå i strandkanten.",
@@ -1148,7 +1148,7 @@
    "trappa_ute": null,
    "variantgrupp": "bathus",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Bathus_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Färgvarianten SO_Bathus_01 provades: Skriptat speltest 2026-12-28 14:17: 3 av 3 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "vatten": "vattensidan är +Z",
    "hojd_origo": "vattenytan",
    "anm": "Origo är vattenytan, inte marken. Får bara stå i strandkanten.",
@@ -1209,7 +1209,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 9 av 9 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.",
    "anm": "Logen har portar på båda långsidorna.",
    "saknas": []
   },
@@ -1267,7 +1267,7 @@
    "trappa_ute": null,
    "variantgrupp": "maskinhall",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 4 av 4 dörrar går upp. 4 av 4 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1326,7 +1326,7 @@
    "trappa_ute": null,
    "variantgrupp": "maskinhall",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Maskinhall_Falu provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Färgvarianten SO_Maskinhall_Falu provades: Skriptat speltest 2026-12-28 14:17: 4 av 4 dörrar går upp. 4 av 4 gångvägar fria. efter rivning: 21 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1384,7 +1384,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 23 av 23 dörrar går upp. efter rivning: 27 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 21 av 21 dörrar går upp. 3 av 3 gångvägar fria. efter rivning: 27 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1441,7 +1441,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.",
    "torn": 0,
    "saknas": []
   },
@@ -1499,7 +1499,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-26 12:04: 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.",
    "saknas": []
   },
   {
@@ -1614,7 +1614,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 6 av 6 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1670,7 +1670,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-25 11:35: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1726,7 +1726,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-25 11:35: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1836,7 +1836,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 7 av 7 dörrar går upp. 18 av 18 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1890,7 +1890,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -1944,7 +1944,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 10:17: 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. efter rivning: 1 ruindelar, 0 annat.",
    "anm": "Skylten är bred längs x, så kortsidan ska stå mot vägen för att den ska läsas i färdriktningen.",
    "saknas": []
   },
@@ -2112,7 +2112,7 @@
    "trappa_ute": null,
    "variantgrupp": "station",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 16 av 16 dörrar går upp. 26 av 26 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "anm": "Gatan ligger mot +Z och spåret mot -Z, så huset ska vridas efter spåret.",
    "saknas": []
   },
@@ -2170,7 +2170,7 @@
    "trappa_ute": null,
    "variantgrupp": "station",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Station_01 provades: Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Färgvarianten SO_Station_01 provades: Skriptat speltest 2026-12-28 14:17: 16 av 16 dörrar går upp. 26 av 26 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "anm": "Gatan ligger mot +Z och spåret mot -Z, så huset ska vridas efter spåret.",
    "saknas": []
   },
@@ -2443,7 +2443,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 2 av 2 dörrar går upp. 126 av 126 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -2497,7 +2497,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 75 av 75 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -2553,7 +2553,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 3 av 3 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -2608,7 +2608,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 1 av 1 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -2662,7 +2662,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -2716,7 +2716,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -2770,7 +2770,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -2824,7 +2824,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -2878,7 +2878,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.",
    "krav": "Plan mark under hela ytan.",
    "anm": "Framsidan mot vägen, som generatorns busskurar i dag.",
    "saknas": []
@@ -2934,7 +2934,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria. går sönder och försvinner som spelets egna föremål.",
    "krav": "Plan mark under hela ytan.",
    "anm": "Framsidan mot vägen, som generatorns busskurar i dag.",
    "saknas": []
@@ -2990,7 +2990,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "anm": "Framsidan mot vägen.",
    "saknas": []
   },
@@ -3046,7 +3046,7 @@
    "trappa_ute": false,
    "variantgrupp": "flaggstang",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3101,7 +3101,7 @@
    "trappa_ute": false,
    "variantgrupp": "flaggstang",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp.",
    "saknas": []
   },
   {
@@ -3156,7 +3156,7 @@
    "trappa_ute": false,
    "variantgrupp": "flaggstang",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Flaggstang_Vimpel provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp.",
+   "bevis": "Färgvarianten SO_Flaggstang_Vimpel provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp.",
    "saknas": []
   },
   {
@@ -3210,7 +3210,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 1 av 1 gångvägar fria.",
    "krav": "Plan mark under hela ytan.",
    "anm": "Cirka 14 × 3 m. Framsidan mot vägen eller parkeringen.",
    "saknas": []
@@ -3266,9 +3266,285 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. 5 av 5 gångvägar fria.",
    "krav": "Plan mark under hela ytan.",
    "anm": "Cirka 12 × 9 m. Mindre lekplatser kan få enstaka redskap (SO_Lek_*).",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fontan_01",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01.et",
+   "guid": "9CA0EC04C527EFE5",
+   "resurs": "{9CA0EC04C527EFE5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.12,
+    -1.1,
+    -2.12
+   ],
+   "maxs": [
+    2.12,
+    2.355,
+    2.12
+   ],
+   "bredd_x": 4.2,
+   "djup_z": 4.2,
+   "hojd": 2.4,
+   "grund_m": 1.1,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 18,
+   "svenskt_namn": "Fontän, gjutjärn",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fountain"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench och med server och klient 2026-12-28.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "4,3 m bred. Står alltid lodrätt. Grunden går 1,1 m under marken.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fontan_01_Lov",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Lov.et",
+   "guid": "C31F0B8447CDB266",
+   "resurs": "{C31F0B8447CDB266}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Lov.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.12,
+    -1.1,
+    -2.12
+   ],
+   "maxs": [
+    2.12,
+    2.355,
+    2.12
+   ],
+   "bredd_x": 4.2,
+   "djup_z": 4.2,
+   "hojd": 2.4,
+   "grund_m": 1.1,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 18,
+   "svenskt_namn": "Fontän, avstängd med höstlöv",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fountain (höst och vinter)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench och med server och klient 2026-12-28.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "4,3 m bred. Står alltid lodrätt. Grunden går 1,1 m under marken.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Lommannen",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen.et",
+   "guid": "A6DE25729FBE0509",
+   "resurs": "{A6DE25729FBE0509}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.464,
+    -1.103,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    3.203,
+    0.716
+   ],
+   "bredd_x": 3.1,
+   "djup_z": 1.7,
+   "hojd": 3.2,
+   "grund_m": 1.1,
+   "centrum_xz": [
+    0.07,
+    -0.14
+   ],
+   "yta_m2": 5,
+   "svenskt_namn": "Lommannen, staty på sten",
+   "kategori": "objekt",
+   "osm": [
+    "tourism=artwork + artwork_type=statue"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench och med server och klient 2026-12-28.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Egen påhittad staty. Bara en per karta.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Lommannen_Sno",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et",
+   "guid": "3DF5E91467FEC16C",
+   "resurs": "{3DF5E91467FEC16C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.464,
+    -1.103,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    3.203,
+    0.716
+   ],
+   "bredd_x": 3.1,
+   "djup_z": 1.7,
+   "hojd": 3.2,
+   "grund_m": 1.1,
+   "centrum_xz": [
+    0.07,
+    -0.14
+   ],
+   "yta_m2": 5,
+   "svenskt_namn": "Lommannen, staty på sten, snö",
+   "kategori": "objekt",
+   "osm": [
+    "tourism=artwork + artwork_type=statue"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench och med server och klient 2026-12-28.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Egen påhittad staty. Bara en per karta.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Lommannen_Lag",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et",
+   "guid": "BB917331F63B0719",
+   "resurs": "{BB917331F63B0719}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.464,
+    -1.539,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    2.403,
+    0.716
+   ],
+   "bredd_x": 3.1,
+   "djup_z": 1.7,
+   "hojd": 2.4,
+   "grund_m": 1.54,
+   "centrum_xz": [
+    0.07,
+    -0.14
+   ],
+   "yta_m2": 5,
+   "svenskt_namn": "Lommannen, staty på låg sten",
+   "kategori": "objekt",
+   "osm": [
+    "tourism=artwork + artwork_type=statue"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench och med server och klient 2026-12-28.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Egen påhittad staty. Bara en per karta.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Lommannen_Lag_Sno",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et",
+   "guid": "FCB28FA1A88A5B28",
+   "resurs": "{FCB28FA1A88A5B28}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.464,
+    -1.539,
+    -0.986
+   ],
+   "maxs": [
+    1.606,
+    2.403,
+    0.716
+   ],
+   "bredd_x": 3.1,
+   "djup_z": 1.7,
+   "hojd": 2.4,
+   "grund_m": 1.54,
+   "centrum_xz": [
+    0.07,
+    -0.14
+   ],
+   "yta_m2": 5,
+   "svenskt_namn": "Lommannen, staty på låg sten, snö",
+   "kategori": "objekt",
+   "osm": [
+    "tourism=artwork + artwork_type=statue"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench och med server och klient 2026-12-28.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Egen påhittad staty. Bara en per karta.",
    "saknas": []
   },
   {
@@ -3324,7 +3600,7 @@
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: Godkänt i en tidigare samlad körning, oförändrat.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.",
    "saknas": []
   },
   {
@@ -3378,7 +3654,7 @@
    "trappa_ute": false,
    "variantgrupp": "brevlada",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3432,7 +3708,7 @@
    "trappa_ute": false,
    "variantgrupp": "brevlada",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3486,7 +3762,7 @@
    "trappa_ute": false,
    "variantgrupp": "brevlada",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3540,7 +3816,7 @@
    "trappa_ute": false,
    "variantgrupp": "brevlada",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3648,7 +3924,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3702,7 +3978,7 @@
    "trappa_ute": false,
    "variantgrupp": null,
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3810,7 +4086,7 @@
    "trappa_ute": false,
    "variantgrupp": "mjolkpall",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3864,7 +4140,7 @@
    "trappa_ute": false,
    "variantgrupp": "mjolkpall",
    "status": "skript",
-   "bevis": "Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3918,7 +4194,7 @@
    "trappa_ute": false,
    "variantgrupp": "mjolkpall",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -3972,7 +4248,7 @@
    "trappa_ute": false,
    "variantgrupp": "mjolkpall",
    "status": "skript",
-   "bevis": "Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-22 16:57: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
+   "bevis": "Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.",
    "saknas": []
   },
   {
@@ -5881,6 +6157,14 @@
    "resurs": "{967171D2790E65D3}Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et",
    "publik": true,
    "typ": "möblering, ingår i huset"
+  },
+  {
+   "namn": "SO_Fontan_01_Torr",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Torr.et",
+   "guid": "C4B286D57B025E8F",
+   "resurs": "{C4B286D57B025E8F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Torr.et",
+   "publik": true,
+   "typ": "fontänens bas utan vatten, de andra fontänerna ärver den"
   },
   {
    "namn": "SO_House_Wooden_E_1I01_Sv",

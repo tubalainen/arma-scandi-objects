@@ -1,0 +1,33 @@
+StaticModelEntity : "{FCB28FA1A88A5B28}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{2438A2D432A8F68C}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Lommannen, låg sten med snö (statue, the Loon Man, low rock, snow)"
+    m_Image "{1622D540B5A3438D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Lommannen_Lag_Sno.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{839A253F63DD3CD8}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1D2465F39CA3C288}" {
+     m_iParentID -1
+     m_Mesh "{EBA99C213B05FB60}Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

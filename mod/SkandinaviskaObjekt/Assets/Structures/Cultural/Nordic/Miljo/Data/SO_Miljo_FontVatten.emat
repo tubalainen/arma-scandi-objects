@@ -1,0 +1,17 @@
+MatPBRBasic {
+ ZWrite 0
+ Sort translucent
+ CastShadow 0
+ SurfaceProperties "{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat"
+ BlendMode AlphaBlend
+ AlphaMul 0.6
+ Color .050 .062 .050 1
+ RoughnessScale 0.04
+ MetalnessScale 0
+ NormalPower 0.09
+ NMOMap "{3D30E1118D3FA6AE}Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds"
+ GlobalMapsUVTransform MatUVTransform "{DA665BE84FEE7361}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+}

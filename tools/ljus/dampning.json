@@ -503,6 +503,38 @@
   "efter": "a599fde6943ec6bba1589d55cc195abf",
   "ursprung": "MatPBRMulti : \"{861FE01AB003D42D}Assets/Structures/Cultural/Church/ChurchSmall_E_01/Data/ChurchSmall_01_walls.emat\" {\n Color_3 0.95 0.94 0.91 1\n Color_4 0.88 0.87 0.84 1\n Color_2 0.88 0.87 0.84 1\n DetNormal_2 0.25\n DetNormal_4 0.25\n OverlayBlackPower 0.35\n MudOpacity 0.12\n DirtOpacity 0.25\n OverlayWhitePower 0.3\n}\n"
  },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarn.emat": {
+  "efter": "a5321e38c197d9d7266dbc125c564798",
+  "ursprung": "MatPBRMulti {\n Color_1 0.104 0.185 0.138 1\n BCR_1 \"{9FD070C8FDF71A6D}Assets/_SharedData/Metal/ST_Metal_Hammer_01_BCR.edds\"\n NMO_1 \"{A708CB5A248048F3}Assets/_SharedData/Metal/ST_Metal_Hammer_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{3A272BBBAD761BED}\" {\n  TilingU 3\n  TilingV 3\n }\n Roughness_1 1.15\n Metalness_1 0.25\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarnKant.emat": {
+  "efter": "c0f72ce75deefcc10a1f376abaf1fe50",
+  "ursprung": "MatPBRMulti {\n Color_1 0.18 0.25 0.195 1\n BCR_1 \"{9FD070C8FDF71A6D}Assets/_SharedData/Metal/ST_Metal_Hammer_01_BCR.edds\"\n NMO_1 \"{A708CB5A248048F3}Assets/_SharedData/Metal/ST_Metal_Hammer_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{1C10FCC407173DEE}\" {\n  TilingU 3\n  TilingV 3\n }\n Metalness_1 0.35\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovBrun.emat": {
+  "efter": "8dd721747d27139362a95f804a272592",
+  "ursprung": "MatPBRMulti {\n Color_1 0.22 0.115 0.05 1\n BCR_1 \"{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds\"\n NMO_1 \"{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{E31F826E2850CA93}\" {\n  TilingU 6\n  TilingV 6\n }\n Roughness_1 1.1\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovGul.emat": {
+  "efter": "9d9528710653cf49679e869373f5bcfa",
+  "ursprung": "MatPBRMulti {\n Color_1 0.62 0.36 0.05 1\n BCR_1 \"{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds\"\n NMO_1 \"{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{BD27874F23FB9A48}\" {\n  TilingU 6\n  TilingV 6\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontLovRod.emat": {
+  "efter": "be31a609916a1a7f01eb0eedd736a17f",
+  "ursprung": "MatPBRMulti {\n Color_1 0.46 0.13 0.035 1\n BCR_1 \"{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds\"\n NMO_1 \"{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{FF266D2693784F10}\" {\n  TilingU 6\n  TilingV 6\n }\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten.emat": {
+  "efter": "cc6677c8d70646851a409c1e235a6b7b",
+  "ursprung": "MatPBRMulti {\n Color_1 0.62 0.6 0.57 1\n BCR_1 \"{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds\"\n NMO_1 \"{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{66F4B7C4636A0760}\" {\n  TilingU 2\n  TilingV 2\n }\n Roughness_1 1.1\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontStenVat.emat": {
+  "efter": "2a47247b7b55a3cb67b61969d365df0c",
+  "ursprung": "MatPBRMulti {\n Color_1 0.13 0.155 0.125 1\n BCR_1 \"{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds\"\n NMO_1 \"{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{264DA4CF40B3A33A}\" {\n  TilingU 2\n  TilingV 2\n }\n Roughness_1 1.25\n Metalness_1 0\n}\n"
+ },
+ "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontStrale.emat": {
+  "efter": "032887faf1e76ee392ed388ef694ede5",
+  "ursprung": "MatPBRBasic {\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties \"{7898C33735EFBBB0}Common/Materials/Game/Core/default.gamemat\"\n BlendMode AlphaBlend\n AlphaMul 0.32\n Color .42 .47 .50 1\n RoughnessScale 0.15\n MetalnessScale 0\n NormalPower 0.3\n NMOMap \"{3D30E1118D3FA6AE}Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds\"\n GlobalMapsUVTransform MatUVTransform \"{58647C9A3522AF23}\" {\n  TilingU 3\n  TilingV 3\n }\n}\n"
+ },
  "Assets/Structures/Houses/Nordic/Falu/Data/SO_FarmHouse_E_1L01_EXT_MLOD_Falu.emat": {
   "efter": "caa48be8fd289d20398607f328975c80",
   "ursprung": "MatPBRBasic : \"{FDDD9D3189C919A3}Assets/Structures/Houses/Farm/FarmHouse_E_1L01/Data/FarmHouse_E_1L01_EXT_wood_MLOD.emat\" {\n Color 0.85 0.32 0.26 1\n}\n"

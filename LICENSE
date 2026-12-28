@@ -41,6 +41,7 @@ relative to mod/SkandinaviskaObjekt/.
 - Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et
 - Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et
 - Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et
+- Sounds/Nordic/SO_Fontan.acp (and tools/miljo/fontan_mall.acp in the repository root)
 
 The names, logos and emblems of Systembolaget, Alko and the police of Sweden,
 Norway, Denmark and Finland belong to their owners and are not licensed here
