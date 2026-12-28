@@ -1,0 +1,2 @@
+cd "/q/Claude/skandinaviska objekt"; BL=$(ls .tmp/blender/*/blender.exe)
+for n in ${D:-Gungor Torn Sandlada Alg Skylt}; do (mkdir -p .tmp/lekplats/$n; "$BL" -b --factory-startup --python tools/utemiljo/lekplats.py -- .tmp/lekplats/in .tmp/lekplats/mats.json .tmp/lekplats/$n/ut.json Lek_$n > .tmp/lekplats/$n/logg.txt 2>&1; grep -E "MODELL|ADRING|  CP|NORMALFEL|Error|error|line " .tmp/lekplats/$n/logg.txt) & done; wait

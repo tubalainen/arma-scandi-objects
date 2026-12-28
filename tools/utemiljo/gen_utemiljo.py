@@ -181,8 +181,7 @@ if "dry" in ARG:
     sys.exit(bool(bad))
 
 # ------------------------------------------------------------------ efter import
-for n in ("Gungor", "Torn", "Sandlada", "Alg", "Skylt"):
-    INFO |= json.loads((ROOT / f".tmp/lekplats/{n}/ut.json").read_text())
+INFO |= json.loads((HERE / "lek_info.json").read_text())                    # skrivs av gen_lekplats.py
 materials()
 MR = r"SO_(?:Smaobjekt|Utemiljo)_([A-Za-z]+)_"
 SLOT = {}                                                    # modell -> {vårt materialnamn: slotnamn}

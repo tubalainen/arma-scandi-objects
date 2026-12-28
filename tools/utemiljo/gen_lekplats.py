@@ -27,7 +27,17 @@ MF = {n: f"{{{gid(mrel(n))}}}{mrel(n)}" for n in [*MAT, "LekSkylt"]} | {n: f"{{{
 SLOT = {n: f"SO_{'Smaobjekt' if n in SMA else 'Utemiljo'}_{n}_{v[1:17]}" for n, v in MF.items()}
 trel = lambda t: f"{A}/Data/{t}.edds"
 [gid(trel(t)) for t in TEX]
-ut = lambda: {k: v for n in MODELLER for k, v in json.loads((T / n[4:] / "ut.json").read_text()).items()}
+LI = HERE / "lek_info.json"                                                 # mått och material per modell, läses också av gen_utemiljo.py
+
+
+def ut():
+    """Nyaste bygget i .tmp, annars det sparade."""
+    I = json.loads(LI.read_text()) if LI.exists() else {}
+    for n in MODELLER:
+        f = T / n[4:] / "ut.json"
+        I |= json.loads(f.read_text()) if f.exists() else {}
+    return I
+
 
 
 def put(path, text):
@@ -93,5 +103,6 @@ if "lagg" in sys.argv:
         if ny != t:
             f.write_bytes(ny.encode("utf-8"))
         kopia(T / f"in/SO_{n}.fbx", MOD / f"{A}/SO_{n}.fbx")
+LI.write_text(json.dumps(ut(), indent=1, sort_keys=True), encoding="utf-8")
 GF.write_text(json.dumps(G, indent=1, sort_keys=True), encoding="utf-8")
 print("OK", *sys.argv[1:])

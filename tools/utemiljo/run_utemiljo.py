@@ -30,7 +30,7 @@ ASSETS = PROJECT / "Assets/Props/Nordic/Utemiljo"
 WORLD = "{0AF11AE3A461A949}Worlds/SO_Test_GM.ent"
 TMP = ROOT / ".tmp" / "utemiljo"
 PY = sys.executable
-INFO = json.loads((TMP / "utemiljo.json").read_text())
+INFO = {n: v for n, v in json.loads((TMP / "utemiljo.json").read_text()).items() if not n.startswith("Lek_")}    # lekplatsen: run_lekplats.py
 MODELS = sys.argv[2].split(",") if len(sys.argv) > 2 else list(INFO)       # bara vissa modeller: då importeras inga texturer
 TEXTURES = sys.argv[3].split(",") if len(sys.argv) > 3 else [] if len(sys.argv) > 2 else ["Grafik_BCR", "Flagga_BCR", "Flagga_A", "Vimpel_BCR", "Vimpel_A"]
 
