@@ -3,25 +3,69 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{534ACF76D78F9018}" {
+     SourceMaterial "PhoneBooth_E_01_Window_Glass_0FE796572AF4686D"
+     AssignedMaterial "{0FE796572AF4686D}Assets/Structures/Infrastructure/Landlines/PhoneBooth_E/Data/PhoneBooth_E_01_Window_Glass.emat"
+    }
     MaterialAssignClass "{6B2C9562640A93C6}" {
      SourceMaterial "SO_Smaobjekt_Betong_AB817B447AEDEC1F"
      AssignedMaterial "{AB817B447AEDEC1F}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Betong.emat"
+    }
+    MaterialAssignClass "{6B2C9562640A939E}" {
+     SourceMaterial "SO_Smaobjekt_Brod_E29849178495008C"
+     AssignedMaterial "{E29849178495008C}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Brod.emat"
     }
     MaterialAssignClass "{6B2C9562640A93EC}" {
      SourceMaterial "SO_Smaobjekt_Golv_2BBF347316F9BD9D"
      AssignedMaterial "{2BBF347316F9BD9D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Golv.emat"
     }
-    MaterialAssignClass "{6B2C9562640A93EF}" {
-     SourceMaterial "SO_Smaobjekt_Trim_5894A3FDA4BC5C7F"
-     AssignedMaterial "{5894A3FDA4BC5C7F}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Trim.emat"
+    MaterialAssignClass "{6B2C9562640A93F4}" {
+     SourceMaterial "SO_Smaobjekt_GrafikLjus_043D61C5456ED99C"
+     AssignedMaterial "{043D61C5456ED99C}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_GrafikLjus.emat"
+    }
+    MaterialAssignClass "{6B2C9562640A938F}" {
+     SourceMaterial "SO_Smaobjekt_Grafik_19365C116986FB31"
+     AssignedMaterial "{19365C116986FB31}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat"
+    }
+    MaterialAssignClass "{6B2C9562640A9382}" {
+     SourceMaterial "SO_Smaobjekt_Gul_053C9E76273DE6FF"
+     AssignedMaterial "{053C9E76273DE6FF}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gul.emat"
+    }
+    MaterialAssignClass "{37E44F16545AE964}" {
+     SourceMaterial "SO_Smaobjekt_InredA_C1AF5E2B5AD9FFF7"
+     AssignedMaterial "{C1AF5E2B5AD9FFF7}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredA.emat"
+    }
+    MaterialAssignClass "{C090A8F35A6F78FA}" {
+     SourceMaterial "SO_Smaobjekt_InredB_FD41F9DDB22013A2"
+     AssignedMaterial "{FD41F9DDB22013A2}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredB.emat"
+    }
+    MaterialAssignClass "{2F90CF0EA6187A9F}" {
+     SourceMaterial "SO_Smaobjekt_InredC_EAF048E9F7A60F5B"
+     AssignedMaterial "{EAF048E9F7A60F5B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredC.emat"
+    }
+    MaterialAssignClass "{BDBDD00F1F071C62}" {
+     SourceMaterial "SO_Smaobjekt_InredGrafik_79C698504ECF8B41"
+     AssignedMaterial "{79C698504ECF8B41}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredGrafik.emat"
+    }
+    MaterialAssignClass "{0A2089396A9B5731}" {
+     SourceMaterial "SO_Smaobjekt_InredLjus_E245A0D2BA56CADC"
+     AssignedMaterial "{E245A0D2BA56CADC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredLjus.emat"
+    }
+    MaterialAssignClass "{6B2C9562640A9385}" {
+     SourceMaterial "SO_Smaobjekt_Korv_28ADA95BCDDF8B73"
+     AssignedMaterial "{28ADA95BCDDF8B73}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Korv.emat"
+    }
+    MaterialAssignClass "{6B2C9562640A93F7}" {
+     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
+     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    }
+    MaterialAssignClass "{6B2C9562640A938A}" {
+     SourceMaterial "SO_Smaobjekt_Mork_985E7582D1026A42"
+     AssignedMaterial "{985E7582D1026A42}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Mork.emat"
     }
     MaterialAssignClass "{6B2C9562640A93EB}" {
      SourceMaterial "SO_Smaobjekt_Panel_A6A6012C3D5F0EDC"
      AssignedMaterial "{A6A6012C3D5F0EDC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Panel.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A93E6}" {
-     SourceMaterial "SO_Smaobjekt_Vit_FCFF38A410B1FBFC"
-     AssignedMaterial "{FCFF38A410B1FBFC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat"
     }
     MaterialAssignClass "{6B2C9562640A93E2}" {
      SourceMaterial "SO_Smaobjekt_Papp_96DA5A6DB24AF81B"
@@ -31,47 +75,15 @@ MetaFileClass {
      SourceMaterial "SO_Smaobjekt_Rod_37C79D1EC9A18E5B"
      AssignedMaterial "{37C79D1EC9A18E5B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rod.emat"
     }
-    MaterialAssignClass "{6B2C9562640A93F4}" {
-     SourceMaterial "SO_Smaobjekt_GrafikLjus_043D61C5456ED99C"
-     AssignedMaterial "{043D61C5456ED99C}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_GrafikLjus.emat"
+    MaterialAssignClass "{6B2C9562640A93E6}" {
+     SourceMaterial "SO_Smaobjekt_Vit_FCFF38A410B1FBFC"
+     AssignedMaterial "{FCFF38A410B1FBFC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Vit.emat"
     }
-    MaterialAssignClass "{6B2C9562640A93F7}" {
-     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
-     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A93F2}" {
-     SourceMaterial "SO_Smaobjekt_Rostfri_95090CED67C4AD35"
-     AssignedMaterial "{95090CED67C4AD35}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rostfri.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A938F}" {
-     SourceMaterial "SO_Smaobjekt_Grafik_19365C116986FB31"
-     AssignedMaterial "{19365C116986FB31}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A938A}" {
-     SourceMaterial "SO_Smaobjekt_Mork_985E7582D1026A42"
-     AssignedMaterial "{985E7582D1026A42}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Mork.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A9385}" {
-     SourceMaterial "SO_Smaobjekt_Korv_28ADA95BCDDF8B73"
-     AssignedMaterial "{28ADA95BCDDF8B73}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Korv.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A9387}" {
-     SourceMaterial "SO_Smaobjekt_Ketchup_D2AC645F4F53E500"
-     AssignedMaterial "{D2AC645F4F53E500}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Ketchup.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A9382}" {
-     SourceMaterial "SO_Smaobjekt_Gul_053C9E76273DE6FF"
-     AssignedMaterial "{053C9E76273DE6FF}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Gul.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A939E}" {
-     SourceMaterial "SO_Smaobjekt_Brod_E29849178495008C"
-     AssignedMaterial "{E29849178495008C}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Brod.emat"
-    }
-    MaterialAssignClass "{6B2C9562640A9398}" {
+    MaterialAssignClass "{6B38A8603EEF9D6A}" {
      SourceMaterial "PRT_DOOR_EXT_A_EM_85F26F5A188BEBB9"
      AssignedMaterial "{85F26F5A188BEBB9}Assets/_SharedMaterials/Portals/PRT_DOOR_EXT_A_EM.emat"
     }
-    MaterialAssignClass "{6B2C9562640A939B}" {
+    MaterialAssignClass "{6B38A8603EEF9D77}" {
      SourceMaterial "PRT_130x142_A_EM_32EEDB65CD635FAA"
      AssignedMaterial "{32EEDB65CD635FAA}Assets/_SharedMaterials/Portals/PRT_130x142_A_EM.emat"
     }

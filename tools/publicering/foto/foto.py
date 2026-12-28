@@ -16,6 +16,7 @@ Polishus_NO_i_reception Polishus_NO_i_utrustning Polishus_DK_fram Polishus_DK_i_
 GAMLA = {k: T for k in """villa_tegel_1 villa_tegel_2 villa_gul_1 radhus_2 radhus_3 lamellhus_1 lamellhus_2 torp_1 gard_1 gard_2 kyrka_1 kyrka_2 skola_1 skola_2 station_1
 station_2 butik_1 butik_2 mack_1 mack_2 fabrik_1 fabrik_2 gata03N gata04N gata07S gata08S SO_Sjobod_01 SO_Sjobod_01_Gul""".split()}
 LISTA = {"nya": ("SO_Test_Sexhus", NYA, [ROOT / ".tmp/sexhus/shots.txt"]),
+         "butiker": ("SO_Test_Utstallning", None, [TMP / "vyer.txt"]),          # vyer.py skriver listan med egen synvinkel
          "gamla": ("SO_Test_Utstallning", GAMLA, [ROOT / ".tmp/utstallning/shots.txt", ROOT / ".tmp/utstallning/shots_f.txt"])}
 
 
@@ -28,7 +29,7 @@ def kopia():
 def ta(samling):
     varld, vill, kallor = LISTA[samling]
     rader = {r.split("|")[0]: r.split("|") for k in kallor for r in k.read_text(encoding="utf-8").splitlines() if "|" in r}
-    (TMP / "foto.txt").write_text("".join(f"{n}|{rader[n][1]}|{rader[n][2]}|{t}\n" for n, t in vill.items()), encoding="utf-8", newline="\n")
+    (TMP / "foto.txt").write_text("".join("|".join(r) + "\n" for r in rader.values()) if vill is None else "".join(f"{n}|{rader[n][1]}|{rader[n][2]}|{t}\n" for n, t in vill.items()), encoding="utf-8", newline="\n")
     guid = re.search(r'Name "([^"]+)"', (KOPIA / f"Worlds/{varld}.ent.meta").read_text(encoding="utf-8"))[1]
     ut, work = TMP / samling, TMP / ("wb_" + samling); ut.mkdir(parents=True, exist_ok=True)
     r = subprocess.run([sys.executable, str(KIT / "wb.py"), "run", "--plugin", "SO_FotoPlugin", "--source", str(HERE / "SO_FotoPlugin.c"), "--project", str(KOPIA), "--world", guid,

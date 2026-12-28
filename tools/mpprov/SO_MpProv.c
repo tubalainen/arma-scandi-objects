@@ -101,6 +101,8 @@ class SO_MpProv
 			int alla, dorrar;
 			if (s_Hus)
 				Rakna(s_Hus, alla, dorrar);
+			if (s_Hus && !SCR_DestructibleBuildingEntity.Cast(s_Hus))
+				dorrar = alla;
 			if (s_Hus)
 				Hissar(s_Hus, s_Hus.GetOrigin());
 			Print("[SO] MP SERVER satte ut " + hus + " " + (s_Hus != null).ToString() + " entiteter " + alla.ToString() + " dorrar " + dorrar.ToString());
@@ -119,6 +121,28 @@ class SO_MpProv
 		Print("[SO] MP SERVER satte ut hus 2 " + (h != null).ToString());
 	}
 
+	// huset vid p bland s_aFunna. Föremål som inte är hus (lekplatsen) saknar dörrar: då räknas alla delar i stället, här och på servern
+	static void Funnet(vector p, out int alla, out int dorrar)
+	{
+		foreach (IEntity e : s_aFunna)
+		{
+			if (!e.GetParent() && SCR_DestructibleBuildingEntity.Cast(e) && vector.DistanceXZ(e.GetOrigin(), p) < 0.5)
+			{
+				Rakna(e, alla, dorrar);
+				return;
+			}
+		}
+		foreach (IEntity d : s_aFunna)
+		{
+			IEntity rot = d.GetRootParent();
+			if (!rot || ChimeraCharacter.Cast(rot) || !rot.FindComponent(SCR_EditableEntityComponent) || vector.DistanceXZ(rot.GetOrigin(), p) > 0.5)
+				continue;
+			Rakna(rot, alla, dorrar);
+			dorrar = alla;
+			return;
+		}
+	}
+
 	static int Hus2()
 	{
 		s_aFunna.Clear();
@@ -126,15 +150,8 @@ class SO_MpProv
 		p[1] = GetGame().GetWorld().GetSurfaceY(p[0], p[2]);
 		GetGame().GetWorld().QueryEntitiesBySphere(p, 6, Samla);
 		int alla, dorrar;
-		foreach (IEntity e : s_aFunna)
-		{
-			if (!e.GetParent() && SCR_DestructibleBuildingEntity.Cast(e) && vector.DistanceXZ(e.GetOrigin(), p) < 0.5)
-			{
-				Rakna(e, alla, dorrar);
-				return dorrar;
-			}
-		}
-		return 0;
+		Funnet(p, alla, dorrar);
+		return dorrar;
 	}
 
 	static void Klient()
@@ -145,14 +162,7 @@ class SO_MpProv
 		p[1] = GetGame().GetWorld().GetSurfaceY(p[0], p[2]);
 		GetGame().GetWorld().QueryEntitiesBySphere(p, 6, Samla);
 		int alla, dorrar;
-		foreach (IEntity e : s_aFunna)
-		{
-			if (!e.GetParent() && SCR_DestructibleBuildingEntity.Cast(e) && vector.DistanceXZ(e.GetOrigin(), p) < 0.5)
-			{
-				Rakna(e, alla, dorrar);
-				break;
-			}
-		}
+		Funnet(p, alla, dorrar);
 		SCR_EditorManagerEntity ed = SCR_EditorManagerEntity.GetInstance();
 		string oppen = "saknas";
 		if (ed)

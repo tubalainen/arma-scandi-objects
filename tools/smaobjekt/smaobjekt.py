@@ -566,7 +566,8 @@ def platta(m):
 m = M("Korvkiosk")
 platta(m)
 zf, zb = -KZ, KZ
-S_, N_, O_, V_ = WM("-z", "+z"), WM("+z", "-z"), WM("+x", "-x"), WM("-x", "+x")
+WF = lambda ut, inn: {"*": "Panel", ut: None, inn: "Vit"}                    # utsidan ligger i inredning.npz (InredC)
+S_, N_, O_, V_ = WF("-z", "+z"), WF("+z", "-z"), WF("+x", "-x"), WF("-x", "+x")
 m.box(-KX, HX0, F, C, zf, zf + KT, S_)
 m.box(HX1, KX, F, C, zf, zf + KT, S_)
 m.box(HX0, HX1, F, HY0, zf, zf + KT, S_)
@@ -577,11 +578,11 @@ m.box(KX - KT, KX, F, C, zf + KT, -DW / 2, O_)
 m.box(KX - KT, KX, F, C, DW / 2, zb - KT, O_)
 m.box(KX - KT, KX, F + DH, C, -DW / 2, DW / 2, O_)
 for s_ in (-1, 1):                                                     # karm till den egna dörren: 1,01 m fri bredd
-    m.box(KX - KT - .006, KX + .014, F - .006, F + 2.068, *sorted((s_ * .505, s_ * (DW / 2 - .0005))), "Trim", col="metal")
-m.box(KX - KT - .006, KX + .014, F + 2.0685, F + DH - .0005, -DW / 2 + .0005, DW / 2 - .0005, "Trim", col="metal")
+    m.box(KX - KT - .006, KX + .014, F - .006, F + 2.068, *sorted((s_ * .505, s_ * (DW / 2 - .0005))), "Panel", col="metal")
+m.box(KX - KT - .006, KX + .014, F + 2.0685, F + DH - .0005, -DW / 2 + .0005, DW / 2 - .0005, "Panel", col="metal")
 m.prt += [("door_ext", [(KX - KT / 2, F, -DW / 2), (KX - KT / 2, F, DW / 2), (KX - KT / 2, F + DH, DW / 2), (KX - KT / 2, F + DH, -DW / 2)], (1, 0, 0)),
           ("window", [(HX0, HY0, zf + KT / 2), (HX1, HY0, zf + KT / 2), (HX1, HY1, zf + KT / 2), (HX0, HY1, zf + KT / 2)], (0, 0, 1))]
-m.box(-KX - .10, KX + .10, C + .0005, C + .16, -KZ - .10, KZ + .10, {"*": "Vit", "+y": "Papp"})
+m.box(-KX - .10, KX + .10, C + .0005, C + .16, -KZ - .10, KZ + .10, {"*": "Panel", "-y": None, "+y": "Papp"})
 RT = C + .62                                                                   # skyltband runt taket
 for x0, x1, z0, z1 in ((-KX - .14, KX + .14, -KZ - .14, -KZ - .1005), (-KX - .14, KX + .14, KZ + .1005, KZ + .14),
                        (-KX - .14, -KX - .1005, -KZ - .1, KZ + .1), (KX + .1005, KX + .14, -KZ - .1, KZ + .1)):
@@ -602,12 +603,11 @@ for x0, x1, z0, z1 in ((-KX - .012, KX + .012, -KZ - .012, -KZ - .0005), (-KX - 
 # lucka: karm, disk utanpå, uppfälld lucka
 for x0, x1, y0, y1 in ((HX0 - .05, HX0 + .003, HY0, HY1 + .05), (HX1 - .003, HX1 + .05, HY0, HY1 + .05), (HX0 + .0032, HX1 - .0032, HY1 - .003, HY1 + .0498)):
     m.box(x0, x1, y0, y1, -KZ - .025, -KZ + KT + .01, "Metall", col=None)
-m.box(HX0 - .10, HX1 + .10, HY0 - .045, HY0 - .001, -KZ - .34, -KZ - .0125, "Rostfri")
-m.box(HX0 + .002, HX1 - .002, HY0 + .0005, HY0 + .02, -KZ - .012, -KZ + KT + .02, "Rostfri", col=None)
+m.box(HX0 - .10, HX1 + .10, HY0 - .045, HY0 - .001, -KZ - .34, -KZ - .0125, {"*": None})
 for x in (HX0 + .1, -.4, HX1 - .1):
     m.prism([(-KZ - .30, HY0 - .0455), (-KZ - .013, HY0 - .0455), (-KZ - .013, HY0 - .30)], x - .015, x + .015, "Metall", L01, None)
 fz, fy = -KZ - .03, HY1 + .055
-m.prism([(fz, fy), (fz - 1.0, fy + .16), (fz - 1.0, fy + .195), (fz, fy + .035)], HX0 - .05, HX1 + .05, "Vit")
+m.prism([(fz, fy), (fz - 1.0, fy + .16), (fz - 1.0, fy + .195), (fz, fy + .035)], HX0 - .05, HX1 + .05, {"*": None})
 m.prism([(fz - .985, fy + .06), (fz - .9995, fy + .06), (fz - .9995, fy + .159), (fz - .985, fy + .1565)], HX0 - .055, HX1 + .055, "Rod", col=None)
 for x in (HX0 - .035, HX1 + .035):
     m.beam((x, HY1 - .35, -KZ - .035), (x, fy + .085, fz - .55), .018, .018, "Metall", L01, None)
@@ -617,53 +617,22 @@ m.bild(-2.05, F + 1.62, -KZ - .003, .40, .20, 180, "oppet")
 m.bild(-KX - .003, F + 1.45, .55, .60, .84, 270, "affisch_rulle")
 m.bild(-KX - .003, F + 1.45, -.55, .60, .84, 270, "affisch_korv")
 m.bild(KX + .003, F + 1.50, -1.0, .72, .48, 90, "meny")
-# --- inredning
+# --- inredning: byggd och bakad av tools/kioskinrede (inredning.npz); här läggs den in i husets nät med egna normaler
 xi, zi = KX - KT, KZ - KT
-FD, BD = -zi + .60, zi - .55                                                   # diskarnas framkanter, gång 1.41 m
-m.box(-xi + .0005, 1.10, F + .0045, F + .86, -zi + .0005, FD - .04, "Vit")
-m.box(-xi + .0005, 1.14, F + .8605, F + .90, -zi + .0005, FD, "Rostfri")
-m.box(-xi + .0005, 1.40, F + .0045, F + .86, BD + .04, zi - .0005, "Vit")
-m.box(-xi + .0005, 1.44, F + .8605, F + .90, BD, zi - .0005, "Rostfri")
-for k in range(5):                                                             # skåpluckor mot gången
-    x = -xi + .06 + k * .64
-    m.box(x, x + .60, F + .10, F + .82, FD - .0395, FD - .028, "Trim", L0, None)
-    m.box(x + .26, x + .34, F + .74, F + .755, FD - .0275, FD - .018, "Metall", L0, None)
-    m.box(x, x + .60, F + .10, F + .82, BD + .028, BD + .0395, "Trim", L0, None)
-    m.box(x + .26, x + .34, F + .74, F + .755, BD + .018, BD + .0275, "Metall", L0, None)
-y = F + .9005
-m.box(-1.55, -.85, y, y + .13, -zi + .10, -zi + .48, "Rostfri", L01)                                        # korvgrill
-m.box(-1.52, -.88, y + .1305, y + .137, -zi + .13, -zi + .45, "Mork", L01, None)
-for k in range(7):
-    for x0 in (-1.47, -1.17):
-        m.capsule(x0, x0 + .23, y + .152, -zi + .16 + k * .044, .017, "Korv", (10, 6, 6), L0)
-m.box(-.70, -.30, y, y + .24, -zi + .12, -zi + .46, "Rostfri", L01)                                         # korvgryta
-m.lathe([(.13, y + .2405), (.13, y + .262), (.02, y + .285)], "Metall", (16, 10, 8), "y", (-.50, 0, -zi + .29), L01)
-m.lathe([(.018, y + .2855), (.018, y + .31)], "Mork", (8, 6, 6), "y", (-.50, 0, -zi + .29), L0)
-m.kids += [["kassa", .55, y, -zi + .34, 0]]
-for mt, x in (("Ketchup", .62), ("Gul", .72), ("Ketchup", -1.60), ("Gul", -1.50)):                        # senap och ketchup på utedisken
-    m.lathe([(.032, HY0 - .0005), (.034, HY0 + .13), (.012, HY0 + .16), (.004, HY0 + .20)], mt, (12, 8, 6), "y", (x, 0, -KZ - .18), L01)
-m.box(.36, .50, HY0 - .0005, HY0 + .10, -KZ - .24, -KZ - .12, "Metall", L0, None)                          # servettställ
-m.box(.375, .485, HY0 + .1005, HY0 + .115, -KZ - .225, -KZ - .135, "Vit", L0, None)
-# bakre bänken: stekbord med fläktkåpa, fritös, mikro, diskho
-m.box(-1.50, -.70, y, y + .16, zi - .50, zi - .03, "Rostfri", L01)
-m.box(-1.47, -.73, y + .1605, y + .168, zi - .47, zi - .06, "Mork", L01, None)
-m.box(-.62, -.22, y, y + .20, zi - .50, zi - .03, "Rostfri", L01)
-for q in (-.60, -.41):
-    m.box(q, q + .17, y + .2005, y + .206, zi - .44, zi - .10, "Mork", L0, None)
-m.prism([(zi - .55, F + 1.88), (zi - .0005, F + 1.88), (zi - .0005, F + 2.20), (zi - .25, F + 2.20), (zi - .55, F + 1.97)], -1.60, -.15, "Rostfri")
-m.box(-1.05, -.75, F + 2.2005, C - .0005, zi - .24, zi - .004, "Rostfri", L01, None)
-m.box(.0, .50, y, y + .29, zi - .42, zi - .04, "Vit", L01)
-m.box(.02, .37, y + .04, y + .26, zi - .4265, zi - .4205, "Mork", L0, None)
-m.box(.70, 1.25, y, y + .006, zi - .46, zi - .10, "Metall", L01, None)
-m.box(.74, 1.21, y + .0065, y + .009, zi - .42, zi - .14, "Mork", L0, None)
-m.lathe([(.014, y + .001), (.014, y + .26)], "Rostfri", (10, 8, 6), "y", (.97, 0, zi - .06), L01)
-m.beam((.97, y + .245, zi - .06), (.97, y + .245, zi - .24), .022, .022, "Rostfri", L0, None)
-# läskkyl i nordöstra hörnet, meny inne, barn
-m.box(1.46, xi - .0005, F + .0045, F + 1.95, BD - .03, zi - .0005, "Vit")
-m.bild(1.82, F + 1.02, BD - .033, .66, 1.40, 180, "kyl", "GrafikLjus")
-m.bild(1.62, F + 1.55, -zi + .003, .78, .52, 0, "meny", "GrafikLjus")
-m.bild(-KX + KT + .003, F + 1.65, .08, .90, .60, 90, "meny", "GrafikLjus")
-m.kids += [["lampa", -.9, C - .001, 0, 0], ["lampa", .9, C - .001, 0, 0], ["slackare", 1.99, F + .50, -zi + .115, 0], ["kdorr", KX + .002, F, -.50, 270]]
+import numpy as np  # noqa: E402
+q_ = np.load(Path(__file__).resolve().parent.parent / "kioskinrede" / "inredning.npz")
+iPP, iUU, iNN, iSS = q_["P"][:, [0, 2, 1]].astype(float).tolist(), q_["U"].astype(float).tolist(), q_["N"][:, [0, 2, 1]].astype(float).tolist(), q_["S"].tolist()
+i_ = 0
+for n_, mt, lv in zip(iSS, q_["M"].tolist(), q_["L"].tolist()):
+    iP, iN = iPP[i_:i_ + n_], iNN[i_:i_ + n_]
+    m.fardiga.append((iP, iUU[i_:i_ + n_], [sum(q[i] for q in iN) for i in range(3)], mt, (lv,), iN))
+    i_ += n_
+for x0, x1, z0, z1, y0, y1 in q_["KOL"].tolist():                               # diskar, läskkyl, soptunna
+    iRR = [[(x, y, z) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))] for y in (y0, y1)]
+    m.col.append((iRR + [[iRR[0][i], iRR[0][(i + 1) % 4], iRR[1][(i + 1) % 4], iRR[1][i]] for i in range(4)], ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), GM["metal"]))
+# barn ur spelet; ordningen styr barnens ID, så lägg nya sist
+m.kids += [["klocka", -xi + .004, 2.325, .86, 90], ["lampa", -.9, C - .007, 0, 0], ["lampa", .9, C - .007, 0, 0], ["slackare", 1.99, F + .50, -zi + .115, 0],
+           ["kdorr", KX + .002, F, -.50, 270], ["forsta", xi - .083, F + 1.22, -.93, 270]]
 # ventilation och jättekorven på taket
 RY = C + .16
 m.box(-1.8, -1.3, RY + .0005, RY + .55, .55, 1.0, "Metall")

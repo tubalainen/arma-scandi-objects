@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C1AF5E2B5AD9FFF7}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredA.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

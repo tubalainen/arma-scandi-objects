@@ -601,7 +601,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_RIGHT"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0

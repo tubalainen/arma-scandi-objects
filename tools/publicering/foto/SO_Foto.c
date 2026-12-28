@@ -1,5 +1,5 @@
 // Workshop-bilderna, tagna i spelläget: Game Master-kameran, inget gränssnitt, klart väder. foto.py lägger filen i en
-// privat kopia. Aldrig i modden. Indata $profile:foto.txt: namn|x y z|dx dy dz|timme per rad.
+// privat kopia. Aldrig i modden. Indata $profile:foto.txt: namn|x y z|dx dy dz|timme per rad, och om man vill |lodrät synvinkel.
 
 class SO_Foto
 {
@@ -52,6 +52,8 @@ class SO_Foto
 		m[3] = pos;
 		mc.SetInputEnabled(false);
 		mc.SetWorldTransform(m);
+		if (d.Count() > 4)
+			mc.SetVerticalFOV(d[4].ToFloat());
 		mc.SetDirty(true);
 		int vanta = 4500;
 		if (vector.Distance(pos, s_vSist) > 60)

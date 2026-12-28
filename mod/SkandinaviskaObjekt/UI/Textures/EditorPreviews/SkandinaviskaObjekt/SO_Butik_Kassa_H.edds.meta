@@ -1,17 +1,17 @@
 MetaFileClass {
  Name "{B53760F8929B62D3}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Butik_Kassa_H.edds"
  Configurations {
-  TIFFResourceClass PC : "{6B149ECE3A72EF45}Configs/System/ResourceTypes/PC/TextureOneChannel.conf" {
+  TIFFResourceClass PC : "{DC555BD399D92412}Configs/System/ResourceTypes/PC/TextureUnspecified.conf" {
   }
-  TIFFResourceClass XBOX_ONE : "{DC95471339A9BC2B}Configs/System/ResourceTypes/XBOX_ONE/TextureOneChannel.conf" {
+  TIFFResourceClass XBOX_ONE : "{8F13AE697AE60784}Configs/System/ResourceTypes/XBOX_ONE/TextureUnspecified.conf" {
   }
-  TIFFResourceClass XBOX_SERIES : "{C2F053ADC70F3804}Configs/System/ResourceTypes/XBOX_SERIES/TextureOneChannel.conf" {
+  TIFFResourceClass XBOX_SERIES : "{D28E01700D90F52C}Configs/System/ResourceTypes/XBOX_SERIES/TextureUnspecified.conf" {
   }
-  TIFFResourceClass PS4 : "{19FBA5E0ACB1C98E}Configs/System/ResourceTypes/PS4/TextureOneChannel.conf" {
+  TIFFResourceClass PS4 : "{C6CD3D8752652D2A}Configs/System/ResourceTypes/PS4/TextureUnspecified.conf" {
   }
-  TIFFResourceClass PS5 : "{EE57BA009CACD0D1}Configs/System/ResourceTypes/PS5/TextureOneChannel.conf" {
+  TIFFResourceClass PS5 : "{6248F71B9D7C1E93}Configs/System/ResourceTypes/PS5/TextureUnspecified.conf" {
   }
-  TIFFResourceClass HEADLESS : "{6866463573917E52}Configs/System/ResourceTypes/HEADLESS/TextureOneChannel.conf" {
+  TIFFResourceClass HEADLESS : "{699C82A6807668A7}Configs/System/ResourceTypes/HEADLESS/TextureUnspecified.conf" {
   }
  }
 }

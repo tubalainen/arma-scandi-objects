@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{A25C7F31BA0EDE11}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredA_BCR.edds"
+ NMOMap "{9A84C4A363798C8F}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredA_NMO.edds"
+}

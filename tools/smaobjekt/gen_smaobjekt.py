@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT.parent / "workbench-api-baseline" / "tools"))
 sys.path.insert(0, str(HERE))
 import matt, rdb, wb  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
-MOD = ROOT / "mod" / "SkandinaviskaObjekt"
+MOD = Path(os.environ.get("SO_MOD") or ROOT / "mod" / "SkandinaviskaObjekt")          # SO_MOD: prova mot en kopia
 TMP = ROOT / ".tmp" / "smaobjekt"
 GF = HERE / "guids.json"
 G = json.loads(GF.read_text()) if GF.exists() else {}
@@ -67,7 +67,7 @@ MATS = {   # namn: (textur, linjär färg som multipliceras, upprepning per UV-e
     "PostGul": ("metall", "0.93 0.55 0.004 1", 1, 0), "PostBla": ("metall", "0.007 0.09 0.36 1", 1, 0),
     "Tra": ("tra", "0.30 0.275 0.245 1", 1, 0), "TraSvart": ("tra", "0.040 0.030 0.025 1", 1, 0), "TraRod": ("trafarg", "0.33 0.045 0.03 1", 1, 0), "Papp": ("papp", "0.13 0.13 0.135 1", 1, 0),
     "Metall": ("galv", "0.50 0.51 0.53 1", 2, 0), "Rostfri": ("rostfri", "0.42 0.43 0.44 1", 2, 0), "Mork": ("metall", "0.02 0.02 0.022 1", 1, 0),
-    "Betong": ("betong", "0.52 0.51 0.49 1", 1, 0), "Golv": ("klinker", "0.75 0.72 0.68 1", 2, 0), "Panel": ("metall", "0.78 0.75 0.66 1", 1, 0),
+    "Betong": ("betong", "0.52 0.51 0.49 1", 1, 0), "Golv": ("klinker", "0.75 0.72 0.68 1", 2, 0), "Panel": ("metall", "1.101 0.881 0.472 1", 1, 0),
     "Trim": ("metall", "0.78 0.78 0.76 1", 1, 0), "Kiosk": ("metall", "0.95 0.105 0.004 1", 1, 0),
     "Telefon": ("metall", "0.055 0.16 0.09 1", 1, 0), "Gronplat": ("metall", "0.27 0.38 0.30 1", 1, 0),
     "Massing": ("rostfri", "0.24 0.125 0.03 1", 2, 0), "Korv": ("puts", "0.50 0.09 0.035 1", 1, 0), "Brod": ("puts", "0.80 0.44 0.14 1", 1, 0),
@@ -99,6 +99,10 @@ def materials(T=None):
     m = f' BCRMap "{g}"\n' if g else ""
     emat("Grafik", "MatPBRBasic {\n Color 0.7 0.7 0.7 1\n MetalnessScale 0\n" + m + "}\n")
     emat("GrafikLjus", "MatPBRBasic {\n MetalnessScale 0\n" + (f' Emissive 1 1 1 1\n EmissiveLV 1\n EmissiveMap "{g}"\n' if g else "") + m + "}\n")
+    for n in ("InredA", "InredB", "InredC", "InredGrafik", "InredLjus"):                      # korvkioskens inredning, tools/kioskinrede (bakad färg: ingen Color, dampa.py rör dem inte)
+        b, nm = t.get(n.replace("Ljus", "Grafik") + "_BCR"), t.get(n + "_NMO")
+        ljus = f' Emissive 1 1 1 1\n EmissiveLV 1\n EmissiveMap "{b}"\n' if n == "InredLjus" else ""
+        emat(n, "MatPBRBasic {\n" + ((("" if nm else " MetalnessScale 0\n") + ljus + f' BCRMap "{b}"\n' + (f' NMOMap "{nm}"\n' if nm else "")) if b else "") + "}\n")
     emat("Lampa", "MatPBRBasic {\n Color 0.95 0.95 0.9 1\n MetalnessScale 0\n Emissive 1 0.97 0.9 1\n EmissiveLV 3\n}\n")
     return full
 
@@ -171,7 +175,8 @@ def refof(rel):
     return re.search(r'Name "(\{[0-9A-F]{16}\}[^"]+)"', (MOD / (rel + ".meta")).read_text(encoding="utf-8-sig")).group(1)
 
 
-MF = materials({k: refof(f"{A}/Data/SO_Smaobjekt_{k}.edds") for k in ("Grafik_BCR", "TavlaSliten_BCR", "TavlaLand_BCR", "KakelVit_BCR", "KakelBlom_BCR", "Kakel_NMO")})
+MF = materials({k: refof(f"{A}/Data/SO_Smaobjekt_{k}.edds") for k in ("Grafik_BCR", "TavlaSliten_BCR", "TavlaLand_BCR", "KakelVit_BCR", "KakelBlom_BCR", "Kakel_NMO",
+                                                                   "InredA_BCR", "InredA_NMO", "InredB_BCR", "InredB_NMO", "InredC_BCR", "InredC_NMO", "InredGrafik_BCR")})
 SLOT = {}                                                    # modell -> {vårt materialnamn: slotnamn}
 for n in INFO:
     t = (MOD / f"{A}/SO_{n}.xob.meta").read_text(encoding="utf-8-sig")
@@ -327,7 +332,7 @@ def egen_dorr(rel, key, model, ax, barn_="") -> str:
 
 tdorr = egen_dorr(f"{PB2}/SO_Telefonkiosk_Dorr.et", "tdorr", "Telefonkiosk_Dorr", .86, child("GenericEntity", glas, "tdorr:glas", (.475, 1.39, .018), 180))
 kdorr = egen_dorr(f"{PS}/SO_Korvkiosk_Dorr.et", "kdorr", "Korvkiosk_Dorr", .92)
-BARN = {"kassa": ("GenericEntity", "CashierShop_01"), "lampa": ("GenericEntity", "LampFluorescent_01_exterior"),
+BARN = {"klocka": ("GenericEntity", "ClockWall_01"), "forsta": ("GenericEntity", "FirstAidBox_01"), "lampa": ("GenericEntity", "LampFluorescent_01_exterior"),
         "slackare": ("GenericEntity", "FireExtinguisher_01")}
 
 

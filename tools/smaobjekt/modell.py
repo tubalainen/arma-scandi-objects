@@ -64,6 +64,7 @@ class M:
 
     def __init__(s, name):
         s.name, s.f, s.col, s.kids, s.prt = name, [], [], [], []
+        s.fardiga = []                        # ytor från en egen Blender-scen (egna normaler), kontrolleras inte mot varandra
 
     def face(s, P, uv, n, mat, lods=ALL, smooth=None):
         s.f.append((P, uv, n, mat, lods, smooth))
@@ -73,6 +74,8 @@ class M:
         c = mid([p for f in faces for p in f])
         for i, P in enumerate(faces):
             m = mat if isinstance(mat, str) else mat.get(i, mat["*"])
+            if m is None:                      # ytan kommer färdigbakad (fardiga), här behövs bara kollisionen
+                continue
             a, b = Vector(sub(P[1], P[0])), Vector(sub(P[-1], P[0]))
             n = a.cross(b)
             if n.length < 1e-9:
@@ -288,11 +291,11 @@ class M:
 
     def build(s):
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        used = sorted({MAT[f[3]] for f in s.f})
+        used = sorted({MAT[f[3]] for f in s.f + s.fardiga})
         rep, tris = [], []
         for l in ALL:
-            ob = s.mesh(f"{s.name}_LOD{l}", [(f[0], f[1], f[2], MAT[f[3]], f[5]) for f in s.f if l in f[4]], used)
-            h = coplanar(ob)
+            ob = s.mesh(f"{s.name}_LOD{l}", [(f[0], f[1], f[2], MAT[f[3]], f[5]) for f in s.f + s.fardiga if l in f[4]], used)
+            h = coplanar(ob, antal=sum(l in f[4] for f in s.f))
             rep.append(len(h))
             if l == 0:
                 for q in h[:12]:
@@ -342,10 +345,10 @@ def djup(A, Q, ij):
     return best
 
 
-def coplanar(ob, tol=.0015):
+def coplanar(ob, tol=.0015, antal=None):
     """Ytor med samma normal i samma plan som överlappar (konvexa polygoner)."""
     me, g, hits = ob.data, collections.defaultdict(list), []
-    for p in me.polygons:
+    for p in me.polygons[:antal]:
         if p.area > 1e-6:
             g[tuple(round(c, 2) + 0.0 for c in p.normal)].append((p.normal.dot(p.center), p))
     for it in g.values():

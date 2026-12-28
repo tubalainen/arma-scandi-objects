@@ -25,7 +25,7 @@ VARLD, VGUID, GM = "SO_Test_Utstallning", "5A07E57A11D1DA7A", "{77C41EA429B6AC35
 BARING, HORN, SLUT, MITT, HALVGATA = 74.5, np.array([1169.4, 2665.5]), 655.0, 38.5, 8.0
 _t = math.radians(BARING)
 US, UQ = np.array([math.sin(_t), math.cos(_t)]), np.array([-math.cos(_t), math.sin(_t)])
-# Systembolaget, Alko och polishusen får inte plats på banan: de står i Worlds/SO_Test_Sexhus (tools/sexhus/run_sexhus.py)
+# Systembolaget, Alko och polishusen får inte plats i gatans kvarter: de står för sig på banans västra del, se nyheter()
 EGEN_VARLD = re.compile("/Services/Nordic/")
 EGNA_AFF = {"SO_Affisch_" + n for n in re.findall(r'"(\w+)": \("(?:systembolaget|alko|polis_)', (ROOT / "tools/sexhus/affischer.py").read_text(encoding="utf-8"))}
 LUCKA = 1.0
@@ -37,7 +37,8 @@ MATT = {"vagg_yta": 0.125, "bord_hojd": 0.8, **(json.loads((HERE / "matt.json").
 
 KVARTER = [("bostader", "Bostäder"), ("garage_bodar", "Garage och bodar"), ("lantbruk", "Lantbruk"), ("industri", "Industri och vattentorn"),
            ("samhalle", "Kyrka, skola och polishus"), ("handel", "Butiker, mack och kiosk"), ("jarnvag", "Järnväg"), ("smaobjekt", "Småobjekt"), ("utemiljo", "Utemiljö"),
-           ("nytt", "Nytt och övrigt"), ("inredning", "Tavlor, affischer, foton och mattor"), ("vatten", "Vid vattnet")]
+           ("nytt", "Nytt och övrigt"), ("inredning", "Tavlor, affischer, foton och mattor"), ("vatten", "Vid vattnet"),
+           ("sexhus", "Systembolaget, Alko och polishusen (västra delen)")]
 
 
 def kvarter(p):
@@ -362,6 +363,58 @@ def motivnamn():
         return lambda n: n
 
 
+# ---------- Systembolaget, Alko, polishusen, deras inredning och affischer: banans västra del, s -190 till -5 ----------
+def nyheter(g):
+    hus, delar, _ = G.poster()
+    egna = [p for p in hus if EGEN_VARLD.search(p["prefab"] or "") and p["publik"] and p["guid"]]
+    lost = [d for d in delar if d["publik"] and d["guid"] and EGEN_VARLD.search(d["prefab"] or "") and "/Inredning/" in d["prefab"]]
+    aff = [d for d in delar if d["publik"] and d["guid"] and d["namn"] in EGNA_AFF]
+    titel = motivnamn()
+
+    def satt(d, x, z, yaw, y, r, **kw):
+        g.platser.append(Plats(d["namn"], d["resurs"], "sexhus", x, z, yaw, y, r, d.get("svenskt_namn") or titel(d["namn"]), **kw))
+    for sida, namn in ((1, ("Polishus_SE",)), (-1, ("Systembolaget_01",))):
+        s0 = -100.0
+        for n in namn:
+            p = next(p for p in egna if p["namn"] == "SO_" + n)
+            yaw, os, oq, r = ruta_for(totalbox(p["prefab"]), 180 if p.get("framsida_grader") is None else p["framsida_grader"], sida, s0, 2.0 if sida > 0 else 0.0)
+            x, z = varld(os, oq)
+            satt(p, float(x), float(z), yaw, 0.0, r)
+            s0 = r[2] + 7
+    # platta saker hängs på två vita murar längst västerut, resten står i rader på marken
+    platt = [d for d in lost if re.search("Whiteboard|Anslagstavla|Fotovagg", d["namn"])]
+    fack = [aff[i:i + 2] for i in range(0, len(aff), 2)]
+    foto = [d for d in platt if "Fotovagg" in d["namn"]]
+    fack += [foto[i:i + 2] for i in range(0, len(foto), 2)] + [[d] for d in platt if d not in foto]
+    vb = G.bounds(G.prefab(VAGG.split("}")[1])[1])
+    for sida, del_ in ((1, fack[::2]), (-1, fack[1::2])):
+        yaw, os, oq, r = ruta_for((0, 0, vb[2], 3.0 * len(del_), 3, vb[5]), 0, sida, -186.0, 1.0)
+        x, z = varld(os, oq)
+        ax, az = math.cos(math.radians(yaw)), -math.sin(math.radians(yaw))
+        fx, fz = math.sin(math.radians(yaw)), math.cos(math.radians(yaw))
+        for i, f in enumerate(del_):
+            g.platser.append(Plats("vägg", VAGG, "sexhus", float(x + ax * 3 * i), float(z + az * 3 * i), yaw, 0.0, r, visas=False))
+            for j, d in enumerate(f):
+                bx = totalbox(d["prefab"])
+                u, ut = 3 * i + ((.85, 2.15)[j] if len(f) > 1 else 1.5), MATT["vagg_yta"] + max(.006, -bx[2] + .003)
+                px, pz = float(x + ax * u + fx * ut), float(z + az * u + fz * ut)
+                s, q = till_sq([(px, pz)])[0]
+                hojd = 0.02 if "Fotovagg" in d["namn"] else 1.6 - (bx[1] + bx[4]) / 2
+                satt(d, px, pz, yaw, hojd, (s - .3, q - .1, s + .3, q + .1))
+    pek = {}
+    for d in [d for d in lost if d not in platt]:
+        bx = totalbox(d["prefab"])
+        sida = 1 if "_Polis_" in d["namn"] else -1
+        rad = min((0, 1, 2), key=lambda k: pek.get((sida, k), -150.0))
+        yaw, os, oq, r = ruta_for(bx, 0, sida, pek.get((sida, rad), -150.0), 4.0 * rad)
+        x, z = varld(os, oq)
+        satt(d, float(x), float(z), yaw, 0.0, r)
+        pek[sida, rad] = r[2] + 1.6
+    if max(pek.values()) > -102:
+        g.varning.append(f"inredningsraderna når s {max(pek.values()):.0f}")
+    g.skarvar.insert(0, (-188.0, "Systembolaget, Alko och polishusen"))
+
+
 # ---------- sjöbodar, båthus och eka ----------
 NARA_GATAN = True                                       # ägaren 2026-12-22: närmaste havsstrand till gatan, inte sjöbodstrådens testplats
 
@@ -440,7 +493,7 @@ def strand():
 # ---------- kontroll ----------
 def kontroll(g):
     fel = []
-    synliga = [p for p in g.platser if p.kv not in ("inredning", "vatten") or not p.visas]
+    synliga = [p for p in g.platser if (p.kv not in ("inredning", "vatten") or not p.visas) and not (p.kv == "sexhus" and p.ruta[3] - p.ruta[1] < .21)]
     for i, p in enumerate(synliga):
         if p.kv == "vatten":
             continue
@@ -496,8 +549,8 @@ def skriv_varld(g, bas):
 
 
 def kamera():
-    """Startvy: från gatans västra ände, 12 m upp, blicken österut längs gatan."""
-    x, z = varld(START - 22, MITT)
+    """Startvy: från banans västra ände, 12 m upp, blicken österut förbi nyheterna och in på gatan."""
+    x, z = varld(-196, MITT)
     return f"{x:.1f} {mark(x, z) + 12:.1f} {z:.1f}|{US[0]:.3f} -0.12 {US[1]:.3f}"
 
 
@@ -526,7 +579,7 @@ def skriv_lista(g, planerade, utan, bort):
 
 
 FARG = {"bostader": "#d9705f", "garage_bodar": "#e0a458", "lantbruk": "#b98b5e", "industri": "#8d99ae", "samhalle": "#a58bc9", "handel": "#5fa8d3", "jarnvag": "#7a8f6a",
-        "smaobjekt": "#f2c14e", "utemiljo": "#7fb8a4", "nytt": "#cccccc", "inredning": "#e58fb1", "vatten": "#4b9fb5"}
+        "smaobjekt": "#f2c14e", "utemiljo": "#7fb8a4", "sexhus": "#6f8fd0", "nytt": "#cccccc", "inredning": "#e58fb1", "vatten": "#4b9fb5"}
 
 
 def rita(g):
@@ -534,7 +587,7 @@ def rita(g):
     F = lambda n, fet=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if fet else "segoeui.ttf"), n)  # noqa: E731
     gata = [p for p in g.platser if p.kv != "vatten"]
     slut = max(p.ruta[2] for p in gata) + 6
-    sk, brytning = 8, [START - 5]                        # nya rader börjar vid ett kvarter, högst cirka 230 m per rad
+    sk, brytning = 8, [g.skarvar[0][0] - 3]                        # nya rader börjar vid ett kvarter, högst cirka 230 m per rad
     for (s, _), (nasta, _) in zip(g.skarvar[1:], g.skarvar[2:] + [(slut, "")]):
         if nasta - brytning[-1] > 230:
             brytning.append(s)
@@ -629,6 +682,7 @@ def rita_fast(g):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     g, planerade, utan, bort = stall_allt()
+    nyheter(g)
     for i, p in enumerate([p for p in g.platser if p.visas], 1):
         p.nr = i
     g.tomter, saknas = F.bygg(sys.modules[__name__])
@@ -643,7 +697,7 @@ def main():
         (x, z), (a, c) = varld(s, q), varld(s2, q2)
         y = mark(x, z) + upp
         return f"{x:.1f} {y:.1f} {z:.1f}|{a - x:.3f} {mark(a, c) + upp2 - y:.3f} {c - z:.3f}"
-    (TMP / "cam_gm.txt").write_text(vy(-75, 128, 26, 60, 112) + "\n", encoding="utf-8")
+    (TMP / "cam_gm.txt").write_text(vy(-197, 37, 13, -60, 38.5, 3.0) + "\n", encoding="utf-8")
     S = []
     for t in g.tomter:
         if t.djup:

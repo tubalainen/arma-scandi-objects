@@ -1,0 +1,4 @@
+MatPBRBasic {
+ MetalnessScale 0
+ BCRMap "{B5F786D3A15C1BB9}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_InredGrafik_BCR.edds"
+}

@@ -944,5 +944,27 @@
    0.256
   ],
   "ref": "{97FF4DA84258FBAF}Prefabs/Props/Civilian/TableSink_01.et"
+ },
+ "ClockWall_01": {
+  "b": [
+   -0.203,
+   -0.208,
+   0.0,
+   0.197,
+   0.215,
+   0.045
+  ],
+  "ref": "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et"
+ },
+ "FirstAidBox_01": {
+  "b": [
+   -0.195,
+   -0.0,
+   -0.074,
+   0.195,
+   0.52,
+   0.097
+  ],
+  "ref": "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et"
  }
 }
