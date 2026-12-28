@@ -54,6 +54,8 @@ DRY = os.environ.get("SO_DRYRUN")      # torrkörning: skriv i den mappen i stä
 
 
 def write(rel: str, text: str, cls: str) -> str:
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parents[0] / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter
     path = (Path(DRY) if DRY else MOD) / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")

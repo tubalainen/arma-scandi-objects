@@ -1,0 +1,591 @@
+{
+ "Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et": {
+  "5CFCCAEF454065CA": {
+   "namn": "SignIndustrial_20x20_1_WC",
+   "hus": "SO_Fabrik",
+   "varfor": "skymdes av annat",
+   "arvt": true,
+   "till": "-14.792 1.639 2.55",
+   "fran": "-14.9420 1.6890 2.5500"
+  },
+  "5CFCCAEF45406553": {
+   "namn": "SignIndustrial_50x70_1_Energy",
+   "hus": "SO_Fabrik",
+   "varfor": "skymdes av annat",
+   "arvt": true,
+   "till": "-18.3 2.074 1.656",
+   "fran": "-18.3000 1.8240 1.6560"
+  },
+  "5CFCCAEF454065EC": {
+   "namn": "SignIndustrial_30x100_1_NoParking",
+   "hus": "SO_Fabrik",
+   "varfor": "bakom lasttaket",
+   "arvt": true,
+   "till": "-18.7162 2.204 -3.853",
+   "angles": "0 270.000 0",
+   "fran": "1.7450 5.2520 17.0410"
+  },
+  "E28B0BCBA84C69F5": {
+   "namn": "SO_Tavla_Small_BonadSvenskTiger",
+   "hus": "SO_Fabrik",
+   "varfor": "skymdes av annat",
+   "till": "-9.082 1.7 8.95",
+   "fran": "-9.082 1.7 10.75"
+  },
+  "19FA04FC7B3A53EC": {
+   "namn": "SO_Affisch_Fika",
+   "hus": "SO_Fabrik",
+   "varfor": "klipptes av plåtskåpet",
+   "till": "14.7 1.7 -6.496",
+   "fran": "15 1.7 -6.496"
+  },
+  "979D43159847AF0F": {
+   "namn": "SO_Affisch_Nationaldag",
+   "hus": "SO_Fabrik",
+   "varfor": "inne i en pelare",
+   "till": "14.7 7.79 9.172",
+   "angles": "0 180.000 0",
+   "fran": "-0.495 1.7 12"
+  },
+  "7E120AA9BB7F795A": {
+   "namn": "SO_Affisch_Loppis",
+   "hus": "SO_Fabrik",
+   "varfor": "hängde fritt i luften",
+   "till": "-9.1038 1.7 2.55",
+   "angles": "0 90.000 0",
+   "fran": "12.995 1.7 15"
+  },
+  "8B90A7B7B619EF5D": {
+   "namn": "SO_Affisch_Norrland",
+   "hus": "SO_Fabrik",
+   "varfor": "satt inne i väggen",
+   "till": "13.8 1.7 -6.496",
+   "angles": "0 0.000 0",
+   "fran": "14 1.7 2.615"
+  },
+  "FD5E6039E900F3E6": {
+   "namn": "SO_Affisch_Allemansratten",
+   "hus": "SO_Fabrik",
+   "varfor": "satt inne i väggen",
+   "till": "-9.1038 1.7 4.95",
+   "angles": "0 90.000 0",
+   "fran": "16.655 1.7 11.4"
+  },
+  "73AFE7D4F84072EC": {
+   "namn": "SO_Tavla_Big_Stadshuset",
+   "hus": "SO_Fabrik",
+   "varfor": "bakom trappan",
+   "till": "-9.1048 1.74 1.35",
+   "angles": "0 90.000 0",
+   "fran": "13.5 1.74 9.172"
+  },
+  "FD2EEA7665BE967E": {
+   "namn": "SO_Affisch_Midsommar",
+   "hus": "SO_Fabrik",
+   "varfor": "hängde fritt i luften",
+   "till": "-9.1038 1.74 6.15",
+   "angles": "0 90.000 0",
+   "fran": "-5.5 1.7 9.403"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Villa60/Furniture/SO_Villa60_furniture_sv.et": {
+  "2256011463C2C418": {
+   "namn": "SO_Affisch_Fika",
+   "hus": "SO_Villa60_TegelRod",
+   "varfor": "krockade med bonaden",
+   "till": "0.5649 1.6 -4.12",
+   "fran": "0.565 1.600 -3.300"
+  },
+  "025240BC72E2EFCC": {
+   "namn": "SO_Affisch_Norrland",
+   "hus": "SO_Villa60_TegelRod",
+   "varfor": "satt inne i väggen",
+   "till": "2 1.55 -4.76",
+   "fran": "2.000 1.550 -4.775"
+  },
+  "73338B3F24F36B8D": {
+   "namn": "SO_Tavla_Big_Molnet",
+   "hus": "SO_Villa60_TegelRod",
+   "varfor": "bakom köksskåpet",
+   "till": "3.7209 1.75 0.2",
+   "fran": "3.765 1.750 3.050"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Friggebod_Falu_furniture.et": {
+  "488A42E3AD009603": {
+   "namn": "SO_Tavla_Small_BonadMorgonstund",
+   "hus": "SO_Friggebod_Falu",
+   "varfor": "en bräda gick igenom motivet",
+   "till": "-2.003 1.65 0.604",
+   "fran": "-2.025 1.65 0.604"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Forrad_Falu_furniture.et": {
+  "0A26077C4853C96D": {
+   "namn": "SO_Affisch_Allemansratten",
+   "hus": "SO_Forrad_Falu",
+   "varfor": "mellan bjälken och säcken",
+   "till": "-0.541 1.632 -1.1421",
+   "fran": "0.009 1.932 -1.154"
+  }
+ },
+ "Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Tegel_furniture.et": {
+  "949399A16830F3D0": {
+   "namn": "SO_Affisch_Loppis",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "elskåpet",
+   "till": "-2.54 2.3 0.875",
+   "fran": "-2.54 2.2 0.875"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Gul_furniture.et": {
+  "CECEF36A550C3365": {
+   "namn": "SO_Affisch_Norrland",
+   "hus": "SO_Garage_Vit",
+   "varfor": "satt inne i väggen",
+   "till": "0.902 1.559 -3.943",
+   "fran": "0.902 1.559 -3.958"
+  },
+  "E324613453F3067B": {
+   "namn": "SO_Affisch_Dansband",
+   "hus": "SO_Garage_Vit",
+   "varfor": "satt inne i väggen",
+   "till": "-0.898 1.559 -3.943",
+   "fran": "-0.898 1.559 -3.958"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et": {
+  "CECEF36A550C3365": {
+   "namn": "SO_Affisch_Norrland",
+   "hus": "SO_Garage_Vit",
+   "varfor": "satt inne i väggen",
+   "till": "0.902 1.559 -3.943",
+   "fran": "0.902 1.559 -3.958"
+  },
+  "E324613453F3067B": {
+   "namn": "SO_Affisch_Dansband",
+   "hus": "SO_Garage_Vit",
+   "varfor": "satt inne i väggen",
+   "till": "-0.898 1.559 -3.943",
+   "fran": "-0.898 1.559 -3.958"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_04.et": {
+  "091F90D8E14FFA27": {
+   "namn": "SO_Tavla_Big_BonadVantar",
+   "hus": "SO_Radhus_4",
+   "varfor": "satt inne i väggen",
+   "till": "-13.003 1.99 -3.8",
+   "fran": "-13.045 1.99 -3.8"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_02.et": {
+  "AAA3C85B8A1309C3": {
+   "namn": "SO_Tavla_Big_Tuvstarr",
+   "hus": "SO_Radhus_4",
+   "varfor": "satt inne i väggen",
+   "till": "6.403 4.99 -3.85",
+   "fran": "6.445 4.99 -3.85"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et": {
+  "53D4C19459E61E78": {
+   "namn": "SO_Skola_Text_P_Zytronix",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "sockeln",
+   "till": "6 1.45 5.36",
+   "fran": "6.000 1.200 5.360"
+  },
+  "C16EAD3A112898B8": {
+   "namn": "SO_Skola_Text_P_MNilsson",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "sockeln",
+   "till": "20 1.4 5.36",
+   "fran": "20.000 1.200 5.360"
+  },
+  "ECFD8E721519F50D": {
+   "namn": "SO_Skola_Text_P_Affe",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "sockeln",
+   "till": "3 1.45 5.36",
+   "fran": "3.000 1.200 5.360"
+  },
+  "359AF0A2DABC3AFD": {
+   "namn": "SO_Skola_Text_Manfred",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "fönsterblecket",
+   "till": "22.6 1.28 -7.28",
+   "fran": "22.600 1.400 -7.280"
+  },
+  "B6A5E547DB85682A": {
+   "namn": "SO_Skola_Text_P_Glende",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "stupröret",
+   "till": "-12.4615 1.4575 -7.28",
+   "fran": "-13.500 1.300 -7.280"
+  },
+  "42C5148CB8B5C1AA": {
+   "namn": "SO_Skola_Text_P_Stockholm",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "stupröret",
+   "till": "-8.8012 1.3222 -7.28",
+   "fran": "-9.000 1.300 -7.280"
+  },
+  "21DC676D9C8FA055": {
+   "namn": "SO_Skola_Text_P_Papa",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "2.0928 2.132 1.028",
+   "fran": "1.500 2.225 1.040"
+  },
+  "B0394C27A501A162": {
+   "namn": "SO_Skola_Text_P_Derp",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.6099 9.588 1.0271",
+   "fran": "23.500 9.453 1.060"
+  },
+  "B88883AE8CF92A97": {
+   "namn": "SO_Skola_Text_P_Potatosmoose",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "-16.4947 9.362 1.015",
+   "fran": "-15.750 9.272 1.020"
+  },
+  "53D0F41D396FD808": {
+   "namn": "SO_Skola_Text_P_Wojtek",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "-17.1784 2.4854 -1.244",
+   "fran": "-16.000 2.261 -1.250"
+  },
+  "F2CDAA142E65CC30": {
+   "namn": "SO_Skola_Text_P_Steffe",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.6567 5.9621 1.0291",
+   "fran": "24.000 5.823 1.060"
+  },
+  "4FF8037A0943C583": {
+   "namn": "SO_Skola_Text_P_Celty",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "-1.3473 9.4146 1.028",
+   "fran": "0.000 9.497 1.040"
+  },
+  "6955915A58F0EC8F": {
+   "namn": "SO_Skola_Text_P_KungAlvin",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "krukväxten",
+   "till": "12.992 9.0404 2.9084",
+   "fran": "13.000 9.200 4.100"
+  },
+  "3BDD28481C270AEC": {
+   "namn": "SO_Skola_Text_P_Narr",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "15 2.56 1.035",
+   "fran": "15.000 2.560 1.050"
+  },
+  "965479B7E272A1B9": {
+   "namn": "SO_Skola_Text_P_Zydur",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "22.75 2.678 -1.202",
+   "fran": "22.750 2.558 -1.220"
+  },
+  "3B16A85FE1EA6994": {
+   "namn": "SO_Skola_Text_P_Lovet",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "-0.5 2.457 1.019",
+   "fran": "-0.500 2.457 1.040"
+  },
+  "57D205CB75B4CDAF": {
+   "namn": "SO_Skola_Text_P_Drengr",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "24.5 2.472 1.0291",
+   "fran": "24.500 2.472 1.060"
+  },
+  "80C5ACEDF180B00D": {
+   "namn": "SO_Skola_Text_P_Jarnan",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "10.5 5.637 1.036",
+   "fran": "10.500 5.637 1.050"
+  },
+  "ABFD56668FB1B2D2": {
+   "namn": "SO_Skola_Text_P_Isern",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "-16 9.113 -1.246",
+   "fran": "-16.000 9.113 -1.260"
+  },
+  "0B508598FE4CECE2": {
+   "namn": "SO_Skola_Text_P_HankTeve",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "10.5 9.315 1.032",
+   "fran": "10.500 9.315 1.050"
+  },
+  "C0E477592D31CDF2": {
+   "namn": "SO_Skola_Text_P_Falken",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "12.987 2.45 2.3",
+   "fran": "13.000 2.450 2.300"
+  },
+  "8616F90B4E9AF07A": {
+   "namn": "SO_Skola_Text_P_Greger",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "spolröret",
+   "till": "-15.3778 9.26 -1.48",
+   "fran": "-15.020 9.300 -1.480"
+  },
+  "43FE1F9A93C12CAC": {
+   "namn": "SO_Skola_Text_P_Liberator",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "spolröret",
+   "till": "-14.1586 9.2194 -1.48",
+   "fran": "-13.800 9.250 -1.480"
+  },
+  "DDE5BB3D0922CE4A": {
+   "namn": "SO_Skola_Text_P_Kreb",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "spolröret",
+   "till": "-15.3559 5.852 -1.48",
+   "fran": "-15.020 5.800 -1.480"
+  },
+  "B31BEB7DDF211FA9": {
+   "namn": "SO_Skola_Text_P_Korkza",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "spolröret",
+   "till": "-13.9986 5.7266 -1.48",
+   "fran": "-13.800 5.750 -1.480"
+  },
+  "1FF0220896E185C7": {
+   "namn": "SO_Skola_Text_P_Berlin",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "spolröret",
+   "till": "-15.3793 2.4209 -1.48",
+   "fran": "-15.020 2.400 -1.480"
+  },
+  "43D66B7F5878E741": {
+   "namn": "SO_Skola_Text_P_Willub",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "spolröret",
+   "till": "-14.1332 2.2817 -1.48",
+   "fran": "-13.800 2.350 -1.480"
+  },
+  "8A2F07E002F1BDC4": {
+   "namn": "SO_Tavla_Small_AffischLoppis",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "13.22 9.4 -2.65",
+   "angles": "0 90.000 0",
+   "fran": "20.700 9.400 -1.430"
+  },
+  "B90FE5E65928A5BA": {
+   "namn": "SO_Tavla_Small_Midsommardans",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.3 9.4 -1.4521",
+   "fran": "21.700 9.400 -1.430"
+  },
+  "C86B9B8BA1A77095": {
+   "namn": "SO_Tavla_Small_BonadSvenskTiger",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "21.7 5.9 -1.4531",
+   "fran": "21.700 5.900 -1.430"
+  },
+  "5C4B014DC48B3C83": {
+   "namn": "SO_Tavla_Small_AffischFika",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.35 5.9 -1.4541",
+   "fran": "20.700 5.900 -1.430"
+  },
+  "6E71919CEA54B008": {
+   "namn": "SO_Tavla_Small_AffischAllemansratten",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.5 2.5 -1.4521",
+   "fran": "20.700 2.500 -1.430"
+  },
+  "77DB2A8549AD031F": {
+   "namn": "SO_Tavla_Small_Dalahast",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "21.9 2.5 -1.4521",
+   "fran": "21.700 2.500 -1.430"
+  },
+  "65FCB1E3830EC39F": {
+   "namn": "SO_Tavla_Big_BonadHjarterum",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "svarta tavlan",
+   "till": "13.2301 6.18 -2.863",
+   "fran": "13.221 6.18 -5.863"
+  },
+  "65FCB1E38367431F": {
+   "namn": "ClockWall_01",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "svarta tavlan",
+   "till": "13.2209 6.813 -3.734",
+   "fran": "13.221 6.363 -3.734"
+  },
+  "65FCB1E3836DA762": {
+   "namn": "SO_Tavla_Big_BonadHallTruten",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "krukväxten",
+   "till": "23.282 3.288 1.244",
+   "fran": "23.282 2.988 1.244"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et": {
+  "8A2F07E002F1BDC4": {
+   "namn": "SO_Tavla_Small_AffischLoppis",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "13.22 9.4 -2.65",
+   "angles": "0 90.000 0",
+   "fran": "20.700 9.400 -1.430"
+  },
+  "B90FE5E65928A5BA": {
+   "namn": "SO_Tavla_Small_Midsommardans",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.3 9.4 -1.4521",
+   "fran": "21.700 9.400 -1.430"
+  },
+  "C86B9B8BA1A77095": {
+   "namn": "SO_Tavla_Small_BonadSvenskTiger",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "satt inne i väggen",
+   "till": "21.7 5.9 -1.4531",
+   "fran": "21.700 5.900 -1.430"
+  },
+  "5C4B014DC48B3C83": {
+   "namn": "SO_Tavla_Small_AffischFika",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.35 5.9 -1.4541",
+   "fran": "20.700 5.900 -1.430"
+  },
+  "6E71919CEA54B008": {
+   "namn": "SO_Tavla_Small_AffischAllemansratten",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "22.5 2.5 -1.4521",
+   "fran": "20.700 2.500 -1.430"
+  },
+  "77DB2A8549AD031F": {
+   "namn": "SO_Tavla_Small_Dalahast",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "skymdes av annat",
+   "till": "21.9 2.5 -1.4521",
+   "fran": "21.700 2.500 -1.430"
+  },
+  "65FCB1E3830EC39F": {
+   "namn": "SO_Tavla_Big_BonadHjarterum",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "svarta tavlan",
+   "till": "13.2301 6.18 -2.863",
+   "fran": "13.221 6.18 -5.863"
+  },
+  "65FCB1E38367431F": {
+   "namn": "ClockWall_01",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "svarta tavlan",
+   "till": "13.2209 6.813 -3.734",
+   "fran": "13.221 6.363 -3.734"
+  },
+  "65FCB1E3836DA762": {
+   "namn": "SO_Tavla_Big_BonadHallTruten",
+   "hus": "SO_Skola_Tegel",
+   "varfor": "krukväxten",
+   "till": "23.282 3.288 1.244",
+   "fran": "23.282 2.988 1.244"
+  }
+ },
+ "Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et": {
+  "98A6FFC47EEC9D5F": {
+   "namn": "SO_Kyrkkonst_Altartavla",
+   "hus": "SO_Kyrka_Landsort",
+   "varfor": "fönstret",
+   "till": "0 1.84 -11.437",
+   "fran": "0 2.14 -11.437"
+  },
+  "4300C420717DBB9D": {
+   "namn": "SO_Kyrkkonst_Bonad_Herde",
+   "hus": "SO_Kyrka_Landsort",
+   "varfor": "pelaren",
+   "till": "-4.371 1.68 -0.15",
+   "fran": "-4.371 1.98 -0.75"
+  },
+  "D7E06D24DD53B8A0": {
+   "namn": "SO_Kyrkkonst_Bonad_Kommen",
+   "hus": "SO_Kyrka_Landsort",
+   "varfor": "pelaren",
+   "till": "4.371 1.68 -0.15",
+   "fran": "4.371 1.98 -0.75"
+  }
+ },
+ "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et": {
+  "09AC6E36CEB1D922": {
+   "namn": "NoticeBoardCork_01",
+   "hus": "SO_Bensinstation_Butik",
+   "varfor": "förbandslådan",
+   "till": "-2.741 1.2 -1.979",
+   "fran": "-2.591 1.2 -1.979"
+  },
+  "A25796EC31E78CFD": {
+   "namn": "SO_Affisch_Socialmoderaterna",
+   "hus": "SO_Bensinstation_Butik",
+   "varfor": "läskkylen",
+   "till": "7.194 1.8 -2.4",
+   "angles": "0 270.000 0",
+   "fran": "0.7 1.7 -1.834"
+  },
+  "5CCA2B59B8D57AAD": {
+   "namn": "SO_Affisch_Dansband",
+   "hus": "SO_Bensinstation_Butik",
+   "varfor": "läskkylen",
+   "till": "-4.606 1.7 -4.35",
+   "angles": "0 270.000 0",
+   "fran": "1.7 1.7 -1.834"
+  },
+  "A807928A1C8C9E31": {
+   "namn": "SO_Affisch_Arvikafestivalen2004",
+   "hus": "SO_Bensinstation_Butik",
+   "varfor": "läskkylen",
+   "till": "1.2 1.71 -1.9659",
+   "angles": "0 180.000 0",
+   "fran": "2.7 1.7 -1.834"
+  }
+ },
+ "Prefabs/Structures/Infrastructure/Nordic/Station/Furniture/SO_Station_01_furniture_01.et": {
+  "450A5A598010257B": {
+   "namn": "SO_Reklam_Bavertand",
+   "hus": "SO_Station_01",
+   "varfor": "satt inne i väggen",
+   "till": "-8.6699 2.2 2.7",
+   "fran": "-8.695 2.2 2.7"
+  },
+  "2F011238A0C30875": {
+   "namn": "SO_Reklam_Lingona",
+   "hus": "SO_Station_01",
+   "varfor": "papperskorgen",
+   "till": "-2.875 2.22 0.55",
+   "fran": "-2.875 2.1 0.55"
+  },
+  "C020828FCE74092C": {
+   "namn": "SO_Reklam_TimmerTage",
+   "hus": "SO_Station_01",
+   "varfor": "säcken",
+   "till": "-9.005 2.5 -1.2",
+   "fran": "-9.005 2.35 -1.2"
+  }
+ }
+}

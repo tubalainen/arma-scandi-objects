@@ -191,7 +191,9 @@ def prefab(rel, text):
         else:
             ut.append(rader[k]); k += 1
     ut += rader[slut:]
-    return "\n".join(ut) + ("\n" if nl else "")
+    text = "\n".join(ut) + ("\n" if nl else "")
+    import os as _o, sys as _s; _s.path.append(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "vaggsaker")); import ratta  # noqa: E401,E702
+    return ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter (färdiga koordinater)
 
 
 def speltest(text):

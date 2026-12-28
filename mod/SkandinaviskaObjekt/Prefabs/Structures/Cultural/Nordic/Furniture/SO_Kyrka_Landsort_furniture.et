@@ -103,7 +103,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{60F64DBA6103E8F2}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Kommen.et" {
    ID "D7E06D24DD53B8A0"
-   coords 4.371 1.98 -0.75
+   coords 4.371 1.68 -0.15
    angles 0 270 0
   }
   GenericEntity : "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et" {
@@ -118,7 +118,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{125B037DF225CACB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Herde.et" {
    ID "4300C420717DBB9D"
-   coords -4.371 1.98 -0.75
+   coords -4.371 1.68 -0.15
    angles 0 90 0
   }
   GenericEntity : "{616E0E8A123F21DD}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Barnen.et" {
@@ -164,7 +164,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{F01F4C2EE9B6EBB6}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Altartavla.et" {
    ID "98A6FFC47EEC9D5F"
-   coords 0 2.14 -11.437
+   coords 0 1.84 -11.437
   }
   GenericEntity : "{E2B3640DEE74B0CB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Valkommen.et" {
    ID "7C6CC87C93750D7C"

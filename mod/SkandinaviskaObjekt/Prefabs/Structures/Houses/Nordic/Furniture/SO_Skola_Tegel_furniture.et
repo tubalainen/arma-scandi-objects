@@ -987,7 +987,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
    ID "65FCB1E3830EC39F"
-   coords 13.221 6.18 -5.863
+   coords 13.2301 6.18 -2.863
    angles 0 90 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
@@ -2603,7 +2603,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
    ID "65FCB1E3836DA762"
-   coords 23.282 2.988 1.244
+   coords 23.282 3.288 1.244
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
    ID "65FCB1E3836DA763"
@@ -2942,7 +2942,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "65FCB1E38367431F"
-   coords 13.221 6.363 -3.734
+   coords 13.2209 6.813 -3.734
    angles 0 90 0
   }
   GenericEntity : "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et" {
@@ -3664,12 +3664,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{130E5378948183F4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et" {
    ID "6E71919CEA54B008"
-   coords 20.700 2.500 -1.430
+   coords 22.5 2.5 -1.4521
    angles 0 180 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
    ID "77DB2A8549AD031F"
-   coords 21.700 2.500 -1.430
+   coords 21.9 2.5 -1.4521
    angles 0 180 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
@@ -3819,12 +3819,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{0A9131CE6BBF6C22}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et" {
    ID "5C4B014DC48B3C83"
-   coords 20.700 5.900 -1.430
+   coords 22.35 5.9 -1.4541
    angles 0 180 0
   }
   GenericEntity : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
    ID "C86B9B8BA1A77095"
-   coords 21.700 5.900 -1.430
+   coords 21.7 5.9 -1.4531
    angles 0 180 0
   }
   GenericEntity : "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et" {
@@ -3974,12 +3974,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et" {
    ID "8A2F07E002F1BDC4"
-   coords 20.700 9.400 -1.430
-   angles 0 180 0
+   coords 13.22 9.4 -2.65
+   angles 0 90.000 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
    ID "B90FE5E65928A5BA"
-   coords 21.700 9.400 -1.430
+   coords 22.3 9.4 -1.4521
    angles 0 180 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
@@ -3999,13 +3999,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D974CF6F085FD278}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Willub.et" {
    ID "43D66B7F5878E741"
-   coords -13.800 2.350 -1.480
+   coords -14.1332 2.2817 -1.48
    angles 0 180 11.6
    scale 0.475
   }
   GenericEntity : "{0C6F016550152649}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Berlin.et" {
    ID "1FF0220896E185C7"
-   coords -15.020 2.400 -1.480
+   coords -15.3793 2.4209 -1.48
    angles 0 180 -3.3
    scale 0.507
   }
@@ -4029,7 +4029,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{DAFB379E531A52BC}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Falken.et" {
    ID "C0E477592D31CDF2"
-   coords 13.000 2.450 2.300
+   coords 12.987 2.45 2.3
    angles 0 270 8.6
    scale 0.625
   }
@@ -4041,13 +4041,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{4BFF2B5DACE6BEA6}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Korkza.et" {
    ID "B31BEB7DDF211FA9"
-   coords -13.800 5.750 -1.480
+   coords -13.9986 5.7266 -1.48
    angles 0 180 6.7
    scale 0.339
   }
   GenericEntity : "{3A37F475A962E65B}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Kreb.et" {
    ID "DDE5BB3D0922CE4A"
-   coords -15.020 5.800 -1.480
+   coords -15.3559 5.852 -1.48
    angles 0 180 -8.8
    scale 0.432
   }
@@ -4083,13 +4083,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{AF773EB2309605FA}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Liberator.et" {
    ID "43FE1F9A93C12CAC"
-   coords -13.800 9.250 -1.480
+   coords -14.1586 9.2194 -1.48
    angles 0 180 4.9
    scale 0.396
   }
   GenericEntity : "{4EFC2DD0B851F314}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Greger.et" {
    ID "8616F90B4E9AF07A"
-   coords -15.020 9.300 -1.480
+   coords -15.3778 9.26 -1.48
    angles 0 180 6.4
    scale 0.475
   }
@@ -4119,37 +4119,37 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{A047CF77580263FE}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_KungAlvin.et" {
    ID "6955915A58F0EC8F"
-   coords 13.000 9.200 4.100
+   coords 12.992 9.0404 2.9084
    angles 0 270 6.7
    scale 0.625
   }
   GenericEntity : "{D2570B978832602E}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_HankTeve.et" {
    ID "0B508598FE4CECE2"
-   coords 10.500 9.315 1.050
+   coords 10.5 9.315 1.032
    angles 0 180 -3.5
    scale 0.667
   }
   GenericEntity : "{9A540A89C9217687}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Isern.et" {
    ID "ABFD56668FB1B2D2"
-   coords -16.000 9.113 -1.260
+   coords -16 9.113 -1.246
    angles 0 0 -4.1
    scale 0.446
   }
   GenericEntity : "{9FAD3CE7E582C202}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Jarnan.et" {
    ID "80C5ACEDF180B00D"
-   coords 10.500 5.637 1.050
+   coords 10.5 5.637 1.036
    angles 0 180 3.6
    scale 0.568
   }
   GenericEntity : "{21F087E1E9FA4706}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Celty.et" {
    ID "4FF8037A0943C583"
-   coords 0.000 9.497 1.040
+   coords -1.3473 9.4146 1.028
    angles 0 180 3.5
    scale 0.521
   }
   GenericEntity : "{9595166EBACE70D7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Steffe.et" {
    ID "F2CDAA142E65CC30"
-   coords 24.000 5.823 1.060
+   coords 22.6567 5.9621 1.0291
    angles 0 180 -5.9
    scale 0.625
   }
@@ -4173,13 +4173,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{268844E08840B503}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Drengr.et" {
    ID "57D205CB75B4CDAF"
-   coords 24.500 2.472 1.060
+   coords 24.5 2.472 1.0291
    angles 0 180 -10.4
    scale 0.521
   }
   GenericEntity : "{77C9B68059516F3C}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Lovet.et" {
    ID "3B16A85FE1EA6994"
-   coords -0.500 2.457 1.040
+   coords -0.5 2.457 1.019
    angles 0 180 8.3
    scale 0.625
   }
@@ -4191,7 +4191,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{642DD4A149180C06}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Zydur.et" {
    ID "965479B7E272A1B9"
-   coords 22.750 2.558 -1.220
+   coords 22.75 2.678 -1.202
    angles 0 0 -8.2
    scale 0.446
   }
@@ -4215,25 +4215,25 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{AA454C7E8B7DFBF7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Narr.et" {
    ID "3BDD28481C270AEC"
-   coords 15.000 2.560 1.050
+   coords 15 2.56 1.035
    angles 0 180 7.1
    scale 0.667
   }
   GenericEntity : "{949AE81F39AB9060}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Wojtek.et" {
    ID "53D0F41D396FD808"
-   coords -16.000 2.261 -1.250
+   coords -17.1784 2.4854 -1.244
    angles 0 0 10.8
    scale 0.446
   }
   GenericEntity : "{23EFBB0D18BDD34E}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Potatosmoose.et" {
    ID "B88883AE8CF92A97"
-   coords -15.750 9.272 1.020
+   coords -16.4947 9.362 1.015
    angles 0 180 -6.9
    scale 0.568
   }
   GenericEntity : "{9334AD2D39AA3319}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Derp.et" {
    ID "B0394C27A501A162"
-   coords 23.500 9.453 1.060
+   coords 22.6099 9.588 1.0271
    angles 0 180 -8.6
    scale 0.521
   }
@@ -4257,7 +4257,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{7BCC3AA7C26EADFA}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Papa.et" {
    ID "21DC676D9C8FA055"
-   coords 1.500 2.225 1.040
+   coords 2.0928 2.132 1.028
    angles 0 180 -8.9
    scale 0.568
   }
@@ -4275,7 +4275,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{950BC31D3DBAA048}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Stockholm.et" {
    ID "42C5148CB8B5C1AA"
-   coords -9.000 1.300 -7.280
+   coords -8.8012 1.3222 -7.28
    angles 0 180 6.4
    scale 1.467
   }
@@ -4305,7 +4305,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{E5E1C951EF4B6373}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Affe.et" {
    ID "ECFD8E721519F50D"
-   coords 3.000 1.200 5.360
+   coords 3 1.45 5.36
    angles 0 0 11.7
    scale 1.467
   }
@@ -4317,7 +4317,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{3DA195DDE4DC70FE}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_MNilsson.et" {
    ID "C16EAD3A112898B8"
-   coords 20.000 1.200 5.360
+   coords 20 1.4 5.36
    angles 0 0 6.2
    scale 1.25
   }
@@ -4329,13 +4329,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{76E6BC3CD0502C50}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Glende.et" {
    ID "B6A5E547DB85682A"
-   coords -13.500 1.300 -7.280
+   coords -12.4615 1.4575 -7.28
    angles 0 180 8.6
    scale 1.375
   }
   GenericEntity : "{E90B62A210408096}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Zytronix.et" {
    ID "53D4C19459E61E78"
-   coords 6.000 1.200 5.360
+   coords 6 1.45 5.36
    angles 0 0 11.0
    scale 1.467
   }
@@ -4377,7 +4377,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{F612B6850CA6EC49}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_Manfred.et" {
    ID "359AF0A2DABC3AFD"
-   coords 22.600 1.400 -7.280
+   coords 22.6 1.28 -7.28
    angles 0 180 -5.7
    scale 1.15
   }

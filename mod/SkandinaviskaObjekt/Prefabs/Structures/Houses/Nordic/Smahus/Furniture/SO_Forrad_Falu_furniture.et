@@ -13,7 +13,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "0A26077C4853C96D"
-   coords 0.009 1.932 -1.154
+   coords -0.541 1.632 -1.1421
   }
   GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
    ID "E4720CA0DABEA088"

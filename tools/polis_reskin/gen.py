@@ -34,6 +34,8 @@ def put(p, t):
 
 def write(rel, text, cls):
     """.meta skrivs bara om den saknas: ett GUID byts aldrig."""
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parents[1] / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter
     put(UT / rel, text); m = UT / (rel + ".meta")
     if not m.exists():
         put(m, "\n".join(["MetaFileClass {", f' Name "{{{gid("res:" + rel)}}}{rel}"', " Configurations {"] + [s for i, p in enumerate(["PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"]) for s in (f"  {cls} {p}{'' if i == 0 else ' : PC'} {{", "  }")] + [" }", "}", ""]))

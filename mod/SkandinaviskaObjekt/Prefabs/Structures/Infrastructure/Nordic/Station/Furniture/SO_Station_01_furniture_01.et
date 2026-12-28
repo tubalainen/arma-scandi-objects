@@ -748,7 +748,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{5C7F46A1418E2220}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Lingona.et" {
    ID "2F011238A0C30875"
-   coords -2.875 2.1 0.55
+   coords -2.875 2.22 0.55
    angles 0 90 0
   }
   GenericEntity : "{E24565A64F7238E4}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Skogsnet.et" {
@@ -763,12 +763,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C906B9209571C76E}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bavertand.et" {
    ID "450A5A598010257B"
-   coords -8.695 2.2 2.7
+   coords -8.6699 2.2 2.7
    angles 0 90 0
   }
   GenericEntity : "{AC9E7BAFB2F64A60}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_TimmerTage.et" {
    ID "C020828FCE74092C"
-   coords -9.005 2.35 -1.2
+   coords -9.005 2.5 -1.2
    angles 0 270 0
   }
   GenericEntity : "{6FD987C5E015D71A}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bergvall.et" {

@@ -183,7 +183,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{CC7A8A16DF23576C}" {
     }
    }
-   coords -13.045 1.99 -3.8
+   coords -13.003 1.99 -3.8
    angles 0 90 0
   }
   GenericEntity : "{D0713075267E06F4}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainsWindow_01_V1_big_folded_V1.et" {

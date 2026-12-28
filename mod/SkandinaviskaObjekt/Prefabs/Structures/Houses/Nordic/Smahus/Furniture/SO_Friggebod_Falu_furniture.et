@@ -40,7 +40,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et" {
    ID "488A42E3AD009603"
-   coords -2.025 1.65 0.604
+   coords -2.003 1.65 0.604
    angles 0 90 0
   }
   GenericEntity : "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et" {

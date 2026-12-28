@@ -321,7 +321,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{135C2D760B23BFB5}" {
     }
    }
-   coords 6.445 4.99 -3.85
+   coords 6.403 4.99 -3.85
    angles 0 270 0
   }
   GenericEntity : "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et" {

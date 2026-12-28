@@ -662,3 +662,14 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Prov 2026-12-28: `tools\flagga\flagga.py slot` (könamn nordic-flagga, 9 min, startar spelet). Workbench: duken rör sig i fyra vindriktningar, alla dörrar och gångvägar fria, stång och duk borta efter rivning och radering. Minsta avstånd mellan duk och hus i alla uppmätta lägen: villan 1,7 m, polishuset 2,1 m.
   Server och två klienter: 100 jämförelser, högst 0,04 m skillnad, även efter vridning och för den som ansluter sent. Provet gjordes med husen som kopior i ett litet provaddon ovanpå 1.0.8.
 - Bytet ligger i `mod\` men inte i 1.0.8.
+
+## Tavlor, affischer och klotter (2026-12-28, issue #5)
+
+- Alla väggsaker i 25 hus är mätta med strålar och fotograferade i Workbench spelläge. 67 saker fick nytt läge: bakom skåp, rör eller pelare, inne i väggen, eller klippta av sockel och möbler. Efterkontroll på bild för alla utom Zydurs text i skolan, som därefter bara höjdes 12 cm på samma vägg.
+- **Listan `tools\vaggsaker\rattat.json` gäller före ritningarna.** Generatorerna anropar `ratta.satt(rel, text)` sist. Flyttar en ritning saken gäller ritningen, och det skrivs ut. Valen med skäl står i `flytt.py`.
+  Kör `plats.py gor` bara mot en mod där sakerna står kvar på sina gamla lägen, annars hittas de inte.
+- **Fälla: väggens kollision är inte väggen som syns.** I skolans korridorer ligger ytan 1 till 4 cm framför kollisionen, på fabrikens innervägg vid x = -0,5 ännu längre. En text som mäter rätt mot strålen kan alltså vara osynlig. Bilden avgör, inte strålen.
+- Ramarna `SO_Tavla_Big_*` i stående format har origo i framkanten, övriga i bakkanten.
+- Nummer i mätningen är inte samma mellan körningar för saker med samma prefab. Jämför läget.
+- Efter ombyggd inredning: `python tools\vaggsaker\papper.py <hus>` (utan Workbench), sedan `vagg.py mat <omgång> <hus:alla> --farsk` (könamn nordic-tavlor) och `bedom.py <omgång>`.
+- Kvar som i vanilla: två speglar i skolan och tre anslag i fabriken hamnar bakom en öppen dörr, en väggkarta i fabriken står bakom skåp.

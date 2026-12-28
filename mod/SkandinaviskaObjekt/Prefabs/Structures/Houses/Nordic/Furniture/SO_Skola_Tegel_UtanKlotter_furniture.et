@@ -987,7 +987,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
    ID "65FCB1E3830EC39F"
-   coords 13.221 6.18 -5.863
+   coords 13.2301 6.18 -2.863
    angles 0 90 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
@@ -2603,7 +2603,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
    ID "65FCB1E3836DA762"
-   coords 23.282 2.988 1.244
+   coords 23.282 3.288 1.244
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
    ID "65FCB1E3836DA763"
@@ -2942,7 +2942,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "65FCB1E38367431F"
-   coords 13.221 6.363 -3.734
+   coords 13.2209 6.813 -3.734
    angles 0 90 0
   }
   GenericEntity : "{D62A80FF7E61B2FA}Prefabs/Props/Furniture/LightTable_01.et" {
@@ -3664,12 +3664,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{130E5378948183F4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et" {
    ID "6E71919CEA54B008"
-   coords 20.700 2.500 -1.430
+   coords 22.5 2.5 -1.4521
    angles 0 180 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
    ID "77DB2A8549AD031F"
-   coords 21.700 2.500 -1.430
+   coords 21.9 2.5 -1.4521
    angles 0 180 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
@@ -3819,12 +3819,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{0A9131CE6BBF6C22}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et" {
    ID "5C4B014DC48B3C83"
-   coords 20.700 5.900 -1.430
+   coords 22.35 5.9 -1.4541
    angles 0 180 0
   }
   GenericEntity : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
    ID "C86B9B8BA1A77095"
-   coords 21.700 5.900 -1.430
+   coords 21.7 5.9 -1.4531
    angles 0 180 0
   }
   GenericEntity : "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et" {
@@ -3974,12 +3974,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et" {
    ID "8A2F07E002F1BDC4"
-   coords 20.700 9.400 -1.430
-   angles 0 180 0
+   coords 13.22 9.4 -2.65
+   angles 0 90.000 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
    ID "B90FE5E65928A5BA"
-   coords 21.700 9.400 -1.430
+   coords 22.3 9.4 -1.4521
    angles 0 180 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {

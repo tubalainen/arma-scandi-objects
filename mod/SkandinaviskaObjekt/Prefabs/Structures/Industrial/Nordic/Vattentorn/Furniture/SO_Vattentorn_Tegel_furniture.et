@@ -180,7 +180,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
    ID "949399A16830F3D0"
-   coords -2.54 2.2 0.875
+   coords -2.54 2.3 0.875
    angles 0 109 0
   }
   GenericEntity : "{52DCC00575E3C89D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et" {

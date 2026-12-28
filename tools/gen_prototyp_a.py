@@ -52,6 +52,8 @@ def _put(path, text: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 def write(rel: str, text: str, cls: str) -> str:
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parents[0] / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter
     path = MOD / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     _put(path, text)

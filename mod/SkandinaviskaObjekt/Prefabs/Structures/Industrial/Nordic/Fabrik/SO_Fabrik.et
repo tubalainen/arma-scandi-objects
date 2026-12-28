@@ -60,13 +60,13 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{B7E85F66BE9FFFFF}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et" {
    ID "979D43159847AF0F"
-   coords -0.495 1.7 12
-   angles 0 270 0
+   coords 14.7 7.79 9.172
+   angles 0 180.000 0
   }
   GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
    ID "8B90A7B7B619EF5D"
-   coords 14 1.7 2.615
-   angles 0 180 0
+   coords 13.8 1.7 -6.496
+   angles 0 0.000 0
   }
   GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
    ID "1BA47983B2913363"
@@ -75,8 +75,8 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{D9A091E4539AAA16}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et" {
    ID "FD2EEA7665BE967E"
-   coords -5.5 1.7 9.403
-   angles 0 180 0
+   coords -9.1038 1.74 6.15
+   angles 0 90.000 0
   }
   GenericEntity : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
    ID "73AFE7D4F84072EC"
@@ -84,8 +84,8 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{512810E3691ED132}" {
     }
    }
-   coords 13.5 1.74 9.172
-   angles 0 180 0
+   coords -9.1048 1.74 1.35
+   angles 0 90.000 0
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
    ID "13D3B30498F28DFD"
@@ -98,12 +98,12 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "FD5E6039E900F3E6"
-   coords 16.655 1.7 11.4
-   angles 0 90 0
+   coords -9.1038 1.7 4.95
+   angles 0 90.000 0
   }
   GenericEntity : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {
    ID "19FA04FC7B3A53EC"
-   coords 15 1.7 -6.496
+   coords 14.7 1.7 -6.496
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
    ID "908F98836B609394"
@@ -120,13 +120,13 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{6A3FF9609B956B8F}" {
     }
    }
-   coords -9.082 1.7 10.75
+   coords -9.082 1.7 8.95
    angles 0 90 0
   }
   GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
    ID "7E120AA9BB7F795A"
-   coords 12.995 1.7 15
-   angles 0 270 0
+   coords -9.1038 1.7 2.55
+   angles 0 90.000 0
   }
   GenericEntity : "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et" {
    ID "1CDC424B296CCE43"
@@ -875,6 +875,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
        }
       }
      }
+     coords -18.3 2.074 1.656
     }
     GenericEntity {
      ID "5CFCCAEF4540655E"
@@ -901,6 +902,8 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
        }
       }
      }
+     coords -18.7162 2.204 -3.853
+     angles 0 270.000 0
     }
     GenericEntity {
      ID "5CFCCAEF45406407"
@@ -953,6 +956,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
        }
       }
      }
+     coords -14.792 1.639 2.55
     }
     GenericEntity {
      ID "5CFCCAEF45406494"
