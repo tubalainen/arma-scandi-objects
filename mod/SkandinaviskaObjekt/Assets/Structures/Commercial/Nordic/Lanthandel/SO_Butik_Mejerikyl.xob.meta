@@ -3,6 +3,10 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{3868A0B170750BC8}" {
+     SourceMaterial "SO_Butik_Hylla"
+     AssignedMaterial "{AED8127684745C40}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Hylla.emat"
+    }
     MaterialAssignClass "{6B2C945564A4C87C}" {
      SourceMaterial "SO_Butik_Vit"
      AssignedMaterial "{E6CFBFA89EBA1504}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Vit.emat"

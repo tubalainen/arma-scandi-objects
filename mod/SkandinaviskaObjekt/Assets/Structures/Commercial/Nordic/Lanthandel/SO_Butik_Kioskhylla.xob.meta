@@ -3,6 +3,18 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{24F6DBBB2D8418CB}" {
+     SourceMaterial "SO_Butik_Hylla"
+     AssignedMaterial "{AED8127684745C40}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Hylla.emat"
+    }
+    MaterialAssignClass "{BCDA96D6BE5577FB}" {
+     SourceMaterial "SO_Butik_Varor"
+     AssignedMaterial "{6F00C4329460DA33}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Varor.emat"
+    }
+    MaterialAssignClass "{699DADFE0114FC1B}" {
+     SourceMaterial "SO_Butik_Vit"
+     AssignedMaterial "{E6CFBFA89EBA1504}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Vit.emat"
+    }
     MaterialAssignClass "{6B2C945564CF6495}" {
      SourceMaterial "SO_Butik_Rod"
      AssignedMaterial "{5481F6CFBBD9972D}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Rod.emat"

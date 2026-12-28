@@ -29,13 +29,14 @@ sys.path[:0] = [str(ROOT / "tools/tavlor"), str(ROOT / "tools/objektlista")]
 from edds2png import lz4_block  # noqa: E402
 TAK, SVART = 0.25, 0.10
 RAD = re.compile(r"^( Color(_[1-4])?) ([\d.]+) ([\d.]+) ([\d.]+)( [\d.]+)?[ \t]*$", re.M)
-GRAFIK = re.compile(r"SO_(Skylt_|Reklam_|Butik_(Skylt|Reklam|Varor)$|Bensin_(Grafik|Reklam)$|Station_Grafik$|HA_Skylt$|Skola_Anslag)")
+GRAFIK = re.compile(r"SO_(Skylt_|Reklam_|Butik_(Skylt|Reklam|Varor)$|Bensin_(Grafik|Reklam|Varor)$|Station_Grafik$|HA_Skylt$|Skola_Anslag)")
 LJUSSKYLT = re.compile(r"SO_(Bensin|Station|Smaobjekt)_GrafikLjus$|SO_Utemiljo_GrafikUteLjus$")
-INNE = re.compile(r"(_INT|_int|IntWall|Innervagg|Innerdorr|Invandig|_Inner|_Wainscot|_Loft)(_|$)|SO_Butik_(Hylla|Kassa|Varor)|SO_Bensin_(Vagg|Golv)$|Moraklocka|Kakelugn|_Kakel|SO_Smaobjekt_(Papper|Brod|Korv|Ketchup|Golv|Lampa|Massing)$")
+INNE = re.compile(r"(_INT|_int|IntWall|Innervagg|Innerdorr|Invandig|_Inner|_Wainscot|_Loft)(_|$)|SO_Butik_(Hylla|Kassa|Varor)|SO_Bensin_(Vagg|Golv|Varor|Hylla|VitInne|Innertak|Bok|Laminat|Krom|Gummi|Rod)$|Moraklocka|Kakelugn|_Kakel|SO_Smaobjekt_(Papper|Brod|Korv|Ketchup|Golv|Lampa|Massing)$")
 MORKA = re.compile(r"/Nordic/Falu/Data/|SO_Villa60_PanelBrun_|SO_Utemiljo_Lek(?!Skylt)")          # var redan lika mörka som spelets, halveras inte först
 VAGG = '"{5A0C8E11B7A37001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Vagg_BCR.edds"'
 ALLMAN = '"{5A0C8E11C4D17001}Assets/Structures/Commercial/Nordic/Slitage/Data/SO_Slitage_Allman_BCR.edds"'
-SLITAGE = {"SO_Bensin_Panel": VAGG, "SO_Bensin_Trim": VAGG, "SO_Bensin_Vit": ALLMAN, "SO_Bensin_Teal": ALLMAN, "SO_Bensin_Gul": ALLMAN,
+SLITAGE = {**{"SO_Butik_" + k: ALLMAN for k in ("Hylla", "Vit", "Rod", "Gron")},
+           "SO_Bensin_Panel": VAGG, "SO_Bensin_Trim": VAGG, "SO_Bensin_Vit": ALLMAN, "SO_Bensin_Teal": ALLMAN, "SO_Bensin_Gul": ALLMAN,
            "SO_Smaobjekt_Panel": VAGG, "SO_Smaobjekt_Trim": VAGG, "SO_Smaobjekt_Vit": ALLMAN, "SO_Smaobjekt_Rod": ALLMAN,
            **{"SO_Hus6_" + k: VAGG for k in ("PutsLjus", "PanelRod", "PanelBrun", "KakelVit")},
            **{"SO_Hus6_" + k: ALLMAN for k in ("Vit", "Trapanel", "PlatBla", "Gron", "Rod", "PolisBla", "PolisSvart", "PolisMarin")}}

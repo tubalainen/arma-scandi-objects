@@ -130,7 +130,7 @@ def save(im, name, rough):
     im.convert("RGB").save(ROOT / f".tmp/butik/{name}.png")
 
 
-save(atlas, "SO_Butik_Varor", 150)
+# Varuatlasen SO_Butik_Varor görs i make_varor.py sedan 2026-12-28. Den gamla ritade sparas inte: den skulle skriva över den nya.
 
 # ------------------------------------------------------------------ skyltar
 S = 2048

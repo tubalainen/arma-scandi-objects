@@ -1122,5 +1122,23 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 1.6 1.54 -3.341
    angles 0 2.465 0
   }
+  GenericEntity : "{B57730DA6DDB688D}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Frysvaror.et" {
+   ID "5AB3C6D987DA80E7"
+   components {
+    Hierarchy "{29CAB2FFE448239C}" {
+    }
+   }
+   coords -7.099 0.16 -2.158
+   angles 0 0 0
+  }
+  GenericEntity : "{B57730DA6DDB688D}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Frysvaror.et" {
+   ID "1F0FE3DDBD582061"
+   components {
+    Hierarchy "{7C2739F3A3B56D6D}" {
+    }
+   }
+   coords -9.099 0.16 -2.158
+   angles 0 0 0
+  }
  }
 }

@@ -124,8 +124,8 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.02 0.02 0.022 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{9D48082C2D5DDBE7}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Panel.emat": {
-  "efter": "250f4b2c1d05f6c1a3435936a0c805d0",
-  "ursprung": "MatPBRMulti {\n Color_1 0.78 0.75 0.66 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{7C5F909DD58E6CB8}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+  "efter": "a1cb9c99be5483969cd8621a9d0c06e6",
+  "ursprung": "MatPBRMulti {\n Color_1 1.101 0.881 0.472 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{7C5F909DD58E6CB8}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papp.emat": {
   "efter": "3f3ad9c6c84ae57a9a7077fd0a66a40b",
@@ -376,16 +376,16 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.92 0.9 0.85 1\n BCR_1 \"{A83CB1EA60A20F84}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_BCR.edds\"\n NMO_1 \"{90E40A78B9D55D1A}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{99367079A96972DF}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Gron.emat": {
-  "efter": "e39a627d8af7c06d1abf74f465e6c542",
+  "efter": "48a6f56753d55f4f6d6a5c0100194238",
   "ursprung": "MatPBRMulti {\n Color_1 0.03 0.14 0.07 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{E806F923EBA8EFB6}\" {\n  TilingU 2\n  TilingV 2\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Hylla.emat": {
-  "efter": "215c7bbc63399a9f8f8cd50f93907729",
-  "ursprung": "MatPBRMulti {\n Color_1 0.85 0.85 0.82 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{D7D2C5BBEB211542}\" {\n  TilingU 2\n  TilingV 2\n }\n Metalness_1 0\n}\n"
+  "efter": "8c24967807495c166223daeab2c00081",
+  "ursprung": "MatPBRMulti {\n Color_1 0.74 0.7 0.61 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{D7D2C5BBEB211542}\" {\n  TilingU 2\n  TilingV 2\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Innervagg.emat": {
-  "efter": "4df102f4daaf32eae704fd98a3ee1984",
-  "ursprung": "MatPBRMulti {\n Color_1 0.95 0.94 0.89 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{3C4EAACF1B4D3ACA}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
+  "efter": "2ad03db1624f6b1dfcdbf5d1a2b29ea4",
+  "ursprung": "MatPBRMulti {\n Color_1 0.8 0.77 0.68 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{3C4EAACF1B4D3ACA}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat": {
   "efter": "945ad5d66e1b5b895ffe811ef0c17e56",
@@ -400,7 +400,7 @@
   "ursprung": "MatPBRBasic {\n BCRMap \"{248A2CA2AF9617E4}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Reklam_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Rod.emat": {
-  "efter": "0501631e16474bd80588b8efb5795979",
+  "efter": "c727e6021831a149bab1734753fa071c",
   "ursprung": "MatPBRMulti {\n Color_1 0.45 0.02 0.025 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{C5C48648B3BC13C3}\" {\n  TilingU 2\n  TilingV 2\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt.emat": {
@@ -432,7 +432,7 @@
   "ursprung": "MatPBRBasic {\n BCRMap \"{FB6F7E6A5D59845B}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Varor_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Vit.emat": {
-  "efter": "0a1fde4fa1a6699896ce185987dbbda1",
+  "efter": "342a571d73df0be2abf2467d237a976d",
   "ursprung": "MatPBRMulti {\n Color_1 1 1 1 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{B55140A199387B85}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Ext_MLOD.emat": {

@@ -3,6 +3,14 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{302EC90DD784C1E4}" {
+     SourceMaterial "SO_Butik_Mork"
+     AssignedMaterial "{CED301213E7CD806}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat"
+    }
+    MaterialAssignClass "{475E49A6B4D05AAE}" {
+     SourceMaterial "SO_Butik_Stal"
+     AssignedMaterial "{69529FAD2C444E3A}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Stal.emat"
+    }
     MaterialAssignClass "{6B2C9455664B8D60}" {
      SourceMaterial "SO_Butik_Vit"
      AssignedMaterial "{E6CFBFA89EBA1504}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Vit.emat"

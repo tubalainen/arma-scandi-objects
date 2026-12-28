@@ -359,6 +359,12 @@ W under_taket -6 1.2 0 6 1.2 0
 ## Bensinstation MACKAPÄR (2000-tal, 2026-12-22)
 - Prefabs i `Prefabs/Structures/Commercial/Nordic/`: `SO_Bensinstation_Mackapar.et` (hela stationen), delarna `_Butik`, `_Skarmtak`, `_Prisskylt`, `SO_Bensinpump_01.et`, ruiner i `Dst/`, omlackad entrédörr i `Delar/`. Testplats 1704 39 2888.
 - Verktyg i `tools\bensin\`: `bygg.sh` (material + Blender + kontroller utan Workbench), `gen_bensin.py` (prefabs, lager, `speltest\bensin.txt`), `run_bensin.py [steg,steg]` (en köslot). Egna motiv: `make_grafik.py`, `make_reklam.py`.
+- **Inredningen är egna modeller sedan 2026-12-28 (ärende 4):** `tools\bensin\varor\`: bildark i `kalla\` (påhittade märken) -> `klipp.py` -> `atlas.py` (en 4096-textur `SO_Bensin_Varor_BCR` + `varor.json` med rutor, mått och profiler) -> `inredning.py` (Blender, 11 modeller `SO_Bensin_I_*` med tre LOD). Platserna står bara i `plats.py`, som både Blender och kontrollerna i `gen_bensin.py` läser. Prefabs i `Delar/`, barn till `SO_Bensinstation_Butik` med egen `Hierarchy`.
+- **Rundade former och ny möblering (2026-12-28, ärende 4):** `Mobel.box` rundar kanterna på LOD0 med egna normaler (`rund=`), `prisma` (valfri kontur), `svarva` (rotationskropp), `slang` (rör), `ribbor` och `skiva_bank` bygger diskar. Nya delar Kampanj, Snurra och Pynt (lampor, vimplar, matta, skyltar; lägen i `plats.py`: LAMPOR, VIMPLAR, HANGSKYLTAR). Gångkontrollens punkter räknas ur `plats.py` (`framfor`), lösa saker på disken följer `_D`. Flyttas disken ska KASSA-skylten i `bensin.py` med.
+- **Utsidan ombyggd (2026-12-28, ärende 4):** formerna delas i `varor\former.py`; `bensin.py` lägger rundade delar i `m.fr` (z mot betraktaren framifrån, alltså -z i ritningen) och kollidrar med `m.kol`. `takband`, `ringlock`, `yta`, `stupror`. Texturer: `make_ute.py` (Tegel, Undertak; marken mitt i bilden vid Tiling 0.5). Torrkörning med SO_MOD skriver speltestfilen i kopian, inte i `speltest\`.
+- **Lösgodis (ägaren 2026-12-28: bilder i en låda duger inte):** `varor\godis.py` klipper bitar ur fotot efter konturer (`BITAR`) och ger dem kupad form; `lada` fyller en låda, `burk` en glasburk. Fotot under bitarna speglas 2 x 2 så att skalan stämmer.
+- Ytor inomhus: `make_inne.py` (vägg med bröstfält, undertaksplattor, bok). Ägaren 2026-12-28: inga helvita hyllor eller väggar, "fräsht men inte nymålat". Väggbilden är 4 x 4 m med golvet mitt i, Tiling 0.5.
+- Köslot: lägg färdiga fbx/tif i `.tmp\bensin\in`, kör `run_bensin.py lagg,import,gen,capture`. `gen` kör `dampa.py` efteråt. Provkör utan att röra modden: `SO_MOD=<kopia>`.
 - Första importen är gjord och granskad på bild. Dörrar, gångvägar, rivning och tankning är INTE provade (samlat speltest).
 - `DecalEntity` (vanilla `Prefabs/Decals`) som barn till stationen syntes inte på vår egen asfalt. Orsaken är inte utredd. Fläckarna ligger nu som platta rutor 8 mm över asfalten i modellen, med spelets egna dekalmaterial, och syns bra i Workbench.
 - Vanilla `Win_ShopModern_E` och `Door_ShopModern_E` har rostiga galler i samma nät. Fönstren har därför egna karmar i modellen med vanilla-glasen som barn. Glasen (`Glass_*`) ärver redan `Hierarchy` från `DestructibleGlass_Base.et`: ge dem ingen egen, det ger felet "component Hierarchy cannot be combined".
@@ -405,6 +411,11 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Flaggans genomskinlighetsmask läses med materialets GlobalMapsUVTransform (OffsetU 0,109). Masken måste därför rullas lika mycket i u, annars blir det ett hål nära den fria änden (`make_texturer.py`).
 - Etiketter och luckor på runda kroppar byggs med `M.valvd` i `modell.py` (ägarens krav 2026-12-22: etiketten ska följa formen). Skalet ligger 5–7 mm utanför kroppens största radie, med samma indelning i alla LOD, och kanterna går 35 mm in så att grova LOD inte ger glipor.
 - Miljövariabeln `SMA=<modeller>` till `run_utemiljo.py` importerar småobjekt från `.tmp\smaobjekt\in` i samma tur.
+- **Lekplatsen omgjord 2026-12-28** (issue #7). De fem `SO_Lek_*`-modellerna ägs nu av `lekplats.py` (modeller), `lek_mat.py` (material), `make_lekplats.py` (texturer ur `kalla\lek_*_nb3.png`, Nano Banana 3), `gen_lekplats.py pre|dry|lagg` och `run_lekplats.py lagg,import,capture` (könamn nordic-lekplats). `utemiljo.py` bygger dem inte längre. `lek_preview.py` ger närbilder i Cycles med de riktiga texturerna.
+  - Alla material heter `SO_Utemiljo_Lek*` och används bara av lekplatsen: ändringar där påverkar inget annat. Modellernas GUID, namn och framsida (+Z) är oförändrade.
+  - Trä ska ha fibrerna längs virket: varje del får egen UV efter sin längdaxel, och ändytorna eget material med årsringar. `ADRING`-raden i bygget räknar ytor där fibrerna går fel (ska vara 0).
+  - `dampa.py` räknar ljusheten ur `.edds`. Körs den före första importen av en ny textur räknas texturen som vit, och färgen hoppar när skriptet körs nästa gång. Därför körs den både före och efter importen i `run_lekplats.py`.
+  - `dampa.py` har inget `--help`: allt utom `kontroll` och `lista` skriver i mod\. Kör den bara med Workbench-låset.
 
 ### Kyrkkonst (2026-12-22)
 - Egen kyrkkonst i `Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_*.et` (vanillans tavelramar, samma recept som tools/tavlor): Altartavla, Psalmtavla, bonaderna Herde, Kommen, Frid, GudKarlek, Barnen, Valkommen. Bibelorden ur 1917 års översättning (fri). Skript `tools/kyrka/kyrkkonst.py` (`tex`, `gen`), GUID i `kyrkkonst_guids.json`; körs i sloten med `SO_STEPS=konst,capture`.
@@ -425,6 +436,15 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Skyltfönster utan galler: egna karmar i modellen + spelets `Glass_290x162` och två `Glass_54x140` (vridna 90 grader). Glasen ärver redan en Hierarchy: lägg ingen egen, det ger "Hierarchy cannot be combined".
 - `Rack_01_Long`: hyllplan på 0,385, 0,88, 1,38 och 1,876 m (de tre lägsta avlästa i bild, det översta mätt).
 - Importerad och sedd i Workbench 2026-12-22 13:01, inga butiksfel i loggen. Ruinen är importerad men INTE sedd: den låg under marken i testvärlden (y = 0). INTE provat i spel än: dörrarnas riktning, gångvägar, rivning (samlat speltest).
+
+### CIPCA: nya hyllor och varor (2026-12-28, issue 6)
+- Ägaren tyckte att hyllorna var orealistiska, för vita och sterila. Alla `SO_Butik_*`-inredningsdelar är ombyggda i `tools\butik\hyllor.py` (fristående Blender-skript, förhandsbilder med `--render`). Namn, mått och kolliderande lådor är oförändrade, så planen gäller. De används bara av CIPCA.
+- Varuatlasen `SO_Butik_Varor` (4096²) görs i `make_varor.py` ur 12 bildark (`motiv\varor`, påhittade märken). Rutorna står i `varor.json`. Flyttas rutorna måste alla modeller importeras om.
+- Ny del `SO_Butik_Frysvaror` ligger i spelets två `CoolingBoxShop_01`, med samma origo. Dess ID räknas sist i planen, så att de andra möblernas ID inte flyttas.
+- Inläggning: `run_hyllor.py material,import,prefab,bilder`. Kör inte `run_butik.py import` utan lista: `.tmp\butik\fbx` har gamla husfiler.
+- Importfälla: ett material som finns i `.xob.meta` men inte längre i FBX:en öppnar rutan "Deleted materials", och Workbench står stilla. `run_hyllor.py` tar bort sådana rader i förväg.
+- Inget helvitt: Hylla och Innervagg har varmare ursprungsfärg (MATS i `gen_butik.py`), och Hylla, Vit, Rod och Gron får `SO_Slitage_Allman` genom `SLITAGE` i `dampa.py`. Varornas strävhet är hög (alfa 184 till 211): med 100 till 150 speglade de himlen och såg bleka ut.
+- Trianglar i hela huset: 454 616 närmast (förut 233 548), 17 404 i sista nivån (förut 17 924), 421 delmaterial (förut 410).
 
 ## Maskinhall och fabrik (2026-12-22)
 - `SO_Maskinhall_Falu/_Ljusgra` (omfärgad Warehouse_01, egen inredning) och `SO_Fabrik` (FactoryHall_E_01 + egen påbyggnad: skylt, lasttak, entrétak, ventilation) i `Prefabs/Structures/Industrial/Nordic/`. Allt genereras av `tools\hallar\` (`run_hallar.py`, steg probe,site,plan,gen,import,capture; `gen_hallar.py` vägrar skriva när en annan tråd håller Workbench).
@@ -593,3 +613,14 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Generatorn skriver bara filer som skiljer sig från `mod\`. Vid en liten ändring: kör den mot en annan mapp och kopiera bara möbelfilen, annars skrivs de dämpade färgerna över.
 - `ladugardtest.txt` tar radie som sista tal på en W-rad. Kula på 1 m höjd missar hinkar och skottkärror: använd 0.62 och radie 0.45.
 - Provat i Workbench 2026-12-28: kula med 0,9 m diameter går fritt genom gången åt båda håll, norra gången, foderbordet, dörren mot logen, trappans fot och förbi skottkärran. Negativ kontroll mot en hink stoppades. Provet mäter bara till 0,56 m från innerdörrens gångjärn: helt öppen står den dörren tvärs över gången (issue #1).
+
+## Korvkioskens inredning och fasad (2026-12-28, issue #3)
+
+- Allt inne i `SO_Korvkiosk_01` och ytterväggarna byggs i Blender av `tools\kioskinrede\` och bakas till InredA/B/C (4096, BCR med strävhet i alfa, NMO med metall i B och AO i A). Etiketter och skärmar ligger i InredGrafik. `inredning.npz` är det färdiga nätet, som `tools\smaobjekt\smaobjekt.py` lägger in i husets modell.
+- Ändra: `inredning.py` (former), `material.py` (färger), `grafik.py` (etiketter). Förhandsbild: `baka.py -- .tmp/kioskinrede/ut bygg 4096 <vyer>` (25 s). Sedan `bash tools/kioskinrede/allt.sh` (ca 5 min), `slot.py forbered`, rad i WB-kön, `slot.py kor` (5 min).
+- `baka.py ... visa0 4096 <vyer> rosa` visar ytor som syns bakifrån (osynliga i spelet), `ao` räknar in AO-kanalen. `helbild.py` visar hela kiosken utifrån med dörren. `plan.py` letar ytor i samma plan.
+- Ägaren 2026-12-28: inga helvita ytor på hyllor, väggar eller utsida. "Fräscht men inte nymålat."
+- Fälla: kopior delar originalets textur. Bakas originalet inne i en stapel blir hela stapeln svart i spelet, så `baka.py` gömmer kopiorna under bakningen.
+- Fälla: bakat ljust rostfritt speglar himlen och ser vitt ut i spelet. Färgen ligger därför på cirka 0,36.
+- Fälla: `gen_smaobjekt.py` skriver odämpade färger och alla prefabs. `slot.py` återställer allt utom kiosken, dess Inred-material och Panel, och kör `dampa.py` efteråt.
+- Läge 2026-12-28 11:37: importerad i `mod\` och sedd på 14 bilder i Workbench. Gångvägen (90 cm) och dörrytan är bara kontrollerade i modellen; gång med spelare, dörr och rivning är INTE provade (`speltest\smaobjekt.txt`). Dörrens utsida och ruinens väggar fick fasadens nya färg (`Panel`); ruinen är inte sedd på bild. Inte med i 1.0.8.

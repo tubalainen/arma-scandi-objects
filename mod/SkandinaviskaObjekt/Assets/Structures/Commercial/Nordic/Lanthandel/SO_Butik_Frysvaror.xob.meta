@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{AFEE1CF2D8879287}Assets/Structures/Commercial/Nordic/Lanthandel/SO_Butik_Frysvaror.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{276F7FBD82AD6188}" {
+     SourceMaterial "SO_Butik_Varor"
+     AssignedMaterial "{6F00C4329460DA33}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Varor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam SO_Butik_Frysvaror {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_SO_Butik_Frysvaror {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

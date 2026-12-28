@@ -161,6 +161,9 @@ if RACK.exists():
                     add("lager", R.choice(["CardboardBox_01", "CardboardBox_02", "CardboardBox_05", "CardboardBox_07"]), cx + dx,
                         wz + (.38 if yaw == 0 else -.38), R.choice([0, 180]) + R.uniform(-5, 5), h=y)
 
+for x in (7.0995, 9.0995):       # varorna i kyldiskarna, samma origo som disken. Sist i planen: möblernas ID följer ordningen
+    add("butik", S + "Frysvaror", x, 2.138, 180, h=BND[S + "Frysvaror"][1])
+
 OUTP = []
 for i, (rum, item, x, z, yaw, mode, h) in enumerate(PLAN):
     b = BND[AFF[item[4:]] if item.startswith("aff:") else item]
@@ -196,6 +199,8 @@ for i, a in enumerate(low):
         if "Cart" in a["item"] and "Cart" in b["item"] or "Basket" in a["item"] and "Basket" in b["item"]:
             continue
         if a["item"] == "Rack_01_Long" and "CardboardBox_" in b["item"]:      # lådor på uppmätta hyllplan
+            continue
+        if a["item"] == "CoolingBoxShop_01" and "Frysvaror" in b["item"]:     # varorna ligger i disken
             continue
         if a["item"] == "Kitchen_02" and "SO_Foto_" in b["item"]:       # står på bänken (1,018 m, uppmätt), under överskåpen
             continue
@@ -318,9 +323,9 @@ TX = {"plaster": ("{9C568F5695FC2681}Plaster/ST_Plaster_Clean_White_01_BCR", "{A
       "paint": ("{2F62948847C4D093}Wood/ST_WoodPlanks_01_Paint_BCR", "{32129ACB7B31034F}Wood/ST_WoodPlanks_01_NMO"),
       "wood": ("{BC9A8DF1F2EDD684}Wood/ST_WoodPlain_Clean_01_BCR", "{844236632B9A841A}Wood/ST_WoodPlain_Clean_01_NMO")}
 MATS = {"Tegel": ("brick", "1 0.82 0.52 1", 1, 0), "Sockel": ("concrete", "0.62 0.61 0.58 1", 1, 0), "Vit": ("plaster", "1 1 1 1", 1, 0),
-        "Tak": ("plates", "0.16 0.17 0.19 1", 1, 0), "Innervagg": ("plaster", "0.95 0.94 0.89 1", 1, 0), "Golv": ("granite", "0.92 0.9 0.85 1", 1, 0),
+        "Tak": ("plates", "0.16 0.17 0.19 1", 1, 0), "Innervagg": ("plaster", "0.8 0.77 0.68 1", 1, 0), "Golv": ("granite", "0.92 0.9 0.85 1", 1, 0),
         "Betong": ("concrete", "0.72 0.71 0.69 1", 1, 0), "Mork": ("metal", "0.09 0.1 0.11 1", 2, 0), "Panel": ("paint", "0.93 0.93 0.9 1", 1, 0),
-        "Gron": ("metal", "0.03 0.14 0.07 1", 2, 0), "Rod": ("metal", "0.45 0.02 0.025 1", 2, 0), "Hylla": ("metal", "0.85 0.85 0.82 1", 2, 0), "Tra": ("wood", "0.8 0.6 0.4 1", 1, 0),
+        "Gron": ("metal", "0.03 0.14 0.07 1", 2, 0), "Rod": ("metal", "0.45 0.02 0.025 1", 2, 0), "Hylla": ("metal", "0.74 0.7 0.61 1", 2, 0), "Tra": ("wood", "0.8 0.6 0.4 1", 1, 0),
         "Stal": ("metal", "0.55 0.57 0.58 1", 2, 0)}
 for n, g in sorted(EG.items()):
     k = n.replace("SO_Butik_", "")
@@ -329,7 +334,7 @@ for n, g in sorted(EG.items()):
         ref = ['{%s}%s%s.edds' % (s[1:17], SD, s[18:]) for s in TX[t]]
         body = (f'MatPBRMulti {{\n Color_1 {col}\n BCR_1 "{ref[0]}"\n NMO_1 "{ref[1]}"\n UVTransform_1 MatUVTransform "{{{gid("uvt:" + k)}}}" {{\n'
                 f'  TilingU {tile}\n  TilingV {tile}\n }}\n Metalness_1 {met}\n}}\n')
-    else:                                       # Varor, Skylt: egna atlaser
+    else:                                       # Varor, Skylt: egna atlaser. Kör tools\ljus\dampa.py efteråt: här skrivs de odämpade
         em = (MOD / AD / f"Data/{n}_BCR.edds.meta").read_text(encoding="utf-8")
         tg = re.search(r'Name "(\{[0-9A-F]{16}\}[^"]+)"', em).group(1)
         body = f'MatPBRBasic {{\n BCRMap "{tg}"\n}}\n'
