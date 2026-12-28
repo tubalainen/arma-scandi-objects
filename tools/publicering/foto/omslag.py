@@ -5,8 +5,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 F, UT, FONT = Path(sys.argv[1]), Path(sys.argv[2]), Path(__file__).resolve().parent / "Barlow-Medium.ttf"
 # namn: (bild, vänsterkant 0-1 av det lediga utrymmet, zoom, höjdläge 0-1), samma som i valj.py
-B = {"station": ("gamla/foto_station_2", .92, 1.27, 1), "systembolaget": ("nya/foto_Systembolaget_01_entre", .52, 1.25, .75),
-     "polis_se": ("nya/foto_Polishus_SE_entre", .85, 1.15, .8), "butik": ("gamla/foto_butik_2", 1, 1.15, .7), "radhus": ("gamla/foto_radhus_2", .32, 1.75, .62)}
+B = {"station": ("butiker/foto_omslag_a", .53, 1.32, .68), "systembolaget": ("butiker/foto_bolag_a", .68, 1.42, .4), "mack": ("butiker/foto_mack_a", .5, 1.35, .5),
+     "butik": ("butiker/foto_butik_a", .62, 1.35, .45), "polis_se": ("nya/foto_Polishus_SE_entre", .85, 1.15, .8)}
 
 
 def bild(n):
@@ -25,7 +25,7 @@ for y in range(1080):
     d.line([(0, y), (1920, y)], fill=int(min(215, max(0, (y - 480) * .95))))
 o.paste((14, 22, 30), (0, 0), sk)
 d = ImageDraw.Draw(o)
-for i, n in enumerate(("systembolaget", "polis_se", "butik", "radhus")):
+for i, n in enumerate(("systembolaget", "mack", "butik", "polis_se")):
     x = 24 + i * 472
     d.rectangle((x - 3, 794, x + 458, 1056), fill=(240, 236, 224))
     o.paste(bild(n).resize((456, 257), Image.LANCZOS), (x, 797))

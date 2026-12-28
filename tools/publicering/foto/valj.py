@@ -4,11 +4,12 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 ROOT = Path(__file__).resolve().parents[3]; F, UT = ROOT / ".tmp/foto", ROOT / sys.argv[1]
 # namn: (bild, vänsterkant 0-1 av det lediga utrymmet, zoom, höjdläge 0-1)
-B = {"systembolaget": ("nya/foto_Systembolaget_01_entre", .52, 1.25, .75), "systembolaget_inne": ("nya/foto_Systembolaget_01_i_butik", 1, 1, 0),
+B = {"mack": ("butiker/foto_mack_a", .5, 1.25, .55), "mack_inne": ("butiker/foto_mack_i_kassa", .5, 1, 0),
+     "systembolaget": ("butiker/foto_bolag_a", .72, 1.32, .4), "systembolaget_inne": ("butiker/foto_bolag_i_hyllor", .5, 1, 0),
+     "cipca": ("butiker/foto_butik_a", .62, 1.2, .45), "cipca_inne": ("butiker/foto_butik_i_mejeri", .5, 1, 0),
      "polis_se": ("nya/foto_Polishus_SE_entre", .85, 1.15, .8), "polis_inne": ("nya/foto_Polishus_SE_i_reception", .1, 1, 0),
-     "station": ("gamla/foto_station_2", .92, 1.27, 1), "arrest": ("nya/foto_Polishus_SE_i_arrest", .5, 1, 0),
-     "butik": ("gamla/foto_butik_2", 1, 1.15, .7), "radhus": ("gamla/foto_radhus_2", .45, 1.1, .7), "mack": ("gamla/foto_mack_2", .7, 1.35, .6),
-     "lamellhus": ("gamla/foto_lamellhus_1", .9, 1.1, .8)}
+     "station": ("butiker/foto_omslag_a", .53, 1.3, .5), "arrest": ("nya/foto_Polishus_SE_i_arrest", .5, 1, 0),
+     "radhus": ("gamla/foto_radhus_2", .45, 1.1, .7), "lamellhus": ("gamla/foto_lamellhus_1", .9, 1.1, .8)}
 
 
 def bild(n):
