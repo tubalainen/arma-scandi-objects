@@ -222,7 +222,50 @@ def leave_queue():
     (WB / "queue.txt").write_bytes("".join(keep).encode("utf-8", errors="surrogateescape"))
 
 
-STEPS = {"lagg": lagg, "play": play, "import": imp, "probe": probe, "gen": gen, "capture": capture}
+def mini(torr=False):
+    """Nya bilder i Game Master-menyn för mackens fem objekt: menyns eget verktyg (run_gm.py) på en privat kopia, sedan byts bara de fem i mod\\."""
+    sys.path.insert(0, str(ROOT / "tools/gm"))
+    import run_gm as g
+    namn = ["SO_Bensinstation_Butik", "SO_Bensinstation_Skarmtak", "SO_Bensinstation_Prisskylt", "SO_Bensinpump_01", "SO_Bensinstation_Mackapar"]
+    g.TMP, g.KOPIA, g.SESSION = T / "gm", T / "gm/mod/SkandinaviskaObjekt", S
+    if not g.KOPIA.exists():
+        shutil.copytree(MOD, g.KOPIA)
+    for d in ("Assets/Structures/Commercial/Nordic/Bensin", "Prefabs/Structures/Commercial/Nordic"):
+        shutil.copytree(MOD / d, g.KOPIA / d, dirs_exist_ok=True)
+    alla, m0 = g.objekt, g.matt
+
+    def matt():                                            # skylten har fått fot och svängd topp sedan mätningen
+        m, mark = m0()
+        for k, v in m.items():
+            if "SO_Bensinstation_Prisskylt" in k:
+                v["mins"], v["maxs"] = [-1.47, -.5, -.65], [1.47, 6.35, .65]
+            if "SO_Bensinstation_Mackapar" in k:
+                v["maxs"][1] = 6.35
+        return m, mark
+    g.matt = matt
+    g.objekt = lambda mod=None: [o for o in alla(mod) if o["namn"] in namn]
+    os.environ["GM_BARA"] = ",".join(namn)
+    g.varldar()
+    if torr:
+        return True
+    shutil.rmtree(g.TMP / "ra", ignore_errors=True)
+    if not run("mini", [PY, HARN / "capture.py", "--project", g.KOPIA, "--shots", g.TMP / "shots.txt", "--out-dir", g.TMP / "ra", "--work", g.TMP / "cap",
+                        "--session", S, "--timeout", "600", "--settle", "12", "--settle-next", "3"]):
+        return False
+    g.beskar()
+    B = MOD / g.BILD
+    a = [PY, HARN / "import_asset.py", "--project", MOD]
+    for n in namn:
+        spar = T / "fore/mini" / (n + ".tif")
+        if not spar.exists():
+            spar.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(B / (n + ".tif"), spar)
+        shutil.copyfile(g.KOPIA / g.BILD / (n + ".tif"), B / (n + ".tif"))
+        a += ["--texture", B / (n + ".tif")]
+    return run("mini_import", a + ["--work", T / "imp", "--session", S, "--timeout", "600"])
+
+
+STEPS = {"mini": mini, "lagg": lagg, "play": play, "import": imp, "probe": probe, "gen": gen, "capture": capture}
 if __name__ == "__main__":
     CMD.unlink(missing_ok=True)
     end = time.time() + 5 * 3600

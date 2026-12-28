@@ -499,7 +499,7 @@ def gondol(namn, fro, fram, bak, gavlar, rub, los=False):
 
 
 def losgodis(m, x0, x1):
-    """Lösgodis i sneda lådor: tre våningar, fem i bredd, plasthyllor med lock på glänt, skopor och påsar."""
+    """Lösgodis i sneda lådor: tre våningar, fem i bredd, plasthyllor, skopor och påsar."""
     n, g = 5, (x1 - x0) / 5
     N = ["hallon", "groda", "banan", "fisk", "cola", "bil", "toffee", "svamp", "persika", "knapp", "skalle", "mint", "banan", "fisk", "bil"]
     m.box(x0, x1, .12, .30, .02, .40, "Bok", utan="-y -z")
@@ -529,8 +529,13 @@ def losgodis(m, x0, x1):
                     m.add("Alu", P, G_, [(p[0], p[2]) for p in P], 0)
                 m.slang([(xs, y + .222, zs + .033), (xs, y + .235, zs + .07), (xs, y + .238, zs + .13)], .006, "Alu", 8, lods=(0,))
         m.box(x0, x1, y - .015, y, z0, z1, "Hylla", utan="-z")
-    m.bild(x0 + .16, 1.47, .10, .13, .16, "u_servett", pitch=60)
-    m.bild(x1 - .20, 1.47, .10, .13, .16, "u_servett", pitch=60)
+    for x in (x0 + .20, x1 - .22):                                           # påshållare av plåt på ryggen, med en bunt papperspåsar
+        m.box(x - .078, x + .078, 1.405, 1.415, .02, .085, "Alu")
+        m.box(x - .078, x + .078, 1.415, 1.440, .079, .085, "Alu", lods=(0, 1))
+        for s_ in (-1, 1):
+            m.box(x + s_ * .075 - .003, x + s_ * .075 + .003, 1.415, 1.50, .02, .085, "Alu", lods=(0, 1))
+        m.box(x - .066, x + .066, 1.415, 1.545, .022, .070, "Kartong")
+        m.bild(x, 1.4825, .0705, .124, .125, "u_servett")
 
 
 def bilvard():

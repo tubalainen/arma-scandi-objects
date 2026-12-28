@@ -680,7 +680,7 @@ for _ in range(16):
 r.build()
 
 r = Model("Prisskylt_Ruin")
-r.box(-1.2, 1.2, -.5, .20, -.55, .55, "Betong", col="concrete")
+r.box(-1.4, 1.4, -.5, .20, -.58, .58, "Tegel", col="concrete")
 r.box(-.9, .9, .18, .75, -.13, .13, "Metall")
 tilt(r, (.15, .42, 3.1), (1.98, .32, 4.7), .10, -.03, .06, "Teal", "metal", ("pris", "Grafik"))
 r.build()

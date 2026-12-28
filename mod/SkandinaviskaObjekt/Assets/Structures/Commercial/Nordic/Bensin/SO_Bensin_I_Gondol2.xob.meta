@@ -35,6 +35,10 @@ MetaFileClass {
      SourceMaterial "SO_Bensin_VitInne_4790526D945FE771"
      AssignedMaterial "{4790526D945FE771}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_VitInne.emat"
     }
+    MaterialAssignClass "{6B38C82237F2BC16}" {
+     SourceMaterial "SO_Bensin_Kartong_EAA8E691A50BA7A6"
+     AssignedMaterial "{EAA8E691A50BA7A6}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Kartong.emat"
+    }
    }
    MeshParams {
     MeshParam Gondol2 {

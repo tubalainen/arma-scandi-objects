@@ -3,10 +3,6 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{6B2C8A6A63ACD9A1}" {
-     SourceMaterial "SO_Bensin_Betong_28B187050A009A63"
-     AssignedMaterial "{28B187050A009A63}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Betong.emat"
-    }
     MaterialAssignClass "{6B2C8A6A63ACD9BA}" {
      SourceMaterial "SO_Bensin_Metall_1E310062E7F95563"
      AssignedMaterial "{1E310062E7F95563}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Metall.emat"
@@ -18,6 +14,10 @@ MetaFileClass {
     MaterialAssignClass "{6B2C8A6A63ACD9B0}" {
      SourceMaterial "SO_Bensin_Grafik_FDAD997DD7E2660E"
      AssignedMaterial "{FDAD997DD7E2660E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat"
+    }
+    MaterialAssignClass "{6B38C82237889CEB}" {
+     SourceMaterial "SO_Bensin_Tegel_D19E1EBB7BDF9E2A"
+     AssignedMaterial "{D19E1EBB7BDF9E2A}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel.emat"
     }
    }
    MeshParams {
