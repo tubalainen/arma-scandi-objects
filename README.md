@@ -11,7 +11,7 @@ Our own work is MIT licensed. Some textures and prefabs are built on Bohemia Int
 
 ## Läge
 
-Senaste version på Workshop är 1.0.9 (2026-12-28). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
+Senaste version på Workshop är 1.0.10 (2026-12-28). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
 GUID, prefabnamnen och sökvägarna är oförändrade. De norska, danska och finska objekten och Alko togs bort i 1.0.8.
 
 Pågående arbete. Husen och sakerna är importerade i Arma Reforger Workbench, men det samlade testet i spelet (dörrar,
