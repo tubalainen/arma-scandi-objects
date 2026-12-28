@@ -1,0 +1,15 @@
+"""Förskolans material. namn: (textur, linjär färg eller None, upprepning, strävhet x, metall x, spelets yta)"""
+SD = "Assets/_SharedData/"
+MAT = {
+    "farg": ("Farg", None, 1, 1, 0, "plastic"), "tyg": ("Tyg", None, 1, 1, 0, "fabric"), "grafik": ("Grafik", None, 1, 1, 0, "wood"), "bilmatta": ("Bilmatta", None, 1, 1, 0, "fabric"),
+    "gras": ("Gras", None, 1, 1, 0, "fabric"), "vaxt": ("Vaxt", None, 1, 1, 0, "fabric"), "kruka": ("Kruka", None, 1, 1, 0, "ceramic"),
+    "bjork": ("Bjork", None, 1, 1, 0, "wood"),
+    "malat_falu": ("Malat", (.27, .052, .034), 1, 1, 0, "wood"), "malat_ljus": ("Malat", (.40, .375, .315), 1, 1, 0, "wood"), "malat_gul": ("Malat", (.43, .29, .10), 1, 1, 0, "wood"),
+    "malat_gron": ("Malat", (.12, .21, .12), 1, 1, 0, "wood"), "malat_bla": ("Malat", (.08, .17, .29), 1, 1, 0, "wood"), "malat_gra": ("Malat", (.20, .205, .20), 1, 1, 0, "wood"),
+    "panel": ("Panel", (.62, .60, .60), 1, 1, 0, "wood"), "kakel": ("Kakel", (.60, .60, .58), 1, 1, 0, "tiles"), "slit": ("Slit", None, 1, 1, 0, "wood"),
+    "golv_gra": ("Golv", (.235, .25, .195), 1, 1, 0, "wood"), "golv_bla": ("Golv", (.155, .205, .25), 1, 1, 0, "wood"), "golv_gul": ("Golv", (.36, .28, .165), 1, 1, 0, "wood"),
+    "brost_gron": ("Brost", (.29, .345, .26), 1, 1, 0, "wood"), "brost_gul": ("Brost", (.60, .47, .235), 1, 1, 0, "wood"), "brost_bla": ("Brost", (.28, .36, .42), 1, 1, 0, "wood"), "brost_rosa": ("Brost", (.46, .315, .255), 1, 1, 0, "wood"),
+    "tra": (SD + "", (.45, .47, .52), 1, 1, 0, "wood"),
+    "stal": (SD + "Metal/ST_Metal_Galv_01", (.40, .41, .42), 4, 1.2, .5, "metal"), "spegel": (None, (.62, .66, .67), 1, .06, 1, "glass"),
+    "gummi": (SD + "Rubber/ST_Rubber_Aged01_1m", (.055, .055, .058), 2, 1.15, 0, "rubber"), "betong": ("betong", (.38, .375, .355), 1, 1, 0, "concrete"), "plat": ("plat", (.13, .135, .14), 1, 1, 0, "metal"), "sand": ("sand", None, 1, 1, 0, "sand"),
+}

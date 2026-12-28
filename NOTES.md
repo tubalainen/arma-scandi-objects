@@ -698,3 +698,29 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
   `StaticSoundComponent` syns inte med `FindComponent` i spelet, mät nivån i stället.
 - Lommannen är ett eget verk. Inga bilder av andras statyer har använts, och namnet på en annan konstnärs staty får inte användas i modden.
 - Snön är grå i kartan (0,28), annars blir den kritvit i solen.
+
+## Förskolan Älgkalven (ärende 13), pausad 2026-12-28 23:10
+
+Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är på Workshop. Huset är spelets `Barracks_USSR_01_military_base`, omklätt med egna barn (panel, entré, altan, rum, fönster).
+
+**Provat i Workbench**
+- Hus, rum och gård på plan mark. Inga skriptfel. Dörrarna öppnas. Gångvägarna är fria utom till runda bordet i Blåbäret (möblerat rum, se nedan).
+- Växterna i fönstren (`tex_vaxt.py`, `vaxter.py`): rätt färg och ljus.
+- Slänt 8 och 15 grader: huset står lodrätt, grund och trappa räcker, gården följer marken. Med baksidan mot backen hamnar bakre delen under marken vid 15 grader.
+- Grinden öppnas och går att gå igenom. Huset rivs utan att något hänger kvar.
+- Klippt gräsmatta (`tex_gras.py`, `Grasmatta_01/_02`): fungerar på plan mark.
+
+**Halvfärdigt**
+- Gräsmattan: för ljus och gulgrön. Tuvor av kartans gräs sticker upp i skarvarna, vid staketet och i sandlådan. Framsidan behöver fler rutor vid brevlådan.
+- Gardinerna (`tygmonster.py`): sömlösa mönster som följer vecken, granskade i Blender. Bilderna från Workbench är tagna men inte granskade.
+- Väggfläckarna: lagret med bar puts bytt mot ren puts, bilderna är inte granskade.
+- De lösa föremålen gick inte att riva i Workbench (rivningskomponenten finns inte där). Provas med server och klient.
+- `gang`-provet stannar vid dörrbladet och runda bordet i Blåbäret. Kontrollera om det är provlinjen eller möbleringen.
+
+**Nästa steg, i ordning:** gardinmönster, kort gräsmatta, golv, nallar och variation, ny Workbench-tur, dörrar, grind, rivning, slänter, server och två klienter. Därefter menybilder (`spel3`), `in_i_mod.py`, objektlistan, utställningen och bildsidan.
+Köra: `gen.py`, `koll.py`, `vagg.py`, sedan `run_forskola.py slot import,gard` (en egen rad i kön krävs varje gång, skriptet tar bort den efteråt).
+
+**Lärdomar**
+- `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.
+- `ClutterOccluder 1` på en dekal tar bort kartans gräs, även när prefaben skapas under spel. Samma inställning på en modell av bara grässtrån gav ingenting. `TerrainOnly 1` fungerar. Prov: `grasprov.py`.
+- Workbench väntar för evigt på en TIF i gråskala. Spara alltid som RGB.

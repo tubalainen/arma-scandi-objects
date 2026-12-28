@@ -1,0 +1,223 @@
+r"""Förskolan: prov i ett eget litet addon (könamn nordic-forskola). mod\ rörs först av in_i_mod.py.
+
+    python tools\forskola\run_forskola.py torr                    bygger provaddonet i .tmp\forskola\addons (ingen Workbench)
+    python tools\forskola\run_forskola.py slot import,spel1,...   väntar på turen och kör stegen under ett lås
+Steg: import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server och två klienter
+Allt sätts ut som Game Master gör det. Bygger på fontänens provkit i tools\miljo."""
+import hashlib, json, re, shutil, sys, time
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.dont_write_bytecode = True
+sys.path[:0] = [str(ROOT / "tools/miljo"), str(HERE)]
+import run_miljo as K, gen  # noqa: E401,E402
+MOD, skriv, gor_e = K.MOD, K.skriv, K.gor_e
+TMP = K.TMP = ROOT / ".tmp/forskola"
+IN = K.IN = TMP / "in"
+SRC = K.SRC = TMP / "addons/SO_MiljoProv"
+K.SESSION = K.M.SESSION = "nordic-forskola"
+K.GUID, K.VARLD, K.A, K.PACKAD = "5A07E57A11D1DF00", "5A07E57A11D1DF01", gen.A, MOD.parent
+K.VISA = r"\[SO\] MI (?!shot|KOMP|UTE)|SCRIPT +\(E\)|Hierarchy cannot|SO_Fsk|SO_Forsk|RplCreationError"
+EREF, TIT = {}, {}
+for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines():
+    v = r.split("|")
+    TIT[Path(v[1].split("}")[1]).stem] = v
+SAKER = [n for n in TIT if not re.search(r"_(Fasad|Entre|Altan|Rum|Fonster)$", n)]                 # det som ska gå att placera
+kort = lambda n: "hus" if n == "SO_Forskola_01" else n.replace("SO_Fsk_", "")
+erel = lambda rel: "PrefabsEditable/Auto/" + rel[8:].rsplit("/", 1)[0] + f"/E_{Path(rel).stem}.et"
+
+
+def eref(n):
+    if n in EREF:
+        return EREF[n]
+    f = next((MOD / "PrefabsEditable/Auto").rglob(f"E_{n}.et"))
+    return K.gref(f.relative_to(MOD).as_posix(), MOD)
+
+
+def emeta(res):
+    k = "".join(f"  EntityTemplateResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
+    return f'MetaFileClass {{\n Name "{res}"\n Configurations {{\n{k} }}\n}}'
+
+
+def e_filer(mal, titel=lambda n: n, bild=lambda n: "", tema=lambda n: "105"):
+    """Game Master-varianterna och de två kompositionerna."""
+    ur = gor_e.G.data
+    gor_e.G.data = lambda r: (IN / r).read_bytes() if (IN / r).exists() else ur(r)
+    gor_e.G.data.cache_clear = lambda: None
+    gor_e.las.cache_clear()
+    ut = []
+    for n in SAKER:
+        v = TIT[n]
+        rel = v[1].split("}")[1]
+        e = erel(rel)
+        EREF[n] = f"{{{gor_e.guid(rel, 'META')}}}{e}"
+        t = gor_e.gor(v[1], titel(n), tema(n), bild(n), [float(x) for x in v[4].split()], [float(x) for x in v[5].split()], 401100)
+        assert t.count("{") == t.count("}"), e
+        skriv(mal / e, t)
+        skriv(mal / (e + ".meta"), emeta(EREF[n]))
+        ut.append(EREF[n])
+    for rel, t in gen.kompositioner(eref, bild).items():
+        assert t.count("{") == t.count("}"), rel
+        res = f"{{{gor_e.guid(rel, 'META')}}}{rel}"
+        EREF[Path(rel).stem] = res
+        skriv(mal / rel, t)
+        skriv(mal / (rel + ".meta"), emeta(res))
+        ut.append(res)
+    gor_e.G.data = ur
+    return ut
+
+
+RUM = {  # namn: kamera, mål (husets koordinater)
+    "hus_fram": ("10 3.2 27", "0 1.6 12"), "hus_fram2": ("-9.5 1.8 24", "0 1.6 13"), "hus_entre": ("3.6 1.7 20", "-.2 1.7 13.8"), "hus_sida": ("20 2.5 6", "4 1.6 -2"), "hus_sida2": ("-17 2.2 9", "-6 1.4 0"),
+    "hus_bak": ("9 3 -28", "0 1.6 -15"), "hus_bak2": ("-3.6 1.7 -21", "0 1.4 -16.2"), "hus_knut": ("9.6 1.6 16.6", "7.4 1.5 13.6"), "hus_fonster": ("10.0 1.7 2.6", "7.5 1.6 1.2"), "hus_takfot": ("10.2 1.4 9.0", "7.5 2.9 7.6"), "hus_45m": ("26 2.5 38", "0 1.6 0"), "hus_110m": ("60 6 92", "0 1.6 0"),
+    "in_kapprum": ("1.0 1.7 6.3", "4.8 1.0 12.6"), "in_kapprum2": ("6.6 1.7 12.8", "2.6 1.0 6.2"), "in_kapprum3": ("-1.1 1.6 13.0", "6.0 1.1 8.4"), "in_skotrum": ("-2.2 1.7 12.9", "-6.4 .7 10.2"), "in_skotrum2": ("-2.4 1.7 9.9", "-6.2 .9 12.9"), "in_personal": ("-2.1 1.7 8.9", "-5.6 .7 7.0"),
+    "in_blabaret": ("2.2 1.75 2.2", "6.0 .6 -.4"), "in_blabaret2": ("6.8 1.75 -.9", "3.2 .7 4.8"), "in_atelje": ("2.2 1.75 -7.6", "5.6 .7 -3.8"), "in_atelje2": ("6.7 1.7 -2.2", "3.6 .8 -8.2"), "in_lingonet": ("2.2 1.75 -12.2", "5.8 .5 -14.6"), "in_lingonet2": ("6.8 1.75 -15.3", "3.2 .7 -9.8"),
+    "in_kok": ("-2.3 1.7 2.4", "-5.4 .9 -1.0"), "in_kok2": ("-6.7 1.7 -.4", "-3.4 .8 5.2"), "in_matrum": ("-2.3 1.7 -4.6", "-6.0 .5 -6.8"), "in_vilrum": ("-2.2 1.75 -11.6", "-5.8 .3 -14.2"), "in_vilrum2": ("-6.8 1.7 -15.2", "-2.6 .6 -9.6"), "in_korridor": ("0 1.65 5.2", "0 1.35 -8"), "in_korridor2": ("0 1.65 -15.3", "0 1.4 -4"),
+    "nara_skylt": ("-.9 1.6 2.6", "-1.5 1.75 .95"), "nara_krokar": ("4.2 1.35 12.2", "4.4 .95 13.3"), "nara_vagg": ("4.2 1.6 -10.6", "4.5 1.5 -8.9"),
+    # växterna: 50 cm ifrån och på normalt avstånd
+    "vx_pelargon": ("6.55 1.52 -14.42", "7.09 1.36 -14.50"), "vx_ampel": ("6.52 1.50 -10.85", "7.09 1.27 -10.95"), "vx_violett": ("6.60 1.45 -14.05", "7.09 1.24 -14.11"), "vx_solros": ("6.55 1.45 4.05", "7.09 1.27 4.14"), "vx_krasse": ("6.62 1.45 3.60", "7.09 1.18 3.65"),
+    "vx_rosa": ("6.55 1.50 -3.05", "7.09 1.33 -3.17"), "vx_fonster1": ("4.9 1.65 -13.7", "7.1 1.5 -14.17"), "vx_fonster2": ("4.9 1.65 3.5", "7.1 1.5 3.93"), "vx_fonster3": ("-4.8 1.65 -7.3", "-7.1 1.5 -6.87"), "vx_ute": ("9.2 1.6 -13.6", "7.2 1.5 -14.17")}
+GARDEN = {"gard_oversikt": ("24 13 -46", "0 0 -22"), "gard_oversikt2": ("-26 12 -40", "0 0 -22"), "gard_fram": ("17 5 34", "0 1 10"), "gard_in": ("-6 1.7 -17.5", "3 .8 -29"), "gard_lek": ("9.5 1.8 -20.5", "2.5 .8 -28.6"), "gard_grind": ("-11.2 1.6 -11.4", "-9.0 .8 -15.5"), "gard_grind2": ("-8.0 1.5 -18.6", "-9.1 .9 -15.5"),
+          "gard_forrad": ("-7.6 1.7 -30.0", "-12 .9 -34"), "gard_bord": ("-3.2 1.6 -19.2", "-7.4 .4 -23"), "gard_horn": ("8.6 1.6 -32.6", "11.3 .5 -35.5"), "gard_vagnar": ("8.6 1.7 19.4", "5.3 .8 15"), "gard_cykel": ("-7.8 1.5 18.0", "-5 .4 14.8"), "gard_hogt": ("0 46 -18", "0 0 -17")}
+GANG = {"entre": "0 18 0 14.6 0 12.4 0 6.4 0 -15.2", "bak": "0 -15.2 0 -17.4 0 -20.5", "kapprum": "0 8 3.4 7.8 3.4 11.6 6.4 11.6", "skotrum": "0 11.7 -2.6 11.7 -5.8 11.7", "personal": "0 8 -2.6 8", "blabaret": "0 2.1 2.6 2.1 2.9 3.3 6.3 3.3",
+        "atelje": "0 -5.1 2.6 -5.1 3.1 -7.4 6.5 -7.4", "lingonet": "0 -12.3 2.6 -12.3 3.2 -12.1", "kok": "0 2.1 -2.6 2.1 -6.2 1.2", "matrum": "0 -5.1 -2.6 -5.1 -6.6 -5.2", "vilrum": "0 -12.3 -2.6 -12.3 -6.3 -12.3"}
+b_ = lambda n: [float(x) for i in (4, 5) for x in TIT[n][i].split()]
+
+
+def gmvy(n):
+    b = b_(n)
+    c, d = [(b[i] + b[i + 3]) / 2 for i in range(3)], max(sum((b[i + 3] - b[i]) ** 2 for i in range(3)) ** .5, .55)
+    if b[1] < -.4 and "Staket" in n or "Grind" in n:
+        c[1], d = .6, d * .8
+    s = 1.12 * d + .25
+    return f"{c[0] + .42 * s:.2f} {max(c[1] + .38 * s, .4):.2f} {c[2] + .82 * s:.2f}", " ".join(f"{x:.2f}" for x in c)
+
+
+PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"],
+      "spel2": ["h8 hus 8 120 18", "h15 hus 15 200 18", "g8 gard 8 60 24", "g15 gard 15 60 24"] + [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360} 3" for k, o in (("s", "Staket_2m"), ("i", "Grind"), ("p", "Picknickbord"), ("f", "Forrad"), ("v", "Vagntak")) for g in (0, 8, 15)] + ["h1 hus 0.5 20 20", "b0 Bord 0.5 0 3", "k0 Kapprad_01 0.5 0 3"],
+      "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
+
+
+def plan(steg):
+    L = ["14000 ut", "1500 tid 14.5"]
+    if steg == "gras":
+        import grasprov
+        return L + grasprov.plan()
+    vy = lambda o, d, t=2300: [x for n, (a, b) in d.items() for x in (f"{t} kam {o} {a} {b}", f"500 bild {n}")]
+    if steg == "gard":
+        L += vy("h0", {n: RUM[n] for n in ("in_skotrum2", "in_blabaret2", "in_kok", "in_matrum", "vx_fonster1", "vx_fonster2", "vx_pelargon", "vx_solros", "hus_fram2", "hus_sida")}) + ["300 komp g0"] + vy("g0", {**GARDEN, "gard_kna": ("-2.5 .8 -21.5", "2 .3 -28"), "gard_altan": ("-3.6 1.7 -21", "0 .6 -16.2")}, 2600)
+    elif steg == "spel1":
+        L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
+        L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]
+        L += vy("h0", {"oppen_entre": ("3.0 1.7 19", "0 1.4 13.8"), "oppen_bak": ("-3.6 1.7 -21", "0 1.4 -16.2"), "oppen_korridor": ("0 1.65 5.2", "0 1.2 -8")}) + ["300 komp g0"] + vy("g0", GARDEN, 2600)
+    elif steg == "spel2":
+        for g in ("h8", "h15"):
+            L += [f"2500 ned {g} 30 0 4 1.5", f"500 bild lut_{g}", f"2000 ned {g} 26 90 3 1.5", f"500 bild sida_{g}", f"2000 ned {g} 26 180 5 1.5", f"500 bild upp_{g}", f"300 yta {g} entre 0 19 0 13", f"300 yta {g} bak 0 -15 0 -22"]
+        for g in ("g8", "g15"):
+            L += [f"300 komp {g}", f"3000 ned {g} 44 10 12 0", f"500 bild lut_{g}", f"2500 ned {g} 44 100 12 0", f"500 bild sida_{g}"] + vy(g, {f"{g}_grind": GARDEN["gard_grind"], f"{g}_lek": GARDEN["gard_lek"]})
+        for k, av in (("s", 5.5), ("i", 5.5), ("p", 4), ("f", 6), ("v", 7)):
+            for g in (0, 8, 15):
+                L += [f"2000 ned {k}{g} {av} 25 1.4 .5", f"400 bild lut_{k}{g}"]
+        L += ["500 dorrar i0 stangd -9", "2500 dorrar i0 oppnar 1", "300 dorrar i0 oppen -9", "2000 kam i0 1.6 1.6 3.6 0 .7 0", "500 bild grind_oppen", "200 gangute i0 grind 0 3 0 -3"]
+        alla = ("i0", "s0", "p0", "f0", "v0", "b0", "k0", "h1")
+        L += ["2500 kam h1 14 7 24 0 1 0", "500 bild fore_rivning"] + [f"300 kvar {n} fore" for n in alla] + [f"300 riv {n}" for n in alla] + ["9000 bild riven_strax", "12000 bild riven"] + [f"300 kvar {n} rivet" for n in alla]
+        L += [x for n, (a, b) in {"ruin_in": ("0 1.8 12", "0 1 0"), "ruin_bak": ("-9 4 -26", "0 1.2 -12"), "ruin_sida": ("19 5 4", "0 1 0")}.items() for x in (f"2000 kam h1 {a} {b}", f"500 bild {n}")]
+    else:
+        for p in PL["spel3"][:-3]:
+            n, o = p.split()[:2]
+            if o != "hus":
+                L += ["1700 kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o)), f"300 bild gm_{o}"]
+        L += vy("h0", {"gm_hus": ("11 3.4 27", "0 1.5 11.5")}) + vy("g0", {"gm_gard": ("22 15 -47", "-1 0 -20")}) + vy("u0", {"gm_yta": ("18 9 20", "0 0 -1")})
+    return L
+
+
+def bygg(steg="spel1"):
+    for d in ("Prefabs", "PrefabsEditable", "Scripts", "Worlds"):
+        shutil.rmtree(SRC / d, ignore_errors=True)
+    for f in IN.rglob("*"):
+        if f.is_file() and f.relative_to(IN).parts[0] in ("Assets", "Prefabs"):
+            m, b = SRC / f.relative_to(IN), f.read_bytes()
+            if m.exists() and (m.read_bytes() == b or f.name.endswith(".edds.meta")):
+                continue
+            m.parent.mkdir(parents=True, exist_ok=True)
+            m.write_bytes(b)
+    e_filer(SRC)
+    obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}"]
+    if steg == "gras":
+        import grasprov
+        obj += grasprov.filer(SRC, skriv)
+        PL["gras"] = grasprov.PLATS
+    li = lambda L: ", ".join(f'"{x}"' for x in L)
+    skriv(SRC / "Scripts/Game/SO_ForskProv.c", (HERE / "SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(PL.get(steg, PL["spel1"]))))
+    k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
+    gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
+    skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n')
+    skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n')
+    skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", "")
+    K.gproj(True)
+    L = plan(steg)
+    skriv(TMP / "plan.txt", "\n".join(L) + "\n")
+    print("provaddon", steg, len(list(SRC.rglob("*"))), "filer,", len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True)
+    return True
+
+
+def importera():
+    """Bara det som ändrats sedan förra lyckade importen."""
+    bygg()
+    shutil.rmtree(SRC / "Scripts", ignore_errors=True)                              # importen ska inte falla på provskriptet
+    minne = TMP / "importerat.json"
+    old = json.loads(minne.read_text()) if minne.exists() else {}
+    d = SRC / gen.A
+    h = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest()
+    nu = {f.name: h(f, d / (f.stem + ".xob.meta")) for f in d.glob("*.fbx")}
+    nu.update({f.name: h(f) for f in (d / "Data").glob("*.tif")})
+    klar = lambda n: old.get(n) == nu[n] and ((d / n).with_suffix(".xob") if n.endswith("fbx") else d / "Data" / n.replace(".tif", ".edds")).exists()
+    kvar = [n for n in nu if not klar(n)]
+    mo, te = [n[3:-4] for n in kvar if n.endswith(".fbx")], [d / "Data" / n for n in kvar if n.endswith(".tif")]
+    print("importerar", len(mo), "modeller", len(te), "texturer", flush=True)
+    if not kvar:
+        return True
+    ok = K.imp(tuple(mo), te)
+    saknas = [n for n in nu if not ((d / n).with_suffix(".xob") if n.endswith("fbx") else d / "Data" / n.replace(".tif", ".edds")).exists()]
+    print("saknas", saknas, flush=True)
+    if ok and not saknas:
+        minne.write_text(json.dumps(nu))
+    return not saknas
+
+
+def spel(steg):
+    bygg(steg)
+    ok = K.spel(rensa=False)
+    shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log")
+    return ok
+
+
+def nat():
+    bygg("spel1")
+    return K.nat()
+
+
+def slot(steg):
+    while not K.M.min_tur():
+        time.sleep(3)
+    print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
+    try:
+        with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
+            for s in steg:
+                ok = {"import": importera, "nat": nat}.get(s, lambda: spel(s))()
+                print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+                if not ok:
+                    return 1
+        return 0
+    finally:
+        q = K.WBQ / "queue.txt"
+        q.write_bytes(b"".join(r for r in q.read_bytes().splitlines(keepends=True) if r.split(b"|")[0].strip() != K.SESSION.encode()))
+        print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.argv[1] == "slot":
+        raise SystemExit(slot(sys.argv[2].split(",")))
+    for s in ("spel1", "spel2", "spel3"):
+        bygg(s)

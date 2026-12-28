@@ -1,0 +1,352 @@
+r"""Byggsats för förskolan: mjukt fasade kroppar med ytviktade normaler, tyg, rör, figurer, egna LOD och kollision.
+
+Lokalt: x åt sidan, y = djup (framsidan mot +y), z = upp. Ut: Enfusion (x, z, y). Modellerna byggs en gång per LOD (form.LOD).
+Material: 'farg:rod', 'tyg:svamp' (rutor i en gemensam karta), 'bjork', 'tra', 'malat_rod' ... (upprepas, ådring längs delen)."""
+import json, math, random, sys
+from contextlib import contextmanager
+from pathlib import Path
+import bmesh
+from mathutils import Matrix, Vector, noise
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "smaobjekt"))
+import modell  # noqa: E402
+from modell import GM, M  # noqa: E402
+pi, sin, cos = math.pi, math.sin, math.cos
+R = json.loads((HERE / "rutor.json").read_text())
+T, LOD, MOD = [Matrix()], 0, None
+STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5)}       # meter per ruta eller upprepning
+KANTVINKEL = 50
+
+
+@contextmanager
+def at(x=0, y=0, z=0, rz=0, rx=0, ry=0, s=1):
+    T.append(T[-1] @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(rz), 4, "Z") @ Matrix.Rotation(math.radians(ry), 4, "Y") @ Matrix.Rotation(math.radians(rx), 4, "X") @ Matrix.Scale(s, 4))
+    yield
+    T.pop()
+
+
+def nn(n, m=4):
+    """Antal sidor i den här LOD:en."""
+    return n if LOD == 0 else max(m, round(n * (.6 if LOD == 1 else .36)))
+
+
+def MN(mat):
+    """Materialets namn: 'farg:rod' -> 'farg'."""
+    return mat.partition(":")[0]
+
+
+def E(v):
+    return (v[0], v[2], v[1])
+
+
+def obj(bm, mat, vinkel=KANTVINKEL, adr=None, plan=False, uv=None):
+    """Lägger kroppen i modellen. adr = ådringens axel (0 1 2), annars längsta. plan = kontrolleras mot ytor i samma plan."""
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="EAR_CLIP")
+    bm.normal_update()
+    bm.verts.index_update()
+    V = [v.co.copy() for v in bm.verts]
+    lo, hi = [min(v[i] for v in V) for i in range(3)], [max(v[i] for v in V) for i in range(3)]
+    d = [hi[i] - lo[i] for i in range(3)]
+    g = adr if adr is not None else max(range(3), key=lambda i: d[i])
+    fam, _, sort = mat.partition(":")
+    fam = fam.partition("_")[0]
+    su, sv = STORLEK.get(fam, (1., 1.))
+    ruta = R[mat.replace(":", "_")] if sort else None
+    rnd = MOD.rnd
+    ou, ov = rnd.random(), rnd.random()
+    X = T[-1]
+    N3 = X.to_3x3().normalized()
+    cosv = cos(math.radians(vinkel))
+    for f in bm.faces:
+        n = f.normal
+        a = max(range(3), key=lambda i: abs(n[i]))
+        k = [i for i in range(3) if i != a]
+        if g in k:
+            k = [g, k[0] if k[1] == g else k[1]]
+        P = [l.vert.co for l in f.loops]
+        if uv:
+            U = [uv(p) for p in P]
+        else:
+            U = [((p[k[0]] - lo[k[0]]) / su, (p[k[1]] - lo[k[1]]) / sv) for p in P]
+            if ruta:                                                     # in i rutan: hela varv bort, för stora ytor krymps
+                for j in (0, 1):
+                    q = [u[j] for u in U]
+                    b, w = min(q), max(q) - min(q)
+                    if max(d[k[0]] / su, d[k[1]] / sv) <= .96:
+                        s_, o = 1., .02 + (.96 - d[k[j]] / (su, sv)[j]) * (ou, ov)[j]
+                    elif w > .98:
+                        s_, o = .96 / w, .02 - b * .96 / w
+                    else:
+                        s_, o = 1., -math.floor(b + 1e-3)
+                        o -= max(0, max(q) + o - .995)
+                        o = max(o, .005 - b)
+                    U = [tuple(u[i] * s_ + o if i == j else u[i] for i in (0, 1)) for u in U]
+            else:
+                U = [(u + ou, v + ov) for u, v in U]
+        if ruta:
+            U = [(ruta[0] + u * (ruta[2] - ruta[0]), ruta[1] + v * (ruta[3] - ruta[1])) for u, v in U]
+        N = []
+        for l in f.loops:
+            s = Vector()
+            for h in l.vert.link_faces:
+                if h.normal.dot(n) > cosv:
+                    s += h.normal * h.calc_area()
+            s = s.normalized() if s.length > 1e-12 else n
+            N.append(E(N3 @ (s if s.dot(n) > .3 else n)))
+        (MOD.f if plan else MOD.fardiga).append(([E(X @ p) for p in P], U, E(N3 @ n), MN(mat), (LOD,), N))
+    bm.free()
+
+
+def kol(x0, x1, y0, y1, z0, z1, typ="wood"):
+    if LOD:
+        return
+    q = [E(T[-1] @ Vector((x, y, z))) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    MOD.col.append(([[q[i] for i in f] for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], [sum(p[i] for p in q) / 8 for i in range(3)], GM[typ]))
+
+
+def ruta(P, U, mat, n):
+    """En fyrkant i eget material; n = normalen i lokala koordinater."""
+    n = Vector(n)
+    if (Vector(P[1]) - Vector(P[0])).cross(Vector(P[2]) - Vector(P[0])).dot(n) < 0:
+        P, U = P[::-1], U[::-1]
+    X = T[-1]
+    N = E(X.to_3x3().normalized() @ n)
+    MOD.fardiga.append(([E(X @ Vector(p)) for p in P], U, N, MN(mat), (LOD,), [N] * len(P)))
+
+
+def slitruta(namn, P, n, u0=0., u1=1., v0=0., v1=1.):
+    """Dekal ur slitageatlasen; P = nere vänster, nere höger, uppe höger, uppe vänster."""
+    a, b, c, d = R["slit_" + namn]
+    ruta(P, [(a + u * (c - a), b + v * (d - b)) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))], "slit", n)
+
+
+def slitkant(lo, hi, f, sort):
+    """Nötta långkanter på en låda: bara några av dem, och aldrig lika."""
+    d = [hi[i] - lo[i] for i in range(3)]
+    g = max(range(3), key=lambda i: d[i])
+    i, j = [k for k in range(3) if k != g]
+    if d[g] < .2 or min(d[i], d[j]) < .010:
+        return
+    q, e = MOD.rnd, .0006
+    for si in (0, 1):
+        for sj in (0, 1):
+            if q.random() > .55:
+                continue
+            L = min(d[g] - 2 * f, 3.6)
+            u = q.random() * (1 - L / 4)
+            ci, cj, di, dj = (hi if si else lo)[i], (hi if sj else lo)[j], 1 if si else -1, 1 if sj else -1
+            wi, wj = min(.022, d[i] * .45), min(.022, d[j] * .45)
+
+            def pt(s, a, b):
+                p = [0, 0, 0]
+                p[g], p[i], p[j] = lo[g] + f + s * L, a, b
+                return p
+
+            def band(a0, b0, a1, b1, n, v0, v1):
+                nn_ = [0, 0, 0]
+                nn_[i], nn_[j] = n
+                slitruta(sort, [pt(0, a0, b0), pt(1, a0, b0), pt(1, a1, b1), pt(0, a1, b1)], nn_, u, u + L / 4, v0, v1)
+            band(ci + di * e, cj - dj * f, ci + di * e, cj - dj * wj, (di, 0), .5, .5 + wj / .05)
+            band(ci - di * f, cj + dj * e, ci - di * wi, cj + dj * e, (0, dj), .5, .5 - wi / .05)
+            if f > 0:
+                band(ci + di * e, cj - dj * f, ci - di * f, cj + dj * e, (di * .7071, dj * .7071), .46, .54)
+
+
+def lada(x0, x1, y0, y1, z0, z1, mat, f=.004, adr=None, k=None, uv=None):
+    """Fasad låda; k = kollisionens yta."""
+    if k:
+        kol(x0, x1, y0, y1, z0, z1, k)
+    MOD.nr = getattr(MOD, "nr", 0) + 1                                      # var tredje låda är 1,6 mm mindre runt om: inga ytor i samma plan vid skarvarna
+    q = MOD.nr % 4 * .0016
+    a, b_, c = (min(q, (v1 - v0) * .12) for v0, v1 in ((x0, x1), (y0, y1), (z0, z1)))
+    x0, x1, y0, y1, z0, z1 = x0 + a, x1 - a, y0 + b_, y1 - b_, z0 + c, z1 - c
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1)
+    for v in bm.verts:
+        v.co = Vector(((x0 + x1) / 2 + v.co.x * (x1 - x0), (y0 + y1) / 2 + v.co.y * (y1 - y0), (z0 + z1) / 2 + v.co.z * (z1 - z0)))
+    if mat == "bjork" and f >= .002 and min(x1 - x0, y1 - y0, z1 - z0) >= .014:
+        f = max(f, .005)                                                     # möbler: tydligt rundade kanter
+    f = min(f, min(x1 - x0, y1 - y0, z1 - z0) * .4)
+    if f > 5e-4 and (LOD == 0 or LOD == 1 and f > .012):
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=f, segments=(1 if f < .005 else 2 if f < .012 else 3) if LOD == 0 else 1, profile=.5, affect="EDGES")
+    obj(bm, mat, adr=adr, plan=True, uv=uv)
+    if LOD == 0 and getattr(MOD, "slit", True) and mat.startswith(("bjork", "tra", "malat_", "farg:")):
+        slitkant((x0, y0, z0), (x1, y1, z1), max(0, f) if f > 5e-4 else 0, "kanttra" if mat.startswith("malat_") else "kantsmuts")
+
+
+def runda(w, h, r, cx=0, cy=0, k=5):
+    k = max(1, nn(k, 1))
+    return [(cx + a * (w / 2 - r) + r * cos(pi / 2 * (q + i / k)), cy + b * (h / 2 - r) + r * sin(pi / 2 * (q + i / k))) for q, (a, b) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))) for i in range(k + 1)]
+
+
+def rund(r, cx=0, cy=0, n=28):
+    n = nn(n, 8)
+    return [(cx + r * cos(2 * pi * i / n), cy + r * sin(2 * pi * i / n)) for i in range(n)]
+
+
+def platta(P, z0, z1, mat, f=.004, adr=None, uv=None):
+    """Kontur i xy, utdragen från z0 till z1, fasad runt om."""
+    n = len(P)
+    ar = sum(P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1] for i in range(n))
+    P = P if ar > 0 else P[::-1]
+    bm = bmesh.new()
+    f = f if LOD == 0 or f > .012 and LOD == 1 else 0
+    f = min(f, (z1 - z0) * .4)
+    L = [(0, z0), (0, z1)] if not f else [(-f, z0), (0, z0 + f), (0, z1 - f), (-f, z1)] if f < .006 or LOD else [(-f, z0), (-f * .29, z0 + f * .29), (0, z0 + f), (0, z1 - f), (-f * .29, z1 - f * .29), (-f, z1)]
+    ring = []
+    for o, z in L:
+        q = []
+        for i in range(n):
+            a, b, c = Vector(P[i - 1]), Vector(P[i]), Vector(P[(i + 1) % n])
+            u, v = (b - a).normalized(), (c - b).normalized()
+            m = Vector((u.y + v.y, -u.x - v.x))
+            m = m / max(m.length_squared / 2, .2) if m.length > 1e-6 else m
+            q.append(bm.verts.new((b.x + m.x * o, b.y + m.y * o, z)))
+        ring.append(q)
+    for a, b in zip(ring, ring[1:]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bm.faces.new(ring[0][::-1]), bm.faces.new(ring[-1])
+    obj(bm, mat, adr=adr, plan=len(P) < 40, uv=uv)
+
+
+def profil(P, x0, x1, mat, f=.004, adr=0):
+    """Kontur i (y, z), utdragen längs x."""
+    M_ = Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))       # lokalt (a, b, h) -> (h, a, b)
+    T.append(T[-1] @ M_)
+    platta(P, x0, x1, mat, f, adr={0: 2, 1: 0, 2: 1}[adr])
+    T.pop()
+
+
+def svarv(prof, mat, n=20, vinkel=40, x=0, y=0, z=0, tat=True):
+    """prof = [(r, z)...]. Svarvas runt z."""
+    n = nn(n, 6)
+    bm = bmesh.new()
+    Q = [[bm.verts.new((x, y, z + h))] if r < 1e-5 else [bm.verts.new((x + r * cos(2 * pi * i / n), y + r * sin(2 * pi * i / n), z + h)) for i in range(n)] for r, h in prof]
+    for a, b in zip(Q, Q[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            if len(a) > 1 or len(b) > 1:
+                bm.faces.new([a[0], b[j], b[i]][::1] if len(a) == 1 else [a[i], a[j], b[0]] if len(b) == 1 else [a[i], a[j], b[j], b[i]])
+    if tat:
+        for q, s in ((Q[0], -1), (Q[-1], 1)):
+            if len(q) > 1:
+                bm.faces.new(q[::s])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    obj(bm, mat, vinkel, adr=2)
+
+
+def cyl(x, y, z0, z1, r, mat, n=16, f=.003):
+    f = min(f, r * .3)
+    svarv([(r - f, z0), (r, z0 + f), (r, z1 - f), (r - f, z1)] if LOD == 0 else [(r, z0), (r, z1)], mat, n, 50, x, y)
+
+
+def hjul(x, y, z, r, b, dack, falg, axel="x", rr=.62):
+    """Hjul med rundat däck och fälg, axeln längs x eller y."""
+    t = b / 2
+    with at(x, y, z, ry=90 if axel == "x" else 0, rx=90 if axel == "y" else 0):
+        svarv([(r * rr, -t * .8), (r * .88, -t), (r * .97, -t * .6), (r, 0), (r * .97, t * .6), (r * .88, t), (r * rr, t * .8), (r * rr, -t * .8)], dack, 26, 60, tat=False)
+        svarv([(r * rr, -t * .5), (r * rr * .5, -t * .35), (r * .14, -t * .9), (r * .14, t * .9), (r * rr * .5, t * .35), (r * rr, t * .5)], falg, 18, 35)
+
+
+def ror(P, r, mat, n=8, mjukt=0., k=5, ovalt=1., r1=None, stangd=False):
+    """Rör genom punkterna, mjukt = böjradie, r1 = radien i slutet."""
+    P = [Vector(p) for p in P]
+    if mjukt and len(P) > 2:
+        kk, Q = max(2, nn(k, 2)), [P[0]]
+        for a, b, c in zip(P, P[1:], P[2:]):
+            u, v = a - b, c - b
+            d = min(mjukt, u.length * .49, v.length * .49)
+            p, q = b + u.normalized() * d, b + v.normalized() * d
+            Q += [(1 - t) ** 2 * p + 2 * t * (1 - t) * b + t * t * q for t in (i / kk for i in range(kk + 1))]
+        P = Q + [P[-1]]
+    n, bm = nn(n, 3 if r < .008 else 4), bmesh.new()
+    d0 = (P[1] - P[0]).normalized()
+    s = d0.cross(Vector((0, 0, 1)) if abs(d0.z) < .9 else Vector((1, 0, 0))).normalized()
+    Q = []
+    for i, p in enumerate(P):
+        d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized()
+        s = (s - d * s.dot(d)).normalized()
+        t = d.cross(s)
+        q = r + ((r1 if r1 is not None else r) - r) * i / (len(P) - 1)
+        Q.append([bm.verts.new(p + s * (q * cos(2 * pi * j / n)) + t * (q * ovalt * sin(2 * pi * j / n))) for j in range(n)])
+    for a, b in zip(Q, Q[1:]):
+        for j in range(n):
+            bm.faces.new([a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]])
+    bm.faces.new(Q[0][::-1]), bm.faces.new(Q[-1])
+    obj(bm, mat, 60)
+
+
+def loft(S, mat, n=14, topp=True, vinkel=80):
+    """Mjuk kropp av ovaler staplade i z: S = [(x, y, z, rx, ry)...]"""
+    n, bm = nn(n, 6), bmesh.new()
+    Q = [[bm.verts.new((x + a * cos(2 * pi * i / n), y + b * sin(2 * pi * i / n), z)) for i in range(n)] for x, y, z, a, b in S]
+    for a, b in zip(Q, Q[1:]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bm.faces.new(Q[0][::-1]), bm.faces.new(Q[-1])
+    if S[-1][2] < S[0][2]:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    obj(bm, mat, vinkel, adr=2)
+
+
+def klump(x, y, z, rx, ry, rz, mat, brus=0., n=2):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=max(1, n - (LOD > 0)), radius=1)
+    f = MOD.rnd.random() * 50
+    for v in bm.verts:
+        k = 1 + brus * noise.noise(v.co * 1.7 + Vector((f, 0, 0)))
+        v.co = Vector((x + v.co.x * rx * k, y + v.co.y * ry * k, z + v.co.z * rz * k))
+    obj(bm, mat, 85)
+
+
+def duk(F_, mat, n=12, m=8, tjock=.004, uv=None):
+    """Tygstycke: F_(u, v) -> (x, y, z)."""
+    n, m, bm = nn(n, 2), nn(m, 1), bmesh.new()
+    V = [[bm.verts.new(F_(i / n, j / m)) for j in range(m + 1)] for i in range(n + 1)]
+    for i in range(n):
+        for j in range(m):
+            bm.faces.new([V[i][j], V[i + 1][j], V[i + 1][j + 1], V[i][j + 1]])
+    if tjock:
+        bm.normal_update()
+        bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=tjock)
+    obj(bm, mat, 85, adr=0, uv=uv)
+
+
+def bild(ruta, x, y, z, w, h, mat="grafik", rygg=False):
+    """Grafik i xz-planet, framsidan mot +y, mitten i (x, y, z)."""
+    a, b, c, d = R[ruta]
+    X = T[-1]
+    N = X.to_3x3().normalized() @ Vector((0, 1, 0))
+    P = [E(X @ Vector((x + s * w / 2, y, z + t * h / 2))) for s, t in ((1, -1), (-1, -1), (-1, 1), (1, 1))]          # sett framifrån (+y mot betraktaren) ligger +x till vänster
+    MOD.f.append((P, [(a, b), (c, b), (c, d), (a, d)], E(N), mat, (LOD,), None))
+    if rygg:
+        MOD.f.append(([p for p in P], [(a, b)] * 2 + [(a, b + .001)] * 2, tuple(-q for q in E(N)), mat, (LOD,), None))
+
+
+def tavla(ruta, x, y, z, w, h, t=.004, kant="farg:creme"):
+    """Blad eller skylt med tjocklek, baksidan i y."""
+    lada(x - w / 2, x + w / 2, y, y + t, z - h / 2, z + h / 2, kant, .0)
+    bild(ruta, x, y + t + .0018, z, w, h)
+
+
+def bygg(namn, fn, *a, **k):
+    global LOD, MOD
+    MOD = M(namn)
+    MOD.slit = namn not in ("Fsk_Fasad", "Fsk_Rum", "Fsk_Fonster")
+    MOD.rnd = random.Random(namn)
+    for LOD in (0, 1, 2):
+        MOD.nr = 0
+        MOD.rnd.seed(namn)
+        random.seed(namn)
+        fn(*a, **k)
+    LOD = 0
+    alla = MOD.f + MOD.fardiga
+    if not MOD.f:
+        MOD.f.append(MOD.fardiga.pop())
+    yta = sorted({c[2].rsplit("_", 1)[0] for c in MOD.col})
+    MOD.build()
+    modell.info[namn]["yta"] = yta
+    P = [p for f in alla for p in f[0]]
+    modell.info[namn]["bounds"] = [round(min(p[i] for p in P), 3) for i in range(3)] + [round(max(p[i] for p in P), 3) for i in range(3)]
+    print("   mått", modell.info[namn]["bounds"], flush=True)
