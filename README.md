@@ -110,6 +110,6 @@ MIT gäller **inte**:
 | `bauer_tuvstarr.jpg` | John Bauer, Ännu sitter Tuvstarr kvar (1913) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg) |
 
 En del bilder är gjorda med AI (via PixelDojo): reklamaffischerna i `tools/station/reklam/`, matbilderna i
-`tools/butik/motiv/`, åtta affischbilder för Systembolaget, Alko och polisen (`motiv/`), delar av `tools/smaobjekt/kalla/`, `motiv/affisch.png` och `motiv/koppar_raw.png`. Varumärkena på dem är påhittade, utom på affischerna för Systembolaget, Alko och polisen.
+`tools/butik/motiv/`, åtta affischbilder för Systembolaget, Alko och polisen (`motiv/`), delar av `tools/smaobjekt/kalla/`, trä- och sandytorna till lekplatsen (`tools/utemiljo/kalla/lek_*_nb3.png`), `motiv/affisch.png` och `motiv/koppar_raw.png`. Varumärkena på dem är påhittade, utom på affischerna för Systembolaget, Alko och polisen.
 
 Socialmoderaterna är ett påhittat parti. Projektet är inte kopplat till eller godkänt av Bohemia Interactive.

@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.0258 0.1073 0.3092 1
+ BCR_1 "{7FF8782A734C8FF4}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekPlast_BCR.edds"
+ NMO_1 "{7968AB8CC1930734}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekPlast_NMO.edds"
+ UVTransform_1 MatUVTransform "{ECC88B4DA4044650}" {
+  TilingU 2
+  TilingV 2
+ }
+ Metalness_1 0
+}

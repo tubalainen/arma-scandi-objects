@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EAA7AC101D5DFA70}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSkylt.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

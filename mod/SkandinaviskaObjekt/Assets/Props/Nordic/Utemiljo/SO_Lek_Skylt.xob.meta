@@ -3,13 +3,17 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{6B2CC4535692075D}" {
-     SourceMaterial "SO_Smaobjekt_Metall_4D6B3F6371D5818E"
-     AssignedMaterial "{4D6B3F6371D5818E}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Metall.emat"
+    MaterialAssignClass "{21D543081D545176}" {
+     SourceMaterial "SO_Smaobjekt_Svart_6D2BF14FFC8EF3F6"
+     AssignedMaterial "{6D2BF14FFC8EF3F6}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Svart.emat"
     }
-    MaterialAssignClass "{6B2CC4535692076C}" {
-     SourceMaterial "SO_Utemiljo_GrafikUte_7DABAB285FAF3B57"
-     AssignedMaterial "{7DABAB285FAF3B57}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_GrafikUte.emat"
+    MaterialAssignClass "{9B50FE118B1F37A0}" {
+     SourceMaterial "SO_Utemiljo_LekSkylt_EAA7AC101D5DFA70"
+     AssignedMaterial "{EAA7AC101D5DFA70}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSkylt.emat"
+    }
+    MaterialAssignClass "{0F6A82E2D933C9C7}" {
+     SourceMaterial "SO_Utemiljo_LekStal_68F519E152F153B0"
+     AssignedMaterial "{68F519E152F153B0}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekStal.emat"
     }
    }
    MeshParams {

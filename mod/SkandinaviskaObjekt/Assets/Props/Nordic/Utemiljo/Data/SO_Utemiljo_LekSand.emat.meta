@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{977E3AA5CF74970B}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSand.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

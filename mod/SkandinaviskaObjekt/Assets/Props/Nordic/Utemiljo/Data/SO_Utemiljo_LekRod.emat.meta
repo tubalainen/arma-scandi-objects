@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EBD844F675D56C50}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekRod.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

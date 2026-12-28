@@ -99,13 +99,15 @@ def materials():
 
 MF = {n: f"{{{gid(mrel(n))}}}{mrel(n)}" for n in EGNA}
 MF |= {n: f"{{{GS[p]}}}{p}" for n in SMA for p in [f"{AS}/Data/SO_Smaobjekt_{n}.emat"]}
+# lekplatsens material ägs av gen_lekplats.py: här bara för prefaberna
+MF |= {n: f"{{{g}}}{p}" for p, g in json.loads((HERE / "lek_guids.json").read_text()).items() if p.endswith(".emat") for n in [Path(p).stem.removeprefix("SO_Utemiljo_")]}
 if "pre" in ARG:
     IN.mkdir(parents=True, exist_ok=True)
-    M = {n: f"SO_{'Smaobjekt' if n in SMA else 'Utemiljo'}_{n}_{v[1:17]}" for n, v in MF.items()}
+    M = {n: f"SO_{'Smaobjekt' if n in SMA else 'Utemiljo'}_{n}_{v[1:17]}" for n, v in MF.items() if not n.startswith("Lek")}
     (TMP / "mats.json").write_text(json.dumps({"Glas": "PhoneBooth_E_01_Window_Glass_0FE796572AF4686D"} | M), encoding="utf-8")
     save()
     sys.exit(print("PRE OK", len(M), "material"))
-INFO = json.loads((TMP / "utemiljo.json").read_text())
+INFO = {n: v for n, v in json.loads((TMP / "utemiljo.json").read_text()).items() if not n.startswith("Lek_")}
 if "lagg" in ARG:
     materials()
     for f in [IN / f"SO_{n}.fbx" for n in INFO] + [IN / f"Data/SO_Utemiljo_{t}.tif" for t in TEXTURES]:
@@ -179,6 +181,8 @@ if "dry" in ARG:
     sys.exit(bool(bad))
 
 # ------------------------------------------------------------------ efter import
+for n in ("Gungor", "Torn", "Sandlada", "Alg", "Skylt"):
+    INFO |= json.loads((ROOT / f".tmp/lekplats/{n}/ut.json").read_text())
 materials()
 MR = r"SO_(?:Smaobjekt|Utemiljo)_([A-Za-z]+)_"
 SLOT = {}                                                    # modell -> {vårt materialnamn: slotnamn}

@@ -3,21 +3,37 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{6B2CC45356DEA721}" {
-     SourceMaterial "SO_Utemiljo_TraLark_891413D64ED2126B"
-     AssignedMaterial "{891413D64ED2126B}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_TraLark.emat"
+    MaterialAssignClass "{09C001E30FAFB06C}" {
+     SourceMaterial "SO_Smaobjekt_Papper_512074F6F0A56A36"
+     AssignedMaterial "{512074F6F0A56A36}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Papper.emat"
     }
-    MaterialAssignClass "{6B2CC45356DEA730}" {
-     SourceMaterial "SO_Utemiljo_Sand_A46589733AAC0B0C"
-     AssignedMaterial "{A46589733AAC0B0C}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Sand.emat"
+    MaterialAssignClass "{E38C4D84BCB383F2}" {
+     SourceMaterial "SO_Utemiljo_LekAnde_E66A83F8F3B48942"
+     AssignedMaterial "{E66A83F8F3B48942}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekAnde.emat"
     }
-    MaterialAssignClass "{6B2CC45356DEA7CC}" {
-     SourceMaterial "SO_Smaobjekt_Rod_37C79D1EC9A18E5B"
-     AssignedMaterial "{37C79D1EC9A18E5B}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rod.emat"
+    MaterialAssignClass "{B4D9BA29A0225B09}" {
+     SourceMaterial "SO_Utemiljo_LekBla_EFD296E214CAC5B7"
+     AssignedMaterial "{EFD296E214CAC5B7}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekBla.emat"
     }
-    MaterialAssignClass "{6B2CC45356DEA7C9}" {
-     SourceMaterial "SO_Smaobjekt_Bla_7066020829C58F4A"
-     AssignedMaterial "{7066020829C58F4A}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Bla.emat"
+    MaterialAssignClass "{602C51BA5B7FBB0C}" {
+     SourceMaterial "SO_Utemiljo_LekGul_AFAE072ACD30B02C"
+     AssignedMaterial "{AFAE072ACD30B02C}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekGul.emat"
+    }
+    MaterialAssignClass "{AE663FDF87E14350}" {
+     SourceMaterial "SO_Utemiljo_LekRod_EBD844F675D56C50"
+     AssignedMaterial "{EBD844F675D56C50}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekRod.emat"
+    }
+    MaterialAssignClass "{DE22FE1F9AE7D2F7}" {
+     SourceMaterial "SO_Utemiljo_LekSand_977E3AA5CF74970B"
+     AssignedMaterial "{977E3AA5CF74970B}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSand.emat"
+    }
+    MaterialAssignClass "{AE38BF07E736720D}" {
+     SourceMaterial "SO_Utemiljo_LekStal_68F519E152F153B0"
+     AssignedMaterial "{68F519E152F153B0}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekStal.emat"
+    }
+    MaterialAssignClass "{94EB3B726C08C46A}" {
+     SourceMaterial "SO_Utemiljo_LekTra_51C4BC252BB1D908"
+     AssignedMaterial "{51C4BC252BB1D908}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekTra.emat"
     }
    }
    MeshParams {
