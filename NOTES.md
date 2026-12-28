@@ -636,3 +636,18 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Fälla: `tools\sexhus\gen.py --mat` hämtar FBX från `.tmp\sexhus\in`. De nya ligger där. Kör inte `gen.py --prefab`: den skriver över möbelfilen. `modell.py delar` bygger de gamla möblerna.
 - Fälla: rader i `.xob.meta` för material som inte finns kvar i FBX:en ger dialogen "Deleted materials" och stoppar importen. `run_bolag.py` tar bort dem först.
 - Läge: importerad och sedd på 13 bilder i World Editor. Gång med spelare är inte provad efter bytet. Miniatyrerna i Game Master visar de gamla möblerna. Alko har kvar den gamla stilen. Inte med i 1.0.8.
+
+## Dörrar som öppnade fel (2026-12-28, issue #1)
+
+- Ägarens regel: svängdörrar öppnar 90 grader, ytterdörrar utåt, och en öppen dörr får inte stå i vägen.
+- **Orsak:** när ett hus sätts ut under spelet (Game Master, skript) får klienten dörrbladet som direkt barn till huset i stället för till karmen. Bladets vinkel i huset
+  (90 eller 180 grader) bakas in, men dörren vrids från noll. Då slår den åt fel håll eller 180 grader. Den som ansluter sent får dessutom öppningen två gånger.
+  Spelets eget `Warehouse_01` gör likadant. Hus som ligger i kartan är rätt på båda sidor. Syns aldrig i Workbench, bara med server och klient.
+- **Rättning:** `Scripts/Game/SkandinaviskaObjekt/SO_DoorFix.c`. Klienten sätter tillbaka bladet på karmens fäste, eller på husets eget fäste när karm saknas. Bara i våra hus (`/SO_`, `/E_SO_`).
+- Fälla: `AddChild` med `AUTO_TRANSFORM` och därefter `SetLocalTransform`. Med `NONE` eller `RECALC_LOCAL_TRANSFORM` hoppar bladet till världens origo när dörren rör sig.
+- Fälla: `Animation.GetBoneIndex` är en kontrollsumma och kan vara negativ. Kolla inte `< 0`.
+- **Regel: aldrig olika `AngleRange` på samma bladprefab i ett hus.** Klienten ger alla blad av samma prefab samma värde. Den avvikande dörren får eget blad i egen dörrsats
+  (`Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_*_Ut.et`, texten i `tools\dorrar\utat.py`) eller vrids ett halvt varv i karmen. Jämför regeln om `Enabled` på hissdörrarna.
+- Fälla: skriv inte `AutoTransform 0` på en dörrsats i ett ärvt hus, den hamnar i världens origo.
+- Prov: `tools\dorrar\dorrmp.py fix mod bara=<hus,hus> <mapp med packad mod>` (könamn nordic-dorrfix): server, två klienter, sen anslutning, öppningshåll för varje dörr och radering.
+  Kör det för varje nytt hus med dörrar.

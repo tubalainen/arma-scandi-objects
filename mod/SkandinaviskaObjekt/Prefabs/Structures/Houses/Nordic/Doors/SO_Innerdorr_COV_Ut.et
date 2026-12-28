@@ -1,0 +1,18 @@
+GenericEntity : "{87CADB5ADC989993}Prefabs/Structures/BuildingParts/Doors/DoorSet_Base.et" {
+ ID "26326831C74F1A1C"
+ components {
+  MeshObject "{61B367470698533A}" {
+   Object "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+  }
+ }
+ {
+  GenericEntity : "{5A07E1D0CC000001}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut_Blad.et" {
+   ID "3D0B5A07E1100021"
+   components {
+    Hierarchy "{7642683606C70747}" {
+     PivotID "socket_door_right"
+    }
+   }
+  }
+ }
+}

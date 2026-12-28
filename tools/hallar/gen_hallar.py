@@ -74,6 +74,8 @@ _vakt()
 
 
 def write(rel: str, text: str, cls: str = "EntityPrefabResourceClass") -> str:
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parents[1] / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter
     guid = gid("res:" + rel)
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True)
     put_text((MOD / rel), text)
@@ -526,8 +528,7 @@ if (HERE / "fabrik_plac.json").exists():      # [namn, x, y, z, yaw] ur mätning
             FA_KIDS += child(ref, f"fa:kid{n}:{nm}", (x, y, z), yaw, skala=sk[0] if sk else 1)
 FA_DORR = {"garage": (("57132DCB367C8C2D", "57132DCB367C8C48", "57132DCB367C8C63"), (("5D627BD4F3FA84AB", 90), ("5D627BD4F3FA854B", -90))),
            "metal": (("58C87882355526E6", "58C87882DD2714AF"), (("568AF712D1ABDA6B", 90),)),
-           "village": (("57132DCB367C84E6",), (("5564931ADBF597B6", -90),)),
-           "inner": (("57132DCB367C873A",), (("55649319921183B4", -90),))}   # A_03: avsatsen vid trappan, spärrade gången (tools\dorrar)
+           "village": (("57132DCB367C84E6",), (("5564931ADBF597B6", -90),))}
 if (HERE / "fabrik_dorr.json").exists():      # [typ, nr] för dörrar som slår inåt
     for typ, nr in json.loads((HERE / "fabrik_dorr.json").read_text()):
         ids, blad = FA_DORR[typ]
@@ -536,6 +537,8 @@ if (HERE / "fabrik_dorr.json").exists():      # [typ, nr] för dörrar som slår
             continue
         FA_KIDS += (f'  GenericEntity {{\n   ID "{ids[nr]}"\n   {{\n' + "".join(
             f'    GenericEntity {{\n     ID "{b}"\n     components {{\n{dorr(-a, "      ")}     }}\n    }}\n' for b, a in blad) + "   }\n  }\n")
+import sys as _sd; _sd.path.insert(0, str(HERE.parent / "dorrar")); import utat  # noqa: E401,E402,E702
+FA_KIDS += utat.FABRIK_A03          # avsatsen vid trappan, spärrade gången. Aldrig olika AngleRange på samma blad i ett hus (issue #1)
 # Hissdörrarna: spelet slår på dörrkomponenten per dörrsats (nere på, uppe av), och då räknar server och klient olika: klienten kastas ut
 # (RplCreationError) när fabriken sätts ut. Alla fyra bladen måste ha SAMMA läge (nere 1, uppe 0 faller också). Av, för uppe är schaktet tomt.
 # Provat med tools\mpprov.

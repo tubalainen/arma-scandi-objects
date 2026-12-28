@@ -736,6 +736,19 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    coords 1 6.19 -6.22
   }
   GenericEntity {
+   ID "58C87882355526E6"
+   {
+    GenericEntity {
+     ID "568AF712D1ABDA6B"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange -90
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
    ID "58C87882DD2714AF"
    {
     GenericEntity {
@@ -763,16 +776,8 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity {
    ID "57132DCB367C873A"
-   {
-    GenericEntity {
-     ID "55649319921183B4"
-     components {
-      DoorComponent "{221C667A9F7D4B69}" {
-       AngleRange 90
-      }
-     }
-    }
-   }
+   coords 0 0 0
+   angles 0 180 0
   }
   GenericEntity {
    ID "57132DCB367C8608"

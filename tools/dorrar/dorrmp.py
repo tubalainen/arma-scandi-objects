@@ -4,6 +4,7 @@ r"""Dörrprov med server och två klienter (könamn nordic-dorrmp). Startar sjä
     python tools\dorrar\dorrmp.py jamfor     spelets hus bredvid våra, hus i kartan och varianter av dörrsatsen (.tmp\dorrmp\...), kortare
     python tools\dorrar\dorrmp.py fix <SO_DoorFix.c>   samma prov med rättningen i provaddonet, hus i kartan, sen anslutning och radering av husen
     ... bara=villa_S97,dass_S97              tillsammans med fix: bara de husen (samma ord till las)
+    ... fix mod                              rättningen finns redan i den packade modden
     python tools\dorrar\dorrmp.py torr       skriver bara provaddonet
     python tools\dorrar\dorrmp.py las        jämför server och klient ur loggarna i .tmp\dorrmp
 Klient 2 ansluter när klient 1 är klar och möter öppna dörrar. Rör bara processer som provet startat."""
@@ -22,12 +23,17 @@ PLATSER = [(700, 2575), (750, 2600), (800, 2600), (850, 2625), (900, 2625), (950
 
 JAMFOR = "jamfor" in ARG; ARG = [a for a in ARG if a != "jamfor"]
 BARA = next((a[5:].split(",") for a in ARG if a.startswith("bara=")), None); ARG = [a for a in ARG if not a.startswith("bara=")]
-FIX = Path(ARG.pop(ARG.index("fix") + 1)).resolve() if "fix" in ARG else None; ARG = [a for a in ARG if a != "fix"]
+FIX = ARG.pop(ARG.index("fix") + 1) if "fix" in ARG else None          # filen, eller "mod" när rättningen redan ligger i modden som provas
+FIX = Path(FIX).resolve() if FIX and FIX != "mod" else FIX; ARG = [a for a in ARG if a != "fix"]
 SPEL_HALL = "{12310677867A85D4}Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01.et"
 GAR = "{0BB684BD42CCD7E1}Prefabs/Structures/BuildingParts/Doors/DoorSet_Garage_E_03_EXT.et"
 BLADEN = (("{B8592AD38C663410}Prefabs/Structures/BuildingParts/Doors/Door_Garage_E_03_A_RIGHT_EXT_COV_B.et", "5864884E712012FA"), ("{D3E6BB6CF61CCEB4}Prefabs/Structures/BuildingParts/Doors/Door_Garage_E_03_A_LEFT_EXT_COV_B.et", "5864884E7120121A"))
 # varianter: tomt hus med spelets portsats vriden 90 grader. A = som i spelet, B = bladens Rpl RuntimeOnly 0, C = satsen har egen Rpl, D = bladen direkt i huset utan sats
 VAR = {k: f"{{5A07E57A11D1DC{0x20 + i:02X}}}Prefabs/DorrVar_{k}.et" for i, k in enumerate("ABCD")}
+
+
+# fler hustyper till fix, väljs med bara=
+ANDRA = {"fabrik": "SO_Fabrik", "ladugard": "SO_Ladugard_01", "kyrka": "SO_Kyrka_Landsort", "villa60": "SO_Villa60_PanelGul", "lamell": "SO_Lamellhus_3van", "bondgard": "SO_FarmHouse_E_1L01_Falu", "bensin": "SO_Bensinstation_Butik", "bolaget": "SO_Systembolaget_01", "skola": "SO_Skola_Tegel", "kiosk": "SO_Korvkiosk_01", "telefon": "SO_Telefonkiosk_01"}
 
 
 def variant(k):
@@ -44,8 +50,10 @@ def variant(k):
 def hus():
     if FIX:
         L = [("hall_S97", "S", E("SO_Maskinhall_Falu"), 97), ("cipca_R180", "R", E("SO_Lanthandel_01"), 180), ("polis_S0", "S", E("SO_Polishus_SE"), 0), ("villa_S97", "S", E("SO_Polishus_SE_Villa"), 97), ("station_S0", "S", E("SO_Station_01"), 0),
-             ("radhus_S97", "S", E("SO_Radhus_4"), 97), ("dass_S97", "S", E("SO_Dass_01"), 97), ("cipca_karta", "K", H("SO_Lanthandel_01"), 97), ("polis_karta", "K", H("SO_Polishus_SE"), 180)]
-        return [(n, l, r, x, Y + (.18 if "hall" in n else 0), z, v) for (n, l, r, v), (x, z) in zip(L, PLATSER) if not BARA or n in BARA]
+             ("radhus_S97", "S", E("SO_Radhus_4"), 97), ("dass_S97", "S", E("SO_Dass_01"), 97), ("cipca_karta", "K", H("SO_Lanthandel_01"), 97), ("polis_karta", "K", H("SO_Polishus_SE"), 180),
+             *((k + "_S97", "S", E(n), 97) for k, n in ANDRA.items())]
+        L = [h for h in L if not BARA or h[0] in BARA]
+        return [(n, l, r, x, Y + (.18 if "hall" in n else 0), z, v) for (n, l, r, v), (x, z) in zip(L, PLATSER)]
     if JAMFOR:
         L = [("spel_karta", "K", SPEL_HALL, 97), ("spel_S0", "S", SPEL_HALL, 0), ("hall_karta", "K", H("SO_Maskinhall_Falu"), 97), ("hall_S97", "S", E("SO_Maskinhall_Falu"), 97), *((f"var{k}", "S", VAR[k], 0) for k in "ABCD")]
         return [(n, l, r, x, Y + (.18 if "hall" in n else .05), z, v) for (n, l, r, v), (x, z) in zip(L, PLATSER)]
@@ -60,7 +68,7 @@ def kalla():
     src = TMP / "SO_DorrMp"; shutil.rmtree(src, ignore_errors=True); L = hus(); skriv = M.skriv
     skriv(src / "addon.gproj", f'GameProject {{\n ID "SO_DorrMp"\n GUID "{GUID}"\n TITLE "Dorrprov MP"\n Dependencies {{\n  "58D0FB3206B6F859"\n  "4011137F1A614505"\n }}\n}}\n')
     skriv(src / "Scripts/Game/SO_DorrMp.c", (HERE / "SO_DorrMp.c").read_text(encoding="utf-8").replace(*(("MAX = 8", "MAX = 4") if JAMFOR else ("@", "@"))).replace(*(("ABAABBA", "ABB") if JAMFOR or FIX else ("@", "@"))).replace("@HUS@", ", ".join(f'"{n} {l} {r} {x} {y:g} {z} {v}"' for n, l, r, x, y, z, v in L)))
-    if FIX:
+    if FIX and FIX != "mod":
         skriv(src / "Scripts/Game/SO_DoorFix.c", FIX.read_text(encoding="utf-8"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     skriv(src / "Worlds/SO_DorrMp.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n')
@@ -120,8 +128,22 @@ def las():
                 k = tuple(v[:3]); G = KARM[int(m[3])]                    # klientens hus ligger några cm fel: närmaste gångjärn är samma dörr
                 k = next((g for g in G if math.dist(g, k) < .12), k); G.add(k)
                 T[(int(m[2]), int(m[3]), k)][(int(m[4]), m[1][0])] = (m[5], v[3], v[4], round(math.degrees(math.atan2(v[7], v[5]))))
-            elif re.search(r"\[SO\] DM (KLIENT (fel|hus)|SERVER (gav|vred|rader)|KLIENT efter radering)|SCRIPT +\(E\)|saknas", l):
+            elif re.search(r"\[SO\] DM (KLIENT (fel|hus)|SERVER (gav|vred|rader)|KLIENT efter radering)|SCRIPT +\(E\)|saknas|RplCreationError|Client event Disconnected", l):
                 print(n, l[-170:])
+    # öppningshållet för varje dörr, även de som inte öppnas i provet
+    A = {n: {} for n in ("server", "klient1", "klient2")}
+    for n in A:
+        for m in re.finditer(r"\[SO\] DA (?:SERVER|KLIENT efter) (\d+) (\S+) (\S+) (\S+) (\S+)", wb.console_log(bas / n)) if (bas / n).exists() else []:
+            A[n][(int(m[1]), *(float(m[i]) for i in (2, 3, 4)))] = float(m[5])
+    for n in ("klient1", "klient2"):
+        lika = 0
+        for k, v in A[n].items():
+            s = min((q for q in A["server"] if q[0] == k[0]), key=lambda q: math.dist(q[1:], k[1:]), default=None)
+            if s and math.dist(s[1:], k[1:]) < .12 and abs(A["server"][s] - v) < .1:
+                lika += 1
+            else:
+                print("HÅLL FEL", n, N[k[0]], k[1:], "klient", v, "server", s and A["server"][s])
+        print("HÅLL", n, lika, "av", len(A[n]), "lika")
     for (sp, h, k), r in sorted(T.items()):
         steg = sorted({s for s, _ in r}); g = lambda s, x: r.get((s, x))
         skil = [s for s in steg if g(s, "S") and g(s, "K") and (abs(g(s, "S")[2] - g(s, "K")[2]) > .1 or abs((g(s, "S")[3] - g(s, "K")[3] + 180) % 360 - 180) > 8)]

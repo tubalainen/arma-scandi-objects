@@ -98,6 +98,10 @@ class SO_DorrMp
 			Hitta(h, l);
 		foreach (IEntity d : l)
 		{
+			DoorComponent dc = DoorComponent.Cast(d.FindComponent(DoorComponent));
+			vector w[4];
+			d.GetWorldTransform(w);
+			Print("[SO] DA " + sida + " " + hus.ToString() + " " + V(h.CoordToLocal(w[3])) + " " + dc.GetAngleRange().ToString(-1, 2));
 			string r;
 			IEntity e = d;
 			while (e && e != h)

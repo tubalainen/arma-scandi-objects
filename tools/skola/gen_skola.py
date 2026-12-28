@@ -49,6 +49,8 @@ def meta(rel: str, cls: str) -> str:
 
 
 def write(rel: str, text: str, cls: str) -> str:
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parents[1] / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor och klotter
     path = MOD / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -468,14 +470,12 @@ mesh = ('  MeshObject "{506EDA9D46FC6C06}" {\n'
 first, rest = bt.split("\n", 2)[0:2], bt.split("\n", 2)[2]
 assert first[1].startswith(" ID "), first
 bt = first[0] + "\n" + first[1] + "\n components {\n" + mesh + " }\n" + rest
-# Dörrar som stod i vägen när de var öppna (mätta 2026-12-26, tools\dorrar) slår åt andra hållet: de två bakdörrarna utåt
+# Dörrar som stod i vägen när de var öppna (mätta 2026-12-26, tools\dorrar) slår åt andra hållet: de två bakdörrarna och takdörrarna utåt
 # (inåt täckte de källardörren) och klassrumsdörrarna, en per våning, ut i korridoren (inåt stängde de gången till bänkarna).
-for sock, blad, vinkel in [("socket_Door_Ext_04", "59C89781C6ED43DE", -90), ("socket_Door_Ext_03", "59C89781C6ED43DE", -90)] + [
-        (f"socket_Door_Int_Right_{n}", "55649319921183B4", 90) for n in ("25", "18", "09")]:
-    a = f'      PivotID "{sock}"\n      AutoTransform 1\n     }}\n    }}\n    coords 0 0 0\n'
-    assert bt.count(a) == 1, sock
-    bt = bt.replace(a, a + f'    {{\n     GenericEntity {{\n      ID "{blad}"\n      components {{\n       DoorComponent "{{221C667A9F7D4B69}}" {{\n'
-                           f'        AngleRange {vinkel}\n       }}\n      }}\n     }}\n    }}\n')
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dorrar")); import utat  # noqa: E401,E402,E702
+for rel, text in utat.innerdorr().items():
+    (MOD / rel).parent.mkdir(parents=True, exist_ok=True); (MOD / rel).write_text(text, encoding="utf-8", newline="\n")
+bt = utat.skola(bt)
 SKOLA = write(P + "SO_Skola_Tegel.et", bt, "EntityPrefabResourceClass")
 
 # Samma skola utan klotter (ägaren 2026-12-23): egen möblering utan textdekalerna, men skylten SKOLA sitter kvar.

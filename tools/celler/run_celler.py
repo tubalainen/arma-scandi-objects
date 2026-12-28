@@ -90,6 +90,9 @@ def mp():
     src, ut = TMP / "mp/SO_CellMp", TMP / "mp/packad/SO_CellMp"; shutil.rmtree(TMP / "mp", ignore_errors=True)
     skriv(src / "addon.gproj", f'GameProject {{\n ID "SO_CellMp"\n GUID "{MPGUID}"\n TITLE "Cellprov MP"\n Dependencies {{\n  "58D0FB3206B6F859"\n }}\n}}\n')
     skriv(src / "Scripts/Game/SO_CellLock.c", (HERE / "SO_CellLock.c").read_text(encoding="utf-8")); skriv(src / "Scripts/Game/SO_CellTest.c", testkod(HUSREF))
+    dorr = MOD / "Scripts/Game/SkandinaviskaObjekt/SO_DoorFix.c"
+    if dorr.exists():                                           # klientens dörrblad sätts tillbaka i karmen, låset ska fungera ändå
+        skriv(src / "Scripts/Game/SO_DoorFix.c", dorr.read_text(encoding="utf-8"))
     for e in ("", ".meta"):
         (src / DORR).parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(MOD / (DORR + e), src / (DORR + e))
     # en byggnad med spelets byggnadsbas, som polishusen: roten är replikerad, dörren är barn. Så sätter en Game Master ut dörren.

@@ -230,20 +230,10 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords -8 0.15 -4.9
    angles 0 180 0
   }
-  GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
+  GenericEntity : "{5A07E1D0CC000004}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_ST_Ut.et" {
    ID "7F2CB08F65E11C43"
    coords -3 0.15 2.6
    angles 0 90 0
-   {
-    GenericEntity {
-     ID "566A72C5C4238190"
-     components {
-      DoorComponent "{221C667A9F7D4B69}" {
-       AngleRange 90
-      }
-     }
-    }
-   }
   }
   GenericEntity : "{1623DE74CC2B83E5}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_ST_B.et" {
    ID "79EC910B3944E076"

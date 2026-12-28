@@ -206,7 +206,7 @@ for n, o in enumerate(I["openings"]):
     pos = (o["u"], y, c) if o["axis"] == "x" else (c, y, o["u"])
     kids.append(child("Building" if o["kind"] == "window" else "GenericEntity", M[MODEL[o["model"]]]["ref"], f"open{n}", pos, o["yaw"]))
     if o["wall"] == "x3.0":                                            # bladet slår in på logen i stället för tvärs över gången (issue #1)
-        kids[-1] = kids[-1][:-len("  }\n")] + utat.LADA_BLAD + "  }\n"
+        kids[-1] = utat.ladugard(kids[-1])        # egen dörrsats, skrivs av tools\skola\gen_skola.py
     if o["kind"] != "window":                                          # bladets slagyta på +Z-sidan
         r = 2.25 if o["model"] == "gate" else 1.42
         fx, fz = rot(0, -1 if o["wall"] == "x3.0" else 1, o["yaw"])

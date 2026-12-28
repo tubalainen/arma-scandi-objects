@@ -1157,6 +1157,39 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
     coords 0 0 0
    }
   }
+  GenericEntity : "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et" {
+   ID "662AC235E50E4F5B"
+   components {
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_Door_Int_Right_25"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et" {
+   ID "662AC235E50E4FC7"
+   components {
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_Door_Int_Right_18"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et" {
+   ID "662AC235E50E4FBC"
+   components {
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_Door_Int_Right_09"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
   $grp GenericEntity : "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et" {
    {
     ID "662AC235E50E4E0F"
@@ -1313,27 +1346,6 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
     coords 0 0 0
    }
    {
-    ID "662AC235E50E4F5B"
-    components {
-     Hierarchy "{612AE78C85563E26}" {
-      Enabled 1
-      PivotID "socket_Door_Int_Right_25"
-      AutoTransform 1
-     }
-    }
-    coords 0 0 0
-    {
-     GenericEntity {
-      ID "55649319921183B4"
-      components {
-       DoorComponent "{221C667A9F7D4B69}" {
-        AngleRange 90
-       }
-      }
-     }
-    }
-   }
-   {
     ID "662AC235E50E4F6A"
     components {
      Hierarchy "{612AE78C85563E26}" {
@@ -1398,48 +1410,6 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
-   }
-   {
-    ID "662AC235E50E4FBC"
-    components {
-     Hierarchy "{612AE78C85563E26}" {
-      Enabled 1
-      PivotID "socket_Door_Int_Right_09"
-      AutoTransform 1
-     }
-    }
-    coords 0 0 0
-    {
-     GenericEntity {
-      ID "55649319921183B4"
-      components {
-       DoorComponent "{221C667A9F7D4B69}" {
-        AngleRange 90
-       }
-      }
-     }
-    }
-   }
-   {
-    ID "662AC235E50E4FC7"
-    components {
-     Hierarchy "{612AE78C85563E26}" {
-      Enabled 1
-      PivotID "socket_Door_Int_Right_18"
-      AutoTransform 1
-     }
-    }
-    coords 0 0 0
-    {
-     GenericEntity {
-      ID "55649319921183B4"
-      components {
-       DoorComponent "{221C667A9F7D4B69}" {
-        AngleRange 90
-       }
-      }
-     }
-    }
    }
    {
     ID "662AC235E50E4FCB"
@@ -1752,6 +1722,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "59C89781C6ED43DE"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange -90
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4DDA"
@@ -1805,6 +1785,16 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "59C89781C6ED43DE"
+      components {
+       DoorComponent "{221C667A9F7D4B69}" {
+        AngleRange -90
+       }
+      }
+     }
+    }
    }
   }
   $grp GenericEntity : "{81629CC060EFF293}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.et" {

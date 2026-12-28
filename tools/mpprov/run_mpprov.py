@@ -81,7 +81,7 @@ def kalla():
 
 def bygg():
     src = kalla(); ut = TMP / "packad/SO_MpProv"; shutil.rmtree(ut, ignore_errors=True); ut.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run([PY, str(KIT / "wb.py"), "pack", str(src), str(ut), "--session", SESSION, "--addons-dir", str(TMP / "mod")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = subprocess.run([PY, str(KIT / "wb.py"), "pack", str(src), str(ut), "--session", SESSION, "--addons-dir", str(MODDIR[0] or TMP / "mod")], capture_output=True, text=True, encoding="utf-8", errors="replace")
     print((r.stdout + r.stderr)[-3500:]); return r.returncode
 
 

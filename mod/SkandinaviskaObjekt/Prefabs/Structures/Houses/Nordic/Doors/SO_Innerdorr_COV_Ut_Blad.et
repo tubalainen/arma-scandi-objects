@@ -1,0 +1,8 @@
+GenericEntity : "{E2C75A974A146D9F}Prefabs/Structures/BuildingParts/Doors/Door_Village_E_A_RIGHT_INT_COV_B.et" {
+ ID "3D0B5A07E1100011"
+ components {
+  DoorComponent "{221C667A9F7D4B69}" {
+   AngleRange 90
+  }
+ }
+}
