@@ -853,14 +853,14 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -4.9 0 9.6
    angles 0 180 0
   }
-  GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et" {
+  GenericEntity : "{78EF928BD2586A3B}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et" {
    ID "51E8C998BD4B7548"
    components {
     Hierarchy "{D7FBDAB0DFFEF43D}" {
     }
    }
    coords 5.9 0 9.6
-   angles 0 180 0
+   angles 0 90 0
   }
   GenericEntity : "{5BAA975FE04E94EF}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_green.et" {
    ID "1D339EE350BCB470"

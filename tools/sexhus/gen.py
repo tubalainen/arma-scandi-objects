@@ -16,6 +16,8 @@ for _n, _g in (("RodGra", "628F12C872C483B6"), ("BlaVit", "01A1D3F2E32FD0C0")): 
     MATT["SO_Matta_" + _n] = dict(ref=f"{{{_g}}}Prefabs/Props/Decorations/Rekvisita/SO_Matta_{_n}.et"); BND["SO_Matta_" + _n] = [-1.536, 0, -1.11, 1.656, .033, 1.101]
 SLOT = os.environ.get("SO_SLOT", "nordic-sexhus")
 
+MATT["SO_Flaggstang_Flagga"] = dict(ref="{78EF928BD2586A3B}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et"); BND["SO_Flaggstang_Flagga"] = [-.32, -.5, -.32, .32, 10.155, .32]     # tools\\utemiljo, används som den är
+
 
 def rot(x, z, yaw):
     t = math.radians(yaw); return x * math.cos(t) + z * math.sin(t), -x * math.sin(t) + z * math.cos(t)
@@ -258,6 +260,8 @@ for n in ATLAS:
 xref = lambda n: namn_i(MOD / AD / f"{n}.xob.meta")
 EP = "EntityPrefabResourceClass"; REF = {n: v["ref"] for n, v in MATT.items()}
 for n in D.PROPS:
+    if n == "SO_Polis_Flagga_SE":                                   # den fristående flaggstången (rör sig i vinden), under det gamla namnet: issue 10
+        REF[n] = write(f"{PD}/Inredning/{n}.et", f'GenericEntity : "{REF["SO_Flaggstang_Flagga"]}" {{\n ID "{gid("root:" + n)}"\n}}\n', EP); continue
     REF[n] = write(f"{PD}/Inredning/{n}.et", f'GenericEntity : "{{4CC2C69DE1AEF103}}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{5872F0EB7FA40561}}" {{\n   Object "{xref(n)}"\n  }}\n'
                    f'  RigidBody "{{5872F0EB7DFB5A9D}}" {{\n   ModelGeometry 1\n   Static 1\n  }}\n }}\n}}\n', EP)
 for a in affischer.A:

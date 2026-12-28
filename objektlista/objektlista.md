@@ -1,6 +1,6 @@
 # Moddens hus och objekt för kartgeneratorn och importören
 
-Genererad 2026-12-27 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
+Genererad 2026-12-28 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
 
 Mod: **Swedish Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 
@@ -262,15 +262,16 @@ Inget.
 ## Nya prefabs utan uppgifter i katalogen
 
 - `Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr_H.et`
+- `Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et`
 
 ## Placeras aldrig av kartan
 
 Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 
 - bas som andra hus ärver: 4 st
-- byggdel eller butiksinredning, ingår i huset: 60 st
+- byggdel eller butiksinredning, ingår i huset: 79 st
 - byggdel eller fast inredning (till exempel kakelugn), ingår i huset: 4 st
-- byggdel, ingår i huset: 11 st
+- byggdel, ingår i huset: 15 st
 - enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig: 14 st
 - färgdebug, inte för spel: 8 st
 - inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 65 st

@@ -141,7 +141,7 @@ furn = write(f"{HUS}/Furniture/{NAMN}_furniture_01.et", t, EP)
 
 # ---------------------------------------------------------------- huset
 kids = "".join(barn(r, "hus:" + k, p, y) for k, r, p, y in (
-    ("skylt", D[SKYLT[0]], (-1.0, 3.95, 6.895), 0), ("stolpe", egen(I + "Skyltstolpe_SE.et"), (3.0, 0, 8.6), 0), ("flagga", egen(I + "Flagga_SE.et"), (-5.4, 0, 5.7), 180)))
+    ("skylt", D[SKYLT[0]], (-1.0, 3.95, 6.895), 0), ("stolpe", egen(I + "Skyltstolpe_SE.et"), (3.0, 0, 8.6), 0), ("flagga", egen("Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et"), (-7.6, 0, 9.4), 90)))
 # låset på celldörren (tools\celler): spelets dörr i spelets prefab får samma lås som de egna polishusen. Här ligger cellen på karmens -Z-sida:
 # karmen står på x -2,05 och dess +Z pekar mot x -1,05, alltså hallen (uppmätt i spelläget av celltestet 2026-12-26), och cellen är x < -2,05.
 LAS = TORR or any("class SO_CellLockComponent " in f.read_text(encoding="utf-8-sig") for f in (MOD / "Scripts").rglob("*.c"))

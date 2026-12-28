@@ -1258,13 +1258,23 @@ SCR_DestructibleBuildingEntity : "{BC9270CA034B6EDE}Prefabs/Structures/Services/
     }
     SCR_BasePreviewEntry "{D70ED6FCB62B7564}" {
      m_iParentID 0
-     m_Mesh "{EFA65803825F12A9}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flagga_SE.xob"
+     m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -5.4 0 5.7
-     m_vAngles 0 180 0
+     m_vPosition -7.6 0 9.4
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{4DED5A8B57F5D3E2}" {
+     m_iParentID 124
+     m_Mesh "{94F7CE276B05E84B}Assets/Props/Fabric/Flags/Flag_1_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.5 1.5 1.5
+     m_vPosition 0 9.1 -0.07
+     m_vAngles 0 0 0
     }
    }
   }

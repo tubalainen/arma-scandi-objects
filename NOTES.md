@@ -652,3 +652,12 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Fälla: skriv inte `AutoTransform 0` på en dörrsats i ett ärvt hus, den hamnar i världens origo.
 - Prov: `tools\dorrar\dorrmp.py fix mod bara=<hus,hus> <mapp med packad mod>` (könamn nordic-dorrfix): server, två klienter, sen anslutning, öppningshåll för varje dörr och radering.
   Kör det för varje nytt hus med dörrar.
+
+## Polishusens flagga rör sig (2026-12-28, issue #10)
+
+- Den stillastående flaggan `SO_Polis_Flagga_SE` fanns på tre ställen: `SO_Polishus_SE` (möbelprefaben), `SO_Polishus_SE_Villa` och som eget objekt i Game Master. Alla använder nu `SO_Flaggstang_Flagga`.
+- `SO_Polis_Flagga_SE` har kvar sökväg, GUID och namn men ärver flaggstången, så att kartor som använder den fungerar. Modellen `SO_Polis_Flagga_SE.xob` används inte längre.
+- Stången är 10,2 m och duken 3 m lång på 7,6 till 9,4 m höjd. Duken vrider sig med vinden, så stången ska stå fritt åt alla håll. I villan flyttades den därför från `-5.4 0 5.7` till `-7.6 0 9.4`, annars går den genom skärmtaket.
+- Prov 2026-12-28: `tools\flagga\flagga.py slot` (könamn nordic-flagga, 9 min, startar spelet). Workbench: duken rör sig i fyra vindriktningar, alla dörrar och gångvägar fria, stång och duk borta efter rivning och radering.
+  Server och två klienter: 100 jämförelser, högst 0,04 m skillnad, även efter vridning och för den som ansluter sent. Provet gjordes med husen som kopior i ett litet provaddon ovanpå 1.0.8.
+- Bytet ligger i `mod\` men inte i 1.0.8.

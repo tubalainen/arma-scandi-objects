@@ -1,6 +1,6 @@
 {
  "format": 1,
- "genererad": "2026-12-27",
+ "genererad": "2026-12-28",
  "addon": {
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
@@ -1710,7 +1710,7 @@
    "trad_maxs": [
     12.7,
     10.942,
-    9.85
+    9.92
    ],
    "svenskt_namn": "Polishus, Sverige",
    "kategori": "Building_Civic",
@@ -1759,7 +1759,7 @@
    ],
    "yta_m2": 194,
    "trad_mins": [
-    -8.383,
+    -10.685,
     -6.191,
     -11.206
    ],
@@ -3226,14 +3226,14 @@
    "modell": null,
    "matt_kalla": "beräknad av delarnas mått",
    "mins": [
-    -5.868,
+    -5.87,
     -0.6,
-    -3.993
+    -4.003
    ],
    "maxs": [
     6.049,
-    2.825,
-    4.47
+    2.797,
+    4.465
    ],
    "bredd_x": 11.9,
    "djup_z": 8.5,
@@ -3241,7 +3241,7 @@
    "grund_m": 0.6,
    "centrum_xz": [
     0.09,
-    0.24
+    0.23
    ],
    "yta_m2": 101,
    "trad_mins": [
@@ -4073,6 +4073,36 @@
     2.11,
     0.1
    ]
+  },
+  {
+   "namn": "SO_Station_Ytterdorr",
+   "prefab": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et",
+   "guid": "D17921489D14C0DA",
+   "resurs": "{D17921489D14C0DA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et",
+   "publik": true,
+   "klass": "GenericEntity",
+   "relative_y": false,
+   "modell": "Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_01_A_EXT_B.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.03,
+    -0.114,
+    -0.039
+   ],
+   "maxs": [
+    1.03,
+    2.48,
+    0.05
+   ],
+   "bredd_x": 2.1,
+   "djup_z": 0.1,
+   "hojd": 2.5,
+   "grund_m": 0.11,
+   "centrum_xz": [
+    0.0,
+    0.01
+   ],
+   "yta_m2": 0
   }
  ],
  "delar": [
@@ -5453,6 +5483,14 @@
    "typ": "skolans anslag och klotter, ingår i skolan"
   },
   {
+   "namn": "SO_Bensin_Bakdorr",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Bakdorr.et",
+   "guid": "C35CF9A0B648CD4D",
+   "resurs": "{C35CF9A0B648CD4D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Bakdorr.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
    "namn": "SO_Bensin_Dorr_LEFT",
    "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorr_LEFT.et",
    "guid": "C8E2930718257B8D",
@@ -5481,6 +5519,142 @@
    "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrset.et",
    "guid": "7B7CD6BD53FA5D86",
    "resurs": "{7B7CD6BD53FA5D86}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_Dorrset.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Balja",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Balja.et",
+   "guid": "3C93D783DBD83EE5",
+   "resurs": "{3C93D783DBD83EE5}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Balja.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Bilvard",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Bilvard.et",
+   "guid": "5A13DAA29C76378B",
+   "resurs": "{5A13DAA29C76378B}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Bilvard.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Disk",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Disk.et",
+   "guid": "2DF731EC845D55D3",
+   "resurs": "{2DF731EC845D55D3}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Disk.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Fika",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Fika.et",
+   "guid": "451F1F7B7F5F3A8A",
+   "resurs": "{451F1F7B7F5F3A8A}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Fika.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Glassbox",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Glassbox.et",
+   "guid": "43D1A4F5D4FB6660",
+   "resurs": "{43D1A4F5D4FB6660}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Glassbox.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Gondol1",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol1.et",
+   "guid": "0B75A124B38D310E",
+   "resurs": "{0B75A124B38D310E}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol1.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Gondol2",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol2.et",
+   "guid": "C7E32EDF19825DBA",
+   "resurs": "{C7E32EDF19825DBA}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol2.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Gondol3",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol3.et",
+   "guid": "6C9819C064263F4D",
+   "resurs": "{6C9819C064263F4D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Gondol3.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Kampanj",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Kampanj.et",
+   "guid": "0DD6DC69452D7B0A",
+   "resurs": "{0DD6DC69452D7B0A}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Kampanj.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Kampanj2",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Kampanj2.et",
+   "guid": "BC76D6DE4EDA4E2F",
+   "resurs": "{BC76D6DE4EDA4E2F}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Kampanj2.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Kyl",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Kyl.et",
+   "guid": "1A0558431521C1C5",
+   "resurs": "{1A0558431521C1C5}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Kyl.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Pynt",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Pynt.et",
+   "guid": "1ABC371A94F581F0",
+   "resurs": "{1ABC371A94F581F0}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Pynt.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Snurra",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Snurra.et",
+   "guid": "9E9EB771D22DD3FB",
+   "resurs": "{9E9EB771D22DD3FB}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Snurra.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Tidning",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Tidning.et",
+   "guid": "04DB7A9E352F502C",
+   "resurs": "{04DB7A9E352F502C}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Tidning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_Tobak",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Tobak.et",
+   "guid": "0572EF9CA5F5A4E0",
+   "resurs": "{0572EF9CA5F5A4E0}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_Tobak.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_UteSpolar",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_UteSpolar.et",
+   "guid": "E55F65A0CC26261D",
+   "resurs": "{E55F65A0CC26261D}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_UteSpolar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bensin_I_UteVed",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_UteVed.et",
+   "guid": "5FDBE32CC9CF80D5",
+   "resurs": "{5FDBE32CC9CF80D5}Prefabs/Structures/Commercial/Nordic/Delar/SO_Bensin_I_UteVed.et",
    "publik": true,
    "typ": "byggdel eller butiksinredning, ingår i huset"
   },
@@ -5545,6 +5719,14 @@
    "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_B.et",
    "guid": "F08C6B65513A130C",
    "resurs": "{F08C6B65513A130C}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Butik_Frysvaror",
+   "prefab": "Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Frysvaror.et",
+   "guid": "B57730DA6DDB688D",
+   "resurs": "{B57730DA6DDB688D}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Frysvaror.et",
    "publik": true,
    "typ": "byggdel eller butiksinredning, ingår i huset"
   },
@@ -5723,6 +5905,38 @@
    "resurs": "{9F69116885269D82}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et",
    "publik": true,
    "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Innerdorr_COV_Ut",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et",
+   "guid": "5A07E1D0CC000002",
+   "resurs": "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Innerdorr_COV_Ut_Blad",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut_Blad.et",
+   "guid": "5A07E1D0CC000001",
+   "resurs": "{5A07E1D0CC000001}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut_Blad.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Innerdorr_ST_Ut",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_ST_Ut.et",
+   "guid": "5A07E1D0CC000004",
+   "resurs": "{5A07E1D0CC000004}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_ST_Ut.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Innerdorr_ST_Ut_Blad",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_ST_Ut_Blad.et",
+   "guid": "5A07E1D0CC000003",
+   "resurs": "{5A07E1D0CC000003}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_ST_Ut_Blad.et",
+   "publik": true,
+   "typ": "byggdel, ingår i huset"
   },
   {
    "namn": "SO_House_Wooden_E_1I01_Ruin_Falu",

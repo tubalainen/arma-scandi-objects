@@ -18,7 +18,7 @@ GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/
    m_aEntries {
     SCR_BasePreviewEntry "{CCEB72F45A3CBB01}" {
      m_iParentID -1
-     m_Mesh "{EFA65803825F12A9}Assets/Structures/Services/Nordic/Statligt/SO_Polis_Flagga_SE.xob"
+     m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
      m_Flags 257
      m_Shape MESH
      m_iPivotID ""
@@ -26,10 +26,17 @@ GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
+    SCR_BasePreviewEntry "{35DBF1CC6F2BE7AE}" {
+     m_iParentID 0
+     m_Mesh "{94F7CE276B05E84B}Assets/Props/Fabric/Flags/Flag_1_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.5 1.5 1.5
+     m_vPosition 0 9.1 -0.07
+     m_vAngles 0 0 0
+    }
    }
-  }
-  RplComponent "{5624A88DC2D9928D}" {
-   Enabled 1
   }
  }
 }

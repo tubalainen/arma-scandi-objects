@@ -88,14 +88,14 @@ SCR_DestructibleBuildingEntity : "{29CABA57BEA2A188}Prefabs/Structures/Houses/Vi
    }
    coords 3 0 8.6
   }
-  GenericEntity : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et" {
+  GenericEntity : "{78EF928BD2586A3B}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et" {
    ID "98B7C667DB5C8ACC"
    components {
     Hierarchy "{C81119336CFD9208}" {
     }
    }
-   coords -5.4 0 5.7
-   angles 0 180 0
+   coords -7.6 0 9.4
+   angles 0 90 0
   }
   GenericEntity {
    ID "5572C8BE5DA39A3D"

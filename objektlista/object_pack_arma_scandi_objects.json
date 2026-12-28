@@ -755,7 +755,7 @@
    "tree_maxs": [
     12.7,
     10.942,
-    9.85
+    9.92
    ]
   },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_SE_Villa.et": {
@@ -773,7 +773,7 @@
     7.755
    ],
    "tree_mins": [
-    -8.383,
+    -10.685,
     -6.191,
     -11.206
    ],
@@ -1438,14 +1438,14 @@
    "class": "GenericEntity",
    "relative_y": false,
    "mins": [
-    -5.868,
+    -5.87,
     -0.6,
-    -3.993
+    -4.003
    ],
    "maxs": [
     6.049,
-    2.825,
-    4.47
+    2.797,
+    4.465
    ],
    "tree_mins": [
     -5.868,

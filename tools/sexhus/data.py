@@ -240,7 +240,7 @@ def plan(h):
             add("tak", "LampFluorescent_01", x, 1.0, 0, "ceil")
         add("tak", "LampFluorescent_01", 3.6, 4.4, 90, "ceil")
         # ute
-        add("mark", A.format("Skyltstolpe"), 4.9, -9.6); add("mark", A.format("Flagga"), -5.0, -9.6)
+        add("mark", A.format("Skyltstolpe"), 4.9, -9.6); add("mark", "SO_Flaggstang_Flagga", -5.9, -9.6, 270)
         add("mark", "BenchStreet_01_green", 5.0, -7.15, 180); add("ute", "TrashBin_02", 2.3, -7.0, 180)
         add("mark", A.format("Avsparrning"), 9.2, -8.6, 0); add("mark", S + "Kon", 7.7, -8.6); add("mark", S + "Kon", 10.7, -8.6)
     if h["sida"] < 0:
