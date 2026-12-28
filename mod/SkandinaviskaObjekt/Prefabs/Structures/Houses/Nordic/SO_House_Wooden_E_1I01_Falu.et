@@ -21,19 +21,4 @@ SCR_DestructibleBuildingEntity : "{4C7F27E942BC7F89}Prefabs/Structures/Houses/No
    }
   }
  }
- {
-  GenericEntity {
-   ID "59B08DAC860610FC"
-   {
-    GenericEntity {
-     ID "56C4E4016207F20D"
-     components {
-      DoorComponent "{221C667A9F7D4B69}" {
-       AngleRange 90
-      }
-     }
-    }
-   }
-  }
- }
 }

@@ -33,7 +33,7 @@ VAR = {k: f"{{5A07E57A11D1DC{0x20 + i:02X}}}Prefabs/DorrVar_{k}.et" for i, k in 
 
 
 # fler hustyper till fix, väljs med bara=
-ANDRA = {"fabrik": "SO_Fabrik", "ladugard": "SO_Ladugard_01", "kyrka": "SO_Kyrka_Landsort", "villa60": "SO_Villa60_PanelGul", "lamell": "SO_Lamellhus_3van", "bondgard": "SO_FarmHouse_E_1L01_Falu", "bensin": "SO_Bensinstation_Butik", "bolaget": "SO_Systembolaget_01", "skola": "SO_Skola_Tegel", "kiosk": "SO_Korvkiosk_01", "telefon": "SO_Telefonkiosk_01"}
+ANDRA = {"fabrik": "SO_Fabrik", "ladugard": "SO_Ladugard_01", "kyrka": "SO_Kyrka_Landsort", "villa60": "SO_Villa60_PanelGul", "lamell": "SO_Lamellhus_3van", "bondgard": "SO_FarmHouse_E_1L01_Falu", "bensin": "SO_Bensinstation_Butik", "bolaget": "SO_Systembolaget_01", "skola": "SO_Skola_Tegel", "kiosk": "SO_Korvkiosk_01", "telefon": "SO_Telefonkiosk_01", "bathus": "SO_Bathus_01", "trahus": "SO_House_Wooden_E_1I01_Falu"}
 
 
 def variant(k):

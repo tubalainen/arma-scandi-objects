@@ -218,6 +218,9 @@ class House:
             ref = M[MODEL[o["model"]]]["ref"] if o["model"] != "gate" else (gate() if READY else "")
             self.kids.append(child("Building" if o["kind"] == "window" else "GenericEntity", ref, f"{tag}:open{n}",
                                    (o["u"], y, c) if o["axis"] == "x" else (c, y, o["u"]), o["yaw"]))
+            if tag == "Bathus" and o["model"] == "door":                                       # inåt, utåt svepte den över landtrappan (issue #1)
+                import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dorrar")); import utat  # noqa: E401,E702
+                self.kids[-1] = self.kids[-1][:-len("  }\n")] + utat.BATHUS_BLAD + "  }\n"; out = -out
             if o["kind"] != "window":                                                          # bladets slagyta (utåt)
                 a, b = sorted((c, c + out * (2.25 if o["model"] == "gate" else 1.42)))
                 self.sweeps.append((f"{o['model']} {o['c']}", (o["u"] - o["w"] / 2, o["u"] + o["w"] / 2, a, b)))

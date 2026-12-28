@@ -750,6 +750,8 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity {
    ID "58C87882DD2714AF"
+   coords 0 0 0
+   angles 0 180 0
    {
     GenericEntity {
      ID "568AF712D1ABDA6B"
@@ -776,6 +778,11 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity {
    ID "57132DCB367C873A"
+   coords 0 0 0
+   angles 0 180 0
+  }
+  GenericEntity {
+   ID "57132DCB367C8754"
    coords 0 0 0
    angles 0 180 0
   }

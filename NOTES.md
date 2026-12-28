@@ -651,6 +651,9 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - **Regel: aldrig olika `AngleRange` på samma bladprefab i ett hus.** Klienten ger alla blad av samma prefab samma värde. Den avvikande dörren får eget blad i egen dörrsats
   (`Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_*_Ut.et`, texten i `tools\dorrar\utat.py`) eller vrids ett halvt varv i karmen. Jämför regeln om `Enabled` på hissdörrarna.
 - Fälla: skriv inte `AutoTransform 0` på en dörrsats i ett ärvt hus, den hamnar i världens origo.
+- Undantag från "ytterdörrar utåt": båthuset och röda trähuset slår inåt, eftersom trappan börjar vid tröskeln. Fabrikens takdörr och ena toalettdörr är vridna ett halvt varv.
+  Den andra toalettdörren (A_07) får inte vridas, då stänger den och tvättrummets dörr vägen in dit. Mät alltid med alla dörrar öppna på en gång.
+- Anmärkningar i `bedom.py` som är falska: "TRAPPA" på ladugården (säckpall) och radhusen (låga saker vid dörren), "slår i" i skolans källare (väggnisch), "TRÅNGT" på stationen och korvkiosken (smal öppning).
 - Prov: `tools\dorrar\dorrmp.py fix mod bara=<hus,hus> <mapp med packad mod>` (könamn nordic-dorrfix): server, två klienter, sen anslutning, öppningshåll för varje dörr och radering.
   Kör det för varje nytt hus med dörrar.
 

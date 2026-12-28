@@ -40,6 +40,16 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    ID "070CB404BF1F0548"
    coords 2.4 0.5 -4.9
    angles 0 180 0
+   {
+    GenericEntity {
+     ID "568C838903529A55"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange 90
+      }
+     }
+    }
+   }
   }
   Building : "{F53CA057ACE060BA}Prefabs/Structures/BuildingParts/Windows/Win_Cowshed_E/Win_cowshed_e_130x142_11_B_white.et" {
    ID "B7F1D7F78B1263B8"

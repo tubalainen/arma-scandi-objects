@@ -330,7 +330,7 @@ for k, v in SWAPPED.items():
 _sys.path.insert(0, str(ROOT / "tools/dorrar")); import utat  # noqa: E402  ytterdörrarna slår utåt
 hw_falu = house(P + "SO_House_Wooden_E_1I01_Falu.et", HW_PREFAB,
                 [("House_Wooden_E_1I01_EXT", hw_ext), ("House_Wooden_E_1I01_EXT_MLOD", hw_mlod)],
-                "hwfalu", ruin_ref, None, utat.TRAHUS)
+                "hwfalu", ruin_ref, None)               # ytterdörren slår inåt, utåt stod den över trappan (issue #1)
 hw_debug = house(P + "SO_House_Wooden_E_1I01_Debug.et", HW_PREFAB,
                  [("House_Wooden_E_1I01_EXT", hw_dbg)], "hwdbg", None, None)
 
