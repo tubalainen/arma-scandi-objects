@@ -92,6 +92,8 @@ class SO_LadugardTest
 				continue;
 			TraceSphere tp = new TraceSphere();
 			tp.Radius = 0.30;
+			if (v.Count() > 8)
+				tp.Radius = v[8].ToFloat();
 			tp.Start = s_House.CoordToParent(Vec(v, 2));
 			tp.End = s_House.CoordToParent(Vec(v, 5));
 			tp.Flags = TraceFlags.ENTS;

@@ -256,8 +256,8 @@ for s in (-1, 1):
         put("HayPile_01", x, s * 2.35, q * s, F0 + 0.06, s=0.26, raw=True, block=False)
 put("RakeManure_01", 2.89, 4.15, 270, mode="wall")
 put("Broom_01", 2.89, 3.35, 270, mode="wall")
-put("Bucket_01", 2.6, 2.9)
-put("Bucket_02", 2.65, 1.75)
+put("Bucket_01", -0.28, 2.12, 35, F0 + 0.06)                      # hinkarna står i tomma bås, inte i gången (issue #8)
+put("Bucket_02", -4.60, 2.05, 0, F0 + 0.06)
 # mjölkrum (SV): diskho under fönstret, kannor, plåtskåp, frys
 put("Sink_01", -11.0, -4.7, 0, F0, "wall", raw=True)
 for x, z in ((-12.47, -4.46), (-12.07, -4.46), (-12.47, -4.06), (-12.07, -4.06)):
@@ -302,12 +302,12 @@ HANG = F0 + 0.35                                                      # hängda 
 for n, z in (("SO_Grep", -3.80), ("SO_Skyffel", -4.15), ("SO_Spade", -4.48)):
     put(n, 2.9, z, 270, HANG, "wall")
 put("SO_Grep", 2.9, 2.95, 270, HANG, "wall")
-put("Wheelbarrow_01", 2.40, 0.25, 0)
+put("Wheelbarrow_01", 4.72, 0.9, 0)                                 # på logen, längs trappans räcke
 for s in (-1, 1):
     for x in (-6.7, -5.4, -3.6, -2.3, -0.7, 0.6):
         put("HayPile_01_green" if x in (-5.4, -0.7) else "HayPile_01", x, s * 1.27, 90 + x * 9, HO, s=0.16, raw=True, block=False)
-put("Bucket_02", 1.95, -1.55, 10)
-put("Bucket_01", 2.6, -1.35, 80)
+put("Bucket_02", -0.10, -2.08, 10, F0 + 0.06)
+put("Bucket_01", -2.50, -2.15, 80, F0 + 0.06)
 # korridormynningen |z| < 0.84 är öppen: väggens yta mot fähuset är x = -9.24 och finns bara utanför den (dörrarna börjar vid |z| 2.09)
 put("FireExtinguisher_01", -9.24, 1.35, 90, F0 + 0.9, "wall")
 put("LampKerosene_01_blue", -9.11, -1.45, 90, 1.50 + 0.04, block=False)   # skivans ovansida är 0.038 över hyllans underkant
@@ -450,6 +450,8 @@ def reach(level, start, goals, label, extra=()):
 reach(F0, (-8.35, -4.2), [("foderbordet", (-3, 0)), ("västra dörren", (-12.2, 0)), ("norra gången", (-3, 3.9)), ("södra gången", (-3, -3.9)),
                           ("mjölkrummet", (-10.6, -2.8)), ("foderkammaren", (-10.6, 2.8)), ("logen", (8, 0)), ("trappans fot", (3.68, -2.4)),
                           ("södra porten", (8, -4.0)), ("norra porten", (8, 4.0)), ("arbetsbänken", (11.0, 0.6))], "ytterdörr söder")
+# gången mellan båsens östra ände och väggen mot logen: omvägarna västerut är stängda, så vägen måste gå just här (issue #8)
+reach(F0, (2.2, -3.95), [("mitten", (2.2, 0)), ("norra gången", (2.2, 3.85))], "gången längs mellanväggen", extra=[(-12.7, 1.0, -4.7, 4.7)])
 reach(LOFT, (2.4, 3.9), [("skullens mitt", (-3, 0)), ("västra gaveln", (-12.2, 0))], "trappans topp",
       extra=[(3.0, 3.1, -4.7, 2.95), (3.1, 12.7, -4.7, 4.7)])
 bad = [t for t, ok in checks if not ok]

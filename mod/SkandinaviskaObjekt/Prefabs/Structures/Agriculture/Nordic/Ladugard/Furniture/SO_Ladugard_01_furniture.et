@@ -91,12 +91,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
    ID "998E12FB0BD397F0"
-   coords -2.6 0.151 -2.899
-   angles 0 180 0
+   coords 0.28 0.211 -2.12
+   angles 0 215 0
   }
   GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
    ID "817C67BFA6D10BD5"
-   coords -2.65 0.151 -1.75
+   coords 4.6 0.211 -2.049
    angles 0 180 0
   }
   GenericEntity : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
@@ -327,7 +327,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {
    ID "B27C82DA14D10012"
-   coords -2.4 0.147 -0.299
+   coords -4.72 0.147 -0.949
    angles 0 180 0
   }
   GenericEntity : "{E537DCDB9B3F2278}Prefabs/Props/Agriculture/Farm/HayPile_01.et" {
@@ -404,12 +404,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
    ID "7F0A1D7FF222370B"
-   coords -1.95 0.151 1.55
+   coords 0.1 0.211 2.08
    angles 0 190 0
   }
   GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {
    ID "4F49348A371A4268"
-   coords -2.6 0.151 1.35
+   coords 2.5 0.211 2.15
    angles 0 260 0
   }
   GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {

@@ -1,6 +1,6 @@
 // Ladugard play test (GM Play). Lives in tools\ladugard, never in the mod: wb.py run copies it into a wrapper.
 // Input $profile:ladugardtest.txt, positions local to the house (yaw 0):
-//   W name sx sy sz ex ey ez       sphere r 0.30 (a person's width with margin) must pass from s to e
+//   W name sx sy sz ex ey ez [r]   sphere r (default 0.30) (a person's width with margin) must pass from s to e
 //   C name x y z dx dy dz          camera picture, one every 7 s
 //   B                              after the pictures: destroy the house through the real damage path
 // Log: "[SO] LAD ...". The runner grabs the window at "[SO] LAD shot <name>".

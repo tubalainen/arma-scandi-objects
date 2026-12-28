@@ -586,3 +586,10 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Fälla: Workshop-sidan mellanlagras i timmar (Cloudflare). Läs den med ett slumpat `?x=...` i adressen, annars ser en ny version ut att saknas.
 - Släpp av de vända husen: stegen `publikpack,vandamp` (packar, server och två klienter för sex hus) och sedan `vandaut` (laddar upp det provade paketet).
 - Bilder med pilen: `run_riktning.py pilalla` (könamn nordic-riktning) tar alla vridna objekt i en enda Workbench-start.
+
+## Ladugården: gången mellan båsen och logen (2026-12-28, issue #8)
+- Skottkärran och fyra hinkar stod i den 1,34 m breda gången vid mellanväggen (ritningens x 1.56 till 2.9). Hinkarna står nu i tomma bås, skottkärran på logen längs trappans räcke.
+- Fälla: `reach` i `gen_ladugard.py` godkände den gamla placeringen, för allt gick att nå en annan väg. Pröva varje gång för sig med `extra` som stänger omvägarna.
+- Generatorn skriver bara filer som skiljer sig från `mod\`. Vid en liten ändring: kör den mot en annan mapp och kopiera bara möbelfilen, annars skrivs de dämpade färgerna över.
+- `ladugardtest.txt` tar radie som sista tal på en W-rad. Kula på 1 m höjd missar hinkar och skottkärror: använd 0.62 och radie 0.45.
+- Provat i Workbench 2026-12-28: kula med 0,9 m diameter går fritt genom gången åt båda håll, norra gången, foderbordet, dörren mot logen, trappans fot och förbi skottkärran. Negativ kontroll mot en hink stoppades. Provet mäter bara till 0,56 m från innerdörrens gångjärn: helt öppen står den dörren tvärs över gången (issue #1).
