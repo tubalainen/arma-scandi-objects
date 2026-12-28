@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B4735FCE784FFA75}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_VarorLjus.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

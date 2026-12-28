@@ -3,33 +3,17 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{4C3366B911AD9942}" {
-     SourceMaterial "SO_Hus6_Teal"
-     AssignedMaterial "{AF38630629BF1647}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Teal.emat"
+    MaterialAssignClass "{3BED9D17300FB34B}" {
+     SourceMaterial "SO_Bolag_InredB"
+     AssignedMaterial "{89323EBE267B8815}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_InredB.emat"
     }
-    MaterialAssignClass "{A15ECDE8F98F59E3}" {
-     SourceMaterial "SO_Hus6_INT_Stal"
-     AssignedMaterial "{F306EC3953F66171}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Stal.emat"
+    MaterialAssignClass "{DCBF961F26B7D679}" {
+     SourceMaterial "SO_Bolag_Varor"
+     AssignedMaterial "{047B0F206EB8FB74}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_Varor.emat"
     }
-    MaterialAssignClass "{89820FFBA9CDBB60}" {
-     SourceMaterial "SO_Hus6_INT_Mork"
-     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
-    }
-    MaterialAssignClass "{18A1B1146D2BE118}" {
-     SourceMaterial "SO_Skylt_Bolag"
-     AssignedMaterial "{F2DD8284547DC9EF}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Bolag.emat"
-    }
-    MaterialAssignClass "{FFEAD8F14EFC9A5C}" {
-     SourceMaterial "SO_Hus6_Vit"
-     AssignedMaterial "{9ACBF95C0D51BA15}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Vit.emat"
-    }
-    MaterialAssignClass "{E5A6662395E78EB5}" {
-     SourceMaterial "SO_Skylt_Flaskor"
-     AssignedMaterial "{F3EBA72827408D83}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Flaskor.emat"
-    }
-    MaterialAssignClass "{3A4FD50CC8FCD072}" {
-     SourceMaterial "SO_Hus6_Mork"
-     AssignedMaterial "{A8DF3E5F7BBF409B}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Mork.emat"
+    MaterialAssignClass "{20B4BB824FE817C8}" {
+     SourceMaterial "SO_Bolag_VarorLjus"
+     AssignedMaterial "{B4735FCE784FFA75}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_VarorLjus.emat"
     }
    }
    MeshParams {

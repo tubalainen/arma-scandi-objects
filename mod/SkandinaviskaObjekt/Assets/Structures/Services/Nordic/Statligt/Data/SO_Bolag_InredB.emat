@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{6A01B072D1C15DD1}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_InredB_BCR.edds"
+ NMOMap "{52D90BE008B60F4F}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_InredB_NMO.edds"
+}

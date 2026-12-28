@@ -3,25 +3,13 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{04A91FD4278AB8FC}" {
-     SourceMaterial "SO_Hus6_INT_Hylla"
-     AssignedMaterial "{8CC31BE24271A359}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Hylla.emat"
+    MaterialAssignClass "{C5C68773B66035D5}" {
+     SourceMaterial "SO_Bolag_InredA"
+     AssignedMaterial "{433B19BABF7CB256}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_InredA.emat"
     }
-    MaterialAssignClass "{0660824ABEECA5E8}" {
-     SourceMaterial "SO_Hus6_INT_Mork"
-     AssignedMaterial "{0BF0D1B2D9BCEEC9}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_INT_Mork.emat"
-    }
-    MaterialAssignClass "{D426783117DD6C4E}" {
-     SourceMaterial "SO_Skylt_Bolag"
-     AssignedMaterial "{F2DD8284547DC9EF}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Bolag.emat"
-    }
-    MaterialAssignClass "{5CE6C9787A5E3A7E}" {
-     SourceMaterial "SO_Skylt_Flaskor"
-     AssignedMaterial "{F3EBA72827408D83}Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_Flaskor.emat"
-    }
-    MaterialAssignClass "{2510DEA6743BDB79}" {
-     SourceMaterial "SO_Hus6_Gron"
-     AssignedMaterial "{EBEF7B7FE27526F7}Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Gron.emat"
+    MaterialAssignClass "{A0EF4CE488A4629A}" {
+     SourceMaterial "SO_Bolag_Varor"
+     AssignedMaterial "{047B0F206EB8FB74}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_Varor.emat"
     }
    }
    MeshParams {

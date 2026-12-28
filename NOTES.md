@@ -625,3 +625,14 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Fälla: bakat ljust rostfritt speglar himlen och ser vitt ut i spelet. Färgen ligger därför på cirka 0,36.
 - Fälla: `gen_smaobjekt.py` skriver odämpade färger och alla prefabs. `slot.py` återställer allt utom kiosken, dess Inred-material och Panel, och kör `dampa.py` efteråt.
 - Läge 2026-12-28 11:37: importerad i `mod\` och sedd på 14 bilder i Workbench. Gångvägen (90 cm) och dörrytan är bara kontrollerade i modellen; gång med spelare, dörr och rivning är INTE provade (`speltest\smaobjekt.txt`). Dörrens utsida och ruinens väggar fick fasadens nya färg (`Panel`); ruinen är inte sedd på bild. Inte med i 1.0.8.
+
+## Systembolagets hyllor och varor (2026-12-28, issue #9)
+
+- De 13 `SO_Bolag_*`-modellerna byggs av `tools\bolag\`. Namn, GUID, prefabs, yttermått och riktning är oförändrade. Ordning: `klipp.py`, `atlas.py`, `baka.py -- <mapp> 4096`, `till_tif.py <mapp>`,
+  `bygg.py -- <mapp> fbx .tmp/bolag/stage` (eller `bild <ut> <vyer>` för förhandsbild), kopiera .tif till stage, `shots.py`, rad i WB-kön, `run_bolag.py import,bilder` (4 min).
+- Varje möbel bakas en gång och delas av modellerna (InredA: hyllor, gondol, broschyrställ. InredB: runda bordet, flak, kassa). Varor, etiketter och skyltar ligger i `SO_Bolag_Varor` (4096, utan NMO).
+- Flaskorna är svarvade efter fotots egen kontur. Bara framsidan har fotot, baksidan får etikettens kantfärg, annars syns dubbel text i sidled.
+- Bildarken ligger som jpg i `tools\bolag\kalla` (originalen i `.tmp\bolag\ark`, som `klipp.py` läser). Alla varumärken är påhittade.
+- Fälla: `tools\sexhus\gen.py --mat` hämtar FBX från `.tmp\sexhus\in`. De nya ligger där. Kör inte `gen.py --prefab`: den skriver över möbelfilen. `modell.py delar` bygger de gamla möblerna.
+- Fälla: rader i `.xob.meta` för material som inte finns kvar i FBX:en ger dialogen "Deleted materials" och stoppar importen. `run_bolag.py` tar bort dem först.
+- Läge: importerad och sedd på 13 bilder i World Editor. Gång med spelare är inte provad efter bytet. Miniatyrerna i Game Master visar de gamla möblerna. Alko har kvar den gamla stilen. Inte med i 1.0.8.
