@@ -1171,6 +1171,10 @@
   "efter": "a61c526946fc21727744fd3edb5c842a",
   "ursprung": "MatPBRMulti {\n Color_1 0.8 0.7 0.6 1\n BCR_1 \"{5A510F568950549E}Assets/_SharedData/Wood/ST_WoodPlain_Mid_02_BCR.edds\"\n NMO_1 \"{227995E1E63B8447}Assets/_SharedData/Wood/ST_WoodPlain_Mid_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{26B0303FE47D6086}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
+ "Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_Varor.emat": {
+  "efter": "cf46902dc61c5e1ccde269030ab09a70",
+  "ursprung": "MatPBRBasic {\n MetalnessScale 0\n BCRMap \"{03B21635844224C2}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_Varor_BCR.edds\"\n}\n"
+ },
  "Assets/Structures/Services/Nordic/Statligt/Data/SO_Hus6_Betong.emat": {
   "efter": "4926ca92107572840859855d42561748",
   "ursprung": "MatPBRMulti {\n Color_1 0.706 0.718 0.718 1\n BCR_1 \"{029A84113517FD09}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_BCR.edds\"\n NMO_1 \"{3A423F83EC60AF97}Assets/_SharedData/Concrete/ST_Concrete_Clean_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{695229FB6E9CF911}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"

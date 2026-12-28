@@ -90,7 +90,7 @@ MIT gäller **inte**:
 - **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och
   affischen är inte våra att licensiera.
 - **Verkliga varumärken och vapen**: Systembolagets och svenska polisens märken, samt Alkos och de norska, danska och finska polisernas
-  märken i äldre versioner och bildkällor. De tillhör sina ägare och licensieras inte här. Det gäller `Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_*` och
+  märken i äldre versioner och bildkällor. De tillhör sina ägare och licensieras inte här. Det gäller `Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_*`, `SO_Bolag_Varor_BCR` och
   affischerna med samma märken. Husen är inte kopplade till eller godkända av bolagen eller myndigheterna. Svenska polisens
   vapen är ritat av Koyos, efter Lokal_Profils `Polisen vapen.svg`
   ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Polisen_vapen_bra.svg)), licens

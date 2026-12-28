@@ -31,7 +31,7 @@ def ematar():
     """Materialen: bakad färg utan Color (dampa.py rör dem inte), varubilderna med samma dämpning som andra grafikatlaser inomhus."""
     d = MOD / AD / "Data"; t = {n: namn(d / f"{n}.edds.meta") for n in TEX}
     T = {"InredA": f' BCRMap "{t["SO_Bolag_InredA_BCR"]}"\n NMOMap "{t["SO_Bolag_InredA_NMO"]}"\n', "InredB": f' BCRMap "{t["SO_Bolag_InredB_BCR"]}"\n NMOMap "{t["SO_Bolag_InredB_NMO"]}"\n',
-         "Varor": f' Color 0.5 0.5 0.5 1\n MetalnessScale 0\n BCRMap "{t["SO_Bolag_Varor_BCR"]}"\n',
+         "Varor": f' MetalnessScale 0\n BCRMap "{t["SO_Bolag_Varor_BCR"]}"\n',
          "VarorLjus": f' Color 0.5 0.5 0.5 1\n MetalnessScale 0\n Emissive 1 1 1 1\n EmissiveLV 1\n EmissiveMap "{t["SO_Bolag_Varor_BCR"]}"\n BCRMap "{t["SO_Bolag_Varor_BCR"]}"\n'}
     mall = (d / "SO_Skylt_Bolag.emat.meta").read_text(encoding="utf-8")
     for n, s in T.items():
@@ -84,6 +84,7 @@ def importera():
     for f, b in emats.items():
         if f.read_bytes() != b:
             print("Workbench ändrade", f.name, "-> återställd"); f.write_bytes(b)
+    kor([PY, ROOT / "tools/ljus/dampa.py"], 300)                             # sätter Color 0.500 på SO_Bolag_Varor
     print("nya emat:", [f.name for f in d.glob("*.emat") if f not in emats] or "inga")
     if kod:
         sys.exit("importen misslyckades")

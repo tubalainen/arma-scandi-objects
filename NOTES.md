@@ -632,7 +632,7 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
   `bygg.py -- <mapp> fbx .tmp/bolag/stage` (eller `bild <ut> <vyer>` för förhandsbild), kopiera .tif till stage, `shots.py`, rad i WB-kön, `run_bolag.py import,bilder` (4 min).
 - Varje möbel bakas en gång och delas av modellerna (InredA: hyllor, gondol, broschyrställ. InredB: runda bordet, flak, kassa). Varor, etiketter och skyltar ligger i `SO_Bolag_Varor` (4096, utan NMO).
 - Flaskorna är svarvade efter fotots egen kontur. Bara framsidan har fotot, baksidan får etikettens kantfärg, annars syns dubbel text i sidled.
-- Bildarken ligger som jpg i `tools\bolag\kalla` (originalen i `.tmp\bolag\ark`, som `klipp.py` läser). Alla varumärken är påhittade.
+- Bildarken ligger som jpg i `tools\bolag\kalla` (originalen i `.tmp\bolag\ark`, som `klipp.py` läser). Varornas märken är påhittade. Systembolagets eget märke finns på skyltarna i `SO_Bolag_Varor`.
 - Fälla: `tools\sexhus\gen.py --mat` hämtar FBX från `.tmp\sexhus\in`. De nya ligger där. Kör inte `gen.py --prefab`: den skriver över möbelfilen. `modell.py delar` bygger de gamla möblerna.
 - Fälla: rader i `.xob.meta` för material som inte finns kvar i FBX:en ger dialogen "Deleted materials" och stoppar importen. `run_bolag.py` tar bort dem först.
 - Läge: importerad och sedd på 13 bilder i World Editor. Gång med spelare är inte provad efter bytet. Miniatyrerna i Game Master visar de gamla möblerna. Alko har kvar den gamla stilen. Inte med i 1.0.8.
