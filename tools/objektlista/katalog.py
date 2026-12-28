@@ -77,9 +77,9 @@ KATALOG = {
     "SO_Lanthandel_01": dict(namn="Livsmedelsbutik CIPCA", kat="Building_Commercial", osm=["building=supermarket", "shop=supermarket", "shop=convenience"],
         lm=["Verksamhet"], front=0, golv=None, trappa=None, **NY),
     **{n: dict(namn=t, kat="Building_Commercial", osm=["shop=alcohol"], lm=["Verksamhet"], front=0, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
-       for n, t in {"SO_Systembolaget_01": "Systembolaget, butik (Sverige)", "SO_Alko_01": "Alko, butik (Finland)"}.items()},
+       for n, t in {"SO_Systembolaget_01": "Systembolaget, butik (Sverige)"}.items()},
     **{f"SO_Polishus_{l}": dict(namn=f"Polishus, {t}", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=0, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
-       for l, t in {"SE": "Sverige", "NO": "Norge", "DK": "Danmark", "FI": "Finland"}.items()},
+       for l, t in {"SE": "Sverige"}.items()},
     "SO_Polishus_SE_Villa": dict(namn="Polisstation med arrest, Sverige", kat="Building_Civic", osm=["amenity=police"], lm=["Samhällsfunktion;Polisstation"], front=0, golv=0.0, golv_kalla=V, trappa=True, status="speltestad", bevis="Spelets polisstation (Villa_E_2I01_Police) med svenska material, skyltar och möbler. Speltestad 2026-12-26: 8 dörrar, 7 gångvägar, rivning och cellåset."),
     "SO_Bensinstation_Butik": dict(namn="Bensinstation MACKAPÄR, butik", kat="Building_Commercial", osm=["amenity=fuel (byggnaden)"], lm=[], front=0, golv=None, trappa=None, **NY),
     "SO_Bensinstation_Skarmtak": dict(namn="Bensinstation, skärmtak", kat="objekt", osm=["amenity=fuel + building=roof"], lm=[], front=0, golv=0.0, golv_kalla="inget golv", golv_fast=True, trappa=None, **NY),

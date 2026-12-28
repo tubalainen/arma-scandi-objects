@@ -13,7 +13,7 @@ VARLD, GUID = "{0AF11AE3A461A949}Worlds/SO_Test_GM.ent", "5A07E57A11D1DAD5"
 HUS = """SO_Radhus_4 SO_Lamellhus_3van SO_FarmHouse_E_1L01_Falu SO_House_Wooden_E_1I01_Falu SO_Villa60_PanelGul SO_Villa60_PanelBrun SO_Villa60_TegelRod
 SO_Garage_Vit SO_Friggebod_Falu SO_Forrad_Falu SO_Forrad_Liten_Falu SO_Vedbod_Falu SO_Dass_01 SO_Ladugard_01 SO_Maskinhall_Falu SO_Fabrik SO_Vattentorn_Svamp SO_Vattentorn_Tegel
 SO_Skola_Tegel SO_Kyrka_Landsort SO_Lanthandel_01 SO_Bensinstation_Butik SO_Bensinstation_Mackapar SO_Korvkiosk_01 SO_Station_01 SO_Telefonkiosk_01 SO_Sjobod_01 SO_Bathus_01
-SO_Systembolaget_01 SO_Alko_01 SO_Polishus_SE SO_Polishus_NO SO_Polishus_DK SO_Polishus_FI SO_Polishus_SE_Villa""".split()
+SO_Systembolaget_01 SO_Polishus_SE SO_Polishus_SE_Villa""".split()
 
 
 def ref(n):

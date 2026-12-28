@@ -202,7 +202,9 @@ MATS = {"Sockel": ("concrete", (.26, .25, .235), 1), "Betong": ("concrete", (.30
         "INT_Tra": ("wood", (.42, .29, .17), 1), "INT_Hylla": ("metal", (.62, .62, .58), 2), "INT_HyllaMork": ("metal", (.12, .12, .125), 2), "INT_Dyna": ("metal", (.06, .12, .22), 2), "INT_Plast": ("metal", (.56, .55, .50), 2),
         "INT_Plastbla": ("metal", (.05, .13, .30), 2), "INT_Skap": ("metal", (.40, .43, .44), 2), "INT_SkapDorr": ("metal", (.30, .37, .42), 2), "INT_Stal": ("metal", (.50, .51, .52), 2), "INT_Mork": ("metal", (.045, .047, .05), 2),
         "INT_Massing": ("metal", (.45, .32, .12), 2), "INT_Skiva": ("wood", (.46, .43, .38), 1)}
-ATLAS = ["SO_Skylt_Bolag", "SO_Skylt_Alko", *(f"SO_Skylt_Polis{l}" for l in ("SE", "NO", "DK", "FI")), "SO_Skylt_Flaskor"]
+ATLAS = ["SO_Skylt_Bolag", "SO_Skylt_PolisSE", "SO_Skylt_Flaskor"]
+for _k in "INT_HyllaMork KakelVit PanelRod PlatBla PolisMarin PolisSvart PutsLjus Rod TakPapp TakSkiffer TakTegel TegelRod Trapanel".split():
+    del MATS[_k]                                            # användes bara av de borttagna husen (data.BORTTAGET)
 num = lambda x: "0" if f"{x:.3f}".rstrip("0").rstrip(".") in ("-0", "") else f"{x:.3f}".rstrip("0").rstrip(".")
 f3 = lambda v: " ".join(num(x) for x in v)
 MODELLER = [n for h in D.HUS for n in (h, h + "_Ruin")] + D.PROPS

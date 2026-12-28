@@ -25,6 +25,7 @@ A = {"Vinprovning": ("systembolaget", "vin", "Lär känna\nvinerna", "Vinprovnin
      "Turvavyo": ("polis_FI", "balte", "Turvavyö\nkiinni", "Joka matkalla. Joka paikalla.", V, "Poliisi, turvavyö kiinni (seat belt, Finnish)"),
      "Vihje": ("polis_FI", None, "Näitkö\njotain?", "Kerro poliisille. Hätätilanteessa 112.", V, "Poliisi, vihje (tip line, Finnish)"),
      "Hirvivaara": ("polis_FI", "alg", "Varo hirviä", "Hiljennä hämärässä.", V, "Poliisi, hirvivaara (moose warning, Finnish)")}
+A = {k: v for k, v in A.items() if v[0] in ("systembolaget", "polis_SE")}      # Alko, Norge, Danmark och Finland borttagna 2026-12-27
 
 
 def f(z, n):

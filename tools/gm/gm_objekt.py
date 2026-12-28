@@ -1,4 +1,4 @@
-"""Vad som ska ligga i Game Master-fliken "Scandi objects": hus och föremål ur objektlista\\objekt.json
+"""Vad som ska ligga i Game Master-fliken "Swedish Objects": hus och föremål ur objektlista\\objekt.json
 plus tavlor, affischer, foton och mattor. Bara det som finns på disk och inte är undantaget ur den
 publika versionen (tools\\publicering\\undantag.json). Körs den ensam skriver den ut listan."""
 import fnmatch, json, re, sys
@@ -77,10 +77,10 @@ NAMN = {
  "SO_Lekplats_01": "Lekplats (playground)", "SO_Dass_01": "Dass (outhouse)",
  "SO_Grep_01": "Grep (pitchfork)", "SO_Hotjuga_01": "Högaffel (hay fork)",
  "SO_Skyffel_01": "Skyffel (shovel)", "SO_Spade_01": "Spade",
- "SO_Systembolaget_01": "Systembolaget (Swedish liquor store)", "SO_Alko_01": "Alko (Finnish liquor store)",
+ "SO_Systembolaget_01": "Systembolaget (Swedish liquor store)",
  "SO_Polishus_SE_Villa": "Polisstation med arrest, Sverige (police station with cell, Sweden)",
- "SO_Polishus_SE": "Polishus, Sverige (police station, Sweden)", "SO_Polishus_NO": "Politistasjon, Norge (police station, Norway)",
- "SO_Polishus_DK": "Politistation, Danmark (police station, Denmark)", "SO_Polishus_FI": "Poliisiasema, Finland (police station, Finland)",
+ "SO_Polishus_SE": "Polishus, Sverige (police station, Sweden)",
+
 }
 MOTIV = {
  "Arvikafestivalen2004": "Arvikafestivalen 2004", "Allemansratten": "Allemansrätten", "Dansband": "Dansband", "Fika": "Fika", "Kraftskiva": "Kräftskiva",
@@ -101,21 +101,9 @@ HELA = {
  "Vinprovning": "Systembolaget, vinprovning (wine tasting)",
  "Langning": "Systembolaget, köp inte ut (no sale to minors)",
  "Midsommarnubbe": "Systembolaget, glad midsommar (midsummer)",
- "Viinimessut": "Alko, vinkväll (wine evening)",
- "Ikaraja": "Alko, köp inte ut (no sale to minors)",
- "Juhannus": "Alko, glad midsommar (midsummer)",
  "Balte": "Polisen, bältet på (seat belt, Swedish)",
  "Tips": "Polisen, tipsa oss (tip line, Swedish)",
  "Inbrott": "Polisen, grannsamverkan (burglary, Swedish)",
- "Belte": "Politiet, bruk belte (seat belt, Norwegian)",
- "TipsNO": "Politiet, tips oss (tip line, Norwegian)",
- "Fjellvett": "Politiet, fjellvett (mountain safety, Norwegian)",
- "Sele": "Politi, klik selen (seat belt, Danish)",
- "Tip": "Politi, tip os (tip line, Danish)",
- "Cykellygte": "Politi, tænd lygten (bicycle lights, Danish)",
- "Turvavyo": "Poliisi, turvavyö kiinni (seat belt, Finnish)",
- "Vihje": "Poliisi, vihje (tip line, Finnish)",
- "Hirvivaara": "Poliisi, hirvivaara (moose warning, Finnish)",
 }
 # lösa delar som också ska gå att placera (ägaren 2026-12-22: "alla typer av objekt allt från hus/fastigheter till tavlor").
 # mapp: (tema, typ, {prefab: namn}); framsidan är lokal +Z
@@ -143,12 +131,12 @@ DELAR = {
   "SO_Butik_Gavel_Sill": "Butiksgavel, sill (shop display, herring)", "SO_Butik_Kassa_H": "Kassadisk, höger (checkout, right)",
   "SO_Butik_Kassa_V": "Kassadisk, vänster (checkout, left)", "SO_Butik_Kioskhylla": "Kioskhylla (magazine shelf)", "SO_Butik_Mejerikyl": "Mejerikyl (dairy fridge)"}),
  "Structures/Services/Nordic/Inredning": (107, "sak", {
-  **{f"SO_{k}_{p}": f"{n}, {t}" for k, n in (("Bolag", "Systembolaget"), ("Alko", "Alko")) for p, t in {
+  **{f"SO_{k}_{p}": f"{n}, {t}" for k, n in (("Bolag", "Systembolaget"),) for p, t in {
    "Vagghylla_Rott": "vägghylla, rött vin (wall shelf, red wine)", "Vagghylla_Vitt": "vägghylla, vitt vin (wall shelf, white wine)", "Vagghylla_Bubbel": "vägghylla, bubbel (wall shelf, sparkling)",
    "Vagghylla_Sprit": "vägghylla, sprit (wall shelf, spirits)", "Vagghylla_Ol": "vägghylla, öl (wall shelf, beer)", "Vagghylla_Alkoholfritt": "vägghylla, alkoholfritt (wall shelf, alcohol-free)",
    "Gondol_Vin": "golvhylla, vin (floor shelf, wine)", "Gondol_Ol": "golvhylla, öl (floor shelf, beer)", "Ronddisk": "runt vinbord (round wine table)", "Kassa_H": "kassadisk, höger (checkout, right)",
    "Kassa_V": "kassadisk, vänster (checkout, left)", "Broschyrstall": "broschyrställ (brochure rack)", "Flak": "ölflak på pall (beer trays)", "Skyltpelare": "skyltpelare (sign pylon)"}.items()},
-  **{f"SO_Polis_{p}_{l}": f"Polis {n}, {t}" for l, n in (("SE", "Sverige"), ("NO", "Norge"), ("DK", "Danmark"), ("FI", "Finland")) for p, t in {
+  **{f"SO_Polis_{p}_{l}": f"Polis {n}, {t}" for l, n in (("SE", "Sverige"),) for p, t in {
    "Disk": "receptionsdisk (front desk)", "Anslagstavla": "anslagstavla (notice board)", "Fotovagg": "fotovägg (mugshot wall)", "Avsparrning": "avspärrning (barrier)",
    "Skyltstolpe": "skyltstolpe (sign post)", "Flagga": "flagga (flag)", "Radiobord": "radiobord (radio desk)", "Whiteboard": "whiteboard"}.items()},
   "SO_Polis_Brits": "Polis, cellbrits (cell bunk)", "SO_Polis_Celltoalett": "Polis, celltoalett (cell toilet)", "SO_Polis_Vapenskap": "Polis, vapenskåp (gun locker)",

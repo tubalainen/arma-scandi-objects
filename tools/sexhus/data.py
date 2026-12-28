@@ -13,6 +13,10 @@ HUS = {
     "SO_Polishus_DK": dict(typ="polis", land="DK", sida=1, L=22.0, D=13.0, CEIL=2.96, tak="sadel", lut=36, oh=.35, fasad="TegelRod", band=None, takmat="TakTegel", gavel="TegelRod", trim="Vit", karm="Vit"),
     "SO_Polishus_FI": dict(typ="polis", land="FI", sida=-1, L=22.0, D=13.0, CEIL=2.96, tak="platt", lut=0, oh=0, fasad="KakelVit", band=(3.02, "PlatBla"), takmat="TakPapp", gavel=None, trim="Vit", karm="Vit"),
 }
+# Alko och de norska, danska och finska polishusen togs bort ur modden 2026-12-27 (ägaren), se NOTES.md. Måtten står kvar ovan;
+# ta bort namnen här och hämta filerna ur commit 13fbb4b om de ska tillbaka.
+BORTTAGET = {"SO_Alko_01", "SO_Polishus_NO", "SO_Polishus_DK", "SO_Polishus_FI"}
+HUS = {k: v for k, v in HUS.items() if k not in BORTTAGET}
 SKYLT = {"butik": "Skylt_{}", "polis": "Skylt_Polis{}"}
 
 
@@ -248,4 +252,4 @@ HYLLOR = {"Rott": [0], "Vitt": [1], "Bubbel": [2], "Sprit": [5, 6], "Ol": [3, 4]
 GEMENSAMT = ["Brits", "Celltoalett", "Vapenskap", "Klappskap", "Vantbank", "Kon", "Forhorsbord"]
 PERLAND = ["Disk", "Anslagstavla", "Fotovagg", "Avsparrning", "Skyltstolpe", "Flagga", "Radiobord", "Whiteboard"]
 BUTIKSDELAR = [f"Vagghylla_{k}" for k in HYLLOR] + ["Gondol_Vin", "Gondol_Ol", "Ronddisk", "Kassa_H", "Kassa_V", "Broschyrstall", "Flak", "Skyltpelare"]
-PROPS = [f"SO_{l}_{d}" for l in ("Bolag", "Alko") for d in BUTIKSDELAR] + ["SO_Polis_" + d for d in GEMENSAMT] + [f"SO_Polis_{d}_{l}" for l in ("SE", "NO", "DK", "FI") for d in PERLAND]
+PROPS = [f"SO_{l}_{d}" for l in ("Bolag",) for d in BUTIKSDELAR] + ["SO_Polis_" + d for d in GEMENSAMT] + [f"SO_Polis_{d}_{l}" for l in ("SE",) for d in PERLAND]

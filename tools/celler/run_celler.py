@@ -18,7 +18,7 @@ SKRIPT = "Scripts/Game/SkandinaviskaObjekt/SO_CellLock.c"; PD = "Prefabs/Structu
 GUBBE = "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"
 TESTGUID, MPGUID, MPVARLD, PLATS = "5A07E57A11D1DACE", "5A07E57A11D1DACF", "5A07E57A11D1DAD0", (1215.0, 2715.0)
 HUSREF = "{5A07E57A11D1DAD1}Prefabs/SO_CellMpHus.et"
-HUS = [f"SO_Polishus_{l}" for l in ("SE", "NO", "DK", "FI")]
+HUS = [f"SO_Polishus_{l}" for l in ("SE",)]
 
 
 def skriv(p, t):

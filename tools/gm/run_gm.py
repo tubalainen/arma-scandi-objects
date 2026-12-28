@@ -1,4 +1,4 @@
-r"""Game Master-fliken "Scandi objects": hela kedjan i en Workbench-slot (köns namn nordic-gmmeny).
+r"""Game Master-fliken "Swedish Objects": hela kedjan i en Workbench-slot (köns namn nordic-gmmeny).
 
 Allt görs på en privat kopia (.tmp\gmmeny\mod\SkandinaviskaObjekt, byggd ur den publika versionen).
 Ordinarie mod\ rörs först av "installera", som kräver att speltestet är godkänt.

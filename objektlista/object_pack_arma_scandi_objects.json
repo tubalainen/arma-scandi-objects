@@ -1,6 +1,6 @@
 {
  "addon": {
-  "name": "Arma Scandinavian Objects",
+  "name": "Swedish Objects",
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
   "version": null,
@@ -733,31 +733,6 @@
     8.9
    ]
   },
-  "Prefabs/Structures/Services/Nordic/SO_Alko_01.et": {
-   "guid": "E4D1AA6C09E84EAE",
-   "class": "SCR_DestructibleBuildingEntity",
-   "relative_y": true,
-   "mins": [
-    -9.086,
-    -1.0,
-    -7.9
-   ],
-   "maxs": [
-    11.0,
-    4.88,
-    8.9
-   ],
-   "tree_mins": [
-    -9.086,
-    -1.0,
-    -7.9
-   ],
-   "tree_maxs": [
-    11.3,
-    4.88,
-    8.9
-   ]
-  },
   "Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et": {
    "guid": "9D1506EFF4B503E6",
    "class": "SCR_DestructibleBuildingEntity",
@@ -780,81 +755,6 @@
    "tree_maxs": [
     12.7,
     10.942,
-    9.85
-   ]
-  },
-  "Prefabs/Structures/Services/Nordic/SO_Polishus_NO.et": {
-   "guid": "F496E0A252FFB109",
-   "class": "SCR_DestructibleBuildingEntity",
-   "relative_y": true,
-   "mins": [
-    -12.7,
-    -1.0,
-    -7.22
-   ],
-   "maxs": [
-    11.6,
-    11.706,
-    9.4
-   ],
-   "tree_mins": [
-    -12.7,
-    -1.0,
-    -7.22
-   ],
-   "tree_maxs": [
-    11.6,
-    11.706,
-    9.85
-   ]
-  },
-  "Prefabs/Structures/Services/Nordic/SO_Polishus_DK.et": {
-   "guid": "E226DFD3AD42C0FF",
-   "class": "SCR_DestructibleBuildingEntity",
-   "relative_y": true,
-   "mins": [
-    -11.35,
-    -1.0,
-    -6.97
-   ],
-   "maxs": [
-    12.7,
-    9.267,
-    9.4
-   ],
-   "tree_mins": [
-    -11.35,
-    -1.0,
-    -6.97
-   ],
-   "tree_maxs": [
-    12.7,
-    9.267,
-    9.85
-   ]
-  },
-  "Prefabs/Structures/Services/Nordic/SO_Polishus_FI.et": {
-   "guid": "63437261D436FE27",
-   "class": "SCR_DestructibleBuildingEntity",
-   "relative_y": true,
-   "mins": [
-    -12.7,
-    -1.0,
-    -6.572
-   ],
-   "maxs": [
-    11.05,
-    10.08,
-    9.4
-   ],
-   "tree_mins": [
-    -12.7,
-    -1.0,
-    -6.629
-   ],
-   "tree_maxs": [
-    11.129,
-    10.08,
     9.85
    ]
   },

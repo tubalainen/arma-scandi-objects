@@ -1,15 +1,18 @@
-# Arma Scandi Objects
+# Swedish Objects
 
-Skandinaviska byggnader och rekvisita till Arma Reforger. En del är vanilla-hus som fått ny färg och svensk
+Svenska byggnader och rekvisita till Arma Reforger. En del är vanilla-hus som fått ny färg och svensk
 inredning, en del är egna modeller som byggs av skript i Blender.
 
-*Scandinavian buildings and props for Arma Reforger: re-skinned vanilla houses plus our own script-built models.
+*Swedish buildings and props for Arma Reforger: re-skinned vanilla houses plus our own script-built models.
 Our own work is MIT licensed. Some textures and prefabs are built on Bohemia Interactive's game data and are
 **not** covered by the MIT license, see [below](#licens).*
 
 ![Villa från 60–70-talet i tre utföranden](skarmbilder/villa/villa60_oversikt.png)
 
 ## Läge
+
+Senaste version på Workshop är 1.0.8 (2026-12-28). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
+GUID, prefabnamnen och sökvägarna är oförändrade. De norska, danska och finska objekten och Alko togs bort i 1.0.8.
 
 Pågående arbete. Husen och sakerna är importerade i Arma Reforger Workbench, men det samlade testet i spelet (dörrar,
 gångvägar, rivning) är inte klart, och några hus har kända fel att rätta. Se [speltest/resultat.md](speltest/resultat.md).
@@ -30,8 +33,8 @@ Repot fylls på löpande.
 | Ladugård med brutet tak | `Agriculture/Nordic/Ladugard/` | egen modell |
 | Bensinstation Mackapär | `SO_Bensinstation_*`, `SO_Bensinpump_01` | egen modell |
 | Livsmedelsbutik CIPCA och korvkiosk | `SO_Lanthandel_01`, `SO_Korvkiosk_01` | egna modeller |
-| Systembolaget och Alko | `SO_Systembolaget_01`, `SO_Alko_01`, med egna hyllor, kassor och skyltar | egna modeller |
-| Polishus i Sverige, Norge, Danmark och Finland | `SO_Polishus_SE`, `_NO`, `_DK`, `_FI`, med reception, arrest med låsbara celler (låset går att dyrka upp inifrån) och egen inredning | egna modeller |
+| Systembolaget | `SO_Systembolaget_01`, med egna hyllor, kassor och skyltar | egen modell |
+| Svenskt polishus | `SO_Polishus_SE`, med reception, arrest med låsbara celler (låset går att dyrka upp inifrån) och egen inredning | egen modell |
 | Svensk polisstation i spelets villa | `SO_Polishus_SE_Villa`, spelets polisstation med arrest, omklädd | vanilla-hus, nya färger, skyltar och möbler, vårt lås på celldörren |
 | Järnvägsstation Älgsjö | `Station/`, med perrong, spår och reklamaffischer | egen modell |
 | Vattentorn, betong och tegel | `SO_Vattentorn_*` | egna modeller |
@@ -40,7 +43,7 @@ Repot fylls på löpande.
 | Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
-| Flik i Game Master, "Scandi objects" | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
+| Flik i Game Master, "Swedish Objects", med 225 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 
 Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
@@ -63,7 +66,7 @@ texturer och motiven ur `.tmp/` (motiven finns här i `motiv/`), och använder v
 skrivit i material- och prefabfilerna.
 
 **Workshop-versionen har en annan licens.** Den färdiga modden,
-[Arma Scandinavian Objects](https://reforger.armaplatform.com/workshop/4011137F1A614505), ges ut under
+[Swedish Objects](https://reforger.armaplatform.com/workshop/4011137F1A614505), ges ut under
 Arma Public License (APL), eftersom den även innehåller filer som bygger på spelets data. Hämtar du vårt eget material
 härifrån gäller MIT, hämtar du den packade modden från Workshop gäller APL.
 
@@ -86,12 +89,14 @@ MIT gäller **inte**:
   - `Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et`
 - **Affischen från Arvikafestivalen 2004** (`motiv/affisch_arvika2004.png` och tavlorna med samma motiv). Namnet och
   affischen är inte våra att licensiera.
-- **Verkliga varumärken och vapen**: Systembolagets och Alkos märken samt polisens märken i Sverige, Norge, Danmark och Finland.
-  De tillhör sina ägare och licensieras inte här. Det gäller `Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_*` och
+- **Verkliga varumärken och vapen**: Systembolagets och svenska polisens märken, samt Alkos och de norska, danska och finska polisernas
+  märken i äldre versioner och bildkällor. De tillhör sina ägare och licensieras inte här. Det gäller `Assets/Structures/Services/Nordic/Statligt/Data/SO_Skylt_*` och
   affischerna med samma märken. Husen är inte kopplade till eller godkända av bolagen eller myndigheterna. Svenska polisens
   vapen är ritat av Koyos, efter Lokal_Profils `Polisen vapen.svg`
   ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Polisen_vapen_bra.svg)), licens
   [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Bilden är ändrad: nedskalad och inlagd i skyltar och affischer.
+- **Typsnittet Barlow** (`tools/publicering/foto/Barlow-Medium.ttf`), som har licensen
+  [SIL OFL 1.1](tools/publicering/foto/Barlow-OFL.txt).
 - **Skärmbilderna**, i den mån de visar spelets innehåll och Workbench.
 - **Målningarna** nedan. De är i public domain och fria att använda, men är inte våra att licensiera.
 
