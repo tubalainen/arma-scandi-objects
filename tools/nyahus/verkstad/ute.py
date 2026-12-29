@@ -85,16 +85,20 @@ def rulle(x, y, n, R_=.31, b=.19, fas=0.):
 
 def dack(R_=.31, b=.19, falg=None):
     """Däck liggande på sidan, z = 0 undersidan; mönster i slitbanan."""
-    r = R_ * .60; svarv([(r, .02), (r + .02, .004), (R_ - .05, .0), (R_ - .012, .022), (R_, .05), (R_, b - .05), (R_ - .012, b - .022), (R_ - .05, b), (r + .02, b - .004), (r, b - .02), (r + .03, b / 2), (r, .02)], "gummi", form.nn(30, 12), 35, tat=False)
+    r = R_ * .60; sp = [(R_, .05)]
+    if form.LOD == 0:                                                                  # två spår runt om, som på riktiga personbilsdäck
+        for z in (b * .39, b * .61): sp += [(R_, z - .006), (R_ - .008, z - .004), (R_ - .008, z + .004), (R_, z + .006)]
+    svarv([(r, .02), (r + .02, .004), (R_ - .05, .0), (R_ - .012, .022), *sp, (R_, b - .05), (R_ - .012, b - .022), (R_ - .05, b), (r + .02, b - .004), (r, b - .02), (r + .03, b / 2), (r, .02)], "gummi", form.nn(26, 12), 35, tat=False)
     if form.LOD == 0:
-        for i in range(26):
-            a = 2 * pi * i / 26
-            with at(rz=math.degrees(a)): lada(R_ - .008, R_ + .0022, -.020, .020, .03 + .012 * (i % 2), b - .042 + .012 * (i % 2), "gummi", 0)
+        for i in range(28):                                                            # smala lameller i skuldrorna, snett åt var sitt håll
+            for z0, z1, d in ((.030, b * .39 - .010, .07), (b * .61 + .010, b - .030, -.07)):
+                a = 2 * pi * (i + (.5 if d < 0 else 0)) / 28; R1 = lambda z: R_ + .0012 - (.012 * max(0, (.05 - min(z, b - z)) / .028) ** 1.0 if min(z, b - z) < .05 else 0)
+                P = [(R1(z) * cos(v), R1(z) * sin(v), z) for v, z in ((a, z0), (a + .013, z0), (a + .013 + d, z1), (a + d, z1))]; ruta(P, [(0, 0), (.1, 0), (.1, .1), (0, .1)], S_, (cos(a), sin(a), 0))
     if falg:
-        svarv([(.0, b * .72), (.045, b * .72), (.055, b * .66), (r * .62, b * .60), (r * .80, b * .78), (r - .002, b * .80), (r + .004, b - .016), (r - .012, b - .012), (r - .022, b * .5), (r - .012, .02), (r + .004, .016)], falg, form.nn(28, 12), 35, tat=False)
-        if form.LOD < 2:
+        svarv([(.0, b * .72), (.045, b * .72), (.055, b * .66), (r * .62, b * .60), (r * .80, b * .78), (r - .002, b * .80), (r + .004, b - .016), (r - .012, b - .012), (r - .022, b * .5), (r - .012, .02), (r + .004, .016)], falg, form.nn(22, 10), 35, tat=False)
+        if form.LOD == 0:
             for i in range(5): a = 2 * pi * i / 5; cyl(.042 * cos(a) * 1.35, .042 * sin(a) * 1.35, b * .66, b * .72, .009, "stal", 6)
-            for i in range(8): a = 2 * pi * (i + .5) / 8; klump(r * .70 * cos(a), r * .70 * sin(a), b * .70, .016, .016, .005, S_)
+            for i in range(8): a = 2 * pi * (i + .5) / 8; klump(r * .70 * cos(a), r * .70 * sin(a), b * .70, .016, .016, .005, S_, n=1)
 
 
 M1, M2, GT = (lambda x, y: .159 * y + 3.49), (lambda x, y: -.160 * x + 3.12), (lambda x, y: .165 * y + 3.655)
