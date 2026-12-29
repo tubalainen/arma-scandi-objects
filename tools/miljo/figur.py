@@ -358,6 +358,8 @@ def tyg(fig, valj, namn, ut, pinna, krymp=0., styv=.6, massa=.35, kropp=None, bi
     import time as _t; _t0 = _t.time()
     for b in range(1, bilder + 1):
         S.frame_set(b)
+        if b % 6 == 0 and __import__("os").environ.get("TYGSPAR"):            # mellanstegen, för att se var tyget släpper
+            np.savez(f'{__import__("os").environ["TYGSPAR"]}_{b:03d}.npz', v=farvat(o)[0], k=farvat(kol)[0], q=[len(o.data.vertices)])
         if b % 20 == 0:
             print("bild", b, round(_t.time() - _t0), "s")
     ut_ = farvat(o)

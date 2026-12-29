@@ -36,6 +36,13 @@ SCENER.update({"pav": ([("Musikpaviljong", 0)], (4.5, 10.5, 1.9), (0, 0, 2.7), 3
                "bro": ([("Trabro", 0)], (2.6, 6.2, 1.8), (0, 0, .7), 38, 0), "broga": ([("Trabro", 0)], (4.6, .5, 1.8), (0, 0, .8), 34, 0), "bronara": ([("Trabro", 0)], (1.4, 2.6, 1.6), (.9, .8, .9), 36, 0),
                "hack": ([("Hack_Rak", -4), ("Hack_Rak", -2), ("Hack_Port", .27), ("Hack_Rak", 2.54), ("Hack_Rak", 4.54)], (1.5, 7.5, 1.8), (0, 0, 1.1), 34, 0), "hacknara": ([("Hack_Rak", 0), ("Hack_Rak", 2)], (.6, 2.4, 1.6), (.3, 0, .75), 38, 0), "hackhorn": ([("Hack_Horn", 0), ("Hack_Rak", -2)], (-2.6, 3.6, 2.1), (-.5, .2, .6), 36, 0),
                "hacklod1": ([("Hack_Rak", -2), ("Hack_Port", .27), ("Hack_Rak", 2.54)], (1.5, 12, 1.7), (0, 0, 1.1), 60, 1), "hacklod2": ([("Hack_Rak", -2), ("Hack_Port", .27), ("Hack_Rak", 2.54)], (1.5, 25, 1.7), (0, 0, 1.1), 110, 2)})
+SCENER.update({"grav": ([(f"Gravsten_0{i}", 3.2 - 1.45 * (i - 1)) for i in (1, 2, 3)] + [(f"Gravsten_0{i}", 3.2 - 1.45 * (i - 1)) for i in (4, 5, 6)], (-.4, 5.2, 1.7), (-.4, 0, .5), 28, 0), "gravnara": ([("Gravsten_01", .75), ("Gravsten_02", -.75)], (.1, 2.6, 1.3), (0, 0, .6), 34, 0),
+               "gravnara2": ([("Gravsten_04", 1.0), ("Gravsten_05", 0), ("Gravsten_06", -1.0)], (0, 2.6, 1.3), (0, 0, .45), 34, 0),
+               "mur": ([("Kyrkogardsmur_Rak", 3.35), ("Kyrkogrind", 0), ("Kyrkogrind_Blad", -1.30), ("Kyrkogardsmur_Rak", -3.35)], (1.5, 7.5, 1.8), (0, 0, .8), 34, 0), "murnara": ([("Kyrkogardsmur_Rak", 0)], (.8, 2.9, 1.5), (0, 0, .55), 34, 0), "murhorn": ([("Kyrkogardsmur_Horn", 0)], (-3.2, 3.6, 2.1), (-.3, .3, .5), 34, 0),
+               "grindn": ([("Kyrkogrind", 0), ("Kyrkogrind_Blad", -1.30)], (.4, 3.6, 1.4), (-.3, 0, .9), 34, 0), "murlod2": ([("Kyrkogardsmur_Rak", 0)], (.8, 6, 1.6), (0, 0, .55), 60, 2),
+               "minne": ([("Minneslund", 0)], (1.2, 5.6, 1.9), (0, 0, .4), 38, 0), "minnenara": ([("Minneslund", 0)], (.7, 2.6, 1.2), (0, -.3, .45), 34, 0),
+               "jarn": ([("Jarnkors", 1.8), ("Gravstaket", -.6)], (.8, 5.6, 1.7), (.2, 0, .6), 38, 0), "jarnnara": ([("Jarnkors", 0)], (.4, 2.0, 1.2), (0, 0, .9), 38, 0),
+               "post": ([("Vattenpost", .95), ("Kannstall", -.85)], (.5, 4.6, 1.5), (0, 0, .75), 38, 0), "postnara": ([("Vattenpost", 0)], (.9, 2.3, 1.4), (0, .1, .6), 38, 0), "kannor": ([("Kannstall", 0)], (.3, 2.6, 1.3), (0, 0, 1.05), 38, 0)})
 ALLT = {"stang": [("Midsommarstang", 0)], "som": RB("Rund", "Sommar", 0), "var": RB("Rund", "Var", 0), "hos": RB("Rund", "Host", 0), "granit": [("Fontan_Granit", 0), ("Fontan_Granit_Vatten", 0)], "lykta": [("Gatlykta_02", 0), ("Gatlykta_Glas", 0)],
         "soffa": [("Parksoffa", 0)], "urna": [("Blomurna", 0), ("Blomurna_Pelargon", 0)], "kedja": [("Pollare_Kedja", -1), ("Pollare", 1)], "gard": [("Gardesgard_Rak", -2), ("Gardesgard_Rak", 0), ("Gardesgard_Rak", 2)], "dala": [("Dalahast", 0)], "run": [("Runsten_02", 0)], "alg": [("Alg_Brons", 0)]}
 HOJD = {"stang": (1.6, 4.0, 4.4), "lykta": (1.7, 1.8, 1.8), "dala": (1.6, 1.4, 1.5), "alg": (1.6, 1.3, 1.4), "run": (1.0, .9, 1), "som": (.25, .2, 1), "var": (.25, .2, 1), "hos": (.25, .2, 1), "granit": (.45, .4, 1)}
@@ -147,7 +154,7 @@ def matr(k):
         m = tex(k, f"{IN}/Data/SO_Miljo_Blom_BCR.tif", f"{IN}/Data/SO_Miljo_Blom_A.tif")
     elif k == "Blom2":
         m = tex(k, f"{IN}/Data/SO_Miljo_Blom2_BCR.tif", f"{IN}/Data/SO_Miljo_Blom2_A.tif")
-    elif k in BAKAT:
+    elif k in BAKAT or k == "Grav":
         m = tex(k, f"{IN}/Data/SO_Miljo_{k}_BCR.tif", None)
         t, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
         i, se, co, no, inv = (t.nodes.new("ShaderNode" + n) for n in ("TexImage", "SeparateColor", "CombineColor", "NormalMap", "Math"))

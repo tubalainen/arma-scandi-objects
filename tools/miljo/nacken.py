@@ -143,7 +143,15 @@ sten("fotsten", (fh[:, 0].mean() - .03, fh[:, 1].mean() + .02, 0), (.20, .26), f
 
 # ------------------------------------------------------------------ tyget: ett vått stycke om höfterna och över låren
 V, W, F = f.V, f.W, f.F
-arm = f.vikt("over", "under", "hand", "nyckel")
+def under_axeln(n):                                                         # hela armen med alla fingrar: annars mäts tyget ut mot händerna
+    while n:
+        if n.startswith("nyckel"):
+            return True
+        n = f.FAR[n]
+    return False
+
+
+arm = W[:, [i for i, n in enumerate(f.NAMN) if under_axeln(n)]].sum(1)
 MZ = 1.0
 
 
@@ -165,7 +173,7 @@ def duk(*_):
             d = Vector((math.sin(a), math.cos(a), 0))
             p = b.ray_cast(Vector((0, .01, z)) + d * .6, -d)[0]
             r = (p - Vector((0, .01, z))).length + (.012 if z < .95 else .006) if p and z > .74 else 0
-            fri[i] = max(r, fri[i] + (.0011 if z < .93 else 0))             # faller rakt ned från höften, lite vidare nedåt
+            fri[i] = max(r, fri[i] + (.0014 if z < .93 else 0))             # faller rakt ned från höften, lite vidare nedåt
             q = Vector((0, .01, z)) + d * fri[i]
             h = float(np.clip(.5 + q.x / .14, 0, 1))
             t = float(np.clip((.965 - z) / .17, 0, 1))
@@ -174,6 +182,17 @@ def duk(*_):
             v.append(tuple(q)), w.append((pel * (1 - t) + (lv * h + lh * (1 - h)) * t) * (1 - u) + nara * u)
     fs = [(k * N + i, k * N + (i + 1) % N, (k + 1) * N + (i + 1) % N, (k + 1) * N + i) for k in range(RAD) for i in range(N)]
     return np.array(v), np.array(w), fs
+
+
+def faste(p, w):
+    """Midjan sitter fast. Ovansidan av låren håller tyget lite grann, som vått tyg gör: annars glider det ned mellan benen."""
+    if p[2] > .965:
+        return 1.
+    lar = w[f.NAMN.index("larV")], w[f.NAMN.index("larH")]
+    if p[1] > -.03 or p[2] < .66 or max(lar) < .5:
+        return 0.
+    s = max(0., 1 - abs(abs(p[0]) - .105) / .075)
+    return .22 * s * min(1., (p[2] - .66) / .06)
 
 
 if os.environ.get("UTANTYG"):
@@ -185,7 +204,7 @@ else:
         z_ = np.load(FIL)
         TY = z_["v"], [tuple(q) for q in z_["f"].tolist()]
     else:
-        TY = fg.tyg(f, midja, "tyg", .010, lambda p, w: 1. if p[2] > .965 else 0., -.09, .38, .03, extra=duk, bilder=125, sten=(GROV := sten("grov", *S_, N=44, M=26)))
+        TY = fg.tyg(f, midja, "tyg", .010, faste, -.09, .38, .03, extra=duk, bilder=125, sten=(GROV := sten("grov", *S_, N=44, M=26)))
         bpy.data.objects.remove(GROV)
         np.savez(FIL, v=TY[0], f=np.array(TY[1]))
     print("tyg", len(TY[0]), round(time.time() - t0), "s")

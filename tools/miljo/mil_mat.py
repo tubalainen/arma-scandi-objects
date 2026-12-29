@@ -49,6 +49,13 @@ MAT.update({                                                                 # s
     "BroRacke": (SD + "Wood/ST_WoodPlain_Clean_01", (.36, .085, .055), 1, 1.25, 0),          # falurött räcke
     "HackKarna": (SD + "Soil/ST_Soil_01_1m", (.16, .27, .07), 2, 1.4, 0),
 })
+MAT.update({                                                                 # kyrkogard.py (etapp 2)
+    "GravSockel": (SD + "Stone/Granite_01", (.46, .445, .42), 2, 1.05, 0),
+    "GravGrus": (SD + "Stone/Granite_01", (.44, .41, .36), 5, 1.4, 0),
+    "KannGron": (SD + "Metal/ST_Metal_Hammer_01", (.022, .090, .036), 9, 1.5, 0),
+    "KannGronJarn": (SD + "Metal/ST_Metal_Hammer_01", (.030, .075, .045), 4, 1.5, .03),
+    "KannVit": (SD + "Metal/ST_Metal_Hammer_01", (.50, .49, .44), 9, 1.5, 0),
+})
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
