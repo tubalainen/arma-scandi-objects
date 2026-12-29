@@ -1,0 +1,49 @@
+MetaFileClass {
+ Name "{21F71FE5444678F2}Assets/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{3658872DB626F5F0}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{07D93A1E12133E1D}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Trehjuling_Gul {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Trehjuling_Gul {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Trehjuling_Gul_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,32 @@
+GenericEntity : "{CBD3A63E52C4CEA0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Koja.et" {
+ ID "BDA8B4C960DB96AE"
+ components {
+  SCR_EditableEntityComponent "{1A3C28B6D8814C1A}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, lekkoja (preschool, play tent)"
+    m_Image "{6A4774EBE768ECAE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Koja.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{10646A74A3155F81}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7907A9C3D9C756CF}" {
+     m_iParentID -1
+     m_Mesh "{4AAA15F94FA7AE66}Assets/Props/Nordic/Forskola/SO_Fsk_Koja.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

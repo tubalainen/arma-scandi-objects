@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8F200409E8CB86D0}Assets/Props/Nordic/Forskola/Data/SO_Fsk_brost_gron.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

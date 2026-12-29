@@ -1,0 +1,34 @@
+GenericEntity : "{E797AF8C61E21370}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_03.et" {
+ ID "4D5E28063434465C"
+ components {
+  SCR_EditableEntityComponent "{F0466981B586E9E0}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kortklippt gräsmatta utan strån 4 m (close-mown lawn 4 m)"
+    m_Image "{78EB5D5412F8F713}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Grasmatta_03.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0F5FBBE0B926CAC4}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8C54FDB877709A31}" {
+     m_iParentID -1
+     m_Mesh ""
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{C070A839297508DE}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

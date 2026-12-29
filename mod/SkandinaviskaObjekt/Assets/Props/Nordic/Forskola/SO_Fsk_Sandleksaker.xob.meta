@@ -1,0 +1,31 @@
+MetaFileClass {
+ Name "{845F7A265B9B4CD8}Assets/Props/Nordic/Forskola/SO_Fsk_Sandleksaker.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{47A4B608C5192F48}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{1CDCCD533C779305}" {
+     SourceMaterial "SO_Fsk_sand_8D285F9FB697F010"
+     AssignedMaterial "{8D285F9FB697F010}Assets/Props/Nordic/Forskola/Data/SO_Fsk_sand.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Sandleksaker {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

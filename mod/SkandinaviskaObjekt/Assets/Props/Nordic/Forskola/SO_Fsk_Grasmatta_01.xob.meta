@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{C032753B857CB557}Assets/Props/Nordic/Forskola/SO_Fsk_Grasmatta_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{FBFCC6B5DD3765E8}" {
+     SourceMaterial "SO_Fsk_gras_160057EAC1D392AB"
+     AssignedMaterial "{160057EAC1D392AB}Assets/Props/Nordic/Forskola/Data/SO_Fsk_gras.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Grasmatta_01 {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

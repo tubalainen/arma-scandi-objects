@@ -1,0 +1,32 @@
+GenericEntity : "{222F50942306F33E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et" {
+ ID "3E087465D46C6281"
+ components {
+  SCR_EditableEntityComponent "{435F0E2582C8486F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, kapprad 3 (preschool, coat hooks 3)"
+    m_Image "{497EE38A66E81E6B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Kapprad_03.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{6E681EEB2D77ACD7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{588EF9B1D80826DF}" {
+     m_iParentID -1
+     m_Mesh "{56B6354D0057FE33}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

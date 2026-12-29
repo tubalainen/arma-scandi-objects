@@ -1,0 +1,32 @@
+GenericEntity : "{83AF0666628ED510}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Vagntak.et" {
+ ID "ADBD8354AEF14C18"
+ components {
+  SCR_EditableEntityComponent "{5BF50E2FA730AB7C}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, tak för barnvagnar (preschool, pram shelter)"
+    m_Image "{010AF3D295C5DECF}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Vagntak.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{55C391D8DD891BAB}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{771D6653D03E2B25}" {
+     m_iParentID -1
+     m_Mesh "{30703A21560C65B1}Assets/Props/Nordic/Forskola/SO_Fsk_Vagntak.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

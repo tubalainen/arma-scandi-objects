@@ -1,0 +1,34 @@
+GenericEntity : "{401F99A99378DB31}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.et" {
+ ID "767BCD46860D9C51"
+ components {
+  SCR_EditableEntityComponent "{54B9B1271B863D3C}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Ateljé (preschool, sign, studio)"
+    m_Image "{CD2701590C385805}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Atelje.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{63EC6EA9C5D2D9AE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8A9284E09BAFDFCD}" {
+     m_iParentID -1
+     m_Mesh "{6349D4B87A401B43}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{618B3CCDCAB7C860}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

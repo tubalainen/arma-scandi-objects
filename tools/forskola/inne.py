@@ -14,6 +14,12 @@ def skruvar(P, y):
 
 
 # ---------------------------------------------------------------- bord och stolar
+def smuts(namn, P, U, V, n, u0=0., u1=1., v0=0., v1=1.):
+    """Dekal ur slitageatlasen på en plan yta: hörn, två sidor och normal."""
+    A, B = [P[i] + U[i] for i in range(3)], [P[i] + V[i] for i in range(3)]
+    slitruta(namn, [tuple(P), tuple(A), tuple(A[i] + V[i] for i in range(3)), tuple(B)], n, u0, u1, v0, v1)
+
+
 @sliten("plat", bar=False)
 def barnstol(f):
     for x in (-.135, .135):
@@ -29,6 +35,17 @@ def barnstol(f):
     platta([(x, y) for x, y in runda(.32, .31, .05, 0, 0)], .283, .299, B_, .006, adr=0)
     with at(0, -.158, .50, rx=8):
         profil(runda(.012, .13, .005, 0, 0, 2), -.16, .16, B_, .003)
+        if form.LOD == 0:                                                            # ryggen: nött där barnen lutar sig och drar i stolen
+            w = form.MOD.rnd.random() * .3
+            smuts("lack", (-.155, .0066, -.060), (.31, 0, 0), (0, 0, .120), (0, 1, 0), .0, 1., .28 - w * .2, .72 - w * .2), smuts("lack", (-.155, -.0066, -.060), (.31, 0, 0), (0, 0, .120), (0, -1, 0), 1., .0, .25, .75)
+            smuts("stank", (.03, .0069, -.03), (.09, 0, 0), (0, 0, .07), (0, 1, 0), w, w + .22, .5, .67)
+    if form.LOD == 0:                                                                # sitsen: blanknött och kladdig, kritor och märken olika på varje stol
+        u = form.MOD.rnd.random() * .35
+        s = 1 if form.MOD.rnd.random() < .5 else -1                                  # rutan vänds, så att stolarna blir olika
+        smuts("lack", (-.15 * s, -.145 * s, .2997), (.30 * s, 0, 0), (0, .29 * s, 0), (0, 0, 1), .02, .98, .02, .98), smuts("kladd1", (-.14, -.14, .2999), (.28, 0, 0), (0, .28, 0), (0, 0, 1))
+        smuts("stank", (-.12 + u * .3, -.10, .3003), (.13, 0, 0), (0, .16, 0), (0, 0, 1), u, u + .3, .1 + u, .45 + u)
+        if u < .17:
+            smuts("tusch", (-.02, -.10, .3001), (.14, 0, 0), (0, .14, 0), (0, 0, 1), u, u + .3, .5, .8)
     kol(-.16, .16, -.17, .155, 0, .30), kol(-.16, .16, -.20, -.14, .30, .57)
 
 
@@ -225,6 +242,12 @@ def kapprad(n0, tom=()):
             stovel(x - .05, .15, .043, "rod", 0), stovel(x + .04, .155, .043, "rod", 7), mossa(x, .235, .303, ("gul", "bla", "rod", "gra")[k // 4 % 4], 25 * (k % 5) - 50, ("plysch_creme", "plysch_ljusgra")[k // 4 % 2])
         else:
             sko(x - .045, .2, .043, "orange", 5), sko(x + .04, .2, .158, "morkgra", -4)
+    if form.LOD == 0:
+        for i, d_ in enumerate(("lera", "under", "kladd1", "lera")):                # bänken: grus och blöta kläder
+            smuts(d_, (-W / 2 + .02 + i * .37, .02, .3027), (.35, 0, 0), (0, .37, 0), (0, 0, 1))
+        for s in (-1, 1):
+            x = s * (W / 2 + .0098)
+            smuts("kladd2", (x, .02, .45), (0, .31, 0), (0, 0, .40), (s, 0, 0)), smuts("jord", (x + s * .0003, .012, .002), (0, .32, 0), (0, 0, .15), (s, 0, 0), .3, .6), smuts("tejp", (x + s * .0005, .06, .72), (0, .24, 0), (0, 0, .24), (s, 0, 0), .1, .7, .1, .7)
     kol(-W / 2, W / 2, 0, .36, 0, .30), kol(-W / 2, W / 2, 0, .36, .97, 1.24), kol(-W / 2, W / 2, 0, .02, .30, .97)
 
 
@@ -237,6 +260,12 @@ def torkskap():
     bild("torkpanel", .10, .5850, 1.80, .24, .136)
     for i in range(7):
         lada(-.22, -.04, .583, .5855, 1.745 + i * .018, 1.752 + i * .018, K_ + "morkgra", 0)
+    if form.LOD == 0:                                                                # händer runt handtaget, klistermärken som rivits bort, damm nertill
+        smuts("kladd1", (-.29, .5877, .86), (.30, 0, 0), (0, 0, .46), (0, 1, 0))
+        smuts("tejp", (-.02, .5881, .62), (.26, 0, 0), (0, 0, .30), (0, 1, 0), .1, .8, .1, .8)
+        smuts("jord", (-.297, .5879, .076), (.594, 0, 0), (0, 0, .11), (0, 1, 0), .1, .45)
+        for s in (-1, 1):
+            smuts("jord", (s * .3008, .01, .062), (0, .54, 0), (0, 0, .12), (s, 0, 0), .5, .8)
     ror([(-.25, .587, .95), (-.25, .625, .95), (-.25, .625, 1.25), (-.25, .587, 1.25)], .008, "stal", 10, .02)
     for i in range(6):
         lada(-.2, .2, .587, .589, .11 + i * .02, .117 + i * .02, K_ + "ljusgra", 0)
@@ -258,6 +287,10 @@ def stovelhylla():
             a = MOD_rnd() * 8 - 4
             stovel(x - .042, .13, z + .007, f, a), stovel(x + .036, .135, z + .007, f, a - 5)
     lada(-.61, .61, 0, .354, .60, .628, B_, .004)
+    if form.LOD == 0:
+        smuts("lera", (-.45, .02, .6287), (.31, 0, 0), (0, .31, 0), (0, 0, 1)), smuts("kladd1", (.05, .02, .6285), (.40, 0, 0), (0, .31, 0), (0, 0, 1))
+        for s in (-1, 1):
+            smuts("jord", (s * .6008, .01, .002), (0, .32, 0), (0, 0, .13), (s, 0, 0), .2, .5), smuts("tejp", (s * .6011, .04, .28), (0, .24, 0), (0, 0, .24), (s, 0, 0), .1, .7, .1, .7)
     kol(-.60, .60, 0, .35, 0, .622)
 
 
@@ -374,6 +407,7 @@ def hyllslitage(x0=-.6, x1=.6, d=.39, z=.799, h=.70):
         e_ += .0004
     for s in (-1, 1):
         x = (x1 if s > 0 else -x1) + s * .0098
+        smuts("jord", (x + s * .0002, .01, .012), (0, .36, 0), (0, 0, .12), (s, 0, 0), .2, .55)
         for namn, b, y, zz in (("tejp", .30, .03, .16 + (h - .50) * q.random()), ("kladd1" if s > 0 else "kladd2", .34, .02, .12), ("tusch", .28, .06, .10 + .2 * q.random())):
             o = s * {"tejp": .0008, "tusch": .0004}.get(namn, 0)
             slitruta(namn, [(x + o, y, zz), (x + o, y + b, zz), (x + o, y + b, zz + b), (x + o, y, zz + b)], (s, 0, 0), .15, .75, .15, .75)
@@ -493,6 +527,8 @@ def hyllplan():
     for x in (-.36, .36):
         lada(x - .012, x + .012, 0, .004, -.20, -.02, "stal", .001), lada(x - .012, x + .012, .004, .19, -.0245, -.0205, "stal", .001)
         ror([(x, .006, -.17), (x, .10, -.055), (x, .17, -.025)], .005, "stal", 8)
+    if form.LOD == 0:
+        smuts("kladd1", (.02, .01, .0007), (.30, 0, 0), (0, .20, 0), (0, 0, 1), 0, 1, .2, .8), smuts("under", (-.22, .01, .0005), (.24, 0, 0), (0, .20, 0), (0, 0, 1))
     leklada(-.34, .11, .0, .24, .18, .12, "gul"), bokrad(-.02, .10, 0, 9, 2), flatkorg(.33, .11, 0, 1)
 
 
@@ -512,6 +548,7 @@ def whiteboard():
         svarv([(.013, 0), (.013, .005), (0, .007)], K_ + FYRA[i], 14, x=x, y=0, z=0) if False else klump(x, .0165, z, .013, .006, .013, K_ + FYRA[i], 0, 2)
     if form.LOD == 0:
         slitruta("tusch", [(-.52, .0126, -.30), (.16, .0126, -.30), (.16, .0126, .30), (-.52, .0126, .30)], (0, 1, 0))
+        smuts("kladd2", (-.56, .0123, -.36), (.62, 0, 0), (0, 0, .62), (0, 1, 0)), smuts("strak", (-.57, .0121, -.37), (1.14, 0, 0), (0, 0, .30), (0, 1, 0))
 
 
 @sliten("plast")
@@ -742,7 +779,7 @@ def tvattstall():
         Q = runda(.40, .24, .09, x, .235, 6)
         n = len(P)
         bm = bmesh.new()
-        ytter, inre = [[bm.verts.new((a, b, z)) for a, b in P] for z in (h - .10, h)], []
+        ytter, inre = [[bm.verts.new((a, b, z)) for a, b in P] for z in (h - .122, h)], []
         for f_, z in ((1, h), (.94, h - .02), (.75, h - .10), (.25, h - .115)):
             inre.append([bm.verts.new((x + (a - x) * f_, .235 + (b - .235) * f_, z)) for a, b in Q])
         for A, B in (ytter, (ytter[1], inre[0]), *zip(inre, inre[1:])):
@@ -753,10 +790,26 @@ def tvattstall():
         cyl(x, .235, h - .1145, h - .112, .022, "stal", 16, .001)
         ror([(x, .06, h - .002), (x, .06, h + .09), (x, .16, h + .10), (x, .165, h + .075)], .012, "stal", 12, .035)
         ror([(x, .06, h + .095), (x, .055, h + .115), (x, .11, h + .128)], .006, "stal", 8, .01)
-        ror([(x, .235, h - .10), (x, .235, h - .22), (x, .12, h - .24), (x, .12, h - .19), (x, .01, h - .19)], .018, K_ + "creme", 10, .035)
+        ror([(x, .235, h - .121), (x, .235, h - .22), (x, .12, h - .24), (x, .12, h - .19), (x, .01, h - .19)], .018, K_ + "creme", 10, .035)
         lada(x - .22, x + .22, .001, .008, h + .20, h + .62, K_ + "ljusgra", .001)
         MOD_ruta("spegel", x, .0105, h + .41, .43, .41)
         kol(x - .27, x + .27, 0, .41, h - .12, h, "tiles")
+        if form.LOD == 0:                                                            # kalk och tvålrester bakom kranen och på framkanten
+            smuts("kalk", (x - .20, .012, h + .0007), (.40, 0, 0), (0, .098, 0), (0, 0, 1), .08, .92, .12, .88)
+            smuts("rinn", (x - .20, .4107, h - .119), (.40, 0, 0), (0, 0, .118), (0, 1, 0), .0, 1., .30, 1.)
+            hor = lambda f_, z, l: [(x + (a - x) * f_, .235 + (b - .235) * f_, z + l) for a, b in Q]          # hons insida, strax innanför godset
+            I = hor(.252, h - .1138, 0)                                              # bottenplattan runt avloppet
+            for i in range(n // 2 - 1):
+                K = [I[i], I[i + 1], I[n - 2 - i], I[n - 1 - i]]
+                yta("ring", K, [(.5 + (p[0] - x) / .34, .5 + (p[1] - .235) / .22) for p in K], (0, 0, 1))
+            for (f1, z1), (f2, z2), rad in (((.932, h - .0205), (.745, h - .098), 0), ((.745, h - .0988), (.25, h - .1138), 1)):
+                O, I = hor(f1, z1, .0), hor(f2, z2, .0)
+                for i in range(n):
+                    j = (i + 1) % n
+                    K = [I[i], I[j], O[j], O[i]]
+                    m = Vector((x, .235, h + .15)) - sum((Vector(p) for p in K), Vector()) / 4
+                    yta("ring", K, [(.5 + (p[0] - x) / .34, .5 + (p[1] - .235) / .22) for p in K], m) if rad else yta("hinna", K, [(i / n, .12), ((i + 1) / n, .12), ((i + 1) / n, .9), (i / n, .9)], m)
+            smuts("kladd1" if x < 0 else "under", (x - .15, .0118, h + .21), (.30, 0, 0), (0, 0, .18), (0, 1, 0), .1, .9, .1, .9)
     lada(-.045, .045, .0, .075, h + .16, h + .34, K_ + "creme", .012), lada(-.02, .02, .075, .082, h + .19, h + .23, K_ + "bla", .003)
     lada(.63, .87, .0, .10, h + .10, h + .40, K_ + "creme", .012), lada(.66, .84, .055, .085, h + .06, h + .101, K_ + "ljusgra", .002)
     tavla("hander", 0, .0, h + .57, .15, .21)
@@ -777,6 +830,18 @@ def toalett():
     platta([(.152 * cos(a), .335 + .22 * sin(a)) for a in (2 * pi * i / nn(32, 10) for i in range(nn(32, 10)))], .299, .312, K_ + "bla", .006)
     lada(-.165, .165, .0, .16, .27, .60, p, .025), lada(-.17, .17, .0, .167, .60, .625, p, .012)
     cyl(0, .085, .625, .633, .022, "stal", 16, .002)
+    if form.LOD == 0:
+        smuts("rinn", (-.140, .1608, .30), (.28, 0, 0), (0, 0, .298), (0, 1, 0), .0, 1.)
+        smuts("under", (-.125, .22, .3127), (.25, 0, 0), (0, .24, 0), (0, 0, 1), .1, .9, .1, .9), smuts("kalk", (-.14, .008, .6257), (.28, 0, 0), (0, .15, 0), (0, 0, 1), .05, .95, .1, .9)
+        S = [(.30, .0, .10, .20), (.30, .03, .09, .185), (.31, .13, .10, .19), (.33, .22, .145, .215), (.335, .272, .1545, .2245)]      # samma snitt som foten
+        for namn, a0, a1, v0, v1 in (("jord", 0, 2, .42, .95), ("rinn", 1, 4, .1, 1.)):                                 # städrand nertill, ränder från ringen och ner
+            zz = [s[1] for s in S[a0:a1 + 1]]
+            for i in range(28):
+                for (y0, z0, r0, q0), (y1, z1, r1, q1) in zip(S[a0:a1], S[a0 + 1:a1 + 1]):
+                    w0, w1 = 2 * pi * i / 28, 2 * pi * (i + 1) / 28
+                    K = [((r + .0012) * cos(w), y_ + (q_ + .0012) * sin(w), z) for y_, z, r, q_, w in ((y0, z0, r0, q0, w0), (y0, z0, r0, q0, w1), (y1, z1, r1, q1, w1), (y1, z1, r1, q1, w0))]
+                    va, vb = [v0 + (v1 - v0) * (z - zz[0]) / (zz[-1] - zz[0]) for z in (z0, z1)]
+                    yta(namn, K, [(i / 28, va), ((i + 1) / 28, va), ((i + 1) / 28, vb), (i / 28, vb)], (cos(w0 + .112) / r0, sin(w0 + .112) / q0, 0))
     kol(-.16, .16, 0, .54, 0, .31, "tiles"), kol(-.17, .17, 0, .165, .27, .625, "tiles")
     ror([(.32, .0, .52), (.32, .06, .52)], .006, "stal", 8), ror([(.32, .055, .52), (.44, .055, .52)], .006, "stal", 8)
     with at(.325, .055, .52, ry=90):
@@ -791,6 +856,10 @@ def skotbord():
     for x0, x1, y0, y1 in ((-.45, .45, 0, .018), (-.45, -.432, .018, .72), (.432, .45, .018, .72)):
         lada(x0, x1, y0, y1, .905, 1.06, B_, .003)
     kudde(0, .37, .905, .84, .66, .085, "galonbla")
+    if form.LOD == 0:
+        for s, d_ in ((-1, "kladd1"), (1, "kladd2")):
+            x = -.4508 if s < 0 else .4508
+            smuts(d_, (x, .12, .42), (0, .50, 0), (0, 0, .46), (s, 0, 0)), smuts("jord", (x + s * .0003, .01, .002), (0, .70, 0), (0, 0, .13), (s, 0, 0), .2, .7), smuts("tejp", (x + s * .0005, .20, .50), (0, .28, 0), (0, 0, .28), (s, 0, 0), .1, .7, .1, .7)
     lada(-.432, .06, .012, .70, .44, .456, B_, .002)
     lada(.06, .078, .012, .70, .0, .885, B_, .002, adr=2)
     for i in range(4):                                                               # trappan
@@ -843,19 +912,20 @@ def madrasstapel():
 
 # ---------------------------------------------------------------- väggen
 def teckningsrad(v):
-    """Teckningar i klädnypor på ett snöre, 2,4 m."""
-    ror([(-1.2 + 2.4 * i / 12, .012, .02 - .05 * (1 - (i / 6 - 1) ** 2)) for i in range(13)], .0022, K_ + "creme", 5)
-    for s in (-1, 1):
-        klump(s * 1.2, .008, .02, .008, .008, .008, "stal", 0, 1)
-    A, B = (2, 7, 10, 4, 12, 6), (3, 8, 1, 11, 5, 9)                                  # två rader utan gemensamma teckningar: inga dubbletter i ett rum
-    M_ = (A, B, A[2:] + A[:2], B[::-1], B[3:] + B[:3], A[::-1])[v]
-    for i, t in enumerate(M_):
-        x = -1.0 + i * .40
-        z = .02 - .05 * (1 - (x / 1.2) ** 2)
-        with at(x, .014, z, ry=(2, -3, 1, 3, -2, 0, -1)[i]):
-            tavla(f"teckning{t}", 0, -.004, -.118, .29, .217, .0015)
-            for s in (-.10, .10):
-                lada(s - .005, s + .005, -.008, .010, -.030, .030, B_, .001)
+    """Teckningar i klädnypor på ett snöre, 2,4 m. Nollpunkten mitt i raden: med snöret i noll hamnade allt under marken när raden sattes ut i Game Master."""
+    with at(0, 0, .11):
+        ror([(-1.2 + 2.4 * i / 12, .012, .02 - .05 * (1 - (i / 6 - 1) ** 2)) for i in range(13)], .0022, K_ + "creme", 5)
+        for s in (-1, 1):
+            klump(s * 1.2, .008, .02, .008, .008, .008, "stal", 0, 1)
+        A, B = (2, 7, 10, 4, 12, 6), (3, 8, 1, 11, 5, 9)                                  # två rader utan gemensamma teckningar: inga dubbletter i ett rum
+        M_ = (A, B, A[2:] + A[:2], B[::-1], B[3:] + B[:3], A[::-1])[v]
+        for i, t in enumerate(M_):
+            x = -1.0 + i * .40
+            z = .02 - .05 * (1 - (x / 1.2) ** 2)
+            with at(x, .014, z, ry=(2, -3, 1, 3, -2, 0, -1)[i]):
+                tavla(f"teckning{t}", 0, -.004, -.118, .29, .217, .0015)
+                for s in (-.10, .10):
+                    lada(s - .005, s + .005, -.008, .010, -.030, .030, B_, .001)
 
 
 def vaggbilder(v):
@@ -893,6 +963,9 @@ def serveringsvagn():
         ror([(x, -.24, .86), (x, .24, .86)], .0125, "stal", 12)
     for z in (.20, .50, .80):
         platta(runda(.80, .48, .02, k=3), z, z + .012, "stal", .002)
+    if form.LOD == 0:
+        for z, u in ((.20, .0), (.50, .15), (.80, .3)):
+            smuts("under", (-.38, -.22, z + .0128), (.44, 0, 0), (0, .44, 0), (0, 0, 1), u, u + .7), smuts("kladd2", (-.04, -.22, z + .0126), (.42, 0, 0), (0, .44, 0), (0, 0, 1))
     for i, (x, f) in enumerate(((-.24, "orange"), (.03, "creme"))):
         lada(x - .125, x + .125, -.17, .17, .812, .90, "stal", .012), kudde(x, 0, .885, .235, .32, .04, "senap" if i == 0 else "frotte")
     for i in range(12):

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "31863E5567AE04D5"
+ components {
+  MeshObject "{D791463BA235CEE8}" {
+   Object "{11D838F07257D257}Assets/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{39EE6ECB973295E8}" {
+  }
+ }
+}

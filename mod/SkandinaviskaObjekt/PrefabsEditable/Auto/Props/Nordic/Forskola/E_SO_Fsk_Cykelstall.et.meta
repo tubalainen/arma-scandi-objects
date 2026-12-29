@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DF62016EB187F02C}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Cykelstall.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

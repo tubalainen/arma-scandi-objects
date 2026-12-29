@@ -1,0 +1,32 @@
+GenericEntity : "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et" {
+ ID "5DFC251750CD9960"
+ components {
+  SCR_EditableEntityComponent "{F81BD3E1ADAF313D}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnbokhylla (preschool, children's bookshelf)"
+    m_Image "{5D1DDF9D02B7937F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Bokhylla.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{840FB37D64F7D327}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{C45601EA7B552DE8}" {
+     m_iParentID -1
+     m_Mesh "{EE005E1CDC00DD0C}Assets/Props/Nordic/Forskola/SO_Fsk_Bokhylla.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,9 @@
 r"""Lägger den provade förskolan i mod\ och i Game Master-fliken (könamn nordic-forskola).
 
     python tools\forskola\in_i_mod.py bilder          beskär menybilderna ur spel3 till provaddonet
+    python tools\forskola\in_i_mod.py slot,bara,nat    bara server och två klienter, ur mod\
+    python tools\forskola\in_i_mod.py slot,racke     importerar det som ändrats, bilder på trappräckena, lägger in i mod\
+    python tools\forskola\in_i_mod.py slot,meny[,nat]  bara småsakernas menybilder tas om
     python tools\forskola\in_i_mod.py slot[,nat]      väntar på turen: bygger menybilderna, lägger in allt, provar ur mod\ (och server med två klienter)
 Bara förskolans filer rörs; raderna läggs till sist i registret."""
 import re, shutil, sys, time
@@ -14,7 +17,7 @@ from PIL import Image  # noqa: E402
 K, gen, MOD, SRC, TMP, skriv = F.K, F.gen, F.MOD, F.SRC, F.TMP, F.skriv
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
-SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta"}
+SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta", "SO_Forskola_01_Backe": "gm_backe", "SO_Forskola_01_Gard_Backe": "gm_gardbacke"}
 bref = lambda n: f'{{{K.gid("BILD" + n)}}}{BILD}/{n}.edds'
 NY = re.compile(r"/Nordic/Forskola/|SkandinaviskaObjekt/(E_SO_Forskol|SO_Forskol|SO_Fsk_)")
 
@@ -36,6 +39,13 @@ def bilder():
     ark.save(TMP / "menybilder.jpg", quality=88)
 
 
+def importera_bilder():
+    bilder()
+    shutil.rmtree(SRC / "Scripts", ignore_errors=True)                              # importen ska inte falla på provskriptet
+    F.lampskript()
+    return K.imp((), [SRC / BILD / f"{n}.tif" for n in SKOTT])
+
+
 def installera():
     n = 0
     for d in ("Assets", "Prefabs", "UI"):
@@ -48,6 +58,8 @@ def installera():
                     m.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, m)
                     n += 1
+    for r in F.SKRIPT:
+        skriv(MOD / r, (HERE / Path(r).name).read_text(encoding="utf-8"))
     print("filer lagda i mod", n)
     mf = K.ROOT / "tools/gm/matt.txt"                                       # delas med andra: läs om strax före
     t = mf.read_bytes().decode("utf-8")
@@ -65,18 +77,34 @@ def installera():
     return True
 
 
-def ur_mod():
+def ur_mod(steg="spel1"):
     """Provaddonet utan egna tillgångar: allt läses ur mod\\ med Game Master-listans egna filer."""
-    F.bygg("spel1")
+    F.bygg(steg)
     ny = TMP / "addons2/SO_MiljoProv"
     shutil.rmtree(ny, ignore_errors=True)
     for d in ("Scripts", "Worlds"):
         shutil.copytree(SRC / d, ny / d)
+    for r in F.SKRIPT:
+        (ny / r).unlink(missing_ok=True)                                           # finns i mod\ nu
     shutil.copyfile(SRC / "addon.gproj", ny / "addon.gproj")
     K.SRC = ny
 
 
-def slot(nat):
+def bilder_ur_mod(steg="racke"):
+    ur_mod(steg)
+    ok = K.spel(rensa=False)
+    t = (TMP / "wb_park.log").read_text(encoding="utf-8", errors="replace")
+    fel = re.findall(r"\[SO\] MI (FEL .*)", t) + re.findall(r"cannot be combined.*", t)
+    print(steg, len(fel), "fel", fel[:5], flush=True)
+    return ok and not fel
+
+
+def menyimport():
+    K.SRC = SRC                                                                     # ur_mod bytte till det tomma provaddonet
+    return importera_bilder()
+
+
+def slot(nat, meny="gm", imp=False):
     while not K.M.min_tur():
         time.sleep(3)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
@@ -85,7 +113,13 @@ def slot(nat):
             def prov():
                 ur_mod()
                 return K.spel(rensa=False)
-            for s, f in (("bilder", lambda: K.imp((), [SRC / BILD / f"{n}.tif" for n in SKOTT])), ("installera", installera), ("prov", prov), *((("nat", K.nat),) if nat else ())):
+            if meny in ("slit2", "slit3", "slit4"):
+                steg = (("import", F.importera), ("installera", installera), ("menybilder", lambda: bilder_ur_mod(meny)), ("menyimport", menyimport), ("lagg in", installera))
+            elif meny == "racke":
+                steg = (("import", F.importera), ("installera", installera), ("menybilder", lambda: bilder_ur_mod("meny")), ("menybilder 2", lambda: bilder_ur_mod("meny2")), ("menyimport", menyimport), ("lagg in", installera), ("bilder", bilder_ur_mod))         # aldrig samma filer i mod\\ och provaddonet: spelet slår ihop dem och får dubbla komponenter
+            else:
+                steg = None
+            for s, f in steg or (*((("import", F.importera),) if imp else ()), *((("menybilder", lambda: F.spel(meny)), ("bilder", importera_bilder), ("installera", installera)) if meny != "bara" else ()), *((("prov", prov),) if meny == "gm" else (("addon", lambda: ur_mod() or True),)), *((("nat", lambda: F.nat(False)),) if nat else ())):
                 ok = f()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
@@ -99,4 +133,4 @@ def slot(nat):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    raise SystemExit(slot("nat" in sys.argv[1]) if sys.argv[1].startswith("slot") else bilder())
+    raise SystemExit(slot("nat" in sys.argv[1], "slit2" if "slit2" in sys.argv[1] else "slit3" if "slit3" in sys.argv[1] else "slit4" if "slit4" in sys.argv[1] else "racke" if "racke" in sys.argv[1] else "bara" if "bara" in sys.argv[1] else "meny" if "meny" in sys.argv[1] else "gm", "import" in sys.argv[1]) if sys.argv[1].startswith("slot") else bilder())

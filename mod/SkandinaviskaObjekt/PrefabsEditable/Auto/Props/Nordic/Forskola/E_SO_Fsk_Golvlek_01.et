@@ -1,0 +1,34 @@
+GenericEntity : "{BF1717A973F4117C}Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_01.et" {
+ ID "FEA7D0BD9FF7763F"
+ components {
+  SCR_EditableEntityComponent "{9A0A70FA397EAEA6}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, leksaker på golvet 1 (preschool, toys on the floor 1)"
+    m_Image "{7AFBEF795A7F6F9B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Golvlek_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D823C86360E29FD6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9BC98D72CEB955DA}" {
+     m_iParentID -1
+     m_Mesh "{883697F4831CA2F7}Assets/Props/Nordic/Forskola/SO_Fsk_Golvlek_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5ABCE6671A643E99}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}
