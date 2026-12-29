@@ -10,7 +10,7 @@ try: import plan
 except ModuleNotFoundError: plan = None
 HUS = {"m": ("LighthouseMedium_01", "M"), "s": ("LighthouseSmall_01", "S"), "o": ("Lighthouse_04", "O"), "b": ("LightBeacon_01", "B")}
 # ytans namn -> vårt material; i spelet lagrets färg i ett eget barnmaterial. None = ritas inte (lösa skador och dekaler).
-BYT = {"m": {"LighthouseMedium_01_mat0": "fvit", "LighthouseMedium_01_mat1": "fsvartm"}, "s": {"Lighthouse_Small_01_mat0": "fvit", "Lighthouse_Small_01_mat2": "frodm"}, "o": {"Lighthouse_04": "fvit", "Lighthouse_04_Metal_EXT": "frodm"}, "b": {"lightbeacon_01": "fvit"}}
+BYT = {"m": {"LighthouseMedium_01_mat0": "fvit", "LighthouseMedium_01_mat1": "fsvartm"}, "s": {"Lighthouse_Small_01_mat0": "fvit", "Lighthouse_Small_01_mat2": "frodm"}, "o": {"Lighthouse_04": "fvit", "Lighthouse_04_Metal_EXT": "frodm"}, "b": {"lightbeacon_01": "fvit", "lightbeacon_interior": "finne"}}
 DORR = {"m": "fgronm", "s": "frodm", "o": "fgronm", "b": "frodm"}
 
 
@@ -66,4 +66,4 @@ for v in VY:
         fore = set(bpy.context.scene.objects); hus(k, inne="_i_" in v); sett = k
         for o in set(bpy.context.scene.objects) - fore: o["nat"] = 1
     if "svav" in arg: svav(k); continue
-    a, b, l, sol, e = KAM[v]; s.view_settings.exposure = e; ta(W / f"h_{v}.png", a, b, l, sol)
+    a, b, l, sol, e = KAM[v]; s.view_settings.exposure = e; ta(W / f"h_f_{v}.png", a, b, l, sol)
