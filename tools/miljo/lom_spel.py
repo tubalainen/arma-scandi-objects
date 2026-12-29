@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grafik  # noqa: E402
 ARG = sys.argv[sys.argv.index("--") + 1:]
 OUT, BLEND, STEG = Path(ARG[0]), *(ARG[3:5] + ["", ""])[:2]
 NAT, PRE = str(OUT / "lom_nat.blend"), "lom"
@@ -271,12 +273,8 @@ def baka(namn):
     bpy.ops.wm.open_mainfile(filepath=NAT)
     S = bpy.context.scene
     S.render.engine = "CYCLES"
-    p = bpy.context.preferences.addons["cycles"].preferences
-    p.compute_device_type = "OPTIX"
-    p.get_devices()
-    for d in p.devices:
-        d.use = d.type == "OPTIX"
-    S.cycles.device, S.cycles.samples, S.cycles.use_denoising = "GPU", 8, False
+    grafik.valj(S)
+    S.cycles.samples, S.cycles.use_denoising = 8, False
     o = bpy.data.objects[namn + "0"]
     for x in list(bpy.data.objects):                                        # bara det som skuggar varandra i verkligheten
         x.hide_render = x.name not in {"brons": ("brons0", "brons_tat", "berg_tat") if "brons_tat" in bpy.data.objects else ("brons0", "berg_tat"), "berg": ("brons0", "berg_tat", "berg0")}[namn]

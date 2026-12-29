@@ -12,11 +12,12 @@ GRUPP = {                                                                   # gr
     "Park": (2048, ["Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna"]),
     "Gard": (2048, [f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")]),
     "KyrkMur": (2048, ["Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad"]),
+    "Torg2": (2048, ["Torgstand", "Torgstand_Tomt", "Torgklocka", "Cykelstall", "Cykelstall_Tomt"]),
 }
-JARN = ("TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant")
-TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja")
+JARN = ("TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
+TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit")
 LJUS = lambda t: 1.9 if t in JARN else 1.3                                  # kartan får bara mörka ned (se mala): grundfärgen höjs så mycket i materialet
-UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt")                                          # växter och glas har egna material
+UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
 GOMT = .012                                                                 # hörnbit i kartan för allt som ligger under marken
 
 
@@ -136,7 +137,10 @@ def fall_ut(IN, matsf, grupp):
         bpy.data.objects.remove(k)
     # skymning: hur mycket himmel som syns, en modell i taget
     sc = bpy.context.scene
-    sc.render.engine, sc.cycles.samples, sc.cycles.device = "CYCLES", 24, "CPU"
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import grafik, time
+    grafik.valj(sc)
+    sc.cycles.samples, t0 = 24, time.time()
     sc.world = sc.world or bpy.data.worlds.new("w")
     sc.world.light_settings.distance = .45
     im = bpy.data.images.new("ao", S, S, float_buffer=True)
@@ -160,6 +164,7 @@ def fall_ut(IN, matsf, grupp):
         bpy.ops.object.bake(type="AO", use_clear=False, margin=3)
         o.data.uv_layers.active_index = 0
         o.hide_render = True
+    print(f"SLIT AO {grupp}: {time.time() - t0:.0f} s")
     AO = np.empty(S * S * 4, "f4")
     im.pixels.foreach_get(AO)
     np.savez(f"{IN}/slit_{grupp}.npz", P=P, N=N, V=V, M=M[..., 0], C=C[..., 0], O=O[..., 0], AO=AO.reshape(S, S, 4)[..., 0], names=np.array(names), obj=np.array([f"{n}:{l}" for n, l in meta]))
@@ -342,7 +347,7 @@ def mala(IN, grupp):
     mul(urna * .8 * np.clip(vra * 1.3 + 1 - sm(.0, .30, y + .15 * (mel - .5)), 0, 1), (.46, .50, .34))
     matt = arI("KannGron", "KannVit", "PavTak")
     rost = np.clip(vra * 1.1 + .55 * (1 - sm(.02, .22, y)) + .25 * rinn, 0, 1) * .6 + .55 * brus(.05, fro=10, okt=3)
-    lav = np.where(jarn, sm(np.where(matt, .74, .67), np.where(matt, .82, .79), rost) * ~arI("KannGron", "KannVit"), lav)
+    lav = np.where(jarn, sm(np.where(matt, .74, .67), np.where(matt, .82, .79), rost) * ~arI("KannGron", "KannVit", "KlockVit"), lav)
     mossa = np.where(arI("PavTak"), sm(np.where(al < 1, .54, .62), np.where(al < 1, .68, .8), mel * .6 + stort * .4) * np.clip(up * 1.3, 0, 1), mossa)
     # trä: gråare och mörkare nertill, grönt i skugga
     t = tra.astype("f4")

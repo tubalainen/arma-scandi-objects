@@ -1,17 +1,14 @@
 """Förhandsbilder i Cycles: ljus, kamera och ark. Används av lommannen.py och fontan.py."""
-import bpy, math
+import bpy, math, os, sys
 from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import grafik  # noqa: E402
 
 
 def scen(res=(700, 1000), samples=48, himmel=.9):
     s = bpy.context.scene
-    s.render.engine = "CYCLES"
-    p = bpy.context.preferences.addons["cycles"].preferences
-    p.compute_device_type = "OPTIX"
-    p.get_devices()
-    for d in p.devices:
-        d.use = d.type == "OPTIX"
-    s.cycles.device, s.cycles.samples, s.cycles.use_denoising = "GPU", samples, True
+    grafik.valj(s)
+    s.cycles.samples, s.cycles.use_denoising = samples, True
     s.render.resolution_x, s.render.resolution_y = res
     s.view_settings.view_transform = "AgX"
     w = bpy.data.worlds.new("w")

@@ -57,9 +57,9 @@ G = {"V": {"a": (10, 26, 18, 4), "b": (12, 28, 18, 0), "c": (14, 30, 20, 0), "d"
 R = {"pelvis": (.03, .0, 1), "rygg": (-.01, -.05, 1), "brost": (-.03, -.11, 1), "hals": (.0, -.34, 1), "nyckelV": (.95, -.14, .02), "nyckelH": (-.95, -.06, -.10)}
 f.pose(dict(R), G)
 R["huvud"] = f.R["brost"] @ Matrix.Rotation(math.radians(13), 3, "Z") @ Matrix.Rotation(math.radians(9), 3, "X")
-APPLE, HANDTAG = Vector((.115, -.385, 1.150)), Vector((-.352, -.055, .800))
+APPLE, HANDTAG = Vector((.085, -.375, 1.165)), Vector((-.352, -.055, .800))
 f.pose(dict(R), G)
-h, R["handV"] = f.grepp_vid("handV", (-.55, -.80, .22), (.80, -.52, .20), (.338, -.075, .782), APPLE)
+h, R["handV"] = f.grepp_vid("handV", (-.93, -.30, .10), (.26, -.95, -.10), (.330, -.075, .782), APPLE)   # handflatan uppåt, fingrarna in mot kroppen: äpplet syns framifrån
 R["overV"], R["underV"] = f.na("overV", "underV", h, (.55, .35, -.75))
 h, R["handH"] = f.grepp_vid("handH", (-.06, -.06, -1), (0, -1, 0), (.368, -.068, .772), HANDTAG)
 R["overH"], R["underH"] = f.na("overH", "underH", h, (-.55, .75, -.1))
@@ -72,7 +72,8 @@ f.pose(R, G)
 for g_ in "abcdt":                                                          # fingrarna sluter om äpplet och om kassens handtag
     n_ = [n for n in f.NAMN if n[0] == g_ and n[1].isdigit()]
     s_ = (f.led([n for n in n_ if n[2] == "V"][-1], True) - APPLE).normalized()
-    f.tryck(g_ + "V", APPLE + s_ * .0455, **({} if g_ == "t" else {"grans": ((-12, 85), (6, 95), (4, 62), (-8, 8))}))
+    s_ = Vector((s_.x, s_.y, 0)).normalized() * .985 + Vector((0, 0, -.17 if g_ != "t" else -.30))
+    f.tryck(g_ + "V", APPLE + s_.normalized() * .0455, **({} if g_ == "t" else {"grans": ((-12, 85), (6, 95), (4, 62), (-8, 8))}))
 for g_ in "abcd":
     kn = f.led(g_ + "0H")
     f.tryck(g_ + "H", Vector((HANDTAG.x + .020, kn.y, HANDTAG.z + .006)), grans=((30, 85), (30, 105), (10, 70), (-3, 3)))
@@ -151,6 +152,29 @@ for namn, k in PLAGG.items():
     TY[namn] = fg.tyg(f, k["valj"], namn, k["ut"], k["pinna"], k["krymp"], k["styv"], k["massa"], k.get("kropp"), k["bilder"], extra=k.get("extra"))
     np.savez(FIL, v=TY[namn][0], f=np.array([(*q, -1)[:4] for q in TY[namn][1]]))
     print("plagg", namn, len(TY[namn][0]), round(time.time() - t0), "s")
+def armveck(v, q):
+    """Småknottret vid armbågarna slätas och ersätts av några få större tygveck."""
+    for h in "VH":
+        a, e, b = f.led("over" + h), f.led("under" + h), f.led("under" + h, True)
+        L, vikt, S_, AZ = [1e9] * len(v), np.zeros(len(v)), np.zeros(len(v)), np.zeros(len(v))
+        inn = ((a - e).normalized() + (b - e).normalized()).normalized()    # armvecket: där trycks tyget ihop
+        for p0, p1, sg in ((e, a, -1), (e, b, 1)):
+            d = p1 - p0
+            for i, x in enumerate(v):
+                w = Vector(x) - p0
+                t = w.dot(d) / d.length_squared
+                r_ = (w - d * max(0, min(1, t))).length
+                if r_ < .085 and t > -.05 and t < 1.02 and r_ < L[i]:
+                    L[i], S_[i], AZ[i] = r_, sg * max(0, t) * d.length, (w - d * t).normalized().dot(inn)
+                    vikt[i] = float(steg(1.0 - t if sg > 0 else .80 - t, .0, .15))
+        v = fg.slata(v, q, vikt, 26, .6)
+        n = fg.normaler(v, q)
+        A = .0070 * np.exp(-(S_ / .085) ** 2) * (.45 + .55 * np.clip(AZ, -.3, 1)) * vikt
+        v = v + n * (A * np.sin(2 * math.pi * S_ / .052 + 1.3 * AZ) + .004 * vikt)[:, None]
+    return v
+
+
+TY["kappa"] = armveck(*TY["kappa"]), TY["kappa"][1]
 for namn, (v, q) in TY.items():
     o = objekt(namn, v, q, BRONS)
     mod(o, "SMOOTH", factor=.45, iterations=3)
@@ -466,8 +490,8 @@ for sx in (-1, 1):                                                          # tv
 slinga("handtag", hb, lambda t, k: .0115, 10, BRONS, .36)
 # varorna: purjolök, limpa, äpplen, ett paket
 var = []
-for k, (y, x, lut) in enumerate(((-.118, -.012, -.10), (-.092, .020, -.03), (-.135, .022, -.18))):
-    b0, d = Vector((KC.x + x, KC.y + y, ZT - .12)), Vector((x * .8, lut - .05, 1)).normalized()
+for k, (y, x, lut) in enumerate(((-.112, -.016, -.03), (-.078, .016, .02), (-.118, .020, -.05))):
+    b0, d = Vector((KC.x + x, KC.y + y, ZT - .12)), Vector((x * .25, lut, 1)).normalized()
     slinga(f"purjo{k}", [[b0 + d * l for l in np.linspace(0, .185, 8)]], lambda t, n: .0165 + .003 * t, 14, BRONS)
     for m in range(9):
         a = 2.4 * m

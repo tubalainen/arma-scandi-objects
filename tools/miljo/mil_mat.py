@@ -58,6 +58,34 @@ MAT.update({                                                                 # k
     "KannGronJarn": (SD + "Metal/ST_Metal_Hammer_01", (.030, .075, .045), 4, 1.5, .03),
     "KannVit": (SD + "Metal/ST_Metal_Hammer_01", (.36, .35, .30), 9, 1.5, 0),
 })
+MAT.update({                                                                 # torg2.py (etapp 2)
+    "TorgTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.37, .31, .24), 1, 1.1, 0),               # grånad gran: bord och bockar
+    "LadTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.56, .45, .31), 1, 1.1, 0),                # ljusa spjällådor
+    "TorgZink": (SD + "Metal/ST_Metal_Hammer_01", (.27, .28, .28), 4, 1.25, .45),             # varmförzinkat rör
+    "DukGron": (SD + "Wood/ST_WoodPlain_Clean_01", (.085, .205, .115), 2, 1.5, 0),            # solblekt väv
+    "DukVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.70, .665, .575), 2, 1.5, 0),
+    "KlockVit": (SD + "Metal/ST_Metal_Hammer_01", (.40, .39, .34), 9, 1.1, 0),                # emaljerad tavla
+    "CykelGron": (SD + "Metal/ST_Metal_Hammer_01", (.030, .085, .050), 9, .8, .05),
+    "CykelBla": (SD + "Metal/ST_Metal_Hammer_01", (.030, .060, .125), 9, .8, .05),
+    "CykelRod": (SD + "Metal/ST_Metal_Hammer_01", (.165, .026, .022), 9, .8, .05),
+    "CykelKrom": (SD + "Metal/ST_Metal_Hammer_01", (.30, .30, .29), 9, .75, .75),
+    "CykelGummi": (SD + "Metal/ST_Metal_Hammer_01", (.050, .048, .044), 9, 1.9, 0),
+    "SadelBrun": (SD + "Metal/ST_Metal_Hammer_01", (.090, .048, .026), 9, 1.3, 0),
+    "ApplRod": (SD + "Metal/ST_Metal_Hammer_01", (.27, .030, .022), 9, .9, 0),
+    "ApplGul": (SD + "Metal/ST_Metal_Hammer_01", (.34, .30, .055), 9, .95, 0),
+    "Tomat": (SD + "Metal/ST_Metal_Hammer_01", (.36, .042, .018), 9, .65, 0),
+    "Potatis": (SD + "Stone/Granite_01", (.44, .33, .18), 5, 1.2, 0),
+    "PotatisMork": (SD + "Stone/Granite_01", (.29, .205, .115), 5, 1.2, 0),
+    "Lok": (SD + "Metal/ST_Metal_Hammer_01", (.31, .155, .045), 9, .95, 0),
+    "LokMork": (SD + "Metal/ST_Metal_Hammer_01", (.20, .090, .030), 9, 1., 0),
+    "Morot": (SD + "Metal/ST_Metal_Hammer_01", (.42, .135, .020), 9, 1.2, 0),
+    "MorotLjus": (SD + "Metal/ST_Metal_Hammer_01", (.42, .175, .040), 9, 1.2, 0),
+    "KalLjus": (SD + "Metal/ST_Metal_Hammer_01", (.25, .33, .125), 9, 1.2, 0),
+    "KalMork": (SD + "Metal/ST_Metal_Hammer_01", (.060, .130, .035), 9, 1.2, 0),
+    "GriffelSvart": (SD + "Metal/ST_Metal_Hammer_01", (.022, .024, .024), 9, 1.7, 0),
+    "KritVit": (SD + "Metal/ST_Metal_Hammer_01", (.36, .36, .34), 9, 1.8, 0),
+    "Papper": (SD + "Wood/ST_WoodPlain_Clean_01", (.42, .30, .185), 2, 1.5, 0),
+})
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
