@@ -4,6 +4,7 @@ r"""De nya hustyperna: alla spelfiler utom .xob/.edds, som Workbench bygger. Skr
 Husen ärver spelets *_base (stomme, dörrar, fönster, rivning) och kläs om med egna barn. Det som är eget för varje hus ligger i <hus>\spel.py."""
 import importlib, json, os, re, secrets, shutil, sys
 from fnmatch import fnmatch
+from functools import lru_cache
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
@@ -43,6 +44,15 @@ def dov(c, tx):
     m = dampa.medel(tx + "_BCR.edds"); L = sum(a * b * w for a, b, w in zip(c, m, dampa.LUM)); f = (.15 + .10 * (1 - math.exp(-(L - .15) / .10))) / L if L > .15 else 1; return tuple(x * f for x in c)
 
 
+@lru_cache(None)
+def egen_ljus(tx, c):
+    """Våra egna helfärgsbilder: ljusa ytor dämpas till spelets nivå (gånger 0,62), mörka lämnas som de är. Förskolans är redan avvägda."""
+    f = TEX / f"SO_{tx}_BCR.tif"
+    if tx.startswith("Fsk_") or not f.exists(): return 1
+    a = [(v / 255 / 12.92 if v <= 10 else ((v / 255 + .055) / 1.055) ** 2.4) for v in Image.open(f).convert("RGB").resize((64, 64), Image.BOX).resize((1, 1), Image.BOX).getpixel((0, 0))]
+    return 1 - .38 * min(1, max(0, (sum(x * y * w for x, y, w in zip(a, c, dampa.LUM)) - .12) / .13))
+
+
 class Hus:
     """Allt för ett hus. c = <hus>/spel.py."""
 
@@ -71,7 +81,7 @@ class Hus:
 
     def texref(s, stam, k):
         """Vår textur ligger hos huset den hör till: SO_Bst_ i brandstationens mapp och så vidare."""
-        if stam.startswith("Fsk_"): return imod(f"Assets/Props/Nordic/Forskola/Data/SO_{stam}_{k}.edds")
+        if stam.startswith("Fsk_"): r = f"Assets/Props/Nordic/Forskola/Data/SO_{stam}_{k}.edds"; return imod(r) if (MOD / (r + ".meta")).exists() else None
         rel = f"{s.hemma(stam)}/Data/SO_{stam}_{k}.edds"; f = TEX / f"SO_{stam}_{k}.tif"
         if not f.exists(): return None
         gf = s.G if rel.startswith(s.A) else GEM; g = gf.setdefault(rel, GUIDS.get(rel) or GEM.get(rel) or secrets.token_hex(8).upper()); s.tex.add((rel, f, g)); return f"{{{g}}}{rel}"
@@ -88,7 +98,7 @@ class Hus:
             elif tx.startswith("Assets/"):
                 c = c if k in INOMHUS or c is None else dov(c, tx); t = f'MatPBRMulti {{\n Color_1 {fr(c or (1, 1, 1))}\n BCR_1 "{ref(tx + "_BCR.edds")}"\n NMO_1 "{ref(tx + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{s.gid("uvt:" + k)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n}}\n'
             elif (a := s.texref(tx, "A")): t = f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n AlphaMul {STYRKA.get(k, 1):g}\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{s.texref(tx, "BCR")}"\n OpacityMap "{a}"\n GBufferRoughness 1\n}}\n'      # slitage
-            else: n = s.texref(tx, "NMO"); t = f'MatPBRBasic {{\n Color {fr(c or (1, 1, 1), .62)}\n BCRMap "{s.texref(tx, "BCR")}"\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n' + (f' NMOMap "{n}"\n' if n else "") + "}\n"                                          # inget kritvitt; spelets vitaste ytor ligger på 0,24-0,33
+            else: n = s.texref(tx, "NMO"); t = f'MatPBRBasic {{\n Color {fr(c or (1, 1, 1), egen_ljus(tx, tuple(c or (1, 1, 1))))}\n BCRMap "{s.texref(tx, "BCR")}"\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n' + (f' NMOMap "{n}"\n' if n else "") + "}\n"                                          # inget kritvitt; spelets vitaste ytor ligger på 0,24-0,33
             g = GUIDS[rel]; f = s.IN / rel; sp = s.G.get(rel); s.G[rel] = g; s.ut(rel, t, "EMATResourceClass")
             if sp is None: s.G.pop(rel); s.lan[rel] = g
 
@@ -106,8 +116,9 @@ class Hus:
 
     def lager(s, i, k, m=1, tab=None):
         """Lager i i ett av spelets MatPBRMulti får en av våra ytor (Nat_ntegel). tab = (guid, upprepning) när lagrets skala ska ändras."""
-        tx, c, _, ro, me, _ = YTOR[k]; c = c if k in INOMHUS else dov(c, tx); d = {} if i == 1 else {f"Enabled_{i}": 1}
-        d.update({f"Color_{i}": " ".join(f"{x * m:.4g}" for x in c) + " 1", f"BCR_{i}": f'"{ref(tx + "_BCR.edds")}"', f"NMO_{i}": f'"{ref(tx + "_NMO.edds")}"', f"Roughness_{i}": ro, f"Metalness_{i}": me})
+        tx, c, _, ro, me, _ = YTOR[k]; c = c or (1, 1, 1); d = {} if i == 1 else {f"Enabled_{i}": 1}; vart = not tx.startswith("Assets/"); c = tuple(x * egen_ljus(tx, tuple(c)) for x in c) if vart else c if k in INOMHUS else dov(c, tx); bild = (lambda b: s.texref(tx, b)) if vart else (lambda b: ref(f"{tx}_{b}.edds"))
+        d.update({f"Color_{i}": " ".join(f"{x * m:.4g}" for x in c) + " 1", f"BCR_{i}": f'"{bild("BCR")}"', f"NMO_{i}": f'"{bild("NMO")}"', f"Roughness_{i}": ro, f"Metalness_{i}": me})
+        if bild("NMO") is None: d.pop(f"NMO_{i}")
         if tab: d[f"UVTransform_{i}"] = f'MatUVTransform "{{{tab[0]}}}" {{\n  TilingU {tab[1]}\n  TilingV {tab[1]}\n }}'
         return d
 
@@ -117,9 +128,9 @@ class Hus:
 
     def smuts(s, mud, dirt, c=(.16, .15, .13)): f = lambda m: " ".join(f"{x * m:.4g}" for x in c) + " 1"; return {"MudOpacity": mud, "MudColor": f(1), "DirtOpacity": dirt, "DirtColor": f(.8)}
 
-    def dorrfarg(s, namn, fil, k):
+    def dorrfarg(s, namn, fil, k, malat=(1, 2, 3)):
         """Spelets dörrmaterial med vår färg i de målade lagren; beslagen i lager 4 är kvar."""
-        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i == 1 or f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15})
+        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i in malat and i == 1 or i in malat and f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15})
 
     # ------------------------------------------------------------ modeller och delar
     def modeller(s):
@@ -191,6 +202,12 @@ class Hus:
         return "".join(tab + r + "\n" for r in t.splitlines())
 
     # ------------------------------------------------------------ barn
+    def spelfiler(s, fil): return sorted(p for p in R if p.endswith("/" + fil) and not p.startswith("PrefabsEditable"))
+
+    def spelfiler_i(s, fil): return sorted((p for p in R if p.lower().endswith("/" + fil.lower()) and p.startswith("Prefabs/")), key=lambda p: p.count("/"))[0]
+
+    def hela(s, n): return ref(s.spelfiler(n + ".et")[0])
+
     def barn(s, r, key, pos=(0, 0, 0), yaw=0, tab="  ", extra="", kids="", id=None):
         m = re.search(r"/Delar/SO_(\w+)\.et$", r); v = m and ALLT.get(m[1]); los = bool(v["col"]) and len(v["tris"]) == 4 if v else False if m or f"{s.P}/" in r else hier.loose(r)
         k = (f'{tab}  Hierarchy "{{{s.gid("hier:" + key)}}}" {{\n{tab}  }}\n' if los else "") + extra
@@ -271,7 +288,7 @@ class Hus:
         """Namnet i planen -> prefab: egen del, brandstationens (Bst_), förskolans eller spelets (spel:)."""
         if k.startswith("spel:"): n = k[5:]; return next(ref(q) for q in sorted(R) if q.endswith(f"/{n}.et") and not q.startswith("PrefabsEditable"))
         if k.endswith(".blend") or k.startswith("Fsk_"): return imod(f"Prefabs/Props/Nordic/Forskola/SO_Fsk_{Path(k).stem.split('Fsk_')[1]}.et")
-        if k.startswith("Bst_") and s.pre != "Bst": r = next(r for r in ANDRAS if r.endswith(f"/Delar/SO_{k}.et")); return f"{{{ANDRAS[r]}}}{r}"
+        if (h := k.split("_")[0]) in MAPP and h != s.pre: r = next(r for r in ANDRAS if r.endswith(f"/Delar/SO_{k}.et")); return f"{{{ANDRAS[r]}}}{r}"
         return s.egen(s.prel(k))
 
     def inredning(s, namn, spelets, extra="", inne=None, pynt=None):
@@ -316,7 +333,7 @@ class Hus:
     def ruin(s, namn, far, mat, kids=""):
         return s.ut(f"{s.P}/Delar/{namn}_Ruin.et", f'StaticModelEntity : "{ref(far)}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n{s.assigns(mat, "ruin:" + namn)}  }}\n }}\n' + (f" {{\n{kids} }}\n" if kids else "") + "}\n")
 
-    def hus(s, namn, far, mat, komp, ruin, inne, kids, lador=(), matt=None, helt=False):
+    def hus(s, namn, far, mat, komp, ruin, inne, kids, lador=(), matt=None, helt=False, extra=""):
         """far = spelets *_base, komp = GUID för SCR_DestructibleBuildingComponent, lador = extra rum som ska tömmas vid rivning ((mitt), (storlek))."""
         L = "".join(f'    SCR_InteriorBoundingBox "{{{s.gid(f"box:{namn}:{i}")}}}" {{\n     m_vCenter PointInfo "{{{s.gid(f"boxp:{namn}:{i}")}}}" {{\n      Offset {f3(a)}\n     }}\n     m_vScale {f3(b)}\n    }}\n' for i, (a, b) in enumerate(lador))
         s.MATT[namn] = matt
@@ -326,7 +343,7 @@ class Hus:
         return s.ut(f"{s.P}/{namn}.et", f'''SCR_DestructibleBuildingEntity : "{ref(far)}" {{
  ID "F0DBA538AC2A0552"
  components {{
-  MeshObject "{{506EDA9D46FC6C06}}" {{
+{extra}  MeshObject "{{506EDA9D46FC6C06}}" {{
 {s.assigns(mat, "hus:" + namn)}  }}
   SCR_DestructibleBuildingComponent "{{{komp}}}" {{
 ''' + (f"""   m_aEffects {{
