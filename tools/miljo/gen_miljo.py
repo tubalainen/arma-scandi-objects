@@ -20,13 +20,13 @@ GF = HERE / "guids.json"
 G = json.loads(GF.read_text()) if GF.exists() else {}
 gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
 egen = lambda r: f"{{{gid(r)}}}{r}"
-TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A", "Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO"] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
-TEXMAT = {"Grav": "Grav", "LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt", **{n: n for n in BAKAT}}
+TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A", "Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", *(f"Nack{n}_{k}" for n in ("Brons", "Berg") for k in ("BCR", "NMO"))] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
+TEXMAT = {"Grav": "Grav", **{n: n for n in ("NackBrons", "NackBerg")}, "LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt", **{n: n for n in BAKAT}}
 mrel = lambda n: f"{A}/Data/SO_Miljo_{n}.emat"
 trel = lambda t: f"{A}/Data/SO_Miljo_{t}.edds"
 ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, LYKTGLAS, *(n + k for n in VAXT for k in STYV)]
 PP = "Prefabs/Props/Nordic/Miljo"                                              # soffa och pollare: följer markens lutning i Game Master
-PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt")
+PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt", "Hack_Rak", "Hack_Horn")
 mapp = lambda n: PP if n.startswith(PROPS) else P
 STORLEK, VARIANT = 1., {"b": 1.8, "c": 2.8}                                    # dropparnas storlek, och de som provas bredvid
 SLOT = {n: f"SO_Miljo_{n}_{gid(mrel(n))}" for n in ALLA}
@@ -75,20 +75,66 @@ def texturer():
 INFO = {}
 
 
+def stad(bas, pr, barn, metall, tra, LATT):
+    """Etapp 2, omgång 1: stadsparken och kyrkogården."""
+    ET = "EntityPrefabResourceClass"
+    TRA = dict(bitar=tra, bitljud="WOOD_PLANK_SMALL", moln="Wood_Medium", brott="BREAK_WOOD_SOLID", zon=LATT)
+    JARN = dict(bitar=metall, bitljud="METAL_LIGHT", moln="Metal_Medium", brott="BREAK_METAL")
+    pp = lambda n: f"{PP}/SO_{n}.et"
+    med_barn = lambda t: re.sub(r"(   m_eMaterialSoundType BREAK_\w+\n)", r"   m_bDestroyChildrenWhenDestroyed 1\n\1", t, count=1)
+    ut(pr("Musikpaviljong"), bas("Musikpaviljong", 9000, **{**TRA, "moln": "Wood_Large"}), ET)
+    ut(pr("Trabro"), bas("Trabro", 5000, **{**TRA, "moln": "Wood_Large"}), ET)
+    ut(pr("Nacken"), bas("Nacken", 5000), ET)
+    ut(pr("Damm_Tom"), med_barn(bas("Damm", 9000)), ET)
+    inre = barn("Damm_Nackros", "Damm_Vatten", "vatten") + barn("Damm_Nackros", "Damm_Vaxter", "vaxt")
+    arv = lambda rel, inre: f'StaticModelEntity : "{egen(rel)}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{inre} }}\n}}\n'
+    ut(pr("Damm_Nackros"), arv(pr("Damm_Tom"), inre), ET)
+    ut(pr("Damm_Nacken"), arv(pr("Damm_Nackros"), f'  StaticModelEntity : "{egen(pr("Nacken"))}" {{\n   ID "{gid("id:dammnacken")}"\n   coords 0 .33 -.35\n  }}\n'), ET)
+    for n, f in (("Rak", pp), ("Horn", pp), ("Port", pr)):
+        ut(f("Hack_" + n), bas("Hack_" + n, 900, stor="MediumDestructible", **TRA), ET)
+    for i in range(1, 7):
+        ut(pr(f"Gravsten_0{i}"), bas(f"Gravsten_0{i}", 2500, stor="MediumDestructible"), ET)
+    for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn"):
+        ut(pr(n), bas(n, 8000), ET)
+    ut(pr("Minneslund"), bas("Minneslund", 6000), ET)
+    for n in ("Jarnkors", "Gravstaket"):
+        ut(pr(n), bas(n, 3000, stor="MediumDestructible", **JARN), ET)
+    ut(pr("Vattenpost"), bas("Vattenpost", 3500, stor="MediumDestructible"), ET)
+    ut(pr("Kannstall"), bas("Kannstall", 900, stor="MediumDestructible", **TRA), ET)
+    # grinden: två blad med samma uppbyggnad som dassets dörr, åt var sitt håll så att båda öppnas inåt
+    d0 = (MOD / "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et").read_text(encoding="utf-8-sig").replace("\r", "")
+    grind = ref("Sounds/Structures/_ShaderData/Doors/Structures_Gate_Metal_Handle.acp")
+    for blad, v in (("V", 90), ("H", -90)):
+        d = d0
+        for a, c, k in ((egen_dass(d), egen(f"{A}/SO_Kyrkogrind_Blad.xob"), 1), (re.search(r'SoundFilename "([^"]+)"', d)[1], grind, 1), ("Offset 0.85 1.03 0", "Offset 1.15 1.05 0", 4), ("Offset 0 1.03 0", "Offset 0 0.8 0", 1), ("Offset 0.83 1.03 0", "Offset 1.12 1.05 0", 1), ("AngleRange 90", f"AngleRange {v}", 1)):
+            assert d.count(a) == k, (a, d.count(a))
+            d = d.replace(a, c)
+        ut(pr("Kyrkogrind_Blad_" + blad), d, ET)
+    t = med_barn(bas("Kyrkogrind", 6000))
+    inre = "".join(f'  GenericEntity : "{egen(pr("Kyrkogrind_Blad_" + b))}" {{\n   ID "{gid("id:kyrkogrind" + b)}"\n   coords {x:g} 0 0\n{r}  }}\n' for b, x, r in (("V", -1.3, ""), ("H", 1.3, "   angles 0 180 0\n")))
+    ut(pr("Kyrkogrind"), t.rstrip()[:-1] + f" {{\n{inre} }}\n}}\n", ET)
+
+
+STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackros", "Damm"), ("Damm_Nacken", "Damm"), *((f"Hack_{n}",) * 2 for n in ("Rak", "Horn", "Port")), *((f"Gravsten_0{i}",) * 2 for i in range(1, 7)),
+        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall")))
+
+
 YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
-        **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")}}
+        **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")},
+        "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",),
+        **{f"Hack_{n}": ("wood",) for n in ("Rak", "Horn", "Port")}, **{n: ("concrete",) for n in (*(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind")}}
 
 
 def modeller():
-    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json"):
+    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json"):
         INFO.update(json.loads((F / f).read_text()))
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"
         shutil.copyfile(F / f"SO_{n}.fbx", IN / A / f"SO_{n}.fbx")
         inv = {s: k for k, s in SLOT.items()}
-        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_")) else "")))}"\n    }}\n' for s in v["mats"])
+        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Gravsten", "Gravstaket", "Minneslund", "Damm_")) else "")))}"\n    }}\n' for s in v["mats"])
         ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
-        geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n != "Gardesgard_Grindblad" else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
+        geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n not in ("Gardesgard_Grindblad", "Kyrkogrind_Blad") else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
         (IN / (rel + ".meta")).write_text(t, encoding="utf-8", newline="\n")
 
@@ -225,6 +271,7 @@ def prefabar():
         ut(pr(n + "_Sno"), f'StaticModelEntity : "{egen(pr(n))}" {{\n ID "56ACD1C4DB91DB10"\n components {{\n  MeshObject "{{56ACD1C4DC78C87B}}" {{\n   Materials {{\n{rad}   }}\n  }}\n }}\n}}\n', "EntityPrefabResourceClass")
     torget(bas, pr, barn, skrap, metall, tra, LATT)
     park(bas, pr, barn, metall, tra, LATT)
+    stad(bas, pr, barn, metall, tra, LATT)
 
 
 def torget(bas, pr, barn, skrap, metall, tra, LATT):
@@ -375,7 +422,7 @@ if s == "in":
     shutil.rmtree(IN, ignore_errors=True)
     material(), texturer(), modeller(), partiklar(), ljud(), prefabar()
     rader = [f'M|{egen(f"{mapp(n)}/SO_{n}.et")}|StaticModelEntity|1|{" ".join(f"{x:.4f}" for x in INFO[m]["bounds"][:3])}|{" ".join(f"{x:.4f}" for x in INFO[m]["bounds"][3:])}'
-             for n, m in (("Fontan_01", "Fontan"), ("Fontan_01_Lov", "Fontan"), ("Lommannen", "Lommannen"), ("Lommannen_Sno", "Lommannen"), ("Lommannen_Lag", "Lommannen_Lag"), ("Lommannen_Lag_Sno", "Lommannen_Lag"), *TORGET, *PARK)]
+             for n, m in (("Fontan_01", "Fontan"), ("Fontan_01_Lov", "Fontan"), ("Lommannen", "Lommannen"), ("Lommannen_Sno", "Lommannen"), ("Lommannen_Lag", "Lommannen_Lag"), ("Lommannen_Lag_Sno", "Lommannen_Lag"), *TORGET, *PARK, *STAD)]
     (T / "matt_rader.txt").write_text("\n".join(rader) + "\n", encoding="utf-8")
     (HERE / "info.json").write_text(json.dumps(INFO, indent=1, sort_keys=True), encoding="utf-8")
     fel = kontroll()

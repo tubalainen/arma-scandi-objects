@@ -417,6 +417,30 @@ class SO_MiljoProv
 		Say("RIV " + namn);
 	}
 
+	static void Flytta(int i, float dx, float dz, float vrid)
+	{
+		IEntity e = s_aEnt[i];
+		SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+		if (!ed)
+		{
+			Say("FEL gar inte att flytta");
+			return;
+		}
+		Lista("WB", "fore_flytt", e, PLATS[i]);
+		vector t[4];
+		e.GetWorldTransform(t);
+		vector a = Math3D.MatrixToAngles(t);
+		a[0] = a[0] + vrid;
+		vector p = t[3] + Vector(dx, 0, dz);
+		p[1] = Y(p[0], p[2]);
+		Math3D.AnglesToMatrix(a, t);
+		t[3] = p;
+		bool ok = ed.SetTransform(t, true);
+		s_aPos[i] = p;
+		Say("FLYTT " + PLATS[i] + " " + ok.ToString() + " till " + V(e.GetOrigin()) + " vridning " + e.GetYawPitchRoll()[0].ToString(-1, 1));
+		Lista("WB", "efter_flytt", e, PLATS[i]);
+	}
+
 	static void Kvar(string sida, string nar, int i)
 	{
 		s_aFunna.Clear();
@@ -511,6 +535,22 @@ class SO_MiljoProv
 		}
 		else if (v[1] == "kvar" && i >= 0)
 			Kvar("WB", v[3], i);
+		else if (v[1] == "granne" && i >= 0 && s_aEnt[i])		// plats, objekt, x, z, vridning: en del till intill
+		{
+			array<string> pl = {};
+			PLATS[i].Split(" ", pl, true);
+			Granne(s_aEnt[i], v[3], Vector(v[4].ToFloat(), 0, v[5].ToFloat()), pl[3].ToFloat() + v[6].ToFloat(), vector.Zero, vector.Zero);
+		}
+		else if (v[1] == "flytta" && i >= 0 && s_aEnt[i])		// plats, dx, dz, vridning: som när en Game Master flyttar och vrider
+			Flytta(i, v[3].ToFloat(), v[4].ToFloat(), v[5].ToFloat());
+		else if (v[1] == "gang" && i >= 0 && s_aEnt[i])		// plats, namn, sex tal: hur långt en gubbes kapsel kommer
+		{
+			string tr;
+			vector ga = Vec(v, 4);
+			vector gb = Vec(v, 7);
+			float gf = Spar(s_aEnt[i].CoordToParent(ga), s_aEnt[i].CoordToParent(gb), 0.28, tr);
+			Say("GANG " + v[2] + " " + v[3] + " " + (gf * 100).ToString(-1, 0) + " procent, stopp " + V(ga + (gb - ga) * gf) + " " + tr);
+		}
 	}
 
 	// ---------------------------------------------------------------- server och klient

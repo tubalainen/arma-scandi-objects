@@ -1,0 +1,150 @@
+r"""Etapp 2, omgång 1 (stadsparken och kyrkogården) och midsommarstången på håll: hela köplatsen (könamn nordic-miljo).
+
+    python tools\miljo\stad_prov.py torr                       bygger provaddonet och planen, ingen Workbench
+    python tools\miljo\stad_prov.py slot import,prov,in,mod    väntar på turen och kör stegen under ett lås"""
+import math, re, shutil, sys, time
+STEG, sys.argv = sys.argv[1:], [sys.argv[0], "stad"]
+sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
+import in_i_mod as I  # noqa: E402
+K = I.K
+MODELL = ("Musikpaviljong", "Trabro", "Nacken", "Damm", "Damm_Vatten", "Damm_Vaxter", "Hack_Rak", "Hack_Horn", "Hack_Port", *(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad",
+          "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Midsommarstang")
+TEX = ("Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", "NackBrons_BCR", "NackBrons_NMO", "NackBerg_BCR", "NackBerg_NMO")
+VY = {"pav": ("4.5 3.2 11.5", "0 2.7 0"), "bro": ("3.6 2.2 5.4", "0 .4 0"), "nack": ("1.3 1.5 3.4", "0 .75 0"), "damm": ("2.6 2.6 5.6", "0 .4 0"), "dammnack": ("1.8 2.0 4.6", "0 .85 0"), "hack": ("1.4 1.8 3.8", "0 .75 0"), "hackhorn": ("2.8 2.2 3.6", "-.2 .7 .2"),
+      "hackport": ("1.6 1.8 5.6", "0 1.4 0"), "grav": (".8 1.4 2.5", "0 .5 .2"), "mur": ("1.4 1.8 4.4", "0 .5 0"), "murhorn": ("2.8 2.2 4.4", "-.4 .5 .4"), "kgrind": ("1.4 1.8 5.4", "0 .9 0"), "minne": ("1.7 2.2 4.6", "0 .3 0"),
+      "jarn": (".8 1.5 2.9", "0 .8 0"), "gravstak": ("1.8 2.2 3.6", "0 .6 0"), "vpost": ("1.2 1.5 2.7", "0 .55 .2"), "kannor": ("1.0 1.6 3.4", "0 .85 0")}
+vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav") if o.startswith(k))] if o in K.STAD else I_gm(o)
+I_gm = K.gmvy
+K.gmvy = vy
+LUTA = {"v": "pav", "b": "bro", "w": "dammros", "h": "hack", "g": "grav1", "k": "mur", "i": "kgrind", "t": "gravstak", "n": "minne", "p": "vpost"}
+RADER = {"h": ("hack 2 0 0", "hack -2 0 0"), "k": ("mur 3 0 0", "mur -3 0 0"), "i": ("mur 3.25 0 0", "mur -3.25 0 0")}
+
+
+def plats(kort=False):
+    P = [f"{k}{g} {o} {max(g, .5)} 205" for k, o in LUTA.items() for g in ((0,) if kort else (0, 8, 15))]
+    P += [f"m{i} {o} 0.5 205" for i, o in enumerate(o for o in K.STAD if o not in LUTA.values())] + ["s0 stang 0.5 205"]
+    P += [] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205"]
+    return P
+
+
+def plan(P, kort):
+    L = ["12000 ut", "1500 tid 14.5"]
+    var = {p.split()[1]: p.split()[0] for p in reversed(P)}
+    bild_ = "mod_" if kort else "gm_"
+    flytt = [p.split() for p in P if re.match(r"f\d ", p)]
+    for p in P:
+        n, o, g, _ = p.split()
+        if float(g) < 1 and n[0] not in "sf":
+            L += ["2800 kam %s %s %s" % (n, *vy(o)), f"700 bild {bild_}{o}"]
+    if kort:
+        return L + [f"2800 kam s0 {K.GM['stang'][0]} {K.GM['stang'][1]}", "700 bild mod_stang"] + [f"300 lista {n} ute" for n in (var["dammnack"], var["kgrind"])] + ["300 kollision"]
+    m = var
+    for namn, o, a, b in (("pav_inne", "pav", "0 2.4 2.6", "0 1.9 -2"), ("pav_tak", "pav", "3.4 4.4 5.2", "0 4.4 0"), ("bro_ga", "bro", "4.6 1.7 .3", "0 .7 0"), ("nack_ansikte", "dammnack", "-.5 1.75 1.15", "0 1.40 -.2"), ("nack_fiol", "dammnack", ".9 1.3 1.3", "0 1.1 -.2"),
+                          ("nack_bak", "dammnack", "-1.4 1.9 -3.4", "0 .9 -.3"), ("nack_sten", "dammnack", ".8 .9 1.5", "0 .4 -.1"), ("damm_ros", "dammros", ".9 1.1 1.9", ".3 .33 .4"), ("damm_kant", "dammros", "2.4 1.1 3.4", "1.3 .3 1.5"),
+                          ("hack_nara", "hack", ".5 1.3 1.5", "0 .8 0"), ("port_ga", "hackport", "0 1.7 3", "0 1.6 -3"), ("grav1_text", "grav1", ".1 1.1 1.3", "0 .8 0"), ("grav2_text", "grav2", ".1 .9 1.3", "0 .5 0"), ("grav3_text", "grav3", ".1 .9 1.3", "0 .45 0"),
+                          ("grav4_text", "grav4", ".1 .95 1.2", "0 .7 0"), ("grav5_text", "grav5", ".1 .85 1.3", "0 .45 0"), ("grav6_text", "grav6", ".1 1.0 .9", "0 .1 0"), ("mur_nara", "mur", ".6 1.4 1.7", "0 .7 0"), ("grind_nara", "kgrind", ".5 1.4 2.0", "0 .9 0"),
+                          ("minne_nara", "minne", ".5 1.3 2.0", "0 .4 0"), ("staket_nara", "gravstak", ".9 1.3 2.0", "0 .6 0"), ("post_nara", "vpost", ".4 1.3 1.5", "0 .7 .1"), ("kannor_nara", "kannor", ".4 1.3 1.6", "0 .9 0")):
+        L += [f"2500 kam {m[o]} {a} {b}", f"600 bild st_{namn}"]
+    for n, rad in RADER.items():                                                # delar intill varandra, plant och i slänt
+        for g in (0, 8, 15):
+            L += [f"300 granne {n}{g} {r}" for r in rad]
+    L += [f"300 granne {m['hackhorn']} hack -2 0 0", f"300 granne {m['hackhorn']} hack 0 2 90", f"300 granne {m['murhorn']} mur -3 0 0", f"300 granne {m['murhorn']} mur 0 3 90"]
+    for n in "hki":
+        L += [f"2800 ned {n}0 9 20 2.2 .6", f"600 bild st_rad_{n}0"]
+    L += [f"2500 kam {m['hackhorn']} 5 3 6 -.5 .5 .5", "600 bild st_rad_hackhorn", f"2500 kam {m['murhorn']} 6 3.4 7 -.5 .5 .5", "600 bild st_rad_murhorn"]
+    for k, o in LUTA.items():
+        a, h, y = {"v": (12, 2.4, 2.2), "b": (7, 1.6, .4), "w": (7, 1.8, .3), "k": (8, 1.8, .6), "i": (8, 1.8, .8), "h": (7, 1.8, .7), "n": (5.5, 1.7, .4)}.get(k, (3.6, 1.4, .6))
+        for g in (8, 15):
+            L += [f"2800 ned {k}{g} {a} 25 {h} {y}", f"600 bild st_lut_{k}{g}", f"1500 ned {k}{g} {a} 115 {h} {y}", f"600 bild st_sida_{k}{g}"]
+    for o, h in (("dammnack", 1.0), ("hack", .8), ("grav1", .7), ("pav", 2.5), ("mur", .6)):
+        L += [x for d in (15, 30, 60) for x in (f"2500 kam {m[o]} {d * .3:g} 1.9 {d * .954:g} 0 {h:g} 0", f"600 bild st_av_{o}_{d}")]
+    for d, n in ((15, 3), (30, 5), (60, 9)):                                    # ärende 30: stången från flera håll, på något är sikten fri
+        L += [x for i in range(n) for x in (f"2200 kam s0 {d * math.sin(2 * math.pi * i / n + .3):.1f} {2 if d < 40 else 4} {d * math.cos(2 * math.pi * i / n + .3):.1f} 0 4.5 0", f"500 bild st_stang_{d}_{i}")]
+    L += [f"2800 kam s0 {K.GM['stang'][0]} {K.GM['stang'][1]}", "600 bild gm_stang", "2500 kam s0 2.2 6.4 3.0 1.0 6.6 0", "600 bild st_stang_krans"]
+    for f in (2, 12):
+        L += [f"2500 vind {f}"] + [x for o, a, b in (("hack", ".5 1.3 1.5", "0 .8 0"), ("dammros", "-2.2 1.3 1.6", "-1.0 .8 -.6")) for x in (f"2500 kam {m[o]} {a} {b}", f"700 bild st_vind_{o}_{f}_0", f"700 bild st_vind_{o}_{f}_1")]
+    # går det att gå: genom porten, grinden, över bron och upp i paviljongen
+    L += [f"300 grind {m['kgrind']}", f"300 gang {m['kgrind']} stangd 0 1 2 0 1 -2", f"300 oppna {m['kgrind']}", f"3000 grind {m['kgrind']}", f"300 gang {m['kgrind']} oppen 0 1 2 0 1 -2", f"2500 kam {m['kgrind']} 1.4 1.8 5.4 0 .9 0", "600 bild st_grind_oppen",
+          f"300 gang {m['hackport']} port 0 1 2.5 0 1 -2.5", f"300 gang {m['pav']} trappa 0 1.9 5.5 0 1.9 0", f"300 gang {m['bro']} over -4 1.9 0 4 1.9 0"]
+    # flytt och vridning i Game Master: bild och ljud före, flytta 6 m och vrid 70 grader, bild på nya och gamla platsen
+    L += [x for f in flytt for x in ("2500 kam %s %s %s" % (f[0], *vy(f[1])), f"600 bild st_fl_{f[1]}_fore")]
+    L += [f"200 flytta {f[0]} 6 3 70" for f in flytt] + ["300 bild st_flyttat"]
+    for f in flytt:
+        a, b = ([float(x) for x in q.split()] for q in vy(f[1]))
+        L += ["3000 kam %s %s %s" % (f[0], *vy(f[1])), f"600 bild st_fl_{f[1]}_efter", f"2500 mark {f[0]} -9 2.2 1 -6 .1 -3", f"600 bild st_fl_{f[1]}_gamla"]
+    L += ["6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild st_ljud_nya", "6000 mark f1 -6 1.3 -3 -9 .3 -5", "300 bild st_ljud_gamla", "200 flytta f1 40 0 0", "8000 mark f1 -40 1.3 0 -43 .3 0", "300 bild st_ljud_langt_gamla", "8000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild st_ljud_langt_nya"]
+    L += ["5000 tid 22.5", "3000 kam f2 %s %s" % vy("lykt1"), "700 bild st_fl_lykt1_natt", "1000 tid 14.5"]
+    alla = [m[o] for o in ("pav", "bro", "dammnack", "hack", "grav1", "mur", "kgrind", "gravstak", "minne", "vpost")]
+    L += [f"300 lista {n} ute" for n in alla] + ["300 kollision", f"2500 kam {m['dammnack']} 1.8 2.0 4.6 0 .85 0"] + [f"300 riv {n}" for n in alla] + ["6000 bild st_riven"] + [f"300 kvar {n} rivet" for n in alla]
+    return L
+
+
+def satt(kort=False):
+    P = plats(kort)
+    K.PLATS_PARK, K.plan_park = P, lambda: plan(P, kort)
+
+
+def torr():
+    satt()
+    return K.bygg("park")
+
+
+def imp():
+    torr()
+    return K.imp(MODELL, [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in TEX])
+
+
+def prov():
+    torr()
+    return K.spel(rensa=False)
+
+
+def lagg():
+    sk = {**I.SKOTT, "SO_Midsommarstang": "gm_stang"}
+    I.bilder(sk)
+    if not K.imp((), [K.SRC / I.BILD / f"{n}.tif" for n in sk]):
+        return False
+    for f in (K.MOD / K.A / "Data").glob("SO_*.emat.meta"):                      # metafiler från gamla vindprov: deras material finns inte
+        if re.fullmatch(r"SO_([GST]\d+|Lag)\.emat\.meta", f.name) and not f.with_suffix("").exists():
+            shutil.move(f, kopia() / f.name)
+            print("flyttad ut", f.name)
+    return I.dampa() and I.installera()
+
+
+def mod():
+    satt(True)
+    return K.prov_mod("park", False, False)
+
+
+KOPIA = []
+
+
+def kopia():
+    if not KOPIA:
+        KOPIA.append(K.TMP / ("fore_mod_" + time.strftime("%m%d_%H%M")))
+        KOPIA[0].mkdir()
+    return KOPIA[0]
+
+
+def slot(steg):
+    K.vanta_tur("etapp 2: parken och kyrkogarden, import, prov, in i mod", 25)
+    print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
+    try:
+        with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
+            for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
+                shutil.copy2(f, kopia() / f.name)
+            for s in steg:
+                ok = {"import": imp, "prov": prov, "in": lagg, "mod": mod}[s]()
+                print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+                if not ok:
+                    return 1
+        return 0
+    finally:
+        q = K.WBQ / "queue.txt"
+        q.write_bytes(b"".join(r for r in q.read_bytes().splitlines(keepends=True) if r.split(b"|")[0].strip() != K.SESSION.encode()))
+        print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    raise SystemExit(slot(STEG[1].split(",")) if STEG[0] == "slot" else not torr())

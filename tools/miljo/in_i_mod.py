@@ -14,9 +14,15 @@ MOD, SRC, TMP, wb = K.MOD, K.SRC, K.TMP, K.wb
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
 DEL = sys.argv[1]                                                            # torget eller park: en leverans i taget
-assert DEL in ("torget", "park", "bada")                                      # bada: hela etappen i en köplats
+assert DEL in ("torget", "park", "bada", "stad")                                      # bada: hela etappen i en köplats
 SKOTT = {"SO_" + n: "gm_" + o for o, n in K.OBJ.items() if o not in K.FARDIGA and (DEL == "bada" or (o in K.PARK) == (DEL == "park"))}      # nya objekt i den här leveransen
 NAMN = ["SO_" + n for o, n in K.OBJ.items() if "SO_" + n in SKOTT or o in K.FARDIGA]
+if DEL == "stad":                                                               # etapp 2, omgång 1: bara de nya objekten
+    SKOTT = {"SO_" + n: "gm_" + o for o, n in K.STAD.items()}
+    NAMN = [*SKOTT, "SO_Midsommarstang"]
+else:
+    SKOTT = {n: b for n, b in SKOTT.items() if n[3:] not in K.STAD.values()}
+    NAMN = [n for n in NAMN if n[3:] not in K.STAD.values()]
 PARKFIL = re.compile(r"SO_(Alg_Brons|Dalahast|Runsten_|Midsommarstang|Gardesgard_|Rabatt_)|SO_Miljo_(AlgBrons|AlgBerg|Dala|Runsten|Vx(?!Pelargon|Ljung)\w+?|\w+?Mark|RabattJord|RabattSten|StangTra|StangStenMork|StangSkugga|GardTra(?:Mork|Ljus)?|GardVidja)[_.]")
 STANG = re.compile(r"E_SO_Flaggstang_(Flagga|Tom|Vimpel)\.et")
 med = lambda f: "FontanProv" not in f.name and (DEL != "torget" or not PARKFIL.match(f.name))       # provets kopior ska aldrig in

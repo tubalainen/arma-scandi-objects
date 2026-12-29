@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 IN, UT = map(Path, sys.argv[1:3])
-ALG = "alg" in sys.argv
+ALG = "alg" in sys.argv or "nack" in sys.argv
+PRE, NAMN = ("nack", "Nack") if "nack" in sys.argv else ("alg", "Alg")
 UT.mkdir(parents=True, exist_ok=True)
 sr = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 0, 1) ** (1 / 2.4) - .055)
 b8 = lambda a: (np.clip(a, 0, 1) * 255).round().astype("uint8")
@@ -19,8 +20,8 @@ def spara(namn, rgb, a, px=None):
     return im
 
 
-for d, namn in (("brons", "AlgBrons"), ("berg", "AlgBerg")) if ALG else (("brons", "LomBrons"), ("berg", "LomBerg")):
-    L = lambda k: np.load(IN / f"{'alg' if ALG else 'lom'}_{d}_{k}.npy").astype(np.float32)
+for d, namn in (("brons", NAMN + "Brons"), ("berg", NAMN + "Berg")) if ALG else (("brons", "LomBrons"), ("berg", "LomBerg")):
+    L = lambda k: np.load(IN / f"{PRE if ALG else 'lom'}_{d}_{k}.npy").astype(np.float32)
     ao, n = L("ao")[..., 0], L("normal")
     for pre, slut, px in (("", "", 2048), ("sno_", "Sno", 1024))[:1 if ALG else 2]:
         spara(f"{namn}{slut}_BCR", sr(L(pre + "farg")), L(pre + "stravt")[..., 0], px)

@@ -29,9 +29,12 @@ OBJ = {"font": "Fontan_01", "lov": "Fontan_01_Lov", "lom": "Lommannen", "lag": "
 PARK = {"alg": "Alg_Brons", "dala": "Dalahast", "run1": "Runsten_01", "run2": "Runsten_02", "run3": "Runsten_03", "stang": "Midsommarstang", "stangkal": "Midsommarstang_Kal", "gard": "Gardesgard_Rak", "gardhorn": "Gardesgard_Horn", "grind": "Gardesgard_Grind", "gardv": "Gardesgard_Ande_V", "gardh": "Gardesgard_Ande_H", "gardkort": "Gardesgard_Kort",
         **{f"rab{f}{t}": f"Rabatt_{n}_{m}" for f, n in FORMER.items() for t, m in TIDER.items()}}
 OBJ.update(PARK)
+STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "Damm_Nackros", "dammnack": "Damm_Nacken", "hack": "Hack_Rak", "hackhorn": "Hack_Horn", "hackport": "Hack_Port", **{f"grav{i}": f"Gravsten_0{i}" for i in range(1, 7)},
+        "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall"}      # etapp 2, omgång 1 (stad_prov.py)
+OBJ.update(STAD)
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
-prel = lambda n: f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt')) else P}/SO_{n}.et"
+prel = lambda n: f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt', 'Hack_Rak', 'Hack_Horn')) else P}/SO_{n}.et"
 erel = lambda n: "PrefabsEditable/Auto/" + prel(n)[8:].rsplit("/", 1)[0] + f"/E_SO_{n}.et"
 PLATS = ["f0 font 0.5 205", "v0 lov 0.5 20", "l0 lom 0.5 205", "g0 lag 0.5 205", "k0 flagg 0.5 60", "k8 flagg 8 60", "k15 flagg 15 60"]
 PLATS += [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360}" for k, o in (("n", "granit"), ("y", "lykt1"), ("z", "lykt2"), ("p", "soffa"), ("u", "urnpense"), ("q", "poll"), ("j", "kedja")) for g in (0, 8, 15)]

@@ -299,7 +299,7 @@ def ruggar(m, c, rad, n, rng, h0, h1, kaveldun):
 
 def dammvaxter():
     m, rng = V("Damm_Vaxter"), random.Random(21)
-    tagna = [(0, -.35, .75)]                                                # fri plats för Näcken i mitten bak
+    tagna = [(0, -.35, .75), (0, .10, .98)]                                                # fri plats för Näcken i mitten bak
     grupper = [(-1.25, -.35), (1.15, .55), (-.35, .85), (1.45, -.35), (-1.55, .35)]
     n = 0
     for f in range(900):
@@ -479,7 +479,7 @@ def hack():
     ytor = []
     for s in (-1, 1):
         x0, x1 = sorted((s * RI, s * RY))
-        karna(m, x0, x1, -D, D, -.5, YC, bx=True)
+        karna(m, x0, x1, -D, D, -.95, YC, bx=True)
         ytor += ladytor(x0, x1, -D, D, .02, YC, "xXzZ")
     n = 12
     e = lambda a, R: (R * cos(a), YC + R * sin(a))

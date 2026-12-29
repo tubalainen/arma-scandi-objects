@@ -173,7 +173,7 @@ def duk(*_):
             d = Vector((math.sin(a), math.cos(a), 0))
             p = b.ray_cast(Vector((0, .01, z)) + d * .6, -d)[0]
             r = (p - Vector((0, .01, z))).length + (.012 if z < .95 else .006) if p and z > .74 else 0
-            fri[i] = max(r, fri[i] + (.0014 if z < .93 else 0))             # faller rakt ned från höften, lite vidare nedåt
+            fri[i] = max(r, fri[i] + (.0040 if z < .93 else 0))             # vidare nedåt: måste räcka runt båda låren när han sitter, annars kryper tyget uppåt
             q = Vector((0, .01, z)) + d * fri[i]
             h = float(np.clip(.5 + q.x / .14, 0, 1))
             t = float(np.clip((.965 - z) / .17, 0, 1))
@@ -192,7 +192,7 @@ def faste(p, w):
     if p[1] > -.03 or p[2] < .66 or max(lar) < .5:
         return 0.
     s = max(0., 1 - abs(abs(p[0]) - .105) / .075)
-    return .22 * s * min(1., (p[2] - .66) / .06)
+    return .35 * s * min(1., (p[2] - .66) / .06)
 
 
 if os.environ.get("UTANTYG"):
@@ -204,7 +204,7 @@ else:
         z_ = np.load(FIL)
         TY = z_["v"], [tuple(q) for q in z_["f"].tolist()]
     else:
-        TY = fg.tyg(f, midja, "tyg", .010, faste, -.09, .38, .03, extra=duk, bilder=125, sten=(GROV := sten("grov", *S_, N=44, M=26)))
+        TY = fg.tyg(f, midja, "tyg", .010, faste, -.09, .38, .03, extra=duk, bilder=60, sten=(GROV := sten("grov", *S_, N=44, M=26)))
         bpy.data.objects.remove(GROV)
         np.savez(FIL, v=TY[0], f=np.array(TY[1]))
     print("tyg", len(TY[0]), round(time.time() - t0), "s")
@@ -220,6 +220,7 @@ for i, (o, of) in enumerate(zip(f.OV, f.OF)):
     objekt(f"oga{i}", f.stall(o, np.repeat(OG, len(o), 0)), of, BRONS)
 if TY:
     t = objekt("tyg", *TY, BRONS)
+    t.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.ones(len(t.data.vertices), np.float32))      # fina veck i ytan, som på Lommannens rock
     mod(t, "SMOOTH", factor=.4, iterations=3)
     mod(t, "SOLIDIFY", thickness=.007, offset=1)
 bv, bf = fg.farvat(kropp)
