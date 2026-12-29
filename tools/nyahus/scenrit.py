@@ -117,7 +117,7 @@ def flagga(x, y, z, yaw=0, w=2.4, h=1.5, n=48):
     for i in range(n):
         for j in range(8):
             q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; k = [a_ * 9 + b_ for a_, b_ in q]
-            for t in ((0, 1, 2), (0, 2, 3)): F.append([k[o] for o in t]); U.append([(u[q[o][0]], .022 + .575 * v[q[o][1]]) for o in t])
+            for t in ((0, 1, 2), (0, 2, 3)): F.append([k[o] for o in t]); U.append([(u[q[o][0]], .050 + .507 * v[q[o][1]]) for o in t])
     e = next(e for e in SPEL if e.endswith("SO_Utemiljo_Flagga.emat")); m = bildmat("flagga", SPEL[e]["L"]["tex"], (1, 1, 1), .8); o = stall(lagg(np.array(P), np.array(F), np.zeros(len(F), int), np.array(U, "f4"), [m], "flagga"), 0, 0, 0); [setattr(f, "use_smooth", True) for f in o.data.polygons]
 
 
@@ -154,14 +154,21 @@ PYNT = json.loads((W / "pynt.json").read_text()) if (W / "pynt.json").exists() e
 TAVLA = {"SO_Tavla_Big_Stadshuset": (-.445, .445, -.295, .215, .034, .6), "SO_Tavla_Big_AlgarVinter": (-.445, .445, -.295, .215, .034, .6), "SO_Tavla_Small_RottHus": (-.295, .295, -.195, .195, .024, .715)}
 
 
+def duk_ram(rel):
+    """Dukens mått ur ramens; bilden ligger skalenlig från texturens övre vänstra hörn."""
+    P = np.load(PYNT[rel][0]["npz"])["P"]; a, b = P.min(0), P.max(0); k = .05; w, h = b[0] - a[0] - 2 * k, b[1] - a[1] - 2 * k; m = max(w, h); print("RAM", rel.split("/")[-1], a.round(2), b.round(2)); return (a[0] + k, b[0] - k, a[1] + k, b[1] - k, b[2] + .002, h / m, w / m)
+
+
 def prefab(rel, x, y, z, yaw=0):
     """Ställer en befintlig prefab (se pynt.py) med dess materialbyten."""
     a = math.radians(yaw); R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-    t = TAVLA.get(rel.split("/")[-1][:-3])
+    kort = rel.split("/")[-1][:-3]; t = TAVLA.get(kort) or (duk_ram(rel) if "Tavla_" in kort else None)
+    if "Affisch" in kort and "Tavla" not in kort and PYNT.get(rel):                      # affischens duk läses inte ur modellen
+        o = PYNT[rel][0]; sl, e = next((k, v) for k, v in o["byt"].items() if "MLOD" not in v); w, h = (.297, .42) if "A3" in sl else (.594, .841); P = np.array([(-w / 2, -h / 2, .004), (w / 2, -h / 2, .004), (w / 2, h / 2, .004), (-w / 2, h / 2, .004)]) @ R.T + [x, y, z]; F = np.array([(0, 1, 2), (0, 2, 3)]); stall(lagg(P, F, np.array([0, 0]), np.array([(.72, 1), (0, 1), (0, 0), (.72, 0)], "f4")[F], [spelmat(e, True)], "affisch"), 0, 0, 0); return
     if t:                                                                              # målningen: lagren i ramens material går inte att läsa ur modellen, så duken ritas här
-        o = PYNT[rel][0]; e = next(v for v in o["byt"].values() if "MLOD" not in v); x0, x1, y0, y1, zz, h = t; P = np.array([(x0, y0, zz), (x1, y0, zz), (x1, y1, zz), (x0, y1, zz)]) @ R.T + [x, y, z]; U = np.array([(1, h), (0, h), (0, 0), (1, 0)], "f4")
+        o = PYNT[rel][0]; e = next(v for v in o["byt"].values() if "MLOD" not in v); x0, x1, y0, y1, zz, h, *ub = t; ub = ub[0] if ub else 1; P = np.array([(x0, y0, zz), (x1, y0, zz), (x1, y1, zz), (x0, y1, zz)]) @ R.T + [x, y, z]; U = np.array([(ub, h), (0, h), (0, 0), (ub, 0)], "f4")
         F = np.array([(0, 1, 2), (0, 2, 3)]); stall(lagg(P, F, np.array([0, 0]), U[F], [bildmat("duk_" + rel, SPEL[e]["L_4"]["tex"], (1, 1, 1), .6, 0, (1, 1), None, None)], "duk"), 0, 0, 0)
-    for o in PYNT[rel]:
+    for o in PYNT.get(rel, []):
         if not o.get("npz"): continue
         d = np.load(o["npz"]); mm = json.loads(str(d["mats"])); byt = {}
         for i, (slot, _) in enumerate(mm):

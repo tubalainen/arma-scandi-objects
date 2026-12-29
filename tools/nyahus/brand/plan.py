@@ -1,7 +1,7 @@
 """Brandstationens möblering. Husets koordinater (Enfusion): namn, x, y, z, yaw; framsidan mot +z vid yaw 0."""
 BORT = ("ShelfBarracks_01", "Chair_*", "PlantRoom_04", "CabinetMetal_01_*", "Workbench_Vice_01", "Workbench_01", "BoxWooden_01", "TVSet_01", "PhoneTable_01_*", "PaintCan_01", "Crate_01_*", "Cupboard_01_*", "Cardboard*", "BenchWooden_02_*", "NoticeBoardCork_01", "Dresser_01",
         "FireExtinguisher_01", "Rack_01_Long", "Bookshelf_01*", "Desk_01_*", "Wardrobe_01", "PaintingSmall_01_*", "ClockUniversal_01", "CoatRack_04", "BinInterior_01_red", "LampIndustrial_01", "FireStation_E_01_hose_hanger")
-INNE = [
+INNE = [("Trasmatta", 4.86, .064, -.80, 2.5),
     # omklädning
     ("Larmstall_1", -2.18, .055, -5.44, 90), ("Larmstall_2", -2.18, .055, 1.16, 90), ("Bank", -1.12, .055, -5.44, 90), ("Bank", -1.12, .055, 1.16, 90), ("Luftstall", 1.78, .055, -3.20, 270), ("Tvattho", 1.78, .055, -6.50, 270),
     ("Affisch_Varnare", 1.20, 1.72, -7.145, 0), ("Affisch_Oppet", -1.62, 1.72, 2.775, 180), ("Skylt_led", 1.785, 1.72, .45, 270), ("Skylt_dag", 1.785, 2.02, -1.50, 270), ("Skylt_wc", 1.785, 1.72, -6.04, 270), ("Skylt_torn", .78, 1.72, 2.775, 180), ("Skylt_hall", -2.185, 1.72, -.56, 90),
@@ -22,7 +22,7 @@ INNE = [
 F_ = ".tmp/forskola/fbx/SO_Fsk_"
 ANDRA = [(F_ + "Pelargon_01.blend", 7.10, 1.262, -2.86, 0), (F_ + "Pelargon_02.blend", 7.10, 1.262, -.86, 0), (F_ + "Saintpaulia_01.blend", 7.10, 1.262, -1.28, 0), (F_ + "Saintpaulia_02.blend", 3.46, 1.262, 4.25, 0), (F_ + "Pelargon_01.blend", 5.92, 1.262, 4.25, 0), (F_ + "Ampellilja_01.blend", 7.10, 1.262, 2.62, 0), (F_ + "Ampellilja_02.blend", 2.50, 1.81, -3.70, 0)]
 D_, S_ = "Prefabs/Props/Decorations/", "Prefabs/Props/Nordic/"
-PYNT = [(D_ + "Rekvisita/SO_Matta_RodGra.et", 4.86, .064, -.80, 2.5), (D_ + "Tavlor/SO_Tavla_Big_AlgarVinter.et", 4.35, 1.85, .335, 180), (D_ + "Tavlor/SO_Tavla_Small_RottHus.et", 5.60, 1.82, .335, 180), (D_ + "Rekvisita/SO_Foto_Midsommar.et", 2.42, .58, -2.86, 80), (D_ + "Tavlor/SO_Tavla_Big_Stadshuset.et", 4.7, 1.9, 4.23, 180)]
+PYNT = [(D_ + "Tavlor/SO_Tavla_Big_AlgarVinter.et", 4.35, 1.85, .335, 180), (D_ + "Tavlor/SO_Tavla_Small_RottHus.et", 5.60, 1.82, .335, 180), (D_ + "Rekvisita/SO_Foto_Midsommar.et", 2.42, .58, -2.86, 80), (D_ + "Tavlor/SO_Tavla_Big_Stadshuset.et", 4.7, 1.9, 4.23, 180)]
 PYNT += [("Prefabs/Props/Industrial/Workbench_01.et", -8.80, .055, -4.9, 270), ("Prefabs/Props/Industrial/Workbench_Vice_01.et", -8.80, 1.065, -5.4, 270), ("Prefabs/Props/Crates/Crate_01_white.et", -8.72, .055, -6.35, 270), ("Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et", -8.62, .055, -3.4, 270), ("Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et", -8.62, .055, -2.85, 270)]
 UTE = [(S_ + "Utemiljo/SO_Flaggstang_Flagga.et", 6.6, 0, 9.2, 0)]
 LJUS = ((-10.95, 4.2, -3.6, 40, .2, 1.5), (-10.95, 4.2, 1.8, 40, .2, 1.5), (-5.05, 4.2, -5.6, 60, 2.4, .4), (-5.05, 4.2, 1.8, 60, 2.4, .4), (-.31, 2.93, -3.62, 40, .3, 1.1), (-.31, 2.93, .32, 40, .3, 1.1), (4.57, 2.93, -1.83, 34, 1.1, .3), (4.44, 2.93, 2.21, 34, 1.1, .3), (-.2, 2.9, 5.2, 16, .4, .4))

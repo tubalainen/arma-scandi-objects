@@ -61,31 +61,29 @@ def band(x, y, z, rx, ry, h=.05, n=18, bak=True):
         ruta([(*q[0], z), (*q[1], z), (*q[1], z + h), (*q[0], z + h)], [(u[0], b), (u[1], b), (u[1], d), (u[0], d)], "grafik", (cos(tm) / rx, sin(tm) / ry, 0))
 
 
-def larmjacka(x, y, z, nr=0, rz=0, mat="larm"):
-    """Larmjacka med uträknat tygfall (jacka.py), upphängd i hanken på kroken. z = kroken."""
-    J = JACKOR; l = min(form.LOD, 2); a, b, c, d = form.R["reflex"]; r2 = lambda u, v: (a + (c - a) * (.02 + .96 * u), b + (d - b) * v); s2 = lambda u, v, f="farg_svart": (form.R[f][0] + (.1 + .5 * u) * (form.R[f][2] - form.R[f][0]), form.R[f][1] + (.1 + .5 * v) * (form.R[f][3] - form.R[f][1]))
+def larmjacka(x, y, z, nr=0, rz=0, mat="larm", band=True, skala=(.80, .84, 1.)):
+    """Jacka med uträknat tygfall (jacka.py), upphängd i hanken på kroken, ärmarna in mot kroppen. z = kroken. band = reflexer: samma yta som tyget, skuren ur kroppen och lagd strax utanför."""
+    J = JACKOR; l = min(form.LOD, 2); a, b, c, d = form.R["reflex"]; S_k = _np.array(skala); s2 = lambda u, v, f="farg_svart": (form.R[f][0] + (.1 + .5 * u) * (form.R[f][2] - form.R[f][0]), form.R[f][1] + (.1 + .5 * v) * (form.R[f][3] - form.R[f][1])); lag = lambda A: _np.concatenate([A[..., :2], _np.where(A[..., 2:] > -.095, -.095 + (A[..., 2:] + .095) * .30, A[..., 2:]) + .045], -1); R_ = lambda n: (lag(J[n]) * S_k).tolist()   # kragen faller ihop när ingen har jackan på sig
+
     with at(x, y, z - .035, rz=rz):
-        bm = bmesh.new(); V = [bm.verts.new(p) for p in J[f"P{nr}_{l}"].tolist()]
+        bm = bmesh.new(); V = [bm.verts.new(p) for p in R_(f"P{nr}_{l}")]
         for f in J[f"F{nr}_{l}"].tolist():
             try: bm.faces.new([V[i] for i in f])
             except ValueError: pass
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); from mathutils.bvhtree import BVHTree; trad = BVHTree.FromBMesh(bm); obj(bm, mat, 180, adr=2)
-        if form.LOD > 1: st = 6
-        else: st = 1 if form.LOD == 0 else 3
-        for n in ("band0", "band1", "arm-1", "arm1"):
-            A = J[f"{n}_{nr}"].copy(); A[-1] = A[0]
-            for _ in range(2): A[:-1] = .5 * A[:-1] + .25 * (_np.roll(A[:-1], 1, 0) + _np.roll(A[:-1], -1, 0)); A[-1] = A[0]
-            U_ = _np.roll(A[:-1], -1, 0) - _np.roll(A[:-1], 1, 0); V_ = (A[:, -1] - A[:, 0])[:-1, None]; K = _np.cross(U_, V_); K /= _np.maximum(_np.linalg.norm(K, axis=-1, keepdims=True), 1e-9); K = K if (K * (A[:-1] - A[:-1].mean((0, 1)))).sum() > 0 else -K; A[-1] = A[0]
-            for i_ in range(len(A) - 1):
-                for j_ in range(A.shape[1]):
-                    k_ = Vector(K[i_, j_].tolist()); p_ = Vector(A[i_, j_].tolist()); h_ = trad.ray_cast(p_ + k_ * .05, -k_, .09)[0]; A[i_, j_] = (h_ if h_ is not None else p_) + k_ * (.0125 if form.LOD == 0 else .014)
-            A[:-1] = .6 * A[:-1] + .2 * (_np.roll(A[:-1], 1, 0) + _np.roll(A[:-1], -1, 0)); A[-1] = A[0]; idx = sorted({*range(0, len(A), st), len(A) - 1}); remsa(A[idx][:, (0, 1, 2) if form.LOD == 0 else (0, 2)].tolist(), "grafik", r2, False)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); L = -min(p[2] for p in R_(f"P{nr}_{l}")); bm.normal_update()
+        for z0, z1 in ((-L + .055, -L + .110), (-L * .58, -L * .58 + .055)) if band else ():
+            q = bm.copy()
+            for h in (z0, z1): bmesh.ops.bisect_plane(q, geom=[*q.verts, *q.edges, *q.faces], plane_co=(0, 0, h), plane_no=(0, 0, 1), dist=1e-5)
+            q.normal_update(); N = {v: v.normal.copy() for v in q.verts}; bmesh.ops.delete(q, geom=[f for f in q.faces if not z0 < f.calc_center_median().z < z1], context="FACES")
+            for v in q.verts: v.co += N[v] * (.0035 if form.LOD == 0 else .006)
+            obj(q, "grafik", 180, uv=lambda p, z0=z0, z1=z1: (a + (c - a) * max(.02, min(.98, .5 + p[0] / .75)), b + (d - b) * max(.02, min(.98, (p[2] - z0) / (z1 - z0)))))
+        obj(bm, mat, 180, adr=2)
         if form.LOD < 2:
-            remsa(J[f"blixt_{nr}"].tolist(), mat, lambda u, v: (u * 1.5, v * .1), True)
+            remsa(R_(f"blixt_{nr}"), mat, lambda u, v: (u * 1.5, v * .1) if mat == "larm" else s2(u, v, mat.replace(":", "_")), True)
             for s in (-1, 1):
-                for n in ("ficka", "lock"): remsa(J[f"{n}{s}_{nr}"].tolist(), mat, lambda u, v: (u * .3, v * .35), False)
-            if nr % 2 == 0: remsa(J[f"radio_{nr}"].tolist(), "farg:svart", s2, False); q = Vector(J[f"radio_{nr}"][2][3].tolist()); ror([q + Vector((-.012, .006, -.01)), q + Vector((-.012, .006, .085))], .004, K_ + "svart", 6)
-        ror([(-.022, -.03, -.012), (-.012, -.012, .035), (.012, -.012, .035), (.022, -.03, -.012)], .0035, K_ + "svart", 6, .012)                                   # hank
+                for n in ("ficka", "lock"): remsa(R_(f"{n}{s}_{nr}"), mat, lambda u, v: (u * .3, v * .35) if mat == "larm" else s2(u, v, mat.replace(":", "_")), False)
+            if band and nr % 2 == 0: remsa(R_(f"radio_{nr}"), "farg:svart", s2, False); q = Vector(R_(f"radio_{nr}")[2][3]); ror([q + Vector((-.012, .006, -.01)), q + Vector((-.012, .006, .085))], .004, K_ + "svart", 6)
+        ror([(-.022, -.03, -.035), (-.012, -.012, .035), (.012, -.012, .035), (.022, -.03, -.035)], .0035, K_ + "svart", 6, .012)                                   # hank
 
 
 def larmbyxor(x, y, z, nr=0, mat="larm"):
@@ -99,10 +97,10 @@ def larmbyxor(x, y, z, nr=0, mat="larm"):
         for a, b in zip(Q, Q[1:]): [bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k])) for k in range(n)]
         bm.faces.new(Q[0][::-1]), bm.faces.new(Q[-1]); obj(bm, mat, 180)
     k = lambda i: .012 * sin(i * 2.1 + f)
-    for s in (-1, 1): skrynk([(x + s * .086 + k(i + s) * .4, y + k(i) * .5, z + .155 + .0205 * i, .083 + .013 * (i % 2) + .004 * (i % 3), .092 + .013 * (i % 2)) for i in range(8)], 20)
-    skrynk([(x + k(i) * .5, y + k(i + 2) * .5, z + .285 + .017 * i, .168 + .013 * (i % 2) + .003 * i, .112 + .012 * (i % 2) + .002 * i) for i in range(7)] + [(x, y, z + .394, .178, .116), (x, y, z + .385, .162, .102), (x, y + .004, z + .34, .150, .092), (x, y, z + .32, .10, .06)], 26)
+    for s in (-1, 1): skrynk([(x + s * .086 + k(i + s) * .4, y + k(i) * .5, z + .155 + .0205 * i, .083 + .013 * (i % 2) + .004 * (i % 3), .092 + .013 * (i % 2)) for i in range(6)], 20)
+    skrynk([(x + k(i) * .5, y + k(i + 2) * .5, z + .250 + .012 * i, .168 + .013 * (i % 2) + .003 * i, .112 + .012 * (i % 2) + .002 * i) for i in range(7)] + [(x, y, z + .334, .178, .116), (x, y, z + .326, .162, .102), (x, y + .004, z + .30, .150, .092), (x, y, z + .285, .10, .06)], 26)
     band(x + .086, y + .002, z + .205, .1045, .1135, .034, 14), band(x - .086, y + .002, z + .205, .1045, .1135, .034, 14)
-    for s in (-1, 1): e = .012 * sin(f + s); ror([(x + s * .10, y + .100, z + .395), (x + s * .135 + e, y + .142, z + .335), (x + s * .15 + e, y + .152, z + .27), (x + s * .10 + 2 * e, y + .150, z + .215 + e)], .013, K_ + "rod", 8, .04, 4, ovalt=.22)
+    for s in (-1, 1): e = .012 * sin(f + s); ror([(x + s * .10, y + .100, z + .335), (x + s * .135 + e, y + .142, z + .29), (x + s * .15 + e, y + .152, z + .24), (x + s * .10 + 2 * e, y + .150, z + .19 + e)], .013, K_ + "rod", 8, .04, 4, ovalt=.22)
 
 
 def stovel(x, y, z, f="svart", rz=0, h=.33):
@@ -126,13 +124,13 @@ def larmstall(n0, tomma=()):
     for k in range(6): ror([(-W / 2, .05 + k * .078, 1.645), (W / 2, .05 + k * .078, 1.645)], .007, ST, 6)
     for k in range(5): ror([(-W / 2, .06 + k * .09, .125), (W / 2, .06 + k * .09, .125)], .007, ST, 6)
     lada(-W / 2, W / 2, D - .047, D + .008, 1.572, 1.658, R_, .004, adr=0); lada(-W / 2, W / 2, .05, .075, 1.50, 1.54, BJ, .003, adr=0)
-    if form.LOD == 0: [slitruta("flagor", [(-W / 2 + i * b + s * .0, D + .0092, 1.578), (-W / 2 + i * b + .11, D + .0092, 1.578), (-W / 2 + i * b + .11, D + .0092, 1.652), (-W / 2 + i * b, D + .0092, 1.652)], (0, 1, 0), .1 * i, .1 * i + .3, .2, .4) for i, s in ((1, 0), (3, 0))]
+    if form.LOD == 0: [slitruta("flagor", [(-W / 2 + i * b + s * .0, D + .0092, 1.578), (-W / 2 + i * b + .11, D + .0092, 1.578), (-W / 2 + i * b + .11, D + .0092, 1.652), (-W / 2 + i * b, D + .0092, 1.652)], (0, 1, 0), .1 * i, .1 * i + .3, .2, .4) for i, s in ((3, 0),)]
     for i in range(n):
         k = n0 + i; dx, g, vr = ((-.015, 0, 5), (.025, 1, -9), (.0, 2, 3), (.03, 3, -4), (-.03, 2, 8), (.01, 1, -3), (0, 0, 0), (-.02, 3, 7))[k % 8]; x = -W / 2 + (i + .5) * b; bild(f"namn{k % 8 + 1}", x, D + .0105, 1.615, .30, .0706)
         for s in (-.2, 0, .2): ror([(x + s, .07, 1.525), (x + s, .13, 1.505), (x + s, .165, 1.508), (x + s, .172, 1.54)], .0065, ST, 6, .02, 3)
         if k in tomma: hjalm(x + .06, .24, 1.708, "gul", 12); stovel(x - .13, .14, .132, rz=5); stovel(x + .02, .17, .132, rz=-14); handduk(x + .2, .165, 1.53, .30, .52, "t_handduk"); continue
-        larmjacka(x + dx, .165, 1.525, g, vr); hjalm(x + (.03, -.09, .06, .0, .10, -.05, 0, .07)[k % 8], .24, 1.708, ("gul", "gul", "ljusgra", "gul", "rod", "gul", "gul", "ljusgra")[k % 8], (12, -28, 5, 34, -8, 20, 0, -17)[k % 8], True, k % 4 == 2)
-        sx = (.0, .03, -.02, .015)[k % 4]; stovel(x + sx - .085, .22, .132, rz=(3, 9, 0, 6)[k % 4]), stovel(x + sx + .085, .22 + (.0, .02, -.02, .01)[k % 4], .132, rz=(-3, -2, -11, -5)[k % 4]); larmbyxor(x + sx, .21, .132, k)
+        larmjacka(x + dx - (.07, -.07, .08, -.06)[k % 4], .165, 1.525, g, vr); hjalm(x + (.03, -.09, .06, .0, .10, -.05, 0, .07)[k % 8], .24, 1.708, ("gul", "gul", "ljusgra", "gul", "rod", "gul", "gul", "ljusgra")[k % 8], (12, -28, 5, 34, -8, 20, 0, -17)[k % 8], True, k % 4 == 2)
+        sx = (.13, -.12, .14, -.13)[k % 4]; stovel(x + sx - .085, .22, .132, rz=(3, 9, 0, 6)[k % 4]), stovel(x + sx + .085, .22 + (.0, .02, -.02, .01)[k % 4], .132, rz=(-3, -2, -11, -5)[k % 4]); larmbyxor(x + sx, .21, .132, k)
         if k % 8 in (1, 4): [handske(x + .24, .20 + .035 * j, 1.655 + .032 * j, 80 + 14 * j) for j in (0, 1)]
         if k % 8 in (3, 5): loft([(x - .25, .2, 1.655, .06, .08), (x - .25, .2, 1.70, .064, .083), (x - .25, .2, 1.745, .052, .07), (x - .25, .2, 1.765, .02, .03)], K_ + "svart", 14)
         if k % 8 == 0: handduk(x - .2, .165, 1.53, .24, .40, "t_filt")
@@ -195,7 +193,7 @@ def slangstall():
 
 def slangrulle(r, b, tyg, svans=None):
     """Dubbelrullad vävslang med axeln längs x. Varven ligger lite ojämnt, slutet hänger löst med kopplingen."""
-    n = form.nn(24, 10); a0, b0, a1, b1 = form.R[tyg.replace("s_", "h_")]; w = 5 if form.LOD == 0 else 1; f = rnd() * 6; ov = lambda t, q: 1 + (.022 * sin(t * 2 + f) + .012 * sin(t * 3 + 2 * f)) * q / r
+    n = form.nn(40, 10); a0, b0, a1, b1 = form.R[tyg.replace("s_", "h_")]; w = 5 if form.LOD == 0 else 1; f = rnd() * 6; ov = lambda t, q: 1 + (.022 * sin(t * 2 + f) + .012 * sin(t * 3 + 2 * f)) * q / r
     dx = [(rnd() - .5) * .010 if form.LOD == 0 else 0 for _ in range(w + 1)]
     for i in range(n):
         t0, t1 = 2 * pi * i / n, 2 * pi * (i + 1) / n; u = lambda k: a0 + (a1 - a0) * (((i % 10) + k) / 10 * .96 + .02); K0, K1 = ov(t0, r), ov(t1, r); xb = b / 2 + dx[-1]; xa = -b / 2 + dx[-1]
@@ -206,7 +204,7 @@ def slangrulle(r, b, tyg, svans=None):
                 P = [(xa_, ra * ov(t0, ra) * cos(t0), ra * ov(t0, ra) * sin(t0)), (xb_, rb * ov(t0, rb) * cos(t0), rb * ov(t0, rb) * sin(t0)), (xb_, rb * ov(t1, rb) * cos(t1), rb * ov(t1, rb) * sin(t1)), (xa_, ra * ov(t1, ra) * cos(t1), ra * ov(t1, ra) * sin(t1))]; m = b0 + (b1 - b0) * .02; h = (b1 - b0) * .05
                 ruta(P, [(u(0), m), (u(0), m + h), (u(1), m + h), (u(1), m)], "grafik", Vector((s, 0, 0)) + Vector((0, cos((t0 + t1) / 2), sin((t0 + t1) / 2))) * (s * (xa_ - xb_) / max(1e-4, rb - ra)))
     if form.LOD < 2:
-        v = svans if svans is not None else .9 + rnd() * .5; p = Vector((dx[-1] * .5, r * 1.02 * cos(v), r * 1.02 * sin(v))); q = Vector((0, sin(v), -cos(v))); koppling(p, p + q * .085 + Vector((0, .012, 0)), .031), cyl_x(-b / 2 + .01, 0, 0, .030, b - .02, RF)
+        v = svans if svans is not None else .9 + rnd() * .5; t_ = [(dx[-1] * .5, (r + e) * ov(v + g, r) * cos(v + g), (r + e) * ov(v + g, r) * sin(v + g)) for g, e in ((-.45, .001), (-.25, .003), (-.08, .006), (.0, .012))]; ror(t_, min(.030, b * .40), "farg:" + ("creme" if tyg.endswith("vit") else tyg.split("_")[-1]), 10, .02, 3, ovalt=.30, r1=.026); p = Vector((dx[-1] * .5, r * 1.02 * cos(v), r * 1.02 * sin(v))); q = Vector((0, sin(v), -cos(v))); koppling(p, p + q * .085 + Vector((0, .012, 0)), .031), cyl_x(-b / 2 + .01, 0, 0, .030, b - .02, RF)
 
 
 def slangtork(n=8):
@@ -333,9 +331,10 @@ def kylskap():
     tavla("kalender", .07, .6325, 1.42, .20, .28, .001); tavla("p_schema", .10, .6325, .86, .17, .24, .001); klump(.0, .64, 1.55, .013, .008, .013, K_ + "rod"), klump(.10, .64, .985, .013, .008, .013, K_ + "bla")
 
 
-def soffa(W=1.95, tyg="t_soffa"):
+def soffa(W=1.95, tyg="t_soffa", mat="grafik"):
     """Tresitssoffa med lösa dynor, kuddar och en filt över armstödet."""
     a, b, c, d = form.R[tyg]; uv = lambda p: (a + ((p[0] * .9 + p[2] * .37 + 4) % 1) * (c - a), b + ((p[1] * .9 + p[2] * .8 + 4) % 1) * (d - b))
+    uv.mat = mat
 
     def dyna(x0, x1, y0, y1, z0, z1, r=.05, bukt=.018, uv=uv):
         nx, ny = form.nn(8, 2), form.nn(6, 2); m = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); e = ((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=(5, 3, 1)[form.LOD], use_grid_fill=True)
@@ -365,7 +364,7 @@ def obj_uv(bm, uv):
             if hi - lo > .05: U = [tuple((u0, v0)[i] if i == j else u[i] for i in (0, 1)) for u in U]                         # varvet slog över kanten
         N = []
         for l in f.loops: s = sum((h.normal * h.calc_area() for h in l.vert.link_faces if h.normal.dot(f.normal) > .3), Vector()); N.append(E(N3 @ (s.normalized() if s.length > 1e-9 else f.normal)))
-        form.MOD.fardiga.append(([E(X @ p) for p in P], U, E(N3 @ f.normal), "grafik", (form.LOD,), N))
+        form.MOD.fardiga.append(([E(X @ p) for p in P], U, E(N3 @ f.normal), getattr(uv, "mat", "grafik"), (form.LOD,), N))
     bm.free()
 
 
@@ -452,6 +451,14 @@ def whiteboard():
 def karta(): lada(-.68, .68, 0, .018, -.485, .485, BJ, .004); bild("karta", 0, .0205, 0, 1.30, .9244)
 
 
+def trasmatta(tyg, W=2.0, D=1.32, mat="grafik"):
+    """Trasmatta som ligger platt: en svag bula här och där, kanterna mot golvet, korta fransar."""
+    a, b, c, d = form.R[tyg]; f = rnd() * 6; n, m = form.nn(20, 6), form.nn(12, 4)
+    F_ = lambda u, v: ((u - .5) * W, (v - .5) * D + .012 * sin(u * 5 + f), 0. if u in (0, 1) or v in (0, 1) else .010 + .004 * (sin(u * 11 + f) * sin(v * 6 + f) + 1)); X = [0, .008, *[i / n for i in range(1, n)], .992, 1]; Y = [0, .012, *[j / m for j in range(1, m)], .988, 1]
+    remsa([[F_(u, v) for v in Y] for u in X], mat, lambda u, v: (a + (c - a) * X[round(u * (len(X) - 1))], b + (d - b) * Y[round(v * (len(Y) - 1))]))
+    if form.LOD == 0: [ror([(s * (W / 2 - .002), y, .006), (s * (W / 2 + .045 + .014 * rnd()), y + (rnd() - .5) * .03, .003)], .0028, K_ + "creme", 4) for s in (-1, 1) for y in (-.5 * D + .02 + i * (D - .04) / 25 + .012 * sin(f + (0 if s < 0 else 5)) for i in range(26))]
+
+
 def korktavla(blad=("p_schema", "p_larm", "p_luft", "p_slang", "p_oppet", "p_varnare")):
     lada(-.72, .72, 0, .018, -.45, .45, BJ, .004), lada(-.685, .685, .018, .0195, -.415, .415, K_ + "brun", 0)
     for i, n in enumerate(blad):
@@ -460,7 +467,7 @@ def korktavla(blad=("p_schema", "p_larm", "p_luft", "p_slang", "p_oppet", "p_var
             bild(n, 0, .001 + i * .0002, 0, .26 * k, .367 * k)
             for s in ((-1, 1) if i % 3 else (-1,)): cyl_y(s * .120 * k, .001, .172 * k, .0045, .007, K_ + FYRA[(i + s) % 6])
             if i % 3 == 0: cyl_y(.121 * k, .001, .173 * k, .0045, .007, K_ + "rod")
-    with at(.02, .0236, -.03, ry=-4): lada(-.055, .055, 0, .0006, -.04, .04, K_ + "gul", 0); [lada(-.042, .030 - .012 * j, .0006, .001, .014 - j * .018, .016 - j * .018, K_ + "morkgra", 0) for j in range(3)]
+    with at(.235, .0236, -.02, ry=-4): lada(-.055, .055, 0, .0006, -.04, .04, K_ + "gul", 0); [lada(-.042, .030 - .012 * j, .0006, .001, .014 - j * .018, .016 - j * .018, K_ + "morkgra", 0) for j in range(3)]
 
 
 def dorrskylt(n): lada(-.17, .17, 0, .006, -.042, .042, ST, .001); bild(n, 0, .0085, 0, .33, .0762)
@@ -724,7 +731,7 @@ def dackhog():
     kol(-.40, .40, -.40, .40, 0, .73, "wood")
 
 
-INNE = {"Rum": (rum,), "Fonster": (fonster,), "Larmstall_1": (larmstall, 0, ()), "Larmstall_2": (larmstall, 4, (6,)), "Bank": (bank,), "Luftstall": (luftstall,), "Slangstall": (slangstall,), "Slangtork": (slangtork,), "Verktygstavla": (verktygstavla,), "Stege": (stege,), "Tvattho": (tvattho,), "Laddhylla": (laddhylla,),
+INNE = {"Rum": (rum,), "Trasmatta": (trasmatta, "t_rand"), "Fonster": (fonster,), "Larmstall_1": (larmstall, 0, ()), "Larmstall_2": (larmstall, 4, (6,)), "Bank": (bank,), "Luftstall": (luftstall,), "Slangstall": (slangstall,), "Slangtork": (slangtork,), "Verktygstavla": (verktygstavla,), "Stege": (stege,), "Tvattho": (tvattho,), "Laddhylla": (laddhylla,),
         "Kok": (kok,), "Kylskap": (kylskap,), "Soffa": (soffa,), "Soffbord": (soffbord,), "Matbord": (matbord,), "Stol_Bla": (stol, "bla"), "Stol_Rod": (stol, "rod"), "Tvbank": (tvbank,), "Radiobord": (radiobord,), "Kontorsstol": (kontorsstol,), "Parmhylla": (parmhylla,), "Whiteboard": (whiteboard,), "Karta": (karta,), "Korktavla": (korktavla,),
         **{"Skylt_" + n: (dorrskylt, "d_" + n) for n in ("larm", "dag", "led", "wc", "torn", "hall")}, "Affisch_Varnare": (affisch, "p_varnare"), "Affisch_Oppet": (affisch, "p_oppet"), "Klocka": (klocka,), "Avgasslang": (avgasslang,), "Pumpvagn": (pumpvagn,), "Smygar": (smygar,), "Hallsaker": (hallsaker,), "Pall": (pall,), "Dunkar": (dunkar,), "Dackhog": (dackhog,), "Kon": (kon,), "Brandslackare": (brandslackare,)}
 
@@ -736,5 +743,5 @@ def _anv(fn, sort, bar):
 
 
 # lätt använt: förskolans slitageytor i lägsta nivån. Plåt där det är lackat stål, annars plast. Bord och bänkar får fingrat trä.
-SLITNA = {n: (None if n in ("Kok", "Kylskap", "Tvbank", "Matbord", "Soffbord", "Soffa", "Klocka", "Whiteboard", "Larmstall_1", "Larmstall_2") else "plat" if n in ("Pumpvagn", "Verktygstavla", "Brandslackare", "Dunkar", "Stege", "Luftstall") else "plast", n not in ("Soffa", "Karta", "Korktavla", "Verktygstavla")) for n in INNE if n not in ("Rum", "Fonster", "Smygar", "Hallsaker")}
+SLITNA = {n: (None if n in ("Kok", "Kylskap", "Tvbank", "Matbord", "Soffbord", "Soffa", "Klocka", "Whiteboard", "Larmstall_1", "Larmstall_2") else "plat" if n in ("Pumpvagn", "Verktygstavla", "Brandslackare", "Dunkar", "Stege", "Luftstall") else "plast", False) for n in INNE if n not in ("Trasmatta", "Rum", "Fonster", "Smygar", "Hallsaker")}
 INNE = {n: ((_anv(v[0], *SLITNA[n]), *v[1:]) if n in SLITNA else v) for n, v in INNE.items()}
