@@ -2,6 +2,7 @@ r"""blender -b --factory-startup --python tools\nyahus\genom.py -- <hus>   Vilka
 import json, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; mapp = sys.argv[sys.argv.index("--") + 1]; src = H / mapp / "hela.py"; sys.path[:0] = [str(H), str(H / mapp)]
+PRE = {"stad": "Sta_", "nat": "Nat_", "fyr": "Fyr_", "verkstad": "Verk_", "jakt": "Jakt_"}
 import bpy, numpy as np  # noqa: E402,E401
 from mathutils import Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
@@ -19,13 +20,13 @@ for k in I:
     B = BVHTree.FromPolygons(V, F); print("SKAL", k, len(F))
     for lista, sort in ((I[k], 0), (PY[k], 1)):
         for t in lista:
-            if t[0].startswith("Rum"): continue
+            if t[0].startswith(("Rum", "Malning", "Skyltar", "Nat_")): continue
             fore = set(bpy.context.scene.objects); plan.INNE, plan.PYNT = {k: []}, {k: []}
             n, x, y, z, yaw = t
             if sort: (g["klocka"] if "Moraklocka" in n else g["prefab"])(n, x, y, z, yaw)
             elif n.startswith("spel:"): g["stall"](g["spelmodell"](g["SPARADE"][n[5:]]), x, y, z, yaw)
             else:
-                f = g["FBX"] / (n if n.endswith(".blend") else f"SO_{n if n[:4] in ('Bst_', 'Fsk_') else 'Sta_' + n}.blend"); f = f if f.exists() else g["W"].parents[1] / n
+                f = g["FBX"] / (n if n.endswith(".blend") else f"SO_{n if n[:4] in ('Bst_', 'Fsk_') else PRE[mapp] + n}.blend"); f = f if f.exists() else g["W"].parents[1] / n
                 g["stall"](g["modell"](f), x, y, z, yaw)
             bpy.context.view_layer.update(); tr = {}
             for o in set(bpy.context.scene.objects) - fore:

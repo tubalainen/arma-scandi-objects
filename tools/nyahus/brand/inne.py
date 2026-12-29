@@ -61,6 +61,21 @@ def band(x, y, z, rx, ry, h=.05, n=18, bak=True):
         ruta([(*q[0], z), (*q[1], z), (*q[1], z + h), (*q[0], z + h)], [(u[0], b), (u[1], b), (u[1], d), (u[0], d)], "grafik", (cos(tm) / rx, sin(tm) / ry, 0))
 
 
+def falla(bm, L):
+    """Rock i stället för larmjacka: säckbotten skärs bort, nederdelen vidgas och plattas mot väggen, och fållen blir rak och öppen med invikt kant."""
+    z1 = -L + .085; bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=(0, 0, z1), plane_no=(0, 0, 1), dist=1e-5, clear_inner=True); K = [e for e in bm.edges if e.is_boundary and all(abs(v.co.z - z1) < .002 for v in e.verts)]
+    q = bmesh.ops.extrude_edge_only(bm, edges=K)["geom"]; ny = [v for v in q if isinstance(v, bmesh.types.BMVert)]
+    for v in ny: v.co.z = -L + .004 * sin(v.co.x * 40)
+    for v in bm.verts:                                                                                          # vidgas jämnt från bröstet och ner
+        t = max(0, min(1, (-.30 - v.co.z) / max(.2, L - .30))); v.co.x *= 1 + .22 * t + .035 * t * sin(v.co.x * 55); v.co.y = -.045 + (v.co.y + .045) * (1 - .38 * t) + .010 * t * sin(v.co.x * 48 + 1)
+    K = [e for e in bm.edges if e.is_boundary and all(v.co.z < -L + .02 for v in e.verts)]; q = bmesh.ops.extrude_edge_only(bm, edges=K)["geom"]
+    for v in q:
+        if isinstance(v, bmesh.types.BMVert): v.co.z += .10; v.co.x *= .95; v.co.y = -.045 + (v.co.y + .045) * .80
+    K = [e for e in bm.edges if e.is_boundary and all(-L + .06 < v.co.z < -L + .14 for v in e.verts)]
+    if K: bmesh.ops.holes_fill(bm, edges=K, sides=0)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.normal_update()
+
+
 def larmjacka(x, y, z, nr=0, rz=0, mat="larm", band=True, skala=(.80, .84, 1.)):
     """Jacka med uträknat tygfall (jacka.py), upphängd i hanken på kroken, ärmarna in mot kroppen. z = kroken. band = reflexer: samma yta som tyget, skuren ur kroppen och lagd strax utanför."""
     J = JACKOR; l = min(form.LOD, 2); a, b, c, d = form.R["reflex"]; S_k = _np.array(skala); s2 = lambda u, v, f="farg_svart": (form.R[f][0] + (.1 + .5 * u) * (form.R[f][2] - form.R[f][0]), form.R[f][1] + (.1 + .5 * v) * (form.R[f][3] - form.R[f][1])); lag = lambda A: _np.concatenate([A[..., :2], _np.where(A[..., 2:] > -.095, -.095 + (A[..., 2:] + .095) * .30, A[..., 2:]) + .045], -1); R_ = lambda n: (lag(J[n]) * S_k).tolist()   # kragen faller ihop när ingen har jackan på sig
@@ -71,6 +86,7 @@ def larmjacka(x, y, z, nr=0, rz=0, mat="larm", band=True, skala=(.80, .84, 1.)):
             try: bm.faces.new([V[i] for i in f])
             except ValueError: pass
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces); L = -min(p[2] for p in R_(f"P{nr}_{l}")); bm.normal_update()
+        if not band: falla(bm, L)
         for z0, z1 in ((-L + .055, -L + .110), (-L * .58, -L * .58 + .055)) if band else ():
             q = bm.copy()
             for h in (z0, z1): bmesh.ops.bisect_plane(q, geom=[*q.verts, *q.edges, *q.faces], plane_co=(0, 0, h), plane_no=(0, 0, 1), dist=1e-5)
