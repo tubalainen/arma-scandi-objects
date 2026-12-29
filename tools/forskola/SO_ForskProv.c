@@ -201,6 +201,12 @@ class SO_ForskProv
 			}
 			vector m[4];
 			e.GetWorldTransform(m);
+			if (v.Count() > 5)		// höjt för hand, som i Game Master
+			{
+				m[3][1] = m[3][1] + v[5].ToFloat();
+				e.SetWorldTransform(m);
+				e.Update();
+			}
 			float lut = Math.Acos(Math.Clamp(m[1][1], -1, 1)) * Math.RAD2DEG;
 			Say("UTE " + v[0] + " mark " + g.ToString(-1, 1) + " grader, objektet lutar " + lut.ToString(-1, 2) + " grader, hojd over mark " + (m[3][1] - Y(m[3][0], m[3][2])).ToString(-1, 3) + " yaw " + Math3D.MatrixToAngles(m)[0].ToString(-1, 0) + " plats " + V(p));
 			if (v[1] == "Staket_2m" || v[1] == "Grind")
@@ -273,11 +279,11 @@ class SO_ForskProv
 			vector p = Vector(v[4].ToFloat() + (v[6].ToFloat() - v[4].ToFloat()) * s, 1.3, v[5].ToFloat() + (v[7].ToFloat() - v[5].ToFloat()) * s);
 			TraceParam t = new TraceParam();
 			t.Start = e.CoordToParent(p);
-			t.End = e.CoordToParent(p - "0 3 0");
+			t.End = e.CoordToParent(p - "0 11 0");
 			t.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
 			t.LayerMask = EPhysicsLayerPresets.Character;
 			float f = GetGame().GetWorld().TraceMove(t, null);
-			r += " " + (1.3 - 3 * f).ToString(-1, 2);
+			r += " " + (1.3 - 11 * f).ToString(-1, 2);
 		}
 		Say(r);
 	}
@@ -451,7 +457,7 @@ class SO_ForskProv
 		Say(r);
 	}
 
-	static int Ljus(IEntity e, float lv, float radie)
+	static int Ljus(IEntity e, float lv, float radie, bool skugga = false)
 	{
 		int n;
 		LightEntity l = LightEntity.Cast(e);
@@ -459,10 +465,11 @@ class SO_ForskProv
 		{
 			l.SetColor(Color.FromRGBA(255, 243, 222, 255), lv);
 			l.SetRadius(radie);
+			l.SetCastShadow(skugga);
 			n = 1;
 		}
 		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
-			n += Ljus(b, lv, radie);
+			n += Ljus(b, lv, radie, skugga);
 		return n;
 	}
 
@@ -553,7 +560,7 @@ class SO_ForskProv
 		else if (v[1] == "komp" && i >= 0)
 			Komp(s_aEnt[i]);
 		else if (v[1] == "ljus" && i >= 0 && s_aEnt[i])		// ljus <namn> <styrka> <räckvidd>
-			Say(string.Format("ljus %1 antal %2", v[3], Ljus(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat())));
+			Say(string.Format("ljus %1 antal %2", v[3], Ljus(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat(), v.Count() > 5 && v[5] == "1")));
 		else if (v[1] == "kollision")
 			Kollision();
 		else if (v[1] == "riv" && i >= 0)

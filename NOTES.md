@@ -735,6 +735,10 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Ytterdörrarnas insida är en egen materialplats, `Barracks_01_Door_INT`. Utan egen tilldelning visar den spelets kritvita, flagnade färg. Nu `Dorr_inne`, inte provad än.
 - Kartans gräs växte genom entrérampen och altanen. `kring_huset` har fått dekaler där också. Mössorna har egen textur, `Stick`. Rävgardinens "avskurna" rävar var veck, nu grundare.
 - Från 2026-12-29 går förskolans ändringar till grenen `forskola-algkalven` och en PR, inte direkt till main (ägaren: "Skapa PRs för allt"). Egen worktree: `.tmp\github\fsk-pr`. Rader i delade filer: `gm_objekt.py`, `run_gm.py`, `dampa.py`, `katalog.py`.
+- **Kort pass 2026-12-29 kl. 13 (import, ljus2, spel3):** dörrarnas insida bra. Alla 110 föremål sattes ut utan fel, men ett tiotal bilder skyms av provhuset eller högt gräs.
+- Ljus: medelljushet på dagen är 60-95 i spelets barack och 70-80 hos oss med LV 8 och räckvidd 7, alltså lika. LV 10 och uppåt bländar på natten. Lampor utan skuggor läcker genom tak och panel på natten: takhuvar och lister lyser. Provas nu: `CastShadow` på, LV 6-8 (`ljus3`).
+- Backe: trappan når marken i 15 grader. Entréstolparna svävade och spelets egen `Entry_Direct_01` syntes under plattan. Rättat med djupare platta, plintar, grund under altanen och tomt `Object` på de två entrédelarna. Inte provat än.
+- **Rättelse:** baksidan hamnar under mark redan i 8 grader när den vetter uppför, takfoten ligger då i markhöjd. Huset är 30 m långt: 2 grader ger ungefär en halv meter vid bakdörren. `ljus3` provar att höja huset 2,3 m i 8 grader.
 - Slitage på leksakerna 2026-12-29: materialet `SO_Fsk_lek` (8 x 8 rutor à 30 cm, ritas av `tex.py lek`) har trä, plåt, plast och tyg i flera slitnivåer med samma märken, så att nivåerna möts utan skarv. `slitet()` och `@sliten` i `form.py` väljer nivå per yta: kanter och zoner där barn tar i är mest nötta. Triangelantalet är i stort sett oförändrat (1 236 000 för hus och gård).
 - Workbench pass 1, 2026-12-29 09:52-09:58: import, ljusprov och gård OK. Kartans gräs är borta på gården, gardiner och krukor rätt. Lampornas LV gör liten skillnad på dagen eftersom exponeringen styrs av fönstren; vald nivå LV 6 och ljusare väggar och bröstning. Slitaget och de ljusare färgerna är inte provade i Workbench än (pass 2).
 - Vikt 2026-12-29 (`tools\forskola\vikt.py`, utan Workbench): huset 365 delar, 1 002 000 trianglar nära, 33 000 på sista LOD (137 000 före LOD3), 21 ljus utan skuggor. Hus och gård 520 delar, 1 227 000 nära, 56 000 på sista LOD (183 000 före). Skolan: 1 711 delar, 2 240 000 nära, 56 000 på sista LOD, 6 ljus. Egna texturer 257 MB (BC7). Lösa saker har fyra LOD: `form.glesa` gör LOD3 av LOD2. Fasad, rum, fönster, altan, entré och gräs har kvar sina tre med öppningarna. Kvar i Workbench: att LODFactors (5 2 1.5 1 1 1) byter till LOD3 först långt bort och att inget hoppar synligt genom fönstren, samt bildfrekvensen.
@@ -744,7 +748,7 @@ Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är p�
 **Provat i Workbench**
 - Hus, rum och gård på plan mark. Inga skriptfel. Dörrarna öppnas. Gångvägarna är fria utom till runda bordet i Blåbäret (möblerat rum, se nedan).
 - Växterna i fönstren (`tex_vaxt.py`, `vaxter.py`): rätt färg och ljus.
-- Slänt 8 och 15 grader: huset står lodrätt, grund och trappa räcker, gården följer marken. Med baksidan mot backen hamnar bakre delen under marken vid 15 grader.
+- Slänt 8 och 15 grader: huset står lodrätt, grund och trappa räcker, gården följer marken. Med baksidan mot backen hamnar bakre delen under marken (se rättelsen ovan, redan vid 8 grader).
 - Grinden öppnas och går att gå igenom. Huset rivs utan att något hänger kvar.
 - Klippt gräsmatta (`tex_gras.py`, `Grasmatta_01/_02`): fungerar på plan mark.
 

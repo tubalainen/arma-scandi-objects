@@ -95,6 +95,7 @@ def gmvy(n):
 
 PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "ljus": ["h0 hus 0.5 205 24"],
       "spel2": ["h8 hus 8 120 18", "h15 hus 15 200 18", "g8 gard 8 60 24", "g15 gard 15 60 24"] + [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360} 3" for k, o in (("s", "Staket_2m"), ("i", "Grind"), ("p", "Picknickbord"), ("f", "Forrad"), ("v", "Vagntak")) for g in (0, 8, 15)] + ["h1 hus 0.5 20 20", "b0 Bord 0.5 0 3", "k0 Kapprad_01 0.5 0 3"],
+      "ljus3": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "h8 hus 8 120 18", "h15 hus 15 200 18", "bak8 hus 8 300 18", "hoj8 hus 8 120 18 2.3"],
       "ljus2": ["h0 hus 0.5 205 24", "b9 v_barack 0.5 205 24", "h8 hus 8 120 18", "h15 hus 15 200 18"],
       "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
 
@@ -126,6 +127,21 @@ def plan(steg):
         L += ["2500 tid 14.5"]
         for g in ("h8", "h15"):
             L += vy(g, {f"tr_{g}_a": ("9 1 30", "0 -1.5 18"), f"tr_{g}_b": ("-9 4 -28", "0 0 -19")}) + [f"300 yta {g} entre 0 31 0 13"]
+    elif steg == "ljus3":                                                         # skuggor eller inte: läcker ljuset, vad kostar det; sedan entrén och altanen i backe
+        rum = ("lingonet", "blabaret2", "korridor", "matrum")
+        fall = {"a": "6 4.2 0", "b": "6 7 1", "c": "7 7 1", "d": "8 7 1"}
+        for tid in (14.5, 23):
+            L += [f"2500 tid {tid}"]
+            for k, v in fall.items():
+                L += [f"600 ljus h0 {v}"] + vy("h0", {f"lk{'n' if tid > 20 else 'd'}{k}_{n}": RUM["in_" + n] for n in (rum if tid < 20 else rum[::2])} | ({f"lkn{k}_ute": RUM["hus_sida"], f"lkn{k}_fram": RUM["hus_fram2"]} if tid > 20 else {}), 3500)
+                if tid < 20 and k in "ad":
+                    for n, p in FPS:
+                        if "h0" in p:
+                            L += [f"4000 kam {p}", f"3400 mat {k}_{n}"]
+        L += ["2500 tid 14.5"]
+        for g in ("h0", "h8", "h15"):
+            L += vy(g, {f"tr3_{g}_a": ("9 1 30", "0 -1.5 18"), f"tr3_{g}_b": ("-9 1.5 26", "0 -1 15"), f"tr3_{g}_c": ("-7 3 -27", "0 0 -18")}) + [f"300 yta {g} entre 0 31 0 13"]
+        L += vy("bak8", {"tr3_bak8": ("9 0 -30", "0 -1.5 -18"), "tr3_bak8_b": ("-8 0 -28", "0 -1 -17")}) + ["300 yta bak8 bak 0 -15 0 -31"] + vy("hoj8", {"tr3_hoj8_a": ("9 1 30", "0 -1.5 18"), "tr3_hoj8_b": ("-9 4 -28", "0 0 -19")}) + ["300 yta hoj8 fram 0 31 0 13", "300 yta hoj8 bak 0 -15 0 -31"]
     elif steg == "spel1":
         L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
         L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]

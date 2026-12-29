@@ -167,7 +167,9 @@ def trappa(w, n=46):
 def entre():
     """Entrétak 5,2 x 2,5 m med skylten i framkant, platta och ramp. Origo = marken vid husets vägg."""
     W, D = 5.2, 2.5
-    platta_ramp(3.4, 2.7, .115, 1.5)
+    platta_ramp(3.4, 2.7, .115, 1.5, 8.6)                                             # ner till trappans botten: i en brant backe syns sidan
+    for x, y in ((s * (W / 2 - .16), y) for s in (-1, 1) for y in (.22, D - .2)):
+        lada(x - .15, x + .15, y - .15, y + .15, -8.6, -.02, "betong", .012, adr=0, k="concrete")      # plintar under stolparna
     for x, y, f in ((-W / 2 + .16, D - .2, "malat_bla"), (W / 2 - .16, D - .2, GU), (-W / 2 + .16, .22, GU), (W / 2 - .16, .22, "malat_bla")):
         lada(x - .07, x + .07, y - .07, y + .07, -1.4, 2.62, f, .012, adr=2, k="wood")
         lada(x - .085, x + .085, y - .085, y + .085, .0, .14, "stal", .004)
@@ -220,6 +222,8 @@ def altan():
     for i in range(16):
         y = .035 + i * (D - .0) / 16
         lada(-W / 2 - .03, W / 2 + .03, y, y + .112, .085, .113, TR, .004, adr=0)
+    lada(-W / 2 + .06, W / 2 - .06, .0, D - .05, -8.6, -.03, "betong", .012, adr=0, k="concrete")      # grund som bara syns i brant backe
+    lada(-.80, .80, D - .049, D + 1.24, -8.6, -.03, "betong", .012, adr=0, k="concrete")
     kol(-W / 2, W / 2, 0, D + .03, -.9, .113)
     for i in range(10):
         with at(0, D + .035, .113, rx=-math.degrees(math.atan(.105 / 1.25))):
