@@ -225,7 +225,7 @@ def prefabar():
             continue
         x = egen(f"{A}/SO_{n}.xob")
         if not v["col"]:                                                            # mattor, bilder, små leksaker: bara att se på
-            ut(prel(k), f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{x}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n}}\n', EP)
+            ut(prel(k), f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{x}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n}}\n', EP)
         elif k in HUSDEL:                                                           # följer huset, med kollision men utan egen rivning
             ut(prel(k), f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{x}"\n   LODFactors {{\n    12 6 2 1 1\n   }}\n  }}\n  RigidBody "{{{gid("rb:" + k)}}}" {{\n   ModelGeometry 1\n   Static 1\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n}}\n', EP)
         else:

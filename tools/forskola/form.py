@@ -366,6 +366,83 @@ def tavla(ruta, x, y, z, w, h, t=.004, kant="farg:creme"):
     bild(ruta, x, y + t + .0018, z, w, h)
 
 
+HELA = ("Fasad", "Rum", "Fonster", "Altan", "Entre", "Grasmatta_")                      # huset och gräset har bara sina tre LOD
+
+
+def glesa(F, namn):
+    """LOD3 för lösa saker, långt bort: smådelar bort och resten hopslaget ur LOD2, ungefär en fjärdedel kvar, högst 420 trianglar."""
+    import bpy
+    mats = sorted({f[3] for f in F})
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    n0 = 0
+    for P, U, n, m, *_ in F:
+        V, U = [Vector(p) for p in P], list(U)
+        g = sum(((V[i] - V[0]).cross(V[(i + 1) % len(V)] - V[0]) for i in range(len(V))), Vector())
+        if g.dot(Vector(n)) < 0:
+            V, U = V[::-1], U[::-1]
+        q = bm.faces.new([bm.verts.new(v) for v in V])
+        q.material_index = mats.index(m)
+        n0 += len(P) - 2
+        for l, u in zip(q.loops, U):
+            l[uv].uv = u
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=2e-4)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    kvar, delar = set(bm.faces), []
+    while kvar:
+        o, d = [kvar.pop()], []
+        while o:
+            y = o.pop()
+            d.append(y)
+            for e in y.edges:
+                for z in e.link_faces:
+                    if z in kvar:
+                        kvar.discard(z), o.append(z)
+        P = [v.co for y in d for v in y.verts]
+        L = sorted(max(p[i] for p in P) - min(p[i] for p in P) for i in range(3))
+        delar.append((L[2] * L[1] + .1 * L[2] ** 2, sum(y.calc_area() for y in d), d))
+    delar.sort(key=lambda q: -q[0])
+    tot, sum_, bort, antal = sum(q[0] for q in delar), 0, [], 0
+    for i, (v, _, d) in enumerate(delar):                                            # de delar som syns mest, tills 96 % av storleken är med
+        if i and (sum_ > .96 * tot or antal > 60):
+            bort += d
+        else:
+            sum_ += v
+            antal += 1
+    bmesh.ops.delete(bm, geom=bort, context="FACES")
+    mal = max(90, min(420, round(n0 * .25)))
+    me = bpy.data.meshes.new("gles")
+    bm.to_mesh(me)
+    n1 = len(bm.faces)
+    bm.free()
+    o = bpy.data.objects.new("gles", me)
+    bpy.context.scene.collection.objects.link(o)
+    if n1 > mal:
+        q = o.modifiers.new("d", "DECIMATE")
+        q.ratio, q.use_collapse_triangulate = mal / n1, True
+        bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uv = bm.loops.layers.uv.active
+    bm.normal_update()
+    ut = []
+    for y in bm.faces:
+        if y.calc_area() < 1e-7:
+            continue
+        N = []
+        for l in y.loops:
+            z = sum((h.normal * h.calc_area() for h in l.vert.link_faces if h.normal.dot(y.normal) > .6), Vector())
+            z = z.normalized() if z.length > 1e-12 else y.normal
+            N.append(tuple(z if z.dot(y.normal) > .3 else y.normal))
+        ut.append(([tuple(v.co) for v in y.verts], [tuple(l[uv].uv) for l in y.loops], tuple(y.normal), mats[y.material_index], (3,), N))
+    bm.free()
+    bpy.data.objects.remove(o)
+    print("   LOD3", namn, n0, "->", len(ut), flush=True)
+    return ut
+
+
 def bygg(namn, fn, *a, **k):
     global LOD, MOD
     MOD = M(namn)
@@ -378,6 +455,10 @@ def bygg(namn, fn, *a, **k):
         fn(*a, **k)
     LOD = 0
     alla = MOD.f + MOD.fardiga
+    modell.ALL = (0, 1, 2)
+    if not namn[4:].startswith(HELA):
+        modell.ALL = (0, 1, 2, 3)
+        MOD.fardiga += glesa([f for f in alla if 2 in f[4]], namn)
     if not MOD.f:
         MOD.f.append(MOD.fardiga.pop())
     yta = sorted({c[2].rsplit("_", 1)[0] for c in MOD.col})

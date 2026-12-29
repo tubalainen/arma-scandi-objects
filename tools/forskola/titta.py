@@ -15,8 +15,9 @@ s = bild.scen((1500, 1100), 40, .8)
 s.view_settings.view_transform = "Standard"
 obs = []
 for n in namn:
+    n, _, l = n.partition("@")                                                        # Namn@3 visar LOD3
     with bpy.data.libraries.load(str(RT / f".tmp/forskola/fbx/SO_Fsk_{n}.blend")) as (a, b):
-        b.objects = [o for o in a.objects if o.endswith("_LOD0")]
+        b.objects = [o for o in a.objects if o.endswith("_LOD" + (l or "0"))]
     obs.append(b.objects[0])
 kol, x, y, rad, hogst = int(kol), 0., 0., 0., 0.
 BB = [[1e9] * 3, [-1e9] * 3]
