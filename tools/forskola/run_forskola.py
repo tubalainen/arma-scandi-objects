@@ -98,6 +98,10 @@ PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 
       "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
 
 
+FPS = (("tomt", "g0 -60 4 40 -160 1 90"), ("200m", "g0 -140 14 -160 0 1 -10"), ("90m", "g0 -62 8 -72 0 1 -10"), ("gard", "g0 -9 2 -40 0 1 -16"), ("fram", "h0 5 1.8 32 0 1.5 13"), ("blabaret", "h0 " + " ".join(RUM["in_blabaret2"])),
+       ("lingonet", "h0 " + " ".join(RUM["in_lingonet"])), ("korridor", "h0 " + " ".join(RUM["in_korridor"])), ("tomt2", "g0 -60 4 40 -160 1 90"))
+
+
 def plan(steg):
     L = ["14000 ut", "1500 tid 14.5"]
     if steg == "gras":
@@ -114,6 +118,8 @@ def plan(steg):
         L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
         L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]
         L += vy("h0", {"oppen_entre": ("3.0 1.7 19", "0 1.4 13.8"), "oppen_bak": ("-3.6 1.7 -21", "0 1.4 -16.2"), "oppen_korridor": ("0 1.65 5.2", "0 1.2 -8")}) + ["300 komp g0"] + vy("g0", GARDEN, 2600)
+        for n, p in FPS:                                                            # bildfrekvens: tomt fält som jämförelse, sedan närmare och in
+            L += [f"4000 kam {p}", f"3400 mat {n}"]
     elif steg == "spel2":
         for g in ("h8", "h15"):
             L += [f"2500 ned {g} 30 0 4 1.5", f"500 bild lut_{g}", f"2000 ned {g} 26 90 3 1.5", f"500 bild sida_{g}", f"2000 ned {g} 26 180 5 1.5", f"500 bild upp_{g}", f"300 yta {g} entre 0 19 0 13", f"300 yta {g} bak 0 -15 0 -22"]

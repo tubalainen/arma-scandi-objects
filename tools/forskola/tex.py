@@ -641,6 +641,12 @@ if "rum" in VAL:                                                              # 
     ut_ = falu * (1 - nott[..., None]) + np.array((132, 112, 92), np.float32) * nott[..., None]
     ut_ = ut_ * (1 - jord[..., None]) + np.array((92, 76, 58), np.float32) * jord[..., None]
     spara("Panel", ut_, .84 + jord * .1, (a - G(a, 8)) * 10 - nott * .5)
+    # på håll: samma panel med läkterna målade, så att de tonas bort i stället för att hackas upp
+    x_ = np.abs(((np.arange(W, dtype=np.float32) + .5) / W * 6 + .5) % 1 - .5) * .2                  # meter till närmaste läkts mitt
+    skugga = np.clip((x_ - .0225) / .002, 0, 1) * np.clip((.040 - x_) / .012, 0, 1)
+    pf = ut_ * (1 - .42 * skugga)[None, :, None]
+    small = np.stack([np.asarray(Image.fromarray(pf[..., i].astype(np.float32)).resize((1024, 2048), Image.BOX)) for i in range(3)], 2)
+    spara("Panelfar", small, .88, np.zeros((2048, 1024), np.float32))
     im = [Image.open(UT / f"SO_Fsk_{n}_BCR.tif").convert("RGB").resize((700, 700)) for n in ("Golv", "Brost", "Kakel", "Panel")]
     ark = Image.new("RGB", (2800, 700)); [ark.paste(b, (i * 700, 0)) for i, b in enumerate(im)]; ark.save(ROOT / ".tmp/forskola/rumtex.jpg")
 RF.write_text(json.dumps(R, indent=0), encoding="utf-8")

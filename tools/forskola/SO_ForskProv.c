@@ -455,9 +455,36 @@ class SO_ForskProv
 		return n;
 	}
 
+	static string s_sMat;
+	static int s_iMatSlut, s_iProv;
+	static float s_fFps, s_fRita, s_fGpu, s_fMax;
+
+	//! Bildfrekvens: medel över mättiden
+	static void Mat(int nu)
+	{
+		if (s_sMat.IsEmpty())
+			return;
+		ProfileData d = System.GetProfileData();
+		if (d)
+		{
+			s_iProv++;
+			s_fFps += d.FPS;
+			s_fRita += d.RenderTimeMs;
+			s_fGpu += d.GPUTimeMs;
+			if (d.FrameTimeMs > s_fMax)
+				s_fMax = d.FrameTimeMs;
+		}
+		if (nu < s_iMatSlut)
+			return;
+		float n = Math.Max(1, s_iProv);
+		Say("FPS " + s_sMat + " fps " + (s_fFps / n).ToString(-1, 1) + " rita " + (s_fRita / n).ToString(-1, 2) + " gpu " + (s_fGpu / n).ToString(-1, 2) + " max " + s_fMax.ToString(-1, 2) + " prov " + s_iProv.ToString());
+		s_sMat = "";
+	}
+
 	static void Wb()
 	{
 		int nu = System.GetTickCount();
+		Mat(nu);
 		if (nu < s_iNasta || s_bKlar)
 			return;
 		if (s_iSteg == 0)
@@ -525,6 +552,16 @@ class SO_ForskProv
 			SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(s_aEnt[i]);
 			if (ed)
 				ed.Delete(true);
+		}
+		else if (v[1] == "mat")
+		{
+			s_sMat = v[2];
+			s_iMatSlut = nu + 3000;
+			s_iProv = 0;
+			s_fFps = 0;
+			s_fRita = 0;
+			s_fGpu = 0;
+			s_fMax = 0;
 		}
 		else if (v[1] == "kvar" && i >= 0)
 			Kvar("WB", v[3], i);

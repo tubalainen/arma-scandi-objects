@@ -336,6 +336,22 @@ def tradjur(x, y, z, sort, f, rz=0, s=1.):
 
 
 
+def hyllslitage(x0=-.6, x1=.6, d=.39, z=.799, h=.70):
+    """Använd björkhylla: tusch, muggringar och skrap på skivan, klistermärkesrester och kludd på gavlarna."""
+    if form.LOD:
+        return
+    q, e_ = form.MOD.rnd, .0007
+    for namn, b, (u, v) in (("stank", .30, (.30, .10)), ("under", .36, (.30, .30)), ("tusch", .34, (.05, .55))):
+        x, w = x0 + .02 + (x1 - x0 - .04 - b) * q.random(), min(d - .03, b)
+        slitruta(namn, [(x, .012, z + e_), (x + b, .012, z + e_), (x + b, .012 + w, z + e_), (x, .012 + w, z + e_)], (0, 0, 1), u, u + .36, v, v + .36 * w / b)
+        e_ += .0004
+    for s in (-1, 1):
+        x = (x1 if s > 0 else -x1) + s * .0098
+        for namn, b, y, zz in (("tejp", .30, .03, .16 + (h - .50) * q.random()), ("kladd1" if s > 0 else "kladd2", .34, .02, .12), ("tusch", .28, .06, .10 + .2 * q.random())):
+            o = s * {"tejp": .0008, "tusch": .0004}.get(namn, 0)
+            slitruta(namn, [(x + o, y, zz), (x + o, y + b, zz), (x + o, y + b, zz + b), (x + o, y, zz + b)], (s, 0, 0), .15, .75, .15, .75)
+
+
 def hylla_lek(v=0):
     """Låg öppen hylla 1,2 x 0,38 x 0,8 med lådor, klossar, spel, böcker."""
     for x in (-.6, -.2, .2, .6):
@@ -374,6 +390,7 @@ def hylla_lek(v=0):
             pappershog(x, .2, z), pappershog(x - .01, .2, z + .042)
         elif typ == "burkar":
             burkar(x, .22, z)
+    hyllslitage()
     if v == 0:
         with at(-.38, .2, .799, rz=20, s=2.4):
             bil("rod")
@@ -579,6 +596,11 @@ def bokhylla():
                 lada(-.093, .093, -t, 0, 0, .256, K_ + "creme", 0)
                 bild(f"bok{b}", 0, .0026, .128, .19, .26)
                 lada(-.096, -.0935, -t - .001, .0005, -.001, .258, K_ + FYRA[b % 6], 0)
+    if form.LOD == 0:
+        for q_ in (-1, 1):
+            x = q_ * .5698
+            for namn, w, y, z, o in (("kladd1" if q_ > 0 else "kladd2", .22, .02, .10, 0), ("tejp", .19, .03, .34, .0005), ("tusch", .20, .02, .22, .0003)):
+                slitruta(namn, [(x + q_ * o, y, z), (x + q_ * o, y + w, z), (x + q_ * o, y + w, z + w), (x + q_ * o, y, z + w)], (q_, 0, 0), .2, .7, .2, .7)
     kol(-.57, .57, 0, .26, 0, .92)
 
 
@@ -890,6 +912,22 @@ def koja():
         r += .010 * sin(a * 21) * (1 - v) + .007 * sin(v * 9 + a * 5)
         return (r * cos(a) * 1.02, r * sin(a) * 1.02, h + .012 * sin(a * 11) * (1 - v))
     duk(F_, "tyg:blad", 56, 12, .004)
+    if form.LOD == 0:                                                                  # smutsig fåll, kludd i barnhöjd och en lagning
+        def yta(u, v, o):
+            p = Vector(F_(u, v)); m = Vector((p.x, p.y, 0)).normalized()
+            return p + m * o
+        def pa(namn, u0, u1, v0, v1, o, c=(0, 0, 1, 1)):
+            for i in range(12):
+                for j in range(4):
+                    a, b, k, l = u0 + (u1 - u0) * i / 12, u0 + (u1 - u0) * (i + 1) / 12, v0 + (v1 - v0) * j / 4, v0 + (v1 - v0) * (j + 1) / 4
+                    P = [yta(a, k, o), yta(b, k, o), yta(b, l, o), yta(a, l, o)]
+                    n_ = (P[1] - P[0]).cross(P[3] - P[0]).normalized()
+                    n_ = -n_ if n_.dot(Vector((P[0].x, P[0].y, 0))) < 0 else n_
+                    f_ = lambda t, x, y: x + (y - x) * t
+                    slitruta(namn, P, tuple(n_), f_(i / 12, c[0], c[2]), f_((i + 1) / 12, c[0], c[2]), f_(j / 4, c[1], c[3]), f_((j + 1) / 4, c[1], c[3]))
+        for i in range(5):
+            pa("jord", i / 5, (i + 1) / 5, .004, .20, .0062, (i / 5, .0, (i + 1) / 5, .55))
+        pa("kladd1", .02, .20, .16, .52, .0066, (.1, .1, .9, .9)), pa("kladd2", .80, .98, .14, .50, .0066, (.1, .1, .9, .9)), pa("tusch", .66, .80, .10, .36, .0070, (.1, .1, .8, .7))
     for s in (-1, 1):                                                                  # uppknuten flik i öppningen
         ror([(s * .20, .50, .42), (s * .27, .47, .40)], .006, K_ + "rod", 6)
     svarv([(.085, 1.30), (.095, 1.34), (.085, 1.38)], "tyg:rott", 16, 60, tat=False)
@@ -1036,7 +1074,13 @@ def dockvagn():
             z = .565 + .10 * v + .008 * sin(u * 5)
             t, a = (z - .53) / .13, .02 + .27 * u + .03 * v
             return ((.165 + .025 * t + .0035) * cos(a), .02 + (.37 + .035 * t + .0035) * sin(a), z)
-        duk(lapp, "tyg:prick", 6, 3, .002)
+        duk(lapp, "tyg:senap", 6, 3, .002)
+        if form.LOD == 0:                                                              # stygn runt om, som på nallen
+            for k in range(26):
+                t = k / 26 * 4
+                u, v = ((t, 0), (1, t - 1), (3 - t, 1), (0, 4 - t))[int(t)]
+                du, dv = ((0, 1), (-1, 0), (0, -1), (1, 0))[int(t)]
+                ror([Vector(lapp(u + du * .10, v + dv * .16)) * 1.004, Vector(lapp(u - du * .06, v - dv * .10)) * 1.001], .0016, K_ + "svart", 3)
     with at(0, .02, .315, s=.62):
         nalle("creme", "bla")
 

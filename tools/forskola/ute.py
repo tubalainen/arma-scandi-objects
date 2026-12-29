@@ -1,6 +1,7 @@
 r"""Förskolans utsida och gård: panel på baracken (husets koordinater), entrétak, bakre altan, staket, grind, gårdssaker."""
 from form import *  # noqa: F401,F403
 import form
+import bmesh
 from inne import K_, B_, FYRA, skruvar, MOD_rnd
 RO, LJ, GU, TR = "malat_falu", "malat_ljus", "malat_gul", "tra"
 # mätt i spelets modell: fönsterhål (z0, z1) på långsidorna, y 1.15-2.57; höga fönster y 1.86-2.57
@@ -38,11 +39,11 @@ def vagg(s0, s1, topp, hal, dorr=None, bot=BOT, foder=True, gul=()):
             X = T[-1]
             P = [Vector((a, TJ, p)), Vector((b, TJ, p)), Vector((b, TJ, zb)), Vector((a, TJ, za))]
             N = E(X.to_3x3() @ Vector((0, 1, 0)))
-            form.MOD.f.append(([E(X @ v) for v in P], [(v.x / 1.2 + o[0], hojd(v.z)) for v in P], N, "panel", (form.LOD,), None))
+            form.MOD.f.append(([E(X @ v) for v in P], [(v.x / 1.2 + o[0], hojd(v.z)) for v in P] if form.LOD == 0 else [((v.x - s0) / (s1 - s0) * n / 6, hojd(v.z)) for v in P], N, "panel" if form.LOD == 0 else "panelfar", (form.LOD,), None))
             if p == bot or form.LOD == 0:                                           # underkant och överkant
                 P = [Vector((a, 0, p)), Vector((b, 0, p)), Vector((b, TJ, p)), Vector((a, TJ, p))]
                 form.MOD.f.append(([E(X @ v) for v in P], [(v.x / 1.2, v.y / .6) for v in P], E(X.to_3x3() @ Vector((0, 0, -1))), RO, (form.LOD,), None))
-    if form.LOD < 2:
+    if form.LOD == 0:                                                               # längre bort är läkterna målade i panelen
         for g in G_[1:-1]:
             for p, q in fria(g - .001, g + .001):
                 if any(h[0] - .15 < g < h[1] + .15 and not (h[0] < g < h[1]) for h in alla):   # fodret ligger här: läkten delas runt fodret
@@ -81,6 +82,7 @@ def lakt(g, p, q):
     lada(g - LK / 2, g + LK / 2, TJ - .004, TJ + .022, p, q, "panel", .003, adr=2, uv=lambda v: (v[0] / 1.2 + v[1] / 1.2 + o, hojd(v[2])))
 
 
+hojd_ = hojd
 GU_ = .026                                                                          # gavelpanelen utanför barackens egna läkter på gavelspetsen
 
 
@@ -135,7 +137,7 @@ def skorstenar():
     for i, (x, z, h) in enumerate(SKORSTEN):
         lada(x - .245, x + .245, z - .245, z + .245, 3.45, h + .02, "plat", .006, adr=2)
         for s in (-1, 1):                                                             # ståndfalsar
-            if form.LOD < 2:
+            if form.LOD == 0:
                 lada(x + s * .08 - .006, x + s * .08 + .006, z - .262, z + .262, 3.45, h - .02, "plat", .001, adr=2), lada(x - .262, x + .262, z + s * .08 - .006, z + s * .08 + .006, 3.45, h - .03, "plat", .001, adr=2)
         lada(x - .30, x + .30, z - .30, z + .30, h + .02, h + .055, "plat", .008)
         kol(x - .25, x + .25, z - .25, z + .25, 3.5, h, "metal")
@@ -362,7 +364,7 @@ def trehjuling(f):
 @sliten("plast", 1)
 def hink(x, y, z, f, rz=0, sand=True, s=1.):
     with at(x, y, z, rz=rz, s=s):
-        svarv([(.058, 0), (.078, .13), (.083, .13), (.083, .137), (.075, .137), (.056, .005), (0, .005)], K_ + f, 24)
+        svarv([(.054, 0), (.058, .003), (.078, .128), (.083, .130), (.0845, .1335), (.083, .137), (.075, .137), (.056, .005), (0, .005)], K_ + f, 40)
         if sand:
             svarv([(.070, .105), (.04, .122), (0, .128)], "sand", 18, 60, tat=False)
         ror([(.081, 0, .125), (.075, .03, .17), (0, .06, .215), (-.075, .03, .17), (-.081, 0, .125)], .004, K_ + "creme", 6, .05)
@@ -375,6 +377,18 @@ def spade(x, y, z, f, rz=0, rx=0):
         duk(lambda u, v: ((u - .5) * .085 * (1 - .35 * v ** 3), -.13 * v, .010 + .018 * (2 * u - 1) ** 2), K_ + f, 8, 6, .004)
 
 
+def form_(x, y, f):
+    """Sandform som ligger upp och ned: rundad blomma med åtta mjuka blad."""
+    n = 64 if form.LOD == 0 else 16 if form.LOD == 1 else 8
+    bm = bmesh.new()
+    Q = [[bm.verts.new((x + r * (1 + b * cos(8 * a)) * cos(a), y + r * (1 + b * cos(8 * a)) * sin(a), z)) for a in (2 * pi * i / n for i in range(n))] for r, z, b in ((.052, 0, .03), (.0525, .004, .03), (.048, .006, .07), (.044, .028, .07), (.040, .034, .06), (.032, .036, .04))]
+    for a, b in zip(Q, Q[1:]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bm.faces.new(Q[-1])
+    form.obj(bm, f, 50, adr=2)
+
+
 @sliten("plast", 1)
 def sandleksaker():
     hink(0, 0, 0, "rod"), hink(.30, .16, .078, "bla", 40, False) if False else None
@@ -384,7 +398,7 @@ def sandleksaker():
     svarv([(.075, 0), (.05, .03), (.056, .034), (.05, .06), (.035, .064), (.04, .070), (0, .085)], "sand", 22, x=-.25, y=.12)
     svarv([(.072, 0), (.052, .055), (.0, .060)], "sand", 20, x=-.36, y=-.03)
     for i, (x, y, f, r) in enumerate(((-.16, .26, "orange", 5), (.06, .28, "turkos", 40), (.42, -.08, "gul", 12))):
-        svarv([(.050, .0), (.046, .010), (.040, .034), (.0, .036)], K_ + f, 8, x=x, y=y)
+        form_(x, y, K_ + f)
     with at(-.38, .32, 0, rz=30, s=3.0):
         from inne import bil
         bil("gul")
@@ -469,8 +483,8 @@ def forrad():
                 a, b = -D / 2 + D * i / n, -D / 2 + D * (i + 1) / n
                 X = T[-1]
                 P = [Vector((a, TJ, .12)), Vector((b, TJ, .12)), Vector((b, TJ, f(b))), Vector((a, TJ, f(a)))]
-                form.MOD.f.append(([E(X @ v) for v in P], [(v.z / 1.2 + i * .37, (v.x - a) / .6 + i * .21) for v in P], E(X.to_3x3() @ Vector((0, 1, 0))), RO, (form.LOD,), None))
-                if i and form.LOD < 2:
+                form.MOD.f.append(([E(X @ v) for v in P], [(v.z / 1.2 + i * .37, (v.x - a) / .6 + i * .21) for v in P] if form.LOD == 0 else [((v.x + D / 2) / D * n / 6, hojd_(v.z)) for v in P], E(X.to_3x3() @ Vector((0, 1, 0))), RO if form.LOD == 0 else "panelfar", (form.LOD,), None))
+                if i and form.LOD == 0:
                     lakt(a, .12, f(a))
         for t in (-1, 1):
             x, y = s * W / 2, t * D / 2
@@ -484,7 +498,7 @@ def forrad():
         for s in (-1, 1):
             lada(s * (W / 2 + .17) - .011, s * (W / 2 + .17) + .011, -D / 2 - .20, D / 2 + .24, -.10, .022, LJ, .003, adr=1)
         lada(-W / 2 - .18, W / 2 + .18, D / 2 + .241, D / 2 + .263, -.10, .022, LJ, .003, adr=0)
-        for i in range(8):
+        for i in range(8 if form.LOD == 0 else 0):
             x = -W / 2 - .10 + i * (W + .2) / 7
             lada(x - .012, x + .012, -D / 2 - .218, D / 2 + .258, .037, .060, "plat", .002)
     kol(-W / 2 - .05, W / 2 + .05, -D / 2 - .05, D / 2 + .05, -.5, 2.02), kol(-W / 2 - .18, W / 2 + .18, -D / 2 - .2, D / 2 + .25, 2.02, 2.28)
