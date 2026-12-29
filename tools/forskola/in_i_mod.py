@@ -113,7 +113,7 @@ def slot(nat, meny="gm", imp=False):
             def prov():
                 ur_mod()
                 return K.spel(rensa=False)
-            if meny in ("slit2", "slit3"):
+            if meny in ("slit2", "slit3", "slit4"):
                 steg = (("import", F.importera), ("installera", installera), ("menybilder", lambda: bilder_ur_mod(meny)), ("menyimport", menyimport), ("lagg in", installera))
             elif meny == "racke":
                 steg = (("import", F.importera), ("installera", installera), ("menybilder", lambda: bilder_ur_mod("meny")), ("menybilder 2", lambda: bilder_ur_mod("meny2")), ("menyimport", menyimport), ("lagg in", installera), ("bilder", bilder_ur_mod))         # aldrig samma filer i mod\\ och provaddonet: spelet slår ihop dem och får dubbla komponenter
@@ -133,4 +133,4 @@ def slot(nat, meny="gm", imp=False):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    raise SystemExit(slot("nat" in sys.argv[1], "slit2" if "slit2" in sys.argv[1] else "slit3" if "slit3" in sys.argv[1] else "racke" if "racke" in sys.argv[1] else "bara" if "bara" in sys.argv[1] else "meny" if "meny" in sys.argv[1] else "gm", "import" in sys.argv[1]) if sys.argv[1].startswith("slot") else bilder())
+    raise SystemExit(slot("nat" in sys.argv[1], "slit2" if "slit2" in sys.argv[1] else "slit3" if "slit3" in sys.argv[1] else "slit4" if "slit4" in sys.argv[1] else "racke" if "racke" in sys.argv[1] else "bara" if "bara" in sys.argv[1] else "meny" if "meny" in sys.argv[1] else "gm", "import" in sys.argv[1]) if sys.argv[1].startswith("slot") else bilder())

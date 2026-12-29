@@ -54,9 +54,9 @@ def farg(T, r):
         lod = (lod / lod.std() - .8).clip(0, 2)
         if ljus:
             blank = i == 14                                                       # porslin: bara en svag gul hinna, repor och ränder ser ut som marmor
-            t = mot(t * np.array((.955, .945, .905), np.float32), (140, 122, 88), G(fl, 14, mode="wrap") * .11 if blank else fl * .14 + lod * .045)
+            t = mot(t * np.array((.965, .96, .945), np.float32), (138, 128, 108), G(fl, 14, mode="wrap") * .06 if blank else fl * .07 + lod * .025)
             if not blank:
-                t = mot(t, (92, 86, 78), streck(k, k, 36, s + 3, 8, 60) * .34)
+                t = mot(t, (92, 86, 78), streck(k, k, 36, s + 3, 8, 60) * .22)
         else:
             t = mot(t, (138, 130, 118) if t.mean() > 60 else (92, 88, 82), fl * .10 + .035)
             t = mot(t, (205, 200, 188) if t.mean() > 60 else (118, 114, 108), streck(k, k, 60, s + 3, 8, 90) * .36)

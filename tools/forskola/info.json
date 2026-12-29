@@ -4299,11 +4299,12 @@
    "SO_Fsk_golv_gul_28EDD44FC940AA38",
    "SO_Fsk_kakel_EAEBF94199C75DE7",
    "SO_Fsk_malat_ljus_601C272FAA78CE16",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   9186,
+   9184,
    2082,
    194
   ],
@@ -5647,7 +5648,7 @@
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   880,
+   878,
    322,
    266,
    90

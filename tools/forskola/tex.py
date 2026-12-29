@@ -8,10 +8,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.ndimage import gaussian_filter as G
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from bruk import bruk  # noqa: E402
 ROOT = HERE.parents[1]
 UT = ROOT / ".tmp/forskola/tex"
 UT.mkdir(parents=True, exist_ok=True)
-VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum", "plysch", "lek", "stick"]
+VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "slit2", "rum", "plysch", "lek", "stick"]
 las = lambda n: Image.open(HERE / f"kalla/{n}.jpg").convert("RGB")
 F = lambda n, s: ImageFont.truetype(f"C:/Windows/Fonts/{n}.ttf", s)
 RF = HERE / "rutor.json"
@@ -24,7 +26,7 @@ def brus(n, s, seed):
 
 
 def spara(namn, rgb, rough, h=None, styrka=1., ao=1., metall=0.):
-    rgb = np.asarray(rgb, np.float32)
+    rgb, rough = bruk(namn, np.asarray(rgb, np.float32), rough, R)                      # lätt slitage, se bruk.py
     Image.fromarray(np.dstack([rgb, np.broadcast_to(np.asarray(rough, np.float32), rgb.shape[:2]) * 255]).clip(0, 255).astype("uint8"), "RGBA").save(UT / f"SO_Fsk_{namn}_BCR.tif", compression=None)
     if h is not None:
         dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2 * styrka, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / 2 * styrka
@@ -326,7 +328,7 @@ if "stick" in VAL:                                                            # 
 
 if "farg" in VAL:                                                             # 4 x 4 rutor à 512
     K = 512
-    FN = {"rod": (166, 48, 38), "gul": (224, 172, 48), "bla": (52, 98, 152), "gron": (86, 134, 74), "orange": (206, 112, 44), "creme": (222, 214, 194), "ljusgra": (182, 184, 180), "morkgra": (74, 78, 80),
+    FN = {"rod": (166, 48, 38), "gul": (224, 172, 48), "bla": (52, 98, 152), "gron": (86, 134, 74), "orange": (206, 112, 44), "creme": (219, 214, 201), "ljusgra": (182, 184, 180), "morkgra": (74, 78, 80),
           "svart": (34, 35, 37), "brun": (108, 72, 46), "rosa": (208, 146, 142), "turkos": (92, 158, 156), "hud": (218, 172, 138), "nalle": (166, 118, 72), "porslin": (226, 226, 219), "lila": (124, 100, 146)}
     T, rf, h = np.zeros((2048, 2048, 3), np.float32), np.zeros((2048, 2048), np.float32), np.zeros((2048, 2048), np.float32)
     q = np.random.default_rng(8)
@@ -664,3 +666,88 @@ if "rum" in VAL:                                                              # 
     im = [Image.open(UT / f"SO_Fsk_{n}_BCR.tif").convert("RGB").resize((700, 700)) for n in ("Golv", "Brost", "Kakel", "Panel")]
     ark = Image.new("RGB", (2800, 700)); [ark.paste(b, (i * 700, 0)) for i, b in enumerate(im)]; ark.save(ROOT / ".tmp/forskola/rumtex.jpg")
 RF.write_text(json.dumps(R, indent=0), encoding="utf-8")
+
+if "slit2" in VAL:                                                            # kalk, tvål, nött lack och lera för våtrum, stolar och cyklar
+    N, q = 2048, np.random.default_rng(311)
+    C, A = np.zeros((N, N, 3), np.float32) + 110, np.zeros((N, N), np.float32)
+    sm = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1)
+
+    def bb(w, h, s, seed):
+        a = G(np.random.default_rng(seed).normal(size=(h, w)).astype(np.float32), s, mode="wrap")
+        return a / a.std()
+
+    def streck(w, h, antal, fn):                                              # repor, ritade i dubbel storlek
+        im = Image.new("L", (w * 2, h * 2), 0)
+        d = ImageDraw.Draw(im)
+        for _ in range(antal):
+            P, f, b = fn()
+            d.line([(x * 2, y * 2) for x, y in P], fill=int(f), width=int(b))
+        return np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255
+
+    STYRKA = dict(kalk=.38, rinn=.18, ring=.30, damm=.85, hinna=.22, lack=.66, lera=.75)              # lätt bruksslitage: motorn visar ungefär hälften mot Blender, högre ser vanskött ut
+
+    def lagg2(n, x, y, f, a):
+        h, w = a.shape
+        C[y:y + h, x:x + w], A[y:y + h, x:x + w] = f, np.clip(a, 0, .92) * STYRKA[n]
+        R["slit2_" + n] = [x / N, 1 - (y + h) / N, (x + w) / N, 1 - y / N]
+    KALK, TVAL, MORK_ = np.array((150, 136, 104), np.float32), np.array((112, 108, 92), np.float32), np.array((74, 66, 50), np.float32)
+    ram = lambda w, h, m: np.minimum(sm(np.minimum(*np.broadcast_arrays(np.arange(w)[None], np.arange(w)[::-1][None])), 0, m), sm(np.minimum(np.arange(h), np.arange(h)[::-1])[:, None], 0, m)).astype(np.float32)
+    # kalkränder i ringar runt kranens fot, mitt i rutan
+    yy, xx = np.mgrid[0:512, 0:1024].astype(np.float32)
+    g = np.hypot((xx - 512) / 300, (yy - 256) / 210) + bb(1024, 512, 26, 1) * .05 + bb(1024, 512, 7, 2) * .018
+    a = np.zeros_like(g)
+    for r, b, t in ((.36, .035, .55), (.55, .022, .42), (.74, .018, .34), (.93, .014, .28)):
+        a = np.maximum(a, np.exp(-((g - r) / b) ** 2) * t * sm(bb(1024, 512, 40, int(r * 100)), -1.3, .4))
+    a += (1 - sm(g, .2, .62)) * .46 * (.75 + .25 * bb(1024, 512, 4, 4)) + (1 - sm(g, .5, 1.1)) * .13
+    m = (1 - sm(g, .16, .42))[..., None]
+    lagg2("kalk", 0, 0, KALK * (1 - m) + MORK_ * m, a * ram(1024, 512, 40))
+    # ränder som runnit neråt från överkanten
+    L_ = np.zeros((512, 1024), np.float32)
+    for i in range(46):
+        x, w, l, t = q.uniform(20, 1004), q.lognormal(1.5, .6), q.uniform(90, 470), q.uniform(.12, .5)
+        v = np.arange(512, dtype=np.float32)[:, None]
+        L_ = np.maximum(L_, np.exp(-((xx - x - 5 * np.sin(yy / 90 + i)) / w) ** 2) * t * (1 - sm(v, l * .35, l)))
+    a = L_ * (.85 + .15 * bb(1024, 512, (18, 2), 6)) + (1 - sm(yy / 512 + bb(1024, 512, 30, 7) * .04, .02, .30)) * .22
+    lagg2("rinn", 1024, 0, KALK * .84, a * np.minimum(1, ram(1024, 512, 30) + (yy < 200) * sm(np.minimum(xx, 1023 - xx), 0, 30)))
+    # ring runt avloppet
+    y5, x5 = np.mgrid[0:512, 0:512].astype(np.float32)
+    g = np.hypot(x5 - 256, y5 - 256) / 256 + bb(512, 512, 20, 8) * .03
+    lagg2("ring", 0, 512, MORK_ * 1.1, (np.exp(-((g - .30) / .10) ** 2) * .62 + (1 - sm(g, .2, .95)) * .30) * (.85 + .15 * bb(512, 512, 5, 9)) * (1 - sm(g, .8, .98)))
+    # damm: mjukt och matt
+    lagg2("damm", 512, 512, np.array((140, 126, 102), np.float32), (.26 + .07 * bb(512, 512, 16, 10) + .03 * bb(512, 512, 2, 11)).clip(0, 1))
+    # tvålhinna och intorkade droppar, kant där vattnet stått
+    D_ = np.zeros((512, 1024), np.float32)
+    for _ in range(260):
+        x, y, r = q.uniform(10, 1014), q.uniform(10, 502), min(15, q.lognormal(1.5, .5))
+        X, Y = slice(max(0, int(y - 20)), int(y + 20)), slice(max(0, int(x - 20)), int(x + 20))
+        e = np.hypot(xx[X, Y] - x, (yy[X, Y] - y) * .85)
+        D_[X, Y] = np.maximum(D_[X, Y], np.exp(-((e - r) / 1.3) ** 2) * q.uniform(.12, .42))
+    v = yy / 512 + bb(1024, 512, 40, 12) * .03
+    a = D_ + .13 + .05 * bb(1024, 512, 22, 13) + np.exp(-((v - .42) / .06) ** 2) * .22
+    lagg2("hinna", 1024, 512, TVAL * 1.08, a * sm(np.minimum(yy, 511 - yy), 0, 40))
+    # sits: lacken bortnött i mitten så att gråare, matt trä syns, runt om repor
+    y1, x1 = np.mgrid[0:1024, 0:1024].astype(np.float32)
+    g = np.hypot((x1 - 512) / 400, (y1 - 540) / 370) + bb(1024, 1024, 60, 14) * .09 + bb(1024, 1024, (3, 22), 15) * .05
+    matt = 1 - sm(g, .55, 1.02)
+
+    def repa():
+        x, y, l, r = q.normal(512, 230), q.normal(520, 230), q.lognormal(4.1, .7), q.normal(0, .8)
+        k = q.normal(0, 4)
+        return [(x, y), (x + l * np.cos(r) / 2, y + l * np.sin(r) / 2 + k), (x + l * np.cos(r), y + l * np.sin(r))], q.integers(60, 235), q.integers(2, 6)
+    S_ = G(streck(1024, 1024, 130, repa), .6)
+    prick = sm(bb(1024, 1024, 3.2, 16), 3.1, 3.7)
+    a = matt * (.46 + .07 * bb(1024, 1024, (2, 30), 17) + .06 * bb(1024, 1024, 18, 18)) + np.exp(-((g - .93) / .10) ** 2) * .14 + S_ * .55 + prick * .4
+    f = np.array((124, 108, 82), np.float32) * (1 + bb(1024, 1024, (1.5, 26), 19)[..., None] * .06)
+    k = np.clip(S_ * 1.3 + prick, 0, 1)[..., None]
+    lagg2("lack", 0, 1024, f * (1 - k) + np.array((96, 80, 58), np.float32) * k, a * ram(1024, 1024, 30))
+    # torr lera och stänk
+    st = np.zeros((1024, 1024), np.float32)
+    for s_, t_, seed in ((2., 2.5, 20), (4., 2.3, 21), (8., 2.0, 22)):
+        st = np.maximum(st, sm(bb(1024, 1024, s_, seed), t_, t_ + .5))
+    a = st * .85 + sm(bb(1024, 1024, 34, 23), -.7, 1.8) * (.52 + .10 * bb(1024, 1024, 3, 24)) + .16
+    lagg2("lera", 1024, 1024, np.array((128, 116, 94), np.float32) * (1 + bb(1024, 1024, 5, 25)[..., None] * .07), a)
+    spara("Slit2", C, .95)
+    Image.fromarray((np.clip(A, 0, 1) * 255).astype("uint8"), "L").convert("RGB").save(UT / "SO_Fsk_Slit2_A.tif", compression=None)
+    RF.write_text(json.dumps(R, indent=0), encoding="utf-8")
+    k = np.array((206, 202, 192), np.float32)
+    Image.fromarray((k * (1 - A[..., None]) + C * A[..., None]).clip(0, 255).astype("uint8")).resize((1200, 1200), Image.LANCZOS).save(ROOT / ".tmp/forskola/slitatlas2.jpg")

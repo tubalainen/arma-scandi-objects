@@ -111,6 +111,7 @@ KVAR_ = [n for n in SAKER if kort(n) not in {p.split()[1] for p in PL["meny"]} a
 PL["meny2"] = [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(sorted(KVAR_, key=lambda n: bool(re.search("Vaxt|Pelargon|Ampel|Saint|Solros|Krasse|Nalle|Staket|Trehjul|Matta|Tagbana|Klossar|Sandlek", n)))[:60])] + ["h0 hus 0.5 205 24"]
 PL["slit2"] = [f"m{i} {o} 0.5 205 3" for i, o in enumerate(["Barnstol_Rod", "Barnstol_Gul", "Barnstol_Bla", "Barnstol_Gron", "Tvattstall", "Toalett", "Barncykel_Rod", "Barncykel_Turkos"] + [o for o in map(kort, KVAR_) if o not in {p.split()[1] for p in PL["meny2"]}])] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"]
 PL["slit3"] = PL["slit2"][:8] + PL["slit2"][-2:]                                    # bara de åtta slitna
+PL["slit4"] = [f"m{i} {o} 0.5 205 3" for i, o in enumerate(["Tvattstall"])] + PL["slit2"][-2:]      # dämpad smuts, ljus i båsen
 
 
 FPS = (("tomt", "g0 -60 4 40 -160 1 90"), ("200m", "g0 -140 14 -160 0 1 -10"), ("90m", "g0 -62 8 -72 0 1 -10"), ("gard", "g0 -9 2 -40 0 1 -16"), ("fram", "h0 5 1.8 32 0 1.5 13"), ("blabaret", "h0 " + " ".join(RUM["in_blabaret2"])),
@@ -171,13 +172,14 @@ def plan(steg):
             if p.startswith("h0"):
                 L += [f"3500 kam {p}", f"3400 mat skugga4_{n}"]
         L += vy("gu8", {"tr5_ovan": ("24 17 -48", "-1 0 -20"), "tr5_trapp": ("-8 5 -33", "1 1 -22"), "tr5_fot": ("6 2 -35", "0 -2 -28")}, 3500)
-    elif steg in ("slit2", "slit3"):                                                         # nya menybilder, sedan slitaget på nära håll inne i rummen
+    elif steg in ("slit2", "slit3", "slit4"):                                                         # nya menybilder, sedan slitaget på nära håll inne i rummen
         for i, p in enumerate(PL[steg][:-2]):
             n, o = p.split()[:2]
             k = "kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o))
             L += ([f"8000 {k}", "500 bild varm1"] if not i else []) + [f"2200 {k}", f"900 bild gm_{o}"]
         L += vy("h0", {"varm2": RUM["in_skotrum"]}, 7000) + vy("h0", {"nr_tvatt": ("-6.1 1.25 11.35", "-7.0 .62 11.35"), "nr_toalett": ("-5.75 1.05 10.9", "-6.45 .35 9.7"), "nr_skotbord": ("-4.8 1.35 11.9", "-5.75 .7 13.2"),
                        "nr_torkskap": ("1.6 1.4 8.0", "2.35 .95 5.95"), "nr_kapp": RUM["nara_krokar"], "nr_matrum": ("-3.6 1.15 -5.6", "-5.0 .45 -6.8"), "nr_stol": ("3.6 1.0 -9.9", "4.3 .32 -10.5"), "nr_lingonet": ("3.2 1.25 -9.6", "5.0 .4 -10.6"), "nr_atelje": ("3.2 1.25 -3.4", "5.0 .4 -4.6"), "nr_vilrum": ("-3.6 1.2 -12.2", "-5.2 .1 -13.6")}, 3500)
+        L += vy("h0", {k: RUM[k] for k in ("in_skotrum", "in_skotrum2", "in_kapprum", "in_kapprum2")} | {"nr_bas": ("-5.15 1.35 11.3", "-5.15 .4 9.6"), "nr_vaxt": ("4.7 1.4 8.6", "6.4 .5 6.3")}, 3500) if steg == "slit4" else []
         L += vy("g0", {"nr_cykel": ("3.4 1.0 -20.0", "4.6 .3 -18.6")}, 5000)
     elif steg in ("meny", "meny2"):
         for i, p in enumerate(PL[steg]):

@@ -62,7 +62,7 @@ F4 = ("Rod", "Gul", "Bla", "Gron")
 for i, n in enumerate(("Kapprad_01", "Kapprad_02", "Kapprad_03")):
     s(n, 5.95 - i * 1.56, 13.385, 180)
 s("Kapprad_02", 4.55, 9.62, 0), s("Kapprad_03", 4.55, 9.60, 180)
-s("Torkskap", 2.05, 5.91), s("Torkskap", 2.68, 5.91), s("Stovelhylla", 5.45, 5.91), s("vaxt2", 6.65, 6.35)
+s("Torkskap", 2.05, 5.91), s("Torkskap", 2.68, 5.91), s("Stovelhylla", 5.45, 5.91), s("vaxt1", 6.55, 6.42)
 s("Anslagstavla", 7.09, 9.73, 270, 1.45), s("element", 7.08, 11.48, 270, .50)
 s("Fodelsedagar", -1.49, 10.05, 90, 1.45), s("Affisch_Skor", -1.49, 9.22, 90, 1.40), s("Skylt_Valkommen", 0, 5.91, 0, 2.72), s("klocka", 3.45, 5.91, 0, 2.1)
 s("Skylt_Skotrum", -1.49, 12.66, 90, 1.50), s("Skylt_Personal", -1.49, 7.02, 90, 1.50), s("slackare", -1.25, 6.35, 90), s("Matta_Trasa", 2.6, 11.4, 90)
@@ -70,7 +70,7 @@ lampor(4.6, 7.6, 11.6), lampor(1.2, 7.6, 11.6)
 # ---- skötrum (nordväst)
 s("Tvattstall", -7.09, 11.35, 90), s("Toalett", -6.45, 9.43), s("Skarmvagg", -5.80, 9.43), s("Toalett", -5.15, 9.43), s("Skarmvagg", -4.50, 9.43)
 s("Skotbord", -5.75, 13.385, 180), s("Handdukar", -4.05, 13.385, 180), s("papperskorg", -3.95, 9.75), s("Affisch_Hander", -2.95, 9.43, 0, 1.35)
-lampor(-4.5, 11.4)
+lampor(-3.7, 11.6), lampor(-5.80, 10.3)                                             # den andra lyser in i båda toalettbåsen
 # ---- personal
 s("soffa", -4.25, 6.46), s("litetbord", -4.05, 7.45)
 s("skrivbord", -5.35, 9.19, 180), s("dator", -6.1, 8.86, 180, .905), s("kontorsstol", -6.2, 8.15, 15), s("rock", -6.65, 6.35), s("vaxt1", -2.33, 6.30), s("forband", -3.4, 9.12, 180, 1.35)
