@@ -1,6 +1,6 @@
 """Transformatorstationernas möblering. Husets koordinater (Enfusion): namn, x, y, z, yaw; framsidan mot +z vid yaw 0. t, r = tornen, s = stort ställverk (E_01), n = ställverk med torn (E_02)."""
 BORT = {"t": (), "r": (), "s": (), "n": ("BeerBottle", "UtilityBoxExt_01_L")}
-FLYTT = {"Workbench_Vice_01": (4.05, 1.05, -.97)}                        # skruvstycket ut till bordshörnet
+FLYTT = {"Workbench_Vice_01": (4.05, 1.05, -.97), "Heater_01_green": (3.4, .05, -2.62)}                        # skruvstycket ut till bordshörnet
 S_, D_ = "Prefabs/Props/Nordic/", "Prefabs/Props/Decorations/"
 TORN = [("Malning_T", 0, 0, 0, 0)]
 INNE = {

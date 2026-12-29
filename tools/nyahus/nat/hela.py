@@ -69,7 +69,7 @@ def trafo(npz):
     d = np.load(npz); M = d["M"].copy(); mm = json.loads(str(d["mats"])); i = next(i for i, m in enumerate(mm) if "body" in m[0]); q = np.flatnonzero(M == i); g = delar(d["P"], d["F"][q])
     for v in np.unique(g):
         if (g == v).sum() in (214, 310): M[q[g == v]] = len(mm)
-    return lagg(d["P"], d["F"], M, d["UV"], [None if "alette" in e or "ecal" in e else spelmat(e, False) for _, e in mm] + [bild.material("porslin", (.115, .042, .020), 0, .22)], "trafo")
+    return lagg(d["P"], d["F"], M, d["UV"], [None if "alette" in e or "ecal" in e else spelmat(e, False) for _, e in mm] + [bild.material("porslin", (.050, .021, .013), 0, .16)], "trafo")
 
 
 SPARADE = {}
@@ -115,4 +115,5 @@ for v in VY:
             if o.type in ("MESH", "LIGHT") and o.get("nat"): bpy.data.objects.remove(o)
         fore = set(bpy.context.scene.objects); hus(k, inne="_i_" in v); sett = k
         for o in set(bpy.context.scene.objects) - fore: o["nat"] = 1
+    if "svav" in arg: svav(k); continue
     a, b, l, sol, e = KAM[v]; s.view_settings.exposure = e; ta(W / f"h_{v}.png", a, b, l, sol)

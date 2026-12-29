@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 from form import *  # noqa: F401,F403
-import form, numpy as np
+import form, numpy as np, patina
 from ute import skylt, triangel, matt, bst  # noqa: F401
 import importlib.util
 _s = importlib.util.spec_from_file_location("bst_inne", Path(__file__).resolve().parents[1] / "brand/inne.py"); _u = sys.modules["ute"]; sys.modules["ute"] = bst
@@ -155,6 +155,7 @@ def instrumenttavla():
             else: [lada(x - .05 + .035 * k, x - .032 + .035 * k, .03, .045, 1.52, 1.60, K_ + "creme", .003) for k in range(4)]
             bild(f"f{i + 1}", x, .0325, 1.41, .13, .13 * matt("f1", 1), G_); lyse_(x + .06, 1.30, "rod"), lyse_(x - .06, 1.30, "gron"); vred(x, 1.14, (0, 90, 0, 0, 90, 0)[i])
             lada(x - .15, x + .15, .028, .036, .34, .92, "nskap", .004); ror([(x - .12, .035, .60), (x - .12, .062, .61), (x - .12, .062, .69), (x - .12, .035, .70)], .006, "rostfri", 8, .012)
+            patina.marke(f"nott{i % 2}", x + .01, 1.13, .19 + .03 * (i % 3), .22, y=.0322); patina.marke(f"nott{(i + 1) % 2}", x - .12, .65, .12, .20, y=.0372); patina.marke(f"kant{i % 2}", x - .186, 1.08, .024, 1.9, y=.0324, vand=i % 2); patina.marke(f"skav{i % 2}", x, .145, .36, .08, y=.0322)
             [lada(x - .11, x + .11, .029, .031, .17 + .022 * k, .177 + .022 * k, S_, 0) for k in range(5)] if form.LOD < 2 else None
     kol(-W_ / 2, W_ / 2, 0, .37, 0, 2.1, "metal")
 
@@ -301,7 +302,7 @@ INNE = {"Nat_S": (nat, "S"), "Nat_N": (nat, "N"), "Malning_T": (malning, "T"), "
 
 def _anv(fn, sort, bar):
     def g(*a, **k):
-        with form.slitet(sort, 0, kant=0, bar=bar): fn(*a, **k)
+        with form.slitet(sort, 1 if fn.__name__ in ("stol", "hjalmkrok") else 0, kant=0, bar=bar): fn(*a, **k)
     return g
 
 
