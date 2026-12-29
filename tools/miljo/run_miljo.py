@@ -33,7 +33,8 @@ PARK = {"alg": "Alg_Brons", "dala": "Dalahast", "run1": "Runsten_01", "run2": "R
         **{f"rab{f}{t}": f"Rabatt_{n}_{m}" for f, n in FORMER.items() for t, m in TIDER.items()}}
 OBJ.update(PARK)
 STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "Damm_Nackros", "dammnack": "Damm_Nacken", "hack": "Hack_Rak", "hackhorn": "Hack_Horn", "hackport": "Hack_Port", **{f"grav{i}": f"Gravsten_0{i}" for i in range(1, 7)},
-        "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall"}      # etapp 2, omgång 1 (stad_prov.py)
+        "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall",
+        "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka"}      # etapp 2, omgång 1 (stad_prov.py)
 OBJ.update(STAD)
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
@@ -356,9 +357,9 @@ def spel(rensa=True):
     pid, sett, t0, klar = int(m[1]), 0, time.time(), False
     if rensa:
         shutil.rmtree(TMP / "shots", ignore_errors=True)
-    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / "niva.txt"), "900"])      # slutar själv när Workbench stängs
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / "niva.txt"), "1500"])      # slutar själv när Workbench stängs
     try:
-        while not klar and time.time() - t0 < 1000 and wb.pid_alive(pid):
+        while not klar and time.time() - t0 < 1500 and wb.pid_alive(pid):
             rader = wb.console_log(TMP / "wb/profile").splitlines()
             for l in rader[sett:]:
                 if s := re.search(r"\[SO\] MI shot (\S+?)'?$", l):

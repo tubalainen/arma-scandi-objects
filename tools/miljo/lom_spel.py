@@ -15,6 +15,7 @@ ARG = sys.argv[sys.argv.index("--") + 1:]
 OUT, BLEND, STEG = Path(ARG[0]), *(ARG[3:5] + ["", ""])[:2]
 NAT, PRE = str(OUT / "lom_nat.blend"), "lom"
 PX, SNO = 2048, 1
+BUR = (.03, .08)                                                            # hur långt bakningen letar efter den täta ytan
 
 
 def ny(namn, me, mats=()):
@@ -296,7 +297,7 @@ def baka(namn):
     tat = bpy.data.objects.get(namn + "_tat")
     if tat:
         # ytan bakas från det täta berget till det glesa
-        b.use_selected_to_active, b.cage_extrusion, b.max_ray_distance = True, .03, .08
+        b.use_selected_to_active, b.cage_extrusion, b.max_ray_distance = True, *BUR
         o.data.materials.clear()
         m2 = bpy.data.materials.new("mal")
         N2 = Nod(m2)

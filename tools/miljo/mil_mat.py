@@ -169,4 +169,4 @@ VAXT = {
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}
-BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt")                          # egna texturer BCR + NMO
+BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg")                          # egna texturer BCR + NMO

@@ -122,6 +122,9 @@ def stad(bas, pr, barn, metall, tra, LATT):
         ut(pr(n), bas(n, 3000, stor="MediumDestructible", **JARN), ET)
     ut(pr("Vattenpost"), bas("Vattenpost", 3500, stor="MediumDestructible"), ET)
     ut(pr("Kannstall"), bas("Kannstall", 900, stor="MediumDestructible", **TRA), ET)
+    for n in ("Grundlaggaren", "Torgtanten"):
+        ut(pr(n), bas(n, 6000), ET)
+    ut(pr("Torgklocka"), bas("Torgklocka", 3000, stor="MediumDestructible", **JARN), ET)
     # grinden: två blad med samma uppbyggnad som dassets dörr, åt var sitt håll så att båda öppnas inåt
     d0 = (MOD / "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et").read_text(encoding="utf-8-sig").replace("\r", "")
     grind = ref("Sounds/Structures/_ShaderData/Doors/Structures_Gate_Metal_Handle.acp")
@@ -137,7 +140,7 @@ def stad(bas, pr, barn, metall, tra, LATT):
 
 
 STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackros", "Damm"), ("Damm_Nacken", "Damm"), *((f"Hack_{n}",) * 2 for n in ("Rak", "Horn", "Port")), *((f"Gravsten_0{i}",) * 2 for i in range(1, 7)),
-        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall")))
+        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka")))
 
 
 YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
@@ -147,10 +150,12 @@ YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02"
 
 
 def modeller():
-    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json"):
+    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json"):
         INFO.update(json.loads((F / f).read_text()))
     for g in slitage.GRUPP:
         for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
+            if g == "Torg2" and n not in INFO:                             # ståndet och cykelstället väntar på rättning
+                continue
             INFO[n]["mats"] = [m for m in mm if m in SLOT.values()]
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"

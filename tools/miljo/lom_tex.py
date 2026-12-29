@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 IN, UT = map(Path, sys.argv[1:3])
-ALG = "alg" in sys.argv or "nack" in sys.argv
-PRE, NAMN = ("nack", "Nack") if "nack" in sys.argv else ("alg", "Alg")
+ALG = len(sys.argv) > 3
+PRE, NAMN = {"nack": ("nack", "Nack"), "grund": ("grundst", "Grund"), "tant": ("tantst", "Tant")}.get(sys.argv[-1], ("alg", "Alg"))
 UT.mkdir(parents=True, exist_ok=True)
 sr = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 0, 1) ** (1 / 2.4) - .055)
 b8 = lambda a: (np.clip(a, 0, 1) * 255).round().astype("uint8")

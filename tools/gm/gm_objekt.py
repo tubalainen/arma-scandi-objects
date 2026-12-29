@@ -176,6 +176,9 @@ DELAR = {
   "SO_Gravstaket": "Grav med järnstaket (grave with iron fence)",
   "SO_Vattenpost": "Vattenpost (water tap)",
   "SO_Kannstall": "Ställ med vattenkannor (watering can rack)",
+  "SO_Grundlaggaren": "Grundläggaren, staty på sockel (statue, the town founder)",
+  "SO_Torgtanten": "Torgtanten, staty på låg sten (statue, market lady)",
+  "SO_Torgklocka": "Torgklocka på stolpe (town clock on post)",
   }),
  "Props/Nordic/Miljo": (107, "sak", {
   "SO_Parksoffa_01": "Parksoffa (park bench)", "SO_Parksoffa_01_Sliten": "Parksoffa, lite sliten (park bench, worn)",
