@@ -1,0 +1,30 @@
+GenericEntity {
+ ID "E7D84D862CC29D57"
+ components {
+  SCR_EditableEntityComponent "{106F1879C5AF64D9}" : "{8B8F72167C615EAA}Prefabs/Editor/Components/Compositions_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskolan Älgkalven, för backe (preschool, for slopes)"
+    m_Image "{E0F25C2C5E0C9B7A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Forskola_01_Backe.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_COMPOSITION 401100 103
+    }
+    m_aAutoLabels {
+    }
+   }
+  }
+  SCR_EditorLinkComponent "{E68208ED20BAF4A7}" {
+   m_aEntries {
+    SCR_EditorLinkEntry "{48C252020E5D351E}" {
+     m_Prefab "{9B82B0910B1B9116}PrefabsEditable/Auto/Structures/Houses/Nordic/Forskola/E_SO_Forskola_01.et"
+     m_vPosition 0 2.7 0
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+   }
+  }
+  Hierarchy "{21A9BFDB62472577}" {
+  }
+  RplComponent "{8E839FF147D8FCF7}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

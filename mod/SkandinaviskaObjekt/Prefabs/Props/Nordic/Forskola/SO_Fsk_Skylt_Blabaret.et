@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "6C3C9EEE901CFE6B"
+ components {
+  MeshObject "{EB7079CCF97948D6}" {
+   Object "{B7F3005B3727894E}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{82BF26D008D720A3}" {
+  }
+ }
+}

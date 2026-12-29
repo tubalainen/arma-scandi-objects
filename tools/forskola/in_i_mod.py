@@ -1,6 +1,8 @@
 r"""Lägger den provade förskolan i mod\ och i Game Master-fliken (könamn nordic-forskola).
 
     python tools\forskola\in_i_mod.py bilder          beskär menybilderna ur spel3 till provaddonet
+    python tools\forskola\in_i_mod.py slot,bara,nat    bara server och två klienter, ur mod\
+    python tools\forskola\in_i_mod.py slot,meny[,nat]  bara småsakernas menybilder tas om
     python tools\forskola\in_i_mod.py slot[,nat]      väntar på turen: bygger menybilderna, lägger in allt, provar ur mod\ (och server med två klienter)
 Bara förskolans filer rörs; raderna läggs till sist i registret."""
 import re, shutil, sys, time
@@ -87,7 +89,7 @@ def ur_mod():
     K.SRC = ny
 
 
-def slot(nat):
+def slot(nat, meny="gm", imp=False):
     while not K.M.min_tur():
         time.sleep(3)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
@@ -96,7 +98,7 @@ def slot(nat):
             def prov():
                 ur_mod()
                 return K.spel(rensa=False)
-            for s, f in (("menybilder", lambda: F.spel("gm")), ("bilder", importera_bilder), ("installera", installera), ("prov", prov), *((("nat", lambda: F.nat(False)),) if nat else ())):
+            for s, f in (*((("import", F.importera),) if imp else ()), *((("menybilder", lambda: F.spel(meny)), ("bilder", importera_bilder), ("installera", installera)) if meny != "bara" else ()), *((("prov", prov),) if meny == "gm" else (("addon", lambda: ur_mod() or True),)), *((("nat", lambda: F.nat(False)),) if nat else ())):
                 ok = f()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
@@ -110,4 +112,4 @@ def slot(nat):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    raise SystemExit(slot("nat" in sys.argv[1]) if sys.argv[1].startswith("slot") else bilder())
+    raise SystemExit(slot("nat" in sys.argv[1], "bara" if "bara" in sys.argv[1] else "meny" if "meny" in sys.argv[1] else "gm", "import" in sys.argv[1]) if sys.argv[1].startswith("slot") else bilder())

@@ -1,0 +1,32 @@
+GenericEntity : "{D5CFC87C735F9D06}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_Stolpe.et" {
+ ID "5BBAC42BCA28A1E8"
+ components {
+  SCR_EditableEntityComponent "{7A15AC14EE695765}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, staketstolpe, hörn och slut (preschool, fence post, corner and end)"
+    m_Image "{20B8EBFA6844C1E8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Staket_Stolpe.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7C4E3CAF5540B568}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{2D9885D39E2A3714}" {
+     m_iParentID -1
+     m_Mesh "{2B275C12E54B9B46}Assets/Props/Nordic/Forskola/SO_Fsk_Staket_Stolpe.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4EDF4B80D43E93B2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Skylt_Vilrum.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A4E6D0A46BB50BF1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

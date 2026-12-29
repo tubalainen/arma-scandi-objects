@@ -1,0 +1,32 @@
+GenericEntity : "{ABA21D3A23651BA1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_1m.et" {
+ ID "1433D3E35FD60211"
+ components {
+  SCR_EditableEntityComponent "{1D01D3D8BF3543FB}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, staket, 1 m (preschool, fence, 1 m)"
+    m_Image "{FC79FB7824B2542F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Staket_1m.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{518194C66C876AC5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7638B5CF0D82C71F}" {
+     m_iParentID -1
+     m_Mesh "{F5184BBC8E1BE7E4}Assets/Props/Nordic/Forskola/SO_Fsk_Staket_1m.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

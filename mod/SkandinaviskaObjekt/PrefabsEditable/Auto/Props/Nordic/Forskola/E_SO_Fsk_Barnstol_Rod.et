@@ -1,0 +1,32 @@
+GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+ ID "2B34C7C7DAC86B2C"
+ components {
+  SCR_EditableEntityComponent "{F35FA105A0B8F253}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnstol, röd (preschool, child's chair, red)"
+    m_Image "{D819CAC720D5E328}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barnstol_Rod.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{993DFED1F243D472}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{799863A44E7C491C}" {
+     m_iParentID -1
+     m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

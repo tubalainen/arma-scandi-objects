@@ -1,0 +1,34 @@
+GenericEntity : "{DC55C972ADD8A7AE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et" {
+ ID "6C3C9EEE901CFE6B"
+ components {
+  SCR_EditableEntityComponent "{AB8FCF3B41D60FFD}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Blåbäret (preschool, sign, Blåbäret)"
+    m_Image "{501323236B84106A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Blabaret.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D84D2255949C4D10}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{298E470E3955E42C}" {
+     m_iParentID -1
+     m_Mesh "{B7F3005B3727894E}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{CA79F436C9272EA3}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

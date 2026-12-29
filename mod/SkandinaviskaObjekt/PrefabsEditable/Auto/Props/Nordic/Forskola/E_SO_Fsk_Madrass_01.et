@@ -1,0 +1,32 @@
+GenericEntity : "{D5A4AD2A972B90C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et" {
+ ID "B2B584E4A65D5D20"
+ components {
+  SCR_EditableEntityComponent "{9BBEC4E122004A4E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, vilmadrass 1 (preschool, rest mattress 1)"
+    m_Image "{D5DCA87F43167A90}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Madrass_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F45844DEF40432A2}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{79DC7D02697122CC}" {
+     m_iParentID -1
+     m_Mesh "{8A0E916D927AB667}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

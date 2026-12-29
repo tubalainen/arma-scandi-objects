@@ -1,0 +1,34 @@
+GenericEntity : "{A583378AFE1CF772}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et" {
+ ID "C32B7BD8DAE8D4F2"
+ components {
+  SCR_EditableEntityComponent "{B29D6D7DB195C6A3}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, matsedel (preschool, food menu)"
+    m_Image "{A83F56A01F12FF4D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Matsedel.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D8A2061AD8808CA2}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F47A1E6D20473398}" {
+     m_iParentID -1
+     m_Mesh "{9285C5BB24CA472C}Assets/Props/Nordic/Forskola/SO_Fsk_Matsedel.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{B7B57279F73BBB59}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

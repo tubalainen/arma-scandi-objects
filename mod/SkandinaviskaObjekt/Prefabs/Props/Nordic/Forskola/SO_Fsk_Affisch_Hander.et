@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "4662FC525E5384A5"
+ components {
+  MeshObject "{893E539E0325974B}" {
+   Object "{76433D1F5C7108DA}Assets/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{15CCF8FE177BA6E9}" {
+  }
+ }
+}

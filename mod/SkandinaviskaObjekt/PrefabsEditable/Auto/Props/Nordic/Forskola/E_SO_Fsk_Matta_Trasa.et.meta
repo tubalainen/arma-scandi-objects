@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{398EA9D44BDCF53A}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Matta_Trasa.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

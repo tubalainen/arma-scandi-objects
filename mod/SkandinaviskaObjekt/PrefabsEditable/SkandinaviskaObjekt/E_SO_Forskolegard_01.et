@@ -1,0 +1,564 @@
+GenericEntity {
+ ID "DDC633B898D01DE3"
+ components {
+  SCR_EditableEntityComponent "{B64478FF899304E4}" : "{8B8F72167C615EAA}Prefabs/Editor/Components/Compositions_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskolegård med staket (preschool yard, no house)"
+    m_Image "{512064A8B400FA70}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Forskolegard_01.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_COMPOSITION 401100 103
+    }
+    m_aAutoLabels {
+    }
+   }
+  }
+  SCR_EditorLinkComponent "{6FB539D40C6BFE44}" {
+   m_aEntries {
+    SCR_EditorLinkEntry "{1B4FA4026C813255}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -12.655 0 10
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{22DDC73300E8D294}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -10.655 0 10
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{7420CB8A64506EAA}" {
+     m_Prefab "{71BBBF381827E1AE}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grind.et"
+     m_vPosition -9 0 10
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{655A12800F3E62BD}" {
+     m_Prefab "{D5820BAE8035649D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_1m.et"
+     m_vPosition -7.845 0 10
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{811D59074E7DD07B}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 8.345 0 10
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{61FE2A20CE22FFF5}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 10.345 0 10
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{889558C8FEBAD47C}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 11.345 0 9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4E36FA24D9AA7DB9}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 11.345 0 7
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{1F90CE6EC0FCB272}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 11.345 0 5
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4C471B6A4E1E8AAE}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 11.345 0 3
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E4740540EC34B709}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 11.345 0 1
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E805BA2450EBC2C2}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 11.345 0 -1
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3556DA70D4BF6340}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 11.345 0 -3
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{D0F3859F245909D9}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 11.345 0 -5
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B1702809C9EC424C}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 11.345 0 -7
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{542EC33A51BF119E}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 11.345 0 -9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2D84E094ADE3C03B}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 10.345 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{729DAF0DDEE1E680}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 8.345 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3343D66902F16B27}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 6.345 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{F42ED2E4EDAE6D11}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 4.345 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{62BCE92E30DCB56F}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition 2.345 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{A9694E0DBC280BAA}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition 0.345 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3D35E896E89487DF}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -1.655 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{77990D72AEE8EB4E}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -3.655 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{697E86B55DD95C07}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -5.655 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8022E90D132443FF}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -7.655 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{025BF2869543BDBB}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -9.655 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{46A5C4C3018CB666}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -11.655 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{648CB35A1E4E8330}" {
+     m_Prefab "{D5820BAE8035649D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_1m.et"
+     m_vPosition -13.155 0 -10
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B0720AAFBD6052FF}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -13.655 0 -9
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{FDD24124524BEBB0}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -13.655 0 -7
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{30B96826188250E8}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -13.655 0 -5
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3F80837D7E20C236}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -13.655 0 -3
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{0575C8C15A96A8AD}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -13.655 0 -1
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{280FC84DAE02EB4F}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -13.655 0 1
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{658CF6F387764CD2}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -13.655 0 3
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{477DE74988875BD8}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -13.655 0 5
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{EA3EED48AAF7F45B}" {
+     m_Prefab "{EDC65D76CFBF9774}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m_B.et"
+     m_vPosition -13.655 0 7
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2D05957511278F23}" {
+     m_Prefab "{1426C62EEB1B6D20}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Staket_2m.et"
+     m_vPosition -13.655 0 9
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{7928470CE0A1DFDE}" {
+     m_Prefab "{51688C8C70B478C2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barmark.et"
+     m_vPosition -1.15 0 -4.3
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{AA5D89AF597B2F6A}" {
+     m_Prefab "{51688C8C70B478C2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barmark.et"
+     m_vPosition 0.35 0 -4.3
+     m_vAngles 0 40 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{84F57C56653B2A0C}" {
+     m_Prefab "{51688C8C70B478C2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barmark.et"
+     m_vPosition 2.7 0 -5.9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{85533D2BD7DFA9A7}" {
+     m_Prefab "{51688C8C70B478C2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barmark.et"
+     m_vPosition 0 0 5.8
+     m_vAngles 0 200 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{FBA04E4FF355880D}" {
+     m_Prefab "{51688C8C70B478C2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barmark.et"
+     m_vPosition -9 0 9.1
+     m_vAngles 0 10 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{0FE3B1CE0B8F5507}" {
+     m_Prefab "{51688C8C70B478C2}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barmark.et"
+     m_vPosition 6.1 0 1.9
+     m_vAngles 0 60 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{82B609008F83809B}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -11.61 0 7.95
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{990A00FDC9E10587}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -11.61 0 3.97
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B949F68930CD7139}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -11.61 0 -0.01
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{29A1D35532E5F2A4}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -11.61 0 -3.99
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E3A411746623CFE6}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition -11.61 0 -7.97
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{D7AF4B07E7762997}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -7.43 0 7.95
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B95D87300FBC4ACE}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -7.43 0 3.97
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{1B0C10738A752987}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -7.43 0 -0.01
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{5061D3BB5EA6AE81}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -7.43 0 -3.99
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{67D027C65FDC2F35}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -7.43 0 -7.97
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{F61F9821E7510267}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition -3.25 0 7.95
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{21F8CF4E71349C1A}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition -3.25 0 3.97
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3576C3FECBC72BD3}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -3.25 0 -0.01
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8285324E91DB378A}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -3.25 0 -3.99
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2FEE5ADF1B161DC0}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition -3.25 0 -7.97
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{1FF73A50BF80FB09}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition 0.93 0 7.95
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{A832F20EE62029D4}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition 0.93 0 3.97
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{1BC10D6DD7F7DAA3}" {
+     m_Prefab "{8D9DC42C51BDB791}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_02.et"
+     m_vPosition 0.93 0 -0.01
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E1D60590280895BC}" {
+     m_Prefab "{8D9DC42C51BDB791}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_02.et"
+     m_vPosition 0.93 0 -3.99
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8ABA2FBB6712F27F}" {
+     m_Prefab "{8D9DC42C51BDB791}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_02.et"
+     m_vPosition 0.93 0 -7.97
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{A848840B026FDE03}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition 5.11 0 7.95
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B625D8D4E4243E89}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition 5.11 0 3.97
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{534149094AAB5A60}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition 5.11 0 -0.01
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{C04B2A32316EBF6E}" {
+     m_Prefab "{8D9DC42C51BDB791}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_02.et"
+     m_vPosition 5.11 0 -3.99
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3AD5A172B5A04037}" {
+     m_Prefab "{8D9DC42C51BDB791}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_02.et"
+     m_vPosition 5.11 0 -7.97
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B39671862B67A20D}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition 9.29 0 7.95
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2EC64FA61EA311A4}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition 9.29 0 3.97
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3F1BA47AB69A4316}" {
+     m_Prefab "{A448D3C74326367D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_03.et"
+     m_vPosition 9.29 0 -0.01
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4CC19E6718B302E7}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition 9.29 0 -3.99
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{7D0FE1CB547B8513}" {
+     m_Prefab "{A57B7DFC5B1ACEBD}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_01.et"
+     m_vPosition 9.29 0 -7.97
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8083BEBF6E976317}" {
+     m_Prefab "{76746F1A399E922A}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Gungor.et"
+     m_vPosition -0.4 0 -4.3
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{0D4E73888D00D3AF}" {
+     m_Prefab "{2C6268BCC978101E}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Torn.et"
+     m_vPosition 5.2 0 -5.9
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8F955E114A5CCB7E}" {
+     m_Prefab "{869354F1032C7180}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Sandlada.et"
+     m_vPosition 6.1 0 0.1
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{F8E256AF2CA5641B}" {
+     m_Prefab "{D37F7DF1B70D7391}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Alg.et"
+     m_vPosition 2.6 0 -0.7
+     m_vAngles 0 25 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{ECB60DDEEAA5BA12}" {
+     m_Prefab "{D37F7DF1B70D7391}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Alg.et"
+     m_vPosition 1.1 0 -0.1
+     m_vAngles 0 340 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{46E8DD8EA5E07E91}" {
+     m_Prefab "{F9BFC86371D88DB8}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Lek_Skylt.et"
+     m_vPosition -2.4 0 0.5
+     m_vAngles 0 20 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4A297F8D3987CE75}" {
+     m_Prefab "{F7460241AE04E3ED}PrefabsEditable/Auto/Props/Civilian/BenchStreet/StreetBench_01/E_BenchStreet_01_green.et"
+     m_vPosition 8.8 0 0.1
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{893FCD51B110D57D}" {
+     m_Prefab "{62F1656DBF624EF0}PrefabsEditable/Auto/Structures/Houses/Nordic/Forskola/E_SO_Fsk_Forrad.et"
+     m_vPosition -11.9 0 -8.4
+     m_vAngles 0 25 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{C8F87AB8FA70E5A9}" {
+     m_Prefab "{156B312DAA809C6B}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Picknickbord.et"
+     m_vPosition -6.6 0 3.3
+     m_vAngles 0 8 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{58C0C52120AE2AF2}" {
+     m_Prefab "{156B312DAA809C6B}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Picknickbord.et"
+     m_vPosition -9.6 0 0.5
+     m_vAngles 0 80 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E78FB11418506464}" {
+     m_Prefab "{35052EAF3E765A34}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Sandleksaker.et"
+     m_vPosition 7.9 0 2.1
+     m_vAngles 0 30 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{D958122B5196865E}" {
+     m_Prefab "{717D40CDD1F08070}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Trehjuling_Rod.et"
+     m_vPosition -4.2 0 4.9
+     m_vAngles 0 40 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{105396AA57237026}" {
+     m_Prefab "{0CD09C9DE0CEB8D1}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Trehjuling_Gul.et"
+     m_vPosition -5.6 0 -1.9
+     m_vAngles 0 200 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B3EA15A84C2722CC}" {
+     m_Prefab "{D2936D191225A606}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Barncykel_Rod.et"
+     m_vPosition 4.6 0 6.9
+     m_vAngles 0 70 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2A5F81894476AA12}" {
+     m_Prefab "{156B312DAA809C6B}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Picknickbord.et"
+     m_vPosition -3 0 -8.1
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+   }
+  }
+  Hierarchy "{B26B9AD394A221C7}" {
+  }
+  RplComponent "{7F66130F692B49A5}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

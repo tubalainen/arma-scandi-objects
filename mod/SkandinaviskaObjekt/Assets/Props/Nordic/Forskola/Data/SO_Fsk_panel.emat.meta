@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D5D3FE7D5B35F42C}Assets/Props/Nordic/Forskola/Data/SO_Fsk_panel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,34 @@
+GenericEntity : "{BA4191B535A7F742}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kalas.et" {
+ ID "7785068F7918AE61"
+ components {
+  SCR_EditableEntityComponent "{46C56029E744F9ED}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, nallekalas på filt (preschool, teddy bears' picnic)"
+    m_Image "{70AA5A5FBA987D60}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Kalas.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{66A82758569FFDB7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8BDA0E53CBFADA94}" {
+     m_iParentID -1
+     m_Mesh "{18BCE11840B03885}Assets/Props/Nordic/Forskola/SO_Fsk_Kalas.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{9B3CA6673B504C92}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

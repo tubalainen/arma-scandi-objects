@@ -1,0 +1,42 @@
+GenericEntity : "{6D216CEC7D486191}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grind.et" {
+ ID "5FA8938D01B5D8CB"
+ components {
+  SCR_EditableEntityComponent "{08C709F14AB57FC8}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, grind med barnsäker regel (preschool, gate, childproof latch)"
+    m_Image "{AD55624851C9B390}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Grind.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C91CBB3F0C037612}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3F41268D8BDB7E98}" {
+     m_iParentID -1
+     m_Mesh "{FCD4FAC975BB7C92}Assets/Props/Nordic/Forskola/SO_Fsk_Grind_Stolpar.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{134323AFAD17C3C5}" {
+     m_iParentID 0
+     m_Mesh "{960D18F77B8C4B08}Assets/Props/Nordic/Forskola/SO_Fsk_Grind_Blad.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.598 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

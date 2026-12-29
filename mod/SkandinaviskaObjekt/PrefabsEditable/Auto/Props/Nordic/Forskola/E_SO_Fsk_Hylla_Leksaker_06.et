@@ -1,0 +1,32 @@
+GenericEntity : "{A4E6D0A46BB50BF1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et" {
+ ID "67C28026BACB037A"
+ components {
+  SCR_EditableEntityComponent "{1526E952CAFB42C5}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, leksakshylla 6 (preschool, toy shelf 6)"
+    m_Image "{3BB8C0AF98BD0A8A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Hylla_Leksaker_06.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0B75DAD1741171CC}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8395A20C84E29BE2}" {
+     m_iParentID -1
+     m_Mesh "{5A3E506E1592F3E7}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -13,7 +13,7 @@ class SO_ForskProv
 	static ref array<string> s_aPlan = {};
 	static ref map<int, int> s_mFas = new map<int, int>();
 	static bool s_bStart, s_bKlar;
-	static int s_iSteg, s_iNasta, s_iId;
+	static int s_iSteg, s_iNasta, s_iId, s_iDelar, s_iVantat;
 
 	static void Say(string s)
 	{
@@ -720,10 +720,29 @@ class SO_ForskProv
 		Say("LAMPOR " + sida + " antal " + n.ToString() + " lag " + lag.ToString(-1, 2) + " hog " + hog.ToString(-1, 2));
 	}
 
+	static int Gardsdelar(vector p)
+	{
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(p, 36, Samla);
+		int n;
+		foreach (IEntity e : s_aFunna)
+		{
+			if (e.GetPrefabData() && e.GetPrefabData().GetPrefabName().Contains("SO_"))		// delarna ligger under kompositionen
+				n++;
+		}
+		return n;
+	}
+
 	static void MpLista(string sida, string nar)
 	{
 		foreach (int i, string s : OBJ)
+		{
 			Lista(sida, nar, Hitta(i, MpPlats(i)), s.Substring(0, s.IndexOf(" ")));
+			if (!s.StartsWith("gard "))
+				continue;
+			int n = Gardsdelar(MpPlats(i));
+			Say(sida + " " + nar + " gardens delar " + n.ToString());
+		}
 	}
 
 	// alla dörrar och grindar: samma läge ska synas hos alla
@@ -750,10 +769,9 @@ class SO_ForskProv
 		GetGame().GetPlayerManager().GetPlayers(sp);
 		foreach (int id : sp)
 		{
-			int f = s_mFas.Get(id) + 1;
-			s_mFas.Set(id, f);
-			if (f != 8)
+			if (s_mFas.Get(id) != 1)		// 1 = klienten är redo, 2 = har fått sin figur
 				continue;
+			s_mFas.Set(id, 2);
 			vector p = MpPlats(0) + "-7 0 -3";
 			p[1] = Y(p[0], p[2]) + 0.1;
 			EntitySpawnParams ep = new EntitySpawnParams();
@@ -781,8 +799,18 @@ class SO_ForskProv
 		if (nu < s_iNasta || s_bKlar)
 			return;
 		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
-		if (!pc || !ChimeraCharacter.Cast(pc.GetControlledEntity()))
+		if (!pc)
 			return;
+		if (!ChimeraCharacter.Cast(pc.GetControlledEntity()))
+		{
+			if (pc.GetPlayerId() > 0)
+			{
+				Say("KLIENT redo, ber om en figur");
+				pc.SO_MiKlar();
+			}
+			s_iNasta = nu + 5000;
+			return;
+		}
 		if (s_iId == 0)
 		{
 			s_iId = pc.GetPlayerId();
@@ -791,13 +819,22 @@ class SO_ForskProv
 			return;
 		}
 		string jag = "KLIENT" + s_iId.ToString();
+		int delar = Gardsdelar(MpPlats(OBJ.Count() - 2));		// gården är näst sist i listan
+		if (s_iSteg == 0 && (delar < 60 || delar != s_iDelar) && s_iVantat < 90)		// en klient som ansluter får världen bit för bit
+		{
+			s_iDelar = delar;
+			s_iVantat += 3;
+			Say(jag + " laddar, delar " + delar.ToString());
+			s_iNasta = nu + 3000;
+			return;
+		}
 		s_iSteg++;
 		if (s_iSteg == 1)
 		{
 			MpLista(jag, "ute");
 			MpExtra(jag, false);
 			Say("shot " + jag + "_ute");
-			s_iNasta = nu + 3000;
+			s_iNasta = nu + 6000;		// lampornas rapport hinner med före rivningen
 		}
 		else if (s_iSteg == 2 && System.IsCLIParam("soRiv"))
 		{
@@ -855,6 +892,18 @@ class SO_ForskProv
 
 modded class SCR_PlayerController
 {
+	void SO_MiKlar()
+	{
+		Rpc(SO_RpcMiKlar);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void SO_RpcMiKlar()
+	{
+		if (SO_ForskProv.s_mFas.Get(GetPlayerId()) == 0)
+			SO_ForskProv.s_mFas.Set(GetPlayerId(), 1);
+	}
+
 	void SO_MiRiv()
 	{
 		Rpc(SO_RpcMiRiv);

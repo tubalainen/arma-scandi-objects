@@ -1,0 +1,32 @@
+GenericEntity : "{746FFC349F262BA2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.et" {
+ ID "FEC71137DEED522C"
+ components {
+  SCR_EditableEntityComponent "{58970AC28DFD5206}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, madrasstapel (preschool, stacked mattresses)"
+    m_Image "{3CA847D8781428C7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Madrasstapel.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{2E5625056E3C998C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F6B6512426712EF2}" {
+     m_iParentID -1
+     m_Mesh "{C38DEBF5CA52430C}Assets/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

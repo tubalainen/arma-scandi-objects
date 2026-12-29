@@ -1,0 +1,69 @@
+MetaFileClass {
+ Name "{960D18F77B8C4B08}Assets/Props/Nordic/Forskola/SO_Fsk_Grind_Blad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D163C6C01725AB81}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{0403BF8974EE3004}" {
+     SourceMaterial "SO_Fsk_grafik_A33EB11F179BBC63"
+     AssignedMaterial "{A33EB11F179BBC63}Assets/Props/Nordic/Forskola/Data/SO_Fsk_grafik.emat"
+    }
+    MaterialAssignClass "{6D5143D1376E3811}" {
+     SourceMaterial "SO_Fsk_malat_bla_E00BFC203BBC7987"
+     AssignedMaterial "{E00BFC203BBC7987}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_bla.emat"
+    }
+    MaterialAssignClass "{0924B8A74E73E3BE}" {
+     SourceMaterial "SO_Fsk_malat_gul_5AF454D44CEDE352"
+     AssignedMaterial "{5AF454D44CEDE352}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gul.emat"
+    }
+    MaterialAssignClass "{41ADB64FD86D064B}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{9C19E2AB9EACF9BF}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{92E1B63F32A887E3}" {
+     SourceMaterial "SO_Fsk_tra_ED8EF24787E38290"
+     AssignedMaterial "{ED8EF24787E38290}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tra.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Grind_Blad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Grind_Blad {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Grind_Blad_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

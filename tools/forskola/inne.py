@@ -843,19 +843,20 @@ def madrasstapel():
 
 # ---------------------------------------------------------------- väggen
 def teckningsrad(v):
-    """Teckningar i klädnypor på ett snöre, 2,4 m."""
-    ror([(-1.2 + 2.4 * i / 12, .012, .02 - .05 * (1 - (i / 6 - 1) ** 2)) for i in range(13)], .0022, K_ + "creme", 5)
-    for s in (-1, 1):
-        klump(s * 1.2, .008, .02, .008, .008, .008, "stal", 0, 1)
-    A, B = (2, 7, 10, 4, 12, 6), (3, 8, 1, 11, 5, 9)                                  # två rader utan gemensamma teckningar: inga dubbletter i ett rum
-    M_ = (A, B, A[2:] + A[:2], B[::-1], B[3:] + B[:3], A[::-1])[v]
-    for i, t in enumerate(M_):
-        x = -1.0 + i * .40
-        z = .02 - .05 * (1 - (x / 1.2) ** 2)
-        with at(x, .014, z, ry=(2, -3, 1, 3, -2, 0, -1)[i]):
-            tavla(f"teckning{t}", 0, -.004, -.118, .29, .217, .0015)
-            for s in (-.10, .10):
-                lada(s - .005, s + .005, -.008, .010, -.030, .030, B_, .001)
+    """Teckningar i klädnypor på ett snöre, 2,4 m. Nollpunkten mitt i raden: med snöret i noll hamnade allt under marken när raden sattes ut i Game Master."""
+    with at(0, 0, .11):
+        ror([(-1.2 + 2.4 * i / 12, .012, .02 - .05 * (1 - (i / 6 - 1) ** 2)) for i in range(13)], .0022, K_ + "creme", 5)
+        for s in (-1, 1):
+            klump(s * 1.2, .008, .02, .008, .008, .008, "stal", 0, 1)
+        A, B = (2, 7, 10, 4, 12, 6), (3, 8, 1, 11, 5, 9)                                  # två rader utan gemensamma teckningar: inga dubbletter i ett rum
+        M_ = (A, B, A[2:] + A[:2], B[::-1], B[3:] + B[:3], A[::-1])[v]
+        for i, t in enumerate(M_):
+            x = -1.0 + i * .40
+            z = .02 - .05 * (1 - (x / 1.2) ** 2)
+            with at(x, .014, z, ry=(2, -3, 1, 3, -2, 0, -1)[i]):
+                tavla(f"teckning{t}", 0, -.004, -.118, .29, .217, .0015)
+                for s in (-.10, .10):
+                    lada(s - .005, s + .005, -.008, .010, -.030, .030, B_, .001)
 
 
 def vaggbilder(v):

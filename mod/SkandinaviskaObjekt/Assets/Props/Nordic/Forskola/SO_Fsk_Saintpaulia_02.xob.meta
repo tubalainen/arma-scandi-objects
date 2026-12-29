@@ -1,0 +1,49 @@
+MetaFileClass {
+ Name "{2587A041052A7132}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{67EC2B6B9F648474}" {
+     SourceMaterial "SO_Fsk_kruka_04B5EC7FDBDB546C"
+     AssignedMaterial "{04B5EC7FDBDB546C}Assets/Props/Nordic/Forskola/Data/SO_Fsk_kruka.emat"
+    }
+    MaterialAssignClass "{FD0286DB79A3B1A4}" {
+     SourceMaterial "SO_Fsk_vaxt_9BF9E55D16E7122A"
+     AssignedMaterial "{9BF9E55D16E7122A}Assets/Props/Nordic/Forskola/Data/SO_Fsk_vaxt.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Saintpaulia_02 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Saintpaulia_02 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Saintpaulia_02_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}
