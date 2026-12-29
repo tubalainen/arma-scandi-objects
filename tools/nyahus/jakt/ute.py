@@ -98,7 +98,7 @@ def torn_b():
     for a, b in ((-1.10, -.72), (.75, 1.17)): panel("n", 1.090, a, b, 4.62, 5.86)
     for x, y, sx, sy in ((1.150, -1.168, 1, -1), (-1.112, -1.168, -1, -1), (1.150, 1.090, 1, 1), (-1.112, 1.090, -1, 1)): c = sorted((x - sx * .09, x + sx * .030)); d = sorted((y + sy * .002, y + sy * .030)); lada(*c, *d, 4.60, 5.88, "jknut", .003, adr=2); c = sorted((x + sx * .002, x + sx * .0295)); d = sorted((y - sy * .09, y + sy * .001)); lada(*c, *d, 4.60, 5.879, "jknut", .003, adr=2)
     with vid("s", -1.168): skylt("s_12", .42, 5.40, .30, .0235, lut=-1)
-    with vid("n", 1.090): skylt("s_risk", .95, 5.55, .26, .0235)
+    with vid("n", 1.090): skylt("s_risk", .90, 5.55, .26, .0235)
 
 
 UTE = {"Fasad_A": (torn_a,), "Fasad_B": (torn_b,)}
