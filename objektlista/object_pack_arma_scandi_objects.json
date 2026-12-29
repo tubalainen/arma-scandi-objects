@@ -683,6 +683,23 @@
     9.935
    ]
   },
+  "Prefabs/Structures/Houses/Nordic/Forskola/SO_Forskola_01.et": {
+   "guid": "D6D01CAB7FEE7B8C",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -7.968,
+    -5.883,
+    -16.283
+   ],
+   "maxs": [
+    7.969,
+    5.799,
+    13.857
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
   "Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et": {
    "guid": "1987DCCD622E0AC2",
    "class": "SCR_DestructibleBuildingEntity",

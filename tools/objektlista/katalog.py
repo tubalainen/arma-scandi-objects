@@ -76,7 +76,7 @@ KATALOG = {
     "SO_Skola_Tegel_UtanKlotter": dict(namn="Skola, tegel, utan klotter", kat="Building_School", osm=["building=school", "building=kindergarten"], lm=["Samhällsfunktion;Skola"],
         front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="bilder", bevis="Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23."),
     "SO_Forskola_01": dict(namn="Förskolan Älgkalven", kat="Building_School", osm=["building=kindergarten", "amenity=kindergarten"], lm=["Samhällsfunktion;Skola"],
-        front=0, golv=0.12, golv_kalla=V, trappa=False, status="otestad", bevis="Inte provad i spelet än."),
+        front=0, golv=0.12, golv_kalla=V, trappa=False, status="skript", bevis="Dedikerad server med två klienter 2026-12-29: dörrar, lampor, sen anslutning och rivning. Vanliga huset ska stå på nästan plan mark."),
     "SO_Lanthandel_01": dict(namn="Livsmedelsbutik CIPCA", kat="Building_Commercial", osm=["building=supermarket", "shop=supermarket", "shop=convenience"],
         lm=["Verksamhet"], front=0, golv=None, trappa=None, **NY),
     **{n: dict(namn=t, kat="Building_Commercial", osm=["shop=alcohol"], lm=["Verksamhet"], front=0, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
