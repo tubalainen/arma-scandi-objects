@@ -109,7 +109,7 @@ Lek_Sandlada | Sandlåda med träkant och leksaker. | Sandbox with a wooden edge
 Lek_Alg | Gungdjur i form av en älg på fjäder. | Spring rider shaped like a moose.
 Lek_Skylt | Lekplatsskylt på stolpe. | Playground sign on a post.
 == Statyer, fontäner och minnesmärken | Statues, fountains and monuments
-Fontan_01 | Fontän i gjutjärn med rinnande vatten och ljud, 4,3 m bred. Står alltid lodrätt. Grunden går 1,1 m ner i marken. | Cast-iron fountain with running water and sound, 4.3 m wide. Always stands upright. The base goes 1.1 m into the ground.
+Fontan_01 | Fontän i gjutjärn med rinnande vatten och ljud. Står alltid lodrätt. Grunden går 1,1 m ner i marken. | Cast-iron fountain with running water and sound. Always stands upright. The base goes 1.1 m into the ground.
 Fontan_01_Lov | Samma fontän avstängd för hösten, med löv i bassängen. | The same fountain turned off for autumn, with leaves in the basin.
 Fontan_02 | Låg rund fontän i granit med vatten. | Low round granite fountain with water.
 Fontan_02_Torr | Samma granitfontän, avstängd. | The same granite fountain, turned off.
