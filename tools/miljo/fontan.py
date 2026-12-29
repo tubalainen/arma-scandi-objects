@@ -42,7 +42,8 @@ def yta(m, G, mat, l, sg=1, sluten=True, skala=TILE):
                 p = V[a][b % I]
                 if any((p - x).length < 1e-5 for x in P):
                     continue
-                P.append(p), U.append((u[b] / skala, v[a][b] / skala)), S.append(N[a][b % I])
+                P.append(p), U.append((v[a][b] / skala, u[b] / skala) if mat.startswith(("Gard", "StangTra")) else (u[b] / skala, v[a][b] / skala))      # träets ådring följer stången
+                S.append(N[a][b % I])
             if len(P) < 3:
                 continue
             f = (P[1] - P[0]).cross(P[2] - P[0])
@@ -283,7 +284,8 @@ def lov():
     m.build()
 
 
-for f in (stomme, vatten, lov):
-    f()
-Path(mo.INFO).with_name("fontan_lage.json").write_text(json.dumps(LAGE), encoding="utf-8")
-mo.spara()
+if __name__ == "__main__":                                                   # torget.py lånar formverktygen
+    for f in (stomme, vatten, lov):
+        f()
+    Path(mo.INFO).with_name("fontan_lage.json").write_text(json.dumps(LAGE), encoding="utf-8")
+    mo.spara()

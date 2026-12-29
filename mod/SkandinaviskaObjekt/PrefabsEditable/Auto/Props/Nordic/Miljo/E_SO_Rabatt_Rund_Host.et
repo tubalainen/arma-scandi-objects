@@ -1,0 +1,43 @@
+StaticModelEntity : "{7B60C05D7D43EF90}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Host.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{A4C262756A007B39}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, rund, höst (flower bed, round, autumn)"
+    m_Image "{E5BA2C60CBB3112B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Rund_Host.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0077ACEF6B8D9341}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{6AFD95A3B532949F}" {
+     m_iParentID -1
+     m_Mesh "{9A7FCBA2CFCD72C7}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F1EDDA6B23864F90}" {
+     m_iParentID 0
+     m_Mesh "{E2FF4B7D8B4F12ED}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund_Host.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

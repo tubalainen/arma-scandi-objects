@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{C490F41B0CE61195}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{14858A8F872341E1}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{E878437459A04266}" {
+     SourceMaterial "SO_Miljo_VxPelargon_E7BB4110EF4244EB"
+     AssignedMaterial "{778D9F46B6ACD916}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxPelargonMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Blomurna_Pelargon {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

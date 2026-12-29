@@ -1,0 +1,64 @@
+MetaFileClass {
+ Name "{9357B8E3E08020B0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Kort.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{A893381B58E20C8D}" {
+     SourceMaterial "SO_Miljo_GardSnitt_587F26C94421D34C"
+     AssignedMaterial "{587F26C94421D34C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardSnitt.emat"
+    }
+    MaterialAssignClass "{994D27EA4E166F94}" {
+     SourceMaterial "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F"
+     AssignedMaterial "{EE11CF1EAE7A128F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus.emat"
+    }
+    MaterialAssignClass "{B6BFD9C0B7AFEF31}" {
+     SourceMaterial "SO_Miljo_GardTraMork_FCE06BCBC280CD56"
+     AssignedMaterial "{FCE06BCBC280CD56}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraMork.emat"
+    }
+    MaterialAssignClass "{C7980C17353C4FE5}" {
+     SourceMaterial "SO_Miljo_GardTra_E3E72093A6A4BCEC"
+     AssignedMaterial "{E3E72093A6A4BCEC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra.emat"
+    }
+    MaterialAssignClass "{9822188FEC0D13F3}" {
+     SourceMaterial "SO_Miljo_GardVidja_90C08187F1FDCC67"
+     AssignedMaterial "{90C08187F1FDCC67}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardVidja.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gardesgard_Kort {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gardesgard_Kort {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Gardesgard_Kort_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

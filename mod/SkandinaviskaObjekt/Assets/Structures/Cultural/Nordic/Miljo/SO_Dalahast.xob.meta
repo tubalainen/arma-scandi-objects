@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{FC048BCF6A4F9BAB}Assets/Structures/Cultural/Nordic/Miljo/SO_Dalahast.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{A33FAECBECE05C26}" {
+     SourceMaterial "SO_Miljo_Dala_4FA018F65301596D"
+     AssignedMaterial "{4FA018F65301596D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Dala.emat"
+    }
+    MaterialAssignClass "{CB4A36F5B2847346}" {
+     SourceMaterial "SO_Miljo_FontSten_91512857D64A1A0A"
+     AssignedMaterial "{91512857D64A1A0A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Dalahast {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Dalahast {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Dalahast_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

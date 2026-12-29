@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C422F8D1843C949E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangSkugga.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,53 @@
+StaticModelEntity : "{6C686FA563619B5F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{16E8FF22CFF7FA09}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gatlykta i gjutjärn, två armar (street lamp, two arms)"
+    m_Image "{DFF038855B3419CE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gatlykta_02.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7367AE4FA9EB45AB}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9682DD2D29787E30}" {
+     m_iParentID -1
+     m_Mesh "{1880C7F6C590785F}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B9DBBF32DBF5A41D}" {
+     m_iParentID 0
+     m_Mesh "{F2AA42EE2D91DCD0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.56 2.9115 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A0056DB7EF0947A6}" {
+     m_iParentID 0
+     m_Mesh "{F2AA42EE2D91DCD0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.56 2.9115 -0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

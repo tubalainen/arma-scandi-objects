@@ -1,0 +1,8 @@
+MatPBRTreeCrown : "{C4E63A029743EA32}Assets/Props/Decorations/FlowerpotFlowers/Data/FlowerpotFlowers_01_Tagetes.emat" {
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{698F012B0E9B78C1}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande_Var.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{AF19535F7FE8F96F}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{CA0B783B44E4E888}" {
+     SourceMaterial "SO_Miljo_Blom_D04112E07E0B4371"
+     AssignedMaterial "{1AC3D57DDCCB2214}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BlomMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Rabatt_Ande_Var {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

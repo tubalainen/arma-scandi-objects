@@ -1,12 +1,12 @@
 # Moddens hus och objekt för kartgeneratorn och importören
 
-Genererad 2026-12-28 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
+Genererad 2026-12-29 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
 
 Mod: **Swedish Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 
 | Läge | Antal |
 |---|---|
-| Provad i spelet | 8 |
+| Provad i spelet | 44 |
 | Provkörd av skript i spelet | 60 |
 | Delvis provad i spelet | 0 |
 | Provad i spelet, fel att rätta | 0 |
@@ -95,6 +95,42 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Lommannen, staty på sten, snö | `SO_Lommannen_Sno` | 3.1 × 1.7, 3.2 | 1.1 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
 | Lommannen, staty på låg sten | `SO_Lommannen_Lag` | 3.1 × 1.7, 2.4 | 1.54 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
 | Lommannen, staty på låg sten, snö | `SO_Lommannen_Lag_Sno` | 3.1 × 1.7, 2.4 | 1.54 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
+| Fontän, granit | `SO_Fontan_02` | 2.9 × 2.9, 0.6 | 1.05 | 0.0 | ? | objekt | `amenity=fountain (liten)` | Provad i spelet |
+| Fontän, granit, avstängd | `SO_Fontan_02_Torr` | 2.9 × 2.9, 0.6 | 1.05 | 0.0 | ? | objekt | `amenity=fountain (liten, höst och vinter)` | Provad i spelet |
+| Gatlykta i gjutjärn, en arm | `SO_Gatlykta_01` | 0.4 × 1.0, 3.6 | 0.95 | 0.0 | +Z | objekt | `highway=street_lamp (torg, park och gammal stadskärna)` | Provad i spelet |
+| Gatlykta i gjutjärn, två armar | `SO_Gatlykta_02` | 1.5 × 0.4, 3.6 | 0.95 | 0.0 | +Z | objekt | `highway=street_lamp (mitt på torg)` | Provad i spelet |
+| Parksoffa | `SO_Parksoffa_01` | 1.8 × 0.7, 0.9 | 0.16 | 0.0 | +Z | objekt | `amenity=bench` | Provad i spelet |
+| Parksoffa, lite sliten | `SO_Parksoffa_01_Sliten` | 1.8 × 0.7, 0.9 | 0.16 | 0.0 | +Z | objekt | `amenity=bench` | Provad i spelet |
+| Blomurna, penséer | `SO_Blomurna_Pense` | 0.7 × 0.7, 0.8 | 0.4 | 0.0 | ? | objekt | `man_made=planter`<br>`vår` | Provad i spelet |
+| Blomurna, pelargoner | `SO_Blomurna_Pelargon` | 0.7 × 0.7, 0.8 | 0.4 | 0.0 | ? | objekt | `man_made=planter`<br>`sommar` | Provad i spelet |
+| Blomurna, ljung | `SO_Blomurna_Ljung` | 0.7 × 0.7, 0.8 | 0.4 | 0.0 | ? | objekt | `man_made=planter`<br>`höst` | Provad i spelet |
+| Pollare | `SO_Pollare_01` | 0.2 × 0.2, 0.9 | 0.45 | 0.0 | ? | objekt | `barrier=bollard` | Provad i spelet |
+| Pollare med kedja, 2 m | `SO_Pollare_01_Kedja` | 2.0 × 0.2, 0.9 | 0.45 | 0.0 | +Z | objekt | `barrier=chain` | Provad i spelet |
+| Älg i brons, staty | `SO_Alg_Brons` | 3.5 × 2.2, 2.8 | 1.01 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
+| Dalahäst, 3 m | `SO_Dalahast` | 3.0 × 1.4, 3.1 | 1.0 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
+| Runsten, Ulvs sten | `SO_Runsten_01` | 1.2 × 0.4, 2.1 | 1.02 | 0.0 | +Z | objekt | `historic=runestone` | Provad i spelet |
+| Runsten, Gunnhilds sten | `SO_Runsten_02` | 1.3 × 0.4, 1.7 | 1.04 | 0.0 | +Z | objekt | `historic=runestone` | Provad i spelet |
+| Runsten, Håkans sten | `SO_Runsten_03` | 1.1 × 0.4, 1.8 | 1.04 | 0.0 | +Z | objekt | `historic=runestone` | Provad i spelet |
+| Midsommarstång | `SO_Midsommarstang` | 4.3 × 1.0, 9.3 | 1.25 | 0.0 | +Z | objekt | `man_made=maypole (sommar)` | Provad i spelet |
+| Midsommarstång utan löv | `SO_Midsommarstang_Kal` | 3.9 × 0.9, 9.0 | 1.25 | 0.0 | +Z | objekt | `man_made=maypole (övriga året)` | Provad i spelet |
+| Gärdesgård, mittdel 2 m | `SO_Gardesgard_Rak` | 3.4 × 0.3, 1.4 | 0.55 | 0.0 | +Z | objekt | `barrier=fence + fence_type=roundpole` | Provad i spelet |
+| Gärdesgård, vänster ände 2 m | `SO_Gardesgard_Ande_V` | 2.6 × 0.3, 1.5 | 0.55 | 0.0 | +Z | objekt | `barrier=fence + fence_type=roundpole` | Provad i spelet |
+| Gärdesgård, höger ände 2 m | `SO_Gardesgard_Ande_H` | 2.6 × 0.3, 1.6 | 0.55 | 0.0 | +Z | objekt | `barrier=fence + fence_type=roundpole` | Provad i spelet |
+| Gärdesgård, fristående 2 m | `SO_Gardesgard_Kort` | 2.0 × 0.3, 1.5 | 0.55 | 0.0 | +Z | objekt | `barrier=fence + fence_type=roundpole` | Provad i spelet |
+| Gärdesgård, hörn | `SO_Gardesgard_Horn` | 1.8 × 1.9, 1.4 | 0.6 | 0.0 | +Z | objekt | `barrier=fence + fence_type=roundpole` | Provad i spelet |
+| Gärdesgård, grind | `SO_Gardesgard_Grind` | 2.8 × 0.2, 1.5 | 0.75 | 0.0 | +Z | objekt | `barrier=gate (i gärdesgård)` | Provad i spelet |
+| Rabatt, rund, vår | `SO_Rabatt_Rund_Var` | 2.4 × 2.5, 0.2 | 0.06 | 0.0 | ? | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, rund, sommar | `SO_Rabatt_Rund_Sommar` | 2.4 × 2.5, 0.2 | 0.06 | 0.0 | ? | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, rund, höst | `SO_Rabatt_Rund_Host` | 2.4 × 2.5, 0.2 | 0.06 | 0.0 | ? | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, rak del, vår | `SO_Rabatt_Rak_Var` | 2.0 × 1.1, 0.2 | 0.05 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, rak del, sommar | `SO_Rabatt_Rak_Sommar` | 2.0 × 1.1, 0.2 | 0.05 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, rak del, höst | `SO_Rabatt_Rak_Host` | 2.0 × 1.1, 0.2 | 0.05 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, hörn, vår | `SO_Rabatt_Horn_Var` | 1.4 × 1.4, 0.2 | 0.06 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, hörn, sommar | `SO_Rabatt_Horn_Sommar` | 1.4 × 1.4, 0.2 | 0.06 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, hörn, höst | `SO_Rabatt_Horn_Host` | 1.4 × 1.4, 0.2 | 0.06 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, ände, vår | `SO_Rabatt_Ande_Var` | 0.6 × 1.1, 0.2 | 0.06 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, ände, sommar | `SO_Rabatt_Ande_Sommar` | 0.6 × 1.1, 0.2 | 0.06 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
+| Rabatt, ände, höst | `SO_Rabatt_Ande_Host` | 0.6 × 1.1, 0.2 | 0.06 | 0.0 | +Z | objekt | `landuse=flowerbed` | Provad i spelet |
 | Brevlåda, svart | `SO_Brevlada_01_Svart` | 0.5 × 0.4, 1.3 | 0.6 | 0.0 | +Z | objekt | `vid infarten till villor` | Provkörd av skript i spelet |
 | Brevlåda, grön | `SO_Brevlada_01_Gron` | 0.5 × 0.4, 1.3 | 0.6 | 0.0 | +Z | objekt | `vid infarten till villor` | Provkörd av skript i spelet |
 | Brevlåda, vit | `SO_Brevlada_01_Vit` | 0.5 × 0.4, 1.3 | 0.6 | 0.0 | +Z | objekt | `vid infarten till villor` | Provkörd av skript i spelet |
@@ -177,6 +213,42 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | SO_Lommannen_Sno | `{3DF5E91467FEC16C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et` | StaticModelEntity | höjd över marken |
 | SO_Lommannen_Lag | `{BB917331F63B0719}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et` | StaticModelEntity | höjd över marken |
 | SO_Lommannen_Lag_Sno | `{FCB28FA1A88A5B28}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et` | StaticModelEntity | höjd över marken |
+| SO_Fontan_02 | `{3CBDDEB2B849458E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02.et` | StaticModelEntity | höjd över marken |
+| SO_Fontan_02_Torr | `{85A30DF73C4F2A24}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et` | StaticModelEntity | höjd över marken |
+| SO_Gatlykta_01 | `{B90438E829F174B0}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.et` | StaticModelEntity | höjd över marken |
+| SO_Gatlykta_02 | `{6C686FA563619B5F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.et` | StaticModelEntity | höjd över marken |
+| SO_Parksoffa_01 | `{687810CE20773F8E}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01.et` | StaticModelEntity | höjd över marken |
+| SO_Parksoffa_01_Sliten | `{C6CFEC70547568CE}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01_Sliten.et` | StaticModelEntity | höjd över marken |
+| SO_Blomurna_Pense | `{60A86D4A81DD3042}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.et` | StaticModelEntity | höjd över marken |
+| SO_Blomurna_Pelargon | `{96D3FD2E84869C83}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.et` | StaticModelEntity | höjd över marken |
+| SO_Blomurna_Ljung | `{7D4DAB3A2BC9A27A}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Ljung.et` | StaticModelEntity | höjd över marken |
+| SO_Pollare_01 | `{25CD8A022AD36E15}Prefabs/Props/Nordic/Miljo/SO_Pollare_01.et` | StaticModelEntity | höjd över marken |
+| SO_Pollare_01_Kedja | `{A962450E6AF4B4D1}Prefabs/Props/Nordic/Miljo/SO_Pollare_01_Kedja.et` | StaticModelEntity | höjd över marken |
+| SO_Alg_Brons | `{27885ABD373262EA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.et` | StaticModelEntity | höjd över marken |
+| SO_Dalahast | `{4BA65A560D6E0960}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Dalahast.et` | StaticModelEntity | höjd över marken |
+| SO_Runsten_01 | `{3022D3345EA9135E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.et` | StaticModelEntity | höjd över marken |
+| SO_Runsten_02 | `{CB2CF937484CDE58}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.et` | StaticModelEntity | höjd över marken |
+| SO_Runsten_03 | `{445E57396919A6B5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_03.et` | StaticModelEntity | höjd över marken |
+| SO_Midsommarstang | `{554A49A65914E838}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.et` | StaticModelEntity | höjd över marken |
+| SO_Midsommarstang_Kal | `{91109EA06F77D961}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.et` | StaticModelEntity | höjd över marken |
+| SO_Gardesgard_Rak | `{2746568C8B71410F}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Rak.et` | StaticModelEntity | höjd över marken |
+| SO_Gardesgard_Ande_V | `{D267C58F516221C7}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_V.et` | StaticModelEntity | höjd över marken |
+| SO_Gardesgard_Ande_H | `{3053BD865CEBA7A5}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_H.et` | StaticModelEntity | höjd över marken |
+| SO_Gardesgard_Kort | `{D69A51A3C31BF191}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Kort.et` | StaticModelEntity | höjd över marken |
+| SO_Gardesgard_Horn | `{0A3637CB7B653437}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Horn.et` | StaticModelEntity | höjd över marken |
+| SO_Gardesgard_Grind | `{BF5CBD10A745000C}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grind.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Rund_Var | `{60173166B8C6FF6D}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Var.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Rund_Sommar | `{D15A8E82AAD87DFC}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Sommar.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Rund_Host | `{7B60C05D7D43EF90}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Host.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Rak_Var | `{C010EE13AEE2D1F2}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Var.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Rak_Sommar | `{C6ABA4DFF8747338}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Sommar.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Rak_Host | `{C8B89A61F071A79C}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Host.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Horn_Var | `{CFC59FF50A7DCD9B}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Var.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Horn_Sommar | `{51CE6EBBF129818F}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Sommar.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Horn_Host | `{2EB780ADFD3146D7}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Host.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Ande_Var | `{CE104EF30B813214}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Var.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Ande_Sommar | `{AABF3BC925EF5B41}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et` | StaticModelEntity | höjd över marken |
+| SO_Rabatt_Ande_Host | `{CDFC1DF62C0AE630}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et` | StaticModelEntity | höjd över marken |
 | SO_Dass_01 | `{A24C427DE1FF027F}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Brevlada_01_Svart | `{860A2E2DCCD9CEC2}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et` | GenericEntity | absolut höjd |
 | SO_Brevlada_01_Gron | `{F7D42B755946EC88}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Gron.et` | GenericEntity | absolut höjd |
@@ -258,6 +330,42 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 - **Lommannen, staty på sten, snö** (`SO_Lommannen_Sno`): Provad i Workbench och med server och klient 2026-12-28.
 - **Lommannen, staty på låg sten** (`SO_Lommannen_Lag`): Provad i Workbench och med server och klient 2026-12-28.
 - **Lommannen, staty på låg sten, snö** (`SO_Lommannen_Lag_Sno`): Provad i Workbench och med server och klient 2026-12-28.
+- **Fontän, granit** (`SO_Fontan_02`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Fontän, granit, avstängd** (`SO_Fontan_02_Torr`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gatlykta i gjutjärn, en arm** (`SO_Gatlykta_01`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gatlykta i gjutjärn, två armar** (`SO_Gatlykta_02`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Parksoffa** (`SO_Parksoffa_01`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Parksoffa, lite sliten** (`SO_Parksoffa_01_Sliten`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Blomurna, penséer** (`SO_Blomurna_Pense`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Blomurna, pelargoner** (`SO_Blomurna_Pelargon`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Blomurna, ljung** (`SO_Blomurna_Ljung`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Pollare** (`SO_Pollare_01`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Pollare med kedja, 2 m** (`SO_Pollare_01_Kedja`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Älg i brons, staty** (`SO_Alg_Brons`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Dalahäst, 3 m** (`SO_Dalahast`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Runsten, Ulvs sten** (`SO_Runsten_01`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Runsten, Gunnhilds sten** (`SO_Runsten_02`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Runsten, Håkans sten** (`SO_Runsten_03`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Midsommarstång** (`SO_Midsommarstang`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Midsommarstång utan löv** (`SO_Midsommarstang_Kal`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gärdesgård, mittdel 2 m** (`SO_Gardesgard_Rak`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gärdesgård, vänster ände 2 m** (`SO_Gardesgard_Ande_V`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gärdesgård, höger ände 2 m** (`SO_Gardesgard_Ande_H`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gärdesgård, fristående 2 m** (`SO_Gardesgard_Kort`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gärdesgård, hörn** (`SO_Gardesgard_Horn`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Gärdesgård, grind** (`SO_Gardesgard_Grind`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, rund, vår** (`SO_Rabatt_Rund_Var`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, rund, sommar** (`SO_Rabatt_Rund_Sommar`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, rund, höst** (`SO_Rabatt_Rund_Host`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, rak del, vår** (`SO_Rabatt_Rak_Var`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, rak del, sommar** (`SO_Rabatt_Rak_Sommar`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, rak del, höst** (`SO_Rabatt_Rak_Host`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, hörn, vår** (`SO_Rabatt_Horn_Var`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, hörn, sommar** (`SO_Rabatt_Horn_Sommar`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, hörn, höst** (`SO_Rabatt_Horn_Host`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, ände, vår** (`SO_Rabatt_Ande_Var`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, ände, sommar** (`SO_Rabatt_Ande_Sommar`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
+- **Rabatt, ände, höst** (`SO_Rabatt_Ande_Host`): Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.
 - **Dass** (`SO_Dass_01`): Skriptat speltest 2026-12-28 14:17: 1 av 1 dörrar går upp. 2 av 2 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Brevlåda, svart** (`SO_Brevlada_01_Svart`): Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
 - **Brevlåda, grön** (`SO_Brevlada_01_Gron`): Färgvarianten SO_Brevlada_01_Svart provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
@@ -290,9 +398,9 @@ Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 - byggdel eller butiksinredning, ingår i huset: 79 st
 - byggdel eller fast inredning (till exempel kakelugn), ingår i huset: 4 st
 - byggdel, ingår i huset: 15 st
+- del som andra objekt bär med sig eller ärver: 7 st
 - enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig: 14 st
 - fontänens bas utan vatten, de andra fontänerna ärver den: 1 st
-- färgdebug, inte för spel: 8 st
 - inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 65 st
 - möbel (moraklocka), ställs inne i husen: 3 st
 - möblering, ingår i huset: 28 st

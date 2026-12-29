@@ -1,0 +1,33 @@
+StaticModelEntity : "{27885ABD373262EA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{9BA30DD2C34586BF}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Älg i brons, staty (statue, bronze moose)"
+    m_Image "{925FDBC0CCD4BC74}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Alg_Brons.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0B41C30882BD0958}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{40C608676B384270}" {
+     m_iParentID -1
+     m_Mesh "{9201668066AAEA34}Assets/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

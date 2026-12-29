@@ -1,0 +1,16 @@
+StaticModelEntity : "{4EDF58623FA538A8}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Tom.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "4EE8E95F938E2ABF"
+   components {
+    MeshObject "{4CB300879C8ADF4E}" {
+     Object "{1371FC854655408F}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund_Var.xob"
+    }
+    Hierarchy "{A95EAFFE7877774B}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

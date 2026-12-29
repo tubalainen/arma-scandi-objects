@@ -12,6 +12,7 @@ GenericEntity : "{5F38D262C2249DF6}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_T
      ENTITYTYPE_OBJECT SIZE_M
     }
    }
+   m_Flags 833
   }
   SCR_PreviewEntityComponent "{BBB5AA56CC6353CE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
    m_bRuntime 1
@@ -19,7 +20,7 @@ GenericEntity : "{5F38D262C2249DF6}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_T
     SCR_BasePreviewEntry "{4007D9F1BF85D6E0}" {
      m_iParentID -1
      m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
-     m_Flags 256
+     m_Flags 257
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1

@@ -1,0 +1,8 @@
+MatPBRTreeCrown : "{595169E56EEC90E9}Assets/Props/Decorations/FlowerpotPelargonia_01/Data/Pelargonia_01.emat" {
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

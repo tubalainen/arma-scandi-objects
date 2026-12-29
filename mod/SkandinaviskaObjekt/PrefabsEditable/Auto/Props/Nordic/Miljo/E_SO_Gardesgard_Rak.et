@@ -1,0 +1,33 @@
+StaticModelEntity : "{2746568C8B71410F}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Rak.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{8BBE39A1D7B51C52}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gärdesgård, mittdel 2 m (wooden fence, middle, 2 m)"
+    m_Image "{9586BE426E4F8591}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gardesgard_Rak.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{FB363FEAD117C09A}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{16883CFCAE875564}" {
+     m_iParentID -1
+     m_Mesh "{2ECCFED0270D120F}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Rak.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

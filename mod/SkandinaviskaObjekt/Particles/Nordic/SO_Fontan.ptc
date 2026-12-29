@@ -1,746 +1,928 @@
 EffectDef {
  Version 2
  Emitters {
-  EmitterDef Plask_0 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_0 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset 0.000 0.515 1.200
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_0 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset 0.000 0.515 1.200
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_0 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.000 0.515 1.200
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.000 0.515 1.200
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_1 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_1 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset 0.848 0.515 0.848
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_1 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset 0.848 0.515 0.848
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_1 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.848 0.515 0.848
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.848 0.515 0.848
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_2 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_2 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset 1.200 0.515 0.000
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_2 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset 1.200 0.515 0.000
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_2 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 1.200 0.515 0.000
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 1.200 0.515 0.000
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_3 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_3 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset 0.848 0.515 -0.848
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_3 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset 0.848 0.515 -0.848
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_3 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.848 0.515 -0.848
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.848 0.515 -0.848
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_4 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_4 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset 0.000 0.515 -1.200
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_4 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset 0.000 0.515 -1.200
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_4 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.000 0.515 -1.200
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.000 0.515 -1.200
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_5 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_5 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset -0.848 0.515 -0.848
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_5 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset -0.848 0.515 -0.848
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_5 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset -0.848 0.515 -0.848
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset -0.848 0.515 -0.848
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_6 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_6 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset -1.200 0.515 -0.000
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_6 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset -1.200 0.515 -0.000
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_6 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset -1.200 0.515 -0.000
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset -1.200 0.515 -0.000
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_7 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 22
+  EmitterDef Droppar_7 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 42
+   Offset -0.848 0.515 0.848
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.013
+   SizeRND 0.006
+   Velocity 1.05
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.26
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_7 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 11
    Offset -0.848 0.515 0.848
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.13
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.1
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.95
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.34
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_7 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset -0.848 0.515 0.848
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.55
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset -0.848 0.515 0.848
+   SizeMultiplier 0.5
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_8 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 12
+  EmitterDef Droppar_8 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 24
+   Offset 0.000 1.305 0.688
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.009
+   SizeRND 0.006
+   Velocity 0.65
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.18
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_8 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 6
    Offset 0.000 1.305 0.688
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.07
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.05
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.55
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.24
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_8 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.000 1.305 0.688
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.28
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.000 1.305 0.688
+   SizeMultiplier 0.24
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_9 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 12
+  EmitterDef Droppar_9 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 24
+   Offset 0.596 1.305 0.344
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.009
+   SizeRND 0.006
+   Velocity 0.65
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.18
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_9 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 6
    Offset 0.596 1.305 0.344
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.07
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.05
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.55
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.24
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_9 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.596 1.305 0.344
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.28
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.596 1.305 0.344
+   SizeMultiplier 0.24
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_10 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 12
+  EmitterDef Droppar_10 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 24
+   Offset 0.596 1.305 -0.344
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.009
+   SizeRND 0.006
+   Velocity 0.65
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.18
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_10 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 6
    Offset 0.596 1.305 -0.344
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.07
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.05
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.55
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.24
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_10 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.596 1.305 -0.344
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.28
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.596 1.305 -0.344
+   SizeMultiplier 0.24
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_11 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 12
+  EmitterDef Droppar_11 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 24
+   Offset 0.000 1.305 -0.688
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.009
+   SizeRND 0.006
+   Velocity 0.65
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.18
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_11 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 6
    Offset 0.000 1.305 -0.688
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.07
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.05
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.55
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.24
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_11 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset 0.000 1.305 -0.688
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.28
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset 0.000 1.305 -0.688
+   SizeMultiplier 0.24
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_12 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 12
+  EmitterDef Droppar_12 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 24
+   Offset -0.596 1.305 -0.344
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.009
+   SizeRND 0.006
+   Velocity 0.65
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.18
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_12 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 6
    Offset -0.596 1.305 -0.344
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.07
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.05
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.55
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.24
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_12 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset -0.596 1.305 -0.344
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.28
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset -0.596 1.305 -0.344
+   SizeMultiplier 0.24
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
-  EmitterDef Plask_13 {
-   ConeAngle 360 0 38
-   MaxNum 16
-   BirthRate 12
+  EmitterDef Droppar_13 {
+   ConeAngle 360 0 42
+   MaxNum 20
+   BirthRate 24
+   Offset -0.596 1.305 0.344
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.009
+   SizeRND 0.006
+   Velocity 0.65
+   VelocityRND 0.4
+   GravityMultiply 1
+   Lifetime 0.18
+   LifetimeRND 0.06
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Stank_13 {
+   ConeAngle 360 0 6
+   MaxNum 6
+   BirthRate 6
    Offset -0.596 1.305 0.344
    LodMin 0
    LodMax 1
-   Material "{507F2DF151A0E45C}Particles/_Materials/Fluid/Water_Base_Splash_05.emat"
-   SizeMultiplier 0.07
-   SizeRND 0.05
-   RotRND 30
-   RandomRotDir 1
-   RandomAngle 1
+   Material "{680FBE0E1975F879}Particles/Nordic/Data/SO_Fontan_Stank.emat"
+   SizeMultiplier 0.05
+   SizeRND 0.03
+   RandomFrame 1
    FlipU Random
-   Velocity 0.55
-   VelocityRND 0.3
-   AirResistance 1
-   GravityMultiply 1
-   Lifetime 0.24
-   LifetimeRND 0.06
+   Velocity 0.25
+   VelocityRND 0.1
+   GravityMultiply 0.4
+   Lifetime 0.22
+   LifetimeRND 0.05
    Alpha {
-    0 0 0.12 0.5 0.6 0.35 1 0
+    0 0 0.2 0.5 1 0
    }
    Size {
-    0 0.35 1 1
+    0 0.4 1 1
    }
   }
   EmitterDef Ring_13 {
    ConeAngle 360 0 0
-   MaxNum 6
-   BirthRate 2.4
-   BirthRateRND 0.6
    Angles 90 0 0
-   Offset -0.596 1.305 0.344
    LodMin 0
    LodMax 0
-   Material "{EA2686148E09D4DD}Particles/_Materials/Solid/Ring_Base_01.emat"
-   SizeMultiplier 0.28
-   SizeRND 0.1
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
    BillboardingType None
    Velocity 0
    GravityMultiply 0
-   Lifetime 1.1
-   Color {
-    0 0.16 0.17 0.17 1 0.1 0.1 0.1
-   }
+   MaxNum 8
+   BirthRate 3.2
+   BirthRateRND 0.6
+   Offset -0.596 1.305 0.344
+   SizeMultiplier 0.24
+   SizeRND 0.1
+   Lifetime 1.3
    Alpha {
-    0 0 0.15 0.22 1 0
+    0 0 0.12 0.55 0.5 0.25 1 0
    }
    Size {
-    0 0.12 1 1
+    0 0.08 1 1
    }
   }
   EmitterDef Topp {
@@ -750,22 +932,15 @@ EffectDef {
    Offset 0 2.36 0
    LodMin 0
    LodMax 1
-   Material "{A4776A695C7D8C28}Particles/_Materials/Fluid/Water_Base_Splash_04.emat"
-   SizeMultiplier 0.075
-   SizeRND 0.03
-   RotRND 40
-   RandomRotDir 1
-   RandomAngle 1
-   FlipU Random
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.016
+   SizeRND 0.006
    Velocity 1.9
    VelocityRND 0.35
    GravityMultiply 1
    Lifetime 0.46
    Alpha {
-    0 0 0.1 0.5 0.7 0.35 1 0
-   }
-   Size {
-    0 0.5 1 1
+    0 0.6 0.7 0.5 1 0
    }
   }
  }

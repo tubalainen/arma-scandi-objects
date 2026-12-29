@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{D15E195F87B594F9}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund_Sommar.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EF63316663589148}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{489F52B2C28CD76C}" {
+     SourceMaterial "SO_Miljo_VxBegonia_83D7C6DDD16F21F9"
+     AssignedMaterial "{B28BE855CDCBCDAF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBegoniaMark.emat"
+    }
+    MaterialAssignClass "{23B00FC1B7F98103}" {
+     SourceMaterial "SO_Miljo_VxEchium_CD8848DE0A140A88"
+     AssignedMaterial "{E613DB14FB9509FA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxEchiumMark.emat"
+    }
+    MaterialAssignClass "{C0795305531DBB12}" {
+     SourceMaterial "SO_Miljo_VxPelargon_E7BB4110EF4244EB"
+     AssignedMaterial "{778D9F46B6ACD916}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxPelargonMark.emat"
+    }
+    MaterialAssignClass "{3E38D1154DB67CC7}" {
+     SourceMaterial "SO_Miljo_VxTagetes_F65BCD24B44EDE76"
+     AssignedMaterial "{1385AEDF56C86B47}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxTagetesMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Rabatt_Rund_Sommar {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

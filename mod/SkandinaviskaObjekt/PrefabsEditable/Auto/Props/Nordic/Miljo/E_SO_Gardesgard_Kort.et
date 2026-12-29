@@ -1,0 +1,33 @@
+StaticModelEntity : "{D69A51A3C31BF191}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Kort.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{47F8456242BE30A7}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gärdesgård, fristående 2 m (wooden fence, single, 2 m)"
+    m_Image "{997F8A03F535C766}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gardesgard_Kort.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8E63A0DE1A662DC5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0A373C879258E873}" {
+     m_iParentID -1
+     m_Mesh "{9357B8E3E08020B0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Kort.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

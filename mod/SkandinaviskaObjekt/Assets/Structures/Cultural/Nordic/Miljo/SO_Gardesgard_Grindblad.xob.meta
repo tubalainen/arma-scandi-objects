@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{45A78E3F9354C116}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Grindblad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{889AB997E4A1C5C6}" {
+     SourceMaterial "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F"
+     AssignedMaterial "{EE11CF1EAE7A128F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus.emat"
+    }
+    MaterialAssignClass "{73293294E5A7FBF5}" {
+     SourceMaterial "SO_Miljo_GardTraMork_FCE06BCBC280CD56"
+     AssignedMaterial "{FCE06BCBC280CD56}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraMork.emat"
+    }
+    MaterialAssignClass "{DC6F6195E95DBDDE}" {
+     SourceMaterial "SO_Miljo_GardTra_E3E72093A6A4BCEC"
+     AssignedMaterial "{E3E72093A6A4BCEC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gardesgard_Grindblad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gardesgard_Grindblad {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Gardesgard_Grindblad_FireGeo {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

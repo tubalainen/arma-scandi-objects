@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{85A30DF73C4F2A24}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

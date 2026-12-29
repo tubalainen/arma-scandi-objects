@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F87A34C1E48197FA}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Gardesgard_Ande_V.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

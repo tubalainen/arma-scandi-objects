@@ -1,0 +1,9 @@
+MatPBRTreeCrown : "{DDE319158F880CDF}Assets/Props/Decorations/FlowerpotFlowers/Data/FlowerpotFlowers_01_begonia.emat" {
+ RoughnessScale 0.95
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

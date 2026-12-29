@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CFC59FF50A7DCD9B}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Var.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

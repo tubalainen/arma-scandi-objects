@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline" / "tools"), str(HERE)]
 import rdb, wb  # noqa: E402
-from mil_mat import MAT  # noqa: E402
+from mil_mat import MAT, LYKTGLAS, VAXT, STYV, BAKAT  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 MOD, T = ROOT / "mod/SkandinaviskaObjekt", ROOT / ".tmp/miljo"
 IN, F = T / "in", T / "fbx"
@@ -20,12 +20,17 @@ GF = HERE / "guids.json"
 G = json.loads(GF.read_text()) if GF.exists() else {}
 gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
 egen = lambda r: f"{{{gid(r)}}}{r}"
-TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")]
-TEXMAT = {"LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt"}
+TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A"] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
+TEXMAT = {"LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt", **{n: n for n in BAKAT}}
 mrel = lambda n: f"{A}/Data/SO_Miljo_{n}.emat"
 trel = lambda t: f"{A}/Data/SO_Miljo_{t}.edds"
-ALLA = [*MAT, "FontVatten", "FontStrale", *TEXMAT]
+ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, LYKTGLAS, *(n + k for n in VAXT for k in STYV)]
+PP = "Prefabs/Props/Nordic/Miljo"                                              # soffa och pollare: följer markens lutning i Game Master
+PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt")
+mapp = lambda n: PP if n.startswith(PROPS) else P
+STORLEK, VARIANT = 1., {"b": 1.8, "c": 2.8}                                    # dropparnas storlek, och de som provas bredvid
 SLOT = {n: f"SO_Miljo_{n}_{gid(mrel(n))}" for n in ALLA}
+PTC2 = "Particles/Nordic/SO_Fontan_Granit.ptc"
 PTC, ACP = "Particles/Nordic/SO_Fontan.ptc", "Sounds/Nordic/SO_Fontan.acp"
 R = rdb.parse_rdb(wb.Install().game_addons / "data" / "resourceDatabase.rdb")
 ref = lambda p: f"{{{R[p]}}}{p}"
@@ -46,56 +51,87 @@ def material():
     for n in TEXMAT:
         ut(mrel(n), f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n}}\n', "EMATResourceClass")
     brus = ref("Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds")
-    for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3)):
+    for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3), ("FontFilm", ".060 .068 .066", .26, .05, .22, 3)):
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
            f' GlobalMapsUVTransform MatUVTransform "{{{gid("uvg:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n}}\n', "EMATResourceClass")
+    ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .50 .47 .40 1\n Emissive 1 .70 .42 1\n EmissiveLV 6\n CastShadow 0\n ReceiveShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
+    roll = next(p for p in R if p.lower().endswith("achillea_millefolium_bcr.edds") and "_aut" not in p.lower())[:-8]
+    vag = lambda m: f'"{ref(m[1].replace("ROLL", roll[:-1] if roll.endswith("_") else roll))}"'
+    for n, (arv, rader) in VAXT.items():
+        rader = re.sub(r'"#(\w+)"', lambda m: f'"{egen(trel(m[1]))}"', re.sub(r'"@([^"]+)"', vag, rader))
+        for k, (styv, gren) in STYV.items():
+            ut(mrel(n + k), "MatPBRTreeCrown " + (f': "{ref(arv)}" ' if arv else "") + f"{{\n{rader} WindStiffness {styv:g}\n WindLocalBranchSpeed 0.5\n WindLocalBranchLength {gren:g}\n WindSmoothness 1\n WindObjectScale 1\n ObstacleFlatten 0\n}}\n", "EMATResourceClass")
 
 
 def texturer():
-    mall = {"BCR": MOD / "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekTra_BCR.edds.meta", "NMO": MOD / "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekTra_NMO.edds.meta"}
+    mall = {"m_A": MOD / "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Flagga_A.edds.meta", "BCR": MOD / "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekTra_BCR.edds.meta", "NMO": MOD / "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekTra_NMO.edds.meta"}
     for t in TEX:
         (IN / A / "Data").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(F / f"Data/SO_Miljo_{t}.tif", IN / A / f"Data/SO_Miljo_{t}.tif")
-        m = mall[t[-3:]].read_bytes().decode("utf-8")
+        m = mall["m_A" if t.endswith("_A") else t[-3:]].read_bytes().decode("utf-8")
         (IN / (trel(t) + ".meta")).write_bytes(re.sub(r'Name "[^"]+"', f'Name "{egen(trel(t))}"', m, count=1).encode("utf-8"))
 
 
 INFO = {}
 
 
+YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
+        **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")}}
+
+
 def modeller():
-    for f in ("ut.json", "ut_export.json"):
+    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json"):
         INFO.update(json.loads((F / f).read_text()))
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"
         shutil.copyfile(F / f"SO_{n}.fbx", IN / A / f"SO_{n}.fbx")
         inv = {s: k for k, s in SLOT.items()}
-        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s]))}"\n    }}\n' for s in v["mats"])
-        geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l}"\n     SurfaceProperties {{\n      "{{1A05231C3FD1627A}}Common/Materials/Game/concrete.gamemat"\n      "{{CE9253778DD8FBDE}}Common/Materials/Game/metal.gamemat"\n     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
+        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_")) else "")))}"\n    }}\n' for s in v["mats"])
+        ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
+        geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n != "Gardesgard_Grindblad" else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
         (IN / (rel + ".meta")).write_text(t, encoding="utf-8", newline="\n")
 
 
 def partiklar():
     lag = json.loads((F / "fontan_lage.json").read_text())["lag"]
-    ut_ = []
     kurva = lambda *k: " ".join(f"{x:g}" for x in k)
 
-    def e(namn, **k):
-        ut_.append(f"  EmitterDef {namn} {{\n" + "".join(f"   {a} {{\n    {v}\n   }}\n" if a in ("Color", "Alpha", "Size", "AlphaMast") else f"   {a} {v}\n" for a, v in k.items()) + "  }\n")
-    spl = [ref(f"Particles/_Materials/Fluid/Water_Base_Splash_0{i}.emat") for i in (4, 5)]
-    ring = ref("Particles/_Materials/Solid/Ring_Base_01.emat")
-    for i, (r, y0, y1, v, a) in enumerate(lag):
-        rl = r + v * math.sqrt(2 * (y0 - y1) / 9.81)
-        p = f"{rl * math.sin(a):.3f} {y1 + .015:.3f} {rl * math.cos(a):.3f}"
-        nere = y1 < 1
-        e(f"Plask_{i}", ConeAngle="360 0 38", MaxNum=16, BirthRate=22 if nere else 12, Offset=p, LodMin=0, LodMax=1, Material=f'"{spl[i % 2]}"', SizeMultiplier=.13 if nere else .07, SizeRND=.05, RotRND=30, RandomRotDir=1, RandomAngle=1,
-          FlipU="Random", Velocity=.95 if nere else .55, VelocityRND=.3, AirResistance=1, GravityMultiply=1, Lifetime=.34 if nere else .24, LifetimeRND=.06, Alpha=kurva(0, 0, .12, .5, .6, .35, 1, 0), Size=kurva(0, .35, 1, 1))
-        e(f"Ring_{i}", ConeAngle="360 0 0", MaxNum=6, BirthRate=2.4, BirthRateRND=.6, Angles="90 0 0", Offset=p, LodMin=0, LodMax=0, Material=f'"{ring}"', SizeMultiplier=.55 if nere else .28, SizeRND=.1, BillboardingType="None", Velocity=0, GravityMultiply=0,
-          Lifetime=1.1, Color=kurva(0, .16, .17, .17, 1, .1, .1, .1), Alpha=kurva(0, 0, .15, .22, 1, 0), Size=kurva(0, .12, 1, 1))
-    e("Topp", ConeAngle="360 0 9", MaxNum=40, BirthRate=55, Offset="0 2.36 0", LodMin=0, LodMax=1, Material=f'"{spl[0]}"', SizeMultiplier=.075, SizeRND=.03, RotRND=40, RandomRotDir=1, RandomAngle=1, FlipU="Random",
-      Velocity=1.9, VelocityRND=.35, GravityMultiply=1, Lifetime=.46, Alpha=kurva(0, 0, .1, .5, .7, .35, 1, 0), Size=kurva(0, .5, 1, 1))
-    ut(PTC, "EffectDef {\n Version 2\n Emitters {\n" + "".join(ut_) + " }\n}\n", "PTCResourceClass")
+    def skriv(rel, E):
+        rad = lambda k: "".join(f"   {a} {{\n    {v}\n   }}\n" if a in ("Color", "Alpha", "Size", "AlphaMast") else f"   {a} {v}\n" for a, v in k.items())
+        ut(rel, "EffectDef {\n Version 2\n Emitters {\n" + "".join(f"  EmitterDef {n} {{\n{rad(k)}  }}\n" for n, k in E) + " }\n}\n", "PTCResourceClass")
+    # Water_Base_Splash_05 är helt vit utan genomskinlighet och såg ut som bomullstussar. 01 är fina stänk (8 rutor), droppen är vår egen lilla runda.
+    stank, droppe, ring = (f"Particles/Nordic/Data/SO_Fontan_{n}.emat" for n in ("Stank", "Droppe", "Ring"))
+    blank = ref("Particles/_Textures/1x1_blank_N.edds")
+    vt = lambda x: ref(f"Particles/_Textures/{x}.edds")
+    for rel, tex, rad in ((stank, vt("Water_splash_01_BC"), "Diffuse 0.2 0.21 0.21 1\n AlphaMul 0.28\n TileU 4\n TileV 2\n Softness 0.2"), (droppe, vt("Sparks_06_BC"), "Diffuse 0.3 0.32 0.33 1\n AlphaMul 0.6\n Softness 0.05"),
+                          (ring, egen(trel("FontRing_BCR")), "Diffuse 0.3 0.33 0.34 1\n AlphaMul 0.5\n BlendMode Additive_AlphaModulate\n Softness 0.05")):      # ringens textur har svart botten: måste läggas på additivt
+        ut(rel, f'Particle {{\n AlbedoMap "{tex}"\n NormalMap "{blank}"\n ReceiveShadow 1\n ReceiveProbesLighting 1\n ReceiveLights 1\n {rad}\n SphereSizeMultiplier 0\n OverdrawWater 1\n NormalMapPower 0\n}}\n', "EMATResourceClass")
+    M_ = lambda r: f'"{egen(r)}"'
+    platt = dict(ConeAngle="360 0 0", Angles="90 0 0", LodMin=0, LodMax=0, Material=M_(ring), BillboardingType="None", Velocity=0, GravityMultiply=0)
+
+    def fontan(s=1.):
+        E = []
+        for i, (r, y0, y1, v, a) in enumerate(lag):
+            rl = r + v * math.sqrt(2 * (y0 - y1) / 9.81)
+            p = f"{rl * math.sin(a):.3f} {y1 + .015:.3f} {rl * math.cos(a):.3f}"
+            nere = y1 < 1
+            E += [(f"Droppar_{i}", dict(ConeAngle="360 0 42", MaxNum=20, BirthRate=42 if nere else 24, Offset=p, LodMin=0, LodMax=0, Material=M_(droppe), SizeMultiplier=round((.013 if nere else .009) * s, 4), SizeRND=round(.006 * s, 4),
+                                        Velocity=1.05 if nere else .65, VelocityRND=.4, GravityMultiply=1, Lifetime=.26 if nere else .18, LifetimeRND=.06, Alpha=kurva(0, .7, .7, .6, 1, 0))),
+                  (f"Stank_{i}", dict(ConeAngle="360 0 6", MaxNum=6, BirthRate=11 if nere else 6, Offset=p, LodMin=0, LodMax=1, Material=M_(stank), SizeMultiplier=round((.10 if nere else .05) * s ** .4, 4), SizeRND=.03, RandomFrame=1,
+                                      FlipU="Random", Velocity=.25, VelocityRND=.1, GravityMultiply=.4, Lifetime=.22, LifetimeRND=.05, Alpha=kurva(0, 0, .2, .5, 1, 0), Size=kurva(0, .4, 1, 1))),
+                  (f"Ring_{i}", dict(platt, MaxNum=8, BirthRate=3.2, BirthRateRND=.6, Offset=p, SizeMultiplier=.50 if nere else .24, SizeRND=.1, Lifetime=1.3, Alpha=kurva(0, 0, .12, .55, .5, .25, 1, 0), Size=kurva(0, .08, 1, 1)))]
+        E.append(("Topp", dict(ConeAngle="360 0 9", MaxNum=40, BirthRate=55, Offset="0 2.36 0", LodMin=0, LodMax=1, Material=M_(droppe), SizeMultiplier=round(.016 * s, 4), SizeRND=round(.006 * s, 4),
+                               Velocity=1.9, VelocityRND=.35, GravityMultiply=1, Lifetime=.46, Alpha=kurva(0, .6, .7, .5, 1, 0))))
+        return E
+    skriv(PTC, fontan())
+    for k, s in VARIANT.items():                                            # bara för provet: samma effekt med större droppar
+        skriv(PTC, fontan(s))
+        shutil.copyfile(IN / PTC, T / f"variant_{k}.ptc")
+    skriv(PTC, fontan(STORLEK))
+    skriv(PTC2, [("Bubbel", dict(ConeAngle="360 0 26", MaxNum=30, BirthRate=46, Offset="0 .640 0", LodMin=0, LodMax=0, Material=M_(droppe), SizeMultiplier=round(.012 * STORLEK, 4), SizeRND=round(.005 * STORLEK, 4), Velocity=.75, VelocityRND=.35, GravityMultiply=1,
+                                 Lifetime=.20, LifetimeRND=.05, Alpha=kurva(0, .7, .7, .6, 1, 0))),
+                 ("Ring", dict(platt, MaxNum=8, BirthRate=2.2, BirthRateRND=.4, Offset="0 .584 0", SizeMultiplier=1.05, SizeRND=.2, Lifetime=2.1, Alpha=kurva(0, 0, .1, .5, .5, .25, 1, 0), Size=kurva(0, .12, 1, 1)))])
 
 
 def ljud():
@@ -124,7 +160,13 @@ AMP = "Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_%s.conf"
 
 
 def prefabar():
-    bas = lambda xob, halsa, extra="": f'''StaticModelEntity : "{ref("Prefabs/Structures/Cultural/Statues/Statue_base.et")}" {{
+    skrap = lambda k: " ".join(f'"{ref(x)}"' for x in k)
+    sten = skrap(f"Assets/Props/Debris/Concrete/FragmentConcrete_dbr_0{i}.xob" for i in (1, 2, 3, 4, 2))
+    metall = skrap(f"Assets/Props/Debris/Metal/FragmentMetal_dbr_0{i}.xob" for i in (1, 2, 3, 1))
+    tra = skrap(f"Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_0{i}.xob" for i in (1, 2, 3, 4))
+    TUNG = ' : "{53034A066A6C7989}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_BrickWall.conf" {\n     "Kinetic multiplier" 1\n    }'
+    LATT = ' {\n     DamageReduction 10\n     DamageThreshold 10\n    }'
+    bas = lambda xob, halsa, extra="", bitar=sten, bitljud="ROCK_SMALL", moln="Stone_Medium", brott="BREAK_ROCK", zon=TUNG, stor="LargeDestructible": f'''StaticModelEntity : "{ref("Prefabs/Structures/Cultural/Statues/Statue_base.et")}" {{
  ID "56ACD1C4DB91DB10"
  components {{
   MeshObject "{{56ACD1C4DC78C87B}}" {{
@@ -133,33 +175,31 @@ def prefabar():
    ClutterOccluderClipPlane 1
   }}
   RigidBody "{{56ACD1C4D3E9DDF0}}" {{
-   ResponseIndex "LargeDestructible"
+   ResponseIndex "{stor}"
    ModelGeometry 1
    Static 1
   }}
   SCR_DestructionMultiPhaseComponent "{{616277EFC20B4829}}" : "{{76DA308CC9E2AB84}}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {{
    Enabled 1
    "Additional hit zones" {{
-    SCR_HitZone Default : "{{53034A066A6C7989}}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_BrickWall.conf" {{
-     "Kinetic multiplier" 1
-    }}
+    SCR_HitZone Default{zon}
    }}
    m_fBaseHealth {halsa}
    m_DestroySpawnObjects {{
     SCR_DebrisSpawnable "{{{gid("deb:" + xob)}}}" {{
      m_vOffsetPosition 0 1 0
      m_ModelPrefabs {{
-      "{ref("Assets/Props/Debris/Concrete/FragmentConcrete_dbr_01.xob")}" "{ref("Assets/Props/Debris/Concrete/FragmentConcrete_dbr_02.xob")}" "{ref("Assets/Props/Debris/Concrete/FragmentConcrete_dbr_03.xob")}" "{ref("Assets/Props/Debris/Concrete/FragmentConcrete_dbr_04.xob")}" "{ref("Assets/Props/Debris/Concrete/FragmentConcrete_dbr_02.xob")}"
+      {bitar}
      }}
      m_fMass 2
      m_fRandomVelocityLinear 2
-     m_eMaterialSoundType ROCK_SMALL
+     m_eMaterialSoundType {bitljud}
     }}
     SCR_ParticleSpawnable "{{{gid("par:" + xob)}}}" {{
-     m_Particle "{{BAD5F1D312113A1F}}Particles/Props/Dest_Prop_Stone_Medium.ptc"
+     m_Particle "{ref(f"Particles/Props/Dest_Prop_{moln}.ptc")}"
     }}
    }}
-   m_eMaterialSoundType BREAK_ROCK
+   m_eMaterialSoundType {brott}
   }}
   RplComponent "{{616277EFC09BF41F}}" : "{{3B686EF5E3C610B9}}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {{
    Enabled 1
@@ -171,8 +211,8 @@ def prefabar():
     karta = f'  SCR_MapDescriptorComponent "{{{gid("karta")}}}" {{\n   MainType Fountain\n  }}\n'
     ut(pr("Fontan_01_Torr"), bas("Fontan", 4000, karta), "EntityPrefabResourceClass")
 
-    def barn(n, xob, k):
-        return f'  GenericEntity {{\n   ID "{gid(f"id:{n}:{k}")}"\n   components {{\n    MeshObject "{{{gid(f"mo:{n}:{k}")}}}" {{\n     Object "{egen(f"{A}/SO_{xob}.xob")}"\n    }}\n    Hierarchy "{{{gid(f"hi:{n}:{k}")}}}" {{\n    }}\n   }}\n   coords 0 0 0\n  }}\n'
+    def barn(n, xob, k, y=0):
+        return f'  GenericEntity {{\n   ID "{gid(f"id:{n}:{k}")}"\n   components {{\n    MeshObject "{{{gid(f"mo:{n}:{k}")}}}" {{\n     Object "{egen(f"{A}/SO_{xob}.xob")}"\n    }}\n    Hierarchy "{{{gid(f"hi:{n}:{k}")}}}" {{\n    }}\n   }}\n   coords 0 {y:g} 0\n  }}\n'
     arv = lambda n, inre: f'StaticModelEntity : "{egen(pr("Fontan_01_Torr"))}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{inre} }}\n}}\n'
     effekt = (f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC)}"\n  }}\n'
               f'  GenericEntity : "{ref("Prefabs/Sounds/Sources/SoundSource_Base.et")}" {{\n   ID "{gid("id:ljud")}"\n   components {{\n    StaticSoundComponent "{{56B7086A4B90F246}}" {{\n     Filenames {{\n      "{egen(ACP)}"\n     }}\n    }}\n'
@@ -183,6 +223,118 @@ def prefabar():
         ut(pr(n), bas(n, 4000), "EntityPrefabResourceClass")
         rad = "".join(f'    MaterialAssignClass "{{{gid(f"sno:{n}:{m}")}}}" {{\n     SourceMaterial "{SLOT[m]}"\n     AssignedMaterial "{egen(mrel(m + "Sno"))}"\n    }}\n' for m in ("LomBrons", "LomBerg"))
         ut(pr(n + "_Sno"), f'StaticModelEntity : "{egen(pr(n))}" {{\n ID "56ACD1C4DB91DB10"\n components {{\n  MeshObject "{{56ACD1C4DC78C87B}}" {{\n   Materials {{\n{rad}   }}\n  }}\n }}\n}}\n', "EntityPrefabResourceClass")
+    torget(bas, pr, barn, skrap, metall, tra, LATT)
+    park(bas, pr, barn, metall, tra, LATT)
+
+
+def torget(bas, pr, barn, skrap, metall, tra, LATT):
+    ET = "EntityPrefabResourceClass"
+    JARN = dict(bitar=metall, bitljud="METAL_LIGHT", moln="Metal_Medium", brott="BREAK_METAL")
+    pp = lambda n: f"{PP}/SO_{n}.et"
+    arv = lambda rel, inre, komp="": f'StaticModelEntity : "{egen(rel)}" {{\n ID "56ACD1C4DB91DB10"\n' + (f" components {{\n{komp} }}\n" if komp else "") + (f" {{\n{inre} }}\n" if inre else "") + "}\n"
+    # granitfontänen
+    ut(pr("Fontan_02_Torr"), bas("Fontan_Granit", 6000, f'  SCR_MapDescriptorComponent "{{{gid("karta2")}}}" {{\n   MainType Fountain\n  }}\n'), ET)
+    ut(pr("Fontan_02"), arv(pr("Fontan_02_Torr"), barn("Fontan_02", "Fontan_Granit_Vatten", "vatten")
+       + f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt2")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC2)}"\n  }}\n'
+       + f'  GenericEntity : "{ref("Prefabs/Sounds/Sources/SoundSource_Base.et")}" {{\n   ID "{gid("id:ljud2")}"\n   components {{\n    StaticSoundComponent "{{56B7086A4B90F246}}" {{\n     Filenames {{\n      "{egen(ACP)}"\n     }}\n    }}\n'
+         f'    Hierarchy "{{{gid("hi:ljud2")}}}" {{\n    }}\n   }}\n   coords 0 .5 0\n  }}\n'), ET)
+    # gatlyktan: spelets StreetLampComponent tänder glaset och ljuset när det blir mörkt
+    ut(pr("Gatlykta_Glas"), f'''GenericEntity : "{ref("Prefabs/Structures/Core/DestructibleGlass_Base.et")}" {{
+ ID "51C4DA20FAD8904E"
+ components {{
+  ParametricMaterialInstanceComponent "{{{gid("pmi:lykta")}}}" {{
+  }}
+  MeshObject "{{51C4DA208DB0E200}}" {{
+   Object "{egen(f"{A}/SO_Gatlykta_Glas.xob")}"
+  }}
+  RigidBody "{{51C4DA2091875CD5}}" {{
+   ResponseIndex "SmallDestructible"
+  }}
+  SCR_DestructionMultiPhaseComponent "{{51C4DA20F6C21A24}}" {{
+   m_bPassDamageToChildren 1
+   m_bDeleteAfterFinalPhase 1
+   m_aDamagePhases {{
+    SCR_DamagePhaseData "{{52B6E4A66D596523}}" {{
+     m_fPhaseHealth 0.01
+    }}
+   }}
+   m_eMaterialSoundType BREAK_GLASS
+  }}
+ }}
+ {{
+  LightEntity : "{ref("Prefabs/Structures/Core/Lamp_LightEntity_base.et")}" {{
+   ID "{gid("id:ljus")}"
+   components {{
+    SCR_DestructionMultiPhaseComponent "{{55AAFED3CA70E245}}" {{
+     Enabled 1
+     m_bDeleteAfterFinalPhase 0
+    }}
+    StreetLampComponent "{{55A0954A909C9109}}" {{
+     "Emissive Color" 1 0.70 0.42 1
+    }}
+    RplComponent "{{585699AC653DD54C}}" {{
+     Enabled 1
+    }}
+   }}
+   coords 0 -0.03 0
+   Color 1 0.72 0.45 1
+   LV 8
+   CastShadow 0
+   ClipEV -10
+   Type Point
+   Radius 14
+   NearPlane 0.2
+   LensFlareType Disabled
+  }}
+ }}
+}}
+''', ET)
+    lage = json.loads((F / "torget_lage.json").read_text())
+    for n in ("Gatlykta_01", "Gatlykta_02"):
+        t = bas(n, 5000, **JARN).replace("   m_eMaterialSoundType BREAK_METAL\n", "   m_bDestroyChildrenWhenDestroyed 1\n   m_eMaterialSoundType BREAK_METAL\n")
+        assert "m_bDestroyChildren" in t
+        inre = "".join(f'  GenericEntity : "{egen(pr("Gatlykta_Glas"))}" {{\n   ID "{gid(f"id:{n}:glas{i}")}"\n   coords {x:g} {y:g} {z:g}\n  }}\n' for i, (x, y, z) in enumerate(lage[n]))
+        ut(pr(n), t.rstrip()[:-1] + f" {{\n{inre} }}\n}}\n", ET)
+    # parksoffan
+    ut(pp("Parksoffa_01"), bas("Parksoffa", 1000, bitar=tra, bitljud="WOOD_PLANK_SMALL", moln="Wood_Medium", brott="BREAK_WOOD_SOLID", zon=LATT, stor="MediumDestructible"), ET)
+    ut(pp("Parksoffa_01_Sliten"), arv(pp("Parksoffa_01"), "", f'  MeshObject "{{56ACD1C4DC78C87B}}" {{\n   Materials {{\n    MaterialAssignClass "{{{gid("sliten")}}}" {{\n     SourceMaterial "{SLOT["SoffaTra"]}"\n     AssignedMaterial "{egen(mrel("SoffaTraSliten"))}"\n    }}\n   }}\n  }}\n'), ET)
+    # blomurnan
+    ut(pr("Blomurna_Tom"), bas("Blomurna", 2500, stor="MediumDestructible", **JARN).replace("   m_eMaterialSoundType BREAK_METAL\n", "   m_bDestroyChildrenWhenDestroyed 1\n   m_eMaterialSoundType BREAK_METAL\n"), ET)
+    for n in ("Pense", "Pelargon", "Ljung"):
+        ut(pr("Blomurna_" + n), arv(pr("Blomurna_Tom"), barn("Blomurna_" + n, "Blomurna_" + n, "blom", .8)), ET)
+    ut(pp("Pollare_01"), bas("Pollare", 3000, stor="MediumDestructible", **JARN), ET)
+    ut(pp("Pollare_01_Kedja"), bas("Pollare_Kedja", 3000, stor="MediumDestructible", **JARN), ET)
+
+
+def park(bas, pr, barn, metall, tra, LATT):
+    ET = "EntityPrefabResourceClass"
+    TRA = dict(bitar=tra, bitljud="WOOD_PLANK_SMALL", moln="Wood_Medium", brott="BREAK_WOOD_SOLID", zon=LATT)
+    pp = lambda n: f"{PP}/SO_{n}.et"
+    ut(pr("Alg_Brons"), bas("Alg_Brons", 5000), ET)
+    for k in ("01", "02", "03"):
+        ut(pr("Runsten_" + k), bas("Runsten_" + k, 5000), ET)
+    ut(pr("Dalahast"), bas("Dalahast", 3000, **{**TRA, "moln": "Wood_Large"}), ET)
+    for n in ("Midsommarstang", "Midsommarstang_Kal"):
+        ut(pr(n), bas(n, 1500, **{**TRA, "moln": "Wood_Large"}), ET)
+    for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort"):
+        ut(pp(n), bas(n, 600, stor="MediumDestructible", **TRA), ET)
+    # grinden: bladet är en dörr med samma uppbyggnad som dassets, som är provad med klienter
+    d = (MOD / "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et").read_text(encoding="utf-8-sig").replace("\r", "")
+    for a, b, k in ((egen_dass(d), egen(f"{A}/SO_Gardesgard_Grindblad.xob"), 1), ("Offset 0.85 1.03 0", "Offset 2.2 0.9 0", 4), ("Offset 0 1.03 0", "Offset 0 0.7 0", 1), ("Offset 0.83 1.03 0", "Offset 2.15 1 0", 1)):
+        assert d.count(a) == k, (a, d.count(a))
+        d = d.replace(a, b)
+    ut(pp("Gardesgard_Grindblad"), d, ET)
+    t = bas("Gardesgard_Grind", 900, stor="MediumDestructible", **TRA).replace("   m_eMaterialSoundType BREAK_WOOD_SOLID\n", "   m_bDestroyChildrenWhenDestroyed 1\n   m_eMaterialSoundType BREAK_WOOD_SOLID\n")
+    ut(pp("Gardesgard_Grind"), t.rstrip()[:-1] + f' {{\n  GenericEntity : "{egen(pp("Gardesgard_Grindblad"))}" {{\n   ID "{gid("id:grindblad")}"\n   coords -1.2 0 0\n  }}\n }}\n}}\n', ET)
+    for n in ("Rund", "Rak", "Horn", "Ande"):
+        ut(pp(f"Rabatt_{n}_Tom"), bas("Rabatt_" + n, 2500, stor="MediumDestructible").replace("   m_eMaterialSoundType BREAK_ROCK\n", "   m_bDestroyChildrenWhenDestroyed 1\n   m_eMaterialSoundType BREAK_ROCK\n"), ET)
+        for k in ("Var", "Sommar", "Host"):
+            v = f"Rabatt_{n}_{k}"
+            ut(pp(v), f'StaticModelEntity : "{egen(pp(f"Rabatt_{n}_Tom"))}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{barn(v, v, "vaxt")} }}\n}}\n', ET)
+
+
+egen_dass = lambda d: re.search(r'\n   Object "([^"]+)"', d)[1]
+DORR = {"Building": "DoorFireView", "FireGeo": "DoorFireView"}
 
 
 def kontroll():
@@ -212,14 +364,18 @@ def kontroll():
     return fel
 
 
+TORGET = (("Fontan_02", "Fontan_Granit"), ("Fontan_02_Torr", "Fontan_Granit"), ("Gatlykta_01", "Gatlykta_01"), ("Gatlykta_02", "Gatlykta_02"), ("Parksoffa_01", "Parksoffa"), ("Parksoffa_01_Sliten", "Parksoffa"),
+          ("Blomurna_Pense", "Blomurna"), ("Blomurna_Pelargon", "Blomurna"), ("Blomurna_Ljung", "Blomurna"), ("Pollare_01", "Pollare"), ("Pollare_01_Kedja", "Pollare_Kedja"))
+PARK = (("Alg_Brons",) * 2, ("Dalahast",) * 2, *((f"Runsten_0{i}",) * 2 for i in (1, 2, 3)), ("Midsommarstang",) * 2, ("Midsommarstang_Kal",) * 2, *((f"Gardesgard_{n}",) * 2 for n in ("Rak", "Horn", "Grind", "Ande_V", "Ande_H", "Kort")),
+        *((f"Rabatt_{n}_{k}", f"Rabatt_{n}") for n in ("Rund", "Rak", "Horn", "Ande") for k in ("Var", "Sommar", "Host")))
 s = sys.argv[1]
 if s == "pre":
     (F / "mats.json").write_text(json.dumps(SLOT), encoding="utf-8")
 if s == "in":
     shutil.rmtree(IN, ignore_errors=True)
     material(), texturer(), modeller(), partiklar(), ljud(), prefabar()
-    rader = [f'M|{egen(f"{P}/SO_{n}.et")}|StaticModelEntity|1|{" ".join(f"{x:.4f}" for x in INFO[m]["bounds"][:3])}|{" ".join(f"{x:.4f}" for x in INFO[m]["bounds"][3:])}'
-             for n, m in (("Fontan_01", "Fontan"), ("Fontan_01_Lov", "Fontan"), ("Lommannen", "Lommannen"), ("Lommannen_Sno", "Lommannen"), ("Lommannen_Lag", "Lommannen_Lag"), ("Lommannen_Lag_Sno", "Lommannen_Lag"))]
+    rader = [f'M|{egen(f"{mapp(n)}/SO_{n}.et")}|StaticModelEntity|1|{" ".join(f"{x:.4f}" for x in INFO[m]["bounds"][:3])}|{" ".join(f"{x:.4f}" for x in INFO[m]["bounds"][3:])}'
+             for n, m in (("Fontan_01", "Fontan"), ("Fontan_01_Lov", "Fontan"), ("Lommannen", "Lommannen"), ("Lommannen_Sno", "Lommannen"), ("Lommannen_Lag", "Lommannen_Lag"), ("Lommannen_Lag_Sno", "Lommannen_Lag"), *TORGET, *PARK)]
     (T / "matt_rader.txt").write_text("\n".join(rader) + "\n", encoding="utf-8")
     (HERE / "info.json").write_text(json.dumps(INFO, indent=1, sort_keys=True), encoding="utf-8")
     fel = kontroll()

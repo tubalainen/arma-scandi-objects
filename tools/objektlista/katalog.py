@@ -23,6 +23,7 @@ SJO = dict(kat="Building_Shed", front=0, vatten="vattensidan är +Z", **NY)
 VT = dict(kat="landmark", osm=["man_made=water_tower"], lm=[], front=0, golv=None, trappa=None, **NY)
 OBJ = dict(kat="objekt", lm=[], golv=0.0, golv_kalla=S, trappa=False, **NY)
 
+MILJO = "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29."
 KATALOG = {
     # bostäder
     "SO_House_Wooden_E_1I01_Falu": dict(namn="Trähus, falurött", kat="Building_House", osm=["building=detached", "building=house", "building=cabin"],
@@ -117,6 +118,26 @@ KATALOG = {
     **{"SO_Lommannen" + n: dict(OBJ, namn="Lommannen, " + f, osm=["tourism=artwork + artwork_type=statue"], front=0, krav="Högst 15 graders lutning.", status="speltestad",
         bevis="Provad i Workbench och med server och klient 2026-12-28.", anm="Egen påhittad staty. Bara en per karta.") for n, f in (
         ("", "staty på sten"), ("_Sno", "staty på sten, snö"), ("_Lag", "staty på låg sten"), ("_Lag_Sno", "staty på låg sten, snö"))},
+    # torget (ärende 12)
+    **{"SO_Fontan_02" + n: dict(OBJ, namn="Fontän, granit" + f, osm=[o], front=None, ingen_front=True, krav="Högst 15 graders lutning.", status="speltestad", bevis=MILJO, anm="Står alltid lodrätt.") for n, f, o in (
+        ("", "", "amenity=fountain (liten)"), ("_Torr", ", avstängd", "amenity=fountain (liten, höst och vinter)"))},
+    **{"SO_Gatlykta_" + n: dict(OBJ, namn="Gatlykta i gjutjärn, " + f, osm=[o], front=0, krav="Högst 15 graders lutning.", status="speltestad", bevis=MILJO, anm="Tänds själv när det blir mörkt. Står alltid lodrätt." + x) for n, f, o, x in (
+        ("01", "en arm", "highway=street_lamp (torg, park och gammal stadskärna)", " Armen pekar åt framsidan."), ("02", "två armar", "highway=street_lamp (mitt på torg)", ""))},
+    **{"SO_Parksoffa_01" + n: dict(OBJ, namn="Parksoffa" + f, osm=["amenity=bench"], front=0, status="speltestad", bevis=MILJO, anm="Följer markens lutning. Framsidan är där man sitter.") for n, f in (("", ""), ("_Sliten", ", lite sliten"))},
+    **{"SO_Blomurna_" + n: dict(OBJ, namn="Blomurna, " + f, osm=["man_made=planter", o], front=None, ingen_front=True, status="speltestad", bevis=MILJO, anm="Står alltid lodrätt.") for n, f, o in (
+        ("Pense", "penséer", "vår"), ("Pelargon", "pelargoner", "sommar"), ("Ljung", "ljung", "höst"))},
+    "SO_Pollare_01": dict(OBJ, namn="Pollare", osm=["barrier=bollard"], front=None, ingen_front=True, status="speltestad", bevis=MILJO, anm="Följer markens lutning."),
+    "SO_Pollare_01_Kedja": dict(OBJ, namn="Pollare med kedja, 2 m", osm=["barrier=chain"], front=0, status="speltestad", bevis=MILJO, anm="En stolpe och 2 m kedja längs x. Ställ dem 2 m isär och avsluta med SO_Pollare_01."),
+    # park, by och skog (ärende 12)
+    **{n: dict(OBJ, namn=f, osm=[o], front=0, krav="Högst 15 graders lutning.", status="speltestad", bevis=MILJO, anm="Står alltid lodrätt." + x) for n, f, o, x in (
+        ("SO_Alg_Brons", "Älg i brons, staty", "tourism=artwork + artwork_type=statue", ""), ("SO_Dalahast", "Dalahäst, 3 m", "tourism=artwork + artwork_type=statue", " Sällan: högst en per karta."),
+        ("SO_Runsten_01", "Runsten, Ulvs sten", "historic=runestone", ""), ("SO_Runsten_02", "Runsten, Gunnhilds sten", "historic=runestone", ""), ("SO_Runsten_03", "Runsten, Håkans sten", "historic=runestone", ""),
+        ("SO_Midsommarstang", "Midsommarstång", "man_made=maypole (sommar)", " 9 m hög."), ("SO_Midsommarstang_Kal", "Midsommarstång utan löv", "man_made=maypole (övriga året)", " 9 m hög."))},
+    **{"SO_Gardesgard_" + n: dict(OBJ, namn="Gärdesgård, " + f, osm=[o], front=0, status="speltestad", bevis=MILJO, anm="Följer markens lutning. Ligger längs x." + x) for n, f, o, x in (
+        ("Rak", "mittdel 2 m", "barrier=fence + fence_type=roundpole", " Ställ delarna 2 m isär. Börja och sluta med SO_Gardesgard_Ande_V och _Ande_H."), ("Ande_V", "vänster ände 2 m", "barrier=fence + fence_type=roundpole", " Sågad ände i +x, till vänster framifrån."), ("Ande_H", "höger ände 2 m", "barrier=fence + fence_type=roundpole", " Sågad ände i -x, till höger framifrån."), ("Kort", "fristående 2 m", "barrier=fence + fence_type=roundpole", " Sågad i båda ändarna."), ("Horn", "hörn", "barrier=fence + fence_type=roundpole", ""), ("Grind", "grind", "barrier=gate (i gärdesgård)", " Grinden går att öppna."))},
+    **{f"SO_Rabatt_{a}_{b}": dict(OBJ, namn=f"Rabatt, {c}, {d}", osm=["landuse=flowerbed"], front=None if a == "Rund" else 0, **({"ingen_front": True} if a == "Rund" else {}), grupp="rabatt_" + a.lower(),
+        status="speltestad", bevis=MILJO, anm="Följer markens lutning. Välj årstid efter kartan.") for a, c in (("Rund", "rund"), ("Rak", "rak del"), ("Horn", "hörn"), ("Ande", "ände"))
+        for b, d in (("Var", "vår"), ("Sommar", "sommar"), ("Host", "höst"))},
     "SO_Dass_01": dict(namn="Dass", kat="Building_Shed", osm=["building=toilets (på landet)", "amenity=toilets (på landet)", "vid fritidshus och sjöbodar"], lm=[], front=0, golv=None, trappa=None, **NY),
     **{f"SO_Brevlada_01_{f}": dict(OBJ, namn=f"Brevlåda, {t}", osm=["vid infarten till villor"], front=0, grupp="brevlada")
        for f, t in (("Svart", "svart"), ("Gron", "grön"), ("Vit", "vit"), ("Rod", "röd"))},
@@ -131,6 +152,7 @@ KATALOG = {
 
 # Delar som andra prefabs bär med sig. Kartan ska aldrig placera dem själva. (mönster mot sökvägen, etikett)
 DELAR = [
+    ("Miljo/SO_(Gatlykta_Glas|Blomurna_Tom|Gardesgard_Grindblad|Rabatt_[A-Za-z]+_Tom)", "del som andra objekt bär med sig eller ärver"),
     ("Miljo/SO_Fontan_01_Torr", "fontänens bas utan vatten, de andra fontänerna ärver den"),
     ("/Debug/|_Debug\\.et$", "färgdebug, inte för spel"),
     ("/Dst/", "ras, byts in av huset när det förstörs"),

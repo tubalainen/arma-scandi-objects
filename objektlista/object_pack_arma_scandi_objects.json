@@ -1560,6 +1560,618 @@
    "tree_mins": null,
    "tree_maxs": null
   },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02.et": {
+   "guid": "3CBDDEB2B849458E",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.474,
+    -1.05,
+    -1.463
+   ],
+   "maxs": [
+    1.46,
+    0.557,
+    1.472
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et": {
+   "guid": "85A30DF73C4F2A24",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.474,
+    -1.05,
+    -1.463
+   ],
+   "maxs": [
+    1.46,
+    0.557,
+    1.472
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.et": {
+   "guid": "B90438E829F174B0",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.212,
+    -0.95,
+    -0.208
+   ],
+   "maxs": [
+    0.212,
+    3.6,
+    0.772
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.et": {
+   "guid": "6C686FA563619B5F",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.772,
+    -0.95,
+    -0.212
+   ],
+   "maxs": [
+    0.772,
+    3.6,
+    0.212
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01.et": {
+   "guid": "687810CE20773F8E",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.9,
+    -0.16,
+    -0.376
+   ],
+   "maxs": [
+    0.9,
+    0.885,
+    0.326
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01_Sliten.et": {
+   "guid": "C6CFEC70547568CE",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.9,
+    -0.16,
+    -0.376
+   ],
+   "maxs": [
+    0.9,
+    0.885,
+    0.326
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.et": {
+   "guid": "60A86D4A81DD3042",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.36,
+    -0.4,
+    -0.357
+   ],
+   "maxs": [
+    0.36,
+    0.828,
+    0.357
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.et": {
+   "guid": "96D3FD2E84869C83",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.36,
+    -0.4,
+    -0.357
+   ],
+   "maxs": [
+    0.36,
+    0.828,
+    0.357
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Ljung.et": {
+   "guid": "7D4DAB3A2BC9A27A",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.36,
+    -0.4,
+    -0.357
+   ],
+   "maxs": [
+    0.36,
+    0.828,
+    0.357
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Pollare_01.et": {
+   "guid": "25CD8A022AD36E15",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.12,
+    -0.45,
+    -0.12
+   ],
+   "maxs": [
+    0.12,
+    0.902,
+    0.12
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Pollare_01_Kedja.et": {
+   "guid": "A962450E6AF4B4D1",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.12,
+    -0.45,
+    -0.12
+   ],
+   "maxs": [
+    1.904,
+    0.902,
+    0.12
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.et": {
+   "guid": "27885ABD373262EA",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.867,
+    -1.013,
+    -1.101
+   ],
+   "maxs": [
+    1.593,
+    2.828,
+    1.125
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Dalahast.et": {
+   "guid": "4BA65A560D6E0960",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.525,
+    -1.0,
+    -0.719
+   ],
+   "maxs": [
+    1.518,
+    3.125,
+    0.719
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.et": {
+   "guid": "3022D3345EA9135E",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.604,
+    -1.02,
+    -0.217
+   ],
+   "maxs": [
+    0.578,
+    2.057,
+    0.181
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.et": {
+   "guid": "CB2CF937484CDE58",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.638,
+    -1.037,
+    -0.265
+   ],
+   "maxs": [
+    0.67,
+    1.66,
+    0.183
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_03.et": {
+   "guid": "445E57396919A6B5",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.532,
+    -1.037,
+    -0.184
+   ],
+   "maxs": [
+    0.529,
+    1.843,
+    0.174
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.et": {
+   "guid": "554A49A65914E838",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -2.135,
+    -1.25,
+    -0.523
+   ],
+   "maxs": [
+    2.145,
+    9.322,
+    0.442
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.et": {
+   "guid": "91109EA06F77D961",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.98,
+    -1.25,
+    -0.409
+   ],
+   "maxs": [
+    1.965,
+    9.001,
+    0.442
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Rak.et": {
+   "guid": "2746568C8B71410F",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.668,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.707,
+    1.438,
+    0.147
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_V.et": {
+   "guid": "D267C58F516221C7",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.557,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.009,
+    1.528,
+    0.147
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_H.et": {
+   "guid": "3053BD865CEBA7A5",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.009,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.6,
+    1.602,
+    0.147
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Kort.et": {
+   "guid": "D69A51A3C31BF191",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.009,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.009,
+    1.529,
+    0.147
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Horn.et": {
+   "guid": "0A3637CB7B653437",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.687,
+    -0.6,
+    -0.147
+   ],
+   "maxs": [
+    0.147,
+    1.438,
+    1.796
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grind.et": {
+   "guid": "BF5CBD10A745000C",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.392,
+    -0.75,
+    -0.107
+   ],
+   "maxs": [
+    1.374,
+    1.484,
+    0.107
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Var.et": {
+   "guid": "60173166B8C6FF6D",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.217,
+    -0.056,
+    -1.223
+   ],
+   "maxs": [
+    1.225,
+    0.207,
+    1.241
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Sommar.et": {
+   "guid": "D15A8E82AAD87DFC",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.217,
+    -0.056,
+    -1.223
+   ],
+   "maxs": [
+    1.225,
+    0.207,
+    1.241
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Host.et": {
+   "guid": "7B60C05D7D43EF90",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.217,
+    -0.056,
+    -1.223
+   ],
+   "maxs": [
+    1.225,
+    0.207,
+    1.241
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Var.et": {
+   "guid": "C010EE13AEE2D1F2",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.0,
+    -0.053,
+    -0.56
+   ],
+   "maxs": [
+    1.0,
+    0.156,
+    0.561
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Sommar.et": {
+   "guid": "C6ABA4DFF8747338",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.0,
+    -0.053,
+    -0.56
+   ],
+   "maxs": [
+    1.0,
+    0.156,
+    0.561
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Host.et": {
+   "guid": "C8B89A61F071A79C",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -1.0,
+    -0.053,
+    -0.56
+   ],
+   "maxs": [
+    1.0,
+    0.156,
+    0.561
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Var.et": {
+   "guid": "CFC59FF50A7DCD9B",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.9,
+    -0.061,
+    -0.527
+   ],
+   "maxs": [
+    0.538,
+    0.163,
+    0.9
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Sommar.et": {
+   "guid": "51CE6EBBF129818F",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.9,
+    -0.061,
+    -0.527
+   ],
+   "maxs": [
+    0.538,
+    0.163,
+    0.9
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Host.et": {
+   "guid": "2EB780ADFD3146D7",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.9,
+    -0.061,
+    -0.527
+   ],
+   "maxs": [
+    0.538,
+    0.163,
+    0.9
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Var.et": {
+   "guid": "CE104EF30B813214",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.001,
+    -0.061,
+    -0.551
+   ],
+   "maxs": [
+    0.557,
+    0.154,
+    0.524
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et": {
+   "guid": "AABF3BC925EF5B41",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.001,
+    -0.061,
+    -0.551
+   ],
+   "maxs": [
+    0.557,
+    0.154,
+    0.524
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et": {
+   "guid": "CDFC1DF62C0AE630",
+   "class": "StaticModelEntity",
+   "relative_y": true,
+   "mins": [
+    -0.001,
+    -0.061,
+    -0.551
+   ],
+   "maxs": [
+    0.557,
+    0.154,
+    0.524
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
   "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et": {
    "guid": "A24C427DE1FF027F",
    "class": "SCR_DestructibleBuildingEntity",

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{15363C9BA907E91B}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Pollare_01_Kedja.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

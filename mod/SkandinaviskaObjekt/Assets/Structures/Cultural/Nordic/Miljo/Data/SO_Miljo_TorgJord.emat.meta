@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5F730A1609E342AD}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJord.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

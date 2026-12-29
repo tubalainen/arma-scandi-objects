@@ -1,0 +1,8 @@
+MatPBRTreeCrown : "{DBB906C0EE3F9EA9}Assets/Clutter/Vegetation/Plant/Calluna_vulgaris/Data/c_calluna_vulgaris_02_polyplane.emat" {
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

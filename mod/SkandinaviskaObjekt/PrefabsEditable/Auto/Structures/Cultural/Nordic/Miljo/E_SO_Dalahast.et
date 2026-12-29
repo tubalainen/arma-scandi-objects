@@ -1,0 +1,33 @@
+StaticModelEntity : "{4BA65A560D6E0960}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Dalahast.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{4EEFD294725D064A}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Dalahäst, 3 m (Dala horse, 3 m)"
+    m_Image "{BD47D8D43EBB9C4A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Dalahast.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0C4BA7C5CA1110A0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{6FAB50428284810B}" {
+     m_iParentID -1
+     m_Mesh "{FC048BCF6A4F9BAB}Assets/Structures/Cultural/Nordic/Miljo/SO_Dalahast.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

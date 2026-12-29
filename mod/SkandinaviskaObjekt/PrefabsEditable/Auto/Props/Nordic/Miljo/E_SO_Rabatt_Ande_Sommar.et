@@ -1,0 +1,43 @@
+StaticModelEntity : "{AABF3BC925EF5B41}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{50C95934E61AAA6A}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, ände, sommar (flower bed, end, summer)"
+    m_Image "{CFD9C231A4FAE9DE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Ande_Sommar.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{77C0CA9049DA0F5C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{79936B6CC78B7225}" {
+     m_iParentID -1
+     m_Mesh "{87E69ED1CAC0354B}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{63A5B0A2EC776F3F}" {
+     m_iParentID 0
+     m_Mesh "{66BFDD631789DB5E}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande_Sommar.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

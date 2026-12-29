@@ -1,0 +1,33 @@
+StaticModelEntity : "{85A30DF73C4F2A24}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{5AB9C50478A20D80}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fontän, granit, avstängd (fountain, granite, off)"
+    m_Image "{9F16CA0EB5ABC644}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fontan_02_Torr.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{94B6F58F46C97E68}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{76497520268E1AC6}" {
+     m_iParentID -1
+     m_Mesh "{CE957D1F52DF26ED}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Granit.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

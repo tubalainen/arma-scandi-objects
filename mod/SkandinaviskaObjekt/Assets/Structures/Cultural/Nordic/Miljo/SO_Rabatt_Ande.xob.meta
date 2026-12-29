@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{87E69ED1CAC0354B}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{50D7F8949E895AB4}" {
+     SourceMaterial "SO_Miljo_RabattJord_97841735A7963A22"
+     AssignedMaterial "{97841735A7963A22}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord.emat"
+    }
+    MaterialAssignClass "{F0D07D73D31BAD53}" {
+     SourceMaterial "SO_Miljo_RabattSten_F9C03518E790F3D5"
+     AssignedMaterial "{F9C03518E790F3D5}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattSten.emat"
+    }
+    MaterialAssignClass "{62DCA9918064732A}" {
+     SourceMaterial "SO_Miljo_StangStenMork_04C42D8ABD559D2F"
+     AssignedMaterial "{04C42D8ABD559D2F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangStenMork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Rabatt_Ande {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Rabatt_Ande {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Rabatt_Ande_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

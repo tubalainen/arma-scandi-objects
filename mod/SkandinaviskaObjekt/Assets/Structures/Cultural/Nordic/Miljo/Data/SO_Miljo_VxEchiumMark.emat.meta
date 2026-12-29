@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E613DB14FB9509FA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxEchiumMark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

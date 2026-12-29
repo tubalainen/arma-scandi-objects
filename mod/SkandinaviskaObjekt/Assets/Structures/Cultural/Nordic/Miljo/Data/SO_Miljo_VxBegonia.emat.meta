@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{83D7C6DDD16F21F9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBegonia.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

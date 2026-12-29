@@ -1,0 +1,16 @@
+StaticModelEntity : "{FB834F6FF7FB0C06}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Tom.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "B9A8CCCA5CDCC7F4"
+   components {
+    MeshObject "{1D3EC89701365E54}" {
+     Object "{FB8AC866AC8648EA}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.xob"
+    }
+    Hierarchy "{124AEDAA2AEB1F22}" {
+    }
+   }
+   coords 0 0.8 0
+  }
+ }
+}

@@ -1,0 +1,33 @@
+StaticModelEntity : "{A962450E6AF4B4D1}Prefabs/Props/Nordic/Miljo/SO_Pollare_01_Kedja.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{E48B05B2962392E4}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Pollare med kedja, 2 m (bollard with chain, 2 m)"
+    m_Image "{15A1B46F9E372768}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Pollare_01_Kedja.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E23878F692314E9F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{066951B8F3445529}" {
+     m_iParentID -1
+     m_Mesh "{9116026D315492F3}Assets/Structures/Cultural/Nordic/Miljo/SO_Pollare_Kedja.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

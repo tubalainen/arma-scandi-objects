@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FB834F6FF7FB0C06}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Tom.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

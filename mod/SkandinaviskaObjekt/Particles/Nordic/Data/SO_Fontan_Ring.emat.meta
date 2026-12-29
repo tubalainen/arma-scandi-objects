@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

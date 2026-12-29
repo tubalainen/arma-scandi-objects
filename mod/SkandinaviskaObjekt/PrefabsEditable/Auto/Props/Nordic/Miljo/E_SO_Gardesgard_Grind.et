@@ -1,0 +1,43 @@
+StaticModelEntity : "{BF5CBD10A745000C}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grind.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1E172A6F50B4A4B1}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gärdesgård, grind (wooden fence, gate)"
+    m_Image "{6FC6E66095883ED5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gardesgard_Grind.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{462CD5F7C2883937}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{287D298F2EE52890}" {
+     m_iParentID -1
+     m_Mesh "{E4BB7E91FD9C725E}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Grind.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{125B9AD126E7204C}" {
+     m_iParentID 0
+     m_Mesh "{45A78E3F9354C116}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Grindblad.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.2 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

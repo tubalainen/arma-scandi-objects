@@ -10,9 +10,9 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 ARG = sys.argv[sys.argv.index("--") + 1:]
-OUT, BLEND, STEG = Path(ARG[0]), ARG[3], ARG[4]
-NAT = str(OUT / "lom_nat.blend")
-PX = 2048
+OUT, BLEND, STEG = Path(ARG[0]), *(ARG[3:5] + ["", ""])[:2]
+NAT, PRE = str(OUT / "lom_nat.blend"), "lom"
+PX, SNO = 2048, 1
 
 
 def ny(namn, me, mats=()):
@@ -264,9 +264,11 @@ def baka(namn):
     S.cycles.device, S.cycles.samples, S.cycles.use_denoising = "GPU", 8, False
     o = bpy.data.objects[namn + "0"]
     for x in list(bpy.data.objects):                                        # bara det som skuggar varandra i verkligheten
-        x.hide_render = x.name not in {"brons": ("brons0", "berg_tat"), "berg": ("brons0", "berg_tat", "berg0")}[namn]
+        x.hide_render = x.name not in {"brons": ("brons0", "brons_tat", "berg_tat") if "brons_tat" in bpy.data.objects else ("brons0", "berg_tat"), "berg": ("brons0", "berg_tat", "berg0")}[namn]
     m, N, kan, sno, hojd = kanaler(namn == "brons")
-    for x in (o, bpy.data.objects["berg_tat"]):
+    if namn == "brons" and "brons_tat" in bpy.data.objects:
+        o.hide_render = False
+    for x in [o] + [x for x in bpy.data.objects if x.name.endswith("_tat")]:
         x.data.materials.clear()
         x.data.materials.append(m)
     ut = N.n.new("ShaderNodeOutputMaterial")
@@ -278,8 +280,8 @@ def baka(namn):
     N.n.active = im
     b = S.render.bake
     b.margin, b.use_clear = 8, True
-    tat = bpy.data.objects["berg_tat"]
-    if namn == "berg":
+    tat = bpy.data.objects.get(namn + "_tat")
+    if tat:
         # ytan bakas från det täta berget till det glesa
         b.use_selected_to_active, b.cage_extrusion, b.max_ray_distance = True, .03, .08
         o.data.materials.clear()
@@ -299,10 +301,10 @@ def baka(namn):
         bpy.ops.object.bake(type=typ, **k)
         a = np.empty(PX * PX * 4, np.float32)
         img.pixels.foreach_get(a)
-        np.save(OUT / f"lom_{namn}_{fil}.npy", a.reshape(PX, PX, 4)[::-1, :, :3].astype(np.float16))
+        np.save(OUT / f"{PRE}_{namn}_{fil}.npy", a.reshape(PX, PX, 4)[::-1, :, :3].astype(np.float16))
         print("BAKAT", namn, fil, flush=True)
     N.l.new(em.outputs[0], ut.inputs[0])
-    for pre, K in (("", kan), ("sno_", sno)):
+    for pre, K in (("", kan), ("sno_", sno))[:SNO + 1]:
         for k, v in K.items():
             N.l.new(v, em.inputs[0])
             spara(pre + k, "EMIT")
@@ -386,4 +388,5 @@ def export():
     mo.spara()
 
 
-{"nat": nat, "baka_brons": lambda: baka("brons"), "baka_berg": lambda: baka("berg"), "export": export}[STEG]()
+if __name__ == "__main__":
+    {"nat": nat, "baka_brons": lambda: baka("brons"), "baka_berg": lambda: baka("berg"), "export": export}[STEG]()

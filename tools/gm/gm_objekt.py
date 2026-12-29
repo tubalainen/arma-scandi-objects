@@ -146,7 +146,29 @@ DELAR = {
  "Structures/Cultural/Nordic/Miljo": (107, "sak", {
   "SO_Fontan_01": "Fontän, gjutjärn (fountain, cast iron)", "SO_Fontan_01_Lov": "Fontän, avstängd med höstlöv (fountain, off, autumn leaves)",
   "SO_Lommannen": "Lommannen, staty (statue, the Loon Man)", "SO_Lommannen_Sno": "Lommannen, staty med snö (statue, the Loon Man, snow)",
-  "SO_Lommannen_Lag": "Lommannen, låg sten (statue, the Loon Man, low rock)", "SO_Lommannen_Lag_Sno": "Lommannen, låg sten med snö (statue, the Loon Man, low rock, snow)"}),
+  "SO_Lommannen_Lag": "Lommannen, låg sten (statue, the Loon Man, low rock)", "SO_Lommannen_Lag_Sno": "Lommannen, låg sten med snö (statue, the Loon Man, low rock, snow)",
+  "SO_Fontan_02": "Fontän, granit (fountain, granite)", "SO_Fontan_02_Torr": "Fontän, granit, avstängd (fountain, granite, off)",
+  "SO_Gatlykta_01": "Gatlykta i gjutjärn, en arm (street lamp, one arm)", "SO_Gatlykta_02": "Gatlykta i gjutjärn, två armar (street lamp, two arms)",
+  "SO_Blomurna_Pense": "Blomurna, penséer (flower urn, pansies)", "SO_Blomurna_Pelargon": "Blomurna, pelargoner (flower urn, geraniums)", "SO_Blomurna_Ljung": "Blomurna, ljung (flower urn, heather)",
+  "SO_Alg_Brons": "Älg i brons, staty (statue, bronze moose)", "SO_Dalahast": "Dalahäst, 3 m (Dala horse, 3 m)",
+  "SO_Runsten_01": "Runsten, Ulvs sten (runestone, Ulv)", "SO_Runsten_02": "Runsten, Gunnhilds sten (runestone, Gunnhild)", "SO_Runsten_03": "Runsten, Håkans sten (runestone, Håkan)",
+  "SO_Midsommarstang": "Midsommarstång (maypole)", "SO_Midsommarstang_Kal": "Midsommarstång utan löv (maypole, bare)"}),
+ "Props/Nordic/Miljo": (107, "sak", {
+  "SO_Parksoffa_01": "Parksoffa (park bench)", "SO_Parksoffa_01_Sliten": "Parksoffa, lite sliten (park bench, worn)",
+  "SO_Pollare_01": "Pollare (bollard)", "SO_Pollare_01_Kedja": "Pollare med kedja, 2 m (bollard with chain, 2 m)",
+  "SO_Gardesgard_Rak": "Gärdesgård, mittdel 2 m (wooden fence, middle, 2 m)", "SO_Gardesgard_Ande_V": "Gärdesgård, vänster ände 2 m (wooden fence, left end, 2 m)", "SO_Gardesgard_Ande_H": "Gärdesgård, höger ände 2 m (wooden fence, right end, 2 m)", "SO_Gardesgard_Kort": "Gärdesgård, fristående 2 m (wooden fence, single, 2 m)", "SO_Gardesgard_Horn": "Gärdesgård, hörn (wooden fence, corner)", "SO_Gardesgard_Grind": "Gärdesgård, grind (wooden fence, gate)",
+  "SO_Rabatt_Rund_Var": "Rabatt, rund, vår (flower bed, round, spring)",
+  "SO_Rabatt_Rund_Sommar": "Rabatt, rund, sommar (flower bed, round, summer)",
+  "SO_Rabatt_Rund_Host": "Rabatt, rund, höst (flower bed, round, autumn)",
+  "SO_Rabatt_Rak_Var": "Rabatt, rak del, vår (flower bed, straight, spring)",
+  "SO_Rabatt_Rak_Sommar": "Rabatt, rak del, sommar (flower bed, straight, summer)",
+  "SO_Rabatt_Rak_Host": "Rabatt, rak del, höst (flower bed, straight, autumn)",
+  "SO_Rabatt_Horn_Var": "Rabatt, hörn, vår (flower bed, corner, spring)",
+  "SO_Rabatt_Horn_Sommar": "Rabatt, hörn, sommar (flower bed, corner, summer)",
+  "SO_Rabatt_Horn_Host": "Rabatt, hörn, höst (flower bed, corner, autumn)",
+  "SO_Rabatt_Ande_Var": "Rabatt, ände, vår (flower bed, end, spring)",
+  "SO_Rabatt_Ande_Sommar": "Rabatt, ände, sommar (flower bed, end, summer)",
+  "SO_Rabatt_Ande_Host": "Rabatt, ände, höst (flower bed, end, autumn)"}),
  "Props/Decorations/Kyrka": (103, "vagg", {
   "SO_Kyrkkonst_Altartavla": "Altartavla (altarpiece)", "SO_Kyrkkonst_Psalmtavla": "Psalmtavla (hymn board)",
   "SO_Kyrkkonst_Bonad_Barnen": "Kyrkbonad, barnen (church tapestry)", "SO_Kyrkkonst_Bonad_Frid": "Kyrkbonad, frid (church tapestry)",
@@ -159,7 +181,7 @@ DELAR = {
    "Algkaffe": "Älgkaffe", "Bavertand": "Bävertand", "Bergvall": "Bergvall", "Krasch": "Krasch", "Lingona": "Lingona", "Myggfritt": "Myggfritt",
    "Plaskens": "Plaskens", "Polarglass": "Polarglass", "Skogsnet": "Skogsnet", "Tallfon": "Tallfon", "TimmerTage": "Timmer-Tage", "Tuffsing": "Tuffsing"}.items()}),
 }
-INTE = {"SO_Dass_Dorr", "SO_Fontan_01_Torr"}                                                 # lös dörr, hör till dasset
+INTE = {"SO_Dass_Dorr", "SO_Fontan_01_Torr", "SO_Gatlykta_Glas", "SO_Blomurna_Tom", "SO_Gardesgard_Grindblad", "SO_Rabatt_Rund_Tom", "SO_Rabatt_Rak_Tom", "SO_Rabatt_Horn_Tom", "SO_Rabatt_Ande_Tom"}                                                 # lös dörr, hör till dasset
 SMA = re.compile(r"SO_(Brevlada|Postlada|Mjolkpall|Bensinpump|Telefonkiosk|Stoppbock|Eka)_")   # fotas tätt i en gemensam värld
 TEMA = {"Building_House": 105, "Building_Farmhouse": 105, "Building_Apartments": 105, "Building_Garage": 105,
         "Building_Shed": 105, "Building_Barn": 100, "Building_Industrial": 106, "Building_Church": 103,
@@ -219,7 +241,7 @@ def lista(mod=MOD):
     for p in sorted((mod / "Prefabs/Props/Nordic").rglob("SO_*.et")):       # småsaker som inte står i objektlistan
         if p.stem in NAMN and p.stem not in kanda:
             add(p, NAMN[p.stem], 107, 0, "sak")
-        elif p.stem not in kanda and "/Delar/" not in p.as_posix() and not any(p.stem in d[2] for d in DELAR.values()):
+        elif p.stem not in kanda and p.stem not in INTE and "/Delar/" not in p.as_posix() and not any(p.stem in d[2] for d in DELAR.values()):
             saknas.append(f"{p.stem}: namn saknas i NAMN, tas inte med")
     for d, (tema, typ, namn) in DELAR.items():
         for p in sorted((mod / "Prefabs" / d).glob("SO_*.et")):

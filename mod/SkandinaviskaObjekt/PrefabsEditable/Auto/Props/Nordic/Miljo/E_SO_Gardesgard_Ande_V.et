@@ -1,0 +1,33 @@
+StaticModelEntity : "{D267C58F516221C7}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_V.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{2351C51222BE9628}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gärdesgård, vänster ände 2 m (wooden fence, left end, 2 m)"
+    m_Image "{CEFE3CD252B0AEBA}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gardesgard_Ande_V.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D290876742DDB84D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9E2DC99CD2928F0A}" {
+     m_iParentID -1
+     m_Mesh "{93CD4BA509F62DFD}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Ande_V.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

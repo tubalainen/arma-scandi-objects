@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{79FEFFFA75BF41D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Ljung.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{919D9D221719A703}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{8A473AFAC0AFE845}" {
+     SourceMaterial "SO_Miljo_Blom_D04112E07E0B4371"
+     AssignedMaterial "{1AC3D57DDCCB2214}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BlomMark.emat"
+    }
+    MaterialAssignClass "{46D01904F5DD9493}" {
+     SourceMaterial "SO_Miljo_VxLjung_65C931AE8EC50E11"
+     AssignedMaterial "{195E9D36BE6840BA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxLjungMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Blomurna_Ljung {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

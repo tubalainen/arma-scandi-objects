@@ -164,6 +164,86 @@ class SO_MiljoProv
 			e.GetWorldTransform(m);
 			float lut = Math.Acos(Math.Clamp(m[1][1], -1, 1)) * Math.RAD2DEG;
 			Say("UTE " + v[0] + " mark " + g.ToString(-1, 1) + " grader, objektet lutar " + lut.ToString(-1, 2) + " grader, hojd over mark " + (m[3][1] - Y(m[3][0], m[3][2])).ToString(-1, 3) + " yaw " + Math3D.MatrixToAngles(m)[0].ToString(-1, 0) + " plats " + V(p));
+			if (v[1] == "kedja" || v[1] == "gard" || v[1] == "rabrak")
+				Rad(e, v[1], v[3].ToFloat());
+			float yaw = v[3].ToFloat();
+			if (v[1] == "gardhorn")
+			{
+				Granne(e, "gardh", "-2 0 0", yaw, "-1 0.6 0", "1 0.6 0");
+				Granne(e, "gardv", "0 0 2", yaw - 90, "0 0.6 1", "-1 0.6 0");
+			}
+			if (v[1] == "rabhorn")
+			{
+				Granne(e, "rabrak", "-1.9 0 0", yaw, "-0.9 0.1 0", "1 0.1 0");
+				Granne(e, "rabande", "0 0 0.9", yaw - 90, "0 0.1 0.9", "0 0.1 0");
+			}
+			if (v[1] == "grind")
+			{
+				Granne(e, "gardh", "2.4 0 0", yaw, "1.4 0.6 0", "-1 0.6 0");
+				Granne(e, "gardv", "-2.4 0 0", yaw, "-1.4 0.6 0", "1 0.6 0");
+			}
+		}
+	}
+
+	// Två stolpar till i rad, 2 m isär som spelaren skulle ställa dem: hur nära hamnar kedjans ände nästa stolpes ögla?
+	static void Rad(IEntity e, string kort, float yaw)
+	{
+		if (kort == "gard")
+		{
+			Granne(e, "gardv", "2 0 0", yaw, "1 0.6 0", "-1 0.6 0");
+			Granne(e, "gardh", "-2 0 0", yaw, "-1 0.6 0", "1 0.6 0");
+			return;
+		}
+		for (int i = 0; i < 2; i++)
+		{
+			if (!e)
+				return;
+			if (kort == "kedja")
+				e = Granne(e, kort, "2 0 0", yaw, "1.894 0.682 0", "-0.106 0.682 0");
+			else
+				e = Granne(e, kort, "2 0 0", yaw, "1 0.1 0", "-1 0.1 0");
+		}
+	}
+
+	static IEntity Granne(IEntity e, string kort, vector flytt, float yaw, vector min, vector dess)
+	{
+		vector p = e.CoordToParent(flytt);
+		p[1] = Y(p[0], p[2]);
+		IEntity n = SomGameMaster(Res(kort), p, yaw);
+		if (n)
+			Say("RAD " + kort + " glapp " + vector.Distance(e.CoordToParent(min), n.CoordToParent(dess)).ToString(-1, 3) + " m");
+		return n;
+	}
+
+	static void Grind(IEntity e, bool oppna)
+	{
+		array<IEntity> L = {};
+		Alla(e, L);
+		foreach (IEntity x : L)
+		{
+			DoorComponent d = DoorComponent.Cast(x.FindComponent(DoorComponent));
+			if (!d)
+				continue;
+			if (oppna)
+				d.SetControlValue(1, RplId.Invalid());
+			Say("GRIND lage " + d.GetControlValue().ToString() + " vinkel " + x.GetLocalYawPitchRoll()[0].ToString(-1, 1));
+		}
+	}
+
+	static void Lampor(string nar)
+	{
+		foreach (int i, IEntity e : s_aEnt)
+		{
+			if (!e)
+				continue;
+			array<IEntity> L = {};
+			Alla(e, L);
+			foreach (IEntity x : L)
+			{
+				LightEntity l = LightEntity.Cast(x);
+				if (l)
+					Say("LAMPA " + nar + " " + PLATS[i] + " tand " + l.IsEnabled().ToString() + " vid " + V(e.CoordToLocal(l.GetOrigin())));
+			}
 		}
 	}
 
@@ -193,6 +273,52 @@ class SO_MiljoProv
 				return i;
 		}
 		return -1;
+	}
+
+	static void Tid(float t)
+	{
+		ChimeraWorld cw = ChimeraWorld.CastFrom(GetGame().GetWorld());
+		TimeAndWeatherManagerEntity tw;
+		if (cw)
+			tw = cw.GetTimeAndWeatherManager();
+		if (!tw)
+			return;
+		tw.SetIsDayAutoAdvanced(false);
+		tw.SetTimeOfTheDay(t, true);
+	}
+
+	static void Vind(float fart)
+	{
+		ChimeraWorld cw = ChimeraWorld.CastFrom(GetGame().GetWorld());
+		if (!cw || !cw.GetTimeAndWeatherManager())
+			return;
+		TimeAndWeatherManagerEntity tw = cw.GetTimeAndWeatherManager();
+		tw.SetWindDirectionOverride(true, 60);
+		tw.SetWindSpeedOverride(true, fart);
+		Say("VIND " + tw.GetWindSpeed().ToString() + " overstyrd " + tw.IsWindSpeedOverridden().ToString());
+	}
+
+	// en ren modell i en vanlig entitet, eller en prefab, x meter från plats i
+	static void Modell(int i, float x, float z, ResourceName res, float h = 0, float vand = 0)
+	{
+		vector p = s_aPos[i] + Vector(x, 0, z);
+		p[1] = Y(p[0], p[2]);
+		EntitySpawnParams ep = new EntitySpawnParams();
+		ep.TransformMode = ETransformMode.WORLD;
+		Math3D.AnglesToMatrix(Vector(0, 0, vand), ep.Transform);
+		p[1] = p[1] + h;
+		ep.Transform[3] = p;
+		Resource r = Resource.Load(res);
+		IEntity e;
+		if (res.EndsWith(".et"))
+			e = GetGame().SpawnEntityPrefab(r, GetGame().GetWorld(), ep);
+		else
+		{
+			e = GetGame().SpawnEntity(GenericEntity, GetGame().GetWorld(), ep);
+			if (e)
+				e.SetObject(r.GetResource().ToVObject(), "");
+		}
+		Say("MODELL " + FilePath.StripPath(res) + " " + (e && e.GetVObject() != null).ToString());
 	}
 
 	static void Alla(IEntity e, notnull array<IEntity> ut)
@@ -333,15 +459,16 @@ class SO_MiljoProv
 			SattUt();
 		else if (v[1] == "tid")
 		{
-			ChimeraWorld cw = ChimeraWorld.CastFrom(GetGame().GetWorld());
-			TimeAndWeatherManagerEntity tw;
-			if (cw)
-				tw = cw.GetTimeAndWeatherManager();
-			if (tw)
+			Tid(v[2].ToFloat());
+		}
+		else if (v[1] == "vind")
+			Vind(v[2].ToFloat());
+		else if (v[1] == "modell")
 			{
-				tw.SetIsDayAutoAdvanced(false);
-				tw.SetTimeOfTheDay(v[2].ToFloat(), true);
-			}
+			if (v.Count() > 7)
+				Modell(i, v[3].ToFloat(), v[4].ToFloat(), v[5], v[6].ToFloat(), v[7].ToFloat());
+			else
+				Modell(i, v[3].ToFloat(), v[4].ToFloat(), v[5]);
 		}
 		else if (v[1] == "ned" && i >= 0 && s_aEnt[i])		// från låga sidan: avstånd, vinkel åt sidan, kamerahöjd, målhöjd
 		{
@@ -354,10 +481,24 @@ class SO_MiljoProv
 		}
 		else if (v[1] == "kam" && i >= 0 && s_aEnt[i])		// objektets egna koordinater
 			Kam(s_aEnt[i].CoordToParent(Vec(v, 3)), s_aEnt[i].CoordToParent(Vec(v, 6)));
+		else if (v[1] == "mark" && i >= 0)		// världens riktningar, höjd över marken
+		{
+			vector a = s_aPos[i] + Vec(v, 3);
+			vector b = s_aPos[i] + Vec(v, 6);
+			a[1] = Y(a[0], a[2]) + v[4].ToFloat();
+			b[1] = Y(b[0], b[2]) + v[7].ToFloat();
+			Kam(a, b);
+		}
 		else if (v[1] == "bild")
 			Say("shot " + v[2]);
 		else if (v[1] == "lista" && i >= 0)
 			Lista("WB", v[3], s_aEnt[i], v[2]);
+		else if (v[1] == "lampor")
+			Lampor(v[2]);
+		else if (v[1] == "oppna" && i >= 0)
+			Grind(s_aEnt[i], true);
+		else if (v[1] == "grind" && i >= 0)
+			Grind(s_aEnt[i], false);
 		else if (v[1] == "kollision")
 			Kollision();
 		else if (v[1] == "riv" && i >= 0)
@@ -387,7 +528,8 @@ class SO_MiljoProv
 
 	static vector MpPlats(int i)
 	{
-		vector p = Vector(1500 + 14 * i, 0, 2840);
+		int rad = i / 14;
+		vector p = Vector(1500 + 14 * (i - rad * 14), 0, 2840 + 16 * rad);
 		p[1] = Y(p[0], p[2]);
 		return p;
 	}
@@ -410,6 +552,33 @@ class SO_MiljoProv
 	{
 		foreach (int i, string s : OBJ)
 			Lista(sida, nar, Hitta(i, MpPlats(i)), s.Substring(0, s.IndexOf(" ")));
+	}
+
+	// grinden och lyktorna: samma läge ska synas hos alla
+	static void MpExtra(string sida, bool oppna)
+	{
+		foreach (int i, string s : OBJ)
+		{
+			string k = s.Substring(0, s.IndexOf(" "));
+			IEntity e = Hitta(i, MpPlats(i));
+			if (!e)
+				continue;
+			if (k == "grind")
+			{
+				Say("EXTRA " + sida);
+				Grind(e, oppna);
+			}
+			if (k != "lykt1" && k != "lykt2")
+				continue;
+			array<IEntity> L = {};
+			Alla(e, L);
+			foreach (IEntity x : L)
+			{
+				LightEntity l = LightEntity.Cast(x);
+				if (l)
+					Say("EXTRA " + sida + " " + k + " lampa tand " + l.IsEnabled().ToString());
+			}
+		}
 	}
 
 	static void Server()
@@ -437,6 +606,9 @@ class SO_MiljoProv
 				core.GetEditorManager(id).Close(true, false);
 			Say("SERVER gav spelare " + id.ToString() + " en figur " + (g != null).ToString());
 			MpLista("SERVER", "ute");
+			if (id > 1)
+				Tid(22.5);
+			MpExtra("SERVER", true);
 		}
 	}
 
@@ -459,6 +631,7 @@ class SO_MiljoProv
 		if (s_iSteg == 1)
 		{
 			MpLista(jag, "ute");
+			MpExtra(jag, false);
 			Say("shot " + jag + "_ute");
 			s_iNasta = nu + 3000;
 		}

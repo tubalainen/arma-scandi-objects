@@ -1,0 +1,86 @@
+MetaFileClass {
+ Name "{AA0B6C07B03BAE98}Assets/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{FABAD2B74FECE952}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{1F9096AA843CE16C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3.emat"
+    }
+    MaterialAssignClass "{CB78BF4959B7C0DC}" {
+     SourceMaterial "SO_Miljo_GardVidja_90C08187F1FDCC67"
+     AssignedMaterial "{90C08187F1FDCC67}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardVidja.emat"
+    }
+    MaterialAssignClass "{C15275021A410485}" {
+     SourceMaterial "SO_Miljo_RabattSten_F9C03518E790F3D5"
+     AssignedMaterial "{F9C03518E790F3D5}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattSten.emat"
+    }
+    MaterialAssignClass "{8B578DA3A913B3F3}" {
+     SourceMaterial "SO_Miljo_StangSkugga_C422F8D1843C949E"
+     AssignedMaterial "{C422F8D1843C949E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangSkugga.emat"
+    }
+    MaterialAssignClass "{5AB85A718F65C75A}" {
+     SourceMaterial "SO_Miljo_StangStenMork_04C42D8ABD559D2F"
+     AssignedMaterial "{04C42D8ABD559D2F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangStenMork.emat"
+    }
+    MaterialAssignClass "{35BC4E994A24E83C}" {
+     SourceMaterial "SO_Miljo_StangTra_4F1462E70EEE3383"
+     AssignedMaterial "{4F1462E70EEE3383}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangTra.emat"
+    }
+    MaterialAssignClass "{B5DDCF93476E4871}" {
+     SourceMaterial "SO_Miljo_VxBegonia_83D7C6DDD16F21F9"
+     AssignedMaterial "{83D7C6DDD16F21F9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBegonia.emat"
+    }
+    MaterialAssignClass "{97E37F6E6871C167}" {
+     SourceMaterial "SO_Miljo_VxBjork_FFB803E2A2465336"
+     AssignedMaterial "{FFB803E2A2465336}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBjork.emat"
+    }
+    MaterialAssignClass "{9A5DF759F468F020}" {
+     SourceMaterial "SO_Miljo_VxKlover_C763B99052657F7F"
+     AssignedMaterial "{C763B99052657F7F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxKlover.emat"
+    }
+    MaterialAssignClass "{13888679A75FE21C}" {
+     SourceMaterial "SO_Miljo_VxRollika_5E5B923698C61F07"
+     AssignedMaterial "{5E5B923698C61F07}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxRollika.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Midsommarstang {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Midsommarstang {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Midsommarstang_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

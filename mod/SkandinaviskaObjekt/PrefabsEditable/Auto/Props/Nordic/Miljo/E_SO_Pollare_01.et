@@ -1,0 +1,33 @@
+StaticModelEntity : "{25CD8A022AD36E15}Prefabs/Props/Nordic/Miljo/SO_Pollare_01.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{A11C7B2067EBAFC6}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Pollare (bollard)"
+    m_Image "{AE9189F22DAA5C25}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Pollare_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{48AE06A67B86A75F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{01184009914F540A}" {
+     m_iParentID -1
+     m_Mesh "{3D287749425ADE1B}Assets/Structures/Cultural/Nordic/Miljo/SO_Pollare.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

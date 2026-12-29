@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AF4C4939215E7E7C}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Rabatt_Ande_Host.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

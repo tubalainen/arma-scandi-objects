@@ -1,0 +1,19 @@
+MatPBRTreeCrown {
+ Color 0.4304 0.4678 0.29 1
+ SpecularIBL 0.25 0.27 0.18 1
+ SpecularMul 0.4
+ RoughnessScale 1.15
+ BCRMap "{0727BCB0766658F5}Assets/Vegetation/_Polyplanes/polyplane_betula_pendula_03_BCR.edds"
+ OpacityMap "{D285E843D8EC805D}Assets/Vegetation/_Polyplanes/polyplane_betula_pendula_03_A.edds"
+ NTCMap "{94495137BD1CDBF0}Assets/Vegetation/_Polyplanes/polyplane_betula_pendula_03_NTC.edds"
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.8
+ SSSColor 0.471 0.471 0.471 1
+ SSSColorMultiply 1
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

@@ -1,0 +1,198 @@
+"""Förhandsbilder av torget: blender -b --python torget_bild.py -- <mapp med SO_*.blend> <prefix> [namn...]"""
+import bpy, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bild
+from mil_mat import MAT, BAKAT
+IN, UT, *VAL = sys.argv[sys.argv.index("--") + 1:]
+S = os.environ.get("PEL", "")
+SCENER = {                                                                   # namn: ([(modell, x)], kamera, mål, lins, lod)
+    "granit": ([("Fontan_Granit", 0), ("Fontan_Granit_Vatten", 0)], (2.2, 3.4, 1.9), (0, 0, .35), 45, 0),
+    "lykta1": ([("Gatlykta_01", -1.2), ("Gatlykta_01_Glas", -1.2), ("Gatlykta_02", 1.0), ("Gatlykta_02_Glas", 1.0)], (1.0, 7.5, 1.9), (0, 0, 1.75), 50, 0),
+    "lykta2": ([("Gatlykta_01", 0), ("Gatlykta_01_Glas", 0)], (1.7, 1.2, 2.8), (0, .35, 3.05), 45, 0),
+    "soffa": ([("Parksoffa", 0)], (1.6, 2.3, 1.2), (0, 0, .42), 45, 0), "gavel": ([("Parksoffa", 0)], (2.6, .5, .75), (0, 0, .42), 60, 0),
+    "urna": ([("Blomurna", -.95), ("Blomurna_Pense", -.95), ("Blomurna", 0), ("Blomurna_Pelargon", 0), ("Blomurna", .95), ("Blomurna_Ljung", .95)], (0, 3.6, 1.5), (0, 0, .58), 48, 0),
+    "nara": ([("Blomurna", 0), ("Blomurna_Pense", 0)], (.5, 1.1, 1.45), (0, 0, .82), 50, 0),
+    "kattingen": ([("Pollare_Kedja", -2), ("Pollare_Kedja", 0), ("Pollare", 2)], (.9, 3.4, 1.35), (0, 0, .42), 42, 0),
+    "ljungen": ([("Blomurna", 0), ("Blomurna_Ljung", 0)], (.5, 1.1, 1.45), (0, 0, .85), 50, 0), "pelargonen": ([("Blomurna", 0), ("Blomurna_Pelargon", 0)], (.5, 1.1, 1.45), (0, 0, .85), 50, 0),
+    "lod2": ([("Gatlykta_02", -1.6), ("Gatlykta_02_Glas", -1.6), ("Parksoffa", .2), ("Blomurna", 1.7), ("Blomurna_Pelargon", 1.7)], (.8, 6, 1.9), (0, 0, 1.3), 40, 2)}
+RB = lambda f, t, x, *r: [(f"Rabatt_{f}", x, *r), (f"Rabatt_{f}_{t}", x, *r)]
+SCENER.update({                                                              # park.py: (modell, x[, z, vridning])
+    "runor": ([("Runsten_01", 1.5), ("Runsten_02", 0), ("Runsten_03", -1.5)], (0, 5.6, 1.5), (0, 0, 1.0), 45, 0), "runa": ([("Runsten_01", 0)], (.9, 2.3, 1.5), (0, 0, 1.15), 45, 0), "runbak": ([("Runsten_02", 0)], (1.6, -2.6, 1.6), (0, 0, .8), 45, 0),
+    "stang": ([("Midsommarstang", 2.2), ("Midsommarstang_Kal", -2.2)], (0, 15, 1.8), (0, 0, 4.6), 45, 0), "krans": ([("Midsommarstang", 0)], (1.8, 3.4, 6.2), (.7, 0, 6.75), 45, 0), "kalkrans": ([("Midsommarstang_Kal", 0)], (1.8, 3.4, 6.2), (.7, 0, 6.75), 45, 0),
+    "gard": ([("Gardesgard_Rak", 4), ("Gardesgard_Rak", 2), ("Gardesgard_Horn", -1, 0, 0), ("Gardesgard_Rak", 0 + 6)] if 0 else [("Gardesgard_Rak", -4), ("Gardesgard_Rak", -2), ("Gardesgard_Horn", 0), ("Gardesgard_Rak", 0, 2, 270)], (-2.6, 5.2, 1.8), (-1.3, .3, .6), 40, 0),
+    "gardnara": ([("Gardesgard_Rak", -1), ("Gardesgard_Rak", 1)], (.5, 2.2, 1.2), (0, 0, .65), 45, 0), "grind": ([("Gardesgard_Rak", -2.4), ("Gardesgard_Grind", 0), ("Gardesgard_Grindblad", -1.21), ("Gardesgard_Rak", 2.4)], (.6, 4.6, 1.5), (0, 0, .6), 42, 0),
+    "var": (RB("Rund", "Var", 0), (1.2, 2.7, 1.7), (0, 0, .15), 42, 0), "sommar": (RB("Rund", "Sommar", 0), (1.2, 2.7, 1.7), (0, 0, .15), 42, 0), "host": (RB("Rund", "Host", 0), (1.2, 2.7, 1.7), (0, 0, .15), 42, 0),
+    "rader": (RB("Ande", "Sommar", -3.0, 0, 180) + RB("Rak", "Sommar", -2.0) + RB("Rak", "Sommar", 0) + RB("Horn", "Sommar", 1.9) + RB("Ande", "Sommar", 1.9, .9, 270), (-.4, 4.2, 2.6), (-.4, 0, .1), 38, 0),
+    "stangnara": ([("Midsommarstang", 0)], (.5, 2.0, 1.7), (0, 0, 1.6), 45, 0), "stangfot": ([("Midsommarstang", 0)], (.7, 1.5, 1.1), (0, 0, .25), 45, 0), "stang30": ([("Midsommarstang", 0)], (4, 30, 1.7), (0, 0, 4.4), 90, 1),
+    **{f"{k}2m": (RB("Rund", t, 0), (.6, 1.9, 1.35), (0, .5, .22), 40, 0) for k, t in (("var", "Var"), ("som", "Sommar"), ("hos", "Host"))}, **{f"rak{k}": (RB("Rak", t, 0) + RB("Rak", t, 2), (.6, 2.0, 1.4), (.4, 0, .15), 38, 0) for k, t in (("var", "Var"), ("som", "Sommar"), ("hos", "Host"))},
+    "parklod": (RB("Rund", "Var", -2) + [("Gardesgard_Rak", .3), ("Runsten_01", 2.2)], (.3, 7, 1.7), (0, 0, .7), 45, 2)})
+GG = lambda n, *r: ("Gardesgard_" + n, *r)
+SCENER.update({"ga_v": ([GG("Ande_V", 0), GG("Rak", -2)], (1.9, 1.9, 1.25), (.75, 0, .6), 40, 0), "ga_h": ([GG("Ande_H", 0), GG("Rak", 2)], (-1.9, 1.9, 1.25), (-.75, 0, .6), 40, 0), "ga_kort": ([GG("Kort", 0)], (.9, 4.2, 1.5), (0, 0, .6), 45, 0),
+               "ga_rad": ([GG("Ande_V", 4), GG("Rak", 2), GG("Rak", 0), GG("Rak", -2), GG("Ande_H", -4)], (0, 13.5, 1.7), (0, 0, .6), 42, 0), "ga_snitt": ([GG("Ande_V", 0)], (1.75, .35, .95), (.95, 0, .72), 45, 0), "ga_lod2": ([GG("Kort", 0)], (.9, 4.2, 1.5), (0, 0, .6), 45, 2),
+               "ga_grind": ([GG("Ande_V", -2.4), GG("Grind", 0), GG("Grindblad", -1.21), GG("Ande_H", 2.4)], (.6, 6, 1.5), (0, 0, .6), 42, 0)})
+ALLT = {"stang": [("Midsommarstang", 0)], "som": RB("Rund", "Sommar", 0), "var": RB("Rund", "Var", 0), "hos": RB("Rund", "Host", 0), "granit": [("Fontan_Granit", 0), ("Fontan_Granit_Vatten", 0)], "lykta": [("Gatlykta_02", 0), ("Gatlykta_Glas", 0)],
+        "soffa": [("Parksoffa", 0)], "urna": [("Blomurna", 0), ("Blomurna_Pelargon", 0)], "kedja": [("Pollare_Kedja", -1), ("Pollare", 1)], "gard": [("Gardesgard_Rak", -2), ("Gardesgard_Rak", 0), ("Gardesgard_Rak", 2)], "dala": [("Dalahast", 0)], "run": [("Runsten_02", 0)], "alg": [("Alg_Brons", 0)]}
+HOJD = {"stang": (1.6, 4.0, 4.4), "lykta": (1.7, 1.8, 1.8), "dala": (1.6, 1.4, 1.5), "alg": (1.6, 1.3, 1.4), "run": (1.0, .9, 1), "som": (.25, .2, 1), "var": (.25, .2, 1), "hos": (.25, .2, 1), "granit": (.45, .4, 1)}
+SCENER.update({f"{k}@{d}": (v, (d * .3, d * .954, 1.7), (0, 0, HOJD.get(k, (.55, .5, 1))[i]), (32, 40, 90)[i], (0, 0, 1)[i]) for k, v in ALLT.items() for i, d in enumerate((2, 8, 30))})      # ögonhöjd 1,7 m
+SCENER.update({f"stanglod{l}@{d}": ([("Midsommarstang", 0)], (d * .3, d * .954, 1.7), (0, 0, 4.4), z, l) for l in (0, 1, 2, 3) for d, z in ((30, 90), (60, 180), (100, 300))})
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bild.scen((900, 900), 40, .8)
+w = bpy.context.scene.world.node_tree                                        # klar dag med riktig himmel, ungefär som spelets ljus klockan 14
+sk = w.nodes.new("ShaderNodeTexSky")
+sk.sky_type, sk.sun_disc, sk.sun_elevation, sk.sun_rotation = "NISHITA", False, math.radians(42), math.radians(145)
+w.links.new(sk.outputs[0], w.nodes["Background"].inputs[0])
+w.nodes["Background"].inputs[1].default_value = .22
+bpy.context.scene.view_settings.look = "AgX - Medium High Contrast"
+bpy.context.scene.view_settings.exposure = 1.0
+bpy.context.scene.cycles.transparent_max_bounces = 96                          # standard är 8: täta löv blev kolsvarta i bilden
+bpy.data.objects["sol"].rotation_euler = (math.radians(48), 0, math.radians(215))     # solen snett bakom kameran
+HIT, MATR = {}, {}
+PARK = 0
+
+
+def tex(n, bcr, a):
+    m = bild.material(n, (1, 1, 1), 0, .7)
+    t, l = m.node_tree, m.node_tree.links
+    p = t.nodes["Principled BSDF"]
+    for f, ut in ((bcr, "Base Color"), (a, "Alpha")):
+        if not f:
+            continue
+        i = t.nodes.new("ShaderNodeTexImage")
+        i.image = bpy.data.images.load(f)
+        i.image.alpha_mode = "CHANNEL_PACKED"
+        if ut == "Alpha":
+            i.image.colorspace_settings.name = "Non-Color"
+        l.new(i.outputs[0], p.inputs[ut])
+    return m
+
+
+VX = {"VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
+
+
+def vaxt(k):
+    """Ungefär spelets lövmaterial: matt, släpper igenom ljus."""
+    fil, f = VX[k]
+    m = bpy.data.materials.new(k)
+    m.use_nodes = True
+    t = m.node_tree
+    l, ut = t.links, t.nodes["Material Output"]
+    t.nodes.remove(t.nodes["Principled BSDF"])
+    N = lambda n: t.nodes.new("ShaderNode" + n)
+    i = N("TexImage")
+    if fil.startswith("Blom"):
+        i.image, j = bpy.data.images.load(f"{IN}/Data/SO_Miljo_{fil}_BCR.tif"), N("TexImage")
+        i.image.alpha_mode = "CHANNEL_PACKED"
+        j.image = bpy.data.images.load(f"{IN}/Data/SO_Miljo_{fil}_A.tif")
+        j.image.colorspace_settings.name = "Non-Color"
+        alfa = j.outputs[0]
+    else:
+        i.image = bpy.data.images.load(f"{IN}/../vaxt/{fil}.png")
+        i.image.alpha_mode = "CHANNEL_PACKED"
+        alfa = i.outputs[1]
+    x, d, tr, a, b, g = N("MixRGB"), N("BsdfDiffuse"), N("BsdfTranslucent"), N("AddShader"), N("MixShader"), N("BsdfTransparent")
+    x.blend_type, x.inputs[0].default_value, x.inputs[2].default_value = "MULTIPLY", 1, (*(f if isinstance(f, tuple) else (f,) * 3), 1)
+    h = N("MixRGB")
+    h.blend_type, h.inputs[0].default_value, h.inputs[2].default_value = "MULTIPLY", 1, (.45, .5, .3, 1)
+    c = N("Math")
+    c.operation, c.inputs[1].default_value = "GREATER_THAN", .4
+    l.new(i.outputs[0], x.inputs[1]), l.new(x.outputs[0], d.inputs[0]), l.new(x.outputs[0], h.inputs[1]), l.new(h.outputs[0], tr.inputs[0])
+    l.new(d.outputs[0], a.inputs[0]), l.new(tr.outputs[0], a.inputs[1]), l.new(alfa, c.inputs[0]), l.new(c.outputs[0], b.inputs[0]), l.new(g.outputs[0], b.inputs[1]), l.new(a.outputs[0], b.inputs[2]), l.new(b.outputs[0], ut.inputs[0])
+    return m
+
+
+def spelmat(k, stam, farg, ti, ro, me):
+    """Spelets egen textur (avkodad till .tmp, bara för bilden) med samma färg, upprepning och strävhet som .emat-filen får."""
+    m = bpy.data.materials.new(k)
+    m.use_nodes = True
+    t = m.node_tree
+    l, p, N = t.links, t.nodes["Principled BSDF"], lambda n: t.nodes.new("ShaderNode" + n)
+    uv, mp, b, nm = N("TexCoord"), N("Mapping"), N("TexImage"), N("TexImage")
+    mp.inputs["Scale"].default_value = (ti, ti, 1)
+    l.new(uv.outputs["UV" if k != "mark" else "Object"], mp.inputs[0])
+    b.image = bpy.data.images.load(f"{IN}/../spel/{stam.rsplit('/', 1)[1]}_BCR.png")
+    b.image.alpha_mode = "CHANNEL_PACKED"
+    x = N("MixRGB")
+    x.blend_type, x.inputs[0].default_value, x.inputs[2].default_value = "MULTIPLY", 1, (*farg, 1)
+    q = N("Math")
+    q.operation, q.use_clamp, q.inputs[1].default_value = "MULTIPLY", True, ro
+    l.new(mp.outputs[0], b.inputs[0]), l.new(b.outputs[0], x.inputs[1]), l.new(x.outputs[0], p.inputs["Base Color"]), l.new(b.outputs[1], q.inputs[0]), l.new(q.outputs[0], p.inputs["Roughness"])
+    if k != "mark":
+        nm.image = bpy.data.images.load(f"{IN}/../spel/{stam.rsplit('/', 1)[1]}_NMO.png")
+        nm.image.colorspace_settings.name = "Non-Color"
+        se, co, no = N("SeparateColor"), N("CombineColor"), N("NormalMap")
+        inv = N("Math")
+        inv.operation, inv.inputs[0].default_value = "SUBTRACT", 1
+        co.inputs[2].default_value = 1
+        l.new(mp.outputs[0], nm.inputs[0]), l.new(nm.outputs[0], se.inputs[0]), l.new(se.outputs[0], co.inputs[0]), l.new(se.outputs[1], inv.inputs[1]), l.new(inv.outputs[0], co.inputs[1]), l.new(co.outputs[0], no.inputs[1]), l.new(no.outputs[0], p.inputs["Normal"])
+    p.inputs["Metallic"].default_value = me
+    ge, iv = N("NewGeometry"), N("Math")                                    # spelet ritar bara framsidan: baksidor ska vara osynliga här också
+    iv.operation, iv.inputs[0].default_value = "SUBTRACT", 1
+    l.new(ge.outputs["Backfacing"], iv.inputs[1]), l.new(iv.outputs[0], p.inputs["Alpha"])
+    return m
+
+
+def matr(k):
+    if k in MATR:
+        return MATR[k]
+    if k in VX:
+        MATR[k] = vaxt(k)
+        return MATR[k]
+    if k == "Blom":
+        m = tex(k, f"{IN}/Data/SO_Miljo_Blom_BCR.tif", f"{IN}/Data/SO_Miljo_Blom_A.tif")
+    elif k == "Blom2":
+        m = tex(k, f"{IN}/Data/SO_Miljo_Blom2_BCR.tif", f"{IN}/Data/SO_Miljo_Blom2_A.tif")
+    elif k in BAKAT:
+        m = tex(k, f"{IN}/Data/SO_Miljo_{k}_BCR.tif", None)
+        t, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
+        i, se, co, no, inv = (t.nodes.new("ShaderNode" + n) for n in ("TexImage", "SeparateColor", "CombineColor", "NormalMap", "Math"))
+        i.image = bpy.data.images.load(f"{IN}/Data/SO_Miljo_{k}_NMO.tif")
+        i.image.colorspace_settings.name = "Non-Color"
+        inv.operation, inv.inputs[0].default_value, co.inputs[2].default_value = "SUBTRACT", 1, 1
+        L = t.links.new
+        L(i.outputs[0], se.inputs[0]), L(se.outputs[0], co.inputs[0]), L(se.outputs[1], inv.inputs[1]), L(inv.outputs[0], co.inputs[1]), L(co.outputs[0], no.inputs[1]), L(no.outputs[0], p.inputs["Normal"]), L(se.outputs[2], p.inputs["Metallic"])
+        L(next(n for n in t.nodes if n.type == "TEX_IMAGE" and n != i).outputs[1], p.inputs["Roughness"])
+    elif k == "Pelargon":
+        m = tex(k, S + "/pel_BCR.png", S + "/pel_A.png")
+    elif k == "TorgGlas":
+        m = bild.material(k, (.75, .72, .62), 0, .3)
+    elif k in MAT:
+        m = spelmat(k, *MAT[k])
+    else:
+        m = bild.material(k, (.55, .65, .68), 0, .04)
+        p = m.node_tree.nodes["Principled BSDF"]
+        p.inputs["Transmission Weight"].default_value, p.inputs["IOR"].default_value = 1, 1.33
+    MATR[k] = m
+    return m
+
+
+def hamta(n, l):
+    if (n, l) not in HIT:
+        with bpy.data.libraries.load(f"{IN}/SO_{n}.blend") as (a, b):
+            b.objects = [x for x in a.objects if x == f"{n}_LOD{l}"]
+        o = b.objects[0]
+        for s in o.material_slots:
+            s.material = matr(s.material.name.split("_")[2].split(".")[0])
+        HIT[n, l] = o
+    return HIT[n, l]
+
+
+gr = bpy.data.meshes.new("mark")
+V = [(r * math.cos(a), r * math.sin(a), 0) for r in (.001, 40) for a in (2 * math.pi * i / 64 for i in range(64))]
+gr.from_pydata(V, [], [(i, 64 + i, 64 + (i + 1) % 64, (i + 1) % 64) for i in range(64)])
+gr.materials.append(spelmat("mark", "x/GrassLawn_01", (1.5, 1.55, 1.3), .35, 1.2, 0))
+bpy.context.scene.collection.objects.link(bpy.data.objects.new("mark", gr))
+for namn, (saker, fran, mot, lins, lod) in SCENER.items():
+    if VAL and namn not in VAL:
+        continue
+    nya = []
+    for n, x, *r in saker:                                                  # x räknas åt spelets håll: framifrån sett ligger +x till vänster
+        z, v = r or (0, 0)
+        o = hamta(n, lod).copy()
+        o.location, o.rotation_euler = (x if not PARK else -x, z if not PARK else -z, 0), (0, 0, math.radians(v))
+        o.location.z += .8 if n.startswith("Blomurna_") else 0
+        bpy.context.scene.collection.objects.link(o)
+        nya.append(o)
+    bild.ta(f"{UT}{namn}.png", fran, mot, lins)
+    for o in nya:
+        bpy.data.objects.remove(o)
+print("BILD KLAR")

@@ -1,0 +1,43 @@
+StaticModelEntity : "{CDFC1DF62C0AE630}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{D761864CCCD78B15}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, ände, höst (flower bed, end, autumn)"
+    m_Image "{5E5BB51950334A1C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Ande_Host.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D428DEAC706FEBB8}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D69175987FE74B0A}" {
+     m_iParentID -1
+     m_Mesh "{87E69ED1CAC0354B}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{347A851100C559A1}" {
+     m_iParentID 0
+     m_Mesh "{563301556B6D1F29}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande_Host.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

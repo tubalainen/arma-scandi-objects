@@ -699,6 +699,30 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Lommannen är ett eget verk. Inga bilder av andras statyer har använts, och namnet på en annan konstnärs staty får inte användas i modden.
 - Snön är grå i kartan (0,28), annars blir den kritvit i solen.
 
+### Vind i växter (mätt i Workbench 2026-12-28, issue #12)
+
+- **Det fungerar på en vanlig prefab** med `MeshObject`, även när den ställs ut i Game Master. Vinden sitter i materialet: klassen `MatPBRTreeCrown`, samma som spelets gräs, buskar och träd. Inget skript och ingen animation behövs.
+- **Två rörelser.** (1) Hela växten böjer sig efter höjden över modellens origo, så roten står still. (2) Kortet fladdrar lokalt efter `WindLocalBranchLength` gånger vertexfärgens **röda** kanal (0 = fast, 1 = rör sig mest). Utan vertexfärg fladdrar inget.
+- **`WindStiffness` styr båda.** 0 stänger av all rörelse, även fladdret. Högre värde ger mer böjning. 0,73 (spelets klöver) lägger en växt som står 0,9 m över origo platt i 5 m/s.
+- Våra värden finns i `STYV` i `tools\miljo\mil_mat.py`: växter i marken 0,12 / 0,02 (rör sig lika mycket som gräset bredvid), löv högt upp på midsommarstången 0,005 / 0,12. Urnornas växter har samma som marken, för de är en egen modell med origo i jorden (barn på y 0,8).
+- **Upphöjda växter:** lägg dem som egen modell med origo vid jorden. Annars flyttar sig allt i sidled bort från urnan, eftersom böjningen växer med höjden. Går det inte (löv längs en stång): låg `WindStiffness`.
+- **Blommor av flera kort dras isär av vinden** om korten har olika normal, vikt eller fas. Ge hela blomman samma: `styv_blomma()` i `tools\miljo\vaxter.py`.
+- **`MatPBRMulti` multiplicerar färgen med vertexfärgen.** Svart vertexfärg på stenar i samma modell som växter gav svarta stenar i spelet. Ytor som inte är växter ska ha vitt.
+- Gör egna modeller: färglager i Blender med rött = vikt (0 vid fästet, 1 i toppen) och lite olika värden i grönt och blått per planta, så att grannarna inte går i takt. FBX gör om färgen från sRGB: `lin()` i `tools\miljo\vaxtbas.py` räknar emot. Alla LOD ska ha samma vikt på samma höjd.
+- Prova med `TimeAndWeatherManagerEntity.SetWindSpeedOverride(true, m/s)`, se `vindprov.py` och `vind_modell.py`.
+- Fälla: Workbench kan ge en helt ny textur ett eget GUID i `.edds.meta` vid första bygget, och då säger loggen "Wrong GUID". Jämför namnet i `.edds.meta` med det som materialet använder och rätta metafilen.
+
+### Läget i etapp 1 (2026-12-29, issue #12)
+
+- **Provat i Workbench 09:58-10:17 (`run_miljo.py slot import,spel,spelpark,nat`), allt godkänt:** alla objekt på 0, 8 och 15 grader, gärdesgård och rabatter i rad, kollision, lyktor dag och natt, grind, flaggstång, rivning, server med två klienter. Växter, penséer i urnor och stenar har rätt färg.
+- **Rättat efter provet:** midsommarstångens blommor drogs isär i vinden (se ovan).
+- `ClutterOccluder 1` håller gräset borta ur rabatter och fontäner när jorden är vänd uppåt. En enstaka tuva kan ändå komma upp nära bassängens kant (gjutjärnsfontänen, f0 i provet).
+- **Gärdesgårdens ändar (ägaren 2026-12-29):** slanorna är sågade lodrätt med ändträ (`kapa()` och `gard_ande()` i `park.py`, texturen `snitt_tex.py`). `Ande_V` är sågad i +x (vänster framifrån), `Ande_H` i -x, `Kort` i båda. Vid grinden: `Ande_H` på +2,4 och `Ande_V` på -2,4. I slänt lutar biten och snittet med marken.
+- **LOD:** midsommarstången 45 000 / 27 000 / 12 000 / 1 900 trianglar.
+- **Kön:** `vanta_tur()` skriver raden i `queue.txt` och godtar bara ett GO som är nyare än raden. Lägg ingen rad för hand.
+- **In i `mod\`:** `in_i_mod.py bada bilder`, sedan `in_i_mod.py bada slot[,nat]` (hela etappen i en köplats). Efteråt `gen_objektlista.py`.
+- **Kontroller:** `baksidor.py` på alla modeller efter varje ombyggnad (spelet ritar bara framsidor). Blender-bilderna behöver `transparent_max_bounces = 96`.
+
 ## Förskolan Älgkalven (ärende 13), pågår
 
 - Panelen flimrade på håll (streckade mörka linjer i `gard_oversikt2`): lockläkternas 22 mm skuggsidor blev tunnare än en bildpunkt. Från LOD1 är läkterna nu målade i texturen `Panelfar` och fasaden har LODFactors 160 30 6 1 1 (spelets House_Wooden har 500 75 3). Inte provat i Workbench än.
@@ -736,3 +760,8 @@ Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är p�
 - `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.
 - `ClutterOccluder 1` på en dekal tar bort kartans gräs, även när prefaben skapas under spel. Samma inställning på en modell av bara grässtrån gav ingenting. `TerrainOnly 1` fungerar. Prov: `grasprov.py`.
 - Workbench väntar för evigt på en TIF i gråskala. Spara alltid som RGB.
+
+## Byggregel: varken nytt eller nedgånget (ägaren 2026-12-29, gäller allt vi gör)
+
+- Ägaren ordagrant: "allt vi gör ska inte se nytt ut men inte heller allt för slitet/trasigt/använt om jag inte explicit ber om det."
+- I praktiken: lätta skavmärken där händer och skor tar i, lite damm, någon enstaka fläck. Inga kraftigt sotiga eller leriga ytor, inget trasigt, inga bucklor, ingen rost utom en antydan på bultar. Naturliga former och variation är viktigare än mer smuts.

@@ -1,0 +1,43 @@
+StaticModelEntity : "{60173166B8C6FF6D}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Var.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{FE33053247E73774}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, rund, vår (flower bed, round, spring)"
+    m_Image "{A0A8AB667BF88832}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Rund_Var.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{39E02E5F1EF42111}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{49906D6D7B501F32}" {
+     m_iParentID -1
+     m_Mesh "{9A7FCBA2CFCD72C7}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3BC148C76DBD15C1}" {
+     m_iParentID 0
+     m_Mesh "{1371FC854655408F}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund_Var.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

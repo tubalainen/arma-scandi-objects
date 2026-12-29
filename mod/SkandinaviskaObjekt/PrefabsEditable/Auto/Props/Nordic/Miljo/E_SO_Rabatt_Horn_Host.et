@@ -1,0 +1,43 @@
+StaticModelEntity : "{2EB780ADFD3146D7}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Host.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{692C70C4BBF1A553}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, hörn, höst (flower bed, corner, autumn)"
+    m_Image "{4D6561481246AB00}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Horn_Host.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F6F9FAE4C658B103}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{125139677C67315E}" {
+     m_iParentID -1
+     m_Mesh "{06B33D5D176F25F3}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FA7C2E104418ACA3}" {
+     m_iParentID 0
+     m_Mesh "{DE127BC169C7B088}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn_Host.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

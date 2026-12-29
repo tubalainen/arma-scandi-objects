@@ -1,0 +1,33 @@
+StaticModelEntity : "{3022D3345EA9135E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1FE09839A1BCD095}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Runsten, Ulvs sten (runestone, Ulv)"
+    m_Image "{8C3FD91291ED55D7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Runsten_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C91F55A2BD0F3E06}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{2746C14343575554}" {
+     m_iParentID -1
+     m_Mesh "{9A8A32C717D60F82}Assets/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

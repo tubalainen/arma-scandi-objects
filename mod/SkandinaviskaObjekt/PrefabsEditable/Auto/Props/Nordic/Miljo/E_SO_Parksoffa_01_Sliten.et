@@ -1,0 +1,33 @@
+StaticModelEntity : "{C6CFEC70547568CE}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01_Sliten.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{6F13AD8D70DC72DC}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Parksoffa, lite sliten (park bench, worn)"
+    m_Image "{926E72AFBC844990}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Parksoffa_01_Sliten.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{75A811969B9E9E04}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AFEE63F1D4B16D75}" {
+     m_iParentID -1
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

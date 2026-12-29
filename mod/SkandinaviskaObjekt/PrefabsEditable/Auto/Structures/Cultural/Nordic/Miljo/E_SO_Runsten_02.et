@@ -1,0 +1,33 @@
+StaticModelEntity : "{CB2CF937484CDE58}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{B70DE9214E58FFA2}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Runsten, Gunnhilds sten (runestone, Gunnhild)"
+    m_Image "{D3610FE45AF0DF4B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Runsten_02.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8E73AEA081ADD4A7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{880EFD7A16773505}" {
+     m_iParentID -1
+     m_Mesh "{42D3128753CCFBB6}Assets/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

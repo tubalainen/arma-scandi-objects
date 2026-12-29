@@ -1,0 +1,13 @@
+StaticModelEntity : "{687810CE20773F8E}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Materials {
+    MaterialAssignClass "{6AFD930EA964551C}" {
+     SourceMaterial "SO_Miljo_SoffaTra_2D3ADE23EF956118"
+     AssignedMaterial "{F1CF8C234EA92996}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTraSliten.emat"
+    }
+   }
+  }
+ }
+}

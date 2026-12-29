@@ -1,0 +1,8 @@
+MatPBRTreeCrown : "{77B73BB0047CC4F2}Assets/Clutter/Vegetation/Plant/Echium_vulgare/Data/c_Echium_vulgare_polyplane.emat" {
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FFB803E2A2465336}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBjork.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

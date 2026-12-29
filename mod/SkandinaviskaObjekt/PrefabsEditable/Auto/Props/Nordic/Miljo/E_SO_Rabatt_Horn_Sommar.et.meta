@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EE84AE4A2BE2F8EC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Rabatt_Horn_Sommar.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

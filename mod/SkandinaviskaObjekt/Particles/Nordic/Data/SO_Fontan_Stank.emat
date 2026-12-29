@@ -1,0 +1,15 @@
+Particle {
+ AlbedoMap "{612031817F136DE0}Particles/_Textures/Water_splash_01_BC.edds"
+ NormalMap "{5A67EEB7E9758F16}Particles/_Textures/1x1_blank_N.edds"
+ ReceiveShadow 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ Diffuse 0.2 0.21 0.21 1
+ AlphaMul 0.28
+ TileU 4
+ TileV 2
+ Softness 0.2
+ SphereSizeMultiplier 0
+ OverdrawWater 1
+ NormalMapPower 0
+}

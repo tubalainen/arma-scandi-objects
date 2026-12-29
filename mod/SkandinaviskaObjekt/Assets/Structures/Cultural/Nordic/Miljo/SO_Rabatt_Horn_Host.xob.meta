@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{DE127BC169C7B088}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn_Host.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{AEFB3826821ABA6A}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{0E85C90609FCB204}" {
+     SourceMaterial "SO_Miljo_Blom_D04112E07E0B4371"
+     AssignedMaterial "{1AC3D57DDCCB2214}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BlomMark.emat"
+    }
+    MaterialAssignClass "{834A67A4B2BC897B}" {
+     SourceMaterial "SO_Miljo_VxBegonia_83D7C6DDD16F21F9"
+     AssignedMaterial "{B28BE855CDCBCDAF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBegoniaMark.emat"
+    }
+    MaterialAssignClass "{98144058A4A06445}" {
+     SourceMaterial "SO_Miljo_VxLjung_65C931AE8EC50E11"
+     AssignedMaterial "{195E9D36BE6840BA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxLjungMark.emat"
+    }
+    MaterialAssignClass "{01575801B645DAF5}" {
+     SourceMaterial "SO_Miljo_VxSedum_F632BDFF540302AF"
+     AssignedMaterial "{3737368F7B5CD47F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxSedumMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Rabatt_Horn_Host {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{EA9898D72626BC53}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{9B440152EE52F5CC}" {
+     SourceMaterial "SO_Miljo_FontJarnKant_825B4AFBFB5D2CA0"
+     AssignedMaterial "{825B4AFBFB5D2CA0}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarnKant.emat"
+    }
+    MaterialAssignClass "{8BF3C334F756CED8}" {
+     SourceMaterial "SO_Miljo_FontJarn_B5A2AAEFC683B019"
+     AssignedMaterial "{B5A2AAEFC683B019}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarn.emat"
+    }
+    MaterialAssignClass "{2604C3A4959ED051}" {
+     SourceMaterial "SO_Miljo_FontSten_91512857D64A1A0A"
+     AssignedMaterial "{91512857D64A1A0A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten.emat"
+    }
+    MaterialAssignClass "{6A2BD0A1D446B926}" {
+     SourceMaterial "SO_Miljo_TorgJord_5F730A1609E342AD"
+     AssignedMaterial "{5F730A1609E342AD}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJord.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Blomurna {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Blomurna {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Blomurna_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

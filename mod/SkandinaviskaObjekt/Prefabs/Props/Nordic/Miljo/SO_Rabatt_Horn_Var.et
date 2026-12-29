@@ -1,0 +1,16 @@
+StaticModelEntity : "{C40C42DDDBEC5EB4}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Tom.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "58DE1D19D2C4093C"
+   components {
+    MeshObject "{E483379ADF006912}" {
+     Object "{718ABFA74A0B7C89}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn_Var.xob"
+    }
+    Hierarchy "{8579655BA46AE1DD}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

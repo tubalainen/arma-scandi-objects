@@ -1,0 +1,16 @@
+StaticModelEntity : "{6CA3FBA37DA29CFB}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Tom.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "176575C4153961A7"
+   components {
+    MeshObject "{6C5581223136C3A4}" {
+     Object "{2EE0B60A0FDCD97F}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rak_Sommar.xob"
+    }
+    Hierarchy "{28E05535C38B48CA}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

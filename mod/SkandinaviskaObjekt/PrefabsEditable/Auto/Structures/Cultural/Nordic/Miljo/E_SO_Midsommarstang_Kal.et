@@ -1,0 +1,33 @@
+StaticModelEntity : "{91109EA06F77D961}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{E424F5761BAD3E61}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Midsommarstång utan löv (maypole, bare)"
+    m_Image "{7607AA12D09A1415}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Midsommarstang_Kal.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{EF3483A3B153C38E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{EF2A7FA4FBBA3727}" {
+     m_iParentID -1
+     m_Mesh "{98B3B154F13147BE}Assets/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{CE957D1F52DF26ED}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Granit.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DD2A2B19B331F6DF}" {
+     SourceMaterial "SO_Miljo_FontSten_91512857D64A1A0A"
+     AssignedMaterial "{91512857D64A1A0A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten.emat"
+    }
+    MaterialAssignClass "{846001BC95E14AAA}" {
+     SourceMaterial "SO_Miljo_TorgKedja_D8359AE13EC31697"
+     AssignedMaterial "{D8359AE13EC31697}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgKedja.emat"
+    }
+    MaterialAssignClass "{8861BEF1FBC919C6}" {
+     SourceMaterial "SO_Miljo_TorgStenSlat_05FDBF043CCD12BF"
+     AssignedMaterial "{05FDBF043CCD12BF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgStenSlat.emat"
+    }
+    MaterialAssignClass "{F4342864F7A45EDD}" {
+     SourceMaterial "SO_Miljo_TorgStenVat_FDECAB365F8E2AAE"
+     AssignedMaterial "{FDECAB365F8E2AAE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgStenVat.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fontan_Granit {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fontan_Granit {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fontan_Granit_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

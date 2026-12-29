@@ -1,0 +1,12 @@
+MatPBRTreeCrown : "{3B7C65C93448AAAB}Assets/Clutter/Vegetation/Plant/Trifolium_pratense/Data/c_Trifolium_pratense_polyplane.emat" {
+ Color 0.2946 0.1093 0.1283 1
+ BCRMap "{B06DBAC741E6DD19}Assets/Clutter/Vegetation/Plant/Achillea_millefolium/Data/polyplane_Achillea_millefolium_BCR.edds"
+ OpacityMap "{493D069D97A13FCD}Assets/Clutter/Vegetation/Plant/Achillea_millefolium/Data/polyplane_Achillea_millefolium_A.edds"
+ NTCMap "{230357408A9C5E1C}Assets/Clutter/Vegetation/Plant/Achillea_millefolium/Data/polyplane_Achillea_millefolium_NTC.edds"
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

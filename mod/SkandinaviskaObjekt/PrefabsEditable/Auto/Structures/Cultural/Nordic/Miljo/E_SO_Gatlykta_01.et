@@ -1,0 +1,43 @@
+StaticModelEntity : "{B90438E829F174B0}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{470D0CD5E2240848}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gatlykta i gjutjärn, en arm (street lamp, one arm)"
+    m_Image "{4755309A102B569B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gatlykta_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{AF1D6F7184F1096F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9584753865D6330F}" {
+     m_iParentID -1
+     m_Mesh "{F109EE9CAA6803B7}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3F0F7AEAA3B9D24F}" {
+     m_iParentID 0
+     m_Mesh "{F2AA42EE2D91DCD0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 2.9115 0.56
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

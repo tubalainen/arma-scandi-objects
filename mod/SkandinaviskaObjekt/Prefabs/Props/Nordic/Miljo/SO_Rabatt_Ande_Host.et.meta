@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CDFC1DF62C0AE630}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

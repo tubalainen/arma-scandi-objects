@@ -1,0 +1,43 @@
+StaticModelEntity : "{60A86D4A81DD3042}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{C2428C0FC6ACC64F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Blomurna, penséer (flower urn, pansies)"
+    m_Image "{160C56EAE2A2DEBD}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Blomurna_Pense.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B5CB4FA5A097E1D9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E42B3615D4C41968}" {
+     m_iParentID -1
+     m_Mesh "{EA9898D72626BC53}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{34CCCF6E1045BD82}" {
+     m_iParentID 0
+     m_Mesh "{FB8AC866AC8648EA}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.8 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

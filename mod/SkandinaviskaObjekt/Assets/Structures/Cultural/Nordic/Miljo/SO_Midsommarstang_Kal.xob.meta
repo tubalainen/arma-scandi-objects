@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{98B3B154F13147BE}Assets/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{CC8D94F7EA168833}" {
+     SourceMaterial "SO_Miljo_GardVidja_90C08187F1FDCC67"
+     AssignedMaterial "{90C08187F1FDCC67}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardVidja.emat"
+    }
+    MaterialAssignClass "{0B0D545008A7D6FD}" {
+     SourceMaterial "SO_Miljo_RabattSten_F9C03518E790F3D5"
+     AssignedMaterial "{F9C03518E790F3D5}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattSten.emat"
+    }
+    MaterialAssignClass "{045374B31D7D568A}" {
+     SourceMaterial "SO_Miljo_StangStenMork_04C42D8ABD559D2F"
+     AssignedMaterial "{04C42D8ABD559D2F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangStenMork.emat"
+    }
+    MaterialAssignClass "{CAAF81382AC44649}" {
+     SourceMaterial "SO_Miljo_StangTra_4F1462E70EEE3383"
+     AssignedMaterial "{4F1462E70EEE3383}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_StangTra.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Midsommarstang_Kal {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Midsommarstang_Kal {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Midsommarstang_Kal_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

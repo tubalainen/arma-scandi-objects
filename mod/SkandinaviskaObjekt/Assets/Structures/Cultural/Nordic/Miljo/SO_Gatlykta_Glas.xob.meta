@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{F2AA42EE2D91DCD0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B8E682702D61A2AD}" {
+     SourceMaterial "SO_Miljo_TorgGlas_6DA95DA82FAB7B17"
+     AssignedMaterial "{6DA95DA82FAB7B17}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgGlas.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gatlykta_Glas {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gatlykta_Glas {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Gatlykta_Glas_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,16 @@
+StaticModelEntity : "{1726F2479FADA567}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Tom.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "CEBD2A7CF056EAF6"
+   components {
+    MeshObject "{1645E347696639D9}" {
+     Object "{563301556B6D1F29}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande_Host.xob"
+    }
+    Hierarchy "{AE6124002886A807}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

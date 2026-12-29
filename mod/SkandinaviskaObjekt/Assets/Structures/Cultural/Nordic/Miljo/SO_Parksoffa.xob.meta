@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7183EF9BE88F8E08}" {
+     SourceMaterial "SO_Miljo_SoffaTra_2D3ADE23EF956118"
+     AssignedMaterial "{2D3ADE23EF956118}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTra.emat"
+    }
+    MaterialAssignClass "{8190C33EB2099BC5}" {
+     SourceMaterial "SO_Miljo_TorgJarnKant_B1C01F2286F8143C"
+     AssignedMaterial "{B1C01F2286F8143C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant.emat"
+    }
+    MaterialAssignClass "{545A30D4F372E81A}" {
+     SourceMaterial "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+     AssignedMaterial "{FFF13E26C54038E4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Parksoffa {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Parksoffa {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Parksoffa_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

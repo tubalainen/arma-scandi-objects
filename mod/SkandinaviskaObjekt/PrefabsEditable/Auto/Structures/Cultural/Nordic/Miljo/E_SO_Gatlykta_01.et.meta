@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{19AC5B9D26C4D0DB}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Gatlykta_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

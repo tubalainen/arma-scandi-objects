@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AABF3BC925EF5B41}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

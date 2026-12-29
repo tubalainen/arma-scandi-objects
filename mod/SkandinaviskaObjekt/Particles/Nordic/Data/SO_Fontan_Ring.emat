@@ -1,0 +1,14 @@
+Particle {
+ AlbedoMap "{4CD7FB0321642A32}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontRing_BCR.edds"
+ NormalMap "{5A67EEB7E9758F16}Particles/_Textures/1x1_blank_N.edds"
+ ReceiveShadow 1
+ ReceiveProbesLighting 1
+ ReceiveLights 1
+ Diffuse 0.3 0.33 0.34 1
+ AlphaMul 0.5
+ BlendMode Additive_AlphaModulate
+ Softness 0.05
+ SphereSizeMultiplier 0
+ OverdrawWater 1
+ NormalMapPower 0
+}

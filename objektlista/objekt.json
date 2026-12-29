@@ -1,6 +1,6 @@
 {
  "format": 1,
- "genererad": "2026-12-28",
+ "genererad": "2026-12-29",
  "addon": {
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
@@ -3548,6 +3548,1640 @@
    "saknas": []
   },
   {
+   "namn": "SO_Fontan_02",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02.et",
+   "guid": "3CBDDEB2B849458E",
+   "resurs": "{3CBDDEB2B849458E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Granit.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.474,
+    -1.05,
+    -1.463
+   ],
+   "maxs": [
+    1.46,
+    0.557,
+    1.472
+   ],
+   "bredd_x": 2.9,
+   "djup_z": 2.9,
+   "hojd": 0.6,
+   "grund_m": 1.05,
+   "centrum_xz": [
+    -0.01,
+    0.0
+   ],
+   "yta_m2": 9,
+   "svenskt_namn": "Fontän, granit",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fountain (liten)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fontan_02_Torr",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et",
+   "guid": "85A30DF73C4F2A24",
+   "resurs": "{85A30DF73C4F2A24}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Granit.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.474,
+    -1.05,
+    -1.463
+   ],
+   "maxs": [
+    1.46,
+    0.557,
+    1.472
+   ],
+   "bredd_x": 2.9,
+   "djup_z": 2.9,
+   "hojd": 0.6,
+   "grund_m": 1.05,
+   "centrum_xz": [
+    -0.01,
+    0.0
+   ],
+   "yta_m2": 9,
+   "svenskt_namn": "Fontän, granit, avstängd",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=fountain (liten, höst och vinter)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gatlykta_01",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.et",
+   "guid": "B90438E829F174B0",
+   "resurs": "{B90438E829F174B0}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.212,
+    -0.95,
+    -0.208
+   ],
+   "maxs": [
+    0.212,
+    3.6,
+    0.772
+   ],
+   "bredd_x": 0.4,
+   "djup_z": 1.0,
+   "hojd": 3.6,
+   "grund_m": 0.95,
+   "centrum_xz": [
+    0.0,
+    0.28
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Gatlykta i gjutjärn, en arm",
+   "kategori": "objekt",
+   "osm": [
+    "highway=street_lamp (torg, park och gammal stadskärna)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Tänds själv när det blir mörkt. Står alltid lodrätt. Armen pekar åt framsidan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gatlykta_02",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.et",
+   "guid": "6C686FA563619B5F",
+   "resurs": "{6C686FA563619B5F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.772,
+    -0.95,
+    -0.212
+   ],
+   "maxs": [
+    0.772,
+    3.6,
+    0.212
+   ],
+   "bredd_x": 1.5,
+   "djup_z": 0.4,
+   "hojd": 3.6,
+   "grund_m": 0.95,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Gatlykta i gjutjärn, två armar",
+   "kategori": "objekt",
+   "osm": [
+    "highway=street_lamp (mitt på torg)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Tänds själv när det blir mörkt. Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Parksoffa_01",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01.et",
+   "guid": "687810CE20773F8E",
+   "resurs": "{687810CE20773F8E}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.9,
+    -0.16,
+    -0.376
+   ],
+   "maxs": [
+    0.9,
+    0.885,
+    0.326
+   ],
+   "bredd_x": 1.8,
+   "djup_z": 0.7,
+   "hojd": 0.9,
+   "grund_m": 0.16,
+   "centrum_xz": [
+    0.0,
+    -0.02
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Parksoffa",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=bench"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Framsidan är där man sitter.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Parksoffa_01_Sliten",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01_Sliten.et",
+   "guid": "C6CFEC70547568CE",
+   "resurs": "{C6CFEC70547568CE}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01_Sliten.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.9,
+    -0.16,
+    -0.376
+   ],
+   "maxs": [
+    0.9,
+    0.885,
+    0.326
+   ],
+   "bredd_x": 1.8,
+   "djup_z": 0.7,
+   "hojd": 0.9,
+   "grund_m": 0.16,
+   "centrum_xz": [
+    0.0,
+    -0.02
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Parksoffa, lite sliten",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=bench"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Framsidan är där man sitter.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Blomurna_Pense",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.et",
+   "guid": "60A86D4A81DD3042",
+   "resurs": "{60A86D4A81DD3042}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.36,
+    -0.4,
+    -0.357
+   ],
+   "maxs": [
+    0.36,
+    0.828,
+    0.357
+   ],
+   "bredd_x": 0.7,
+   "djup_z": 0.7,
+   "hojd": 0.8,
+   "grund_m": 0.4,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Blomurna, penséer",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=planter",
+    "vår"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Blomurna_Pelargon",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.et",
+   "guid": "96D3FD2E84869C83",
+   "resurs": "{96D3FD2E84869C83}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.36,
+    -0.4,
+    -0.357
+   ],
+   "maxs": [
+    0.36,
+    0.828,
+    0.357
+   ],
+   "bredd_x": 0.7,
+   "djup_z": 0.7,
+   "hojd": 0.8,
+   "grund_m": 0.4,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Blomurna, pelargoner",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=planter",
+    "sommar"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Blomurna_Ljung",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Ljung.et",
+   "guid": "7D4DAB3A2BC9A27A",
+   "resurs": "{7D4DAB3A2BC9A27A}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Ljung.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.36,
+    -0.4,
+    -0.357
+   ],
+   "maxs": [
+    0.36,
+    0.828,
+    0.357
+   ],
+   "bredd_x": 0.7,
+   "djup_z": 0.7,
+   "hojd": 0.8,
+   "grund_m": 0.4,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Blomurna, ljung",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=planter",
+    "höst"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Pollare_01",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Pollare_01.et",
+   "guid": "25CD8A022AD36E15",
+   "resurs": "{25CD8A022AD36E15}Prefabs/Props/Nordic/Miljo/SO_Pollare_01.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Pollare.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.12,
+    -0.45,
+    -0.12
+   ],
+   "maxs": [
+    0.12,
+    0.902,
+    0.12
+   ],
+   "bredd_x": 0.2,
+   "djup_z": 0.2,
+   "hojd": 0.9,
+   "grund_m": 0.45,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Pollare",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=bollard"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Pollare_01_Kedja",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Pollare_01_Kedja.et",
+   "guid": "A962450E6AF4B4D1",
+   "resurs": "{A962450E6AF4B4D1}Prefabs/Props/Nordic/Miljo/SO_Pollare_01_Kedja.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Pollare_Kedja.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.12,
+    -0.45,
+    -0.12
+   ],
+   "maxs": [
+    1.904,
+    0.902,
+    0.12
+   ],
+   "bredd_x": 2.0,
+   "djup_z": 0.2,
+   "hojd": 0.9,
+   "grund_m": 0.45,
+   "centrum_xz": [
+    0.89,
+    0.0
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Pollare med kedja, 2 m",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=chain"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "En stolpe och 2 m kedja längs x. Ställ dem 2 m isär och avsluta med SO_Pollare_01.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Alg_Brons",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.et",
+   "guid": "27885ABD373262EA",
+   "resurs": "{27885ABD373262EA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.867,
+    -1.013,
+    -1.101
+   ],
+   "maxs": [
+    1.593,
+    2.828,
+    1.125
+   ],
+   "bredd_x": 3.5,
+   "djup_z": 2.2,
+   "hojd": 2.8,
+   "grund_m": 1.01,
+   "centrum_xz": [
+    -0.14,
+    0.01
+   ],
+   "yta_m2": 8,
+   "svenskt_namn": "Älg i brons, staty",
+   "kategori": "objekt",
+   "osm": [
+    "tourism=artwork + artwork_type=statue"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Dalahast",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Dalahast.et",
+   "guid": "4BA65A560D6E0960",
+   "resurs": "{4BA65A560D6E0960}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Dalahast.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Dalahast.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.525,
+    -1.0,
+    -0.719
+   ],
+   "maxs": [
+    1.518,
+    3.125,
+    0.719
+   ],
+   "bredd_x": 3.0,
+   "djup_z": 1.4,
+   "hojd": 3.1,
+   "grund_m": 1.0,
+   "centrum_xz": [
+    -0.0,
+    0.0
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Dalahäst, 3 m",
+   "kategori": "objekt",
+   "osm": [
+    "tourism=artwork + artwork_type=statue"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt. Sällan: högst en per karta.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Runsten_01",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.et",
+   "guid": "3022D3345EA9135E",
+   "resurs": "{3022D3345EA9135E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.604,
+    -1.02,
+    -0.217
+   ],
+   "maxs": [
+    0.578,
+    2.057,
+    0.181
+   ],
+   "bredd_x": 1.2,
+   "djup_z": 0.4,
+   "hojd": 2.1,
+   "grund_m": 1.02,
+   "centrum_xz": [
+    -0.01,
+    -0.02
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Runsten, Ulvs sten",
+   "kategori": "objekt",
+   "osm": [
+    "historic=runestone"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Runsten_02",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.et",
+   "guid": "CB2CF937484CDE58",
+   "resurs": "{CB2CF937484CDE58}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.638,
+    -1.037,
+    -0.265
+   ],
+   "maxs": [
+    0.67,
+    1.66,
+    0.183
+   ],
+   "bredd_x": 1.3,
+   "djup_z": 0.4,
+   "hojd": 1.7,
+   "grund_m": 1.04,
+   "centrum_xz": [
+    0.02,
+    -0.04
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Runsten, Gunnhilds sten",
+   "kategori": "objekt",
+   "osm": [
+    "historic=runestone"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Runsten_03",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_03.et",
+   "guid": "445E57396919A6B5",
+   "resurs": "{445E57396919A6B5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_03.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Runsten_03.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.532,
+    -1.037,
+    -0.184
+   ],
+   "maxs": [
+    0.529,
+    1.843,
+    0.174
+   ],
+   "bredd_x": 1.1,
+   "djup_z": 0.4,
+   "hojd": 1.8,
+   "grund_m": 1.04,
+   "centrum_xz": [
+    -0.0,
+    -0.01
+   ],
+   "yta_m2": 0,
+   "svenskt_namn": "Runsten, Håkans sten",
+   "kategori": "objekt",
+   "osm": [
+    "historic=runestone"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Midsommarstang",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.et",
+   "guid": "554A49A65914E838",
+   "resurs": "{554A49A65914E838}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -2.135,
+    -1.25,
+    -0.523
+   ],
+   "maxs": [
+    2.145,
+    9.322,
+    0.442
+   ],
+   "bredd_x": 4.3,
+   "djup_z": 1.0,
+   "hojd": 9.3,
+   "grund_m": 1.25,
+   "centrum_xz": [
+    0.01,
+    -0.04
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Midsommarstång",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=maypole (sommar)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt. 9 m hög.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Midsommarstang_Kal",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.et",
+   "guid": "91109EA06F77D961",
+   "resurs": "{91109EA06F77D961}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.98,
+    -1.25,
+    -0.409
+   ],
+   "maxs": [
+    1.965,
+    9.001,
+    0.442
+   ],
+   "bredd_x": 3.9,
+   "djup_z": 0.9,
+   "hojd": 9.0,
+   "grund_m": 1.25,
+   "centrum_xz": [
+    -0.01,
+    0.02
+   ],
+   "yta_m2": 3,
+   "svenskt_namn": "Midsommarstång utan löv",
+   "kategori": "objekt",
+   "osm": [
+    "man_made=maypole (övriga året)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "krav": "Högst 15 graders lutning.",
+   "anm": "Står alltid lodrätt. 9 m hög.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gardesgard_Rak",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Rak.et",
+   "guid": "2746568C8B71410F",
+   "resurs": "{2746568C8B71410F}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Rak.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Rak.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.668,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.707,
+    1.438,
+    0.147
+   ],
+   "bredd_x": 3.4,
+   "djup_z": 0.3,
+   "hojd": 1.4,
+   "grund_m": 0.55,
+   "centrum_xz": [
+    0.02,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Gärdesgård, mittdel 2 m",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=fence + fence_type=roundpole"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Ligger längs x. Ställ delarna 2 m isär. Börja och sluta med SO_Gardesgard_Ande_V och _Ande_H.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gardesgard_Ande_V",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_V.et",
+   "guid": "D267C58F516221C7",
+   "resurs": "{D267C58F516221C7}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_V.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Ande_V.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.557,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.009,
+    1.528,
+    0.147
+   ],
+   "bredd_x": 2.6,
+   "djup_z": 0.3,
+   "hojd": 1.5,
+   "grund_m": 0.55,
+   "centrum_xz": [
+    -0.27,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Gärdesgård, vänster ände 2 m",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=fence + fence_type=roundpole"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Ligger längs x. Sågad ände i +x, till vänster framifrån.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gardesgard_Ande_H",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_H.et",
+   "guid": "3053BD865CEBA7A5",
+   "resurs": "{3053BD865CEBA7A5}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_H.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Ande_H.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.009,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.6,
+    1.602,
+    0.147
+   ],
+   "bredd_x": 2.6,
+   "djup_z": 0.3,
+   "hojd": 1.6,
+   "grund_m": 0.55,
+   "centrum_xz": [
+    0.3,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Gärdesgård, höger ände 2 m",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=fence + fence_type=roundpole"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Ligger längs x. Sågad ände i -x, till höger framifrån.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gardesgard_Kort",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Kort.et",
+   "guid": "D69A51A3C31BF191",
+   "resurs": "{D69A51A3C31BF191}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Kort.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Kort.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.009,
+    -0.551,
+    -0.147
+   ],
+   "maxs": [
+    1.009,
+    1.529,
+    0.147
+   ],
+   "bredd_x": 2.0,
+   "djup_z": 0.3,
+   "hojd": 1.5,
+   "grund_m": 0.55,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Gärdesgård, fristående 2 m",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=fence + fence_type=roundpole"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Ligger längs x. Sågad i båda ändarna.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gardesgard_Horn",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Horn.et",
+   "guid": "0A3637CB7B653437",
+   "resurs": "{0A3637CB7B653437}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Horn.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Horn.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.687,
+    -0.6,
+    -0.147
+   ],
+   "maxs": [
+    0.147,
+    1.438,
+    1.796
+   ],
+   "bredd_x": 1.8,
+   "djup_z": 1.9,
+   "hojd": 1.4,
+   "grund_m": 0.6,
+   "centrum_xz": [
+    -0.77,
+    0.82
+   ],
+   "yta_m2": 4,
+   "svenskt_namn": "Gärdesgård, hörn",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=fence + fence_type=roundpole"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Ligger längs x.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Gardesgard_Grind",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grind.et",
+   "guid": "BF5CBD10A745000C",
+   "resurs": "{BF5CBD10A745000C}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grind.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Grind.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.392,
+    -0.75,
+    -0.107
+   ],
+   "maxs": [
+    1.374,
+    1.484,
+    0.107
+   ],
+   "bredd_x": 2.8,
+   "djup_z": 0.2,
+   "hojd": 1.5,
+   "grund_m": 0.75,
+   "centrum_xz": [
+    -0.01,
+    0.0
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Gärdesgård, grind",
+   "kategori": "objekt",
+   "osm": [
+    "barrier=gate (i gärdesgård)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Ligger längs x. Grinden går att öppna.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Rund_Var",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Var.et",
+   "guid": "60173166B8C6FF6D",
+   "resurs": "{60173166B8C6FF6D}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Var.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.217,
+    -0.056,
+    -1.223
+   ],
+   "maxs": [
+    1.225,
+    0.207,
+    1.241
+   ],
+   "bredd_x": 2.4,
+   "djup_z": 2.5,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    0.0,
+    0.01
+   ],
+   "yta_m2": 6,
+   "svenskt_namn": "Rabatt, rund, vår",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_rund",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Rund_Sommar",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Sommar.et",
+   "guid": "D15A8E82AAD87DFC",
+   "resurs": "{D15A8E82AAD87DFC}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Sommar.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.217,
+    -0.056,
+    -1.223
+   ],
+   "maxs": [
+    1.225,
+    0.207,
+    1.241
+   ],
+   "bredd_x": 2.4,
+   "djup_z": 2.5,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    0.0,
+    0.01
+   ],
+   "yta_m2": 6,
+   "svenskt_namn": "Rabatt, rund, sommar",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_rund",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Rund_Host",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Host.et",
+   "guid": "7B60C05D7D43EF90",
+   "resurs": "{7B60C05D7D43EF90}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Host.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rund.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.217,
+    -0.056,
+    -1.223
+   ],
+   "maxs": [
+    1.225,
+    0.207,
+    1.241
+   ],
+   "bredd_x": 2.4,
+   "djup_z": 2.5,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    0.0,
+    0.01
+   ],
+   "yta_m2": 6,
+   "svenskt_namn": "Rabatt, rund, höst",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": null,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_rund",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Rak_Var",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Var.et",
+   "guid": "C010EE13AEE2D1F2",
+   "resurs": "{C010EE13AEE2D1F2}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Var.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rak.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.0,
+    -0.053,
+    -0.56
+   ],
+   "maxs": [
+    1.0,
+    0.156,
+    0.561
+   ],
+   "bredd_x": 2.0,
+   "djup_z": 1.1,
+   "hojd": 0.2,
+   "grund_m": 0.05,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Rabatt, rak del, vår",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_rak",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Rak_Sommar",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Sommar.et",
+   "guid": "C6ABA4DFF8747338",
+   "resurs": "{C6ABA4DFF8747338}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Sommar.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rak.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.0,
+    -0.053,
+    -0.56
+   ],
+   "maxs": [
+    1.0,
+    0.156,
+    0.561
+   ],
+   "bredd_x": 2.0,
+   "djup_z": 1.1,
+   "hojd": 0.2,
+   "grund_m": 0.05,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Rabatt, rak del, sommar",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_rak",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Rak_Host",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Host.et",
+   "guid": "C8B89A61F071A79C",
+   "resurs": "{C8B89A61F071A79C}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Host.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rak.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -1.0,
+    -0.053,
+    -0.56
+   ],
+   "maxs": [
+    1.0,
+    0.156,
+    0.561
+   ],
+   "bredd_x": 2.0,
+   "djup_z": 1.1,
+   "hojd": 0.2,
+   "grund_m": 0.05,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Rabatt, rak del, höst",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_rak",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Horn_Var",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Var.et",
+   "guid": "CFC59FF50A7DCD9B",
+   "resurs": "{CFC59FF50A7DCD9B}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Var.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.9,
+    -0.061,
+    -0.527
+   ],
+   "maxs": [
+    0.538,
+    0.163,
+    0.9
+   ],
+   "bredd_x": 1.4,
+   "djup_z": 1.4,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    -0.18,
+    0.19
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Rabatt, hörn, vår",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_horn",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Horn_Sommar",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Sommar.et",
+   "guid": "51CE6EBBF129818F",
+   "resurs": "{51CE6EBBF129818F}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Sommar.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.9,
+    -0.061,
+    -0.527
+   ],
+   "maxs": [
+    0.538,
+    0.163,
+    0.9
+   ],
+   "bredd_x": 1.4,
+   "djup_z": 1.4,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    -0.18,
+    0.19
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Rabatt, hörn, sommar",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_horn",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Horn_Host",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Host.et",
+   "guid": "2EB780ADFD3146D7",
+   "resurs": "{2EB780ADFD3146D7}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Host.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Horn.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.9,
+    -0.061,
+    -0.527
+   ],
+   "maxs": [
+    0.538,
+    0.163,
+    0.9
+   ],
+   "bredd_x": 1.4,
+   "djup_z": 1.4,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    -0.18,
+    0.19
+   ],
+   "yta_m2": 2,
+   "svenskt_namn": "Rabatt, hörn, höst",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_horn",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Ande_Var",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Var.et",
+   "guid": "CE104EF30B813214",
+   "resurs": "{CE104EF30B813214}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Var.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.001,
+    -0.061,
+    -0.551
+   ],
+   "maxs": [
+    0.557,
+    0.154,
+    0.524
+   ],
+   "bredd_x": 0.6,
+   "djup_z": 1.1,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    0.28,
+    -0.01
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Rabatt, ände, vår",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_ande",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Ande_Sommar",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et",
+   "guid": "AABF3BC925EF5B41",
+   "resurs": "{AABF3BC925EF5B41}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.001,
+    -0.061,
+    -0.551
+   ],
+   "maxs": [
+    0.557,
+    0.154,
+    0.524
+   ],
+   "bredd_x": 0.6,
+   "djup_z": 1.1,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    0.28,
+    -0.01
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Rabatt, ände, sommar",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_ande",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Rabatt_Ande_Host",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et",
+   "guid": "CDFC1DF62C0AE630",
+   "resurs": "{CDFC1DF62C0AE630}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et",
+   "publik": true,
+   "klass": "StaticModelEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -0.001,
+    -0.061,
+    -0.551
+   ],
+   "maxs": [
+    0.557,
+    0.154,
+    0.524
+   ],
+   "bredd_x": 0.6,
+   "djup_z": 1.1,
+   "hojd": 0.2,
+   "grund_m": 0.06,
+   "centrum_xz": [
+    0.28,
+    -0.01
+   ],
+   "yta_m2": 1,
+   "svenskt_namn": "Rabatt, ände, höst",
+   "kategori": "objekt",
+   "osm": [
+    "landuse=flowerbed"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "byggskriptet",
+   "trappa_ute": false,
+   "variantgrupp": "rabatt_ande",
+   "status": "speltestad",
+   "bevis": "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29.",
+   "anm": "Följer markens lutning. Välj årstid efter kartan.",
+   "saknas": []
+  },
+  {
    "namn": "SO_Dass_01",
    "prefab": "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et",
    "guid": "A24C427DE1FF027F",
@@ -4903,6 +6537,46 @@
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
   {
+   "namn": "SO_Gardesgard_Grindblad",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grindblad.et",
+   "guid": "C98FF997BF7307A1",
+   "resurs": "{C98FF997BF7307A1}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grindblad.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
+  },
+  {
+   "namn": "SO_Rabatt_Ande_Tom",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Tom.et",
+   "guid": "1726F2479FADA567",
+   "resurs": "{1726F2479FADA567}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Tom.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
+  },
+  {
+   "namn": "SO_Rabatt_Horn_Tom",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Tom.et",
+   "guid": "C40C42DDDBEC5EB4",
+   "resurs": "{C40C42DDDBEC5EB4}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Tom.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
+  },
+  {
+   "namn": "SO_Rabatt_Rak_Tom",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Tom.et",
+   "guid": "6CA3FBA37DA29CFB",
+   "resurs": "{6CA3FBA37DA29CFB}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Tom.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
+  },
+  {
+   "namn": "SO_Rabatt_Rund_Tom",
+   "prefab": "Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Tom.et",
+   "guid": "4EDF58623FA538A8",
+   "resurs": "{4EDF58623FA538A8}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Tom.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
+  },
+  {
    "namn": "SO_Moraklocka_Bla",
    "prefab": "Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Bla.et",
    "guid": "D70A13BA282645E5",
@@ -6159,12 +7833,28 @@
    "typ": "möblering, ingår i huset"
   },
   {
+   "namn": "SO_Blomurna_Tom",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Tom.et",
+   "guid": "FB834F6FF7FB0C06",
+   "resurs": "{FB834F6FF7FB0C06}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Tom.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
+  },
+  {
    "namn": "SO_Fontan_01_Torr",
    "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Torr.et",
    "guid": "C4B286D57B025E8F",
    "resurs": "{C4B286D57B025E8F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Torr.et",
    "publik": true,
    "typ": "fontänens bas utan vatten, de andra fontänerna ärver den"
+  },
+  {
+   "namn": "SO_Gatlykta_Glas",
+   "prefab": "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.et",
+   "guid": "666F7134642C331A",
+   "resurs": "{666F7134642C331A}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.et",
+   "publik": true,
+   "typ": "del som andra objekt bär med sig eller ärver"
   },
   {
    "namn": "SO_House_Wooden_E_1I01_Sv",
@@ -6335,46 +8025,6 @@
    "typ": "byggdel, ingår i huset"
   },
   {
-   "namn": "SO_Forrad_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Debug.et",
-   "guid": "511B1374412576F9",
-   "resurs": "{511B1374412576F9}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
-  },
-  {
-   "namn": "SO_Forrad_Liten_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Liten_Debug.et",
-   "guid": "F6EEB9378DB46BB7",
-   "resurs": "{F6EEB9378DB46BB7}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Forrad_Liten_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
-  },
-  {
-   "namn": "SO_Friggebod_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Friggebod_Debug.et",
-   "guid": "0D2402CF017BB18C",
-   "resurs": "{0D2402CF017BB18C}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Friggebod_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
-  },
-  {
-   "namn": "SO_Garage_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Garage_Debug.et",
-   "guid": "AB0D83EF34D92F2A",
-   "resurs": "{AB0D83EF34D92F2A}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Garage_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
-  },
-  {
-   "namn": "SO_Vedbod_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Vedbod_Debug.et",
-   "guid": "41FFC5E8D338263D",
-   "resurs": "{41FFC5E8D338263D}Prefabs/Structures/Houses/Nordic/Smahus/Debug/SO_Vedbod_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
-  },
-  {
    "namn": "SO_Forrad_Liten_Falu_Ruin",
    "prefab": "Prefabs/Structures/Houses/Nordic/Smahus/Dst/SO_Forrad_Liten_Falu_Ruin.et",
    "guid": "BDC3FE5D44794216",
@@ -6445,22 +8095,6 @@
    "resurs": "{52B67C12077B3907}Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Vedbod_Falu_furniture.et",
    "publik": true,
    "typ": "möblering, ingår i huset"
-  },
-  {
-   "namn": "SO_FarmHouse_E_1L01_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Debug.et",
-   "guid": "6643AB6AF87BB869",
-   "resurs": "{6643AB6AF87BB869}Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
-  },
-  {
-   "namn": "SO_House_Wooden_E_1I01_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Debug.et",
-   "guid": "5C556A42701BAB27",
-   "resurs": "{5C556A42701BAB27}Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
   },
   {
    "namn": "SO_Villa60_sf_Sv",
@@ -6541,14 +8175,6 @@
    "resurs": "{86B04E6C4120A8F9}Prefabs/Structures/Houses/Nordic/Villa60/Furniture/SO_Villa60_furniture_sv.et",
    "publik": true,
    "typ": "möblering, ingår i huset"
-  },
-  {
-   "namn": "SO_Villa60_Debug",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_Debug.et",
-   "guid": "C4AA1E084679C38B",
-   "resurs": "{C4AA1E084679C38B}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_Debug.et",
-   "publik": false,
-   "typ": "färgdebug, inte för spel"
   },
   {
    "namn": "SO_Fabrik_Ruin",

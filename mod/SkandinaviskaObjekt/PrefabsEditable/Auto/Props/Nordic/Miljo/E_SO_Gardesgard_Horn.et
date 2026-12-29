@@ -1,0 +1,33 @@
+StaticModelEntity : "{0A3637CB7B653437}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Horn.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{76FF0BCAC63BE7AB}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gärdesgård, hörn (wooden fence, corner)"
+    m_Image "{4FF2FCF922E1A54A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gardesgard_Horn.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A429B640784D2FA0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{BF374C302D3F5640}" {
+     m_iParentID -1
+     m_Mesh "{92320381686560F7}Assets/Structures/Cultural/Nordic/Miljo/SO_Gardesgard_Horn.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

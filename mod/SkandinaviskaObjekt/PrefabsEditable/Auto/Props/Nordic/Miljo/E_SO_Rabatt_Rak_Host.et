@@ -1,0 +1,43 @@
+StaticModelEntity : "{C8B89A61F071A79C}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Host.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{69E3CCB6913D6E24}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, rak del, höst (flower bed, straight, autumn)"
+    m_Image "{E07F4E8796159FE7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Rak_Host.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{39B560EC24004F92}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1BA248D5E76E6820}" {
+     m_iParentID -1
+     m_Mesh "{C9B30696677E4768}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rak.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{910B53D93F5A4ADF}" {
+     m_iParentID 0
+     m_Mesh "{6F58D9E3C7FEAF93}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Rak_Host.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

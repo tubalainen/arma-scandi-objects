@@ -1,0 +1,43 @@
+StaticModelEntity : "{CE104EF30B813214}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Var.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{00E7066C5A83EF86}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Rabatt, ände, vår (flower bed, end, spring)"
+    m_Image "{893DA6D18D59ACEB}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Rabatt_Ande_Var.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{44DF773F12AF2998}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{42EA76CFDCA1CB18}" {
+     m_iParentID -1
+     m_Mesh "{87E69ED1CAC0354B}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A080EDF3EA92FFF9}" {
+     m_iParentID 0
+     m_Mesh "{698F012B0E9B78C1}Assets/Structures/Cultural/Nordic/Miljo/SO_Rabatt_Ande_Var.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}
