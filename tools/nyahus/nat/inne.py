@@ -283,8 +283,8 @@ def skyltar(k):
         with v(5.2, -.87, 180): blad("p_jour", -.62, 1.62, .22); blad("p_koppling", -.90, 1.58, .20)
         with v(4.335, .7, 270): skylt("s_fara", .0, 2.35, .45)
         with v(4.565, .95, 90): ram("p_elolycka", -.1, 2.55, .34)
-        with v(6.12, -.635, 0): skylt("t2", 0, 3.45, .26)
-        with v(9.22, -.635, 0): skylt("t1", 0, 3.45, .26)
+        with v(6.12, -.635, 0): skylt("t2", 0, 3.50, .26)
+        with v(9.22, -.635, 0): skylt("t1", 0, 3.50, .26)
         with v(-7.165, -1.6, 270): skylt("s_obehorig", 0, 1.8, .42)
     if k == "N":
         for y in (0, 5.2):
