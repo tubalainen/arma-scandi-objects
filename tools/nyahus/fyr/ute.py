@@ -61,11 +61,9 @@ rM = lambda z: float(np.interp(z, (.5, 2.2, 4.2, 6.2, 8.2, 10.2, 12.2, 22.2), (4
 def ute_m():
     n = "LighthouseMedium_01"; s = (n + "_mat0",)
     p.malat(n, s, "fsvart", 10.4, 15.0, .014); p.malat(n, s, "fsten", -4.0, .47, .010); p.malat(n, s, "fsvart", 24.0, 24.42, .010)
-    with at(0, 4.40, 0):
-        pass
-    with g(24): skylt("s_tarn", 0, 2.35, 1.18, .40, rM(2.55) - .03)
+    with g(24): skylt("s_tarn", 0, 2.35, 1.18, .40, rM(2.55) + .010)
     with g(-19): lampa(0, rM(2.9) + .02, 2.9)
-    with g(-30): livboj(0, rM(1.2) - .02, 1.55)
+    with g(-30): livboj(0, rM(1.2) + .005, 1.55)
     aska(rM, .3, 23.1, 141); aska(rM, .3, 23.1, 318)
     for v in (8, -8):                                                                 # ledstänger vid trappan
         s_ = 1 if v > 0 else -1; ror([(s_ * .80, 4.72, .05), (s_ * .80, 4.72, .98), (s_ * .80, 4.02 + .35, 1.42), (s_ * .80, 4.02 + .35, .5)], .021, SV, 12, .07)
@@ -110,7 +108,7 @@ def ute_b():
     p.malat(n, ("lightbeacon_01",), "frod", 4.2, 6.4, .012, lambda c, m: math.hypot(c[0], c[2] + .62) < 1.45)
     p.MITT[:] = [0., 0.]
     with at(0, -.62, 0):
-        with g(33): skylt("s_lill", 0, 2.35, .60, .14, 1.225)
+        with g(56): skylt("s_lill", 0, 2.35, .60, .14, 1.225)
         with g(-90): skylt("s_obeh", 0, 1.9, .40, .252, 1.235)
 
 

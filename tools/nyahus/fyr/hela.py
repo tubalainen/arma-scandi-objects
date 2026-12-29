@@ -39,7 +39,8 @@ def hus(k, inne=False):
         b = {}
         for m in json.loads(str(np.load(o["npz"])["mats"])):
             if n.startswith(("Door", "Hatch")) and "ecal" not in m[1]: b[m[0]] = fy(DORR[k])
-        stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"])
+        stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"]); f = FBX / f"SO_Fyr_Slit_{n}.blend"
+        if f.exists(): stall(modell(f), *o["p"], R=o["R"])
     for n in ("Fasad_", "Slit_"): stall(modell(FBX / f"SO_Fyr_{n}{B}.blend"), 0, 0, 0)
     if plan:
         for n, x, y, z, yaw in (*plan.INNE[k], *(() if inne else plan.UTE[k])):
@@ -64,4 +65,5 @@ for v in VY:
             if o.type in ("MESH", "LIGHT") and o.get("nat"): bpy.data.objects.remove(o)
         fore = set(bpy.context.scene.objects); hus(k, inne="_i_" in v); sett = k
         for o in set(bpy.context.scene.objects) - fore: o["nat"] = 1
+    if "svav" in arg: svav(k); continue
     a, b, l, sol, e = KAM[v]; s.view_settings.exposure = e; ta(W / f"h_{v}.png", a, b, l, sol)
