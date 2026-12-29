@@ -241,7 +241,7 @@ def importera():
     print("saknas", saknas, flush=True)
     if ok and not saknas:
         minne.write_text(json.dumps(nu))
-    return not saknas
+    return ok and not saknas                                                       # gamla filer på plats räcker inte
 
 
 def spel(steg):

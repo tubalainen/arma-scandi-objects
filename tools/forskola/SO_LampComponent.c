@@ -57,13 +57,13 @@ class SO_LampComponent : ScriptComponent
 		TimeAndWeatherManagerEntity time = world.GetTimeAndWeatherManager();
 		if (!time)
 			return 0;
-		float rise, set;
-		if (!time.GetSunsetHour(set))		// the sun never sets
+		float sunrise, sunset;
+		if (!time.GetSunsetHour(sunset))		// the sun never sets
 			return 1;
-		if (!time.GetSunriseHour(rise))		// the sun never rises
+		if (!time.GetSunriseHour(sunrise))		// the sun never rises
 			return 0;
 		float now = time.GetTimeOfTheDay();
-		return Math.Clamp(Math.Min(now - rise, set - now) / (2 * TWILIGHT) + 0.5, 0, 1);
+		return Math.Clamp(Math.Min(now - sunrise, sunset - now) / (2 * TWILIGHT) + 0.5, 0, 1);
 	}
 
 	//------------------------------------------------------------------------------------------------
