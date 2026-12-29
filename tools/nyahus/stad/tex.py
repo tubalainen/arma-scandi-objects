@@ -52,10 +52,10 @@ a = vav((198, 190, 170), 512, 512); r = np.hypot((x % 128) - 64, (y % 128) - 64)
 a = vav((214, 208, 192), 256, 512); yy, xx = np.mgrid[0:256, 0:512]; kant = np.minimum(np.minimum(xx, 511 - xx), np.minimum(yy, 255 - yy)); a[(kant < 40) & (((xx // 8 + yy // 8) % 2) == 0)] *= .72; a[(kant > 40) & (kant < 46)] *= .85; B["t_spets"] = Image.fromarray(a.clip(0, 255).astype("uint8"))
 for n in ("t_rutig", "t_ros", "t_overkast"): B[n] = B[n].resize((384, 384), Image.LANCZOS)
 y, x = np.mgrid[0:128, 0:256]                                                                                                              # bröd: ljus undersida, mörkare skorpa, snitt och mjöl
-for n, c0, c1 in (("t_brod", (196, 146, 84), (150, 88, 38)), ("t_rag", (138, 92, 54), (84, 50, 28))):
+for n, c0, c1 in (("t_brod", (196, 146, 84), (150, 88, 38)), ("t_rag", (138, 92, 54), (92, 58, 34)), ("t_fralla", (222, 190, 138), (196, 146, 84))):
     k = np.sin(np.pi * y / 127)[..., None] ** 1.6; a = np.array(c0) * (1 - k) + np.array(c1) * k; br = G(q.normal(size=(128, 256)), 5); a *= (1 + br / br.std() * .06)[..., None]
     for i in range(5): m = np.exp(-(((x - 45 - i * 42 - (y - 64) * .35) / 5.5) ** 2)) * (abs(y - 64) < 34) * .42; a = a * (1 - m[..., None]) + np.array((206, 166, 112)) * m[..., None]
-    mj = np.clip(G(q.normal(size=(128, 256)), 2) * 3 - .3, 0, .22) * k[..., 0]; a = a * (1 - mj[..., None]) + 205 * mj[..., None]; B[n] = Image.fromarray(a.clip(0, 255).astype("uint8"))
+    mj = np.clip(G(q.normal(size=(128, 256)), 2) * 3 - (.0 if n == "t_rag" else .25), 0, .42 if n == "t_rag" else .24) * k[..., 0]; a = a * (1 - mj[..., None]) + 205 * mj[..., None]; B[n] = Image.fromarray(a.clip(0, 255).astype("uint8"))
 y, x = np.mgrid[-1:1:256j, -1:1:256j]; r, v = np.hypot(x, y), np.arctan2(y, x); sp = np.sin(r * 21 - v); a = np.array((178, 116, 58)) * (1 + .20 * sp + .05 * G(q.normal(size=(256, 256)), 4) * 8)[..., None] * (1.10 - .30 * r)[..., None]; a[sp < -.72] *= (.62, .52, .42)
 for i in range(95): cx, cy = q.normal(0, .38, 2); a[((x - cx) ** 2 + (y - cy) ** 2) < q.uniform(.012, .026) ** 2] = (226, 220, 206)                  # pärlsocker
 B["t_bulle"] = Image.fromarray(a.clip(0, 255).astype("uint8"))
@@ -95,5 +95,7 @@ for i in range(4):
     a[i * 128:i * 128 + 2] *= .45; e = (i * 190 + 60) % N; a[s, e:e + 2] *= .5
 platta_("GolvFuru", brusa(a, 45, .03), .46)
 k = ((x // 256 + y // 256) % 2)[..., None]; a = np.array((176, 168, 146.)) * k + np.array((86, 104, 86.)) * (1 - k); g = G(q.normal(size=(N, N)), 1.6, mode="wrap"); a *= (1 + g / g.std() * .045)[..., None]; a[((x % 256) < 2) | ((y % 256) < 2)] *= .7; platta_("GolvSchack", brusa(a, 50, .03), .5)
-p = G(q.normal(size=(S, S)), 24); A *= (.97 + .02 * p / p.std())[..., None]; Image.fromarray(np.dstack([A, np.full((S, S), .62 * 255)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Stad_Grafik_BCR.tif")
+p = G(q.normal(size=(S, S)), 24); A *= (.97 + .02 * p / p.std())[..., None]; gr = np.full((S, S), .62 * 255)
+for n in ("t_brod", "t_rag", "t_fralla", "t_bulle", "t_ros"): gr[slice(*sorted(int(round(v * S)) for v in (1 - R[n][1], 1 - R[n][3]))), int(R[n][0] * S):int(R[n][2] * S)] = .93 * 255      # bröd och tyg är matta
+Image.fromarray(np.dstack([A, gr]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Stad_Grafik_BCR.tif")
 (HERE / "rutor.json").write_text(json.dumps(R, indent=0)); Image.fromarray(A.clip(0, 255).astype("uint8")).resize((1400, 1400)).save(ROOT / ".tmp/nyahus/a_stadgraf.jpg"); print(len(R), "rutor, fyllt till", hh)

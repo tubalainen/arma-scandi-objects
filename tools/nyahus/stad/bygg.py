@@ -7,6 +7,7 @@ import form  # noqa: E402
 form.R.update(json.loads((H / "rutor.json").read_text())); form.R.update(json.loads((H / "rutor_hem.json").read_text()))
 from ute import UTE  # noqa: E402
 A = dict(UTE)
+from slit import SLIT; A.update(SLIT)  # noqa: E402,E702
 try:
     from hem import INNE; A.update(INNE)  # noqa: E702
 except ModuleNotFoundError: pass

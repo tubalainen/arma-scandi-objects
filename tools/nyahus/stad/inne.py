@@ -152,7 +152,8 @@ def mj_kudde(x, y, z, a, b, h, e, lut=0, rz=0):
 
 def golvlampa():
     svarv([(.13, 0), (.135, .008), (.12, .02), (.02, .03)], G_, 24); ror([(0, 0, .02), (0, 0, 1.36)], .010, G_, 10); a, b, c, d = form.R["t_ros"]; n = form.nn(24, 8)
-    A = [[((.20 - .09 * v) * cos(2 * pi * u), (.20 - .09 * v) * sin(2 * pi * u), 1.28 + .26 * v) for v in (0, .5, 1)] for u in (i / n for i in range(n + 1))]; B.remsa(A, "sgraf", lambda u, v: (a + (c - a) * ((u * 2) % 1.0001), b + (d - b) * (.3 + .4 * v))); klump(0, 0, 1.40, .04, .04, .055, "lyse"); kol(-.06, .06, -.06, .06, 0, 1.5, "metal")
+    for h in (0, 1): B.remsa([[((.20 - .09 * v) * cos(pi * (u + h)), (.20 - .09 * v) * sin(pi * (u + h)), 1.28 + .26 * v) for v in (0, .5, 1)] for u in (i / (n // 2) for i in range(n // 2 + 1))], "sgraf", lambda u, v: (a + (c - a) * (.02 + .96 * u), b + (d - b) * (.3 + .4 * v)))
+    klump(0, 0, 1.40, .04, .04, .055, "lyse"); kol(-.06, .06, -.06, .06, 0, 1.5, "metal")
 
 
 RUMDATA = json.loads((H_ / "rum.json").read_text())
@@ -252,10 +253,10 @@ def disk():
 
 def limpa(x, y, z, L=.27, r=.055, rz=0, f="brun"):
     """Limpa: rundade ändar, plan undersida, ojämn skorpa. Undersidan i z."""
-    n, m = form.nn(18, 8), form.nn(16, 7); a, b, c, d = form.R[{"brun": "t_rag"}.get(f, "t_brod")]; fas = rnd() * 9; X = [sin(pi / 2 * sin(pi / 2 * (2 * i / m - 1))) for i in range(m + 1)]
+    n, m = form.nn(28, 8), form.nn(26, 7); a, b, c, d = form.R[{"brun": "t_rag"}.get(f, "t_brod")]; fas = rnd() * 9; X = [sin(pi / 2 * sin(pi / 2 * (2 * i / m - 1))) for i in range(m + 1)]
 
     def P_(u, v):
-        k = max(0, 1 - abs(u) ** 2.7) ** .46; w = 2 * pi * v - pi / 2; j = 1 + .035 * sin(u * 7 + fas + 2 * sin(w)) + .02 * sin(w * 3 + u * 5 + fas); return (L / 2 * u, r * 1.10 * k * j * cos(w), max(0, r * .55 + r * .95 * k * j * sin(w) + .006 * k * max(0, sin(w)) * cos(u * 19 + fas) ** 6))
+        k = max(0, 1 - abs(u) ** 2.3) ** .5; w = 2 * pi * v - pi / 2; j = 1 + .022 * sin(u * 3.4 + fas + sin(w)) + .012 * sin(w * 2 + u * 3 + fas); return (L / 2 * u, r * 1.10 * k * j * cos(w), max(0, r * .55 + r * .95 * k * j * sin(w) + .0035 * k * max(0, sin(w)) * cos(u * 15 + fas) ** 4))
     with at(x, y, z, rz=rz): B.remsa([[P_(u, i / n) for u in X] for i in range(n + 1)], "sgraf", lambda u, v: (a + (c - a) * (.5 + .49 * X[round(v * m)]), b + (d - b) * u))
 
 
@@ -265,13 +266,13 @@ def fralla(x, y, z, rz=0, s=1., tyg="t_brod"): kupol(x, y, z, [(r * s, h * s) fo
 def ostfralla(x, y, z, rz=0):
     """Delad fralla med salladsblad, två ostskivor och gurka."""
     with at(x, y, z, rz=rz):
-        kupol(0, 0, 0, [(.030, 0), (.044, .008), (.046, .018), (0, .0185)], "t_brod", 20, 16, 1.18, .92); a = form.R["farg_gron"]; n = form.nn(26, 9); e = form.R["t_ost"]
-        F_ = lambda u, v: (lambda w, r: (r * 1.18 * cos(w), r * .95 * sin(w), .020 + v * (.004 * sin(w * 7) - .003)))(2 * pi * u, .02 + v * (.036 + .004 * sin(2 * pi * u * 5)))
+        kupol(0, 0, 0, [(.034, 0), (.045, .005), (.047, .011), (0, .0115)], "t_fralla", 20, 16, 1.18, .92); a = form.R["farg_gron"]; n = form.nn(26, 9); e = form.R["t_ost"]
+        F_ = lambda u, v: (lambda w, r: (r * 1.18 * cos(w), r * .95 * sin(w), .0125 + v * (.0025 * sin(w * 7) - .002)))(2 * pi * u, .02 + v * (.026 + .020 * max(0, sin(2 * pi * u * 2 + .6)) ** 3 + .002 * sin(2 * pi * u * 9)))
         for q in (0, 1): B.remsa([[(p[0], p[1], p[2] - .0006 * q) for p in (F_(i / n, j / 2) for j in range(3))] for i in range(n + 1)], K_ + "gron", lambda u, v: (a[0] + (.3 + .4 * u) * (a[2] - a[0]), a[1] + (.3 + .4 * v) * (a[3] - a[1])), bool(q))
         for k, (dx, r) in enumerate(((-.012, 12), (.014, -16))):
-            with at(dx, .002, .0245 + k * .0028, rz=r): [B.remsa([[(sx * .042, sy * .036, -.004 * (abs(sx) == 1 and abs(sy) == 1) - q * .0022) for sy in (-1, 0, 1)] for sx in (-1, 0, 1)], "hgraf", lambda u, v: (e[0] + (e[2] - e[0]) * u, e[1] + (e[3] - e[1]) * v), bool(q)) for q in (0, 1)]
-        [cyl(px, py, .029, .0315, .013, K_ + "gron", 12) for px, py in ((-.028, .026), (.026, .028), (0, .033))]
-        with at(.002, -.004, .0315, rx=5): kupol(0, 0, 0, [(.034, 0), (.045, .003), (.044, .012), (.034, .024), (.016, .030), (0, .031)], "t_brod", 60, 16, 1.18, .92)
+            with at(dx, .002, .0165 + k * .0024, rz=r): [B.remsa([[(sx * .042, sy * .036, -.004 * (abs(sx) == 1 and abs(sy) == 1) - q * .0022) for sy in (-1, 0, 1)] for sx in (-1, 0, 1)], "hgraf", lambda u, v: (e[0] + (e[2] - e[0]) * u, e[1] + (e[3] - e[1]) * v), bool(q)) for q in (0, 1)]
+        [cyl(px, py, .0195, .0215, .012, K_ + "gron", 12) for px, py in ((-.024, .030), (.020, .032))]
+        with at(.002, -.003, .0215, rx=4): kupol(0, 0, 0, [(.040, 0), (.047, .003), (.045, .009), (.036, .0155), (.018, .0195), (0, .020)], "t_fralla", 60, 16, 1.18, .92)
 
 
 def budapest(x, y, z, rz=0):
@@ -319,6 +320,10 @@ def brodhylla():
     for kx in (-.72, -.27):
         svarv([(.146, 0), (.190, .10), (.185, .10), (.14, .006), (0, .006)], "bjork", 18, 50, x=kx, y=.19, z=1.458, tat=False); [fralla(kx + R_k * cos(k * 1.05 + o), .19 + R_k * sin(k * 1.05 + o), zz, k * 50) for R_k, zz, o, N_ in ((.112, 1.520, 0, 6), (.045, 1.548, .5, 4)) for k in range(N_)]
     for i in range(4): limpa(.20 + i * .19, .19, 1.458, .30, .050, 90 + (rnd() - .5) * 8, "orange" if i % 2 else "brun")
+    # nedersta planet: bakplåt med kanelbullar, brödpåsar och skärbräda med uppskuren limpa
+    with at(-.70, .19, .852): lada(-.19, .19, -.15, .15, 0, .010, RF, .003); [bulle(-.125 + (i % 4) * .083, -.085 + i // 4 * .085, .011, .040) for i in range(11)]
+    with at(-.24, .19, .851, rz=4): lada(-.17, .17, -.11, .11, 0, .020, BJ, .006, adr=0); limpa(-.03, 0, .021, .22, .055, 3, "brun"); [(cyl(.105 + i * .022, -.045 + i * .05, .021 + i * .004, .030 + i * .004, .042, K_ + "brun", 20, .002), cyl(.105 + i * .022, -.045 + i * .05, .0302 + i * .004, .0306 + i * .004, .038, K_ + "creme", 20)) for i in range(2)]
+    for i in range(4): x = .16 + i * .20; platta([(x - .065, .12), (x + .065, .12), (x + .065, .24), (x - .065, .24)], .851, 1.02 + .012 * (i % 2), K_ + ("creme", "brun")[i % 2], .010); lada(x - .067, x + .067, .150, .243, 1.018 + .012 * (i % 2), 1.034 + .012 * (i % 2), K_ + ("brun", "creme")[i % 2], .003)
     for i in range(6): x = -.82 + i * .30; f = ("rod", "creme", "bla", "gron", "creme", "gul")[i]; cyl(x, .18, 1.778, 1.93, .075, K_ + f, 20, .004), cyl(x, .18, 1.93, 1.945, .078, RF, 20)
     [(tavla_s(f"pris{n}", x, .362, z, .085, .048)) for n, x, z in ((8, -.45, 1.128), (8, .48, 1.128), (9, -.50, 1.448), (8, .50, 1.448))]
     kol(-W / 2, W / 2, 0, .38, 0, 2.0, "wood")

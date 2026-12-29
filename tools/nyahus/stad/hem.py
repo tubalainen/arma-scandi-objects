@@ -250,6 +250,16 @@ def bokhylla(sort):
         [papper("p_noter", .60, .12, 1.158 + .0035 + i * .004, .30, .20, 80 + i * 6) for i in range(3)]; svarv([(.03, 0), (.045, .03), (.042, .08), (.018, .13), (.016, .17), (.022, .185), (0, .17)], K_ + "gron", 18, x=.14, y=.12, z=1.538); L_(.18, .12, 1.878), svarv([(.05, 0), (.052, .008), (.012, .02), (.012, .05), (.045, .08), (.05, .14), (.03, .18), (0, .185)], K_ + "creme", 18, x=.45, y=.12, z=1.878); ror([(-.70, .10, 1.438), (-.70, .10, 1.70)], .004, G_, 6), svarv([(.045, 0), (.046, .006), (.01, .010), (0, .010)], G_, 16, x=-.70, y=.10, z=1.438), lada(-.75, -.65, .095, .105, 1.60, 1.72, G_, .003)
 
 
+def skrivbordssaker():
+    """Musiklärarens skrivbord: läslampa, nothäften, pennor i burk, rättade notblad och glasögon. Skivan i z 0."""
+    svarv([(.075, 0), (.078, .012), (.05, .022), (.012, .026)], K_ + "gron", 22, x=-.62, y=.06); ror([(-.62, .06, .02), (-.62, .04, .30), (-.52, .10, .40)], .007, G_, 8, .04)
+    with at(-.50, .115, .40, rx=18, ry=-22): svarv([(.030, .02), (.045, 0), (.085, -.075), (.082, -.075), (.040, -.004)], K_ + "gron", 24, 50, tat=False); klump(0, 0, -.045, .022, .022, .028, "lyse")
+    papper("p_noter", -.05, .10, .002, .42, .283, -5); papper("p_noter", .33, .06, .002, .30, .20, 14); papper("p_noter", .35, .08, .0045, .30, .20, 3); penna(.10, .20, .006, 32, "rod")
+    svarv([(.036, 0), (.038, .004), (.038, .095), (.034, .095), (.034, .006), (0, .006)], K_ + "bla", 18, 50, x=.62, y=-.08, tat=False); [ror([(.62 + dx * .3, -.08 + dy * .3, .012), (.62 + dx, -.08 + dy, .165)], .0036, K_ + f, 6) for dx, dy, f in ((.022, .01, "gul"), (-.018, .02, "rod"), (.004, -.024, "svart"))]
+    inne.bocker(-.36, -.14, -.16, 0, .27, .19); tekopp(.52, .20, 0, "gron")
+
+
+INNE["Skrivbordssaker"] = (skrivbordssaker,)
 INNE.update({"Bst_X": None}); INNE.pop("Bst_X")
 for k_ in "abc":
     INNE.update({f"Kok_{k_.upper()}": (B.kok, {"a": K_ + "creme", "b": "bjork", "c": "port_gron"}[k_], {"a": koks_a, "b": koks_b, "c": koks_c}[k_]), f"Spis_{k_.upper()}": (spis, k_), f"Kylskap_{k_.upper()}": (kylskap, k_), f"Koksbord_{k_.upper()}": (koksbord, k_), f"Hatthylla_{k_.upper()}": (hatthylla, k_), f"Byra_{k_.upper()}": (byra, k_), f"Bokhylla_{k_.upper()}": (bokhylla, k_)})
