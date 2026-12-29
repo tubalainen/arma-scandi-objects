@@ -1,5 +1,5 @@
 r"""blender -b --factory-startup --python tools\nyahus\genom.py -- <hus>   Vilka möbler och prydnader går genom en vägg, ett tak eller ett golv? Linjer genom varje föremåls låda (1,5 cm in) mot husets skal."""
-import json, sys
+import json, math, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; mapp = sys.argv[sys.argv.index("--") + 1]; src = H / mapp / "hela.py"; sys.path[:0] = [str(H), str(H / mapp)]
 PRE = {"stad": "Sta_", "nat": "Nat_", "fyr": "Fyr_", "verkstad": "Verk_", "jakt": "Jakt_"}
@@ -40,5 +40,13 @@ for k in I:
                             if L < 1e-4: continue
                             h = B.ray_cast(p_, (q_ - p_) / L, L)
                             if h[0]: djup = min((h[0] - p_).length, (q_ - h[0]).length); tr[ax] = max(tr.get(ax, (0,))[0], round(djup, 3)), tuple(round(w, 2) for w in h[0])
+            if tr and mapp not in ("stad", "nat"):                                               # lådan träffar: räkna föremålets egna punkter som ligger bakom väggen, sett från rummet framför föremålet
+                a = math.radians(yaw); fr = Vector((math.sin(a), math.cos(a), 0)); bak, varst = 0, (0, None)
+                for o in set(bpy.context.scene.objects) - fore:
+                    if o.type != "MESH": continue
+                    for v in list(o.data.vertices)[::3]:
+                        q = o.matrix_world @ v.co; o_ = q + fr * .45 + Vector((0, 0, .05)); d = q - o_; h = B.ray_cast(o_, d.normalized(), d.length)
+                        if h[0] and d.length - h[3] > .012: bak += 1; varst = max(varst, (round(d.length - h[3], 3), tuple(round(w, 2) for w in q)))
+                print("BAKOM", k, n, bak, varst)
             if tr: print("GENOM", k, n.split("/")[-1], (x, y, z, yaw), {"xzy"[a]: v for a, v in tr.items()})
 print("KLART")

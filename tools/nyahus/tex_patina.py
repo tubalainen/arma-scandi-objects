@@ -105,7 +105,7 @@ def stigar():
     B, h = 2048, 240; m = 8; C, A = np.zeros((1024, B, 3)), np.zeros((1024, B)); Y = np.linspace(-1, 1, h)[:, None]
     for i, n in enumerate(("gang", "dack", "hem", "kant")):
         kant = .30 * (brus(h, B, 26, 60, 4) - .5) + .24 * (brus(1, B, 1, 170, 3) - .5); k = steg(.86 - np.abs(Y) + kant, 0, .62) * steg(1 - np.abs(Y), 0, .16); D = Duk(h, B)
-        if n == "gang": D.tvatt((62, 54, 43), .34 * k * (.62 + .38 * brus(h, B, 9, 26, 4))); D.tvatt((44, 38, 31), .13 * k * steg(brus(h, B, 5, 16, 3), .80, .99)); D.tvatt((160, 150, 130), .10 * k * steg(brus(h, B, 3, 40, 3), .70, .98))
+        if n == "gang": D.tvatt((62, 54, 43), .25 * k * (.80 + .20 * brus(h, B, 9, 40, 4))); D.tvatt((44, 38, 31), .10 * k * steg(brus(h, B, 1.6, 30, 3), .72, .98)); D.tvatt((160, 150, 130), .10 * k * steg(brus(h, B, 3, 40, 3), .70, .98))
         elif n == "dack":
             f = steg(.80 - np.abs(Y), 0, .10); ribb = .55 + .45 * (np.abs(((Y + 1) * 3.5) % 1 - .5) > .14); klack = .8 + .2 * np.sin(np.arange(B)[None] / B * 2 * np.pi * 110 + np.abs(Y) * 5); D.tvatt((58, 52, 44), .26 * k); D.tvatt((34, 31, 28), .52 * f * ribb * klack * (.30 + .70 * steg(brus(h, B, 16, 110, 4), .22, .85)))
         elif n == "hem": D.tvatt((74, 60, 42), .22 * k * (.75 + .25 * brus(h, B, 12, 30, 3))); D.tvatt((186, 168, 134), .10 * steg(.5 - np.abs(Y), 0, .5) * steg(brus(h, B, 2, 34, 3), .60, .96))
