@@ -8,17 +8,17 @@ sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
 import in_i_mod as I  # noqa: E402
 K = I.K
 MODELL = ("Musikpaviljong", "Trabro", "Nacken", "Damm", "Damm_Vatten", "Damm_Vaxter", "Hack_Rak", "Hack_Horn", "Hack_Port", *(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad",
-          "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Midsommarstang", "Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna", *(f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")))
+          "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgklocka_Visare", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt", "Midsommarstang", "Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna", *(f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")))
 ETAPP1 = ("soffa", "poll", "kedja", "lykt1", "lykt2", "urnpense", "gard", "gardv", "gardkort")                 # nya ytor även på dessa
-TEX = tuple(f"{g}_{k}" for g in I.K.slitgrupper for k in ("MCR", "MASK")) + ("Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", "NackBrons_BCR", "NackBrons_NMO", "NackBerg_BCR", "NackBerg_NMO", *(f"{n}{m}_{k}" for n in ("Grund", "Tant") for m in ("Brons", "Berg") for k in ("BCR", "NMO")))
+TEX = ("TorgVara_BCR", "TorgVara_NMO") + tuple(f"{g}_{k}" for g in I.K.slitgrupper for k in ("MCR", "MASK")) + ("Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", "NackBrons_BCR", "NackBrons_NMO", "NackBerg_BCR", "NackBerg_NMO", *(f"{n}{m}_{k}" for n in ("Grund", "Tant") for m in ("Brons", "Berg") for k in ("BCR", "NMO")))
 VY = {"pav": ("4.5 3.2 11.5", "0 2.7 0"), "bro": ("3.6 2.2 5.4", "0 .4 0"), "nack": ("1.3 1.5 3.4", "0 .75 0"), "damm": ("2.6 2.6 5.6", "0 .4 0"), "dammnack": ("1.8 2.0 4.6", "0 .85 0"), "hack": ("1.4 1.8 3.8", "0 .75 0"), "hackhorn": ("2.8 2.2 3.6", "-.2 .7 .2"),
       "hackport": ("1.6 1.8 5.6", "0 1.4 0"), "grav": (".8 1.4 2.5", "0 .5 .2"), "mur": ("1.4 1.8 4.4", "0 .5 0"), "murhorn": ("2.8 2.2 4.4", "-.4 .5 .4"), "kgrind": ("1.4 1.8 5.4", "0 .9 0"), "minne": ("1.7 2.2 4.6", "0 .3 0"),
       "jarn": (".8 1.5 2.9", "0 .8 0"), "gravstak": ("1.8 2.2 3.6", "0 .6 0"), "vpost": ("1.2 1.5 2.7", "0 .55 .2"), "kannor": ("1.0 1.6 3.4", "0 .85 0"),
-      "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0")}
+      "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0"), "stand": ("1.9 1.75 4.6", "0 1.2 0"), "standtom": ("-1.9 1.7 4.6", "0 1.2 0"), "cykel": ("2.0 1.7 3.6", "0 .5 .35"), "cykeltom": ("1.4 1.5 3.2", "0 .2 0")}
 vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav") if o.startswith(k))] if o in K.STAD else I_gm(o)
 I_gm = K.gmvy
 K.gmvy = vy
-LUTA = {"v": "pav", "b": "bro", "w": "dammros", "h": "hack", "g": "grav1", "k": "mur", "i": "kgrind", "t": "gravstak", "n": "minne", "p": "vpost", "r": "grund", "q": "tant", "y": "torgkl"}
+LUTA = {"v": "pav", "b": "bro", "w": "dammros", "h": "hack", "g": "grav1", "k": "mur", "i": "kgrind", "t": "gravstak", "n": "minne", "p": "vpost", "r": "grund", "q": "tant", "y": "torgkl", "z": "stand", "c": "cykel"}
 RADER = {"h": ("hack 2 0 0", "hack -2 0 0"), "k": ("mur 3 0 0", "mur -3 0 0"), "i": ("mur 3.25 0 0", "mur -3.25 0 0")}
 
 
@@ -47,7 +47,7 @@ def plan(P, kort):
                           ("hack_nara", "hack", ".5 1.3 1.5", "0 .8 0"), ("port_ga", "hackport", "0 1.7 3", "0 1.6 -3"), ("grav1_text", "grav1", ".1 1.1 1.3", "0 .8 0"), ("grav2_text", "grav2", ".1 .9 1.3", "0 .5 0"), ("grav3_text", "grav3", ".1 .9 1.3", "0 .45 0"),
                           ("grav4_text", "grav4", ".1 .95 1.2", "0 .7 0"), ("grav5_text", "grav5", ".1 .85 1.3", "0 .45 0"), ("grav6_text", "grav6", ".1 1.0 .9", "0 .1 0"), ("mur_nara", "mur", ".6 1.4 1.7", "0 .7 0"), ("grind_nara", "kgrind", ".5 1.4 2.0", "0 .9 0"),
                           ("grund_nara", "grund", ".7 2.6 2.0", "0 2.6 0"), ("grund_skylt", "grund", ".2 1.0 1.9", "0 .9 .5"), ("grund_bak", "grund", "-1.6 2.4 -3.2", "0 1.9 0"), ("tant_nara", "tant", ".4 1.6 1.4", "0 1.5 0"), ("tant_skylt", "tant", ".1 .8 1.5", "0 .15 .4"), ("tant_kasse", "tant", "1.3 1.1 1.3", ".2 .8 0"),
-                          ("torgkl_nara", "torgkl", ".9 3.0 2.2", "0 3.0 0"), ("torgkl_fot", "torgkl", ".8 .9 1.4", "0 .4 0"), ("minne_nara", "minne", ".5 1.3 2.0", "0 .4 0"), ("staket_nara", "gravstak", ".9 1.3 2.0", "0 .6 0"), ("post_nara", "vpost", ".4 1.3 1.5", "0 .7 .1"), ("kannor_nara", "kannor", ".4 1.3 1.6", "0 .9 0")):
+                          ("torgkl_nara", "torgkl", ".9 3.0 2.2", "0 3.0 0"), ("torgkl_bak", "torgkl", "-.9 3.0 -2.2", "0 3.3 0"), ("stand_nara", "stand", ".5 1.65 2.0", ".1 1.0 0"), ("stand_varor", "stand", "-.5 1.4 1.3", "-.4 .95 .2"), ("stand_bak", "stand", "-1.6 1.7 -2.6", "0 1.0 0"), ("cykel_nara", "cykel", "1.8 1.2 1.6", ".9 .6 .5"), ("cykel_korg", "cykel", ".4 1.3 -1.2", ".9 .9 -.1"), ("torgkl_fot", "torgkl", ".8 .9 1.4", "0 .4 0"), ("minne_nara", "minne", ".5 1.3 2.0", "0 .4 0"), ("staket_nara", "gravstak", ".9 1.3 2.0", "0 .6 0"), ("post_nara", "vpost", ".4 1.3 1.5", "0 .7 .1"), ("kannor_nara", "kannor", ".4 1.3 1.6", "0 .9 0")):
         L += [f"2500 kam {m[o]} {a} {b}", f"600 bild st_{namn}"]
     for n, rad in RADER.items():                                                # delar intill varandra, plant och i slänt
         for g in (0, 8, 15):
@@ -57,10 +57,10 @@ def plan(P, kort):
         L += [f"2800 ned {n}0 9 20 2.2 .6", f"600 bild st_rad_{n}0"]
     L += [f"2500 kam {m['hackhorn']} 5 3 6 -.5 .5 .5", "600 bild st_rad_hackhorn", f"2500 kam {m['murhorn']} 6 3.4 7 -.5 .5 .5", "600 bild st_rad_murhorn"]
     for k, o in LUTA.items():
-        a, h, y = {"v": (12, 2.4, 2.2), "b": (7, 1.6, .4), "w": (7, 1.8, .3), "k": (8, 1.8, .6), "i": (8, 1.8, .8), "h": (7, 1.8, .7), "n": (5.5, 1.7, .4), "r": (6.5, 1.7, 1.6), "q": (4, 1.5, .9), "y": (7, 1.8, 1.9)}.get(k, (3.6, 1.4, .6))
+        a, h, y = {"v": (12, 2.4, 2.2), "b": (7, 1.6, .4), "w": (7, 1.8, .3), "k": (8, 1.8, .6), "i": (8, 1.8, .8), "h": (7, 1.8, .7), "n": (5.5, 1.7, .4), "r": (6.5, 1.7, 1.6), "q": (4, 1.5, .9), "y": (7, 1.8, 1.9), "z": (6, 1.8, 1.1), "c": (5.5, 1.7, .5)}.get(k, (3.6, 1.4, .6))
         for g in (8, 15):
             L += [f"2800 ned {k}{g} {a} 25 {h} {y}", f"600 bild st_lut_{k}{g}", f"1500 ned {k}{g} {a} 115 {h} {y}", f"600 bild st_sida_{k}{g}"]
-    for o, h in (("dammnack", 1.0), ("hack", .8), ("grav1", .7), ("pav", 2.5), ("mur", .6), ("grund", 1.8), ("tant", 1.0), ("torgkl", 2.0)):
+    for o, h in (("dammnack", 1.0), ("hack", .8), ("grav1", .7), ("pav", 2.5), ("mur", .6), ("grund", 1.8), ("tant", 1.0), ("torgkl", 2.0), ("stand", 1.2), ("cykel", .5)):
         L += [x for d in (15, 30, 60) for x in (f"2500 kam {m[o]} {d * .3:g} 1.9 {d * .954:g} 0 {h:g} 0", f"600 bild st_av_{o}_{d}")]
     for d, n in ((15, 3), (30, 5), (60, 9)):                                    # ärende 30: stången från flera håll, på något är sikten fri
         L += [x for i in range(n) for x in (f"2200 kam s0 {d * math.sin(2 * math.pi * i / n + .3):.1f} {2 if d < 40 else 4} {d * math.cos(2 * math.pi * i / n + .3):.1f} 0 4.5 0", f"500 bild st_stang_{d}_{i}")]
@@ -80,7 +80,10 @@ def plan(P, kort):
         L += ["3000 kam %s %s %s" % (f[0], *vy(f[1])), f"600 bild st_fl_{f[1]}_efter", f"2500 mark {f[0]} -9 2.2 1 -6 .1 -3", f"600 bild st_fl_{f[1]}_gamla"]
     L += ["6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild st_ljud_nya", "6000 mark f1 -6 1.3 -3 -9 .3 -5", "300 bild st_ljud_gamla", "200 flytta f1 40 0 0", "8000 mark f1 -40 1.3 0 -43 .3 0", "300 bild st_ljud_langt_gamla", "8000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild st_ljud_langt_nya"]
     L += ["5000 tid 22.5", "3000 kam f2 %s %s" % vy("lykt1"), "700 bild st_fl_lykt1_natt", "1000 tid 14.5"]
-    alla = [m[o] for o in ("pav", "bro", "dammnack", "hack", "grav1", "mur", "kgrind", "gravstak", "minne", "vpost", "grund", "tant", "torgkl")]
+    for h, d in ((10.25, "1015"), (17.75, "1745")):                              # visarna går: samma klocka vid två tider, från båda håll
+        L += [f"3000 tid {h}", f"2500 kam {m['torgkl']} .5 3.3 2.2 0 3.45 0", f"600 bild st_visare_{d}_fram", f"2500 kam {m['torgkl']} -.5 3.3 -2.2 0 3.45 0", f"600 bild st_visare_{d}_bak"]
+    L += ["1000 tid 14.5"]
+    alla = [m[o] for o in ("pav", "bro", "dammnack", "hack", "grav1", "mur", "kgrind", "gravstak", "minne", "vpost", "grund", "tant", "torgkl", "stand", "cykel")]
     L += [f"300 lista {n} ute" for n in alla] + ["300 kollision", f"2500 kam {m['dammnack']} 1.8 2.0 4.6 0 .85 0"] + [f"300 riv {n}" for n in alla] + ["6000 bild st_riven"] + [f"300 kvar {n} rivet" for n in alla]
     return L
 

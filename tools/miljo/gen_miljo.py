@@ -124,7 +124,16 @@ def stad(bas, pr, barn, metall, tra, LATT):
     ut(pr("Kannstall"), bas("Kannstall", 900, stor="MediumDestructible", **TRA), ET)
     for n in ("Grundlaggaren", "Torgtanten"):
         ut(pr(n), bas(n, 6000), ET)
-    ut(pr("Torgklocka"), bas("Torgklocka", 3000, stor="MediumDestructible", **JARN), ET)
+    # visarna: ett par på var tavla, vrids efter spelets tid av samma animation som moraklockans
+    visare = "".join(f'  GenericEntity {{\n   ID "{gid("id:klockvisare" + k)}"\n   components {{\n    SignalsManagerComponent "{{{gid("sm:klockvisare" + k)}}}" {{\n    }}\n    MeshObject "{{{gid("mo:klockvisare" + k)}}}" {{\n     Object "{egen(f"{A}/SO_Torgklocka_Visare.xob")}"\n    }}\n'
+                     f'    Hierarchy "{{{gid("hi:klockvisare" + k)}}}" {{\n    }}\n    ProcAnimComponent "{{{gid("pa:klockvisare" + k)}}}" {{\n     Parameters {{\n      ProcAnimParams "{{{gid("pp:klockvisare" + k)}}}" {{\n       ResourceName "{ref("anims/proc/Clock_hands.pap")}"\n       BoneNames {{\n        "HourHand" "MinuteHand" ""\n       }}\n       SimulateOnDedicatedServer 0\n      }}\n     }}\n    }}\n   }}\n   coords 0 3.47 0\n{v}  }}\n'
+                     for k, v in (("fram", ""), ("bak", "   angles 0 180 0\n")))
+    t = med_barn(bas("Torgklocka", 3000, stor="MediumDestructible", **JARN))
+    ut(pr("Torgklocka"), t.rstrip()[:-1] + f" {{\n{visare} }}\n}}\n", ET)
+    for n in ("Torgstand", "Torgstand_Tomt"):
+        ut(pr(n), bas(n, 1200, stor="MediumDestructible", **TRA), ET)
+    for n in ("Cykelstall", "Cykelstall_Tomt"):
+        ut(pr(n), bas(n, 1500, stor="MediumDestructible", **JARN), ET)
     # grinden: två blad med samma uppbyggnad som dassets dörr, åt var sitt håll så att båda öppnas inåt
     d0 = (MOD / "Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_Dorr.et").read_text(encoding="utf-8-sig").replace("\r", "")
     grind = ref("Sounds/Structures/_ShaderData/Doors/Structures_Gate_Metal_Handle.acp")
@@ -140,22 +149,20 @@ def stad(bas, pr, barn, metall, tra, LATT):
 
 
 STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackros", "Damm"), ("Damm_Nacken", "Damm"), *((f"Hack_{n}",) * 2 for n in ("Rak", "Horn", "Port")), *((f"Gravsten_0{i}",) * 2 for i in range(1, 7)),
-        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka")))
+        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt")))
 
 
 YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
         **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")},
-        "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",),
+        "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",), "Torgklocka": ("metal",), "Cykelstall": ("metal",), "Cykelstall_Tomt": ("metal",), "Torgstand": ("metal", "wood"), "Torgstand_Tomt": ("metal", "wood"),
         **{f"Hack_{n}": ("wood",) for n in ("Rak", "Horn", "Port")}, **{n: ("concrete",) for n in (*(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind")}}
 
 
 def modeller():
-    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json"):
+    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json", "ut_torg2_visare.json", "ut_torg2_stand.json", "ut_torg2_cykel.json"):
         INFO.update(json.loads((F / f).read_text()))
     for g in slitage.GRUPP:
         for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
-            if g == "Torg2" and n not in INFO:                             # ståndet och cykelstället väntar på rättning
-                continue
             INFO[n]["mats"] = [m for m in mm if m in SLOT.values()]
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"
@@ -165,6 +172,8 @@ def modeller():
         ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
         geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n not in ("Gardesgard_Grindblad", "Kyrkogrind_Blad") else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
+        if n == "Torgklocka_Visare":                                             # benen måste med, annars står visarna still
+            t = t.replace("  FBXResourceClass PC {\n", "  FBXResourceClass PC {\n   ExportSkinning 1\n   ExportSceneHierarchy 1\n", 1)
         (IN / (rel + ".meta")).write_text(t, encoding="utf-8", newline="\n")
 
 

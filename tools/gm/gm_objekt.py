@@ -179,6 +179,8 @@ DELAR = {
   "SO_Grundlaggaren": "Grundläggaren, staty på sockel (statue, the town founder)",
   "SO_Torgtanten": "Torgtanten, staty på låg sten (statue, market lady)",
   "SO_Torgklocka": "Torgklocka på stolpe (town clock on post)",
+  "SO_Torgstand": "Torgstånd med frukt och grönt (market stall, fruit and vegetables)", "SO_Torgstand_Tomt": "Torgstånd, tomt (market stall, empty)",
+  "SO_Cykelstall": "Cykelställ med cyklar (bicycle rack with bicycles)", "SO_Cykelstall_Tomt": "Cykelställ, tomt (bicycle rack, empty)",
   }),
  "Props/Nordic/Miljo": (107, "sak", {
   "SO_Parksoffa_01": "Parksoffa (park bench)", "SO_Parksoffa_01_Sliten": "Parksoffa, lite sliten (park bench, worn)",

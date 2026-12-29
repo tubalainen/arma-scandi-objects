@@ -157,7 +157,7 @@ def langt_bort(m, H, arm, rep, kransar):
 
 # täckt fläck i blommans egen färg: (ruta, punkt i rutan, blommans radie). Bladen är genomskinliga vid kanten och tunnas ut på håll, det gör inte fläcken
 FLACK = {"prast": ("krage", .5, .6, .040), "kex": ("krage", .3, .7, .044), "klint": ("klint", .5, .60, .025), "smor": ("narc", .5, .6, .026), "klover": ("aster", .5, .6, .030)}
-FLACKSKALA = ((.84, -.0015, 6), (1.4, .010, 6), (1.5, .014, 5), (2.2, .026, 5))      # per nivå: storlek, läge längs blommans riktning, hörn
+FLACKSKALA = ((.84, -.0015, 6), (1.8, .020, 6), (1.5, .014, 5), (2.2, .026, 5))      # per nivå: storlek, läge längs blommans riktning, hörn
 
 
 def flack(m, p, axel, typ, lods):

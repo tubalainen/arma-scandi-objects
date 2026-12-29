@@ -34,7 +34,7 @@ PARK = {"alg": "Alg_Brons", "dala": "Dalahast", "run1": "Runsten_01", "run2": "R
 OBJ.update(PARK)
 STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "Damm_Nackros", "dammnack": "Damm_Nacken", "hack": "Hack_Rak", "hackhorn": "Hack_Horn", "hackport": "Hack_Port", **{f"grav{i}": f"Gravsten_0{i}" for i in range(1, 7)},
         "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall",
-        "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka"}      # etapp 2, omgång 1 (stad_prov.py)
+        "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka", "stand": "Torgstand", "standtom": "Torgstand_Tomt", "cykel": "Cykelstall", "cykeltom": "Cykelstall_Tomt"}      # etapp 2, omgång 1 (stad_prov.py)
 OBJ.update(STAD)
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
@@ -131,6 +131,21 @@ def plan_park():
     return L
 
 
+def ratt_id(m, mall):
+    namn = lambda t: re.search(r'Name "([^"]+)"', t)[1]
+    t = m.read_bytes().decode("utf-8-sig")
+    if namn(t) != namn(mall):
+        m.write_bytes(t.replace(namn(t), namn(mall), 1).encode("utf-8"))
+        print("rättat id:", m.name, flush=True)
+
+
+def ratta_id():
+    """Importen kan ge en textur ett nytt id: då skrivs vårt eget tillbaka."""
+    for f in (IN / A / "Data").glob("*.edds.meta"):
+        if (SRC / A / "Data" / f.name).exists():
+            ratt_id(SRC / A / "Data" / f.name, f.read_text(encoding="utf-8-sig"))
+
+
 def bygg(del_="torget"):
     """Provaddonet: exakt de filer som ska in i mod\\, plus Game Master-varianterna och provskriptet."""
     for d in ("Prefabs", "PrefabsEditable", "Scripts", "Worlds", "Particles", "Sounds"):
@@ -149,6 +164,8 @@ def bygg(del_="torget"):
             if f.suffix == ".emat":                                          # samma ljushet som dampa.py ger när filen ligger i mod\
                 r = dampa.rakna(f.relative_to(IN).as_posix(), b.decode("utf-8"))
                 b = (r or b.decode("utf-8")).encode("utf-8")
+            if f.name.endswith(".edds.meta") and m.exists():                 # ett gammalt id från en tidigare import: materialen hittar då inte texturen på id ("Wrong GUID")
+                ratt_id(m, b.decode("utf-8-sig"))
             if m.exists() and (m.read_bytes() == b or f.name.endswith((".xob.meta", ".edds.meta"))):
                 continue
             m.parent.mkdir(parents=True, exist_ok=True)
@@ -236,6 +253,7 @@ def imp(modeller=MODELLER, texturer=None):
             print("importen körs om: texturerna registrerades i samma körning,", len(fel), "varningar", flush=True)    # känt, se harness docs/project-files.md
     finally:
         stopp.set()
+        ratta_id()
         gproj(True)
     print(r.stdout[-3500:], r.stderr[-1500:], "import exit", r.returncode, flush=True)
     return r.returncode == 0

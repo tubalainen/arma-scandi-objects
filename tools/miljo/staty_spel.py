@@ -64,6 +64,20 @@ def oppet(delar):
             print("GÖMT", namn, f"{len(bort) / n0:.0%}")
 
 
+def egna_normaler(me, grans=.75):
+    """Hörnets normal räknas bara på ytor som pekar åt ungefär samma håll. Annars drar kjolens invikta kant och insida ned utsidans normaler, och kanten lyser vit i spelet."""
+    ring = [[] for _ in me.vertices]
+    for p in me.polygons:
+        for v in p.vertices:
+            ring[v].append((p.normal.copy(), p.area))
+    N = [None] * len(me.loops)
+    for p in me.polygons:
+        for i in p.loop_indices:
+            s = sum((n * a for n, a in ring[me.loops[i].vertex_index] if n.dot(p.normal) > grans), Vector())
+            N[i] = tuple(s.normalized() if s.length > 1e-12 else p.normal)
+    me.normals_split_custom_set(N)
+
+
 def nat():
     bpy.ops.wm.open_mainfile(filepath=LS.ARG[3])
     dg = bpy.context.evaluated_depsgraph_get()
@@ -154,6 +168,8 @@ def nat():
             LS.gles(o, k)
             LS.valj(o, *delar[1:])
             bpy.ops.object.join()
+    for i in range(3 if VEM == "tant" else 0):
+        egna_normaler(bpy.data.objects[f"brons{i}"].data)
     print("NAT", {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects})
     bpy.ops.wm.save_as_mainfile(filepath=LS.NAT)
 

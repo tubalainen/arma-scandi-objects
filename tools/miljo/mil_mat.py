@@ -59,12 +59,13 @@ MAT.update({                                                                 # k
     "KannVit": (SD + "Metal/ST_Metal_Hammer_01", (.36, .35, .30), 9, 1.5, 0),
 })
 MAT.update({                                                                 # torg2.py (etapp 2)
-    "TorgTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.37, .31, .24), 1, 1.1, 0),               # grånad gran: bord och bockar
-    "LadTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.56, .45, .31), 1, 1.1, 0),                # ljusa spjällådor
+    "TorgTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.47, .385, .29), 1, 1.1, 0),               # grånad gran: bord och bockar
+    "LadTra": (SD + "Wood/ST_WoodPlain_Clean_01", (.47, .375, .255), 1, 1.1, 0),                # ljusa spjällådor
     "TorgZink": (SD + "Metal/ST_Metal_Hammer_01", (.27, .28, .28), 4, 1.25, .45),             # varmförzinkat rör
     "DukGron": (SD + "Wood/ST_WoodPlain_Clean_01", (.085, .205, .115), 2, 1.5, 0),            # solblekt väv
     "DukVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.70, .665, .575), 2, 1.5, 0),
     "KlockVit": (SD + "Metal/ST_Metal_Hammer_01", (.40, .39, .34), 9, 1.1, 0),                # emaljerad tavla
+    "KlockVisare": (SD + "Metal/ST_Metal_Hammer_01", (.030, .030, .029), 9, 1.4, 0),           # svartmålad plåt, lite blekt
     "CykelGron": (SD + "Metal/ST_Metal_Hammer_01", (.030, .085, .050), 9, .8, .05),
     "CykelBla": (SD + "Metal/ST_Metal_Hammer_01", (.030, .060, .125), 9, .8, .05),
     "CykelRod": (SD + "Metal/ST_Metal_Hammer_01", (.165, .026, .022), 9, .8, .05),
@@ -169,4 +170,4 @@ VAXT = {
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}
-BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg")                          # egna texturer BCR + NMO
+BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg", "TorgVara")                          # egna texturer BCR + NMO

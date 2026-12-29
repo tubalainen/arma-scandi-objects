@@ -11,6 +11,7 @@ from fontan import M, ALL, L0, L01, TILE, sin, cos, pi, Vector, kurva, ror, svar
 from torget import kula, svarv_vid, kantig, lada, rund_ring  # noqa: E402
 from vaxter import knol  # noqa: E402
 from stadspark import lodrat, kloss  # noqa: E402
+from vara_tex import uv as vuv  # noqa: E402
 L12, L2 = (1, 2), (2,)
 TR, TRL, ST = "TorgTra", "LadTra", "TorgZink"
 
@@ -41,6 +42,79 @@ def delat(m, n0):
         for t in ((k, (k + 1) % 4, (k + 2) % 4), (k, (k + 2) % 4, (k + 3) % 4)):
             ut.append(([P[i] for i in t], [uv[i] for i in t], n, mat, lods, [sm[i] for i in t] if sm else sm))
     m.f[n0:] = ut
+
+
+VARA = "TorgVara"
+
+
+def nat(m, G, ruta, l, sg=0, mitt=None, T=None, slut=False, hog=(1, 1)):
+    """Rutnät G[j][i] med mjuka normaler i den egna texturen. slut: sista spalten är samma som den första. sg = 0: normalen bort från mitt. T(j, i) ger (u, v), annars hela rutan."""
+    J, I = len(G), len(G[0])
+    V = [[Vector(p) for p in r] for r in G]
+    T = T or (lambda j, i: (i / (I - 1), j / (J - 1)))
+    N = []
+    for j in range(J):
+        rad = []
+        for i in range(I):
+            i0, i1 = ((i - 1) % (I - 1), (i % (I - 1)) + 1) if slut else (max(i - 1, 0), min(i + 1, I - 1))
+            a, b = V[j][i1] - V[j][i0], V[min(j + 1, J - 1)][i] - V[max(j - 1, 0)][i]
+            n = a.cross(b)
+            if n.length < 1e-10:                                            # polen: följ kroppens mitt eller grannraden
+                n = (V[j][i] - Vector(mitt)) if mitt is not None else (V[min(j + 1, J - 1)][i1] - V[min(j + 1, J - 1)][i0]).cross(V[min(j + 1, J - 1)][i] - V[max(j - 1, 0)][i])
+                n = n * (sg or 1)
+            elif sg == 0:
+                n = n if n.dot(V[j][i] - Vector(mitt)) > 0 else -n
+            else:
+                n = n * sg
+            rad.append(n.normalized() if n.length > 1e-12 else Vector((0, 1, 0)))
+        N.append(rad)
+    for j in range(J - 1):
+        for i in range(I - 1):
+            P, U, S = [], [], []
+            u0 = T(j, i)
+            for a, b in ((j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)):
+                if any((V[a][b] - x).length < 1e-6 for x in P):
+                    continue
+                t = T(a, b)
+                if t[0] < u0[0] - .5:                                       # vävens ruta börjar om här
+                    t = (1., t[1])
+                P.append(V[a][b]), U.append(vuv(ruta, *t)), S.append(N[a][b])
+            if len(P) < 3:
+                continue
+            f = (P[1] - P[0]).cross(P[2] - P[0])
+            if len(P) == 4:
+                f += (P[2] - P[0]).cross(P[3] - P[0])
+            if f.length < 1e-11:
+                continue
+            f = f.normalized()
+            if f.dot(sum(S, Vector((0, 0, 0)))) < 0:
+                P, U, S, f = P[::-1], U[::-1], S[::-1], -f
+            m.face([tuple(p) for p in P], U, tuple(f), VARA, (l,), [tuple(q) for q in S])
+
+
+def kropp(m, c, prof, ruta, axel=(0, 1, 0), nu=(8, 5, 4), lods=L01, vrid=0., boj=None):
+    """Rund vara: prof = [(radie, höjd)] från rot till skaft, längs axeln. boj(t) = sidledes förskjutning."""
+    ax = Vector(axel).normalized()
+    u = ax.cross(Vector((0, 0, 1)) if abs(ax.z) < .8 else Vector((1, 0, 0))).normalized()
+    w, c = ax.cross(u), Vector(c)
+    h0, h1 = prof[0][1], prof[-1][1]
+    for l in lods:
+        pr = prof if l == 0 else [prof[0]] + prof[1:-1][l - 1::1 + l] + [prof[-1]]
+        n = nu[l]
+        G, V_ = [], [0.]                                                    # v följer ytans längd, inte höjden: annars hamnar gropen vid skaftet utanför rutan
+        for (r0, a0), (r1, a1) in zip(pr, pr[1:]):
+            V_.append(V_[-1] + math.hypot(r1 - r0, a1 - a0))
+        for r, h in pr:
+            t = (h - h0) / (h1 - h0)
+            q = c + ax * h + (u * boj(t) if boj else Vector((0, 0, 0)))
+            G.append([q + u * (r * cos(vrid + 2 * pi * i / n)) + w * (r * sin(vrid + 2 * pi * i / n)) for i in range(n + 1)])
+        nat(m, G, ruta, l, 0, c + ax * ((h0 + h1) / 2), lambda j, i, V_=V_, n=n: (i / n, V_[j] / V_[-1]), True)
+
+
+def sned(rng, k):
+    """Upprätt axel som lutar slumpvis."""
+    a, b = rng.uniform(0, 2 * pi), k * rng.random() ** .6
+    return sin(b) * cos(a), cos(b), sin(b) * sin(a)
 
 
 def text(m, s, stl, c, mat, lods=L0, lut=0.):
@@ -81,28 +155,32 @@ def tak(m):
         y += .006 * sin(x * 7 + fas[0]) * sin(z * 8 + fas[1]) + .003 * sin(x * 17 + fas[2] + 4 * z)
         return x, y, z
     N, n0 = 14, len(m.f)                                                    # ränder
-    for l in ALL:
-        nx, nz = ((3, 7), (2, 4), (1, 2))[l]
+    for l in ALL:                                                           # u tvärs våden, v = 1 vid nocken, kappan de sista 17 %
+        nx, nz = ((3, 7), (2, 3), (1, 2))[l]
         for k in range(N):
             a, b = -XV + 2 * XV * k / N, -XV + 2 * XV * (k + 1) / N
-            mat = "DukGron" if k % 2 == 0 else "DukVit"
             X = [a + (b - a) * i / nx for i in range(nx + 1)]
             for sg in (1, -1):
+                ruta = ("DukG" if k % 2 == 0 else "DukV") + str(1 + (k // 2 + (sg < 0)) % 2)
+                spegel = (k // 4 + (sg > 0)) % 2
+                T = lambda va, vb, J, I, sp=spegel: (lambda j, i: (abs(sp - i / (I - 1)), va + (vb - va) * j / (J - 1)))
                 Z = [sg * j / nz for j in range(nz + 1)]
                 G = [[P(x, s) for x in X] for s in Z]
-                yta(m, G, mat, l, sg, False)
-                yta(m, [[(x, y - .004, z) for x, y, z in r] for r in G], mat, l, -sg, False)
-            for s, ut in ((1, 1), (-1, -1)):                                # kappan: rundad udde per rand
-                nu = (6, 3, 1)[l]
+                nat(m, G, ruta, l, -sg, T=T(1., .172, nz + 1, nx + 1))
+                nat(m, [[(x, y - .004, z) for x, y, z in r] for r in G], ruta, l, sg, T=T(1., .172, nz + 1, nx + 1))
+                nu = (6, 3, 1)[l]                                           # kappan: rundad udde per rand
                 XK = [a + (b - a) * i / nu for i in range(nu + 1)]
-                G = [[(x, P(x, s)[1] - h * (.150 + .050 * sin(pi * i / nu if nu > 1 else pi / 2)), P(x, s)[2] + ut * (.004 + .018 * h * sin(x * 9 + fas[3]))) for i, x in enumerate(XK)] for h in (0, .5, 1)]
-                yta(m, G, mat, l, ut, False)
-                yta(m, [[(x, y, z - ut * .004) for x, y, z in r] for r in G], mat, l, -ut, False)
+                G = [[(x, P(x, sg)[1] - h * (.150 + .050 * sin(pi * i / nu if nu > 1 else pi / 2)), P(x, sg)[2] + sg * (.004 + .020 * h * sin(x * 9 + fas[3]) + .006 * h * sin(x * 31 + fas[4]))) for i, x in enumerate(XK)] for h in (0, .5, 1)]
+                nat(m, G, ruta, l, -sg, T=T(.172, 0., 3, nu + 1))
+                nat(m, [[(x, y, z - sg * .004) for x, y, z in r] for r in G], ruta, l, sg, T=T(.172, 0., 3, nu + 1))
         for sx in (-1, 1):                                                  # gavelkappor, helt gröna
-            S = [i / (4 * nz) * 2 - 1 for i in range(4 * nz + 1)]
-            G = [[(sx * (XV + .003 + .012 * h * sin(s * 9)), P(sx * XV, s)[1] - h * (.150 + .050 * abs(sin(pi * s * 4))), P(sx * XV, s)[2]) for s in S] for h in (0, .5, 1)]
-            yta(m, G, "DukGron", l, -sx, False)
-            yta(m, [[(x - sx * .004, y, z) for x, y, z in r] for r in G], "DukGron", l, sx, False)
+            for q in range(8):
+                nu = (4, 2, 1)[l]
+                S = [-1 + (q + i / nu) / 4 for i in range(nu + 1)]
+                G = [[(sx * (XV + .003 + .012 * h * sin(s * 9)), P(sx * XV, s)[1] - h * (.150 + .050 * abs(sin(pi * s * 4))) - (h * .05 if nu == 1 else 0), P(sx * XV, s)[2]) for s in S] for h in (0, .5, 1)]
+                T = lambda j, i, q=q, nu=nu: (abs(q % 2 - i / nu), .172 * (1 - j / 2))
+                nat(m, G, f"DukG{1 + q // 2 % 2}", l, sx, T=T)
+                nat(m, [[(x - sx * .004, y, z) for x, y, z in r] for r in G], f"DukG{1 + q // 2 % 2}", l, -sx, T=T)
     delat(m, n0)
     m.col.append(tak_kol(XV, YN, YF, ZN, ZF, 1))
     m.col.append(tak_kol(XV, YN, YB, ZN, ZB, -1))
@@ -163,81 +241,170 @@ def ladan(m, c, lut, vara, rng):
         m.box(sx * LB - .005, sx * LB + .005, .004, LH, -LD + .006, LD - .006, TRL, L2, None)
     m.box(-LB + .006, LB - .006, .002, .010, -LD + .006, LD - .006, TRL, L01, None)
     topp = .098
-    m.box(-LB + .007, LB - .007, .012, topp, -LD + .007, LD - .007, vara["botten"], ALL, None)      # fyllning, syns mellan varorna
+    nat(m, [[(-LB + .007, topp - .012, -LD + .007), (LB - .007, topp - .012, -LD + .007)], [(-LB + .007, topp - .012, LD - .007), (LB - .007, topp - .012, LD - .007)]], vara["botten"], 0, -1)      # fyllning, syns mellan varorna
+    for l in L12:
+        nat(m, [[(-LB + .007, topp - .012, -LD + .007), (LB - .007, topp - .012, -LD + .007)], [(-LB + .007, topp - .012, LD - .007), (LB - .007, topp - .012, LD - .007)]], vara["botten"], l, -1)
     vara["f"](m, rng, topp)
     flytta(m, n0, c, lut)
 
 
-def runda(mats, R, nx, nz, platt=.92, hog=.0, skaft=None, oj=.05):
+FORM = {"apple": [(.001, -.72), (.40, -.80), (.80, -.52), (1., .0), (.90, .48), (.55, .78), (.22, .74), (.001, .60)], "tomat": [(.001, -.74), (.55, -.70), (.92, -.36), (1., .02), (.86, .46), (.48, .70), (.001, .62)],
+        "lok": [(.10, -.90), (.30, -.84), (.72, -.62), (1., -.06), (.90, .36), (.50, .70), (.20, .92), (.13, 1.12), (.17, 1.36)], "paron": [(.001, -.95), (.45, -.92), (.90, -.55), (1., -.10), (.80, .40), (.52, .85), (.36, 1.20), (.001, 1.38)]}
+
+
+def frukter(form, rutor, R, nx, nz, lut=.5, ovre=.65):
     def f(m, rng, y):
         for lager in range(2):
             for j in range(nz - lager):
                 for i in range(nx - lager):
-                    if lager and rng.random() < .35:
+                    if lager and rng.random() > ovre:
                         continue
-                    x = -LB + .01 + (2 * LB - .02) * (i + .5 + .5 * lager + rng.uniform(-.10, .10)) / nx
-                    z = -LD + .01 + (2 * LD - .02) * (j + .5 + .5 * lager + rng.uniform(-.10, .10)) / nz
-                    r = R * rng.uniform(.90, 1.08)
-                    yy = y + r * .35 + lager * R * 1.25
-                    knol(m, (x, yy, z), (r, r * platt, r), rng, rng.choice(mats), L01, ((9, 6), (6, 4), (5, 3)), oj, rng.uniform(0, 6))
-                    if skaft and lager:
-                        ror(m, [(x, yy + r * .7, z), (x + .004, yy + r * 1.05, z), (x + .010, yy + r * 1.35, z + .003)], lambda t: .0018, skaft, L0, (4, 3, 3))
-        for i in range(4):                                                  # på håll: några större klumpar
-            knol(m, (-LB + (2 * LB) * (i + .5) / 4, y + .01, 0), (LB / 4, R * 1.3, LD * .85), rng, mats[i % len(mats)], L2, ((6, 4), (6, 4), (5, 3)), oj, 0)
+                    x = -LB + .012 + (2 * LB - .024) * (i + .5 + .5 * lager + rng.uniform(-.12, .12)) / nx
+                    z = -LD + .012 + (2 * LD - .024) * (j + .5 + .5 * lager + rng.uniform(-.12, .12)) / nz
+                    r = R * rng.uniform(.84, 1.10)
+                    c = (x, y + r * .35 + lager * R * 1.22, z)
+                    ax = sned(rng, lut + (1.5 if form in ("lok", "paron") and rng.random() < .45 else 0))
+                    pl = rng.uniform(.90, 1.06)
+                    kropp(m, c, [(a * r, b * r * pl) for a, b in FORM[form]], rng.choice(rutor), ax, (8, 5, 4) if lager else (7, 5, 4), vrid=rng.uniform(0, 6))
+                    A = Vector(ax)
+                    topp = Vector(c) + A * (r * pl * FORM[form][-1][1])
+                    if form in ("apple", "paron") and rng.random() < .8:   # skaft
+                        kropp(m, topp, [(.0013, -.004), (.0012, .010), (.0018, .017)], "Stra", (A + Vector((rng.uniform(-.4, .4), 0, rng.uniform(-.4, .4)))), (4, 3, 3), L0)
+                    if form == "tomat" and rng.random() < .6:              # grönt foder: fem smala flikar som ligger mot tomaten
+                        u = A.cross(Vector((0, 0, 1)) if abs(A.z) < .8 else Vector((1, 0, 0))).normalized()
+                        w = A.cross(u)
+                        for k in range(5):
+                            a = 2 * pi * k / 5 + rng.uniform(-.2, .2)
+                            d, t = u * cos(a) + w * sin(a), w * cos(a) - u * sin(a)
+                            L = [topp + A * .0015 + d * (r * q) + A * (r * h) for q, h in ((0, .02), (.30, .10), (.58, .10 + rng.uniform(-.02, .12)))]
+                            nat(m, [[L[0] - t * .0015, L[0] + t * .0015], [L[1] - t * .0034, L[1] + t * .0034], [L[2] - t * .0004, L[2] + t * .0004]], "Gron", 0, 0, tuple(Vector(c)))
+                        kropp(m, topp, [(.0016, 0), (.0013, .007), (.0018, .011)], "Gron", A, (4, 3, 3), L0)
+        for i in range(5):                                                  # på håll: några större klumpar
+            kropp(m, (-LB + 2 * LB * (i + .5) / 5, y + .004, 0), [(.001, -.02), (LB / 5, 0), (LB / 6, R * .9), (.001, R * 1.35)], rutor[i % len(rutor)], (0, 1, 0), (6, 6, 6), L2, .4)
+            for z in (-.10, .10):
+                kropp(m, (-LB + 2 * LB * (i + .5) / 5, y + .004, z), [(.001, -.02), (LB / 5, 0), (LB / 6, R * .8), (.001, R * 1.25)], rutor[(i + (z > 0)) % len(rutor)], (0, 1, 0), (5, 5, 5), L2, .1)
     return f
 
 
-def avlanga(mats, R, L, n, blast=None, smal=.25):
-    """Morötter och gurkor: ligger tvärs lådan, i två lager."""
-    def f(m, rng, y):
-        for lager in range(2):
-            for i in range(n - lager):
-                x = -LB + .02 + (2 * LB - .04) * (i + .5 + .5 * lager) / n + rng.uniform(-.006, .006)
-                a, l, r = rng.uniform(-.10, .10), L * rng.uniform(.88, 1.06), R * rng.uniform(.85, 1.1)
-                yy = y + r * .3 + lager * R * 1.45
-                V = [(x + a * t * l, yy + rng.uniform(-.001, .001), -l / 2 + l * t) for t in (0, .03, .10, .30, .55, .80, .95, 1.)]
-                prof = lambda t, r=r: r * min(1, (t / .06 + .02) ** .5 if t < .06 else 1) * (1 - (1 - smal) * max(0, (t - .15) / .85) ** 1.3) * (1 if t < .97 else .4)
-                ror(m, V, prof, rng.choice(mats), L01, (8, 5, 3))
-                if blast:
-                    for _ in range(5):
-                        b = rng.uniform(-.5, .5)
-                        ror(m, [(x, yy, -l / 2 + .004), (x + b * .03, yy + .014, -l / 2 - .03), (x + b * .07, yy + .010 + .02 * rng.random(), -l / 2 - .065)], lambda t: .0045 * (1 - .5 * t), blast, L01, (4, 3, 3), .4)
-        m.box(-LB + .02, LB - .02, y, y + R * 1.6, -L / 2, L / 2, mats[0], L2, None)
-    return f
+def potatisar(m, rng, y):
+    for lager in range(2):
+        for j in range(5 - lager):
+            for i in range(7 - lager):
+                if lager and rng.random() > .65:
+                    continue
+                x = -LB + .012 + (2 * LB - .024) * (i + .5 + .5 * lager + rng.uniform(-.14, .14)) / 7
+                z = -LD + .012 + (2 * LD - .024) * (j + .5 + .5 * lager + rng.uniform(-.14, .14)) / 5
+                r, k, bj = .030 * rng.uniform(.78, 1.12), rng.uniform(1.15, 1.6), rng.uniform(-.005, .005)
+                a = rng.uniform(0, 2 * pi)
+                kropp(m, (x, y + r * .35 + lager * .036, z), [(q * r * rng.uniform(.95, 1.05), h * r * k) for q, h in ((.001, -1.), (.52, -.88), (.88, -.50), (1., .0), (.93, .42), (.60, .84), (.001, 1.))], "Potatis", (cos(a), rng.uniform(-.25, .25), sin(a)), vrid=rng.uniform(0, 6), boj=lambda t, b=bj: b * sin(pi * t))
+    for i in range(5):
+        for z in (-.11, 0, .11):
+            kropp(m, (-LB + 2 * LB * (i + .5) / 5, y + .002, z), [(.001, -.02), (LB / 5, 0), (LB / 6, .026), (.001, .040)], "Potatis", (0, 1, 0), (5, 5, 5), L2, .1 + i)
+
+
+def morotter(m, rng, y):
+    """Olika långa och tjocka, lagda i två lager med blasten bakåt men inte i givakt."""
+    for lager in range(2):
+        for i in range(13 - 2 * lager):
+            x = -LB + .035 + (2 * LB - .07) * (i + .5 + lager) / 13 + rng.uniform(-.010, .010)
+            L, r = rng.uniform(.15, .265), .0165 * rng.uniform(.68, 1.22)
+            a, bj, lut = rng.gauss(0, .17), rng.uniform(-.010, .010), rng.uniform(-.02, .05)
+            zt = -.125 + rng.uniform(-.022, .022)
+            ax = Vector((-sin(a), lut, -cos(a)))                            # mot blasten
+            spets = Vector((min(LB - .03, max(-LB + .03, x)), y + r * .5 + lager * .024, zt)) - ax.normalized() * L
+            pr = [(.0006, 0), (r * .16, L * .05), (r * .40, L * .25), (r * .72, L * .55), (r * .95, L * .82), (r, L * .94), (r * .75, L * .99), (r * .25, L)]
+            kropp(m, spets, pr, "Morot", ax, (8, 5, 3), vrid=rng.uniform(0, 6), boj=lambda t, b=bj: b * sin(pi * t))
+            e = spets + ax.normalized() * L
+            for _ in range(6):                                              # blasten är avbruten en bit upp
+                b, h, k = rng.uniform(-.9, .9), rng.uniform(.004, .045), rng.uniform(.035, .075)
+                kropp(m, e, [(.0024, -.002), (.0020, k * .5), (.0010, k)], "Gron", (b * .8 - sin(a), h * 12, -1.), (4, 3, 3), L01, boj=lambda t, q=b: -.012 * q * t * t)
+    for i in range(9):
+        kropp(m, (-LB + 2 * LB * (i + .5) / 9, y + .016, .11), [(.004, 0), (.024, .15), (.027, .23), (.004, .235)], "Morot", (0, 0, -1), (4, 4, 4), L2, pi / 4)
+    kropp(m, (-LB + .02, y + .018, -.15), [(.02, 0), (.024, .1), (.024, 2 * LB - .10), (.02, 2 * LB - .04)], "Gron", (1, 0, 0), (4, 4, 4), L2, pi / 4)
+
+
+def gurkor(m, rng, y):
+    for lager in range(2):
+        for i in range(10 - lager):
+            x = -LB + .035 + (2 * LB - .07) * (i + .5 + .5 * lager) / 10 + rng.uniform(-.005, .005)
+            L, r, bj, a = rng.uniform(.27, .33), .0225 * rng.uniform(.88, 1.08), rng.uniform(-.010, .010), rng.uniform(-.05, .05)
+            s = rng.choice((-1, 1))
+            pr = [(r * q, L * h) for q, h in ((.05, 0), (.55, .012), (.90, .06), (1., .25), (1., .65), (.90, .90), (.55, .98), (.12, 1.))]
+            kropp(m, (x + s * a * L / 2, y + r * .4 + lager * .036, -s * L / 2), pr, "Gurka", (-a, 0, s), (8, 5, 3), vrid=rng.uniform(0, 6), boj=lambda t, b=bj: b * sin(pi * t))
+    for i in range(7):
+        kropp(m, (-LB + 2 * LB * (i + .5) / 7, y + .012, -.16), [(.01, 0), (.040, .04), (.040, .28), (.01, .32)], "Gurka", (0, 0, 1), (4, 4, 4), L2, pi / 4)
 
 
 def kalhuvud(m, rng, y):
-    for i, (x, z) in enumerate([(-.19, -.08), (0, -.09), (.19, -.075), (-.185, .09), (.005, .085), (.19, .09)]):
-        r = .092 * rng.uniform(.92, 1.05)
-        knol(m, (x, y + .05, z), (r, r * .86, r), rng, "KalLjus", ALL, ((12, 8), (8, 5), (5, 3)), .05, rng.uniform(0, 6))
-        for k in range(5):                                                  # ytterblad
-            a0 = 2 * pi * k / 5 + rng.uniform(-.2, .2)
+    """Vitkål: lite plattade huvuden av stora blad som ligger omlott över hjässan, och ett par yttre blad som spretar."""
+    for x, z in ((-.19, -.080), (.002, -.092), (.192, -.078), (-.186, .092), (.006, .086), (.188, .092)):
+        r = .094 * rng.uniform(.92, 1.06)
+        c = Vector((x, y + .050, z))
+        A = Vector(sned(rng, .35))
+        u = A.cross(Vector((0, 0, 1))).normalized()
+        w = A.cross(u)
+        kropp(m, c, [(q * r, h * r * .84) for q, h in ((.001, -.96), (.66, -.72), (.94, -.25), (.97, .15), (.80, .56), (.45, .86), (.001, .97))], "Kal", A, (9, 7, 6), ALL)
+        a0 = rng.uniform(0, 6)
+        for k in range(6):
+            ut = k >= 4                                                     # de två yttersta bladen
+            a, vid, over = a0 + k * 2.4, (1.05 if ut else 1.15) * rng.uniform(.92, 1.08), (rng.uniform(.95, 1.2) if ut else -rng.uniform(.10, .55))
+            f0 = rng.uniform(0, 6)
             for l in L01:
-                nu, nv = ((6, 4), (4, 2))[l]
-                G = []
-                for j in range(nv + 1):
-                    v = pi * (.80 - .62 * j / nv)
-                    rr = r * (1.05 + .13 * (j / nv) ** 2)
-                    rad = []
-                    for q in range(nu + 1):
-                        s = q / nu * 2 - 1
-                        a = a0 + s * .80 * (1 - .60 * (j / nv) ** 3)
-                        w = rr * (1 + .035 * sin(s * 9 + k) * (j / nv) - .012 * (abs(s) < .12) + .010 * cos(s * 16) * (1 - j / nv))
-                        rad.append((x + sin(v) * sin(a) * w, y + .05 + cos(v) * .86 * w, z + sin(v) * cos(a) * w))
-                    G.append(rad)
+                nj, ni = ((9, 8), (4, 4))[l]
+
+                def bl(t, s, inn=0.):                                       # t 0 vid roten, 1 i bladets överkant; bladet får gå förbi hjässan
+                    v = pi * .86 + (over - pi * .86) * t
+                    kan = (1 - (2 * max(0, t - .5)) ** 3 * .72) ** .5 * (.45 + .55 * min(1, t * 2.4) ** .6)
+                    b = s * vid * kan
+                    d = A * cos(v) * .86 + (u * cos(a) + w * sin(a)) * sin(v)
+                    sid = w * cos(a) - u * sin(a)
+                    p = d * cos(b * .82) + sid * sin(b * .82)
+                    lyft = 1.015 + .010 * k + (.16 * max(0, t - .45) ** 1.5 * 2 if ut else .035 * max(0, t - .6)) + (.10 if ut else .025) * max(0, abs(s) - .55) + .016 * sin(s * 11 + f0) * t ** 2 * (2 if ut else 1) - .020 * math.exp(-(s / .07) ** 2) * (1 - t)
+                    return c + p * (r * (lyft - inn))
+                S = [q / ni * 2 - 1 for q in range(ni + 1)]
+                G = [[bl(j / nj, s) for s in S] for j in range(nj + 1)]
+                T = lambda j, i, nj=nj, ni=ni: (i / ni, j / nj)
                 n1 = len(m.f)
-                yta(m, G, "KalBlad", l, -1, False)
-                yta(m, [[(x + (px - x) * .985, py, z + (pz - z) * .985) for px, py, pz in rd] for rd in G], "KalBlad", l, 1, False)
+                nat(m, G, "Blad", l, 0, c, T)
+                if l == 0:                                                  # baksidan syns bara där kanten lyfter
+                    h = nj // 2
+                    H = [[bl(j / nj, s, .012) for s in S] for j in range(h, nj + 1)]
+                    nat(m, H, "Blad", l, 0, c + (Vector(H[-1][ni // 2]) - c) * 3, lambda j, i, h=h, nj=nj, ni=ni: (i / ni, (j + h) / nj))
                 delat(m, n1)
 
 
-VAROR = {"apple": dict(botten="ApplRod", f=runda(("ApplRod", "ApplRod", "ApplGul"), .037, 7, 5, skaft="GardVidja")),
-         "potatis": dict(botten="RabattJord", f=runda(("Potatis", "Potatis", "PotatisMork"), .034, 8, 5, .74, oj=.22)),
-         "tomat": dict(botten="Tomat", f=runda(("Tomat",), .032, 8, 5, .82)),
-         "paron": dict(botten="ApplGul", f=runda(("ApplGul", "ApplGul", "KalLjus"), .035, 7, 5, 1.15, skaft="GardVidja", oj=.12)),
-         "lok": dict(botten="Lok", f=runda(("Lok", "Lok", "LokMork"), .034, 8, 5, .88, skaft="LokMork")),
-         "morot": dict(botten="LadTra", f=avlanga(("Morot", "Morot", "MorotLjus"), .0155, .25, 15, "KalMork", .22)),
-         "gurka": dict(botten="KalMork", f=avlanga(("KalMork",), .023, .31, 11, None, .85)), "kal": dict(botten="KalMork", f=kalhuvud)}
+VAROR = {"apple": dict(botten="Stra", f=frukter("apple", ("Apple",), .037, 7, 5)), "potatis": dict(botten="Stra", f=potatisar), "tomat": dict(botten="Stra", f=frukter("tomat", ("Tomat1", "Tomat1", "Tomat2"), .033, 7, 5)),
+         "paron": dict(botten="Stra", f=frukter("paron", ("Paron",), .032, 7, 5)), "lok": dict(botten="Stra", f=frukter("lok", ("Lok1", "Lok1", "Lok2"), .034, 7, 5, .7)),
+         "morot": dict(botten="Stra", f=morotter), "gurka": dict(botten="Stra", f=gurkor), "kal": dict(botten="Stra", f=kalhuvud)}
+
+
+def vag(m, vx, vz):
+    """Gammal butiksvåg: solfjäderformat tavelhus med skala åt båda håll, låg rundad kropp och skål."""
+    y0 = BORD + .002
+    H = lambda y: max(1e-4, min(.052 + .75 * max(0, y - .20) ** 1.12 * (y > .20) + .03 * max(0, .14 - y) / .06, .185 - .10 * max(0, y - .50) ** 1.5 * 8, math.sqrt(max(1e-8, .345 ** 2 - (y - .205) ** 2))))
+    for l in ALL:
+        # tavelhuset: framsida, rundad kant, baksida
+        Y = ([.085, .12, .16, .20, .24, .29, .34, .39, .43, .46, .485, .505, .522, .535, .543, .548], [.085, .15, .20, .29, .39, .45, .50, .53, .548], [.085, .20, .40, .50, .548])[l]
+        for sg in (1, -1):
+            for (d0, i0), (d1, i1) in (((.046, .012), (.046, .012)), ((.046, .012), (.040, .003)), ((.040, .003), (0, 0))):
+                if (d0, i0) == (d1, i1):
+                    nx = (4, 2, 2)[l]
+                    G = [[(vx + (H(y) - min(i0, H(y) * .5)) * (q / nx * 2 - 1), y0 + y - (.012 if y > .54 else 0), vz + .055 + sg * d0) for q in range(nx + 1)] for y in Y]
+                    nat(m, G, "Tavla", l, sg, T=lambda j, i, G=G, sg=sg: (.5 - sg * (G[j][i][0] - vx) / .40, (G[j][i][1] - y0 - .08) / .48))
+                else:
+                    for sx in (1, -1):
+                        G = [[(vx + sx * (H(y) - min(i_, H(y) * .5)), y0 + y - (.012 * i_ / .012 if y > .54 else 0), vz + .055 + sg * d) for y in Y] for d, i_ in ((d0, i0), (d1, i1))]
+                        nat(m, G, "Lack", l, 0, (vx, y0 + .3, vz + .055), T=lambda j, i, Y=Y: (.2 + .3 * j, (Y[i] - .08) / .5))
+        # kroppen: mjukt rundad låda, varv för varv
+        n = (32, 16, 8)[l]
+        ring = lambda y, k: [(vx + (.165 - k) * math.copysign(abs(cos(a)) ** .38, cos(a)), y0 + y, vz + (.130 - k) * math.copysign(abs(sin(a)) ** .38, sin(a))) for a in (2 * pi * i / n for i in range(n + 1))]
+        pr = ((.0, .012), (.012, .012), (.014, .0), (.070, .004), (.088, .012), (.097, .030), (.099, .13))
+        pr = pr if l == 0 else pr[2:] if l == 1 else (pr[2], pr[4], pr[6])
+        nat(m, [ring(y, k) for y, k in pr], "Lack", l, 0, (vx, y0 + .03, vz), T=lambda j, i, n=n, pr=pr: (abs((i * 4 / n) % 2 - 1), pr[j][0] * 5), slut=True)
+    z = vz - .055
+    svarv_vid(m, vx, z, [[(.024, y0 + .095), (.020, y0 + .128)], kurva([(1e-5, y0 + .128), (.085, y0 + .130), (.112, y0 + .137), (.122, y0 + .150)], 3)], "CykelKrom", ALL)
+    svarv_vid(m, vx, z, [kurva([(.122, y0 + .150), (.110, y0 + .1395), (.085, y0 + .1325), (1e-5, y0 + .131)], 3)], "CykelKrom", ALL)
+    lada(m, vx - .165, vx + .165, y0, y0 + .15, vz - .13, vz + .13, "metal"), lada(m, vx - .15, vx + .15, y0 + .15, y0 + .54, vz + .01, vz + .10, "metal")
 
 
 def pris(m, x, y, z, rubrik, kr):
@@ -274,11 +441,7 @@ def torgstand():
     lada(m, -1.18, 1.18, BORD, BORD + .34, -.25, .15, "wood")
     # vågen på bordets baksida
     F.VARV = (24, 14, 8)
-    vx, vz = -.78, -.43
-    m.box(vx - .12, vx + .12, BORD, BORD + .085, vz - .11, vz + .11, "VagGron", ALL, "metal")
-    m.box(vx - .10, vx + .10, BORD + .085, BORD + .235, vz - .025, vz + .025, "VagGron", ALL, None)
-    svarv_vid(m, vx, vz, [[(.015, BORD + .235), (.015, BORD + .262)], kurva([(1e-5, BORD + .262), (.09, BORD + .264), (.135, BORD + .275), (.145, BORD + .292)], 3)], ST, ALL)
-    svarv_vid(m, vx, vz, [kurva([(.145, BORD + .292), (.133, BORD + .279), (.09, BORD + .268), (1e-5, BORD + .266)], 3)], ST, ALL)
+    vag(m, -.78, -.42)
     # hopvikta papperskassar och en trave tomlådor bakom ståndet
     for k in range(6):
         m.box(.42 + .003 * (k % 2), .70 + .004 * (k % 3), BORD + .004 * k, BORD + .004 * k + .0032, -.56 + .004 * (k % 2), -.32, "Papper", L01, None)
@@ -299,6 +462,48 @@ def torgstand():
 
 
 # ---------------------------------------------------------------- torgklockan
+class Visare(M):
+    """Visarna på en tavla, med egna ben som vanillas anims/proc/Clock_hands.pap vrider efter spelets tid (samma sätt som moraklockan). Origo mitt i klockhuset; pekar mot tolv."""
+    types = {"MESH", "EMPTY", "ARMATURE"}
+    PLAN = (("HourHand", .147), ("MinuteHand", .153))
+
+    def mesh(s, name, faces, mats):
+        N = "Torgklocka_Visare"
+        if N not in bpy.data.objects:
+            a = bpy.data.objects.new(N, bpy.data.armatures.new(N))
+            bpy.context.scene.collection.objects.link(a)
+            bpy.context.view_layer.objects.active = a
+            bpy.ops.object.mode_set(mode="EDIT")
+            for n, z in (("Stomme", 0), *s.PLAN):
+                b = a.data.edit_bones.new(n)
+                b.head, b.tail = (0, z, 0), (0, z, .1)
+                b.align_roll((0, 1, 0))
+            bpy.ops.object.mode_set(mode="OBJECT")
+        o = super().mesh(name, faces, mats)
+        if "_LOD" in name:
+            o.parent = bpy.data.objects[N]
+            o.modifiers.new("Armature", "ARMATURE").object = o.parent
+            kvar = set(range(len(o.data.vertices)))
+            for n, z in s.PLAN:
+                v = [q.index for q in o.data.vertices if abs(q.co.y - z) < .0026]
+                assert v, (name, n)
+                o.vertex_groups.new(name=n).add(v, 1, "REPLACE")
+                kvar -= set(v)
+            o.vertex_groups.new(name="Stomme").add(list(kvar), 1, "REPLACE")
+        return o
+
+
+def visare():
+    m = Visare("Torgklocka_Visare")
+    for r0, r1, b0, b1, z in ((-.06, .235, .017, .011, .145), (-.075, .345, .012, .006, .151)):
+        Q = [(-b0, r0), (b0, r0), (b1, r1), (-b1, r1)]
+        A = [[(x, y, z + d) for x, y in Q] for d in (0, .004)]
+        m.solid([A[0], A[1]] + [[A[0][i], A[0][(i + 1) % 4], A[1][(i + 1) % 4], A[1][i]] for i in range(4)], "KlockVisare", ALL, None)
+    q = [(.022 * sin(2 * pi * i / 12), .022 * cos(2 * pi * i / 12), .156) for i in range(12)]
+    m.face(q[::-1], [(p[0], p[1]) for p in q][::-1], (0, 0, 1), "KlockVisare", L01)
+    m.build()
+
+
 def klocka():
     F.VARV = (32, 20, 10)
     m = M("Torgklocka")
@@ -336,13 +541,6 @@ def klocka():
             U, W = Vector((cos(a), -sin(a), 0)), Vector((sin(a), cos(a), 0))
             Q = [W * r0 - U * b, W * r0 + U * b, W * r1 + U * b, W * r1 - U * b]
             m.face([(q.x, YC + q.y, T + .003) for q in Q][::-1], [(q.x, q.y) for q in Q][::-1], (0, 0, 1), J, ALL if tim else L01)
-        for v, r0, r1, b0, b1, z in ((-2 * pi * (10 + 9 / 60) / 12, -.06, .235, .017, .011, .010), (-2 * pi * 9 / 60, -.075, .345, .012, .006, .016)):      # nio minuter över tio
-            U, W = Vector((cos(v), -sin(v), 0)), Vector((sin(v), cos(v), 0))
-            Q = [W * r0 - U * b0, W * r0 + U * b0, W * r1 + U * b1, W * r1 - U * b1]
-            A = [[(q.x, YC + q.y, T + z + d) for q in Q] for d in (0, .004)]
-            m.solid([A[0], A[1]] + [[A[0][i], A[0][(i + 1) % 4], A[1][(i + 1) % 4], A[1][i]] for i in range(4)], J, ALL, None)
-        q = [(.022 * sin(2 * pi * i / 12), YC + .022 * cos(2 * pi * i / 12), T + .021) for i in range(12)]
-        m.face(q[::-1], [(p[0], p[1]) for p in q][::-1], (0, 0, 1), K, L01)
         if sg < 0:
             flytta(m, n0, (0, 0, 0), 0, pi)
     m.solid([[(x, y, z) for x, y in [(R * sin(2 * pi * i / 12), YC + R * cos(2 * pi * i / 12)) for i in range(12)]] for z in (-T, T)]
@@ -417,25 +615,29 @@ def cykel(m, x0, lack, rng, dam=True, korg=False, z0=.80, lut=0.):
     BT(H1, (.782, .985), .0110, KR)
     ror(m, kurva([Q(.60, .985, -.285), Q(.70, 1.000, -.265), Q(.80, 1.000, -.12), Q(.785, .985, 0), Q(.80, 1.000, .12), Q(.70, 1.000, .265), Q(.60, .985, .285)], 4), lambda t: .0110, KR, ALL, (8, 5, 4))
     for s in (-1, 1):
-        ror(m, [Q(.585, .982, s * .287), Q(.64, .991, s * .278), Q(.70, 1.000, s * .265)], lambda t: .0160, GU, ALL, (8, 5, 4))
+        P_ = [Vector(Q(.583, .982, s * .287)).lerp(Vector(Q(.70, 1.000, s * .265)), t) for t in (0, .008, .03, .07, .15, .5, .88, .96, 1.)]      # gummihandtag med rundad ände
+        R_ = (.0004, .0085, .0140, .0172, .0160, .0156, .0160, .0168, .0128)
+        ror(m, P_, lambda t, R_=R_: R_[round(t * 8)], GU, ALL, (9, 6, 4))
     kula(m, *Q(.72, 1.020, -.225), .022, KR, L0, .8)
     m.lathe([(.010, -.985), (.040, -.985), (.043, -.975), (.040, -.935), (.026, -.905), (.008, -.895)], KR, (14, 9, 6), "z", (0, .800, 0), L01, caps=False)      # lyktan
-    m.lathe([(.001, -.9865), (.036, -.9862)], "KlockVit", (14, 9, 6), "z", (0, .800, 0), L01, caps=False)
+    for l in L01:                                                           # kupat glas med räfflor framför reflektorn, i en blank ring
+        n = (18, 9)[l]
+        G = [[(r * sin(2 * pi * i / n), .800 + r * cos(2 * pi * i / n), z) for i in range(n + 1)] for r, z in ((.0385, -.9855), (.036, -.9915), (.026, -.9975), (.013, -1.0005), (.0004, -1.0015))]
+        nat(m, G, "Lins", l, 0, (0, .800, -.90), lambda j, i, G=G: (.5 + G[j][i][0] / .080, .5 + (G[j][i][1] - .800) / .080), True)
+    svarv0 = [(.0375, -.984), (.0375, -.990), (.0405, -.992), (.0432, -.990), (.0435, -.984)]
+    m.lathe(svarv0, KR, (18, 9, 6), "z", (0, .800, 0), L01, caps=False)
     m.box(-.008, .008, .785, .80, -.905, -.815, KR, L01, None)
     # sadeln
     for l in ALL:
-        nf, na = ((10, 10), (7, 8), (4, 6))[l]
+        na = (12, 8, 6)[l]                                                  # bred och rundad bak, smal nos: ändarna går ihop i en rundning
+        TT = ((0, .012, .045, .11, .20, .32, .46, .60, .75, .88, .955, .988, 1.), (0, .03, .11, .32, .60, .88, .975, 1.), (0, .10, .50, .90, 1.))[l]
         G = []
-        for j in range(nf + 1):
-            t = j / nf
-            w = .014 + (.098 - .014) * (1 / (1 + math.exp((t - .42) * 13)))
-            w *= 1 if 0 < j < nf else .55
-            h = .034 * (1 if 0 < j < nf else .5)
-            G.append([Q(.13 + .285 * t, .905 + .012 * (1 - t) ** 2 + h * sin(2 * pi * i / na) * (1 if sin(2 * pi * i / na) > 0 else .7), w * cos(2 * pi * i / na)) for i in range(na)])
+        for t in TT:
+            rund = math.sqrt(max(0, 1 - max(0, 1 - t / .13) ** 2)) * math.sqrt(max(0, 1 - max(0, (t - .94) / .06) ** 2))
+            w = (.019 + .079 * (1 / (1 + math.exp((t - .42) * 13)))) * max(rund, .004)
+            h = .034 * max(rund, .004) ** .6
+            G.append([Q(.13 + .285 * t, .905 + .014 * (1 - t) ** 2 - .006 * sin(pi * t) + h * sin(2 * pi * i / na) * (1 if sin(2 * pi * i / na) > 0 else .8), w * cos(2 * pi * i / na)) for i in range(na)])
         yta(m, G, "SadelBrun", l, 1)
-        for j, sg in ((0, 1), (nf, -1)):
-            P = G[j] if sg > 0 else G[j][::-1]
-            m.face(P, [(p[0], p[1]) for p in P], (0, 0, sg), "SadelBrun", (l,))
     ror(m, [Q(.17, .885, .035), Q(.26, .868, .020), Q(.36, .895, .010)], lambda t: .004, KR, L0, (5, 4, 3)), ror(m, [Q(.17, .885, -.035), Q(.26, .868, -.020), Q(.36, .895, -.010)], lambda t: .004, KR, L0, (5, 4, 3))
     # skärmar
     for fa, a0, a1 in ((0, -115, 70), (FA, -62, 38)):
@@ -467,17 +669,26 @@ def cykel(m, x0, lack, rng, dam=True, korg=False, z0=.80, lut=0.):
         b0, b1, d0, d1, y0, y1 = .125, .165, .085, .115, .745, .985
         zc = -.965
         for l in ALL:
-            n, n1 = (48, 16, 8)[l], len(m.f)
-            form = lambda t, i, ut=0.: (lambda a, e=.55: ((b0 + (b1 - b0) * t + ut) * math.copysign(abs(cos(a)) ** e, cos(a)), y0 + (y1 - y0) * t, zc + (d0 + (d1 - d0) * t + ut) * math.copysign(abs(sin(a)) ** e, sin(a))))(2 * pi * i / n)
-            rader = (16, 7, 2)[l]
-            G = [[form(j / rader, i, (.0032 * (-1) ** (i // 2 + j) if l == 0 else 0)) for i in range(n)] for j in range(rader + 1)]
-            yta(m, G, "KorgVidja", l, 1)
-            yta(m, [[(x * .955, y, zc + (z - zc) * .955) for x, y, z in r] for r in G], "KorgVidja", l, -1)
+            n, rader = (32, 16, 8)[l], (4, 2, 1)[l]
+            form = lambda t, i, ut=0.: (lambda a, e=.55: ((b0 + (b1 - b0) * t + .006 * sin(pi * t) - ut) * math.copysign(abs(cos(a)) ** e, cos(a)), y0 + (y1 - y0) * t, zc + (d0 + (d1 - d0) * t + .006 * sin(pi * t) - ut) * math.copysign(abs(sin(a)) ** e, sin(a))))(2 * pi * i / n)
+            T = lambda j, i, n=n, rader=rader: ((i * 4 / n) % 1, j / rader)
+            n1 = len(m.f)
+            nat(m, [[form(j / rader, i) for i in range(n + 1)] for j in range(rader + 1)], "Flat", l, 0, (0, y0 + .12, zc), T, True)
+            G = [[form(j / rader, i, .007) for i in range(n + 1)] for j in range(rader + 1)]
+            n2 = len(m.f)
+            nat(m, G, "Flat", l, 0, (0, y0 + .12, zc), T, True)
+            for q in range(n2, len(m.f)):                                   # insidan: vänd inåt
+                P, uv_, n_, mat, lods, sm_ = m.f[q]
+                m.f[q] = (P[::-1], uv_[::-1], tuple(-a for a in n_), mat, lods, [tuple(-a for a in v) for v in sm_][::-1])
+            for y, sg in ((y0 + .010, 1), (y0, -1)):
+                bo = [form(0, i, .003) for i in range(n + 1)]
+                nat(m, [[(x * q, y, zc + (z - zc) * q) for x, _, z in bo] for q in (1., .0)], "Flat", l, 0, (0, y - sg, zc), T=lambda j, i, bo=bo: (.5 + bo[i][0] * (1 - j) / .26, .5 + (bo[i][2] - zc) * (1 - j) / .26))
             delat(m, n1)
-            P = [form(0, i) for i in range(n)]
-            m.face([(x, y + .008, z) for x, y, z in P][::-1], [(x, z) for x, y, z in P][::-1], (0, 1, 0), "KorgVidja", (l,))
-            m.face(P, [(x, z) for x, y, z in P], (0, -1, 0), "KorgVidja", (l,))
-        ror(m, [((b1 + .002) * math.copysign(abs(cos(a)) ** .55, cos(a)), y1, zc + (d1 + .002) * math.copysign(abs(sin(a)) ** .55, sin(a))) for a in (2 * pi * i / 28 for i in range(29))], lambda t: .0095, "KorgVidja", L01, (6, 4, 3))
+        for l in L01:                                                       # flätad kant: två vidjor om varandra
+            n, k = ((64, 6), (20, 4))[l]
+            kant = lambda a, r: ((b1 + r) * math.copysign(abs(cos(a)) ** .55, cos(a)), (d1 + r) * math.copysign(abs(sin(a)) ** .55, sin(a)))
+            G = [[(kant(a, .008 * (1 + .16 * sin(16 * a + b)) * cos(b))[0], y1 + .008 * (1 + .16 * sin(16 * a + b)) * sin(b), zc + kant(a, .008 * (1 + .16 * sin(16 * a + b)) * cos(b))[1]) for a in (2 * pi * i / n for i in range(n + 1))] for b in (2 * pi * q / k for q in range(k + 1))]
+            nat(m, G, "Flat", l, 1, T=lambda j, i, k=k: (.02 + .10 * (i % 2), .035 + .025 * abs(2 * j / k - 1)))
     for i in range(n0, len(m.f)):                                           # luta lite åt sidan mot byglarna och ställ på plats
         P, uv, n, mat, lods, sm = m.f[i]
         c_, s_ = cos(lut), sin(lut)
@@ -505,7 +716,7 @@ def cykelstall():
 
 if __name__ == "__main__":
     VAL = sys.argv[sys.argv.index("--") + 4:]
-    for n, f in (("stand", torgstand), ("klocka", klocka), ("cykel", cykelstall)):
+    for n, f in (("stand", torgstand), ("klocka", klocka), ("visare", visare), ("cykel", cykelstall)):
         if not VAL or n in VAL:
             f()
     mo.spara()
