@@ -1,0 +1,32 @@
+GenericEntity : "{1D39A6CF11B955D1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skotbord.et" {
+ ID "AAF64D66CB6952CB"
+ components {
+  SCR_EditableEntityComponent "{815936EFFC3BDA08}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skötbord (preschool, changing table)"
+    m_Image "{92E8AEAA87865377}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skotbord.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{28CEE76374DBDCAE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{FA8FF6DC3C4C70FB}" {
+     m_iParentID -1
+     m_Mesh "{55B9B9CE9058E7D9}Assets/Props/Nordic/Forskola/SO_Fsk_Skotbord.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+MetaFileClass {
+ Name "{70C1447C9B65AB4C}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C4AE6D4875A66140}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{952E4B600FD7EFA6}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{D06473B526A1C9C7}" {
+     SourceMaterial "SO_Fsk_grafik_A33EB11F179BBC63"
+     AssignedMaterial "{A33EB11F179BBC63}Assets/Props/Nordic/Forskola/Data/SO_Fsk_grafik.emat"
+    }
+    MaterialAssignClass "{3CC75E1A7A126372}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{31AC4A2EDD614985}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{0DC0BD172CB020DF}" {
+     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
+     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Hylla_Leksaker_05 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Hylla_Leksaker_05 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Hylla_Leksaker_05_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

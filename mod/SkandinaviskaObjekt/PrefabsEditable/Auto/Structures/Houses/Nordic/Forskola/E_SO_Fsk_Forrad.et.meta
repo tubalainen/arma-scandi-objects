@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{62F1656DBF624EF0}PrefabsEditable/Auto/Structures/Houses/Nordic/Forskola/E_SO_Fsk_Forrad.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "3E21C0D21AB3600C"
+ components {
+  MeshObject "{383AE329DFB4E030}" {
+   Object "{F08E2DBB4FB6B476}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{F47ADABC69B6122E}" {
+  }
+ }
+}

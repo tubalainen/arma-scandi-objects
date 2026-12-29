@@ -1,0 +1,12 @@
+DecalEntity : "{BAA55688399B3545}Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et" {
+ ID "E94D0CFCD64EC849"
+ components {
+  Hierarchy "{57CFBF964E668CE4}" {
+  }
+ }
+ scale 1
+ FarPlane 10
+ TerrainOnly 1
+ ClutterOccluder 1
+ Mat "{92E70FB26FCE86F4}Assets/Props/Nordic/Forskola/Data/SO_Fsk_barmark.emat"
+}

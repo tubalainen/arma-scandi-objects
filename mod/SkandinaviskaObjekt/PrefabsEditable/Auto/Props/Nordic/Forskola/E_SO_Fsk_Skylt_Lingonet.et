@@ -1,0 +1,34 @@
+GenericEntity : "{8CC9E2961DD60000}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et" {
+ ID "0243815D0BBE702C"
+ components {
+  SCR_EditableEntityComponent "{F152E5782F104EFD}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Lingonet (preschool, sign, Lingonet)"
+    m_Image "{4489A167DC372F73}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Lingonet.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F107C5FD8C1BE93A}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{6B21AE4F3ABFA5FA}" {
+     m_iParentID -1
+     m_Mesh "{5994181B7D8EEF4C}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{878B35D2FC5285F3}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

@@ -1,0 +1,39 @@
+MetaFileClass {
+ Name "{CB17CBABC7A3A147}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle_03.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{722D69205668704E}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{35C7424ECD512B50}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{AB6E9AD8387E0340}" {
+     SourceMaterial "SO_Fsk_plysch_brun_5745593DCC8EAE3D"
+     AssignedMaterial "{5745593DCC8EAE3D}Assets/Props/Nordic/Forskola/Data/SO_Fsk_plysch_brun.emat"
+    }
+    MaterialAssignClass "{E17A55627833922D}" {
+     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
+     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Nalle_03 {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

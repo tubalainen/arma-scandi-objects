@@ -1,0 +1,11 @@
+MatPBRDecal {
+ Color .55 .68 .50 1
+ AlphaTest 0.02
+ AlphaMul 1
+ BlendMode AlphaBlend
+ MetalnessScale 0
+ BCRMap "{FB8E570E807D3182}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Matta_BCR.edds"
+ OpacityMap "{809EF644E4AAF71A}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Matta_A.edds"
+ NormalPower 1
+ NMOMap "{0694F7997052BB9B}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Matta_NMO.edds"
+}

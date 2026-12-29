@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "4D5E28063434465C"
+ components {
+  Hierarchy "{28B72CCAFBDE352B}" {
+  }
+  SO_GroundDecalsComponent "{6284F335336BAF15}" {
+  }
+ }
+ {
+ DecalEntity : "{2DC196AB7076AEC9}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_1_7.et" {
+  ID "39569B27E6F671DD"
+  coords 0 0.6 0
+  angles -90 90 0
+  scale 5.4
+ }
+ }
+}

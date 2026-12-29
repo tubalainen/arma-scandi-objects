@@ -59,7 +59,7 @@ def rum():
                 if n in ("hall", "skot") and form.LOD < 2:                              # mattan är uppvikt mot väggen
                     q_ = [(.034, G + .0052), (.020, G + .008), (.0105, G + .018), (.0075, G + .034), (.0072 + dz, G + .105)]
                     for (y0, z0_), (y1, z1_) in zip(q_, q_[1:]):
-                        ruta([(0, y0, z0_), (L, y0, z0_), (L, y1, z1_), (0, y1, z1_)], [(a / 2, b / 2 + .1) for a, b in ((0, z0_ - y0), (L, z0_ - y0), (L, z1_ - y1), (0, z1_ - y1))], golv, Vector((0, z1_ - z0_, y0 - y1)).normalized())
+                        ruta([(0, y0, z0_), (L, y0, z0_), (L, y1, z1_), (0, y1, z1_)], [(a / 2, b / 2 + .1) for a, b in ((0, z0_ - y0), (L, z0_ - y0), (L, z1_ - y1), (0, z1_ - y1))], golv, (0, 1, 0) if z1_ - z0_ > y0 - y1 else (0, 0, 1))                   # golvets eller väggens normal: 45 grader gav en vit blänkstrimma av lampan
                 elif form.LOD < 2 and br != "kakel":
                     lada(0, L, 0, .014, G + .004 + dz, G + .092 + dz, "malat_ljus", .005, adr=0)
                 if form.LOD == 0 and br and br != "kakel":

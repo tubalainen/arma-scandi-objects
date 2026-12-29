@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "AEDCFAC9DD834DD0"
+ components {
+  MeshObject "{CEB97FB6283825E9}" {
+   Object "{ABADF3C3B49D380F}Assets/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{A61723A54F2B0BB7}" {
+  }
+ }
+}

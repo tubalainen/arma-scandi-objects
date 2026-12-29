@@ -1,0 +1,32 @@
+GenericEntity : "{7EC7849BABF74566}Prefabs/Props/Nordic/Forskola/SO_Fsk_Dockvagn.et" {
+ ID "9FCCA69823C204C5"
+ components {
+  SCR_EditableEntityComponent "{F4A8F2CA8CB7D67E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, dockvagn med nalle (preschool, doll's pram with teddy)"
+    m_Image "{112A41D38F903166}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Dockvagn.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{03D37122E658FC9E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A50A8F35F6A6C698}" {
+     m_iParentID -1
+     m_Mesh "{EAA5229D2F03AA6C}Assets/Props/Nordic/Forskola/SO_Fsk_Dockvagn.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

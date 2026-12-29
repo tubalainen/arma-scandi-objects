@@ -1,0 +1,32 @@
+GenericEntity : "{A5425623A068E067}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.et" {
+ ID "08E506D5DE3A1652"
+ components {
+  SCR_EditableEntityComponent "{4360BCA580B5E0F4}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, trehjuling, gul (preschool, tricycle, yellow)"
+    m_Image "{72551D48ADB0003E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Trehjuling_Gul.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{DE8998B95DA9B18B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3EF987E5D09CA87F}" {
+     m_iParentID -1
+     m_Mesh "{21F71FE5444678F2}Assets/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

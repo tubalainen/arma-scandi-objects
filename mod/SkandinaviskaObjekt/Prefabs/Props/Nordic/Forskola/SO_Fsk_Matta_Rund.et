@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "22CA01602E6D1E8D"
+ components {
+  MeshObject "{902F0B456FB055C8}" {
+   Object "{75C1642BF6B323CA}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{3E2449D527C003FD}" {
+  }
+ }
+}

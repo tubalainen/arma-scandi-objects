@@ -1,0 +1,65 @@
+MetaFileClass {
+ Name "{E209132B94E63B2A}Assets/Props/Nordic/Forskola/SO_Fsk_Tvattstall.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{882AEDBF28D6F207}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{415153B057712C06}" {
+     SourceMaterial "SO_Fsk_grafik_A33EB11F179BBC63"
+     AssignedMaterial "{A33EB11F179BBC63}Assets/Props/Nordic/Forskola/Data/SO_Fsk_grafik.emat"
+    }
+    MaterialAssignClass "{580D0E6B69E0023C}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
+    MaterialAssignClass "{6DB6599A0A704692}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{A9C47EC037E3D05D}" {
+     SourceMaterial "SO_Fsk_spegel_BB9A175C190CECB3"
+     AssignedMaterial "{BB9A175C190CECB3}Assets/Props/Nordic/Forskola/Data/SO_Fsk_spegel.emat"
+    }
+    MaterialAssignClass "{2F21809B31A2CF37}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Tvattstall {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Tvattstall {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Tvattstall_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

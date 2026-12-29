@@ -1,0 +1,32 @@
+GenericEntity : "{48ABE09E33396007}Prefabs/Props/Nordic/Forskola/SO_Fsk_Docksang.et" {
+ ID "4BEA457D2E284034"
+ components {
+  SCR_EditableEntityComponent "{73C1D72D37993E47}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, docksäng (preschool, doll's bed)"
+    m_Image "{1B8CFD6C0214B3F9}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Docksang.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D56A52C4AE3F4B11}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{884B0E9735B5BBEA}" {
+     m_iParentID -1
+     m_Mesh "{980720AA9E5F3147}Assets/Props/Nordic/Forskola/SO_Fsk_Docksang.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

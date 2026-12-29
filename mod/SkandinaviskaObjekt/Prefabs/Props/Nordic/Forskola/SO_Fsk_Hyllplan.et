@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "EE79B40AFC6578BE"
+ components {
+  MeshObject "{22E81FDF4CDEA6C3}" {
+   Object "{6AE5100DB89A65D1}Assets/Props/Nordic/Forskola/SO_Fsk_Hyllplan.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{D32DA979315C94E2}" {
+  }
+ }
+}

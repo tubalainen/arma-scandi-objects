@@ -1,0 +1,32 @@
+GenericEntity : "{B2394E2999BA7062}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.et" {
+ ID "2D4B9C7CBF84296F"
+ components {
+  SCR_EditableEntityComponent "{248AB59649A9453D}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, lågt bord, runt (preschool, low round table)"
+    m_Image "{F2E289DEBB181CB1}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Bord_Runt.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7C5BE792D3238A27}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{19187BF2A29B4CFA}" {
+     m_iParentID -1
+     m_Mesh "{080469031BD844BD}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}
