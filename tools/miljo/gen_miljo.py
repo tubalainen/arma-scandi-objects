@@ -34,6 +34,7 @@ mapp = lambda n: PP if n.startswith(PROPS) else P
 STORLEK, VARIANT = 1., {"b": 1.8, "c": 2.8}                                    # dropparnas storlek, och de som provas bredvid
 SLOT = {n: f"SO_Miljo_{n}_{gid(mrel(n))}" for n in ALLA}
 PTC2 = "Particles/Nordic/SO_Fontan_Granit.ptc"
+LJUDKALLA = "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Ljud_Fontan.et"                          # sätts ut av SO_SoundFollowComponent, så att ljudet följer med när fontänen flyttas
 PTC, ACP = "Particles/Nordic/SO_Fontan.ptc", "Sounds/Nordic/SO_Fontan.acp"
 R = rdb.parse_rdb(wb.Install().game_addons / "data" / "resourceDatabase.rdb")
 ref = lambda p: f"{{{R[p]}}}{p}"
@@ -72,6 +73,7 @@ def material():
     for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3), ("FontFilm", ".060 .068 .066", .26, .05, .22, 3)):
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
            f' GlobalMapsUVTransform MatUVTransform "{{{gid("uvg:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n}}\n', "EMATResourceClass")
+    ut(mrel("KlockVisare"), "MatPBRBasic {\n Color .030 .030 .029 1\n RoughnessScale .55\n MetalnessScale 0\n}\n", "EMATResourceClass")      # visarna har ben: lagrat material (MatPBRMulti) följer inte med benen
     ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .50 .47 .40 1\n Emissive 1 .70 .42 1\n EmissiveLV 6\n CastShadow 0\n ReceiveShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
     roll = next(p for p in R if p.lower().endswith("achillea_millefolium_bcr.edds") and "_aut" not in p.lower())[:-8]
     vag = lambda m: f'"{ref(m[1].replace("ROLL", roll[:-1] if roll.endswith("_") else roll))}"'
@@ -237,6 +239,7 @@ def ljud():
     b("     X 30\n", "     X 15\n")
     b("     X 10\n", "     X 3\n", 2)
     ut(ACP, t, "AudioProjectResourceClass")
+    ut(LJUDKALLA, f'GenericEntity : "{ref("Prefabs/Sounds/Sources/SoundSource_Base.et")}" {{\n ID "{gid("id:ljudkalla")}"\n components {{\n  StaticSoundComponent "{{56B7086A4B90F246}}" {{\n   Filenames {{\n    "{egen(ACP)}"\n   }}\n  }}\n }}\n}}\n', "EntityPrefabResourceClass")
 
 
 LJUD = "Sounds/Environment/Ambients2D/Samples/Panned/Environment_River_Slow_LP.wav"
@@ -299,7 +302,7 @@ def prefabar():
         return f'  GenericEntity {{\n   ID "{gid(f"id:{n}:{k}")}"\n   components {{\n    MeshObject "{{{gid(f"mo:{n}:{k}")}}}" {{\n     Object "{egen(f"{A}/SO_{xob}.xob")}"\n    }}\n    Hierarchy "{{{gid(f"hi:{n}:{k}")}}}" {{\n    }}\n   }}\n   coords 0 {y:g} 0\n  }}\n'
     arv = lambda n, inre: f'StaticModelEntity : "{egen(pr("Fontan_01_Torr"))}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{inre} }}\n}}\n'
     effekt = (f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC)}"\n  }}\n'
-              f'  GenericEntity : "{ref("Prefabs/Sounds/Sources/SoundSource_Base.et")}" {{\n   ID "{gid("id:ljud")}"\n   components {{\n    StaticSoundComponent "{{56B7086A4B90F246}}" {{\n     Filenames {{\n      "{egen(ACP)}"\n     }}\n    }}\n'
+              f'  GenericEntity {{\n   ID "{gid("id:ljud")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud")}}}" {{\n     m_rSound "{egen(LJUDKALLA)}"\n    }}\n'
               f'    Hierarchy "{{{gid("hi:ljud")}}}" {{\n    }}\n   }}\n   coords 0 .8 0\n  }}\n')
     ut(pr("Fontan_01"), arv("Fontan_01", barn("Fontan_01", "Fontan_Vatten", "vatten") + effekt), "EntityPrefabResourceClass")
     ut(pr("Fontan_01_Lov"), arv("Fontan_01_Lov", barn("Fontan_01_Lov", "Fontan_Lov", "lov")), "EntityPrefabResourceClass")
@@ -321,7 +324,7 @@ def torget(bas, pr, barn, skrap, metall, tra, LATT):
     ut(pr("Fontan_02_Torr"), bas("Fontan_Granit", 6000, f'  SCR_MapDescriptorComponent "{{{gid("karta2")}}}" {{\n   MainType Fountain\n  }}\n'), ET)
     ut(pr("Fontan_02"), arv(pr("Fontan_02_Torr"), barn("Fontan_02", "Fontan_Granit_Vatten", "vatten")
        + f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt2")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC2)}"\n  }}\n'
-       + f'  GenericEntity : "{ref("Prefabs/Sounds/Sources/SoundSource_Base.et")}" {{\n   ID "{gid("id:ljud2")}"\n   components {{\n    StaticSoundComponent "{{56B7086A4B90F246}}" {{\n     Filenames {{\n      "{egen(ACP)}"\n     }}\n    }}\n'
+       + f'  GenericEntity {{\n   ID "{gid("id:ljud2")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud2")}}}" {{\n     m_rSound "{egen(LJUDKALLA)}"\n    }}\n'
          f'    Hierarchy "{{{gid("hi:ljud2")}}}" {{\n    }}\n   }}\n   coords 0 .5 0\n  }}\n'), ET)
     # gatlyktan: spelets StreetLampComponent tänder glaset och ljuset när det blir mörkt
     ut(pr("Gatlykta_Glas"), f'''GenericEntity : "{ref("Prefabs/Structures/Core/DestructibleGlass_Base.et")}" {{

@@ -132,6 +132,88 @@ def prov():
     return K.spel(rensa=False)
 
 
+def klocka():
+    """Går visarna? Spelets klocka och moraklockan bredvid varianter av våra visare, vid tre tider."""
+    torr()
+    if not K.imp(("Torgklocka_Visare",), [K.SRC / K.A / f"Data/SO_Miljo_TorgVara_{x}.tif" for x in ("BCR", "NMO")]):
+        return False
+    rad = next(p for p in plats() if p.split()[1] == "torgkl" and float(p.split()[2]) < 1)
+    n = rad.split()[0]
+    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205"], lambda: ["12000 ut"]
+    K.bygg("park")
+    f = K.SRC / K.SKRIPT                                                       # bara i provet: skriv när ljudet sätts ut och tas bort
+    f.write_text(f.read_text(encoding="utf-8").replace("		m_vLast = owner.GetOrigin();\n", "		m_vLast = owner.GetOrigin();\n		Print(\"[SO] MI LJUDKALLA ny vid \" + m_vLast.ToString() + \" av \" + this.ToString());\n").replace("		if (m_Sound)\n", "		Print(\"[SO] MI LJUDKALLA bort \" + (m_Sound != null).ToString() + \" \" + this.ToString());\n		if (m_Sound)\n"), encoding="utf-8", newline="\n")
+    xob = K.gref(f"{K.A}/SO_Torgklocka_Visare.xob", K.IN)
+    meta = K.ren(K.IN / (K.prel("Torgklocka") + ".meta"))
+    comp = """ components {
+  SignalsManagerComponent "{5A07E57A11D1DEA1}" {
+  }
+  MeshObject "{%s}" {
+   Object "%s"
+  }
+  ProcAnimComponent "{5A07E57A11D1DEA3}" {
+   Parameters {
+    ProcAnimParams "{5A07E57A11D1DEA4}" {
+     ResourceName "{8874E8B89A7D57F1}anims/proc/Clock_hands.pap"
+     BoneNames {
+      "HourHand" "MinuteHand" ""
+     }
+     SimulateOnDedicatedServer 0
+    }
+   }
+  }
+ }
+"""
+    egen = comp % ("5A07E57A11D1DEA2", xob)
+    bas = 'GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {\n'
+    t = K.ren(K.IN / K.prel("Torgklocka"))
+    assert t.count("  GenericEntity {\n") == 2
+    V = {"A": "GenericEntity {\n" + egen + "}\n", "B": "GenericEntity {\n" + egen + " Flags 0x403 0\n}\n", "C": bas + comp % ("5872F0EB7FA40561", xob) + "}\n",
+         "D": t.replace("   coords 0 3.47 0\n", "   coords 0 3.47 0\n   Flags 0x403 0\n")}
+    L, x = ["12000 ut", "1500 tid 14.5"], -9
+    namn = []
+    for k, v in V.items():
+        rel = f"Prefabs/MiljoProv/Visare_{k}.et"
+        res = f"{{{K.gid(rel)}}}{rel}"
+        K.skriv(K.SRC / rel, v)
+        K.skriv(K.SRC / (rel + ".meta"), re.sub(r'Name "[^"]+"', f'Name "{res}"', meta, count=1))
+        namn.append((k, res, 0 if k == "D" else 1.5))
+    namn += [("universal", "{25B473F35DCBDA7A}Prefabs/Props/Civilian/ClockUniversal_01.et", 1.5), ("golv", "{108B2B2A04700231}Prefabs/Props/Furniture/ClockFloor_01.et", 0), ("mora", K.gref("Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Bla.et", K.MOD), 0)]
+    for i, (k, res, h) in enumerate(namn):
+        L.append(f"300 modell {n} {-9 + 3 * i} 6 {res} {h} 0")
+    for tid in (10.25, 17.75):
+        L += [f"4000 tid {tid}", "300 klocka"]
+        for i, (k, res, h) in enumerate(namn):
+            y = 3.4 if k == "D" else 1.6
+            L += [f"1500 mark {n} {-9 + 3 * i} {y} 7.6 {-9 + 3 * i} {y} 6", f"500 bild kl_{k}_{int(tid)}"]
+    # ljudet ska följa fontänen: nära, sedan flytta den 40 m och lyssna på gamla och nya platsen
+    L += ["6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore", "6000 mark f1 40 1.3 1.6 40 .3 0", "300 bild ljud_fore40", "6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore2", "200 flytta f1 40 0 0"] + [x for k, u in (("gamla", -40), ("mitt", -20), ("nya", 1.2), ("bortom", 40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")] + ["200 riv f1"] + [x for k, u in (("riven", 1.2), ("riven_gamla", -40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")]
+    K.skriv(K.TMP / "plan.txt", "\n".join(L) + "\n")
+    return K.spel(rensa=False)
+
+
+def torg():
+    """Torget som färdig plats: på plan mark och i 5 och 10 graders slänt, flyttat, och en del i taget rivet."""
+    torr()
+    P = ["f0 torg 0.5 205", "f5 torg 5 205", "f8 torg 10 205"]
+    L = ["12000 ut", "1500 tid 14.5"]
+    for p in P:
+        n, g = p.split()[0], p.split()[2]
+        L += [f"300 delar {n}"]
+        for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("2.5 1.7 4.5", "8 1.2 0"), ("0 16 13", "0 0 0"), ("-1.5 1.7 1.8", "-6 1.6 4"))):
+            L += [f"{4000 if i == 0 else 2500} kam {n} {a} {b}", f"600 bild torg_{g}_{i}"]
+    L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 1.5 4.5 17 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam f5 1.5 4.5 17 0 1 0", "600 bild torg_natt"]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    K.bygg("park")
+    return K.spel(rensa=False)
+
+
+def nat():
+    """Server och två spelare, den ena ansluter sent."""
+    torr()
+    return K.nat()
+
+
 def kyrk():
     satt("kyrk")
     K.bygg("park")
@@ -166,14 +248,14 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 12)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 20 if "nat" in steg else 12)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "klocka": klocka, "torg": torg}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1

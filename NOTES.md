@@ -803,3 +803,8 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - **`dampa.py` och egna texturer:** verktyget läser texturerna ur `mod\`. Finns texturen inte där räknas den som helt vit, och färgen sänks alldeles för mycket (gravstenarna blev nästan svarta). `SO_Miljo_Grav_*` är därför undantagna. Lager 2 och 3 dämpas också: sätt dem ljusare så att flagor och rost syns.
 - **Provaddonet får inte hämta färdiga `.xob` ur `mod\`** för modeller som ska byggas om. Då tror importen att de är klara, och provet visar de gamla modellerna.
 - Nyregistrerade texturer ger "Wrong GUID" i första importen. `run_miljo.py` kör om importen en gång.
+- **"Wrong GUID" som inte går bort:** importen kan ge en textur ett nytt id i `.edds.meta`. Texturen syns ändå, eftersom sökvägen stämmer. `ratt_id()` i `run_miljo.py` skriver tillbaka vårt id, både före provet och efter importen.
+- **Halvstarka masker syns inte i spelet.** Lav, rost och smuts i MASK-texturen måste ha en tydlig gräns, annars försvinner de.
+- **Torgklockans visare:** en egen modell med benen `HourHand` och `MinuteHand`, som spelets `Clock_hands.pap` vrider. Två barn i prefaben, det bakre vridet 180 grader. Metafilen måste ha `ExportSkinning 1` och `ExportSceneHierarchy 1`.
+- **Varor och väv (`vara_tex.py`):** egen atlas `TorgVara`. Tunn väv delas i trianglar längs samma diagonal på båda sidor, annars sticker insidan ut genom utsidan.
+- **Prov med två spelare:** `stad_prov.py slot nat`. Spelare 1 är inne när allt sätts ut, spelare 2 ansluter sent. Servern flyttar, spelare 2 river, och Game Master stängs och öppnas igen.

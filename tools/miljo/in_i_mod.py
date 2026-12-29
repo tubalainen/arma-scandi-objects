@@ -82,7 +82,8 @@ def installera():
                     m.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, m)
                     n += 1
-    print("filer lagda i mod", n)
+    shutil.copyfile(HERE / "skript" / Path(K.SKRIPT).name, MOD / K.SKRIPT)
+    print("filer lagda i mod", n, "+ skriptet", K.SKRIPT)
     rader = {r.split("|")[1]: r.split("|") for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines() if re.search(r"/(SO_\w+)\.et", r)[1] in NAMN}
     mf = K.ROOT / "tools/gm/matt.txt"
     t = mf.read_bytes().decode("utf-8")

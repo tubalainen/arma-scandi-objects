@@ -204,7 +204,7 @@ if __name__ == "__main__":
     l = np.sqrt(dx * dx + dy * dy + 1)
     sr = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 0, 1) ** (1 / 2.4) - .055)
     b8 = lambda a: (np.clip(a, 0, 1) * 255).round().astype("uint8")
-    Image.fromarray(b8(np.dstack([sr(np.clip(F, 0, 1)), RU])), "RGBA").save(sys.argv[1] + "/SO_Miljo_TorgVara_BCR.tif", compression=None)
+    Image.fromarray(b8(np.dstack([sr(np.clip(F * .78, 0, 1)), RU])), "RGBA").save(sys.argv[1] + "/SO_Miljo_TorgVara_BCR.tif", compression=None)
     Image.fromarray(b8(np.dstack([.5 - dx / l * .5, .5 + dy / l * .5, np.zeros_like(H), np.ones_like(H)])), "RGBA").save(sys.argv[1] + "/SO_Miljo_TorgVara_NMO.tif", compression=None)
     if len(sys.argv) > 2:
         Image.fromarray(b8(sr(np.clip(F, 0, 1)))).resize((1400, 1400)).save(sys.argv[2])

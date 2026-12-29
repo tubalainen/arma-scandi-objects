@@ -441,6 +441,27 @@ class SO_MiljoProv
 		Lista("WB", "efter_flytt", e, PLATS[i]);
 	}
 
+	static void Delar(IEntity e, string namn)
+	{
+		SCR_EditorLinkComponent lk = SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent));
+		if (!lk || !lk.GetLinkedChildren())
+		{
+			Say("FEL torget har inga delar");
+			return;
+		}
+		foreach (int i, IEntity d : lk.GetLinkedChildren())
+		{
+			if (!d)
+			{
+				Say("DEL " + namn + " " + i.ToString() + " borta");
+				continue;
+			}
+			vector m[4];
+			d.GetWorldTransform(m);
+			Say("DEL " + namn + " " + i.ToString() + " " + FilePath.StripPath(d.GetPrefabData().GetPrefabName()) + " lutar " + (Math.Acos(Math.Clamp(m[1][1], -1, 1)) * Math.RAD2DEG).ToString(-1, 2) + " hojd over mark " + (m[3][1] - Y(m[3][0], m[3][2])).ToString(-1, 3) + " egen " + (SCR_EditableEntityComponent.GetEditableEntity(d) != null).ToString());
+		}
+	}
+
 	static void Kvar(string sida, string nar, int i)
 	{
 		s_aFunna.Clear();
@@ -484,6 +505,12 @@ class SO_MiljoProv
 		else if (v[1] == "tid")
 		{
 			Tid(v[2].ToFloat());
+		}
+		else if (v[1] == "klocka")
+		{
+			GameSignalsManager sm = GetGame().GetSignalsManager();
+			ChimeraWorld kw = ChimeraWorld.CastFrom(GetGame().GetWorld());
+			Say("KLOCKA signal " + sm.GetSignalValue(sm.AddOrFindSignal("TimeOfDay")).ToString() + " spelets tid " + kw.GetTimeAndWeatherManager().GetTimeOfTheDay().ToString());
 		}
 		else if (v[1] == "vind")
 			Vind(v[2].ToFloat());
@@ -541,6 +568,14 @@ class SO_MiljoProv
 			PLATS[i].Split(" ", pl, true);
 			Granne(s_aEnt[i], v[3], Vector(v[4].ToFloat(), 0, v[5].ToFloat()), pl[3].ToFloat() + v[6].ToFloat(), vector.Zero, vector.Zero);
 		}
+		else if (v[1] == "delar" && i >= 0 && s_aEnt[i])		// torget: hur varje del står
+			Delar(s_aEnt[i], PLATS[i]);
+		else if (v[1] == "rivdel" && i >= 0 && s_aEnt[i])		// torget: riv en enda del
+		{
+			SCR_EditorLinkComponent lk = SCR_EditorLinkComponent.Cast(s_aEnt[i].FindComponent(SCR_EditorLinkComponent));
+			if (lk && lk.GetLinkedChildren())
+				Riv(lk.GetLinkedChildren()[v[3].ToInt()], v[2]);
+		}
 		else if (v[1] == "flytta" && i >= 0 && s_aEnt[i])		// plats, dx, dz, vridning: som när en Game Master flyttar och vrider
 			Flytta(i, v[3].ToFloat(), v[4].ToFloat(), v[5].ToFloat());
 		else if (v[1] == "gang" && i >= 0 && s_aEnt[i])		// plats, namn, sex tal: hur långt en gubbes kapsel kommer
@@ -562,6 +597,9 @@ class SO_MiljoProv
 		{
 			if (!e.GetParent() && vector.DistanceXZ(e.GetOrigin(), p) < 0.5)
 				return e;
+			IEntity r = e.GetRootParent();		// torget: roten har ingen egen modell
+			if (r && r != e && !r.GetVObject() && vector.DistanceXZ(r.GetOrigin(), p) < 0.5)
+				return r;
 		}
 		return null;
 	}
@@ -569,6 +607,12 @@ class SO_MiljoProv
 	static vector MpPlats(int i)
 	{
 		int rad = i / 14;
+		if (OBJ[i].StartsWith("torg "))		// 20 meter brett: får en egen plats
+		{
+			vector q = "1475 0 2850";
+			q[1] = Y(q[0], q[2]);
+			return q;
+		}
 		vector p = Vector(1500 + 14 * (i - rad * 14), 0, 2840 + 16 * rad);
 		p[1] = Y(p[0], p[2]);
 		return p;
@@ -588,10 +632,79 @@ class SO_MiljoProv
 		Say("SERVER satt objekt");
 	}
 
+	static const vector MPFLYTT = "0 0 5";		// dit servern flyttar några objekt medan båda spelarna är inne
+	static const ref array<string> MPFLYTTAS = {"font", "dammros", "torgkl", "kgrind", "lykt1", "stand"};
+
+	static IEntity HittaMp(int i)
+	{
+		IEntity e = Hitta(i, MpPlats(i));
+		if (!e)
+			e = Hitta(i, MpPlats(i) + MPFLYTT);
+		return e;
+	}
+
+	static IEntity HittaKort(string kort)
+	{
+		foreach (int i, string s : OBJ)
+		{
+			if (s.StartsWith(kort + " "))
+				return HittaMp(i);
+		}
+		return null;
+	}
+
+	static void MpFlytta()
+	{
+		foreach (int i, string s : OBJ)
+		{
+			string k = s.Substring(0, s.IndexOf(" "));
+			if (!MPFLYTTAS.Contains(k))
+				continue;
+			IEntity e = Hitta(i, MpPlats(i));
+			SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+			if (!ed)
+			{
+				Say("FEL gar inte att flytta " + k);
+				continue;
+			}
+			vector t[4];
+			e.GetWorldTransform(t);
+			t[3] = t[3] + MPFLYTT;
+			t[3][1] = Y(t[3][0], t[3][2]);
+			Say("SERVER flyttar " + k + " " + ed.SetTransform(t, true).ToString());
+		}
+	}
+
 	static void MpLista(string sida, string nar)
 	{
 		foreach (int i, string s : OBJ)
-			Lista(sida, nar, Hitta(i, MpPlats(i)), s.Substring(0, s.IndexOf(" ")));
+		{
+			string k = s.Substring(0, s.IndexOf(" "));
+			IEntity e = HittaMp(i);
+			Lista(sida, nar, e, k);
+			if (e && MPFLYTTAS.Contains(k))
+				Say("PLATS " + sida + " " + nar + " " + k + " z " + (e.GetOrigin()[2] - MpPlats(i)[2]).ToString(-1, 2));
+		}
+	}
+
+	static void Gm(bool oppen)
+	{
+		SCR_EditorManagerEntity ed = SCR_EditorManagerEntity.GetInstance();
+		if (!ed)
+		{
+			Say("FEL ingen Game Master");
+			return;
+		}
+		if (oppen)
+			ed.Open(false);
+		else
+			ed.Close(false);
+	}
+
+	static string GmLage()
+	{
+		SCR_EditorManagerEntity ed = SCR_EditorManagerEntity.GetInstance();
+		return " GM oppen " + (ed && ed.IsOpened()).ToString();
 	}
 
 	// grinden och lyktorna: samma läge ska synas hos alla
@@ -600,12 +713,12 @@ class SO_MiljoProv
 		foreach (int i, string s : OBJ)
 		{
 			string k = s.Substring(0, s.IndexOf(" "));
-			IEntity e = Hitta(i, MpPlats(i));
+			IEntity e = HittaMp(i);
 			if (!e)
 				continue;
-			if (k == "grind")
+			if (k == "grind" || k == "kgrind")
 			{
-				Say("EXTRA " + sida);
+				Say("EXTRA " + sida + " " + k);
 				Grind(e, oppna);
 			}
 			if (k != "lykt1" && k != "lykt2")
@@ -629,9 +742,16 @@ class SO_MiljoProv
 		{
 			int f = s_mFas.Get(id) + 1;
 			s_mFas.Set(id, f);
-			if (f != 8)
+			if (id == 1 && f == 5)		// medan spelare 1 är inne, som när en Game Master sätter ut dem
+				MpUt();
+			if (id == 2 && f == 45)
+			{
+				MpFlytta();
+				GetGame().GetCallqueue().CallLater(MpLista, 3000, false, "SERVER", "flyttat");
+			}
+			if (f != 12)
 				continue;
-			vector p = MpPlats(0) + "-7 0 -3";
+			vector p = MpPlats(0) + Vector(-7, 0, -3 - 1.5 * id);
 			p[1] = Y(p[0], p[2]) + 0.1;
 			EntitySpawnParams ep = new EntitySpawnParams();
 			ep.TransformMode = ETransformMode.WORLD;
@@ -652,38 +772,101 @@ class SO_MiljoProv
 		}
 	}
 
+	// 1-13: se allt, öppna och stäng Game Master två gånger, bilder. Sedan flyttar servern några, spelare 2 river allt och Game Master öppnas igen.
 	static void Klient()
 	{
 		int nu = System.GetTickCount();
 		if (nu < s_iNasta || s_bKlar)
 			return;
 		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
-		if (!pc || !ChimeraCharacter.Cast(pc.GetControlledEntity()))
+		if (!pc)
 			return;
 		if (s_iId == 0)
 		{
+			if (!ChimeraCharacter.Cast(pc.GetControlledEntity()))
+				return;
 			s_iId = pc.GetPlayerId();
-			s_iNasta = nu + 12000;
+			s_iNasta = nu + 10000;
 			return;
 		}
 		string jag = "KLIENT" + s_iId.ToString();
 		s_iSteg++;
+		s_iNasta = nu + 3000;
+		array<string> vyer = {"dammros 2.6 1.6 3.4 0 .1 0", "torgkl .5 3.3 2.2 0 3.45 0", "torgkl -.5 3.3 -2.2 0 3.45 0", "kgrind 1.4 1.8 5.4 0 .9 0", "stand 1.9 1.75 4.6 0 1.2 0", "lykt1 2.5 1.8 6 0 1.7 0"};
 		if (s_iSteg == 1)
 		{
 			MpLista(jag, "ute");
 			MpExtra(jag, false);
+			Say("LJUD " + jag + " nara fontanen");
 			Say("shot " + jag + "_ute");
-			s_iNasta = nu + 3000;
+			s_iNasta = nu + 6000;
 		}
-		else if (s_iSteg == 2 && System.IsCLIParam("soRiv"))
+		else if (s_iSteg == 2 || s_iSteg == 10)
+			Gm(true);
+		else if (s_iSteg >= 3 && s_iSteg <= 8)
 		{
-			pc.SO_MiRiv();
-			s_iNasta = nu + 9000;
+			array<string> v = {};
+			vyer[s_iSteg - 3].Split(" ", v, true);
+			IEntity e = HittaKort(v[0]);
+			if (e)
+				Kam(e.CoordToParent(Vec(v, 1)), e.CoordToParent(Vec(v, 4)));
+			s_iNasta = nu + 2500;
+			GetGame().GetCallqueue().CallLater(Say, 2000, false, "shot " + jag + "_" + v[0] + s_iSteg.ToString());
+		}
+		else if (s_iSteg == 9 || s_iSteg == 12)
+		{
+			Say(jag + GmLage());
+			Gm(false);
+		}
+		else if (s_iSteg == 11)
+		{
+			Say(jag + " igen" + GmLage());
+			MpLista(jag, "gmigen");
+		}
+		else if (s_iSteg == 13)
+		{
+			Say(jag + " stangd" + GmLage());
+			MpLista(jag, "stangt");
+		}
+		else if (s_iSteg < 100)		// vänta på servern: flytten
+		{
+			IEntity f = HittaKort("font");
+			if (f && f.GetOrigin()[2] - MpPlats(0)[2] > 2)
+			{
+				s_iSteg = 100;
+				s_iNasta = nu + 5000;
+			}
+		}
+		else if (s_iSteg == 101)
+		{
+			MpLista(jag, "flyttat");
+			MpExtra(jag, false);
+			s_iNasta = nu + 12000;
+			if (!System.IsCLIParam("soRiv"))
+				s_iNasta = nu + 24000;
+		}
+		else if (s_iSteg == 102)
+		{
+			if (System.IsCLIParam("soRiv"))
+				pc.SO_MiRiv();
+			s_iNasta = nu + 15000;
+		}
+		else if (s_iSteg == 103)
+		{
+			MpLista(jag, "rivet");
+			Say("LJUD " + jag + " fontanen riven");
+			Say("shot " + jag + "_rivet");
+			s_iNasta = nu + 6000;
+		}
+		else if (s_iSteg == 104)
+			Gm(true);
+		else if (s_iSteg == 105)
+		{
+			Say(jag + " efter rivning" + GmLage());
+			Gm(false);
 		}
 		else
 		{
-			MpLista(jag, "slut");
-			Say("shot " + jag + "_slut");
 			Say("KLIENT klar");
 			s_bKlar = true;
 		}
@@ -692,7 +875,7 @@ class SO_MiljoProv
 	static void MpRiv()
 	{
 		foreach (int i, string s : OBJ)
-			Riv(Hitta(i, MpPlats(i)), s.Substring(0, s.IndexOf(" ")));
+			Riv(HittaMp(i), s.Substring(0, s.IndexOf(" ")));
 		GetGame().GetCallqueue().CallLater(MpLista, 5000, false, "SERVER", "rivet");
 	}
 
@@ -719,7 +902,6 @@ class SO_MiljoProv
 		}
 		else if (Replication.IsServer())
 		{
-			GetGame().GetCallqueue().CallLater(MpUt, 4000, false);
 			GetGame().GetCallqueue().CallLater(Server, 1000, true);
 		}
 		else

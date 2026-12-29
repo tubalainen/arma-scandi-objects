@@ -484,12 +484,13 @@ class Visare(M):
             o.parent = bpy.data.objects[N]
             o.modifiers.new("Armature", "ARMATURE").object = o.parent
             kvar = set(range(len(o.data.vertices)))
+            stomme = o.vertex_groups.new(name="Stomme")                      # samma ordning som benen
             for n, z in s.PLAN:
                 v = [q.index for q in o.data.vertices if abs(q.co.y - z) < .0026]
                 assert v, (name, n)
                 o.vertex_groups.new(name=n).add(v, 1, "REPLACE")
                 kvar -= set(v)
-            o.vertex_groups.new(name="Stomme").add(list(kvar), 1, "REPLACE")
+            stomme.add(list(kvar), 1, "REPLACE")
         return o
 
 
