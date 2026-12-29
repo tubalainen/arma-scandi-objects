@@ -3,6 +3,8 @@ Fram är -Y, vänster (V) är +X, meter. Allt utom grundkroppen är eget."""
 import bpy, math
 import numpy as np
 from mathutils import Matrix, Vector
+import functools
+print = functools.partial(print, flush=True)
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 HBM = "human_base_meshes_bundle.blend"
@@ -180,6 +182,52 @@ class Figur:
         Rm = bas(a, b) @ bas(q - p, (0, -1, 0)).transposed()
         return Vector(mal) - Rm @ (Vector(vila) * m - p), Rm
 
+    def tryck(s, finger, mal, grans=((-12, 85), (6, 95), (4, 62), (-14, 14)), varv=6, tyst=False):
+        """Böjer ett finger så att spetsen når målet. finger = "aV" osv. Ändrar s.grepp."""
+        g, h = finger
+        B_ = [n for n in s.NAMN if n[0] == g and n[1].isdigit() and n[2] == h]
+        G = s.grepp.setdefault(h, {})
+        x = list(G.get(g, (30, 40, 25, 0)))[:4] + [0] * (4 - len(G.get(g, (30, 40, 25, 0))))
+        x = x[:4]
+
+        def fel(q):
+            G[g] = tuple(q)
+            for n in B_:
+                s._ben(n)
+            return (s.led(B_[-1], True) - Vector(mal)).length + .00002 * abs(q[0] - q[1]) + (.00002 * abs(q[1] * .62 - q[2]) if g != "t" else 0)
+        b, st = fel(x), 24.
+        for _ in range(varv * 3):
+            for i in range(4 if g != "t" else 3):
+                for d in (st, -st):
+                    y = list(x)
+                    y[i] = min(grans[i][1], max(grans[i][0], y[i] + d))
+                    e = fel(y)
+                    if e < b:
+                        x, b = y, e
+            st *= .72
+        fel(x)
+        if tyst:
+            return b
+        print("finger", finger, [round(v) for v in x], "rest", round(b * 1000, 1), "mm")
+
+    def sok_hand(s, stall_, fingrar, grid):
+        """Prövar små förflyttningar av handen tills alla fingrar når sina mål. stall_(d) ställer armen, fingrar = [(finger, mål, gränser eller None)]."""
+        bast = None
+        for steg_ in grid:
+            mitt_ = bast[1] if bast else Vector((0, 0, 0))
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    for k in (-1, 0, 1):
+                        d = mitt_ + Vector((i, j, k)) * steg_
+                        stall_(d)
+                        e = sum(s.tryck(f, m, **({"grans": g} if g else {}), varv=3, tyst=True) ** 2 for f, m, g in fingrar) + .02 * d.length_squared
+                        if bast is None or e < bast[0]:
+                            bast = e, d
+        stall_(bast[1])
+        print("hand flyttad", [round(x * 1000) for x in bast[1]], "mm")
+        for f, m, g in fingrar:
+            s.tryck(f, m, **({"grans": g} if g else {}))
+
     def stall(s, v, w):
         RM, TM = np.array([np.array(s.R[n]) for n in s.NAMN]), np.array([np.array(s.T[n]) for n in s.NAMN])
         return np.einsum("vb,bij,vj->vi", w, RM, v) + w @ TM
@@ -233,7 +281,7 @@ def slata(V, F, vikt, n, k=.6):
     return V
 
 
-def tyg(fig, valj, namn, ut, pinna, krymp=0., styv=.6, massa=.35, kropp=None, bilder=70, vind=None, extra=None, luft=.012):
+def tyg(fig, valj, namn, ut, pinna, krymp=0., styv=.6, massa=.35, kropp=None, bilder=70, vind=None, extra=None, sten=None, vila=14):
     """Plagg ur kroppens ytor som faller på den ställda kroppen. valj = mask per hörn, pinna(p, vikter) = 0..1, extra(bm-lista) kan lägga till ringar (kjol)."""
     V, W, F = fig.V, fig.W, fig.F
     S = bpy.context.scene
@@ -282,6 +330,12 @@ def tyg(fig, valj, namn, ut, pinna, krymp=0., styv=.6, massa=.35, kropp=None, bi
     ror(kol, kropp, W)
     kol.modifiers.new("c", "COLLISION")
     kol.collision.thickness_outer, kol.collision.cloth_friction = .004, 12
+    if sten:                                                                # stenen kommer upp underifrån när han sätter sig
+        sten.modifiers.new("c", "COLLISION")
+        sten.collision.thickness_outer, sten.collision.cloth_friction = .006, 25
+        for b, z in ((1, -1.2), (46, -1.2), (68, 0)):
+            sten.location.z = z
+            sten.keyframe_insert("location", frame=b)
     o = objekt(namn, v2, f2)
     ror(o, v2, w2)
     g = o.vertex_groups.new(name="pin")
@@ -291,8 +345,8 @@ def tyg(fig, valj, namn, ut, pinna, krymp=0., styv=.6, massa=.35, kropp=None, bi
             g.add([i], float(k), "REPLACE")
     c = o.modifiers.new("t", "CLOTH")
     q = c.settings
-    q.quality, q.mass, q.air_damping, q.vertex_group_mass, q.pin_stiffness = 6, massa, 1.5, "pin", 1
-    q.tension_stiffness = q.compression_stiffness = 15
+    q.quality, q.mass, q.air_damping, q.vertex_group_mass, q.pin_stiffness = 8, massa, 1., "pin", 1
+    q.tension_stiffness, q.compression_stiffness = 15, 10
     q.shear_stiffness, q.bending_stiffness, q.shrink_min = 5, styv, krymp
     c.collision_settings.distance_min, c.collision_settings.collision_quality = .004, 4
     c.collision_settings.use_self_collision, c.collision_settings.self_distance_min = True, .004
@@ -301,11 +355,18 @@ def tyg(fig, valj, namn, ut, pinna, krymp=0., styv=.6, massa=.35, kropp=None, bi
         bpy.ops.object.effector_add(type="WIND")
         x = bpy.context.object
         x.rotation_euler, x.field.strength, x.field.noise = [math.radians(a) for a in vind[0]], vind[1], 2
+    import time as _t; _t0 = _t.time()
     for b in range(1, bilder + 1):
         S.frame_set(b)
+        if b % 20 == 0:
+            print("bild", b, round(_t.time() - _t0), "s")
     ut_ = farvat(o)
     for x in (kol, o):
         bpy.data.objects.remove(x)
+    if sten:
+        sten.animation_data_clear()
+        sten.modifiers.clear()
+        sten.location.z = 0
     S.frame_set(1)
     return ut_
 
@@ -369,7 +430,34 @@ def har(bvh, rotter, langd, rng, steg_=.011, avst=.006, falla=1., lock=.0, bort=
             s = d.orthogonal().normalized()
             P.append(p + (s * math.sin(fas + 11 * t) + d.cross(s) * math.cos(fas + 9 * t)) * am * t)
         if max(bvh.find_nearest(q)[3] for q in P) < .055:                   # slingor som står rakt ut i luften tas bort
-            ut.append(P)
+            m = len(P)
+            while m > 6 and bvh.find_nearest(P[m - 1])[3] > avst + .010:    # spetsen ska vila mot kroppen
+                m -= 1
+            ut.append(P[:m])
+    return ut
+
+
+def lockar(H, antal, rng, samla=.86, tj=.0045):
+    """Samlar slingorna i lockar: varje slinga dras mot sin lockledare, mest i spetsen."""
+    L = rng.sample(range(len(H)), min(antal, len(H)))
+    ut = []
+    for k, P in enumerate(H):
+        g = min(L, key=lambda i: (H[i][0] - P[0]).length + .6 * (H[i][min(len(H[i]), len(P)) - 1] - P[min(len(H[i]), len(P)) - 1]).length)
+        Q, a, r = H[g], rng.uniform(0, 6.28), tj * rng.uniform(.3, 1.)
+        n = len(P) - 1
+        ny = []
+        for i, p in enumerate(P):
+            t = i / n
+            q = Q[min(len(Q) - 1, round(t * (len(Q) - 1)))]
+            d = (Q[min(len(Q) - 1, round(t * (len(Q) - 1)) + 1)] - Q[max(0, round(t * (len(Q) - 1)) - 1)])
+            u = d.orthogonal().normalized() if d.length else Vector((1, 0, 0))
+            w = d.normalized().cross(u) if d.length else Vector((0, 1, 0))
+            v = a + 5 * t
+            k_ = samla * float(steg(t, .10, .80)) * (k != g)
+            ny.append(p.lerp(q + (u * math.cos(v) + w * math.sin(v)) * r * (1.15 - t), k_))
+        for _ in range(2):
+            ny = [ny[0]] + [(ny[i - 1] + ny[i] * 2 + ny[i + 1]) / 4 for i in range(1, n)] + [ny[-1]]
+        ut.append(ny)
     return ut
 
 
@@ -431,8 +519,10 @@ def fiol(mat, mork, strang):
 def strake(mat, mork):
     """Stråke längs +X, froschen (handen) vid 0, spetsen vid 0,74. Taglet ligger på -Z."""
     a = slinga("strakpinne", [[(x, 0, .016 - .013 * math.sin(math.pi * x / .74)) for x in (.74 * i / 24 for i in range(25))]], lambda t, _: .0050 - .0014 * t, 8, mat)
-    b = slinga("tagel", [[(.06, 0, -.004), (.4, 0, -.005), (.728, 0, -.004)]], lambda t, _: .0050, 6, mat, .25)
-    v = [(x, s * .0055, z) for x, z0, z1 in ((.045, -.006, .012), (.095, -.006, .012)) for s, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
+    b = slinga("tagel", [[(.05, 0, -.004), (.4, 0, -.005), (.728, 0, -.004)]], lambda t, _: .0050, 6, mat, .25)
+    v = [(x, s * .0068, z) for x, z0, z1 in ((.002, -.009, .013), (.058, -.009, .013)) for s, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
     c = objekt("frosch", v, [(3, 2, 1, 0), (4, 5, 6, 7)] + [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)], mork)
+    mod(c, "BEVEL", width=.002, segments=2)
+    e = slinga("skruv", [[(-.016, 0, .016), (-.004, 0, .016), (.0, 0, .016)]], lambda t, _: .0052, 8, mork)
     d = slinga("spets", [[(.735, 0, .016), (.744, 0, .004), (.728, 0, -.006)]], lambda t, _: .005 - .002 * t, 6, mat)
-    return [a, b, c, d]
+    return [a, b, c, d, e]

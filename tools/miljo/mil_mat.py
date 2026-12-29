@@ -35,6 +35,20 @@ MAT.update({                                                                 # v
     "StangStenMork": (SD + "Stone/Granite_01", (.40, .355, .305), 2, 1.15, 0),
     "StangSkugga": (SD + "Wood/ST_WoodPlain_Rough_01", (.120, .118, .058), 1, 1.3, 0),       # virket innanför lövet: brungrönt, varken ljust eller svart mellan bladen
 })
+MAT.update({                                                                 # stadspark.py (etapp 2)
+    "PavVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.86, .80, .66), 1, 1.25, 0),            # bruten vit linoljefärg
+    "PavGron": (SD + "Wood/ST_WoodPlain_Clean_01", (.13, .22, .15), 1, 1.2, 0),
+    "PavTak": (SD + "Metal/ST_Metal_Hammer_01", (.115, .165, .135), 2, 1.7, .05),            # målad plåt
+    "PavSten": (SD + "Stone/Granite_01", (.50, .48, .45), 2, 1.1, 0),
+    "PavGolv": (SD + "Wood/ST_WoodPlain_Rough_01", (.42, .36, .29), 1, 1.1, 0),
+    "DammSten": (SD + "Stone/Granite_01", (.50, .47, .42), 2, 1.1, 0),
+    "DammStenMork": (SD + "Stone/Granite_01", (.35, .335, .31), 2, 1.1, 0),
+    "DammStenVat": (SD + "Stone/Granite_01", (.15, .16, .13), 2, .7, 0),
+    "DammBotten": (SD + "Soil/ST_Soil_01_1m", (.10, .10, .065), 2, .8, 0),
+    "BroTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.36, .30, .235), 1, 1.1, 0),
+    "BroRacke": (SD + "Wood/ST_WoodPlain_Clean_01", (.36, .085, .055), 1, 1.25, 0),          # falurött räcke
+    "HackKarna": (SD + "Soil/ST_Soil_01_1m", (.16, .27, .07), 2, 1.4, 0),
+})
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
@@ -66,6 +80,29 @@ VAXT = {
  OpacityMap "@ROLL_A.edds"
  NTCMap "@ROLL_NTC.edds"
 """),
+    "VxAvenbok": (None, """ Color 1.05 1.12 0.80 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "@Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_BCR.edds"
+ OpacityMap "@Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_A.edds"
+ NTCMap "@Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_NTC.edds"
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.392 0.392 0.392 1
+ SSSColorMultiply 1
+"""),
+    "VxVass": (None, """ SpecularIBL 0.4 0.42 0.32 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "@Assets/Vegetation/_Polyplanes/polyplane_phragmites_australis_BCR.edds"
+ OpacityMap "@Assets/Vegetation/_Polyplanes/polyplane_phragmites_australis_A.edds"
+ NTCMap "@Assets/Vegetation/_Polyplanes/polyplane_phragmites_australis_NTC.edds"
+ ThicknessScale 0.4
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.157 0.157 0.157 1
+ SSSColorMultiply 1
+"""),
     **{b: (None, f""" Color 0.75 0.75 0.75 1
  SpecularMul 0.4
  RoughnessScale 1
@@ -75,7 +112,7 @@ VAXT = {
  SSSIndirectionIntensity 0.6
  SSSColor 0.35 0.35 0.35 1
  SSSColorMultiply 1
-""") for b in ("Blom", "Blom3")},
+""") for b in ("Blom", "Blom3", "Blom4")},
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}

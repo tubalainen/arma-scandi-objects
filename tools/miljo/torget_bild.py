@@ -30,6 +30,12 @@ GG = lambda n, *r: ("Gardesgard_" + n, *r)
 SCENER.update({"ga_v": ([GG("Ande_V", 0), GG("Rak", -2)], (1.9, 1.9, 1.25), (.75, 0, .6), 40, 0), "ga_h": ([GG("Ande_H", 0), GG("Rak", 2)], (-1.9, 1.9, 1.25), (-.75, 0, .6), 40, 0), "ga_kort": ([GG("Kort", 0)], (.9, 4.2, 1.5), (0, 0, .6), 45, 0),
                "ga_rad": ([GG("Ande_V", 4), GG("Rak", 2), GG("Rak", 0), GG("Rak", -2), GG("Ande_H", -4)], (0, 13.5, 1.7), (0, 0, .6), 42, 0), "ga_snitt": ([GG("Ande_V", 0)], (1.75, .35, .95), (.95, 0, .72), 45, 0), "ga_lod2": ([GG("Kort", 0)], (.9, 4.2, 1.5), (0, 0, .6), 45, 2),
                "ga_grind": ([GG("Ande_V", -2.4), GG("Grind", 0), GG("Grindblad", -1.21), GG("Ande_H", 2.4)], (.6, 6, 1.5), (0, 0, .6), 42, 0)})
+DM = [("Damm", 0), ("Damm_Vatten", 0), ("Damm_Vaxter", 0)]
+SCENER.update({"pav": ([("Musikpaviljong", 0)], (4.5, 10.5, 1.9), (0, 0, 2.7), 36, 0), "pavnara": ([("Musikpaviljong", 0)], (2.3, 6.2, 2.2), (.2, 0, 2.2), 32, 0), "pavinne": ([("Musikpaviljong", 0)], (0, 2.2, 2.3), (-.6, -4, 2.6), 24, 0), "pavlod2": ([("Musikpaviljong", 0)], (4.5, 10.5, 1.9), (0, 0, 2.7), 36, 2),
+               "damm": (DM, (1.4, 5.2, 2.2), (0, 0, .3), 36, 0), "dammnara": (DM, (-1.6, 2.2, 1.5), (-1.0, -.2, .45), 35, 0), "ros": (DM, (1.4, 1.9, 1.0), (1.2, .5, .36), 50, 0), "dammlod2": (DM, (1.4, 5.2, 2.2), (0, 0, .3), 36, 2),
+               "bro": ([("Trabro", 0)], (2.6, 6.2, 1.8), (0, 0, .7), 38, 0), "broga": ([("Trabro", 0)], (4.6, .5, 1.8), (0, 0, .8), 34, 0), "bronara": ([("Trabro", 0)], (1.4, 2.6, 1.6), (.9, .8, .9), 36, 0),
+               "hack": ([("Hack_Rak", -4), ("Hack_Rak", -2), ("Hack_Port", .27), ("Hack_Rak", 2.54), ("Hack_Rak", 4.54)], (1.5, 7.5, 1.8), (0, 0, 1.1), 34, 0), "hacknara": ([("Hack_Rak", 0), ("Hack_Rak", 2)], (.6, 2.4, 1.6), (.3, 0, .75), 38, 0), "hackhorn": ([("Hack_Horn", 0), ("Hack_Rak", -2)], (-2.6, 3.6, 2.1), (-.5, .2, .6), 36, 0),
+               "hacklod1": ([("Hack_Rak", -2), ("Hack_Port", .27), ("Hack_Rak", 2.54)], (1.5, 12, 1.7), (0, 0, 1.1), 60, 1), "hacklod2": ([("Hack_Rak", -2), ("Hack_Port", .27), ("Hack_Rak", 2.54)], (1.5, 25, 1.7), (0, 0, 1.1), 110, 2)})
 ALLT = {"stang": [("Midsommarstang", 0)], "som": RB("Rund", "Sommar", 0), "var": RB("Rund", "Var", 0), "hos": RB("Rund", "Host", 0), "granit": [("Fontan_Granit", 0), ("Fontan_Granit_Vatten", 0)], "lykta": [("Gatlykta_02", 0), ("Gatlykta_Glas", 0)],
         "soffa": [("Parksoffa", 0)], "urna": [("Blomurna", 0), ("Blomurna_Pelargon", 0)], "kedja": [("Pollare_Kedja", -1), ("Pollare", 1)], "gard": [("Gardesgard_Rak", -2), ("Gardesgard_Rak", 0), ("Gardesgard_Rak", 2)], "dala": [("Dalahast", 0)], "run": [("Runsten_02", 0)], "alg": [("Alg_Brons", 0)]}
 HOJD = {"stang": (1.6, 4.0, 4.4), "lykta": (1.7, 1.8, 1.8), "dala": (1.6, 1.4, 1.5), "alg": (1.6, 1.3, 1.4), "run": (1.0, .9, 1), "som": (.25, .2, 1), "var": (.25, .2, 1), "hos": (.25, .2, 1), "granit": (.45, .4, 1)}
@@ -66,7 +72,7 @@ def tex(n, bcr, a):
     return m
 
 
-VX = {"VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
+VX = {"VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
 
 
 def vaxt(k):
