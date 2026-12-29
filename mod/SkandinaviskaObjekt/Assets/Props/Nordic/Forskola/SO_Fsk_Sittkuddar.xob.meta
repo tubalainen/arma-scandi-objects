@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{19928B15747EDE2B}Assets/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0977F6A6226E06B5}" {
+     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
+     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Sittkuddar {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

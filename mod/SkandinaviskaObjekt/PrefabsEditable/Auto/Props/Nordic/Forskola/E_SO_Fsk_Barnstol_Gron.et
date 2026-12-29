@@ -1,0 +1,32 @@
+GenericEntity : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
+ ID "B576980A060B80E5"
+ components {
+  SCR_EditableEntityComponent "{AEA0DB0547D99FA9}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnstol, grön (preschool, child's chair, green)"
+    m_Image "{4B8630BF62534507}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barnstol_Gron.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{6569F3DA206D69D5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{5745E099ABD2AFF0}" {
+     m_iParentID -1
+     m_Mesh "{6713FC0BE99811B3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

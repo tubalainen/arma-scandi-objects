@@ -149,6 +149,8 @@ def gen(mod=None):
     for p in (mod / "PrefabsEditable/Auto").rglob("E_SO_*.et"):
         if p not in kvar:
             fel.append(f"{p.name}: objektet finns inte längre")
+    for p in sorted((mod / "PrefabsEditable/SkandinaviskaObjekt").glob("E_SO_*.et.meta")):       # kompositioner (tools\\forskola), skrivs av sitt eget skript
+        res.append(re.search(r'Name "([^"]+)"', p.read_text(encoding="utf-8"))[1])
     conf(res, mod)
     if mod == KOPIA:
         write(TMP / "gm_test.txt", "\n".join(res) + "\n")

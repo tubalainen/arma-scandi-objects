@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8D285F9FB697F010}Assets/Props/Nordic/Forskola/Data/SO_Fsk_sand.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

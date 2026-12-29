@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7525E8A54BB7A2CE}Assets/Props/Nordic/Forskola/Data/SO_Fsk_brost_rosa.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

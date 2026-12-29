@@ -1,0 +1,1530 @@
+GenericEntity {
+ ID "0181891489E5BB39"
+ components {
+  Hierarchy "{D2616821E4667ADF}" {
+  }
+ }
+ {
+  GenericEntity : "{EB02628F8D08C2D9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_01.et" {
+   ID "0FEC796F38BAED54"
+   components {
+    Hierarchy "{9C64B1D2959CFF38}" {
+    }
+   }
+   coords 5.95 0.121 13.385
+   angles 0 180 0
+  }
+  GenericEntity : "{3D8E77AA0F2BA9E8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.et" {
+   ID "E1B1320E1ED5211E"
+   components {
+    Hierarchy "{D059FEB8F2B616C9}" {
+    }
+   }
+   coords 4.39 0.121 13.385
+   angles 0 180 0
+  }
+  GenericEntity : "{222F50942306F33E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et" {
+   ID "8CAD4C2237E4CE3B"
+   components {
+    Hierarchy "{8FA16C8D73DDD07F}" {
+    }
+   }
+   coords 2.83 0.121 13.385
+   angles 0 180 0
+  }
+  GenericEntity : "{3D8E77AA0F2BA9E8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.et" {
+   ID "0E6E5832DF055B92"
+   components {
+    Hierarchy "{C17738BFCB7332D4}" {
+    }
+   }
+   coords 4.55 0.121 9.62
+  }
+  GenericEntity : "{222F50942306F33E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et" {
+   ID "35097A564DE73618"
+   components {
+    Hierarchy "{6EE60660B5B71713}" {
+    }
+   }
+   coords 4.55 0.121 9.6
+   angles 0 180 0
+  }
+  GenericEntity : "{658BE1EEB70121FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et" {
+   ID "0FE765296D751A84"
+   components {
+    Hierarchy "{8600E2EF4B6FA435}" {
+    }
+   }
+   coords 2.05 0.121 5.91
+  }
+  GenericEntity : "{658BE1EEB70121FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et" {
+   ID "6711CD110EB9A14A"
+   components {
+    Hierarchy "{8995916DAE5B9605}" {
+    }
+   }
+   coords 2.68 0.121 5.91
+  }
+  GenericEntity : "{AE09BB7683F33B5D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.et" {
+   ID "8D2D0FCF8D623D5C"
+   components {
+    Hierarchy "{78BAA8C75AA5EA6D}" {
+    }
+   }
+   coords 5.45 0.121 5.91
+  }
+  GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+   ID "23FC9AD7ACC9C50E"
+   coords 6.55 0.121 6.42
+  }
+  GenericEntity : "{38027FFE24D2DCD3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.et" {
+   ID "26262123201E428E"
+   components {
+    Hierarchy "{2D021E4BE20FDA06}" {
+    }
+   }
+   coords 7.09 1.571 9.73
+   angles 0 270 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "3A14534CE30BAB87"
+   coords 7.08 0.621 11.48
+   angles 0 270 0
+  }
+  GenericEntity : "{45E01BEDA96A81CE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et" {
+   ID "C9279701B629C255"
+   coords -1.49 1.571 10.05
+   angles 0 90 0
+  }
+  GenericEntity : "{CEFFBDC31B5AB59B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.et" {
+   ID "1EDE11E04EAEA659"
+   coords -1.49 1.521 9.22
+   angles 0 90 0
+  }
+  GenericEntity : "{43EDEA8F8554BDD8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.et" {
+   ID "AB79C017502215B8"
+   coords 0 2.841 5.91
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "DE64F1932CBE2F4B"
+   coords 3.45 2.221 5.91
+  }
+  GenericEntity : "{0C8FB8703E143733}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.et" {
+   ID "666B4105CFBE2FDE"
+   coords -1.49 1.621 12.66
+   angles 0 90 0
+  }
+  GenericEntity : "{D2DD023ECEF46523}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.et" {
+   ID "9263A0BCDC3C1513"
+   coords -1.49 1.621 7.02
+   angles 0 90 0
+  }
+  GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
+   ID "6B67284915F5A9C9"
+   coords -1.25 0.121 6.35
+   angles 0 90 0
+  }
+  GenericEntity : "{03C30700861268C1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et" {
+   ID "96DB0E3BC4A522AD"
+   coords 2.6 0.121 11.4
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "872D128F00AF3640"
+   coords 4.6 3.257 7.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "05FCD7D3DD503DAE"
+   coords 4.6 3.257 11.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "AB4E7F427F02FE85"
+   coords 1.2 3.599 7.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "52C6CD636B6A99EB"
+   coords 1.2 3.599 11.6
+   angles 0 90 0
+  }
+  GenericEntity : "{6EA529C24D9390B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tvattstall.et" {
+   ID "E0665DA531AE9152"
+   components {
+    Hierarchy "{0291F19694D87889}" {
+    }
+   }
+   coords -7.09 0.121 11.35
+   angles 0 90 0
+  }
+  GenericEntity : "{ACAA1253696690F1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et" {
+   ID "62EFDB2FB8FAAAF6"
+   components {
+    Hierarchy "{F491B94AAC85C95C}" {
+    }
+   }
+   coords -6.45 0.121 9.43
+  }
+  GenericEntity : "{CB80B23E74FDD79D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.et" {
+   ID "BCE837F9C8B2F66A"
+   components {
+    Hierarchy "{09C8E3266F11B57E}" {
+    }
+   }
+   coords -5.8 0.121 9.43
+  }
+  GenericEntity : "{ACAA1253696690F1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et" {
+   ID "D478F1D575DCACEE"
+   components {
+    Hierarchy "{4DDD3B1AC02394B2}" {
+    }
+   }
+   coords -5.15 0.121 9.43
+  }
+  GenericEntity : "{CB80B23E74FDD79D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.et" {
+   ID "8A25AA7CB40D2D46"
+   components {
+    Hierarchy "{091610B2701D3582}" {
+    }
+   }
+   coords -4.5 0.121 9.43
+  }
+  GenericEntity : "{1D39A6CF11B955D1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skotbord.et" {
+   ID "878B6C1631814EA5"
+   components {
+    Hierarchy "{2801F1ADC411A311}" {
+    }
+   }
+   coords -5.75 0.121 13.385
+   angles 0 180 0
+  }
+  GenericEntity : "{B402C566A777F1DC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Handdukar.et" {
+   ID "B0E7AF39D9D0599B"
+   components {
+    Hierarchy "{D29C8BA070B91865}" {
+    }
+   }
+   coords -4.05 0.121 13.385
+   angles 0 180 0
+  }
+  GenericEntity : "{12C562C24850E162}Prefabs/Props/Garbage/Bins/BinInterior_01_white.et" {
+   ID "419A2A2EC8FC859B"
+   coords -3.95 0.121 9.75
+  }
+  GenericEntity : "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et" {
+   ID "93BC0ECB3A41BC8D"
+   coords -2.95 1.471 9.43
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "121284910079E139"
+   coords -3.7 3.353 11.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "8F551C20A0E2A687"
+   coords -5.8 3.129 10.3
+   angles 0 90 0
+  }
+  GenericEntity : "{9FE49438E0414334}Prefabs/Props/Furniture/Sofa_01.et" {
+   ID "46E4C45883952EB6"
+   coords -4.25 0.121 6.46
+  }
+  GenericEntity : "{D416ECE78FF7078E}Prefabs/Props/Furniture/TableSmall_01/TableSmall_01_LightWood.et" {
+   ID "11A8BDFB07E978D1"
+   coords -4.05 0.121 7.45
+  }
+  GenericEntity : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
+   ID "B35EDB14579C90B6"
+   coords -5.35 0.121 9.19
+   angles 0 180 0
+  }
+  GenericEntity : "{A9DC69EC1CE466A0}Prefabs/Props/Civilian/Computer_E_01/Computer_E_01_on.et" {
+   ID "0DD68C11CBBBB54C"
+   coords -6.1 1.026 8.86
+   angles 0 180 0
+  }
+  GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
+   ID "5355E270323AD157"
+   coords -6.2 0.121 8.15
+   angles 0 15 0
+  }
+  GenericEntity : "{AE4BFFE75F7DA86F}Prefabs/Props/Furniture/CoatRack_04.et" {
+   ID "151AA2845A12A416"
+   coords -6.65 0.121 6.35
+  }
+  GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+   ID "BD7B2278F6BE04F5"
+   coords -2.33 0.121 6.3
+  }
+  GenericEntity : "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et" {
+   ID "FBF12BE1453DD9C9"
+   coords -3.4 1.471 9.12
+   angles 0 180 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "6C04B4B62195F8F9"
+   coords -4.5 3.268 7.6
+   angles 0 90 0
+  }
+  GenericEntity : "{AA3361D2D91541F9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker.et" {
+   ID "FF08A181826D6BAB"
+   components {
+    Hierarchy "{ED594BE5DB02824F}" {
+    }
+   }
+   coords 5.75 0.121 -1.364
+  }
+  GenericEntity : "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et" {
+   ID "708B485664CAFE53"
+   components {
+    Hierarchy "{3305B4271F93CB35}" {
+    }
+   }
+   coords 4.35 0.121 -1.364
+  }
+  GenericEntity : "{E6630703334E8E64}Prefabs/Props/Nordic/Forskola/SO_Fsk_Alfabet.et" {
+   ID "930298A01BFA0366"
+   coords 4.65 1.741 -1.364
+  }
+  GenericEntity : "{7BA751A93DD0D1A6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et" {
+   ID "7BD54862E2A525D9"
+   components {
+    Hierarchy "{8F3A55953A63E5D4}" {
+    }
+   }
+   coords 5.95 0.121 5.518
+   angles 0 180 0
+  }
+  GenericEntity : "{48ABE09E33396007}Prefabs/Props/Nordic/Forskola/SO_Fsk_Docksang.et" {
+   ID "256AEDABE8BC98CF"
+   components {
+    Hierarchy "{B63923C3B9F26106}" {
+    }
+   }
+   coords 5 0.121 5.518
+   angles 0 180 0
+  }
+  GenericEntity : "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et" {
+   ID "3D059809E53CAF32"
+   coords 4.5 1.671 5.518
+   angles 0 180 0
+  }
+  GenericEntity : "{3FC2DA8D7FCEE4F2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et" {
+   ID "4828D83CC229F15A"
+   components {
+    Hierarchy "{AD02A30063502DE7}" {
+    }
+   }
+   coords 1.9 0.121 4.35
+   angles 0 90 0
+  }
+  GenericEntity : "{76E1D268D03D16F0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Veckoschema.et" {
+   ID "2D557E7193AB581F"
+   coords 1.9 1.521 -0.12
+   angles 0 90 0
+  }
+  GenericEntity : "{05EBEE3DDC30CC25}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_02.et" {
+   ID "DD5A3B0AFC6DD222"
+   components {
+    Hierarchy "{4983B70F64838FC3}" {
+    }
+   }
+   coords 6.1 0.121 2.22
+   angles 0 180 0
+  }
+  GenericEntity : "{F795A7F905EA2E62}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.et" {
+   ID "83D80D528E3EB6B0"
+   coords 3.65 0.123 3.15
+   angles 0 90 0
+  }
+  GenericEntity : "{7EC7849BABF74566}Prefabs/Props/Nordic/Forskola/SO_Fsk_Dockvagn.et" {
+   ID "30E5E422FB590944"
+   components {
+    Hierarchy "{CB2F2B219598B5B7}" {
+    }
+   }
+   coords 4.05 0.121 4.95
+   angles 0 215 0
+  }
+  GenericEntity : "{8D49633AD9EB294E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Vimplar.et" {
+   ID "4D8E49EABA3273BC"
+   coords 3.3 3.408 2.2
+   angles 0 90 0
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "969AC027FEEB01C3"
+   coords 3.35 2.171 5.518
+   angles 0 180 0
+  }
+  GenericEntity : "{80A89C3993C23DE2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et" {
+   ID "0802EFD2E9AB4AB0"
+   coords 1.9 1.671 4.35
+   angles 0 90 0
+  }
+  GenericEntity : "{CBD3A63E52C4CEA0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Koja.et" {
+   ID "E0597E7D1D9C50F6"
+   components {
+    Hierarchy "{5A0376C89FFB1926}" {
+    }
+   }
+   coords 2.7 0.121 -0.58
+   angles 0 20 0
+  }
+  GenericEntity : "{7EFB9660EB08C610}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tagbana.et" {
+   ID "E262F03857EFC440"
+   coords 3.55 0.125 1.35
+   angles 0 40 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "C4866D01079FDEFB"
+   coords 7.08 0.621 3.92
+   angles 0 270 0
+  }
+  GenericEntity : "{ACEFB3D7C7C7D33F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.et" {
+   ID "209FB4021D5B568E"
+   coords 5.1 0.121 0.6
+   angles 0 90 0
+  }
+  GenericEntity : "{1888EA7036EAB060}Prefabs/Props/Nordic/Forskola/SO_Fsk_Klossar.et" {
+   ID "6107D1FAA7052E0C"
+   coords 5.35 0.129 0.8
+   angles 0 60 0
+  }
+  GenericEntity : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
+   ID "A2A0C7CB9E65E3BF"
+   coords 4.5 0.129 -0.05
+   angles 0 200 0
+  }
+  GenericEntity : "{B2394E2999BA7062}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.et" {
+   ID "25E0CD9183B30AC5"
+   components {
+    Hierarchy "{6EB5A01561D31F46}" {
+    }
+   }
+   coords 5.55 0.121 3.35
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "1CB54AB51BD9ECCC"
+   components {
+    Hierarchy "{46D38B54645359C7}" {
+    }
+   }
+   coords 5.85 0.121 2.73
+   angles 0 7 0
+  }
+  GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+   ID "74F62C9B06A1EADC"
+   components {
+    Hierarchy "{22D51E69108BC36C}" {
+    }
+   }
+   coords 5.25 0.121 2.73
+   angles 0 351 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "763E923475DE9C2B"
+   components {
+    Hierarchy "{37B2B0CB2AF585F5}" {
+    }
+   }
+   coords 5.85 0.121 3.97
+   angles 0 184 0
+  }
+  GenericEntity : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
+   ID "13A8C2FE37883831"
+   components {
+    Hierarchy "{7893789D69BFFAAC}" {
+    }
+   }
+   coords 5.25 0.121 3.97
+   angles 0 175 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "375064594CB4C014"
+   coords 7.08 0.621 0.43
+   angles 0 270 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "57C1517F8052A92C"
+   coords 4.5 3.268 0.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "3BB288B524CF7BFD"
+   coords 4.5 3.268 3.8
+   angles 0 90 0
+  }
+  GenericEntity : "{7EC576505881D661}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.et" {
+   ID "99D48E87CDE77712"
+   components {
+    Hierarchy "{E035D08ACE9EEEEA}" {
+    }
+   }
+   coords 5.35 0.121 -5.2
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "B00FAF9916518021"
+   components {
+    Hierarchy "{0FEE29143801A2C4}" {
+    }
+   }
+   coords 5.75 0.121 -5.8
+   angles 0 7 0
+  }
+  GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+   ID "9F8EE67003C3B3AF"
+   components {
+    Hierarchy "{1ACE41BC29E62010}" {
+    }
+   }
+   coords 5.35 0.121 -5.8
+   angles 0 351 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "FFBEC7A9639FF700"
+   components {
+    Hierarchy "{6F92C06B8BD51CB3}" {
+    }
+   }
+   coords 4.95 0.121 -5.8
+   angles 0 4 0
+  }
+  GenericEntity : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
+   ID "A253DA9F9E0F4E8C"
+   components {
+    Hierarchy "{34B17FD705A96FFA}" {
+    }
+   }
+   coords 5.75 0.121 -4.6
+   angles 0 175 0
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "B96A88358BDC3BDD"
+   components {
+    Hierarchy "{02EC6ED9B45F36ED}" {
+    }
+   }
+   coords 5.35 0.121 -4.6
+   angles 0 192 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "5BBC5246D87BDE4E"
+   components {
+    Hierarchy "{40CA99B784C56610}" {
+    }
+   }
+   coords 4.95 0.121 -4.6
+   angles 0 177 0
+  }
+  GenericEntity : "{00C95DC2FCEBE2BD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli.et" {
+   ID "B2D8C2216A8AB821"
+   components {
+    Hierarchy "{AD38D8544EF74A32}" {
+    }
+   }
+   coords 6 0.121 -2.8
+   angles 0 100 0
+  }
+  GenericEntity : "{520CD6A01113AB18}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli_02.et" {
+   ID "43776CFA378BB4C0"
+   components {
+    Hierarchy "{146C7837653CA088}" {
+    }
+   }
+   coords 4.6 0.121 -2.7
+   angles 0 80 0
+  }
+  GenericEntity : "{83EF5F4B5EC52F0E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.et" {
+   ID "317D34C262B1BB93"
+   components {
+    Hierarchy "{835E38D5A23CCD5A}" {
+    }
+   }
+   coords 5.75 0.121 -8.682
+  }
+  GenericEntity : "{ED7B6DF759F164FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.et" {
+   ID "16A6A1066C20DAA2"
+   coords 4.6 1.611 -8.682
+  }
+  GenericEntity : "{52647AE3CF2BE3DD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Mobil.et" {
+   ID "EA0BAC4F0A414037"
+   coords 3.2 3.419 -3.4
+  }
+  GenericEntity : "{52647AE3CF2BE3DD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Mobil.et" {
+   ID "874DFE166BE96BC3"
+   coords 3 3.44 -6.6
+   angles 0 50 0
+  }
+  GenericEntity : "{C933967D6E259686}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_03.et" {
+   ID "6112157B9F361881"
+   coords 4.5 1.671 -1.568
+   angles 0 180 0
+  }
+  GenericEntity : "{85A4CCA48DE7BFDD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Whiteboard.et" {
+   ID "CD6B765ECA9B6C49"
+   coords 1.9 1.471 -7.25
+   angles 0 90 0
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "1DB790828F80CD76"
+   coords 2.55 2.171 -1.568
+   angles 0 180 0
+  }
+  GenericEntity : "{1D9487D9FF3F06B3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_02.et" {
+   ID "841A04A3489CC4C3"
+   coords 3.8 0.125 -6.95
+   angles 0 15 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "0D96C6745E7EB1CE"
+   coords 7.08 0.621 -6.87
+   angles 0 270 0
+  }
+  GenericEntity : "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et" {
+   ID "01AAEA1B9F0F9B6D"
+   coords 1.9 1.421 -3.5
+   angles 0 90 0
+  }
+  GenericEntity : "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et" {
+   ID "5F3E48B57AEA48DE"
+   components {
+    Hierarchy "{D391F58314452391}" {
+    }
+   }
+   coords 4.35 0.121 -8.682
+  }
+  GenericEntity : "{B37432C80266A27B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_03.et" {
+   ID "5114A7E2446F5599"
+   components {
+    Hierarchy "{11CEA3C01D0A9B6E}" {
+    }
+   }
+   coords 3.15 0.121 -1.568
+   angles 0 180 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "2D9F8C9158EF0D01"
+   coords 7.08 0.621 -3.38
+   angles 0 270 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "2E419D43BB7508C8"
+   coords 4.5 3.268 -6.7
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "534BF0626F994691"
+   coords 4.5 3.268 -3.5
+   angles 0 90 0
+  }
+  GenericEntity : "{93603C0CD021D173}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.et" {
+   ID "5D35206990F5A411"
+   coords 5.1 0.121 -13.6
+  }
+  GenericEntity : "{F0ED5C1CB82088C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.et" {
+   ID "92228A360C2D80DB"
+   coords 5.1 0.138 -13.6
+  }
+  GenericEntity : "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et" {
+   ID "50B6600F2BD1F8C6"
+   components {
+    Hierarchy "{87895E7DACBB0DB5}" {
+    }
+   }
+   coords 5.8 0.121 -15.798
+  }
+  GenericEntity : "{4D5F3E97BBD31C59}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.et" {
+   ID "109DF73575900A43"
+   components {
+    Hierarchy "{E78233BD2E206619}" {
+    }
+   }
+   coords 4.35 0.121 -15.798
+  }
+  GenericEntity : "{A4E6D0A46BB50BF1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et" {
+   ID "83F291F41D7B8AD3"
+   components {
+    Hierarchy "{222B191320260493}" {
+    }
+   }
+   coords 6.1 0.121 -11.88
+   angles 0 180 0
+  }
+  GenericEntity : "{BA4191B535A7F742}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kalas.et" {
+   ID "125C537A86E892F8"
+   coords 3.65 0.124 -11.05
+   angles 0 20 0
+  }
+  GenericEntity : "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et" {
+   ID "1231D27CC4DD31A4"
+   components {
+    Hierarchy "{7B9268A276116ED0}" {
+    }
+   }
+   coords 3.6 0.121 -9.55
+   angles 0 8 0
+  }
+  GenericEntity : "{8D49633AD9EB294E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Vimplar.et" {
+   ID "097C147B6D6D9ED9"
+   coords 3.3 3.408 -12
+   angles 0 90 0
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "6E1E90898DA0A0FB"
+   coords 3.1 2.171 -8.884
+   angles 0 180 0
+  }
+  GenericEntity : "{BAEF14D42E2E90B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et" {
+   ID "17902D37C1F086C4"
+   coords 5.1 1.671 -15.798
+  }
+  GenericEntity : "{7BA751A93DD0D1A6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et" {
+   ID "C95D5B51888D00FF"
+   components {
+    Hierarchy "{58DAF85013AFF690}" {
+    }
+   }
+   coords 5.95 0.121 -8.884
+   angles 0 180 0
+  }
+  GenericEntity : "{48ABE09E33396007}Prefabs/Props/Nordic/Forskola/SO_Fsk_Docksang.et" {
+   ID "66751C65D76F65D5"
+   components {
+    Hierarchy "{3A28A91C9F5562C2}" {
+    }
+   }
+   coords 5 0.121 -8.884
+   angles 0 180 0
+  }
+  GenericEntity : "{2A511E4721FCF730}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_04.et" {
+   ID "D9E6B81BA0A1CEA7"
+   coords 4.4 1.671 -8.884
+   angles 0 180 0
+  }
+  GenericEntity : "{2CED0DCB3831BD20}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord.et" {
+   ID "C04E45AA30FF6283"
+   components {
+    Hierarchy "{D89F54C5BB32041E}" {
+    }
+   }
+   coords 5.5 0.121 -10.8
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "A14E114DDBE50A0F"
+   components {
+    Hierarchy "{2EDF196084236DD0}" {
+    }
+   }
+   coords 5.8 0.121 -11.4
+   angles 0 7 0
+  }
+  GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+   ID "1FBBF40E44DBE284"
+   components {
+    Hierarchy "{F67679DCE7C1E5C7}" {
+    }
+   }
+   coords 5.2 0.121 -11.4
+   angles 0 351 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "AF713689668FB8F7"
+   components {
+    Hierarchy "{CE947F97A104EA9B}" {
+    }
+   }
+   coords 5.8 0.121 -10.2
+   angles 0 184 0
+  }
+  GenericEntity : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
+   ID "D862472740FDD3D2"
+   components {
+    Hierarchy "{A9101CEB060474CE}" {
+    }
+   }
+   coords 5.2 0.121 -10.2
+   angles 0 175 0
+  }
+  GenericEntity : "{3FC2DA8D7FCEE4F2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et" {
+   ID "F111BFDE35236455"
+   components {
+    Hierarchy "{9F17912DB06F28F1}" {
+    }
+   }
+   coords 1.9 0.121 -10.05
+   angles 0 90 0
+  }
+  GenericEntity : "{45E01BEDA96A81CE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et" {
+   ID "5538C1F74E385F76"
+   coords 1.9 1.521 -14.45
+   angles 0 90 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "3FEC2EA69E712731"
+   coords 7.08 0.621 -14.17
+   angles 0 270 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "5C046F5E0F59CEE5"
+   coords 7.08 0.621 -10.68
+   angles 0 270 0
+  }
+  GenericEntity : "{D5BBD8618C886098}Prefabs/Props/Nordic/Forskola/SO_Fsk_Utkladning.et" {
+   ID "7DC2D929FE7CAD58"
+   components {
+    Hierarchy "{1F33D46EA2090B5E}" {
+    }
+   }
+   coords 2.65 0.121 -15.558
+  }
+  GenericEntity : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
+   ID "7FF0B1F0A184F5B3"
+   coords 5.05 0.138 -13.5
+   angles 0 30 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "E757984EC45CFCCD"
+   coords 4.5 3.268 -13.8
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "8E98F851F02AB932"
+   coords 4.5 3.268 -10.6
+   angles 0 90 0
+  }
+  GenericEntity : "{E1D3E7F0A1833454}Prefabs/Props/Furniture/Kitchen_02.et" {
+   ID "F6268D5D25E17812"
+   coords -4.2 0.121 -1.36
+  }
+  GenericEntity : "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et" {
+   ID "85EB89E6EFA090DB"
+   coords -4.12 0.121 -1.35
+  }
+  GenericEntity : "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et" {
+   ID "B9CB40D68BC2880C"
+   coords -5.2 0.121 3.2
+  }
+  GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
+   ID "250704C23A6EBCDC"
+   coords -5.5 0.121 2.5
+  }
+  GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
+   ID "A9080757074B652A"
+   coords -4.9 0.121 2.5
+   angles 0 4 0
+  }
+  GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
+   ID "2A624734949A1A01"
+   coords -5.5 0.121 3.9
+   angles 0 180 0
+  }
+  GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
+   ID "A527AC41DD87B756"
+   coords -4.9 0.121 3.9
+   angles 0 176 0
+  }
+  GenericEntity : "{BB687F479C54520A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Serveringsvagn.et" {
+   ID "7D846E6F04CFC5DF"
+   components {
+    Hierarchy "{79FC95252B4E725D}" {
+    }
+   }
+   coords -3.5 0.121 4.5
+  }
+  GenericEntity : "{A583378AFE1CF772}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et" {
+   ID "57D8EEADAFA2935A"
+   coords -4.7 1.521 5.718
+   angles 0 180 0
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "806A5D2324D53756"
+   coords -3.9 2.121 5.718
+   angles 0 180 0
+  }
+  GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
+   ID "B181A2FDDC897A7F"
+   coords -2.03 0.121 -0.25
+   angles 0 270 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "335DBB3400EFD853"
+   coords -7.08 0.621 0.45
+   angles 0 90 0
+  }
+  GenericEntity : "{12C562C24850E162}Prefabs/Props/Garbage/Bins/BinInterior_01_white.et" {
+   ID "37FB8EDA5A413E63"
+   coords -2.78 0.121 -0.95
+  }
+  GenericEntity : "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et" {
+   ID "BEE67135B8685A9D"
+   coords -1.976 1.421 3.8
+   angles 0 270 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "5724CD193E5FAB8E"
+   coords -4.5 3.268 0.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "4C00FA6ABE168C79"
+   coords -4.5 3.268 3.8
+   angles 0 90 0
+  }
+  GenericEntity : "{EB268891F7B7E07A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.et" {
+   ID "26B93211F5221D55"
+   components {
+    Hierarchy "{4577F9BEF22965ED}" {
+    }
+   }
+   coords -5.5 0.121 -6.75
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "FA40D3A80EBF944A"
+   components {
+    Hierarchy "{A77B35D2B0886F9D}" {
+    }
+   }
+   coords -5.9 0.121 -7.35
+   angles 0 7 0
+  }
+  GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+   ID "9FA49C03BE72540C"
+   components {
+    Hierarchy "{F2A15CA8E97F8EE6}" {
+    }
+   }
+   coords -5.5 0.121 -7.35
+   angles 0 351 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "BA9DF8E51C3C940F"
+   components {
+    Hierarchy "{92E35D5413726DBB}" {
+    }
+   }
+   coords -5.1 0.121 -7.35
+   angles 0 4 0
+  }
+  GenericEntity : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
+   ID "7639C2E33493ED06"
+   components {
+    Hierarchy "{A62F32B68A4A44F2}" {
+    }
+   }
+   coords -5.9 0.121 -6.15
+   angles 0 175 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "BCBBA02750A4892D"
+   components {
+    Hierarchy "{350445D6CA2EBD15}" {
+    }
+   }
+   coords -5.5 0.121 -6.15
+   angles 0 192 0
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "6D21647E09B46A5C"
+   components {
+    Hierarchy "{707E3224FC14AA89}" {
+    }
+   }
+   coords -5.1 0.121 -6.15
+   angles 0 177 0
+  }
+  GenericEntity : "{EB268891F7B7E07A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.et" {
+   ID "95F39F2493987F9C"
+   components {
+    Hierarchy "{03C81F4D884D3AF9}" {
+    }
+   }
+   coords -5.5 0.121 -3.65
+  }
+  GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+   ID "F1D28A5B5FCF8D91"
+   components {
+    Hierarchy "{9D7394F664C34A83}" {
+    }
+   }
+   coords -5.9 0.121 -4.25
+   angles 0 7 0
+  }
+  GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+   ID "E3D602F294984476"
+   components {
+    Hierarchy "{6EE6A78C14A41F26}" {
+    }
+   }
+   coords -5.5 0.121 -4.25
+   angles 0 351 0
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "481BEE5CFED1DA72"
+   components {
+    Hierarchy "{9767B5C2E71B653F}" {
+    }
+   }
+   coords -5.1 0.121 -4.25
+   angles 0 4 0
+  }
+  GenericEntity : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
+   ID "E870EC1BBD64F3ED"
+   components {
+    Hierarchy "{B690CFEC0FA0C521}" {
+    }
+   }
+   coords -5.9 0.121 -3.05
+   angles 0 175 0
+  }
+  GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+   ID "4CD7F3E43CC0846A"
+   components {
+    Hierarchy "{B33FA89D0FD7C084}" {
+    }
+   }
+   coords -5.5 0.121 -3.05
+   angles 0 192 0
+  }
+  GenericEntity : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
+   ID "44F508F1FC458644"
+   components {
+    Hierarchy "{903FF988073CA4A6}" {
+    }
+   }
+   coords -5.1 0.121 -3.05
+   angles 0 177 0
+  }
+  GenericEntity : "{1CD57AC34C070743}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_04.et" {
+   ID "C538E3D6B2DB459D"
+   coords -4.6 1.611 -8.682
+  }
+  GenericEntity : "{80A89C3993C23DE2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et" {
+   ID "C243FC9811366FC3"
+   coords -5.1 1.571 -1.568
+   angles 0 180 0
+  }
+  GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
+   ID "6891EB29411FC672"
+   coords -3.9 2.171 -1.568
+   angles 0 180 0
+  }
+  GenericEntity : "{A583378AFE1CF772}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et" {
+   ID "76C26B7EC8696603"
+   coords -1.9 1.521 -7.3
+   angles 0 270 0
+  }
+  GenericEntity : "{76E1D268D03D16F0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Veckoschema.et" {
+   ID "4ED9C7063451A7A5"
+   coords -1.9 1.521 -3.05
+   angles 0 270 0
+  }
+  GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
+   ID "37856F216EEA0EC9"
+   coords -2.75 0.121 -2.018
+   angles 0 180 0
+  }
+  GenericEntity : "{83EF5F4B5EC52F0E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.et" {
+   ID "7EC112111A3644B3"
+   components {
+    Hierarchy "{33778311BCFF640E}" {
+    }
+   }
+   coords -5.9 0.121 -8.682
+  }
+  GenericEntity : "{8D49633AD9EB294E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Vimplar.et" {
+   ID "2827A8FB07A6F3F0"
+   coords -3.2 3.419 -5.2
+   angles 0 90 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "B4D1F157B076BA12"
+   coords -7.08 0.621 -6.85
+   angles 0 90 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "B5C243F37966CE4E"
+   coords -7.08 0.621 -3.35
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "F79D0C0AD82390B4"
+   coords -4.5 3.268 -6.7
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "AD372EA4A3FECD38"
+   coords -4.5 3.268 -3.5
+   angles 0 90 0
+  }
+  GenericEntity : "{D5A4AD2A972B90C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et" {
+   ID "E8C5D393FBD0DEE5"
+   components {
+    Hierarchy "{D9D4937437F7E602}" {
+    }
+   }
+   coords -5.8 0.121 -14.55
+   angles 0 2 0
+  }
+  GenericEntity : "{B26A9DABEF2B1C8E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et" {
+   ID "BAC4E975D17C79B9"
+   components {
+    Hierarchy "{0BE2BC07DCC4B31A}" {
+    }
+   }
+   coords -4.9 0.121 -14.6
+   angles 0 357 0
+  }
+  GenericEntity : "{3382AFDFA60E88ED}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_03.et" {
+   ID "D0D204275B37C886"
+   components {
+    Hierarchy "{2A3C4EA3A12C3B84}" {
+    }
+   }
+   coords -4 0.121 -14.55
+   angles 0 1 0
+  }
+  GenericEntity : "{B26A9DABEF2B1C8E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et" {
+   ID "D619C3A3872A3024"
+   components {
+    Hierarchy "{8D5F9B4C07377D1F}" {
+    }
+   }
+   coords -5.8 0.121 -10.2
+   angles 0 178 0
+  }
+  GenericEntity : "{3382AFDFA60E88ED}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_03.et" {
+   ID "5A8D9646A1877C09"
+   components {
+    Hierarchy "{BD02A5B502217F4B}" {
+    }
+   }
+   coords -4.9 0.121 -10.25
+   angles 0 183 0
+  }
+  GenericEntity : "{D5A4AD2A972B90C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et" {
+   ID "95EBB223A92DB93C"
+   components {
+    Hierarchy "{1F4DC99551AA16BF}" {
+    }
+   }
+   coords -4 0.121 -10.2
+   angles 0 180 0
+  }
+  GenericEntity : "{03C30700861268C1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et" {
+   ID "1E913AD470D55863"
+   coords -5.4 0.121 -12.35
+  }
+  GenericEntity : "{746FFC349F262BA2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.et" {
+   ID "CD78C9647525AE38"
+   components {
+    Hierarchy "{22B924E06362CCC6}" {
+    }
+   }
+   coords -1.9 0.121 -10.05
+   angles 0 270 0
+  }
+  GenericEntity : "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et" {
+   ID "F1EE2E416FE12954"
+   components {
+    Hierarchy "{F27AFDAEBEBB7BCC}" {
+    }
+   }
+   coords -1.9 0.121 -14.45
+   angles 0 270 0
+  }
+  GenericEntity : "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et" {
+   ID "90C22415681E0056"
+   coords -4.5 1.671 -8.884
+   angles 0 180 0
+  }
+  GenericEntity : "{F31E2A42238A6393}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.et" {
+   ID "64C99E2AB778CD1A"
+   coords -4.5 1.611 -15.798
+  }
+  GenericEntity : "{52647AE3CF2BE3DD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Mobil.et" {
+   ID "A59C8BC7F7B57BA9"
+   coords -3.3 3.408 -13.6
+  }
+  GenericEntity : "{52647AE3CF2BE3DD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Mobil.et" {
+   ID "F5E2004B1CE48C8D"
+   coords -3.1 3.429 -10.9
+   angles 0 70 0
+  }
+  GenericEntity : "{4BD3E60CD33CE36E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_02.et" {
+   ID "6ABCCDAD20D87F21"
+   coords -5.68 0.251 -14.8
+   angles 0 25 0
+  }
+  GenericEntity : "{58756B1450B37C6E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_03.et" {
+   ID "46CAC965B9506C61"
+   coords -4.15 0.251 -9.95
+   angles 0 170 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "252F41A63EAD00F2"
+   coords -7.08 0.621 -13.97
+   angles 0 90 0
+  }
+  GenericEntity : "{B33DBDADFFC67D3E}Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.et" {
+   ID "58C19CD32456BD09"
+   coords -7.08 0.621 -10.45
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "CBAF7C91C3B37449"
+   coords -4.5 3.268 -12.2
+   angles 0 90 0
+  }
+  GenericEntity : "{DC55C972ADD8A7AE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et" {
+   ID "1CF29A7F22F05CD2"
+   coords 1.485 1.621 0.95
+   angles 0 270 0
+  }
+  GenericEntity : "{401F99A99378DB31}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.et" {
+   ID "11A011541D002564"
+   coords 1.485 1.621 -6.35
+   angles 0 270 0
+  }
+  GenericEntity : "{8CC9E2961DD60000}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et" {
+   ID "7A86D16EC7342DDB"
+   coords 1.485 1.621 -13.45
+   angles 0 270 0
+  }
+  GenericEntity : "{9FC1307515E02B04}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.et" {
+   ID "654DE4D76C49333D"
+   coords -1.485 1.621 0.95
+   angles 0 90 0
+  }
+  GenericEntity : "{8CC9E2961DD60000}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et" {
+   ID "DCE99926B1B75701"
+   coords -1.485 1.621 -6.35
+   angles 0 90 0
+  }
+  GenericEntity : "{CE929645AD5DC4EC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.et" {
+   ID "4D825668468559DC"
+   coords -1.485 1.621 -13.45
+   angles 0 90 0
+  }
+  GenericEntity : "{F31E2A42238A6393}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.et" {
+   ID "FD601607A50E3F42"
+   coords 1.485 1.661 -2
+   angles 0 270 0
+  }
+  GenericEntity : "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et" {
+   ID "D9E1CBE0473B176C"
+   coords 1.485 1.621 -9.6
+   angles 0 270 0
+  }
+  GenericEntity : "{ED7B6DF759F164FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.et" {
+   ID "1762411D14BE4974"
+   coords -1.485 1.661 -2.4
+   angles 0 90 0
+  }
+  GenericEntity : "{5605A3DDC19849C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_02.et" {
+   ID "9C05BBC3D2FD7F4E"
+   coords -1.485 1.621 -9.4
+   angles 0 90 0
+  }
+  GenericEntity : "{B402C566A777F1DC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Handdukar.et" {
+   ID "C97E37E10D9FCB7E"
+   components {
+    Hierarchy "{852DA58ADD579A48}" {
+    }
+   }
+   coords 1.485 0.121 4
+   angles 0 270 0
+  }
+  GenericEntity : "{BD65F1D86388640D}Prefabs/Props/Civilian/FireExtinguisher_01.et" {
+   ID "28F07013AAE194E3"
+   coords 1.25 0.121 -15.4
+   angles 0 270 0
+  }
+  GenericEntity : "{BAEF14D42E2E90B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et" {
+   ID "114E0F7706431856"
+   coords -1.485 1.621 3.85
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "BD6FA2D15D3E0D5B"
+   coords 0 3.599 3.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "21757DAB7F1BBE65"
+   coords 0 3.599 -1.6
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "1C52BFAD9F0F3170"
+   coords 0 3.599 -6.8
+   angles 0 90 0
+  }
+  GenericEntity : "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et" {
+   ID "D6B2E79CCF71D3AB"
+   coords 0 3.599 -12
+   angles 0 90 0
+  }
+  GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
+   ID "40F0A85FCCFA4918"
+   components {
+    Hierarchy "{BB3363CCCD7B4A1B}" {
+    }
+   }
+   coords 7.11 1.186 -14.505
+   angles 0 276 0
+  }
+  GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
+   ID "C37981235D1025AF"
+   components {
+    Hierarchy "{19B2C47DF95433C9}" {
+    }
+   }
+   coords 7.11 1.186 -14.115
+   angles 0 279 0
+  }
+  GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
+   ID "6C87C2E11683A044"
+   components {
+    Hierarchy "{9206E29DDFF819ED}" {
+    }
+   }
+   coords 7.11 1.186 -13.815
+   angles 0 276 0
+  }
+  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+   ID "3E99F3BEDBCF4E79"
+   components {
+    Hierarchy "{795BD80CE039D337}" {
+    }
+   }
+   coords 7.11 1.186 -10.955
+   angles 0 265 0
+  }
+  GenericEntity : "{08C2076D366A0EF0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_02.et" {
+   ID "F44FC64C2E5AC29A"
+   components {
+    Hierarchy "{0C2AFDA119D66469}" {
+    }
+   }
+   coords 7.11 1.186 -10.405
+   angles 0 256 0
+  }
+  GenericEntity : "{A9ED77738F6F4362}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_01.et" {
+   ID "33CA78E2ED6A5D59"
+   components {
+    Hierarchy "{5F9BEE69CAF5A3DD}" {
+    }
+   }
+   coords 7.11 1.186 -7.095
+   angles 0 265 0
+  }
+  GenericEntity : "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et" {
+   ID "CD02E2A18A4A1B35"
+   components {
+    Hierarchy "{5957976F97CDC6C4}" {
+    }
+   }
+   coords 7.11 1.186 -6.595
+   angles 0 256 0
+  }
+  GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
+   ID "1304E850BA3E6E96"
+   components {
+    Hierarchy "{FD28F4A8801721BB}" {
+    }
+   }
+   coords 7.11 1.186 -3.735
+   angles 0 265 0
+  }
+  GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
+   ID "B50FA7C16BD37DC7"
+   components {
+    Hierarchy "{9D68A008247DA4AE}" {
+    }
+   }
+   coords 7.11 1.186 -3.175
+   angles 0 256 0
+  }
+  GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
+   ID "83D634BDD9D97C44"
+   components {
+    Hierarchy "{EE6B56B764B7D979}" {
+    }
+   }
+   coords 7.11 1.186 0.085
+   angles 0 279 0
+  }
+  GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
+   ID "7FE8EC063C4BB3E6"
+   components {
+    Hierarchy "{000124FCDA1CB139}" {
+    }
+   }
+   coords 7.11 1.186 0.475
+   angles 0 276 0
+  }
+  GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
+   ID "67917094CE50FAF3"
+   components {
+    Hierarchy "{BE982A0D4CDE047E}" {
+    }
+   }
+   coords 7.11 1.186 0.795
+   angles 0 279 0
+  }
+  GenericEntity : "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et" {
+   ID "4856BC4E9FCCEBA1"
+   components {
+    Hierarchy "{45BB6E2ABDE2C8BA}" {
+    }
+   }
+   coords 7.11 1.186 3.655
+   angles 0 279 0
+  }
+  GenericEntity : "{A9ED77738F6F4362}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_01.et" {
+   ID "E26E71936A4AD798"
+   components {
+    Hierarchy "{C98DE3A3CCF59992}" {
+    }
+   }
+   coords 7.11 1.186 4.145
+   angles 0 276 0
+  }
+  GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
+   ID "9661CDFBF0F07E8C"
+   components {
+    Hierarchy "{203ABAC799F29676}" {
+    }
+   }
+   coords 7.11 1.186 7.69
+   angles 0 279 0
+  }
+  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+   ID "E48196E8FD00B8B1"
+   components {
+    Hierarchy "{4837C7992F4AD8BC}" {
+    }
+   }
+   coords 7.11 1.186 8.23
+   angles 0 276 0
+  }
+  GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
+   ID "1FB6904004BC8213"
+   components {
+    Hierarchy "{F2F6A666A71CD823}" {
+    }
+   }
+   coords 7.11 1.186 11.135
+   angles 0 265 0
+  }
+  GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
+   ID "A955FF800CE49555"
+   components {
+    Hierarchy "{7BB84AB1F095DC0A}" {
+    }
+   }
+   coords 7.11 1.186 11.765
+   angles 0 256 0
+  }
+  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+   ID "C4EBB834BE4F449A"
+   components {
+    Hierarchy "{E85594BB4DD6E21F}" {
+    }
+   }
+   coords -7.11 1.186 -14.14
+   angles 0 96 0
+  }
+  GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
+   ID "D628F6B17BF6A35A"
+   components {
+    Hierarchy "{34ECA56F544D9C7C}" {
+    }
+   }
+   coords -7.11 1.186 -10.96
+   angles 0 85 0
+  }
+  GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
+   ID "4BC5CAB4A73EBC9F"
+   components {
+    Hierarchy "{F79F6C86C54D43C1}" {
+    }
+   }
+   coords -7.11 1.186 -10.4
+   angles 0 76 0
+  }
+  GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
+   ID "7410F4BA6134FE0F"
+   components {
+    Hierarchy "{70243DA973529B63}" {
+    }
+   }
+   coords -7.11 1.186 -7.17
+   angles 0 85 0
+  }
+  GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
+   ID "E457FE84B8DC6A5B"
+   components {
+    Hierarchy "{DA374C60EFE70E55}" {
+    }
+   }
+   coords -7.11 1.186 -6.59
+   angles 0 76 0
+  }
+  GenericEntity : "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et" {
+   ID "DD4E21A03CC34B22"
+   components {
+    Hierarchy "{964EAF8D61EF665E}" {
+    }
+   }
+   coords -7.11 1.186 -3.41
+   angles 0 85 0
+  }
+  GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
+   ID "0D0C678D51E7AF61"
+   components {
+    Hierarchy "{5F2B24093BB63B90}" {
+    }
+   }
+   coords -7.11 1.186 -3
+   angles 0 76 0
+  }
+  GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
+   ID "1847FF380274A0ED"
+   components {
+    Hierarchy "{A4EF69AF8354CF07}" {
+    }
+   }
+   coords -7.11 1.186 0.39
+   angles 0 99 0
+  }
+  GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
+   ID "73C24525E7195CE9"
+   components {
+    Hierarchy "{69341373193153E5}" {
+    }
+   }
+   coords -7.11 1.186 0.78
+   angles 0 96 0
+  }
+  GenericEntity : "{08C2076D366A0EF0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_02.et" {
+   ID "42993685EC3D2175"
+   components {
+    Hierarchy "{A0403409464E8237}" {
+    }
+   }
+   coords -7.11 1.186 3.66
+   angles 0 99 0
+  }
+  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+   ID "F46F9BB7775D23E9"
+   components {
+    Hierarchy "{46A1E12364F8DB17}" {
+    }
+   }
+   coords -7.11 1.186 4.18
+   angles 0 96 0
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color .6 .6 .59 1
+ BCRMap "{CAA54C643BF020D0}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Bilmatta_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{A6C219393C9B4B5B}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Bilmatta_NMO.edds"
+}

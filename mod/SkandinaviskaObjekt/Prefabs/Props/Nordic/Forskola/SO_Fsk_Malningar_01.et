@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "D1EB8B2ED44EEF40"
+ components {
+  MeshObject "{D0EF90ABDAB1820C}" {
+   Object "{E9985C9BBD20AA51}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_01.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{08F0AFA37D0DBDE2}" {
+  }
+ }
+}

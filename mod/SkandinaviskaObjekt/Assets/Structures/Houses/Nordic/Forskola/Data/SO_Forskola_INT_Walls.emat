@@ -1,0 +1,14 @@
+MatPBRMulti : "{A021BD27B29B1211}Assets/Structures/Military/Houses/Barracks_01/Data/Barracks_01_INT_Walls.emat" {
+ Color_1 .82 .77 .66 1
+ Color_2 .76 .71 .60 1
+ BCR_2 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_2 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Color_4 .78 .73 .62 1
+ Color_3 .82 .77 .66 1
+ BCR_3 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_3 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ DirtOpacity .03
+ Roughness_1 1.5
+ Roughness_2 1.5
+ Roughness_3 1.5
+}

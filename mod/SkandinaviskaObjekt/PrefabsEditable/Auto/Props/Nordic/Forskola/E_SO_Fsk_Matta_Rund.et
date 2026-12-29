@@ -1,0 +1,34 @@
+GenericEntity : "{93603C0CD021D173}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.et" {
+ ID "22CA01602E6D1E8D"
+ components {
+  SCR_EditableEntityComponent "{731B630E7D1A3D92}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, rund matta (preschool, round rug)"
+    m_Image "{60E5624D0F91770D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Matta_Rund.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C29FB5F9EDBD8674}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D71B2AFBA5B09807}" {
+     m_iParentID -1
+     m_Mesh "{75C1642BF6B323CA}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{D4687024B5BEE3B2}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

@@ -1,0 +1,26 @@
+GenericEntity {
+ ID "091C4F95DD2E7AB9"
+ components {
+  MeshObject "{F5966D2553B4CAA2}" {
+   Object "{55B2490D3D97DC46}Assets/Props/Nordic/Forskola/SO_Fsk_Grasmatta_02.xob"
+  }
+  Hierarchy "{B915A5ECCF5CB370}" {
+  }
+  SO_GroundDecalsComponent "{23447D24568077EB}" {
+  }
+ }
+ {
+ DecalEntity : "{2DC196AB7076AEC9}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_1_7.et" {
+  ID "2185745362626378"
+  coords 0 0.6 0
+  angles -90 90 0
+  scale 5.4
+ }
+ DecalEntity : "{01C8919EB893F5EF}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_1_7.et" {
+  ID "BD95E213EBE5E095"
+  coords 0.5 0.6 -0.4
+  angles -90 40 0
+  scale 1.7
+ }
+ }
+}

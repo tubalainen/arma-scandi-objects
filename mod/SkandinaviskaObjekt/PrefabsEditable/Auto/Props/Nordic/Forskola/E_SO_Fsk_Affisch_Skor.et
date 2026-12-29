@@ -1,0 +1,34 @@
+GenericEntity : "{CEFFBDC31B5AB59B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.et" {
+ ID "736E2A242532FFB6"
+ components {
+  SCR_EditableEntityComponent "{CE69167DE997F6F5}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, affisch, ta av skorna (preschool, poster, shoes off)"
+    m_Image "{6453D6C0CDB30101}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Affisch_Skor.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E5C4E258629070E7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{92457046C7C7FBEB}" {
+     m_iParentID -1
+     m_Mesh "{72F0D6147BF68168}Assets/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{170F54AF0A883FAE}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

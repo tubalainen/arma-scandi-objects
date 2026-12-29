@@ -2,8 +2,8 @@
 SD = "Assets/_SharedData/"
 # namn: (texturens stam, linjär färg, upprepning per UV-enhet (2 m), strävhet x, metall x)
 MAT = {
-    "FontJarn": (SD + "Metal/ST_Metal_Hammer_01", (.075, .125, .096), 3, 1.5, .06),        # gjutjärn, målat i parkgrönt
-    "FontJarnKant": (SD + "Metal/ST_Metal_Hammer_01", (.115, .160, .125), 3, 1.35, .12),     # kanter där färgen är nött
+    "FontJarn": (SD + "Metal/ST_Metal_Hammer_01", (.080, .122, .096), 3, 1.85, .03),        # gjutjärn, målat i parkgrönt
+    "FontJarnKant": (SD + "Metal/ST_Metal_Hammer_01", (.112, .150, .120), 3, 1.65, .06),     # kanter där färgen är nött
     "FontSten": (SD + "Stone/Granite_01", (.62, .60, .57), 2, 1.1, 0),
     "FontStenVat": (SD + "Stone/Granite_01", (.13, .155, .125), 2, 1.25, 0),                   # insidan: mörkare, lite alger
     "FontLovGul": (SD + "Stone/Granite_01", (.62, .36, .05), 6, 1, 0),
@@ -12,13 +12,13 @@ MAT = {
 }
 VATTEN = ("FontVatten", "FontStrale", "FontFilm")                                       # genomskinliga, egna mallar i gen_miljo.py
 MAT.update({                                                                 # torget (torget.py)
-    "TorgJarn": (SD + "Metal/ST_Metal_Hammer_01", (.042, .050, .047), 9, 1.45, .08),         # svartgrönt gjutjärn: lykta, pollare, soffgavlar
-    "TorgJarnKant": (SD + "Metal/ST_Metal_Hammer_01", (.075, .083, .078), 9, 1.25, .2),
+    "TorgJarn": (SD + "Metal/ST_Metal_Hammer_01", (.050, .055, .050), 9, 1.8, .03),         # svartgrönt gjutjärn: lykta, pollare, soffgavlar
+    "TorgJarnKant": (SD + "Metal/ST_Metal_Hammer_01", (.082, .082, .073), 9, 1.6, .08),
     "TorgKedja": (SD + "Metal/ST_Metal_Hammer_01", (.13, .13, .125), 4, .9, .7),
     "TorgStenSlat": (SD + "Stone/Granite_01", (.27, .272, .265), 2, .85, 0),                # polerad granit
     "TorgStenVat": (SD + "Stone/Granite_01", (.125, .130, .126), 2, .55, 0),
     "TorgJord": (SD + "Soil/ST_Soil_01_1m", (.16, .125, .10), 2, 1.1, 0),
-    "SoffaTra": (SD + "Wood/ST_WoodPlain_Clean_01", (.085, .205, .115), 1, 1.0, 0),        # parkgrön ribba
+    "SoffaTra": (SD + "Wood/ST_WoodPlain_Clean_01", (.108, .182, .118), 1, 1.35, 0),        # parkgrön ribba
     "SoffaTraSliten": (SD + "Wood/ST_WoodPlain_Rough_01", (.20, .285, .195), 1, 1.15, 0),
 })
 LYKTGLAS = "TorgGlas"                                                       # opalglas, tänds av spelets StreetLampComponent
@@ -30,7 +30,7 @@ MAT.update({                                                                 # p
     "GardVidja": (SD + "Wood/ST_WoodPlain_Rough_01", (.20, .145, .095), 2, 1.1, 0),
 })
 MAT.update({                                                                 # vaxter.py
-    "RabattJord": (SD + "Soil/ST_Soil_01_1m", (.16, .122, .092), 2, 1.2, 0),               # mörk lös mull
+    "RabattJord": (SD + "Soil/ST_Soil_01_1m", (.34, .255, .175), 2, 1.2, 0),               # brun mull: .16 blev en svart remsa på håll
     "RabattSten": (SD + "Stone/Granite_01", (.47, .425, .37), 2, 1.1, 0),
     "StangStenMork": (SD + "Stone/Granite_01", (.40, .355, .305), 2, 1.15, 0),
     "StangSkugga": (SD + "Wood/ST_WoodPlain_Rough_01", (.120, .118, .058), 1, 1.3, 0),       # virket innanför lövet: brungrönt, varken ljust eller svart mellan bladen

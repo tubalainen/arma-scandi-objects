@@ -1,0 +1,32 @@
+GenericEntity : "{5C9FE0003FA0C64A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Cykelstall.et" {
+ ID "7304C3633D1A2F13"
+ components {
+  SCR_EditableEntityComponent "{CD68AF04586A72B2}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, cykelställ (preschool, bike rack)"
+    m_Image "{F9C263A0DD9DFCA8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Cykelstall.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{221B559E577FDFE2}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E57340F71F8D4448}" {
+     m_iParentID -1
+     m_Mesh "{20122D1B1C1893EC}Assets/Props/Nordic/Forskola/SO_Fsk_Cykelstall.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

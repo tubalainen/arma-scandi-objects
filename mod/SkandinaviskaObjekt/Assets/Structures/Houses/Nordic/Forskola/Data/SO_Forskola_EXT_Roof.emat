@@ -1,0 +1,7 @@
+MatPBRMulti : "{BF9FBBEEF457BDF5}Assets/Structures/Military/Houses/Barracks_01/Data/Barracks_01_EXT_Roof.emat" {
+ Color_1 .095 .097 .10 1
+ Color_2 .085 .086 .088 1
+ Color_3 .36 .34 .29 1
+ Color_4 .34 .32 .27 1
+ DirtOpacity .4
+}

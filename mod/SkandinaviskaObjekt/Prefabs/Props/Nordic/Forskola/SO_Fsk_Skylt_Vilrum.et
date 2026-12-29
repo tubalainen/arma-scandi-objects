@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "E1F4DBC34CD1F695"
+ components {
+  MeshObject "{A3C57FDA7495F91A}" {
+   Object "{C691CF6F83F1DA2E}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{6CF81F6FED1D4B3F}" {
+  }
+ }
+}

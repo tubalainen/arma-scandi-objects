@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A71D26D9B760E0F1}Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

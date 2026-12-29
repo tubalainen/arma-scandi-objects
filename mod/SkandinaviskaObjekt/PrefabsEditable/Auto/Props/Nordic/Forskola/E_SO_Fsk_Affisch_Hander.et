@@ -1,0 +1,34 @@
+GenericEntity : "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et" {
+ ID "4662FC525E5384A5"
+ components {
+  SCR_EditableEntityComponent "{5B45A5BDB919560E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, affisch, tvätta händerna (preschool, poster, wash your hands)"
+    m_Image "{CBCA8801334ED17B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Affisch_Hander.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{06B1462BE8724227}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8A796E3AC26064B6}" {
+     m_iParentID -1
+     m_Mesh "{76433D1F5C7108DA}Assets/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{F985106C943CB428}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

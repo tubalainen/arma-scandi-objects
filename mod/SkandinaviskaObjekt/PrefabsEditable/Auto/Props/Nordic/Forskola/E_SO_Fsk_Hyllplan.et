@@ -1,0 +1,34 @@
+GenericEntity : "{80A89C3993C23DE2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et" {
+ ID "EE79B40AFC6578BE"
+ components {
+  SCR_EditableEntityComponent "{684B28D0704310B2}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, hyllplan på vägg (preschool, wall shelf)"
+    m_Image "{3169D2C4383DCA94}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Hyllplan.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B3030507AE64A312}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1C32DBAD1AD5274F}" {
+     m_iParentID -1
+     m_Mesh "{6AE5100DB89A65D1}Assets/Props/Nordic/Forskola/SO_Fsk_Hyllplan.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{1CBD7D961FE2CC76}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

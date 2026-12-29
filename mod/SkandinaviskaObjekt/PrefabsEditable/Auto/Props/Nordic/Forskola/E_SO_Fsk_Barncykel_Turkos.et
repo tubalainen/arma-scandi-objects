@@ -1,0 +1,32 @@
+GenericEntity : "{71F1C61059269134}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Turkos.et" {
+ ID "150016A427DEA144"
+ components {
+  SCR_EditableEntityComponent "{BDF0E12F3CD4E478}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barncykel, turkos (preschool, child's bike, turquoise)"
+    m_Image "{A597482F1386E754}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barncykel_Turkos.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{72FCE8170A286FA9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7194A4517F2B0D1F}" {
+     m_iParentID -1
+     m_Mesh "{C5A1728626972C55}Assets/Props/Nordic/Forskola/SO_Fsk_Barncykel_Turkos.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

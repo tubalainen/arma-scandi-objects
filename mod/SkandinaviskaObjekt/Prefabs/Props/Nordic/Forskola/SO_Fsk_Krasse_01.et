@@ -1,0 +1,26 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "D891AF70E818CBF5"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{5BCB4B7EB85FB4E3}Assets/Props/Nordic/Forskola/SO_Fsk_Krasse_01.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   m_fBaseHealth 200
+   m_bPassDamageToChildren 1
+   m_DestroySpawnObjects {
+    SCR_ParticleSpawnable "{487B918C3B11CA48}" {
+     m_Particle "{B3F25C62E281ED52}Particles/Props/Dest_Prop_Default_Small.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_CERAMIC
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}
