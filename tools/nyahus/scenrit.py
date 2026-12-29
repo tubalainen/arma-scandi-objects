@@ -104,8 +104,8 @@ def ta(fil, a, b, lins, sol):
 _egna, EGNA = {}, json.loads((W / "egnamat.json").read_text()) if (W / "egnamat.json").exists() else {}
 
 
-def lysmat(k="lys", styrka=2.2):
-    m = bild.material(k, (.8, .77, .68), 0, .5); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (1, .94, .82, 1), styrka; return m
+def lysmat(k="lys", styrka=.34):
+    m = bild.material(k, (.8, .77, .68), 0, .5); b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (1, .88, .68, 1), styrka; return m
 
 
 def flagga(x, y, z, yaw=0, w=2.4, h=1.5, n=48):

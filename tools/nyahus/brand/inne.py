@@ -79,10 +79,10 @@ def larmjacka(x, y, z, nr=0, rz=0, mat="larm", band=True, skala=(.80, .84, 1.)):
             obj(q, "grafik", 180, uv=lambda p, z0=z0, z1=z1: (a + (c - a) * max(.02, min(.98, .5 + p[0] / .75)), b + (d - b) * max(.02, min(.98, (p[2] - z0) / (z1 - z0)))))
         obj(bm, mat, 180, adr=2)
         if form.LOD < 2:
-            remsa(R_(f"blixt_{nr}"), mat, lambda u, v: (u * 1.5, v * .1) if mat == "larm" else s2(u, v, mat.replace(":", "_")), True)
+            remsa(R_(f"blixt_{nr}"), mat, lambda u, v: (u * 1.5, v * .1) if not mat.startswith("farg:") else s2(u, v, mat.replace(":", "_")), False)
             for s in (-1, 1):
-                for n in ("ficka", "lock"): remsa(R_(f"{n}{s}_{nr}"), mat, lambda u, v: (u * .3, v * .35) if mat == "larm" else s2(u, v, mat.replace(":", "_")), False)
-            if band and nr % 2 == 0: remsa(R_(f"radio_{nr}"), "farg:svart", s2, False); q = Vector(R_(f"radio_{nr}")[2][3]); ror([q + Vector((-.012, .006, -.01)), q + Vector((-.012, .006, .085))], .004, K_ + "svart", 6)
+                for n in ("ficka", "lock"): remsa(R_(f"{n}{s}_{nr}"), mat, lambda u, v: (u * .3, v * .35) if not mat.startswith("farg:") else s2(u, v, mat.replace(":", "_")), True)
+            if band and nr % 2 == 0: remsa(R_(f"radio_{nr}"), "farg:svart", s2, True); q = Vector(R_(f"radio_{nr}")[2][3]); ror([q + Vector((-.012, .006, -.01)), q + Vector((-.012, .006, .085))], .004, K_ + "svart", 6)
         ror([(-.022, -.03, -.035), (-.012, -.012, .035), (.012, -.012, .035), (.022, -.03, -.035)], .0035, K_ + "svart", 6, .012)                                   # hank
 
 
@@ -293,16 +293,22 @@ def skapluckor(x0, x1, n, y, z0, z1, f="malat_ljus"):
     for i in range(n): a, b = x0 + i * w + .003, x0 + (i + 1) * w - .003; lada(a, b, y, y + .019, z0, z1, f, .003, adr=2); s = 1 if i % 2 == 0 else -1; xx = (b - .04) if s > 0 else (a + .04); ror([(xx, y + .018, (z0 + z1) / 2 - .06), (xx, y + .045, (z0 + z1) / 2 - .06), (xx, y + .045, (z0 + z1) / 2 + .06), (xx, y + .018, (z0 + z1) / 2 + .06)], .005, RF, 8, .012)
 
 
-def kok():
-    """Pentry 2,4 m: underskåp, bänkskiva med ho, kakel, överskåp, kaffebryggare, koppar, vattenkokare, diskställ, handduk."""
+def kok(front=K_ + "creme", saker=None):
+    """Pentry 2,4 m: underskåp, bänkskiva med ho, kakel, överskåp, kaffebryggare, koppar, vattenkokare, diskställ, handduk. front = luckornas material, saker = egen funktion för allt löst."""
     W, D = 2.4, .60
-    lada(-W / 2, W / 2, 0, D - .05, 0, .10, K_ + "morkgra", 0); lada(-W / 2, W / 2, 0, D - .022, .10, .706, "malat_ljus", .002); lada(-W / 2 + .001, -.056, .001, D - .023, .706, .859, "malat_ljus", 0); lada(.556, W / 2 - .001, .001, D - .023, .706, .859, "malat_ljus", 0); skapluckor(-W / 2 + .6, W / 2, 3, D - .02, .11, .70, K_ + "creme"); skapluckor(-W / 2, -W / 2 + .6, 1, D - .02, .11, .855, K_ + "creme")
-    for i in range(3): a = -W / 2 + .6 + i * .6; lada(a + .003, a + .597, D - .02, D - .001, .708, .855, K_ + "creme", .003, adr=0); ror([(a + .24, D - .002, .78), (a + .24, D + .025, .78), (a + .36, D + .025, .78), (a + .36, D - .002, .78)], .005, RF, 8, .012)
+    lada(-W / 2, W / 2, 0, D - .05, 0, .10, K_ + "morkgra", 0); lada(-W / 2, W / 2, 0, D - .022, .10, .706, "malat_ljus", .002); lada(-W / 2 + .001, -.056, .001, D - .023, .706, .859, "malat_ljus", 0); lada(.556, W / 2 - .001, .001, D - .023, .706, .859, "malat_ljus", 0); skapluckor(-W / 2 + .6, W / 2, 3, D - .02, .11, .70, front); skapluckor(-W / 2, -W / 2 + .6, 1, D - .02, .11, .855, front)
+    for i in range(3): a = -W / 2 + .6 + i * .6; lada(a + .003, a + .597, D - .02, D - .001, .708, .855, front, .003, adr=0); ror([(a + .24, D - .002, .78), (a + .24, D + .025, .78), (a + .36, D + .025, .78), (a + .36, D - .002, .78)], .005, RF, 8, .012)
     for q in ((-W / 2 - .005, -.05, .0, D + .015), (.55, W / 2 + .005, .0, D + .015), (-.05, .55, .0, .10), (-.05, .55, D - .08, D + .015)): lada(*q, .86, .895, BJ, .004, adr=0)
     for q in ((-.05, .55, .10, .115, .72, .897), (-.05, .55, D - .095, D - .08, .72, .897), (-.05, -.035, .115, D - .095, .72, .897), (.535, .55, .115, D - .095, .72, .897)): lada(*q, RF, .002)
     lada(-.045, .545, .105, D - .085, .713, .7265, RF, 0); ror([(.25, .06, .89), (.25, .06, 1.15), (.25, .22, 1.17), (.25, .24, 1.10)], .012, RF, 10, .05); lada(.225, .275, .035, .085, .895, .94, RF, .006)
     ruta([(-W / 2, .004, .895), (W / 2, .004, .895), (W / 2, .004, 1.42), (-W / 2, .004, 1.42)], [(x, z) for x, z in ((0, 0), (W, 0), (W, .525), (0, .525))], "kakel", (0, 1, 0))
-    lada(-W / 2, W / 2 - .6, 0, .32, 1.42, 2.08, K_ + "creme", .002); skapluckor(-W / 2, W / 2 - .6, 4, .321, 1.425, 2.075, K_ + "creme"); lada(W / 2 - .6, W / 2, 0, .24, 1.42, 1.442, BJ, .003, adr=0), lada(W / 2 - .6, W / 2, 0, .24, 1.75, 1.772, BJ, .003, adr=0)
+    lada(-W / 2, W / 2 - .6, 0, .32, 1.42, 2.08, front, .002); skapluckor(-W / 2, W / 2 - .6, 4, .321, 1.425, 2.075, front); lada(W / 2 - .6, W / 2, 0, .24, 1.42, 1.442, BJ, .003, adr=0), lada(W / 2 - .6, W / 2, 0, .24, 1.75, 1.772, BJ, .003, adr=0)
+    kol(-W / 2, W / 2, 0, D, 0, .895, "wood"), kol(-W / 2, W / 2, 0, .32, 1.42, 2.08, "wood")
+    (saker or koksaker)()
+
+
+def koksaker():
+    W, D = 2.4, .60
     x = -.95                                                                                    # kaffebryggare
     lada(x - .10, x + .10, .12, .36, .895, .925, K_ + "svart", .008), lada(x - .10, x + .10, .12, .20, .92, 1.22, K_ + "svart", .010), lada(x - .10, x + .10, .12, .34, 1.13, 1.23, K_ + "svart", .012); svarv([(.05, 0), (.066, .02), (.068, .08), (.05, .13), (.052, .14)], "glas", 18, x=x, y=.27, z=.926); svarv([(.0, .004), (.062, .004), (.064, .06), (0, .061)], K_ + "brun", 16, x=x, y=.27, z=.926); ror([(x + .055, .30, .95), (x + .11, .33, .97), (x + .11, .33, 1.03), (x + .055, .30, 1.05)], .008, K_ + "svart", 8, .02)
     for i, (xx, yy, f) in enumerate(((-.62, .25, "rod"), (-.52, .32, "creme"), (-.44, .22, "bla"), (.72, .28, "creme"))): mugg(xx, yy, .895, f, i * 70)
@@ -313,7 +319,6 @@ def kok():
     for i in range(6): mugg(W / 2 - .52 + i * .09, .12 + .02 * (i % 2), 1.442, ("creme", "bla", "creme", "rod", "gul", "creme")[i], 60 * i)
     for i, (f, h) in enumerate((("rod", .16), ("creme", .13), ("gron", .15), ("gul", .12))): svarv([(.04, 0), (.045, .004), (.045, h), (.038, h + .012)], K_ + f, 16, x=W / 2 - .50 + i * .12, y=.12, z=1.772)
     ror([(-W / 2 + .30, D, .815), (-W / 2 + .30, D + .028, .81), (-W / 2 + .30, D + .032, .825)], .004, RF, 6, .006); handduk(-W / 2 + .30, D + .008, .822, .26, .40)
-    kol(-W / 2, W / 2, 0, D, 0, .895, "wood"), kol(-W / 2, W / 2, 0, .32, 1.42, 2.08, "wood")
 
 
 def mugg(x, y, z, f, rz=0, typ=None, kaffe=False):
@@ -368,17 +373,18 @@ def obj_uv(bm, uv):
     bm.free()
 
 
-def soffbord():
+def soffbord(saker=None):
     lada(-.55, .55, -.29, .29, .43, .46, BJ, .008, adr=0), lada(-.48, .48, -.22, .22, .17, .188, BJ, .004, adr=0)
     for x in (-.49, .49):
         for y in (-.23, .23): lada(x - .022, x + .022, y - .022, y + .022, 0, .43, BJ, .005, adr=2)
+    kol(-.55, .55, -.29, .29, 0, .46, "wood")
+    if saker: return saker()
     mugg(-.25, .08, .46, "bla", 30, 1, True), mugg(.33, -.12, .46, "creme", 200)
     for i, (n, rz) in enumerate((("p_oppet", 8), ("p_varnare", -6))):
-        with at(.05 + i * .04, -.04, .4615 + i * .003, rz=rz, rx=-90): bild(n, 0, 0, 0, .19, .27)
+        with at(.05 + i * .04, -.04, .4615 + i * .003, rz=rz, rx=90): bild(n, 0, 0, 0, .19, .27)
     for i in range(4):
         with at(-.12, .0, .1885 + i * .012, rz=i * 5 - 6): lada(-.13, .13, -.10, .10, 0, .011, K_ + ("rod", "bla", "creme", "gron")[i], .001)
     fruktfat(.02, .15, .46)
-    kol(-.55, .55, -.29, .29, 0, .46, "wood")
 
 
 def matbord():
@@ -387,7 +393,7 @@ def matbord():
         for y in (-.33, .33): ror([(x, y, .712), (x * 1.03, y * 1.03, .0)], .021, S_, 12)
     lada(-.55, .55, -.32, .32, .68, .712, S_, .003)
     mugg(-.40, -.15, .745, "gul", 10, 1, True), mugg(.35, .2, .745, "creme", 130, 0), mugg(.44, .12, .745, "bla", 220, 2, True); termos(.02, .05, .745)
-    with at(-.12, -.2, .7465, rz=12, rx=-90): bild("p_larm", 0, 0, 0, .21, .297)
+    with at(-.12, -.2, .7465, rz=12, rx=90): bild("p_larm", 0, 0, 0, .21, .297)
     with at(.30, -.14, .7455, rz=-20): lada(-.15, .15, -.21, .21, 0, .004, K_ + "ljusgra", 0), lada(-.13, .13, -.19, -.06, .002, .0085, K_ + "bla", 0)
     kol(-.65, .65, -.40, .40, .68, .745, "wood"), kol(-.60, .60, -.35, .35, 0, .68, "wood")
 
@@ -423,7 +429,7 @@ def radiobord():
     with at(.70, .02, .73): lada(-.24, .24, 0, .25, 0, .004, K_ + "svart", 0); bild("parmar", 0, .2515, .165, .48, .32); lada(-.24, .24, .0, .25, .005, .325, K_ + "morkgra", 0)
     ror([(.98, .12, .73), (.98, .12, 1.10), (.80, .34, 1.22)], .008, S_, 8, .04); svarv([(.02, .06), (.04, .05), (.075, -.03), (.072, -.032), (.03, .03)], K_ + "gron", 18, 60, x=.79, y=.36, z=1.19, tat=False)
     for i, (n, rz, x, y) in enumerate((("p_schema", 6, -.22, .56), ("p_luft", -9, .50, .60))):
-        with at(x, y, .7312 + i * .001, rz=rz, rx=-90): bild(n, 0, 0, 0, .18, .254)
+        with at(x, y, .7312 + i * .001, rz=rz, rx=90): bild(n, 0, 0, 0, .18, .254)
     mugg(-.80, .55, .73, "rod", 50); kol(-W / 2, W / 2, 0, D, .69, .73, "wood"), kol(-W / 2, W / 2, 0, .30, 0, .69, "wood"), kol(W / 2 - .48, W / 2, .1, D - .02, 0, .69, "wood"), kol(-.82, -.08, .05, .37, .73, 1.03, "metal")
 
 
@@ -626,7 +632,7 @@ def handduk(x, y, z, w=.30, h=.45, tyg="t_handduk"):
 
     def F_(u, v): s = (u - .5); br = w * (.10 + .62 * min(1, v * 2.2) ** .7 + .10 * v); return (x + s * br + .012 * sin(v * 4 + f) * v, y + .020 + (.026 * (1 - .4 * v)) * sin(u * 2 * pi * 2.4 + f + v * .8) * min(1, v * 5), z - h * v * (1 + .12 * sin(u * 5 + f) * v) - .05 * s * v)
     n, m = (22, 9) if form.LOD == 0 else (10, 4) if form.LOD == 1 else (4, 2); A = [[F_(i / n, j / m) for j in range(m + 1)] for i in range(n + 1)]; uv = lambda u, v: (a + (c - a) * (.04 + .9 * v), b + (d - b) * (.04 + .9 * u))
-    remsa(A, "grafik", uv, True); remsa([[(p[0], p[1] - .003, p[2]) for p in r] for r in A], "grafik", uv, False)
+    remsa(A, "grafik", uv); remsa([[(p[0], p[1] - .003, p[2]) for p in r] for r in A], "grafik", uv, True)
 
 
 def cyl_yv(x, y, z, r, L, mat):
