@@ -188,7 +188,7 @@ def platta_nr(n, x, z, w=.32):
 def platta_ramp(xm, y, w=4.7, L=6.0, d=4.4):
     """Betongramp framför porten, som spelets: på plan mark ligger den nästan helt under jord, i lutning når den ner till marken."""
     kon = [(0, -d), (L, -d), (L, -2.45), (0, .035)]
-    with at(xm, y, 0): profil(kon, -w / 2, w / 2, "betong", .02, adr=0)
+    with at(xm, y, 0): profil(kon, -w / 2, w / 2, "btrapp", .02, adr=0)
     if form.LOD == 0:
         q = [E(T[-1] @ Vector((xm + s * w / 2, y + a, b))) for s in (-1, 1) for a, b in kon]
         form.MOD.col.append(([[q[i] for i in f] for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], [sum(p[i] for p in q) / 8 for i in range(3)], GM["concrete"]))

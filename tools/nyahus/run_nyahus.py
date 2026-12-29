@@ -3,7 +3,7 @@ r"""De nya hustyperna: prov i ett eget litet addon (könamn nordic-nyahus). mod\
     python tools\nyahus\run_nyahus.py brand torr                bygger provaddonet (ingen Workbench)
     python tools\nyahus\run_nyahus.py brand slot import,ute,... väntar på turen och kör stegen under ett lås
 Stegen (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
-import hashlib, importlib, json, re, shutil, sys, time
+import hashlib, importlib, json, os, re, shutil, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "tools/miljo"), str(HERE), str(HERE / sys.argv[1])]
@@ -54,12 +54,15 @@ def bygg(steg):
     (TMP / "xobmeta.json").write_text(json.dumps({f.name: hashlib.sha1(f.read_bytes()).hexdigest() for f in IN.rglob("*.xob.meta")}))
     for f in (SRC / K.A).glob("*.fbx"):
         if not (IN / K.A / f.name).exists(): [f.with_name(f.name.replace(".fbx", e)).unlink(missing_ok=True) for e in (".fbx", ".xob", ".xob.meta")]                      # delar som inte längre finns
+    for f in (SRC / K.A / "Data").glob("*.emat*"):
+        if not (IN / K.A / "Data" / f.name).exists(): f.unlink()                          # material som inte längre används, och vita reservmaterial från importen
     lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {gen.ref(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
     li = lambda L: ", ".join(f'"{x}"' for x in L); c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(prov.PLATS[steg if steg in prov.PLATS else "ute"]))
     assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; g = "\t\tstring tr;\n\t\tfor (int k = 4; k + 3 < v.Count(); k += 2)"; c = c.replace("\r", ""); assert c.count(g) == 1
     kam = "Kam(s_aEnt[i].CoordToParent(Vec(v, 3)), s_aEnt[i].CoordToParent(Vec(v, 6)));"; fr = 'v[1] == "kam" && i >= 0 && s_aEnt[i])'; ut = '\t\tif (v[1] == "ut")\n'; assert c.count(kam) == c.count(fr) == c.count(ut) == 1          # kameran ska stå kvar när huset är rivet
-    c = c.replace(fr, 'v[1] == "kam" && i >= 0)').replace(kam, "Kam(Lage(i, Vec(v, 3)), Lage(i, Vec(v, 6)));").replace(ut, "\t\tSparaLage();\n" + ut)
-    c = c.replace("\tstatic void Kam(vector a, vector b)", """\tstatic ref array<vector> s_aLage = {};
+    c = c.replace(fr, 'v[1] == "kam" && i >= 0)').replace(kam, "Kam(Lage(i, Vec(v, 3)), Lage(i, Vec(v, 6)));").replace(ut, "\t\tif (v[1] == \"riv\")\n\t\t\ts_bRivet = true;\t\t// huset rör sig när det rasar: läget från före rivningen gäller\n\t\tif (!s_bRivet)\n\t\t\tSparaLage();\n" + ut)
+    c = c.replace("\tstatic void Kam(vector a, vector b)", """\tstatic bool s_bRivet;
+\tstatic ref array<vector> s_aLage = {};
 \tstatic void SparaLage()
 \t{
 \t\tfor (int k = 0; k < s_aEnt.Count(); k++)
@@ -87,11 +90,23 @@ def bygg(steg):
     L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
 
 
+def fel_material():
+    """Modeller i provaddonet vars .xob inte hänvisar till just de material som importreglerna säger."""
+    ut = []
+    for f in sorted((IN / K.A).glob("*.xob.meta")):
+        x = SRC / K.A / f.name[:-5]; vill = set(re.findall(r'AssignedMaterial "\{(\w+)\}', f.read_text(encoding="utf-8")))
+        har = {g.decode() for g in re.findall(rb"\{([0-9A-F]{16})\}[^{}\x00]*?\.emat", x.read_bytes())} if x.exists() else set()
+        if vill != har: ut.append((f.name[3:-9], sorted(vill - har), sorted(har - vill)))
+    return ut
+
+
 def importera():
     """Bara det som ändrats sedan förra lyckade importen."""
     bygg("ute"); shutil.rmtree(SRC / "Scripts", ignore_errors=True); minne = TMP / "importerat.json"; old = json.loads(minne.read_text()) if minne.exists() else {}; d = SRC / K.A
     h = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest(); nu = {str(f.relative_to(IN)): h(f, f.with_suffix(".xob.meta")) for f in (IN / K.A).glob("*.fbx")}; nu.update({str(f.relative_to(IN)): h(f) for f in IN.rglob("*.tif")})
-    klar = lambda n: (SRC / n).with_suffix(".xob" if n.endswith("fbx") else ".edds").exists(); kvar = [n for n in nu if old.get(n) != nu[n] or not klar(n)]
+    klar = lambda n: (SRC / n).with_suffix(".xob" if n.endswith("fbx") else ".edds").exists(); fm = {str((IN / K.A / f"SO_{n}.fbx").relative_to(IN)) for n, *_ in fel_material()}; kvar = [n for n in nu if old.get(n) != nu[n] or not klar(n) or n in fm]
+    for n in kvar:
+        if n.endswith(".fbx"): os.utime(SRC / n)                                      # Workbench bygger bara om när .fbx är nyare än .xob; ändrade importregler räcker inte
     mo, te = [Path(n).stem[3:] for n in kvar if n.endswith(".fbx")], [SRC / n for n in kvar if n.endswith(".tif")]; print("importerar", len(mo), "modeller", len(te), "texturer", flush=True)
     if not kvar: return True
     lan = {m[1] for f in IN.rglob("*.xob.meta") for m in re.finditer(r'AssignedMaterial "\{\w+\}([^"]+)"', f.read_text(encoding="utf-8")) if (MOD / (m[1] + ".meta")).exists() and not (IN / m[1]).exists()}      # importen känner inte till modden: låna in dess material så länge
@@ -100,7 +115,7 @@ def importera():
         ok = K.imp(tuple(mo), te)
     finally:
         for r in lan: (SRC / r).unlink(missing_ok=True); (SRC / (r + ".meta")).unlink(missing_ok=True)
-    saknas = [n for n in nu if not klar(n)]; print("saknas", saknas, flush=True)
+    saknas = [n for n in nu if not klar(n)] + [str(x) for x in fel_material()]; print("saknas", saknas, flush=True)
     if ok and not saknas: minne.write_text(json.dumps(nu))
     return ok and not saknas
 
