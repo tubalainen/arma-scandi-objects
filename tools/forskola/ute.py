@@ -106,6 +106,7 @@ def fasad():
             lada(a[0], a[1], b[0], b[1], BOT - .02, 3.05, LJ, .004, adr=2)
             a, b = sorted((x, x + sx * t)), sorted((y - sy * .13, y - sy * .001))
             lada(a[0], a[1], b[0], b[1], BOT - .02, 2.985, LJ, .004, adr=2)
+    skorstenar()
     # kollision: tunn skiva runt om utom hålen
     if form.LOD == 0:
         for sx, L_ in ((1, OST), (-1, VAST)):
@@ -124,6 +125,20 @@ def fasad():
             for a, b in hh:
                 kol(a, b, y0, y1, BOT, 1.86), kol(a, b, y0, y1, H, 2.98)
             kol(-1.36, 1.35, y0, y1, 2.585, 2.98)
+
+
+SKORSTEN = ((-2.09, -15.61, 5.20), (-2.09, -8.48, 5.60), (-2.09, -1.17, 5.53), (2.09, -9.08, 5.20), (2.09, -1.77, 5.80), (2.09, 5.32, 5.34), (4.38, 6.12, 4.92))      # mätta: x, z, överkant
+
+
+def skorstenar():
+    """Barackens murade skorstenar kläs in i mörk plåt, som ventilationshuvar i takets färg."""
+    for i, (x, z, h) in enumerate(SKORSTEN):
+        lada(x - .245, x + .245, z - .245, z + .245, 3.45, h + .02, "plat", .006, adr=2)
+        for s in (-1, 1):                                                             # ståndfalsar
+            if form.LOD < 2:
+                lada(x + s * .08 - .006, x + s * .08 + .006, z - .262, z + .262, 3.45, h - .02, "plat", .001, adr=2), lada(x - .262, x + .262, z + s * .08 - .006, z + s * .08 + .006, 3.45, h - .03, "plat", .001, adr=2)
+        lada(x - .30, x + .30, z - .30, z + .30, h + .02, h + .055, "plat", .008)
+        kol(x - .25, x + .25, z - .25, z + .25, 3.5, h, "metal")
 
 
 def platta_ramp(w, d, h, ramp, djup=1.6):

@@ -24,7 +24,7 @@ def nat(F_, n, m, mat, ruta, sluten=False, mitt=None, mix=0., vand=False, glatt=
     a, b, c, d = form.R[ruta]
     X = form.T[-1]
     P = [[Vector(F_(i / n, j / m)) for j in range(m + 1)] for i in range(n + 1)]
-    if mitt is not None:
+    if mitt is not None and not ruta.startswith("gras_"):                         # krukväxter hålls fria från rutan; gräset får stå var det vill
         P = [[lagom(p) for p in r] for r in P]
 
     us = [i / n for i in range(n + 1)]

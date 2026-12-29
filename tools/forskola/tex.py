@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 UT = ROOT / ".tmp/forskola/tex"
 UT.mkdir(parents=True, exist_ok=True)
-VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum"]
+VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum", "plysch"]
 las = lambda n: Image.open(HERE / f"kalla/{n}.jpg").convert("RGB")
 F = lambda n, s: ImageFont.truetype(f"C:/Windows/Fonts/{n}.ttf", s)
 RF = HERE / "rutor.json"
@@ -90,9 +90,9 @@ def papper():
     lo = lo.crop((120, 60, 2160, 2980)); a = np.asarray(lo, np.float32)
     lo = Image.fromarray((np.clip(a / q[40:400, 3600:5000].reshape(-1, 3).mean(0), 0, 1) * np.array(CREME)).astype("uint8")).resize((round(1080 * 2040 / 2920), 1080), Image.LANCZOS)
     im.paste(lo, (90, 40))
-    d.text((1010, 380), "Förskolan", font=F("trebucbd", 300), fill=GRON, anchor="ls")
-    s = text(d, (1000, 950), "Älgkalven", "trebucbd", 460, BRUN, "ls", 3000)
-    for n, (i, x) in enumerate(((1, 4520), (4, 5140))):
+    d.text((1010, 370), "Förskolan", font=F("trebucbd", 360), fill=GRON, anchor="ls")
+    s = text(d, (1000, 1010), "Älgkalven", "trebucbd", 720, BRUN, "ls", 3700)
+    for n, (i, x) in enumerate(((4, 5140),)):
         im.paste(klipp(i, 560, CREME), (x, 330))
     d.rectangle((14, 14, 5785, 1145), outline=GRON, width=20)
     B["skylt"] = klar(im)
@@ -265,6 +265,12 @@ if "tyg" in VAL:                                                              # 
         R["tyg_" + t] = [x / 4096, 1 - (y + K) / 4096, (x + K) / 4096, 1 - y / 4096]
     spara("Tyg", T, rf, h, 1.0)
 
+if "plysch" in VAL:                                                            # kort lockig päls, 25 cm, färgen kommer ur materialet
+    b3 = lambda s, seed: (lambda a: a / a.std())(G(np.random.default_rng(seed).normal(size=(1024, 1024)).astype(np.float32), s, mode="wrap"))
+    lock = np.clip(b3((9, 5), 1) * .6 + b3((4, 8), 2) * .6 + b3(2.2, 3) * .35, -2.4, 2.4)
+    v = 205 * (1 + lock * .045 + b3(60, 4) * .025)
+    spara("Plysch", np.dstack([v, v, v]), .96, lock * .45)
+
 if "farg" in VAL:                                                             # 4 x 4 rutor à 512
     K = 512
     FN = {"rod": (166, 48, 38), "gul": (224, 172, 48), "bla": (52, 98, 152), "gron": (86, 134, 74), "orange": (206, 112, 44), "creme": (222, 214, 194), "ljusgra": (182, 184, 180), "morkgra": (74, 78, 80),
@@ -349,7 +355,7 @@ if "slit" in VAL:                                                             # 
         for _ in range(420):
             x, y, L, r = q.uniform(150, N - 150), np.clip(q.normal(512, 190), 60, 960), q.lognormal(3.4, .7), q.normal(0, .5)
             d.line([(x * s, y * s), ((x + min(L, 140) * np.cos(r)) * s, (y + min(L, 140) * np.sin(r)) * s)], fill=int(q.integers(30, 120)), width=int(q.integers(1, 4)))
-    a = (1 - sm(v + b2(N, 1024, 60, 11) * .10, .25, .95)) * (.17 + .05 * b2(N, 1024, 22, 12) + .03 * b2(N, 1024, 3, 13)) + G(rit(N, 1024, repor), .7) * .45 * (1 - v)
+    a = (1 - sm(v + b2(N, 1024, 60, 11) * .10, .25, .95)) * (.09 + .025 * b2(N, 1024, 22, 12) + .03 * b2(N, 1024, 3, 13)) + G(rit(N, 1024, repor), .7) * .45 * (1 - v)
     lagg("strak", 0, 512, SM * 1.1, a)
     # fyra rutor à 0,8 m på väggen
     def hand(d, x, y, s, sk, rot, f):
@@ -436,7 +442,7 @@ if "slit" in VAL:                                                             # 
         for _ in range(170):
             x, y, r = q.uniform(120, 900), q.uniform(120, 900), q.uniform(1, 3.4)
             d.ellipse([(x - r) * sk, (y - r) * sk, (x + r) * sk, (y + r) * sk], fill=210)
-    a = (G(rit(1024, 1024, stol), .8) * .55 + .15 + .05 * b2(1024, 1024, 30, 71)) * (1 - sm(g + b2(1024, 1024, 60, 72) * .06, .45, .95))
+    a = (G(rit(1024, 1024, stol), .8) * .45 + .07 + .03 * b2(1024, 1024, 30, 71)) * (1 - sm(g + b2(1024, 1024, 60, 72) * .06, .45, .95))
     lagg("under", 2048, 2560, SM * 1.1, a)
     a = sm(b2(1024, 1024, 7, 81) * .7 + b2(1024, 1024, 34, 82) * .8, .75, 1.0)
     lagg("flagor", 3072, 2560, np.array((150, 134, 110), np.float32) * (1 + b2(1024, 1024, 1.5, 83) * .06)[..., None], a)
@@ -471,13 +477,13 @@ if "rum" in VAL:                                                              # 
         prick += np.clip((b3(2048, 2048, s_, fro) - gr) / .25, 0, 1) * styrka
     skarv = np.clip(1 - np.abs(np.arange(2048) - 1024) / 2.6, 0, 1).astype(np.float32)[None]
     v = 200 * (prick + slitet * .016 + b3(2048, 2048, 34, 45) * .010 - rep * .07) * (1 - skarv * .16)
-    spara("Golv", np.dstack([v * 1.008, v, v * .99]), .40 + slitet * .05 + rep * .25 + skarv * .15, n3 * .02 - rep * .25 - skarv * .8)
+    spara("Golv", np.dstack([v * 1.008, v, v * .99]), .30 + slitet * .05 + rep * .25 + skarv * .15, n3 * .02 - rep * .25 - skarv * .8)
     # målad väv i brösthöjd: u 4 m, v 0,95 m uppifrån golvet; nedtill skavt, i handhöjd flottigt
     W, H_ = 4096, 1024
     z = np.linspace(.95, 0, H_, dtype=np.float32)[:, None]
     vav = np.sin(np.arange(W) * 2 * np.pi / 8)[None] * np.sin(np.arange(H_) * 2 * np.pi / 8 + 0)[:, None]
     fl, st = b3(W, H_, (50, 110), 11), b3(W, H_, (9, 26), 12)
-    smuts = np.clip(1 - z / .22, 0, 1) ** 1.5 * (.22 + .03 * st) + np.exp(-((z - .62) / .16) ** 2) * np.clip(.045 + .035 * fl, 0, .2)
+    smuts = np.clip(1 - z / .22, 0, 1) ** 1.5 * (.22 + .03 * st) + np.exp(-((z - .62) / .16) ** 2) * np.clip(.028 + .018 * fl, 0, .09)
     im = Image.new("L", (W, H_), 0); d = ImageDraw.Draw(im)
     for _ in range(150):
         x, y, L = q.uniform(60, W - 260), H_ - abs(q.normal(0, 330)), min(240, q.lognormal(3.7, .7))

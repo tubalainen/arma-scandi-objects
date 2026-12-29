@@ -136,7 +136,7 @@ def gardin(a, b, z0, z1, tyg):
         w = .34
         def F_(u, v, x0=x0, s=s):
             bredd = 1 - .16 * sin(pi * min(1, v * 1.15)) + .05 * v
-            return (x0 + w / 2 + (u - .5) * w * bredd + .008 * sin(v * 5 + fas), Y + .003 + (.018 + .010 * v) * sin(u * 2 * pi * 3.5 + fas + s + .5 * sin(v * 3)) + .005 * sin(u * 23 + v * 6), zt + .012 - (zt - z0 + .13) * v + .006 * sin(u * 9 + fas) * v)
+            return (x0 + w / 2 + (u - .5) * w * bredd + .008 * sin(v * 5 + fas), Y + .003 + (.009 + .008 * v) * sin(u * 2 * pi * 2.4 + fas + s + .5 * sin(v * 3)) + .002 * sin(u * 17 + v * 6), zt + .012 - (zt - z0 + .13) * v + .006 * sin(u * 9 + fas) * v)
         tygnat(F_, 1, 3, 40, 2, tyg, .80, 1, .10)
     W = b - a + .56
     k = max(1, round(W / .46))
@@ -152,7 +152,8 @@ def fonster():
             n = next(k for k, r in RUM.items() if r[2] < m < r[3] and (r[1] > 7 if s > 0 else r[0] < -7))
             with mot(0, s * 7.1, -s, z0, z1):
                 b = z1 - z0
-                lada(-.045, b + .045, .0, .075, 1.128, 1.152, "malat_ljus", .006, adr=0)
+                # egen bräda ovanpå spelets flagnade: i ett stycke, ut över kanten och in mot karmen
+                platta([(-.045, .003), (.004, .003), (.004, -.145), (b - .004, -.145), (b - .004, .003), (b + .045, .003), (b + .045, .082), (-.045, .082)], 1.149, 1.1855, "malat_ljus", .005, adr=0)
                 if form.LOD < 2:
                     if n in TYG:
                         gardin(0, b, 1.15, 2.57, TYG[n])

@@ -41,7 +41,7 @@ vagg = snitt(.5) | snitt(1.0)
 VX = ("Pelargon", "Ampel", "Saintp", "Solros", "Krasse")                        # står i fönstersmygen, ovanför allt annat
 L = [(n, *lada(n, x, y, z, w), y) for n, x, y, z, w in plan.INNE if not n.startswith(VX)]
 fel = []
-MJUK = ("Matta", "Nalle", "Klossar", "Sittkuddar", "Madrass_", "Golvlek")
+MJUK = ("Matta", "Nalle", "Klossar", "Sittkuddar", "Madrass_", "Golvlek", "Pusselmatta", "Kalas")
 for i, (n, a, _, y) in enumerate(L):
     for m, c, _, y2 in L[i + 1:]:
         if any(k.startswith(MJUK) for k in (n, m)) and not (n.startswith("Madrass_") and m.startswith("Madrass_")):
@@ -59,7 +59,7 @@ for n, a, q, y in L:
     inre = nd.binary_erosion(k, iterations=4)                              # 8 cm in: möbler får röra väggen men inte gå igenom
     if a[1] < 1.9 and (inre & vagg).sum() > 12 and a[4] - a[1] > .1:
         fel.append(f"i vägg {n} {[round(v, 2) for v in a]} {(inre & vagg).sum()}")
-    if a[1] < 1.6 and a[4] > .12 + .15 and "Klossar" not in n:
+    if a[1] < 1.6 and a[4] > .12 + .15 and not n.startswith(("Klossar", "Pusselmatta", "Kalas")):                 # lösa leksaker utan kollision
         hinder |= k
 fri = nd.distance_transform_edt(~(vagg | hinder)) / S
 for br in (.45, .40, .35, .30):

@@ -83,8 +83,8 @@ def material():
 BV = "Assets/Structures/Military/Houses/Barracks_01/Data/Barracks_01_"
 PUTS = {"Color_1": ".22 .215 .20 1", "Color_2": ".22 .215 .20 1", "Color_3": ".20 .195 .18 1", "Color_4": ".19 .185 .17 1", "DirtOpacity": ".45"}      # redan spelets ljushet: undantaget i dampa.py
 TAK = {"Color_1": ".095 .097 .10 1", "Color_2": ".085 .086 .088 1", "Color_3": ".36 .34 .29 1", "Color_4": ".34 .32 .27 1", "DirtOpacity": ".4"}
-VAGG = {"Color_1": ".74 .69 .58 1", "Color_2": ".67 .62 .52 1", "BCR_2": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_2": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "Color_4": ".44 .39 .31 1", "DirtOpacity": ".05"}       # fläckarna ljusa: använt, inte mögligt
-HUSMAT = {"EXT_Walls": ("Multi", "EXT_Walls", PUTS), "EXT_Roof": ("Multi", "EXT_Roof", TAK), "EXT_Details": ("Basic", "EXT_Details", {"Color": ".62 .59 .52 1"}), "INT_Walls": ("Multi", "INT_Walls", VAGG), "MLOD": ("Basic", "MLOD", {"Color": ".45 .17 .13 1"}),
+VAGG = {"Color_1": ".74 .69 .58 1", "Color_2": ".67 .62 .52 1", "BCR_2": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_2": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "Color_4": ".69 .64 .54 1", "Color_3": ".74 .69 .58 1", "BCR_3": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_3": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "DirtOpacity": ".03"}       # fläckarna ljusa: använt, inte mögligt
+HUSMAT = {"EXT_Walls": ("Multi", "EXT_Walls", PUTS), "EXT_Roof": ("Multi", "EXT_Roof", TAK), "EXT_Details": ("Basic", "EXT_Details", {"Color": ".62 .59 .52 1"}), "INT_Walls": ("Multi", "INT_Walls", VAGG), "MLOD": ("Basic", "MLOD", {"Color": ".26 .12 .10 1"}),
           "EXT_Walls_Ruin": ("Multi", "EXT_Walls_Ruin", {k: v for k, v in PUTS.items() if "Color" in k}), "INT_Walls_Ruin": ("Multi", "INT_Walls_Ruin", {k: v for k, v in VAGG.items() if k in ("Color_1", "Color_2")}), "Ruin_MLOD": ("Basic", "Ruin_MLOD", {"Color": ".5 .25 .2 1"})}
 HA = "Assets/Structures/Houses/Nordic/Forskola/Data"
 hrel = lambda n: f"{HA}/SO_Forskola_{n}.emat"
@@ -93,6 +93,91 @@ hrel = lambda n: f"{HA}/SO_Forskola_{n}.emat"
 def husmaterial():
     for n, (k, far, p) in HUSMAT.items():
         ut(hrel(n), f'MatPBR{k} : "{ref(BV + far + ".emat")}" {{\n' + "".join(f" {a} {b}\n" for a, b in p.items()) + "}\n", "EMATResourceClass")
+
+
+DB = "Assets/Structures/BuildingsParts/Doors/Data/Door_Barracks_01_"
+DORR = {"ut": ("brown_B", {"Color_1": ".085 .17 .215 1", "Color_2": ".08 .16 .205 1", "MudOpacity": ".10", "MudColor": ".19 .23 .24 1", "DirtOpacity": ".12"}),          # målade dörrar: nött vid handtaget, inte avflagade
+        "inne": ("white_B", {"Color_1": ".50 .465 .385 1", "Color_2": ".48 .445 .37 1", "MudOpacity": ".10", "MudColor": ".40 .36 .29 1", "DirtOpacity": ".10"})}
+KARM = {"ut": ("6628992655B65BD4", "58689E18FD140018", "58689E18F1BDA6F8"), "inne": ("515C8827DA812D92", "5868C2D4C32CF230", "58689E18E2DA29D4")}     # spelets egna tilldelningar skrivs över, inga dubbletter
+
+
+def dorrar():
+    """Husets egna dubbeldörrar med ny färg. Bara materialet ändras, dörrarnas funktion är orörd."""
+    for k, (far, p) in DORR.items():
+        ut(hrel("Dorr_" + k), f'MatPBRMulti : "{ref(DB + far + ".emat")}" {{\n' + "".join(f" {a} {b}\n" for a, b in p.items()) + "}\n", "EMATResourceClass")
+    t = ""
+    for i, k in (("64F4855215743A73", "ut"), ("64F4855215743A9C", "ut"), ("64F4855215743A5F", "inne")):
+        m = lambda g: f'Materials {{ MaterialAssignClass "{{{g}}}" {{ SourceMaterial "Barracks_01_Door" AssignedMaterial "{egen(hrel("Dorr_" + k))}" }} }}'
+        a, b, c = KARM[k]
+        rad = f'''  GenericEntity {{
+   ID "{i}"
+   components {{
+    MeshObject "{{61B367470698533A}}" {{
+     {m(a)}
+    }}
+   }}
+   {{
+    GenericEntity {{
+     ID "58689E19F6D84399"
+     components {{
+      MeshObject "{{309366462BDAFB24}}" {{
+       {m(b)}
+      }}
+     }}
+    }}
+    GenericEntity {{
+     ID "58689E19F6D843D7"
+     components {{
+      MeshObject "{{309366462BDAFB24}}" {{
+       {m(c)}
+      }}
+     }}
+    }}
+   }}
+  }}
+'''
+        t += re.sub(r"( *)Materials \{ (MaterialAssignClass \S+ \{) (SourceMaterial \S+) (AssignedMaterial \S+) \} \}", r"\1Materials {\n\1 \2\n\1  \3\n\1  \4\n\1 }\n\1}", rad)
+    return t
+
+
+def lysror():
+    """Spelets lysrörsarmatur är bara en attrapp. Vår är tänd: ett svagt varmt ljus utan skuggor, med kort räckvidd så att det inte når marken utanför."""
+    ut(f"{P}/SO_Fsk_Lysror.et", f'''GenericEntity : "{ref("Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et")}" {{
+ ID "{gid("root:Lysror")}"
+ components {{
+  MeshObject "{{5872F0EB7FA40561}}" {{
+   Materials {{
+    MaterialAssignClass "{{{gid("ma:Lysror")}}}" {{
+     SourceMaterial "LampFluorescent_01_cover"
+     AssignedMaterial "{ref("Assets/Props/Furniture/LampFluorescent_01/Data/LampFluorescent_01_cover_lit.emat")}"
+    }}
+   }}
+  }}
+ }}
+ {{
+  LightEntity : "{ref("Prefabs/Structures/Core/Lamp_LightEntity_base.et")}" {{
+   ID "{gid("id:Lysror:ljus")}"
+   components {{
+    StreetLampComponent "{{55A0954A909C9109}}" {{
+     Enabled 0
+    }}
+   }}
+   coords 0 -0.25 0
+   Color 1 .90 .74 1
+   LV {LV}
+   CastShadow 0
+   ClipEV -10
+   Type Point
+   Radius 4.2
+   NearPlane .1
+   LensFlareType Disabled
+  }}
+ }}
+}}
+''', EP)
+
+
+LV = 4                                                                              # ljusstyrkan väljs efter prov i Workbench (steget ljus)
 
 
 def assigns(par, key, fast={}):
@@ -215,17 +300,20 @@ def dekal(nyckel, emat, xyz, sk, djup, yaw=0, ind=" "):
 def barmark():
     """Nött gräs och klippt gräsmatta. Dekalerna följer marken också i slänt."""
     ut(mrel("barmark"), f'MatPBRDecal : "{ref("Assets/Decals/Dirt/Patch/Data/Decal_DirtPatch_01.emat")}" {{\n SortBias 2\n}}\n', "EMATResourceClass")
-    for n, a, c in (("matta", "Matta_A", "1 1 .95 1"), ("matta2", "Matta2_A", "1 .96 .88 1")):
+    for n, a, c in (("matta", "Matta_A", ".55 .68 .50 1"),):
         ut(mrel(n), f'MatPBRDecal {{\n Color {c}\n AlphaTest 0.02\n AlphaMul 1\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel("Matta_BCR"))}"\n OpacityMap "{egen(trel(a))}"\n NormalPower 1\n NMOMap "{egen(trel("Matta_NMO"))}"\n}}\n', "EMATResourceClass")
     ut(f"{P}/SO_Fsk_Barmark.et", f'GenericEntity {{\n ID "{gid("root:barmark")}"\n components {{\n  Hierarchy "{{{gid("hi:barmark")}}}" {{\n  }}\n }}\n {{\n{dekal("barmark", "barmark", (0, .3, 0), 1.9, 1.5)} }}\n}}\n', EP)
     for i, n in enumerate(("Grasmatta_01", "Grasmatta_02")):
         k = "g:" + n
-        ut(f"{P}/SO_Fsk_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{egen(f"{A}/SO_Fsk_{n}.xob")}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, ("matta", "matta2")[i], (0, .5, 0), 4.3, 1.5, 90 * i)} }}\n}}\n', EP)
+        ut(f"{P}/SO_Fsk_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{egen(f"{A}/SO_Fsk_{n}.xob")}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90 * i) + (dekal(k + ":nott", "barmark", (.5, .6, -.4), 1.7, 1.7, 40) if i else "")} }}\n}}\n', EP)
+
+    k = "g:Grasmatta_03"                                                            # utan strån: under golv, ramper och sandlåda
+    ut(f"{P}/SO_Fsk_Grasmatta_03.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90)} }}\n}}\n', EP)
 
 
 def kring_huset():
     """Klippt gräs 1 m utanför väggarna: annars sticker kartans gräs in genom väggen."""
-    L, ut_ = 4.3, ""
+    L, ut_ = 5.4, ""
     for sida in (-1, 1):
         for i in range(8):
             ut_ += dekal(f"kring:{sida}:{i}", "matta", (sida * 6.35, 3, -14.9 + i * 3.93), L, 7, 90 * (i % 4), "  ")
@@ -287,7 +375,9 @@ _los = {}
 
 def barn(r, key, pos, yaw=0, tab="  "):
     los = True if "SO_Fsk_" in r else _los.setdefault(r, hier.loose(r))
-    if "SO_Fsk_" in r and not INFO[TITEL[r.split("}")[1]]]["col"] or "SO_Fsk_" in r and r.split("SO_Fsk_")[1][:-3] in HUSDEL:
+    if "Lysror" in r:
+        los = _los.setdefault("lampa", hier.loose(ref(plan.V["lampa"])))
+    elif "SO_Fsk_" in r and not INFO[TITEL[r.split("}")[1]]]["col"] or "SO_Fsk_" in r and r.split("SO_Fsk_")[1][:-3] in HUSDEL:
         los = False                                                                 # har Hierarchy i sin egen prefab
     h = f'{tab} components {{\n{tab}  Hierarchy "{{{gid("hier:" + key)}}}" {{\n{tab}  }}\n{tab} }}\n' if los else ""
     return f'{tab}GenericEntity : "{r}" {{\n{tab} ID "{gid("ent:" + key)}"\n{h}{tab} coords {f3(pos)}\n' + (f"{tab} angles 0 {yaw:g} 0\n" if yaw else "") + f"{tab}}}\n"
@@ -297,13 +387,13 @@ def hus():
     antal, L = {}, ""
     for n, x, y, z, yaw in plan.INNE:
         antal[n] = antal.get(n, 0) + 1
-        r = ref(plan.V[n]) if n in plan.V else egen(prel(n))
+        r = egen(f"{P}/SO_Fsk_Lysror.et") if n == "lampa" else ref(plan.V[n]) if n in plan.V else egen(prel(n))
         L += barn(r, f"inne:{n}:{antal[n]}", (x, y, z), yaw)
     inne = ut(f"{H}/Delar/SO_Forskola_01_Inredning.et", f'GenericEntity {{\n ID "{gid("root:inne")}"\n components {{\n  Hierarchy "{{{gid("hi:inne")}}}" {{\n  }}\n }}\n {{\n{L} }}\n}}\n', EP)
     ruin = ut(f"{H}/Delar/SO_Forskola_01_Ruin.et", f'StaticModelEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_01_Ruin.et")}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n'
               + assigns([("EXT_Walls", "EXT_Walls_Ruin"), ("EXT_Details", "EXT_Details"), ("EXT_Roof", "EXT_Roof"), ("INT_Walls", "INT_Walls_Ruin"), ("Ruin_MLOD", "Ruin_MLOD")], "ruin:") + "  }\n }\n}\n", EP)
     kids = barn(egen(prel("Fasad")), "hus:fasad", (0, 0, 0)) + barn(egen(prel("Entre")), "hus:entre", (0, 0, 13.80)) + barn(egen(prel("Altan")), "hus:altan", (0, 0, -16.225), 180) + barn(egen(prel("Rum")), "hus:rum", (0, 0, 0)) + barn(egen(prel("Fonster")), "hus:fonster", (0, 0, 0))
-    kids += f'  GenericEntity : "{inne}" {{\n   ID "{gid("ent:inne")}"\n   coords 0 0 0\n  }}\n' + kring_huset()
+    kids += f'  GenericEntity : "{inne}" {{\n   ID "{gid("ent:inne")}"\n   coords 0 0 0\n  }}\n' + kring_huset() + dorrar()
     t = f'''SCR_DestructibleBuildingEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et")}" {{
  ID "F0DBA538AC2A0552"
  components {{
@@ -379,7 +469,7 @@ def kontroll():
             t = f.read_text(encoding="utf-8")
             if t.count("{") != t.count("}"):
                 fel.append(f"{f.name}: klamrar")
-            ids = re.findall(r'^\s*ID "(\w+)"', t, re.M)
+            ids = [i for i in re.findall(r'^\s*ID "(\w+)"', t, re.M) if not i.startswith("58689E19F6D8")]      # dörrbladen: samma ID i varje karm, som i spelet
             if len(ids) != len(set(ids)):
                 fel.append(f"{f.name}: dubbla ID")
             for g, p in re.findall(r'"\{([0-9A-F]{16})\}([^"]+)"', t):
@@ -403,7 +493,8 @@ def rader():
         b = INFO[n]["bounds"]
         ut_.append(f'M|{egen(rel)}|GenericEntity|1|{" ".join(f"{x:.4f}" for x in b[:3])}|{" ".join(f"{x:.4f}" for x in b[3:])}')
     ut_.append(f'M|{egen(f"{P}/SO_Fsk_Barmark.et")}|GenericEntity|1|-0.9500 -0.0500 -0.9500|0.9500 0.0500 0.9500')
-    for n in ("Grasmatta_01", "Grasmatta_02"):
+    ut_.append(f'M|{egen(f"{P}/SO_Fsk_Lysror.et")}|GenericEntity|1|-0.6600 -0.0860 -0.1050|0.6600 -0.0030 0.1050')
+    for n in ("Grasmatta_01", "Grasmatta_02", "Grasmatta_03"):
         ut_.append(f'M|{egen(f"{P}/SO_Fsk_{n}.et")}|GenericEntity|1|-2.1000 -0.0200 -2.1000|2.1000 0.0600 2.1000')
     ut_.append(f'M|{egen(f"{H}/SO_Forskola_01.et")}|SCR_DestructibleBuildingEntity|1|-7.9700 -5.8800 -19.5000|7.9700 4.1600 18.0000')
     (T / "matt_rader.txt").write_text("\n".join(ut_) + "\n", encoding="utf-8")
@@ -412,7 +503,7 @@ def rader():
 if __name__ == "__main__":
     for d in ("Assets", "Prefabs"):
         shutil.rmtree(IN / d, ignore_errors=True)
-    texturer(), material(), husmaterial(), modeller(), prefabar(), barmark(), hus(), rader()
+    texturer(), material(), husmaterial(), modeller(), prefabar(), barmark(), lysror(), hus(), rader()
     fel = kontroll()
     GF.write_text(json.dumps(G, indent=1, sort_keys=True), encoding="utf-8")
     (HERE / "info.json").write_text(json.dumps(INFO, indent=1, sort_keys=True), encoding="utf-8")

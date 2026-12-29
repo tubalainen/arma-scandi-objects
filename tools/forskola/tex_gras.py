@@ -62,7 +62,7 @@ im = Image.new("RGB", (n, n), (62, 70, 33))
 hm = Image.new("L", (n, n), 0)
 d, dh = ImageDraw.Draw(im), ImageDraw.Draw(hm)
 N = 150000
-xs, ys, vs, Ls, ls = q.uniform(0, n, N), q.uniform(0, n, N), q.uniform(0, 2 * np.pi, N), q.lognormal(2.75, .30, N), q.uniform(.55, 1.25, N)
+xs, ys, vs, Ls, ls = q.uniform(0, n, N), q.uniform(0, n, N), q.uniform(0, 2 * np.pi, N), q.lognormal(2.52, .30, N), q.uniform(.55, 1.25, N)
 torr = q.random(N)
 for i in range(N):
     x, y, L = xs[i], ys[i], Ls[i]
@@ -78,6 +78,6 @@ a = np.asarray(im, np.float32)
 h = G(np.asarray(hm, np.float32) / 255, .7, mode="wrap") * 1.6
 gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)), (np.roll(h, 1, 0) - np.roll(h, -1, 0))
 nz = 1 / np.sqrt(gx * gx + gy * gy + 1)
-Image.fromarray(np.dstack([a, np.full((n, n), 215.)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Fsk_Matta_BCR.tif", compression=None)
+Image.fromarray(np.dstack([a, np.full((n, n), 246.)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Fsk_Matta_BCR.tif", compression=None)
 Image.fromarray(np.dstack([(-gx * nz * .5 + .5) * 255, (-gy * nz * .5 + .5) * 255, np.zeros((n, n)), np.clip(.62 + .4 * h / h.max(), 0, 1) * 255]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Fsk_Matta_NMO.tif", compression=None)
 print("matta medel", a.mean((0, 1)).round())

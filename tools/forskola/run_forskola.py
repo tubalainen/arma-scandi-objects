@@ -2,7 +2,7 @@ r"""Förskolan: prov i ett eget litet addon (könamn nordic-forskola). mod\ rör
 
     python tools\forskola\run_forskola.py torr                    bygger provaddonet i .tmp\forskola\addons (ingen Workbench)
     python tools\forskola\run_forskola.py slot import,spel1,...   väntar på turen och kör stegen under ett lås
-Steg: import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server och två klienter
+Steg: ljus = lampornas styrka; import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server och två klienter
 Allt sätts ut som Game Master gör det. Bygger på fontänens provkit i tools\miljo."""
 import hashlib, json, re, shutil, sys, time
 from pathlib import Path
@@ -79,7 +79,7 @@ RUM = {  # namn: kamera, mål (husets koordinater)
     "vx_rosa": ("6.55 1.50 -3.05", "7.09 1.33 -3.17"), "vx_fonster1": ("4.9 1.65 -13.7", "7.1 1.5 -14.17"), "vx_fonster2": ("4.9 1.65 3.5", "7.1 1.5 3.93"), "vx_fonster3": ("-4.8 1.65 -7.3", "-7.1 1.5 -6.87"), "vx_ute": ("9.2 1.6 -13.6", "7.2 1.5 -14.17")}
 GARDEN = {"gard_oversikt": ("24 13 -46", "0 0 -22"), "gard_oversikt2": ("-26 12 -40", "0 0 -22"), "gard_fram": ("17 5 34", "0 1 10"), "gard_in": ("-6 1.7 -17.5", "3 .8 -29"), "gard_lek": ("9.5 1.8 -20.5", "2.5 .8 -28.6"), "gard_grind": ("-11.2 1.6 -11.4", "-9.0 .8 -15.5"), "gard_grind2": ("-8.0 1.5 -18.6", "-9.1 .9 -15.5"),
           "gard_forrad": ("-7.6 1.7 -30.0", "-12 .9 -34"), "gard_bord": ("-3.2 1.6 -19.2", "-7.4 .4 -23"), "gard_horn": ("8.6 1.6 -32.6", "11.3 .5 -35.5"), "gard_vagnar": ("8.6 1.7 19.4", "5.3 .8 15"), "gard_cykel": ("-7.8 1.5 18.0", "-5 .4 14.8"), "gard_hogt": ("0 46 -18", "0 0 -17")}
-GANG = {"entre": "0 18 0 14.6 0 12.4 0 6.4 0 -15.2", "bak": "0 -15.2 0 -17.4 0 -20.5", "kapprum": "0 8 3.4 7.8 3.4 11.6 6.4 11.6", "skotrum": "0 11.7 -2.6 11.7 -5.8 11.7", "personal": "0 8 -2.6 8", "blabaret": "0 2.1 2.6 2.1 2.9 3.3 6.3 3.3",
+GANG = {"entre": "0 18 0 14.6 0 12.4 0 6.4 0 -15.2", "bak": "0 -15.2 0 -17.4 0 -20.5", "kapprum": "0 8 3.4 7.8 3.4 11.6 6.4 11.6", "skotrum": "0 11.7 -2.6 11.7 -5.8 11.7", "personal": "0 8 -2.6 8", "blabaret": "0 2.1 2.6 2.1 3.0 1.3 4.2 1.0",
         "atelje": "0 -5.1 2.6 -5.1 3.1 -7.4 6.5 -7.4", "lingonet": "0 -12.3 2.6 -12.3 3.2 -12.1", "kok": "0 2.1 -2.6 2.1 -6.2 1.2", "matrum": "0 -5.1 -2.6 -5.1 -6.6 -5.2", "vilrum": "0 -12.3 -2.6 -12.3 -6.3 -12.3"}
 b_ = lambda n: [float(x) for i in (4, 5) for x in TIT[n][i].split()]
 
@@ -93,7 +93,7 @@ def gmvy(n):
     return f"{c[0] + .42 * s:.2f} {max(c[1] + .38 * s, .4):.2f} {c[2] + .82 * s:.2f}", " ".join(f"{x:.2f}" for x in c)
 
 
-PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"],
+PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "ljus": ["h0 hus 0.5 205 24"],
       "spel2": ["h8 hus 8 120 18", "h15 hus 15 200 18", "g8 gard 8 60 24", "g15 gard 15 60 24"] + [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360} 3" for k, o in (("s", "Staket_2m"), ("i", "Grind"), ("p", "Picknickbord"), ("f", "Forrad"), ("v", "Vagntak")) for g in (0, 8, 15)] + ["h1 hus 0.5 20 20", "b0 Bord 0.5 0 3", "k0 Kapprad_01 0.5 0 3"],
       "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
 
@@ -106,6 +106,10 @@ def plan(steg):
     vy = lambda o, d, t=2300: [x for n, (a, b) in d.items() for x in (f"{t} kam {o} {a} {b}", f"500 bild {n}")]
     if steg == "gard":
         L += vy("h0", {n: RUM[n] for n in ("in_skotrum2", "in_blabaret2", "in_kok", "in_matrum", "vx_fonster1", "vx_fonster2", "vx_pelargon", "vx_solros", "hus_fram2", "hus_sida")}) + ["300 komp g0"] + vy("g0", {**GARDEN, "gard_kna": ("-2.5 .8 -21.5", "2 .3 -28"), "gard_altan": ("-3.6 1.7 -21", "0 .6 -16.2")}, 2600)
+    elif steg == "ljus":                                                          # samma rum i flera styrkor, sedan utifrån på natten: läcker ljuset ut?
+        for lv in (2, 4, 6, 8):
+            L += [f"600 ljus h0 {lv} 4.2"] + vy("h0", {f"ljus{lv}_{n}": RUM["in_" + n] for n in ("blabaret2", "lingonet", "korridor", "matrum")})
+        L += ["300 ljus h0 4 4.2", "2500 tid 23"] + vy("h0", {"natt_sida": RUM["hus_sida"], "natt_fram": RUM["hus_fram2"], "natt_in": RUM["in_lingonet"]})
     elif steg == "spel1":
         L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
         L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]

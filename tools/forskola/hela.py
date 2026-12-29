@@ -68,7 +68,7 @@ for n, x, z, yaw in plan.GARD if not INNE_ else ():
                 bpy.data.objects.remove(o)
     elif n == "Grind":
         stall(modell("Grind_Stolpar"), x, 0, z), stall(modell("Grind_Blad"), x - .598, 0, z, 35)
-    elif n not in ("BREVLADA", "VIMPEL", "Barmark"):
+    elif n not in ("BREVLADA", "VIMPEL", "Barmark", "Grasmatta_03"):
         stall(modell(n), x, 0, z, yaw)
 D = RT / ".tmp/forskola/tex"
 ERS = {"tra": (.30, .22, .13), "betong": (.33, .325, .31), "stal": (.35, .36, .37), "plat": (.10, .105, .11), "sand": (.45, .36, .23)}

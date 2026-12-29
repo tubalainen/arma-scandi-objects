@@ -14,7 +14,7 @@ from modell import GM, M  # noqa: E402
 pi, sin, cos = math.pi, math.sin, math.cos
 R = json.loads((HERE / "rutor.json").read_text())
 T, LOD, MOD = [Matrix()], 0, None
-STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5)}       # meter per ruta eller upprepning
+STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "plysch": (.25, .25)}       # meter per ruta eller upprepning
 KANTVINKEL = 50
 
 
@@ -41,6 +41,7 @@ def E(v):
 
 def obj(bm, mat, vinkel=KANTVINKEL, adr=None, plan=False, uv=None):
     """Lägger kroppen i modellen. adr = ådringens axel (0 1 2), annars längsta. plan = kontrolleras mot ytor i samma plan."""
+    bm.normal_update()                                                             # annars delas inbuktande ytor fel
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="EAR_CLIP")
     bm.normal_update()
     bm.verts.index_update()
@@ -298,6 +299,32 @@ def klump(x, y, z, rx, ry, rz, mat, brus=0., n=2):
         k = 1 + brus * noise.noise(v.co * 1.7 + Vector((f, 0, 0)))
         v.co = Vector((x + v.co.x * rx * k, y + v.co.y * ry * k, z + v.co.z * rz * k))
     obj(bm, mat, 85)
+
+
+def mjuk(D, mat, fin=.0095):
+    """Sammansmält mjuk kropp av ellipsoider [(x, y, z, rx, ry, rz)], byggd med Blenders metabollar. fin = maskvidd i LOD0."""
+    import bpy
+    S_ = 20.                                                                  # metabollar tål inte små mått: byggs i 20 gånger storleken
+    mb = bpy.data.metaballs.new("mjuk")
+    m_ = S_ * min(fin * (1, 1.7, 3.)[LOD], 1.1 * min(min(d[3:]) for d in D))
+    mb.threshold, mb.resolution, mb.render_resolution = .6, m_, m_
+    for x, y, z, rx, ry, rz in D:
+        q = mb.elements.new(type="ELLIPSOID")
+        q.co, q.radius, q.stiffness = (x * S_, y * S_, z * S_), 1.74, 2.
+        q.size_x, q.size_y, q.size_z = rx * S_, ry * S_, rz * S_
+    o = bpy.data.objects.new("mjuk", mb)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    for v in bm.verts:
+        v.co /= S_
+    bmesh.ops.smooth_vert(bm, verts=bm.verts[:], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    print("   mjuk", LOD, len(bm.faces), "ytor")
+    bpy.data.objects.remove(o), bpy.data.meshes.remove(me), bpy.data.metaballs.remove(mb)
+    assert bm.faces
+    obj(bm, mat, 180)
 
 
 def duk(F_, mat, n=12, m=8, tjock=.004, uv=None):

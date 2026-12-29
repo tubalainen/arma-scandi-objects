@@ -16,7 +16,7 @@ def strale(o, d):
     return t.min() if len(t) else 9.
 
 
-GOLV = ("Bord", "Barnstol", "Matta", "Staffli", "Nalle", "Kloss", "Sittk", "Madrass_", "lampa", "Serv", "stol", "koksbord", "litetbord", "kontors", "dator", "rock", "vaxt", "papper", "soffa", "Skylt_Valkommen", "Pelargon", "Ampel", "Saintp", "Solros", "Krasse")
+GOLV = ("Bord", "Barnstol", "Matta", "Staffli", "Nalle", "Kloss", "Gunghast", "Dockvagn", "Vimplar", "Mobil", "Pussel", "Kalas", "Golvlek", "Koja", "Tagbana", "Sittk", "Madrass_", "lampa", "Serv", "stol", "koksbord", "litetbord", "kontors", "dator", "rock", "vaxt", "papper", "soffa", "Skylt_Valkommen", "Pelargon", "Ampel", "Saintp", "Solros", "Krasse")
 for n, x, y, z, yaw in K.plan.INNE:
     if n.startswith(GOLV):
         continue

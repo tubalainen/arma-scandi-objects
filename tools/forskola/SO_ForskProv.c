@@ -440,6 +440,21 @@ class SO_ForskProv
 		Say(r);
 	}
 
+	static int Ljus(IEntity e, float lv, float radie)
+	{
+		int n;
+		LightEntity l = LightEntity.Cast(e);
+		if (l)
+		{
+			l.SetColor(Color.FromRGBA(255, 243, 222, 255), lv);
+			l.SetRadius(radie);
+			n = 1;
+		}
+		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
+			n += Ljus(b, lv, radie);
+		return n;
+	}
+
 	static void Wb()
 	{
 		int nu = System.GetTickCount();
@@ -499,6 +514,8 @@ class SO_ForskProv
 			Yta(s_aEnt[i], v);
 		else if (v[1] == "komp" && i >= 0)
 			Komp(s_aEnt[i]);
+		else if (v[1] == "ljus" && i >= 0 && s_aEnt[i])		// ljus <namn> <styrka> <räckvidd>
+			Say(string.Format("ljus %1 antal %2", v[3], Ljus(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat())));
 		else if (v[1] == "kollision")
 			Kollision();
 		else if (v[1] == "riv" && i >= 0)

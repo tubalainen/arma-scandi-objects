@@ -699,7 +699,7 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - Lommannen är ett eget verk. Inga bilder av andras statyer har använts, och namnet på en annan konstnärs staty får inte användas i modden.
 - Snön är grå i kartan (0,28), annars blir den kritvit i solen.
 
-## Förskolan Älgkalven (ärende 13), pausad 2026-12-28 23:10
+## Förskolan Älgkalven (ärende 13), pågår
 
 Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är på Workshop. Huset är spelets `Barracks_USSR_01_military_base`, omklätt med egna barn (panel, entré, altan, rum, fönster).
 
@@ -710,15 +710,14 @@ Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är p�
 - Grinden öppnas och går att gå igenom. Huset rivs utan att något hänger kvar.
 - Klippt gräsmatta (`tex_gras.py`, `Grasmatta_01/_02`): fungerar på plan mark.
 
-**Halvfärdigt**
-- Gräsmattan: för ljus och gulgrön. Tuvor av kartans gräs sticker upp i skarvarna, vid staketet och i sandlådan. Framsidan behöver fler rutor vid brevlådan.
-- Gardinerna (`tygmonster.py`): sömlösa mönster som följer vecken, granskade i Blender. Bilderna från Workbench är tagna men inte granskade.
-- Väggfläckarna: lagret med bar puts bytt mot ren puts, bilderna är inte granskade.
-- De lösa föremålen gick inte att riva i Workbench (rivningskomponenten finns inte där). Provas med server och klient.
-- `gang`-provet stannar vid dörrbladet och runda bordet i Blåbäret. Kontrollera om det är provlinjen eller möbleringen.
+**Ändrat 2026-12-29 i filerna, provat bara i Blender och med koll.py/vagg.py (inte i Workbench)**
+- Gräs: `lagom()` i `vaxter.py`, som håller krukväxter från rutan, klämde också ihop gräsmattans strån till en rad i kanten. Rättat. Det kan vara tuvorna i skarvarna. Större dekaler med överlapp, grönare färg, `Grasmatta_03` utan strån under ramp, vagntak, altan, sandlåda och förråd.
+- Väggar och tak: smutslagret och barackens stora kakel bytt mot ren puts. Dörrar: egna material (blågrå ute, gräddvita inne).
+- Ljus: `SO_Fsk_Lysror`, tänt lysrör. Styrkan `LV` i `gen.py` väljs efter steget `ljus`.
+- Fönsterbräda ovanpå spelets, krukorna höjda. Flackare gardinveck. Större skylt. Dovare rött. Skorstenarna klädda i plåt (del av fasaden: kontrollera vid rivning).
+- Nya saker: gunghäst, dockvagn, vimplar, stjärnor i taket, pusselmatta, nallekalas, tre hyllor, fler teckningar, nya utklädningskläder, mjuka nallar.
 
-**Nästa steg, i ordning:** gardinmönster, kort gräsmatta, golv, nallar och variation, ny Workbench-tur, dörrar, grind, rivning, slänter, server och två klienter. Därefter menybilder (`spel3`), `in_i_mod.py`, objektlistan, utställningen och bildsidan.
-Köra: `gen.py`, `koll.py`, `vagg.py`, sedan `run_forskola.py slot import,gard` (en egen rad i kön krävs varje gång, skriptet tar bort den efteråt).
+**Nästa steg när Workbench är ledig:** egen rad i kön, sedan `run_forskola.py slot import,ljus,gard,spel1,spel2,spel3`. Därefter `in_i_mod.py bilder` och `in_i_mod.py slot,nat` (rivning av lösa föremål med server och två klienter). Sist objektlistan, utställningen och bildsidan.
 
 **Lärdomar**
 - `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.

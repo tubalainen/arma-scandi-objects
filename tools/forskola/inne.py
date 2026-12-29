@@ -292,7 +292,23 @@ def flatkorg(x, y, z, f):
 HYLLOR = (
     (("lada", "bla", 0), ("lada", "rod", 1), ("lada", "gul", 0), ("lada", "gron", 2), ("spel",), ("nalle",)),
     (("korg", 0), ("bocker", 1), ("lada", "orange", 2), ("spel",), ("lada", "turkos", 1), ("bocker", 3)),
-    (("lada", "gul", 1), ("papper",), ("korg", 2), ("burkar",), ("bocker", 2), ("lada", "rod", 0)))
+    (("lada", "gul", 1), ("papper",), ("korg", 2), ("burkar",), ("bocker", 2), ("lada", "rod", 0)),
+    (("djur",), ("lada", "turkos", 0), ("bocker", 4), ("nalle", "ljusgra"), ("korg", 1), ("lada", "orange", 1)),
+    (("bocker", 5), ("spel",), ("lada", "gron", 2), ("burkar",), ("djur",), ("papper",)),
+    (("lada", "rosa", 1), ("nalle", "brun"), ("lada", "bla", 0), ("korg", 3), ("bocker", 0), ("djur",)))
+SILU = {                                                                             # trädjur i genomskärning (x, z), ungefär 10 cm
+    "anka": ((-.045, .0), (.03, .0), (.05, .025), (.052, .045), (.03, .04), (.012, .042), (.014, .06), (.004, .08), (-.018, .084), (-.034, .072), (-.052, .066), (-.036, .056), (-.03, .042), (-.048, .025)),
+    "hare": ((-.04, 0), (.035, 0), (.045, .02), (.036, .045), (.01, .052), (-.008, .058), (-.004, .10), (-.014, .102), (-.02, .066), (-.028, .10), (-.037, .098), (-.036, .06), (-.05, .045), (-.04, .03)),
+    "hast": ((-.045, 0), (-.03, 0), (-.026, .034), (.022, .034), (.026, 0), (.041, 0), (.044, .055), (.02, .064), (-.018, .062), (-.028, .098), (-.036, .104), (-.062, .08), (-.056, .070), (-.042, .074), (-.046, .04)),
+    "gran": ((-.008, 0), (.008, 0), (.008, .02), (.042, .02), (.02, .05), (.032, .05), (.012, .078), (.020, .078), (0, .11), (-.020, .078), (-.012, .078), (-.032, .05), (-.02, .05), (-.042, .02), (-.008, .02))}
+
+
+def tradjur(x, y, z, sort, f, rz=0, s=1.):
+    with at(x, y, z, rz=rz, s=s):
+        with at(0, -.011, 0, rx=90, s=1):
+            with at(0, 0, -.022):
+                platta([(a, b) for a, b in SILU[sort]], 0, .022, B_ if f == "bjork" else K_ + f, .0012)
+
 
 
 def hylla_lek(v=0):
@@ -317,7 +333,10 @@ def hylla_lek(v=0):
                 svarv([(.012, 0), (.052 - i * .01, .004), (.055 - i * .01, .014), (.052 - i * .01, .024), (.012, .028)], K_ + FYRA[i], 20, x=x - .08, y=.2, z=z + i * .028)
             cyl(x - .08, .2, z + .084, z + .131, .011, B_, 12), klump(x - .08, .2, z + .141, .02, .02, .02, K_ + "gul")
             with at(x + .08, .22, z, rz=10, s=.62):
-                nalle("nalle")
+                nalle(a[0] if a else "nalle", FYRA[v % 6])
+        elif typ == "djur":
+            for i, (d_, f, u, w, r) in enumerate((("hast", "brun", -.12, .20, 12), ("anka", "gul", -.01, .25, -18), ("hare", "bjork", .10, .22, 8), ("gran", "gron", .05, .13, 0), ("hast", "bjork", -.07, .12, -160))):
+                tradjur(x + u, w, z, d_, f, r)
         elif typ == "bocker":
             bokrad(x, .2, z, 10, a[0])
         elif typ == "korg":
@@ -339,6 +358,20 @@ def hylla_lek(v=0):
             lada(-.12, .12, -.09, .09, 0, .022, K_ + "turkos", .002), lada(-.10, .11, -.085, .08, .0225, .040, K_ + "rod", .002)
         with at(.42, .2, .799, rz=-35, s=2.2):
             bil("gul")
+    elif v == 3:
+        for i, (d_, f) in enumerate((("hast", "bla"), ("gran", "gron"), ("anka", "gul"), ("hare", "rod"))):
+            tradjur(-.40 + i * .13, .19 + .03 * (i % 2), .799, d_, f, (10, 0, -25, 14)[i], 1.25)
+        leklada(.34, .2, .799, .26, .22, .12, "gul"), innehall(.34, .2, .85, .26, .22, 0, 12)
+    elif v == 4:
+        flatkorg(-.38, .2, .799, 2), bokrad(.02, .2, .799, 8, 3)
+        with at(.42, .18, .799, rx=-14):
+            bild("teckning8", 0, .0, .1, .22, .165, rygg=True)
+    elif v == 5:
+        with at(.38, .19, .799, rz=16):
+            nalle("creme", "bla")
+        with at(-.34, .2, .799, rz=-16, s=2.3):
+            bil("gron")
+        svarv([(.05, 0), (.058, .10), (.053, .10), (.045, .006), (0, .006)], K_ + "orange", 18, x=.03, y=.2, z=.799)
     else:
         burkar(-.38, .2, .799), pappershog(.02, .2, .799)
         for i in range(4):
@@ -359,7 +392,7 @@ def golvlek(v=0):
     if v == 0:
         klump(-.30, .18, .11, .11, .11, .11, K_ + "rod", 0, 4), oppen_bok(.12, .20, 24, 0, 0)
         with at(.34, -.10, 0, rz=150):
-            nalle("nalle", "bla")
+            nalle("creme", "rod")
         with at(-.10, -.24, 0, rz=35, s=2.0):
             bil("bla")
         with at(.05, -.30, 0, rz=70, s=1.8):
@@ -405,15 +438,19 @@ def whiteboard():
 
 
 def nalle(m="nalle", rosett="rod"):
-    """Sittande nalle, 30 cm."""
-    c = K_ + m
-    klump(0, 0, .085, .075, .065, .088, c, 0, 3), klump(0, .012, .21, .062, .058, .056, c, 0, 3), klump(0, .062, .196, .028, .022, .022, K_ + "hud", 0, 3)
-    klump(0, .082, .203, .009, .007, .007, K_ + "svart", 0, 1)
+    """Sittande nalle, 30 cm: en mjuk kropp i ett stycke, inte hopsatta kulor."""
+    c = "plysch_" + m
+    D = [(0, 0, .080, .058, .048, .066), (0, .004, .130, .040, .035, .038), (0, .012, .212, .054, .049, .048)]
     for s in (-1, 1):
-        klump(s * .047, 0, .258, .021, .012, .021, c), klump(s * .023, .064, .222, .0055, .005, .006, K_ + "svart", 0, 1)
-        ror([(s * .06, .01, .145), (s * .095, .035, .10), (s * .09, .06, .075)], .024, c, 10, .03), klump(s * .09, .064, .07, .025, .025, .025, c)
-        ror([(s * .04, .02, .035), (s * .065, .11, .032)], .031, c, 10), klump(s * .066, .125, .040, .032, .022, .038, c)
-        klump(s * .024, .052, .152, .022, .008, .013, K_ + rosett)
+        D += [(s * .054, .006, .146, .022, .021, .022), (s * .078, .026, .118, .019, .019, .024), (s * .092, .050, .092, .019, .022, .021)]
+        D += [(s * .042, .040, .034, .029, .032, .028), (s * .060, .080, .031, .025, .032, .025), (s * .068, .112, .037, .025, .017, .030)]
+    mjuk(D, c)
+    for s in (-1, 1):                                                                # öron med ljus insida, tassar, ögon
+        klump(s * .046, .002, .262, .022, .012, .022, c, 0, 3), klump(s * .046, .010, .261, .014, .007, .014, K_ + "hud", 0, 2)
+        klump(s * .069, .126, .040, .017, .007, .020, K_ + "hud", 0, 2), klump(s * .023, .064, .223, .0052, .004, .0058, K_ + "svart", 0, 2)
+        klump(s * .022, .058, .160, .021, .008, .013, K_ + rosett, 0, 2)
+    klump(0, .061, .198, .026, .019, .020, K_ + "hud", 0, 3), klump(0, .079, .206, .009, .006, .0065, K_ + "svart", 0, 2), klump(0, .062, .160, .007, .008, .007, K_ + rosett, 0, 1)
+    ror([(0, .0815, .200), (0, .0805, .191), (.007, .078, .186)], .0010, K_ + "svart", 4) if form.LOD == 0 else None
 
 
 def klossar():
@@ -688,7 +725,7 @@ def teckningsrad(v):
     ror([(-1.2 + 2.4 * i / 12, .012, .02 - .05 * (1 - (i / 6 - 1) ** 2)) for i in range(13)], .0022, K_ + "creme", 5)
     for s in (-1, 1):
         klump(s * 1.2, .008, .02, .008, .008, .008, "stal", 0, 1)
-    M_ = ((1, 5, 9, 3, 11, 8, 2), (4, 6, 12, 7, 10, 3, 9), (10, 2, 7, 1, 6, 11, 4), (12, 8, 5, 10, 4, 1, 7))[v]
+    M_ = ((1, 5, 9, 3, 11, 8, 2), (4, 6, 12, 7, 10, 3, 9), (10, 2, 7, 1, 6, 11, 4), (12, 8, 5, 10, 4, 1, 7), (3, 12, 6, 2, 9, 10, 1), (7, 11, 4, 8, 12, 5, 6))[v]
     for i, t in enumerate(M_):
         x = -1.02 + i * .34
         z = .02 - .05 * (1 - (x / 1.2) ** 2)
@@ -700,7 +737,7 @@ def teckningsrad(v):
 
 def vaggbilder(v):
     """Barnens stora målningar i två rader, 1,55 x 1,05 m."""
-    for i, t in enumerate(((1, 4, 7, 2), (5, 8, 3, 6))[v]):
+    for i, t in enumerate(((1, 4, 7, 2), (5, 8, 3, 6), (8, 1, 6, 4), (2, 7, 5, 3))[v]):
         tavla(f"vagg{t}", -.585 + i * .39, 0, (0, .05, -.03, .02)[i], .34, .51, .003)
         for s in (-1, 1):
             lada(-.585 + i * .39 + s * .14 - .012, -.585 + i * .39 + s * .14 + .012, .0066, .0076, (0, .05, -.03, .02)[i] + .235, (0, .05, -.03, .02)[i] + .262, K_ + FYRA[i], 0)
@@ -785,7 +822,7 @@ def koja():
     platta(rund(.46, n=36), 0, .012, "tyg:senap", .004)
     kudde(-.16, -.16, .012, .40, .40, .13, "ravar", 24), kudde(.17, -.14, .012, .36, .36, .12, "prick", -18, 10)
     with at(.12, .12, .012, rz=-20, s=.8):
-        nalle("nalle", "gul")
+        nalle("ljusgra", "gul")
     for i in range(9):                                                                 # vimplar runt toppen
         a = pi / 2 + (i - 4) * .32
         r = .36
@@ -794,15 +831,40 @@ def koja():
     kol(-.42, .42, -.42, .30, 0, .9)
 
 
-def klanning(tyg, kjol, L=.56):
-    """Prinsessklänning på galge, origo = galgens krok, framsidan mot +y."""
+def klanning(liv, kjol, L=.60):
+    """Prinsessklänning på galge: puffärmar, vid kjol i två lager och skärp. Origo = galgens krok, framsidan mot +y."""
     q = form.MOD.rnd.random() * 6
-    loft([(0, 0, -.27, .066, .038), (0, 0, -.20, .072, .042), (0, 0, -.12, .084, .044), (0, 0, -.075, .078, .036), (0, -.004, -.055, .046, .026)], "tyg:" + tyg, 22)
-    n = 30
-    duk(lambda u, v: ((.066 + .13 * v ** .8 + .010 * sin(u * 2 * pi * 9 + q) * v) * cos(u * 2 * pi), (.040 + .075 * v ** .8 + .010 * sin(u * 2 * pi * 9 + q) * v) * sin(u * 2 * pi), -.262 - (L - .27) * v), "tyg:" + kjol, n, 6, .003)
+    loft([(0, 0, -.27, .062, .036), (0, 0, -.20, .072, .042), (0, 0, -.12, .084, .044), (0, 0, -.075, .078, .036), (0, -.004, -.055, .046, .026)], liv, 22)
+    for k, (b, l, m) in enumerate(((.15, L, kjol), (.165, L * .72, liv))):
+        duk(lambda u, v: ((.064 + .004 * k + b * v ** .75 + .012 * sin(u * 2 * pi * 9 + q + k) * v) * cos(u * 2 * pi), (.040 + .004 * k + b * .52 * v ** .75 + .012 * sin(u * 2 * pi * 9 + q + k) * v) * sin(u * 2 * pi), -.262 - (l - .27) * v + (.018 * abs(sin(u * 2 * pi * 4.5)) * v if k else 0)), m, 54, 6, .003)
     for s in (-1, 1):
-        klump(s * .098, 0, -.098, .036, .032, .034, "tyg:" + kjol, .25, 3)
-    ror([(.068 * cos(a), .041 * sin(a), -.262) for a in [i * 2 * pi / 14 for i in range(15)]], .007, "tyg:senap", 8)
+        mjuk([(s * .098, 0, -.100, .034, .032, .030), (s * .112, .004, -.122, .028, .028, .024)], kjol, .012)
+    ror([(.068 * cos(a), .041 * sin(a), -.262) for a in [i * 2 * pi / 20 for i in range(21)]], .008, K_ + "gul", 8)
+    for s in (-1, 1):
+        klump(s * .018, .046, -.262, .017, .007, .012, K_ + "gul", 0, 2)
+
+
+def stjarna(x, y, z, r, f, n=5, inre=.42, t=.004):
+    """Stjärna i tyg, framsidan mot +y."""
+    with at(x, y, z, rx=-90):
+        platta([((r if k % 2 == 0 else r * inre) * sin(k * pi / n), -(r if k % 2 == 0 else r * inre) * cos(k * pi / n)) for k in range(2 * n)], 0, t, f, .001)
+
+
+def brandjacka():
+    """Mörk brandjacka med gula reflexband."""
+    jacka(0, 0, -.005, K_ + "morkgra", .50)
+    for z in (-.455, -.33, -.20):
+        for h, r, f in ((0, .0075, "ljusgra"), (.013, .0075, "gul"), (-.013, .0075, "gul")):
+            ror([(.103 * cos(a), .056 * sin(a), z + h) for a in [k * 2 * pi / 22 for k in range(23)]], r, K_ + f, 6)
+
+
+def riddare():
+    """Riddartunika: grå brynja, röd vapenrock med gul stjärna."""
+    q = 1.3
+    jacka(0, 0, -.005, K_ + "ljusgra", .40)
+    for s in (0, 1):
+        duk(lambda u, v: ((u - .5) * (.155 + .05 * v), (1 - 2 * s) * (.066 + .010 * v + .006 * sin(u * 9 + q)), -.055 - .47 * v), K_ + "rod", 12, 5, .003)
+    stjarna(0, .083, -.20, .052, K_ + "gul"), ror([(.104 * cos(a), .080 * sin(a), -.33) for a in [k * 2 * pi / 20 for k in range(21)]], .009, K_ + "brun", 8)
 
 
 def mantel(tyg, foder, L=.62):
@@ -814,35 +876,141 @@ def mantel(tyg, foder, L=.62):
 
 
 def utkladning():
-    """Utklädningsställ: prinsessklänning, slängkappor och brandjacka på galgar, korg med hattar, krona och hjälm."""
-    for x in (-.55, .55):
-        ror([(x, -.19, .01), (x, 0, .36), (x, 0, 1.02)], .014, B_, 10, .1), ror([(x, .19, .01), (x, 0, .36)], .014, B_, 10)
-    ror([(-.60, 0, .98), (.60, 0, .98)], .013, B_, 12), ror([(-.55, 0, .30), (.55, 0, .30)], .010, B_, 10)
-    for i, (x, r) in enumerate(((-.38, 14), (-.12, -20), (.14, 16), (.40, -12))):
-        with at(x, .015, .955, rz=r):
+    """Utklädningsställ: prinsessa, hjälte, brandman och riddare på galgar, trollkarlshatt, krona, hjälm, sköld och träsvärd."""
+    for x in (-.62, .62):
+        ror([(x, -.19, .01), (x, 0, .36), (x, 0, 1.08)], .014, B_, 10, .1), ror([(x, .19, .01), (x, 0, .36)], .014, B_, 10)
+    ror([(-.67, 0, 1.04), (.67, 0, 1.04)], .013, B_, 12), ror([(-.62, 0, .30), (.62, 0, .30)], .010, B_, 10)
+    for i, (x, r) in enumerate(((-.43, 24), (-.12, -16), (.17, 14), (.44, -10))):
+        with at(x, .015, 1.015, rz=r):
             ror([(0, 0, .035), (0, .012, .050), (0, .022, .030), (0, 0, .004)], .0025, "stal", 6), ror([(-.085, 0, -.055), (0, 0, -.018), (.085, 0, -.055)], .006, B_, 8, .02)
             if i == 0:
-                klanning("rott", "prick")
-            elif i == 1:
-                mantel("blatt", "senap")
+                klanning(K_ + "rosa", "tyg:prick")
+            elif i == 1:                                                              # hjältemantel
+                mantel("blatt", "rott"), stjarna(0, .072, -.27, .075, K_ + "gul")
             elif i == 2:
-                jacka(0, 0, -.005, "tyg:senap", .46)
-                for z in (-.40, -.30):                                               # reflexband
-                    ror([(.099 * cos(a), .051 * sin(a), z) for a in [k * 2 * pi / 18 for k in range(19)]], .008, K_ + "ljusgra", 6)
+                brandjacka()
             else:
-                mantel("stjarnor", "rott")
-    svarv([(.13, 0), (.165, .17), (.170, .185), (.160, .185), (.125, .01), (0, .01)], "bjork", 24, x=-.30, y=.02, z=.012)
-    mossa(-.35, .04, .11, "senap", "rott"), mossa(-.24, -.03, .10, "blatt", "senap")
-    with at(.06, .05, .012, rz=20):                                                  # krona
+                riddare()
+    svarv([(.13, 0), (.165, .17), (.170, .185), (.160, .185), (.125, .01), (0, .01)], "bjork", 24, x=-.36, y=.02, z=.012)
+    mossa(-.41, .04, .11, "senap", "rott")
+    with at(-.31, -.02, .10, rx=12, ry=10):                                           # trollkarlshatt
+        svarv([(.115, 0), (.118, .004), (.070, .012), (.046, .10), (.024, .19), (.0, .26)], "tyg:blatt", 26, 60, tat=False)
+        for a, h in ((.4, .05), (1.5, .10), (2.4, .045), (3.3, .13)):
+            klump(.058 * (1 - h * 3) * cos(a) + .016 * cos(a), .058 * (1 - h * 3) * sin(a) + .016 * sin(a), h, .010, .010, .010, K_ + "gul", 0, 1)
+    with at(-.06, .06, .012, rz=20):                                                  # krona
         svarv([(.062, 0), (.066, .004), (.066, .030), (.060, .030), (.060, .004)], K_ + "gul", 24, tat=False)
         for k in range(8):
             a = k * pi / 4
             with at(.063 * cos(a), .063 * sin(a), .028, rz=math.degrees(a)):
                 svarv([(.017, 0), (.0, .038)], K_ + "gul", 8), klump(0, 0, .040, .006, .006, .006, K_ + ("rod", "bla")[k % 2], 0, 2)
-    with at(.36, .02, .012, rz=-25):                                                 # brandhjälm
+    with at(.18, .03, .012, rz=-25):                                                  # brandhjälm
         loft([(0, -.01, 0, .118, .150), (0, -.01, .008, .118, .150), (0, 0, .014, .090, .108), (0, 0, .055, .088, .104), (0, 0, .092, .070, .084), (0, 0, .115, .040, .050), (0, 0, .122, .012, .016)], K_ + "rod", 26)
         lada(-.010, .010, -.085, .085, .108, .128, K_ + "gul", .006), klump(0, .100, .055, .026, .010, .030, K_ + "gul", 0, 3)
-    kol(-.58, .58, -.17, .17, 0, 1.0)
+    with at(.45, .10, .015, rx=14):                                                   # sköld och svärd lutade mot stången
+        with at(0, 0, .17, rx=-90):
+            platta([(.12, -.15), (.12, .02), (.09, .10), (0, .17), (-.09, .10), (-.12, .02), (-.12, -.15)], 0, .012, K_ + "bla", .004)
+            platta([(.02, -.145), (.02, .15), (-.02, .15), (-.02, -.145)], .0122, .0145, K_ + "gul", .001), platta([(.115, -.05), (.115, -.01), (-.115, -.01), (-.115, -.05)], .0146, .0165, K_ + "gul", .001)
+    with at(.565, .10, .012, rx=13, ry=4):
+        lada(-.017, .017, -.005, .005, .14, .50, B_, .003, adr=2), lada(-.062, .062, -.009, .009, .115, .14, K_ + "rod", .003), cyl(0, 0, .0, .115, .012, B_, 12)
+    kol(-.65, .65, -.17, .17, 0, 1.05)
+
+
+def gunghast():
+    """Gunghäst i trä med mjuk sadel och garnman. 85 cm lång, 70 cm hög, nosen mot +x."""
+    for s in (-1, 1):
+        ror([(-.42 + .84 * t, s * .14, .014 + .16 * (2 * t - 1) ** 2) for t in [k / 14 for k in range(15)]], .018, K_ + "rod", 10)
+        for x in (-.17, .17):
+            ror([(x * 1.25, s * .14, .014 + .16 * (x * 1.25 / .42) ** 2), (x, s * .085, .34)], .019, B_, 12)
+    for x in (-.30, .30):
+        ror([(x, -.14, .014 + .16 * (x / .42) ** 2), (x, .14, .014 + .16 * (x / .42) ** 2)], .012, B_, 10)
+    mjuk([(-.15, 0, .39, .12, .10, .098), (0, 0, .385, .14, .092, .085), (.13, 0, .40, .10, .088, .095), (.21, 0, .47, .070, .056, .085), (.265, 0, .555, .056, .046, .080), (.305, 0, .625, .056, .044, .050), (.365, 0, .600, .055, .036, .038), (.40, 0, .585, .032, .032, .032)], B_, .017)
+    for s in (-1, 1):
+        mjuk([(.262, s * .030, .690, .014, .012, .032)], B_, .010), klump(.335, s * .044, .640, .009, .006, .010, K_ + "svart", 0, 2), klump(.415, s * .020, .592, .005, .005, .005, K_ + "svart", 0, 1)
+        ror([(.40, s * .036, .60), (.32, s * .052, .575), (.20, s * .075, .52), (.09, s * .06, .50)], .005, K_ + "rod", 6)
+    ror([(.225, -.12, .59), (.225, .12, .59)], .013, B_, 12)
+    q = form.MOD.rnd
+    for i in range(26 if form.LOD == 0 else 9):                                         # man och svans i garn
+        t = i / (25 if form.LOD == 0 else 8)
+        x, z, s = .29 - .16 * t, .685 - .20 * t, 1 if i % 2 else -1
+        ror([(x, 0, z), (x - .030, s * .030, z + .004), (x - .040, s * (.058 + .012 * q.random()), z - .085 - .03 * q.random())], .0065 if form.LOD == 0 else .016, "tyg:senap", 5, .02)
+    for i in range(9 if form.LOD == 0 else 3):
+        a = i * 2.4
+        ror([(-.255, 0, .43), (-.31, .012 * cos(a), .42), (-.335 + .02 * cos(a), .035 * sin(a), .22 + .04 * q.random())], .008 if form.LOD == 0 else .02, "tyg:senap", 5, .03)
+    duk(lambda u, v: (-.135 + .24 * u, .100 * sin((v - .5) * 2.7), .392 + .100 * cos((v - .5) * 2.7) + .022 * (2 * u - 1) ** 2), "tyg:rott", 10, 12, .010)
+    kol(-.42, .42, -.16, .16, 0, .5), kol(.17, .42, -.08, .08, .5, .70)
+
+
+def dockvagn():
+    """Dockvagn med nalle: vår barnvagn i barnens storlek."""
+    from ute import barnvagn
+    with at(s=.56):
+        barnvagn("rott")
+    with at(0, .02, .315, s=.62):
+        nalle("creme", "bla")
+
+
+def vimplar():
+    """Vimpelrad i tyg som hänger i taket, 3,6 m. Origo = taket mitt på."""
+    kedja = lambda t: (-1.8 + 3.6 * t, 0, -.05 - .30 * (1 - (2 * t - 1) ** 2))
+    ror([kedja(k / 24) for k in range(25)], .003, K_ + "creme", 5)
+    for s in (0, 1):
+        svarv([(.012, -.055), (.012, -.012), (.022, -.004), (.022, 0)], "stal", 10, x=(-1.8, 1.8)[s])
+    TY = ("tyg:rott", "tyg:senap", "tyg:blatt", "tyg:gront", "tyg:prick", "tyg:blad")
+    for i in range(15):
+        x, _, z = kedja((i + .5) / 15)
+        f = form.MOD.rnd.random() * 6
+        duk(lambda u, v: (x + (u - .5) * .19 * (1 - .94 * v), .010 * sin(v * 3 + f) * v, z - .002 - .22 * v), TY[i % 6], 4, 4, .002)
+
+
+def mobil():
+    """Pappersstjärnor och moln i taket. Origo = taket."""
+    ror([(0, 0, 0), (0, 0, -.16)], .0015, K_ + "creme", 4)
+    ror([(.26 * cos(a), .26 * sin(a), -.24) for a in [k * 2 * pi / 28 for k in range(29)]], .006, B_, 8)
+    for k in range(3):
+        a = k * 2 * pi / 3
+        ror([(0, 0, -.16), (.26 * cos(a), .26 * sin(a), -.238)], .0012, K_ + "creme", 4)
+    for k in range(7):
+        a, l = k * 2 * pi / 7, (.18, .34, .24, .40, .20, .30, .37)[k]
+        x, y = .26 * cos(a), .26 * sin(a)
+        ror([(x, y, -.245), (x, y, -.245 - l)], .0010, K_ + "creme", 4)
+        with at(x, y, -.245 - l - .06, rz=k * 57):
+            if k % 3 == 1:
+                mjuk([(0, 0, 0, .05, .020, .032), (.042, 0, -.006, .034, .017, .024), (-.044, 0, -.008, .032, .016, .022)], "tyg:frotte", .011)
+            else:
+                stjarna(0, -.003, 0, .062, K_ + ("gul", "orange", "turkos", "rosa")[k % 4], 5, .45, .006)
+
+
+def pusselmatta():
+    """Mjuk pusselmatta i skum, 1,5 x 1,2 m, med ringar, bollar och trädjur."""
+    F_ = ("rod", "gul", "bla", "gron", "orange", "turkos")
+    for i in range(5):
+        for j in range(4):
+            x, y, c = -.6 + i * .3, -.45 + j * .3, K_ + F_[(i + 2 * j) % 6]
+            platta([(a + x, b + y) for a, b in runda(.292, .292, .012, k=2)], 0, .011, c, .003)
+            if form.LOD == 0:
+                for a, b in ((1, 0), (0, 1)):                                           # fogarnas tungor
+                    if i + a < 5 and j + b < 4:
+                        platta(rund(.034, x + a * .150, y + b * .150, 14), .006, .0126, c, .001)
+    for i in range(4):
+        svarv([(.014, 0), (.072 - i * .012, .004), (.076 - i * .012, .017), (.072 - i * .012, .030), (.014, .034)], K_ + FYRA[i], 24, x=.42, y=.25, z=.012 + i * .034)
+    cyl(.42, .25, .148, .185, .012, B_, 12), klump(.42, .25, .195, .022, .022, .022, K_ + "gul", 0, 3)
+    klump(-.38, .22, .102, .09, .09, .09, "tyg:prick", 0, 4), klump(-.20, -.30, .062, .05, .05, .05, K_ + "bla", 0, 3)
+    for d_, f, x, y, r in (("hast", "bjork", .05, -.05, 30), ("anka", "gul", .19, -.18, -40), ("gran", "gron", -.06, .16, 10), ("hare", "rod", .28, -.02, 170), ("gran", "gron", .08, .24, 60)):
+        tradjur(x, y, .012, d_, f, r, 1.3)
+
+
+def kalas():
+    """Dockkalas på en filt: två nallar, muggar, fat och en kanna."""
+    platta(runda(1.05, .95, .03, k=3), 0, .006, "tyg:svamp", .002)
+    with at(-.32, -.12, .006, rz=-70):
+        nalle("brun", "gul")
+    with at(.30, .20, .006, rz=130, s=1.12):
+        nalle("creme", "bla")
+    for x, y, f in ((-.06, -.16, "rod"), (.10, .13, "bla"), (.02, -.02, "gul")):
+        svarv([(.05, 0), (.062, .008), (.058, .010), (.046, .004), (0, .004)], K_ + f, 22, x=x, y=y, z=.006)
+        svarv([(.020, 0), (.026, .040), (.023, .040), (.017, .004), (0, .004)], K_ + "creme", 16, x=x + .085, y=y - .03, z=.006)
+    svarv([(.034, 0), (.050, .025), (.044, .060), (.030, .078), (.032, .084), (.012, .094), (.010, .106), (0, .108)], K_ + "turkos", 22, x=.20, y=-.22, z=.006)
+    ror([(.245, -.22, .035), (.275, -.22, .055), (.285, -.22, .080)], .007, K_ + "turkos", 8, .02), ror([(.155, -.22, .070), (.128, -.22, .062), (.130, -.22, .034), (.153, -.22, .030)], .005, K_ + "turkos", 8, .02)
 
 
 def tagbana():
@@ -874,7 +1042,7 @@ def tagbana():
 
 
 INNE = {
-    "Koja": (koja,), "Utkladning": (utkladning,), "Tagbana": (tagbana,),
+    "Koja": (koja,), "Utkladning": (utkladning,), "Tagbana": (tagbana,), "Gunghast": (gunghast,), "Dockvagn": (dockvagn,), "Vimplar": (vimplar,), "Mobil": (mobil,), "Pusselmatta": (pusselmatta,), "Kalas": (kalas,), "Hylla_Leksaker_04": (hylla_lek, 3), "Hylla_Leksaker_05": (hylla_lek, 4), "Hylla_Leksaker_06": (hylla_lek, 5), "Teckningar_05": (teckningsrad, 4), "Teckningar_06": (teckningsrad, 5), "Malningar_03": (vaggbilder, 2), "Malningar_04": (vaggbilder, 3), "Nalle_02": (nalle, "creme", "bla"), "Nalle_03": (nalle, "brun", "gul"),
     "Sittkuddar": (kuddring,), "Skarmvagg": (skarm,),
     **{f"Barnstol_{n}": (barnstol, f) for n, f in (("Rod", "rod"), ("Gul", "gul"), ("Bla", "bla"), ("Gron", "gron"))},
     "Bord": (bord, 1.2, .8), "Bord_Runt": (bord, 1.1, 1.1, .52, True), "Bord_Rit": (ritbord,), "Bord_Mellanmal": (matbord,),
