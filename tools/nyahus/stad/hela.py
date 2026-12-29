@@ -82,7 +82,8 @@ def hus(k, x0=0, inne=False):
         if not o.get("npz") or n in BORT or any(n.startswith(b[:-1]) for b in BORT if b.endswith("*")) or n.startswith(("SignCommercial", "SignPub")) or n.startswith("Faucet") and 2.9 < p[2] < 3.3: continue
         if "_red" in n and n.startswith("Door") or n == "LightCeiling_01" and o["p"][0] > 0: continue      # köket har egen lampa
         if o["vag"] == "" and n == namn: stall(skal(o, puts), *p, R=o["R"]); continue
-        if (FBX / f"SO_Sta_Slit_{n}.blend").exists(): stall(modell(FBX / f"SO_Sta_Slit_{n}.blend"), *p, R=o["R"])
+        sl = next((f for f in (FBX / f"SO_{q}_Slit_{n}.blend" for q in ("Sta", "Bst")) if f.exists()), None)
+        if sl: stall(modell(sl), *p, R=o["R"])
         b = {}
         for m in json.loads(str(np.load(o["npz"])["mats"])):
             if n.startswith(("Door_House_Town", "DoorSet_House_Town")) and "ecal" not in m[1]: b[m[0]] = st(port)
@@ -109,4 +110,5 @@ for v in VY:
     k = "b" if v == "gata" else v[0]
     if k not in sett: hus(k, 0 if k == "b" or not {"b"} & {q[0] for q in VY} else 0, inne=any("_i_" in q for q in VY)); sett.add(k)
     if v == "gata" and "k" not in sett: hus("k", 12.13); sett.add("k")
+    if "svav" in arg: svav(k); continue
     a, b, l, sol, e = KAM[v]; s.view_settings.exposure = e; ta(W / f"h_{v}.png", a, b, l, sol)
