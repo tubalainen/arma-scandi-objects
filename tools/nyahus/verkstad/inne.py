@@ -73,7 +73,7 @@ def dacklappar(rad, L=1.9, n=6, fas=0):
 
 
 def cyl_nal2(x, z):
-    if form.LOD == 0: lada(x - .004, x + .004, -.018, .003, z - .004, z + .004, S_, 0)
+    if form.LOD == 0: lada(x - .004, x + .004, -.018, .0055, z - .004, z + .004, S_, 0)
 
 
 def flaska(x, y, z, f, h=.24, r=.045, rz=0):
@@ -125,7 +125,7 @@ def lagersaker():
     """Reservdelar på förrådets hylla: kartonger, kilremmar, avgasrör, strålkastare och burkar. x = 0 hyllans mitt."""
     H = (0.472, 0.945, 1.454, 1.93)
     for x, w, h, k, f in ((-.95, .42, .26, 0, "brun"), (-.48, .36, .20, 0, "creme"), (.52, .46, .30, 0, "brun"), (.98, .34, .22, 0, "brun"), (-.90, .34, .24, 1, "creme"), (.88, .40, .27, 1, "brun"), (.42, .30, .16, 1, "creme"), (-.20, .44, .24, 2, "brun"), (.95, .36, .18, 2, "creme"), (-.80, .50, .20, 3, "brun")):
-        with at(x, .36 + .03 * sin(x * 9), H[k] + .001, rz=6 * sin(x * 13)): lada(-w / 2, w / 2, -.19, .19, 0, h, K_ + f, .004); lada(-.03, .03, -.1925, .1925, .004, h + .0022, K_ + ("gul" if f == "brun" else "brun"), 0); lada(-w * .42, -w * .12, .1905, .1945, h * .35, h * .70, K_ + "creme", 0)
+        with at(x, .36 + .03 * sin(x * 9), H[k] + .001, rz=6 * sin(x * 13)): lada(-w / 2, w / 2, -.19, .19, 0, h, K_ + f, .004); lada(-.03, .03, -.1945, .1945, .014, h + .0040, K_ + ("gul" if f == "brun" else "brun"), 0); lada(-w * .42, -w * .12, .185, .1965, h * .35, h * .70, K_ + "creme", 0)
     for i in range(3): ror([(-.30 + .02 * i, .16 + .12 * i, H[1] + .035), (.14, .18 + .12 * i, H[1] + .035), (.26, .22 + .11 * i, H[1] + .05)], .030, (ST, "vmotor", K_ + "brun")[i], 14, .06)
     for i in range(4): burk(-.95 + .145 * i, .42 + .03 * (i % 2), H[2] + .001, ("e_fett", "e_motor", "e_kylar", "e_fett")[i], ("gul", "rod", "gron", "gul")[i], rz=20 * sin(i * 3.), h=.15)
     for i in range(3): dunk(.32 + .19 * i, .40, H[2] + .001, ("e_spolar", "e_motor", "e_motor")[i], ("bla", "svart", "rod")[i], rz=5 - 6 * i)

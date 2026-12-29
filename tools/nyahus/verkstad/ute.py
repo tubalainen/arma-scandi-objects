@@ -183,7 +183,7 @@ def mekaniska():
     with vid("v", -AX): vagglampa(-6.35, .02, 2.72); skylt("s_rok", -6.28, 1.9, .24, .022)
     with vid("o", BX):
         with at(-.22, .02, 1.55): elskap_()
-    with vid("s", AY): ventil(1.6, 2.35); ventil(-1.6, 2.35)
+    with vid("s", AY - .005): ventil(1.6, 2.35); ventil(-1.6, 2.35)
 
 
 def elskap_():
