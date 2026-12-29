@@ -2,7 +2,7 @@
 import plan
 PRE, A, P = "Bst", "Assets/Structures/Services/Nordic/Brandstation", "Prefabs/Structures/Services/Nordic/Brandstation"
 NAMN = "SO_Brandstation_01"
-EJ = ("Slit_Door_Garage_*", "Slit_Door_Metal_*", "Slit_Door_Village_E_A_LEFT_EXT_COV_B", "Slit_ElectricCabinet*", "Slit_Transformer*")          # hör till andra hus
+EJ = ()                                                                             # slitlagren för garagedörrar, elskåp och transformatorer används av de andra husen och ligger här
 BLAD = ("Port_H", "Port_V")
 SP = "Prefabs/Structures/Services/Fire/FireStation_E_01/FireStation_E_01"
 D = "Assets/Structures/Services/Fire/FireStation_E_01/Data/"

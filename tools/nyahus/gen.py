@@ -35,7 +35,7 @@ def ref(p):
     return f"{{{R[p]}}}{p}" if p in R else imod(p)
 
 
-INOMHUS = ("Bst_puts", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
+INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
 
 
 def dov(c, tx):
@@ -101,6 +101,25 @@ class Hus:
     def arv(s, rel, far, p):
         """Spelets material med andra värden."""
         return s.ut(rel, f'{re.match(r"(\w+)", van(far))[1]} : "{ref(far)}" {{\n' + "".join(f" {a} {b}\n" for a, b in p.items()) + "}\n", "EMATResourceClass")
+
+    def eget(s, k): return s.matref(f"SO_{k}_x")
+
+    def lager(s, i, k, m=1, tab=None):
+        """Lager i i ett av spelets MatPBRMulti får en av våra ytor (Nat_ntegel). tab = (guid, upprepning) när lagrets skala ska ändras."""
+        tx, c, _, ro, me, _ = YTOR[k]; c = c if k in INOMHUS else dov(c, tx); d = {} if i == 1 else {f"Enabled_{i}": 1}
+        d.update({f"Color_{i}": " ".join(f"{x * m:.4g}" for x in c) + " 1", f"BCR_{i}": f'"{ref(tx + "_BCR.edds")}"', f"NMO_{i}": f'"{ref(tx + "_NMO.edds")}"', f"Roughness_{i}": ro, f"Metalness_{i}": me})
+        if tab: d[f"UVTransform_{i}"] = f'MatUVTransform "{{{tab[0]}}}" {{\n  TilingU {tab[1]}\n  TilingV {tab[1]}\n }}'
+        return d
+
+    def uv(s, fil, i, n):
+        """GUID för lagrets UVTransform i spelets fil; saknas den blir det en egen."""
+        m = re.search(rf'^ UVTransform_{i} MatUVTransform "\{{(\w+)\}}"', van(fil), re.M); return m[1] if m else s.gid(f"uv:{fil}:{i}"), n
+
+    def smuts(s, mud, dirt, c=(.16, .15, .13)): f = lambda m: " ".join(f"{x * m:.4g}" for x in c) + " 1"; return {"MudOpacity": mud, "MudColor": f(1), "DirtOpacity": dirt, "DirtColor": f(.8)}
+
+    def dorrfarg(s, namn, fil, k):
+        """Spelets dörrmaterial med vår färg i de målade lagren; beslagen i lager 4 är kvar."""
+        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i == 1 or f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15})
 
     # ------------------------------------------------------------ modeller och delar
     def modeller(s):
@@ -201,12 +220,37 @@ class Hus:
             n = Path(r).stem; i = re.search(r'ID "(\w+)"', b)[1]; h = re.search(r'Hierarchy "(\{\w+\})" \{(.*?)\}', b, re.S); piv = h and re.search(r'PivotID "([^"]+)"', h[2]); piv = piv and piv[1]; c = re.search(r"^\s+coords (.+)$", b, re.M)
             if any(fnmatch(n, x) for x in bort): continue
             if byt(n) != n: r = ref(byt(n)); kl = s.klass(r)
+            s.hid = h[1] if h else ""; s.lage = c[1] if c else "0 0 0"
+            s.rest = rest = s.ovrigt(b); rest = (rest[0], "" if "DoorSet" in n else rest[1], rest[2])
             eget = over(n, piv, i)
             if eget is not None: ut += eget; continue
             k = "".join(f'    GenericEntity {{\n     ID "{bi}"\n     {{\n' + s.barn(s.egen(s.prel(sn)), f"slit:{i}:{bi}", tab="      ") + "     }\n    }\n" for bi, bn in s.dorrblad(r).items() if (sn := "Slit_" + sort(n, piv) + bn.replace("_red", "").replace("_brown", "")) in s.INFO) if "DoorSet" in n else ""
-            ex = "".join(x for x in re.findall(r'^ {3,4} DoorSlotComponent .*?^ {4} ?\}\n', b, re.S | re.M))
-            ut += f'  {kl} : "{r}" {{\n   ID "{i}"\n   components {{\n' + ex + (f'    Hierarchy "{h[1]}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if h else "") + f"   }}\n   coords {c[1] if c else '0 0 0'}\n" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
+            k = rest[1] + k
+            ut += f'  {kl} : "{r}" {{\n   ID "{i}"\n   components {{\n' + rest[2] + (f'    Hierarchy "{h[1]}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if h else "") + f"   }}\n   coords {c[1] if c else '0 0 0'}\n{rest[0]}" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
         return ut
+
+    def ovrigt(s, b):
+        """Det i ett barn som inte är ID, läge eller Hierarchy: (vridning och egenskaper, barnbarn). Och komponenterna utom Hierarchy."""
+        b = re.sub(r"^    ", "   ", b, flags=re.M) if re.match(r"    ID", b) else b; kvar, barn, komp, hop, d = "", "", "", False, None
+        for r in b.splitlines(True):
+            if d is None:
+                if re.match(r"   (ID|coords) ", r): continue
+                if r == "   components {\n": d = "k"; continue
+                if r == "   {\n": d = "b"; continue
+                if r.rstrip().endswith("{"): d = "e"
+                kvar += r
+            elif r == "   }\n": kvar += r if d == "e" else ""; d = None
+            elif d == "k":
+                if m := re.match(r"    (\w+) ", r): hop = m[1] == "Hierarchy"
+                komp += "" if hop else r
+            elif d == "b": barn += r
+            else: kvar += r
+        return kvar, barn, komp
+
+    def flytta(s, t, lagen):
+        """Enstaka möbler ur spelet på en annan plats."""
+        for n, p in lagen.items(): t, a = re.subn(rf'(^  \w+ : "[^"]+/{n}\.et" \{{\n(?:   .*\n)*?   coords )\S+ \S+ \S+', rf"\g<1>{f3(p)}", t, flags=re.M); assert a == 1, n
+        return t
 
     def spelets_mobler(s, rel, bort, byt={}, borta=lambda n, p: False):
         """Spelets möblering utan det som tagits bort, som text."""
@@ -238,24 +282,33 @@ class Hus:
         for f, x, y, z, yaw in pynt if pynt is not None else getattr(p, "PYNT", ()): k = Path(f).stem; n[k] = n.get(k, 0) + 1; t += s.barn(ref(f), f"pynt:{namn}:{k}:{n[k]}", (x, y, z), yaw)
         return s.ut(f"{s.P}/Delar/{namn}_Inredning.et", f'GenericEntity {{\n ID "{s.gid("root:inne:" + namn)}"\n components {{\n  Hierarchy "{{{s.gid("hi:inne:" + namn)}}}" {{\n  }}\n }}\n {{\n{t}{extra} }}\n}}\n')
 
-    def dorr(s, r, i, piv, mat, sort="", bort=False):
-        """En av spelets dörruppsättningar med vår färg på karm och blad, och slitaget på bladen. mat: spelets materialnamn -> vårt."""
-        def kedja(p):
-            ut = []
-            while p: t = van(p); ut.append(t); m = re.match(r'\s*\w+ : "\{\w+\}([^"]+)"', t); p = m and m[1]
-            return ut
+    def kedja(s, p):
+        """Prefabens text och föräldrarnas, närmast först."""
+        ut = []
+        while p: t = van(p); ut.append(t); m = re.match(r'\s*\w+ : "\{\w+\}([^"]+)"', t); p = m and m[1]
+        return ut
 
-        def byt(p, comp, key, tab):
-            idn = {}
-            for t in reversed(kedja(p)): idn.update({m[2]: m[1] for m in re.finditer(r'MaterialAssignClass "\{(\w+)\}" \{\s+SourceMaterial "([^"]+)"', t)})
-            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items())
-            return f'{tab}MeshObject "{{{comp}}}" {{\n{tab} Materials {{\n{rad}{tab} }}\n{tab}}}\n'
+    def malad(s, r, i, piv, mat, sort=""):
+        """En av spelets saker (dörr, dörruppsättning, fönster, skåp) med vår färg och vårt slitage, på samma plats. mat: spelets materialnamn -> vårt."""
+        def byt(p, key, tab):
+            idn, comp = {}, None
+            for t in reversed(s.kedja(p)):
+                idn.update({m[2]: m[1] for m in re.finditer(r'MaterialAssignClass "\{(\w+)\}" \{\s+SourceMaterial "([^"]+)"', t)}); m = re.search(r'^  MeshObject "\{(\w+)\}"', t, re.M); comp = m[1] if m else comp
+            finns = V.data(next(m[1] for t in s.kedja(p) if (m := re.search(r'^  MeshObject .*?Object "\{\w+\}([^"]+)"', t, re.S | re.M))))
+            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if a.encode() + b"\0" in finns)
+            return f'{tab}MeshObject "{{{comp}}}" {{\n{tab} Materials {{\n{rad}{tab} }}\n{tab}}}\n' if rad else ""
+
+        def slit(n, key, tab):
+            k = s.prel("Slit_" + n) if "Slit_" + n in s.INFO else next((q for q in ANDRAS if q.endswith(f"/Delar/SO_Bst_Slit_{n}.et")), None)
+            return s.barn(f"{{{s.gid(k) if k.startswith(s.P) else ANDRAS[k]}}}{k}", key, tab=tab) if k else ""
         p = r.split("}")[1]; L = {}
-        for t in reversed(kedja(p)): L.update({b_: q for q, b_ in re.findall(r'^  GenericEntity : "\{\w+\}([^"]+/(?:Door|HatchDoor)_[^"]+)" \{\n   ID "(\w+)"', t, re.M)})
-        karm = s.INFO.get("Slit_" + Path(p).stem); k = s.barn(s.egen(s.prel("Slit_" + Path(p).stem)), f"slit:{i}", tab="    ") if karm else ""
-        for b_, q in L.items():
-            n = "Slit_" + sort + Path(q).stem; k += f'    GenericEntity {{\n     ID "{b_}"\n     components {{\n' + byt(q, "309366462BDAFB24", "dorr:" + q, "      ") + "     }\n" + (f"     {{\n{s.barn(s.egen(s.prel(n)), f'slit:{i}:{b_}', tab='      ')}     }}\n" if n in s.INFO else "") + "    }\n"
-        return f'  GenericEntity : "{r}" {{\n   ID "{i}"\n   components {{\n' + byt(p, "61B367470698533A", "karm:" + p, "    ") + f'    Hierarchy "{{612AE78C85563E26}}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n   }}\n   coords 0 0 0\n   {{\n{k}   }}\n  }}\n'
+        for t in reversed(s.kedja(p)): L.update({b_: q for q, b_ in re.findall(r'^  GenericEntity : "\{\w+\}([^"]+/(?:Door|HatchDoor)_[^"]+)" \{\n   ID "(\w+)"', t, re.M)})
+        k = slit(sort + Path(p).stem, f"slit:{i}", "    ")
+        sats = "/DoorSet" in p; blad = {} if sats else dict(re.findall(r'ID "(\w+)"\n     components \{\n(.*?)^     \}\n', s.rest[1], re.S | re.M))          # luckornas öppningsvinkel följer med; dörrarnas är lika i hela huset
+        k += "" if sats or blad else s.rest[1]
+        for b_, q in L.items(): x = slit(sort + Path(q).stem, f"slit:{i}:{b_}", "      "); k += f'    GenericEntity {{\n     ID "{b_}"\n     components {{\n' + blad.get(b_, "") + byt(q, "dorr:" + q, "      ") + "     }\n" + (f"     {{\n{x}     }}\n" if x else "") + "    }\n"
+        h = "{" + s.hid.strip("{}") + "}"
+        return f'  {s.klass(r)} : "{r}" {{\n   ID "{i}"\n   components {{\n' + s.rest[2] + byt(p, "karm:" + p, "    ") + (f'    Hierarchy "{h}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if piv else "") + f"   }}\n   coords {s.lage}\n{s.rest[0]}" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
 
     def assigns(s, par, key, tab="   "):
         return f"{tab}Materials {{\n" + "".join(f'{tab} MaterialAssignClass "{{{s.gid(key + a)}}}" {{\n{tab}  SourceMaterial "{a}"\n{tab}  AssignedMaterial "{m}"\n{tab} }}\n' for a, m in par.items()) + f"{tab}}}\n"
@@ -263,30 +316,33 @@ class Hus:
     def ruin(s, namn, far, mat, kids=""):
         return s.ut(f"{s.P}/Delar/{namn}_Ruin.et", f'StaticModelEntity : "{ref(far)}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n{s.assigns(mat, "ruin:" + namn)}  }}\n }}\n' + (f" {{\n{kids} }}\n" if kids else "") + "}\n")
 
-    def hus(s, namn, far, mat, komp, ruin, inne, kids, lador=(), matt=None):
+    def hus(s, namn, far, mat, komp, ruin, inne, kids, lador=(), matt=None, helt=False):
         """far = spelets *_base, komp = GUID för SCR_DestructibleBuildingComponent, lador = extra rum som ska tömmas vid rivning ((mitt), (storlek))."""
         L = "".join(f'    SCR_InteriorBoundingBox "{{{s.gid(f"box:{namn}:{i}")}}}" {{\n     m_vCenter PointInfo "{{{s.gid(f"boxp:{namn}:{i}")}}}" {{\n      Offset {f3(a)}\n     }}\n     m_vScale {f3(b)}\n    }}\n' for i, (a, b) in enumerate(lador))
         s.MATT[namn] = matt
+        if helt:                                                                     # basen har barn som ska bort: kopiera den i stället för att ärva
+            t = van(far); k = re.search(r"^ components \{\n(.*?)^ \}\n", t, re.S | re.M)[1]; k, a = re.subn(r'(m_sRuinsPrefab )"[^"]+"', lambda m: f'{m[1]}"{ruin}"', k); k, b = re.subn(r'(^  MeshObject "[^"]+" \{\n   Object "[^"]+"\n)', lambda m: m[1] + s.assigns(mat, "hus:" + namn), k, flags=re.M); k = re.sub(r"(^   Materials \{\n)((?:    .*\n)*?)   \}\n   Materials \{\n", r"\1\2", k, flags=re.M); rot = "".join(re.findall(r"^ (?!ID |coords |components|SlotBone)\w+ [^{\n]*\n", t, re.M)); assert (a, b) == (1, 1) and not lador
+            return s.ut(f"{s.P}/{namn}.et", f'SCR_DestructibleBuildingEntity : "{ref("Prefabs/Structures/Core/Building_Base.et")}" {{\n ID "F0DBA538AC2A0552"\n components {{\n{k} }}\n{rot} {{\n{kids}  GenericEntity : "{inne}" {{\n   ID "{s.gid("ent:inne:" + namn)}"\n   coords 0 0 0\n  }}\n }}\n}}\n')
         return s.ut(f"{s.P}/{namn}.et", f'''SCR_DestructibleBuildingEntity : "{ref(far)}" {{
  ID "F0DBA538AC2A0552"
  components {{
   MeshObject "{{506EDA9D46FC6C06}}" {{
 {s.assigns(mat, "hus:" + namn)}  }}
   SCR_DestructibleBuildingComponent "{{{komp}}}" {{
-   m_aEffects {{
+''' + (f"""   m_aEffects {{
     SCR_TimedPrefab Prefab_Ruins_01 {{
      m_bPersistent 1
      m_sRuinsPrefab "{ruin}"
     }}
    }}
-''' + (f"   m_aInteriorQueryBoundingBoxes {{\n{L}   }}\n" if L else "") + f'''  }}
+""" if ruin else "") + (f"   m_aInteriorQueryBoundingBoxes {{\n{L}   }}\n" if L else "") + f'''  }}
  }}
  {{
-{kids}  GenericEntity : "{inne}" {{
+{kids}''' + (f"""  GenericEntity : "{inne}" {{
    ID "{s.gid("ent:inne:" + namn)}"
    coords 0 0 0
   }}
- }}
+""" if inne else "") + f''' }}
 }}
 ''')
 
