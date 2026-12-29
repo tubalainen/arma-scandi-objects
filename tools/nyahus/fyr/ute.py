@@ -61,7 +61,7 @@ rM = lambda z: float(np.interp(z, (.5, 2.2, 4.2, 6.2, 8.2, 10.2, 12.2, 22.2), (4
 def ute_m():
     n = "LighthouseMedium_01"; s = (n + "_mat0",)
     p.malat(n, s, "fsvart", 10.4, 15.0, .014); p.malat(n, s, "fsten", -4.0, .47, .010); p.malat(n, s, "fsvart", 24.0, 24.42, .010)
-    with g(24): skylt("s_tarn", 0, 2.35, 1.18, .40, rM(2.55) + .010)
+    with g(24): skylt("s_tarn", 0, 2.35, 1.18, .40, rM(2.12) + .022)
     with g(-19): lampa(0, rM(2.9) + .02, 2.9)
     with g(-30): livboj(0, rM(1.2) + .005, 1.55)
     aska(rM, .3, 23.1, 141); aska(rM, .3, 23.1, 318)

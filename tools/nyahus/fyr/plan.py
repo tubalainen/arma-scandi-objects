@@ -8,7 +8,7 @@ def V(n, v, r, y, dyaw=0, cz=0.): a = math.radians(v); return (n, round(r * math
 BORT = {"m": (), "s": (), "o": ("HazardBeacon",), "b": ()}
 INNE = {
     "m": [V("Rockar", 48, 2.60, .60), V("Bst_Bank", 98, 2.30, .60), V("Historia", 98, 2.63, 2.15), V("Tross", 158, 1.85, .60, 20), V("Bst_Dunkar", 132, 2.2, .60), V("Bst_Brandslackare", 24, 2.60, .60),
-          V("Vaktbord", 262, 2.50, 19.92), V("Sta_Pinnstol", 262, 1.55, 19.92, 172), V("Sjokort", 262, 2.62, 21.05 + .35), V("Barometer", 236, 2.64, 21.35), V("Bst_Klocka", 290, 2.64, 21.75), V("Karaktar", 224, 2.63, 21.35), V("Elskap", 204, 2.62, 21.1), V("Foto_2", 304, 2.63, 21.3)],
+          V("Vaktbord", 262, 2.50, 19.92), V("Sta_Pinnstol", 262, 1.55, 19.92, 172), V("Sjokort", 242, 2.62, 21.05 + .35), V("Barometer", 221, 2.64, 21.35), V("Bst_Klocka", 290, 2.64, 21.75), V("Karaktar", 322, 2.63, 21.35), V("Elskap", 204, 2.62, 21.1), V("Foto_2", 304, 2.63, 21.3)],
     "s": [V("Gastbord", 62, 2.30, .75), V("Historia", 62, 2.36, 2.10), V("Foto_1", 92, 2.36, 2.15), V("Bst_Bank", 108, 2.02, .75), V("Foto_3", 118, 2.36, 1.98), V("Bst_Brandslackare", 30, 2.34, .75), V("Foto_2", 318, 2.36, 2.35),
           V("Livrakning", 128, 2.35, 16.25), V("Karaktar", 105, 2.36, 17.75)],
     "o": [V("Elskap", 262, .90, 1.65), V("Batterier", 268, .90, .37), V("Karaktar", 88, .92, 1.75)],
