@@ -365,11 +365,11 @@
  "Fsk_Barncykel_Rod": {
   "bounds": [
    -0.24,
-   0.0,
-   -0.583,
+   -0.001,
+   -0.587,
    0.24,
    0.642,
-   0.584
+   0.588
   ],
   "col": [
    [
@@ -394,10 +394,12 @@
   "kids": [],
   "mats": [
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
+   "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   3716,
+   4758,
    2106,
    1152,
    288
@@ -409,11 +411,11 @@
  "Fsk_Barncykel_Turkos": {
   "bounds": [
    -0.24,
-   0.0,
-   -0.583,
+   -0.001,
+   -0.587,
    0.24,
    0.642,
-   0.584
+   0.588
   ],
   "col": [
    [
@@ -438,10 +440,12 @@
   "kids": [],
   "mats": [
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
+   "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   3716,
+   4758,
    2106,
    1152,
    288
@@ -495,10 +499,11 @@
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   1342,
+   1348,
    376,
    272,
    90
@@ -552,10 +557,11 @@
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   1342,
+   1350,
    376,
    272,
    90
@@ -609,10 +615,11 @@
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   1340,
+   1350,
    376,
    272,
    90
@@ -666,10 +673,11 @@
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   1342,
+   1350,
    376,
    272,
    90
@@ -5588,11 +5596,12 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   1632,
+   1866,
    534,
    304,
    90
@@ -5826,7 +5835,7 @@
    0.0,
    0.869,
    1.215,
-   0.41
+   0.411
   ],
   "col": [
    [
@@ -5864,12 +5873,13 @@
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_slit2_BD7B7D7FD14C1230",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_spegel_BB9A175C190CECB3",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   3206,
+   3486,
    1346,
    750,
    188

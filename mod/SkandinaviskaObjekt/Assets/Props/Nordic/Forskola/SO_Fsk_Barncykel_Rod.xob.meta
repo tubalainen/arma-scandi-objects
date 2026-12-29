@@ -7,6 +7,14 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
      AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
     }
+    MaterialAssignClass "{699AB76E9D0281C0}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
+    MaterialAssignClass "{D08FC44BA9FE9249}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
     MaterialAssignClass "{E3AF9EC06ACB858D}" {
      SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
      AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"

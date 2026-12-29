@@ -55,8 +55,8 @@ def material():
            "betong": tuple(ref(f"{SD}Concrete/ST_Concrete_Clean_01_{k}.edds") for k in ("BCR", "NMO")), "plat": tuple(ref(f"{SD}Metal/ST_MetalPaint_Mate_1m_{k}.edds") for k in ("BCR", "NMO"))}
     for n, (tx, c, ti, ro, me, yta) in MAT.items():
         c = c or (1, 1, 1)
-        if n == "slit":                                                             # dekal: färg + täckning, som spelets DecalInterior_01
-            ut(mrel(n), f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel("Slit_BCR"))}"\n OpacityMap "{egen(trel("Slit_A"))}"\n GBufferRoughness 1\n}}\n', "EMATResourceClass")
+        if n in ("slit", "slit2"):                                                             # dekal: färg + täckning, som spelets DecalInterior_01
+            ut(mrel(n), f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel(tx + "_BCR"))}"\n OpacityMap "{egen(trel(tx + "_A"))}"\n GBufferRoughness 1\n}}\n', "EMATResourceClass")
             continue
         if n == "vaxt":                                                             # blad: spelets växtmaterial, stilla luft
             ut(mrel(n), f'MatPBRTreeCrown {{\n Color .60 .60 .59 1\n Cull none\n RoughnessScale 1\n MetalnessScale 0\n BCRMap "{egen(trel("Vaxt_BCR"))}"\n OpacityMap "{egen(trel("Vaxt_A"))}"\n NTCMap "{egen(trel("Vaxt_NTC"))}"\n WindStiffness 0\n WindLocalBranchSpeed 0\n WindLocalBranchLength 0\n GeometryAOIntensity 0\n ThicknessScale 0.5\n SSSColor .30 .38 .16 1\n SSSColorMultiply 1\n}}\n', "EMATResourceClass")

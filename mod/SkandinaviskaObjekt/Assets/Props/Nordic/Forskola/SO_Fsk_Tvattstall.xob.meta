@@ -11,6 +11,10 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_grafik_A33EB11F179BBC63"
      AssignedMaterial "{A33EB11F179BBC63}Assets/Props/Nordic/Forskola/Data/SO_Fsk_grafik.emat"
     }
+    MaterialAssignClass "{580D0E6B69E0023C}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
     MaterialAssignClass "{6DB6599A0A704692}" {
      SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
      AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"

@@ -100,8 +100,8 @@ for m in bpy.data.materials:
         t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(f), check_existing=True); t.image.alpha_mode = "CHANNEL_PACKED"
         mi = N.new("ShaderNodeMix"); mi.data_type, mi.blend_type = "RGBA", "MULTIPLY"; mi.inputs[0].default_value = 1
         mi.inputs[7].default_value = c
-        if k in ("slit", "vaxt", "gras"):
-            m.blend_method = "BLEND" if k == "slit" else "HASHED"
+        if k in ("slit", "slit2", "vaxt", "gras"):
+            m.blend_method = "BLEND" if k in ("slit", "slit2") else "HASHED"
             t2 = N.new("ShaderNodeTexImage"); t2.image = bpy.data.images.load(str(D / f"SO_Fsk_{tx}_A.tif"), check_existing=True); t2.image.colorspace_settings.name = "Non-Color"
             L.new(t2.outputs[0], b.inputs["Alpha"])
         nf = D / f"SO_Fsk_{tx}_NMO.tif"
