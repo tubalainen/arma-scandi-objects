@@ -98,7 +98,7 @@ def gmvy(n):
 
 PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "ljus": ["h0 hus 0.5 205 24"],
       "spel2": ["h8 hus 8 120 18", "h15 hus 15 200 18", "g8 gard 8 60 24", "g15 gard 15 60 24"] + [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360} 3" for k, o in (("s", "Staket_2m"), ("i", "Grind"), ("p", "Picknickbord"), ("f", "Forrad"), ("v", "Vagntak")) for g in (0, 8, 15)] + ["h1 hus 0.5 20 20", "b0 Bord 0.5 0 3", "k0 Kapprad_01 0.5 0 3"],
-      "ljus3": ["h0 hus 0.5 205 24", "h15 hus 15 200 18", "bu8 backe 8 120 18", "bn8 backe 8 300 18", "gu8 gardbacke 8 60 24", "gn8 gardbacke 8 240 24"],
+      "ljus4": ["h0 hus 0.5 205 24", "gu8 gardbacke 8 60 24"], "ljus3": ["h0 hus 0.5 205 24", "h15 hus 15 200 18", "bu8 backe 8 120 18", "bn8 backe 8 300 18", "gu8 gardbacke 8 60 24", "gn8 gardbacke 8 240 24"],
       "ljus2": ["h0 hus 0.5 205 24", "b9 v_barack 0.5 205 24", "h8 hus 8 120 18", "h15 hus 15 200 18"],
       "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
 
@@ -151,6 +151,16 @@ def plan(steg):
             L += [f"300 komp {g}"] + vy(g, {f"tr4_{g}_fram": ("12 4 32", "0 1 14"), f"tr4_{g}_bak": ("-11 5 -33", "0 1 -16"), f"tr4_{g}_sida": ("38 7 -2", "0 1 -2"), f"tr4_{g}_dorr": ("3.5 4.6 -23", "0 3.6 -16.2")}, 3000) + [f"300 yta {g} fram 0 31 0 13 5", f"300 yta {g} bak 0 -15 0 -33 5"]
         for g in ("gn8", "gu8"):
             L += [f"300 komp {g}"] + vy(g, {f"tr4_{g}_ovan": ("24 17 -48", "-1 0 -20"), f"tr4_{g}_trapp": ("-8 5 -33", "1 1 -22"), f"tr4_{g}_grind": ("-13 4 -8", "-8 1 -17")}, 3500)
+    elif steg == "ljus4":                                                         # övergången vid gryning och skymning, dagsstyrkan, och lekplatsen vid trappan i backe
+        L += vy("h0", {"varm1": RUM["in_lingonet"], "varm2": RUM["in_blabaret2"], "varm3": RUM["in_korridor"]}, 6000)      # texturerna laddas
+        for tid in (14.5, 6, 6.75, 7.5, 19, 23):
+            t = str(tid).replace(".", "_")
+            L += [f"13000 tid {tid}", "300 ljus h0 -1 0"] + vy("h0", {f"ld{t}_{r}": RUM["in_" + r] for r in ("lingonet", "korridor", *(("blabaret2", "matrum") if tid == 14.5 else ()))}, 3000)
+        L += ["2500 tid 14.5"]
+        for n, p in FPS:
+            if p.startswith("h0"):
+                L += [f"3500 kam {p}", f"3400 mat skugga4_{n}"]
+        L += vy("gu8", {"tr5_ovan": ("24 17 -48", "-1 0 -20"), "tr5_trapp": ("-8 5 -33", "1 1 -22"), "tr5_fot": ("6 2 -35", "0 -2 -28")}, 3500)
     elif steg == "spel1":
         L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
         L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]
@@ -190,7 +200,7 @@ def bygg(steg="spel1"):
             m.write_bytes(b)
     e_filer(SRC)
     obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}"]
-    if steg == "ljus3":                                                             # hela hus får inte plats i serverprovets rutnät
+    if steg in ("ljus3", "ljus4"):                                                             # hela hus får inte plats i serverprovets rutnät
         obj += [f"backe {EREF['E_SO_Forskola_01_Backe']}", f"gardbacke {EREF['E_SO_Forskola_01_Gard_Backe']}"]
     if steg == "ljus2":
         obj.append("v_barack " + gen.ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et"))

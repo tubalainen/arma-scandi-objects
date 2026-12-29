@@ -199,7 +199,7 @@ def lysror():
 ''', EP)
 
 
-LV_DAG = 9.5                                                                        # SO_LampComponent följer solen: samma styrka som är lagom på dagen bländar på natten
+LV_DAG = 10.4                                                                       # SO_LampComponent följer solen: samma styrka som är lagom på dagen bländar på natten
 LV = 6                                                                              # ljusstyrkan väljs efter prov i Workbench (steget ljus)
 
 
@@ -460,7 +460,7 @@ def kompositioner(eref, bild):
         if namn == "E_SO_Forskola_01_Backe":
             G_ = G_[:1]
         if backe:                                                                   # lekplatsen flyttas undan för altanens trappa
-            G_ = [(g, x + 1.9, z - 2.5, w) if g in ("LEKPLATS", "Sandleksaker") or g == "Barmark" and z < -23 else (g, x, z, w) for g, x, z, w in G_]
+            G_ = [(g, x + .6, z - 2.5, w) if g in ("LEKPLATS", "Sandleksaker") or g == "Barmark" and z < -23 else (g, x, z, w) for g, x, z, w in G_]
         dz = 0 if medhus else 25.5                                                 # gården ensam: origo mitt i
         for g, x, z, yaw in G_:
             e = {"HUS": "SO_Forskola_01", "LEKPLATS": "SO_Lekplats_01", "BREVLADA": "SO_Brevlada_01_Gron", "VIMPEL": "SO_Flaggstang_Vimpel"}.get(g, "SO_Fsk_" + g)

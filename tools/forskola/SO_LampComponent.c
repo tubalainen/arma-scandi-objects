@@ -6,14 +6,14 @@ class SO_LampComponentClass : ScriptComponentClass
 //! Sits on a LightEntity. Only looks: every machine with a picture does this for itself, nothing is replicated.
 class SO_LampComponent : ScriptComponent
 {
-	[Attribute("9.5", desc: "LV in daylight. One step up is twice the light.")]
+	[Attribute("10.4", desc: "LV in daylight. One step up is twice the light.")]
 	protected float m_fDay;
 
 	[Attribute("6", desc: "LV at night.")]
 	protected float m_fNight;
 
 	protected static const int PERIOD = 10000;		// ms
-	protected static const float TWILIGHT = 0.75;		// hours before and after sunrise and sunset
+	protected static const float RAMP = 1.5;		// hours from sunrise to full daylight level, same before sunset: the eye is still used to the dark at sunrise
 	protected float m_fLast = -100;
 
 	//------------------------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ class SO_LampComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! 0 at night, 1 in daylight, a slope around sunrise and sunset
+	//! 0 at night, 1 in daylight, a slope after sunrise and before sunset
 	protected static float Daylight()
 	{
 		ChimeraWorld world = ChimeraWorld.CastFrom(GetGame().GetWorld());
@@ -63,7 +63,7 @@ class SO_LampComponent : ScriptComponent
 		if (!time.GetSunriseHour(sunrise))		// the sun never rises
 			return 0;
 		float now = time.GetTimeOfTheDay();
-		return Math.Clamp(Math.Min(now - sunrise, sunset - now) / (2 * TWILIGHT) + 0.5, 0, 1);
+		return Math.Clamp(Math.Min(now - sunrise, sunset - now) / RAMP, 0, 1);
 	}
 
 	//------------------------------------------------------------------------------------------------
