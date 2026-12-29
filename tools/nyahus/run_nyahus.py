@@ -20,13 +20,25 @@ kort = lambda n: n.replace("SO_", "")
 
 def e_filer(mal):
     """Game Master-varianterna, så att husen sätts ut som i Game Master."""
-    ur = gor_e.G.data; gor_e.G.data = lambda r: (IN / r).read_bytes() if (IN / r).exists() else ur(r); gor_e.G.data.cache_clear = lambda: None; gor_e.las.cache_clear(); ut = {}
+    ur = gor_e.G.data; gor_e.G.data = lambda r: next((d / r for d in (IN, SRC) if (d / r).exists()), None).read_bytes() if (IN / r).exists() or (SRC / r).exists() else ur(r); gor_e.G.data.cache_clear = lambda: None; gor_e.las.cache_clear(); ut = {}
     k = "".join(f"  EntityTemplateResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     for v in RADER:
         rel = v[1].split("}")[1]; n = Path(rel).stem; e = "PrefabsEditable/Auto/" + rel[8:].rsplit("/", 1)[0] + f"/E_{n}.et"; ut[n] = f"{{{gor_e.guid(rel, 'META')}}}{e}"
         t = gor_e.gor(v[1], n, "105", "", [float(x) for x in v[4].split()], [float(x) for x in v[5].split()], 401100); assert t.count("{") == t.count("}"), e
         skriv(mal / e, t); skriv(mal / (e + ".meta"), f'MetaFileClass {{\n Name "{ut[n]}"\n Configurations {{\n{k} }}\n}}')
     gor_e.G.data = ur; return ut
+
+
+def lana():
+    """Delar som hör till de andra hustyperna: hämtas färdigbyggda ur deras provaddon."""
+    kvar, sett = [f for f in SRC.rglob("*") if f.suffix in (".et", ".emat", ".meta")], set(); saknas = set()
+    while kvar:
+        for m in re.findall(r'"\{\w+\}([^"]+)"', kvar.pop().read_text(encoding="utf-8", errors="replace")):
+            if m in sett or (IN / (m + ".meta")).exists() or (MOD / (m + ".meta")).exists() or m in gen.R: continue
+            sett.add(m); q = next((d / m for u in ("addons/SO_MiljoProv", "in") for d in (ROOT / f".tmp/nyahus/spel/{h}" / u for h in gen.MAPP.values() if h != NAMN) if (d / m).exists()), None)
+            if q is None: saknas.add(m); continue
+            for f in (q, q.with_name(q.name + ".meta")): z = SRC / f.relative_to(q.parents[len(Path(m).parts) - 1]); z.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(f, z); kvar += [z] if z.suffix in (".et", ".emat", ".meta") else []
+    print("lånade delar", len(sett) - len(saknas), "saknas", sorted(saknas)[:8], len(saknas), flush=True)
 
 
 def bygg(steg):
@@ -42,9 +54,10 @@ def bygg(steg):
     (TMP / "xobmeta.json").write_text(json.dumps({f.name: hashlib.sha1(f.read_bytes()).hexdigest() for f in IN.rglob("*.xob.meta")}))
     for f in (SRC / K.A).glob("*.fbx"):
         if not (IN / K.A / f.name).exists(): [f.with_name(f.name.replace(".fbx", e)).unlink(missing_ok=True) for e in (".fbx", ".xob", ".xob.meta")]                      # delar som inte längre finns
-    E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {gen.ref(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
+    lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {gen.ref(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
     li = lambda L: ", ".join(f'"{x}"' for x in L); c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(prov.PLATS[steg if steg in prov.PLATS else "ute"]))
-    assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
+    assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; g = "\t\tstring tr;\n\t\tfor (int k = 4; k + 3 < v.Count(); k += 2)"; c = c.replace("\r", ""); assert c.count(g) == 1
+    c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)
     L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
