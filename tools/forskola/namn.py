@@ -68,6 +68,7 @@ NAMN = {
  "SO_Fsk_Lekspis": "Förskola, lekspis (preschool, toy kitchen)",
  "SO_Fsk_Docksang": "Förskola, docksäng (preschool, doll's bed)",
  "SO_Fsk_Staffli": "Förskola, staffli (preschool, easel)",
+ "SO_Fsk_Staffli_02": "Förskola, staffli 2 (preschool, easel 2)",
  "SO_Fsk_Skarmvagg": "Förskola, låg skärmvägg (preschool, low partition)",
  "SO_Fsk_Tvattstall": "Förskola, lågt tvättställ (preschool, low washbasins)",
  "SO_Fsk_Toalett": "Förskola, barntoalett (preschool, child's toilet)",

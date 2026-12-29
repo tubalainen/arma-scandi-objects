@@ -267,9 +267,9 @@ if "tyg" in VAL:                                                              # 
 
 if "plysch" in VAL:                                                            # kort lockig päls, 25 cm, färgen kommer ur materialet
     b3 = lambda s, seed: (lambda a: a / a.std())(G(np.random.default_rng(seed).normal(size=(1024, 1024)).astype(np.float32), s, mode="wrap"))
-    lock = np.clip(b3((9, 5), 1) * .6 + b3((4, 8), 2) * .6 + b3(2.2, 3) * .35, -2.4, 2.4)
-    v = 205 * (1 + lock * .045 + b3(60, 4) * .025)
-    spara("Plysch", np.dstack([v, v, v]), .96, lock * .45)
+    lock = np.clip(b3((5.5, 1.1), 1) * .55 + b3((2.6, 1.0), 2) * .45 + b3((4, 3), 3) * .25, -2, 2)          # korta strån åt ett håll, inga stora fläckar
+    v = 205 * (1 + lock * .040 + b3(90, 4) * .010)
+    spara("Plysch", np.dstack([v, v, v]), .99, lock * .38)
 
 if "farg" in VAL:                                                             # 4 x 4 rutor à 512
     K = 512

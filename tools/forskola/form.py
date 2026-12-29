@@ -301,7 +301,7 @@ def klump(x, y, z, rx, ry, rz, mat, brus=0., n=2):
     obj(bm, mat, 85)
 
 
-def mjuk(D, mat, fin=.0095):
+def mjuk(D, mat, fin=.0095, som=False):
     """Sammansmält mjuk kropp av ellipsoider [(x, y, z, rx, ry, rz)], byggd med Blenders metabollar. fin = maskvidd i LOD0."""
     import bpy
     S_ = 20.                                                                  # metabollar tål inte små mått: byggs i 20 gånger storleken
@@ -321,6 +321,15 @@ def mjuk(D, mat, fin=.0095):
     for v in bm.verts:
         v.co /= S_
     bmesh.ops.smooth_vert(bm, verts=bm.verts[:], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    if som and LOD == 0:                                                          # sydd söm mitt på kroppen: en smal fåra
+        for x in (-.0022, .0022, 0):
+            g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+            u = bmesh.ops.bisect_plane(bm, geom=g, dist=1e-6, plane_co=(x, 0, 0), plane_no=(1, 0, 0))["geom_cut"]
+        bm.normal_update()
+        for v, n in [(v, v.normal.copy()) for v in u if isinstance(v, bmesh.types.BMVert)]:
+            v.co -= n * .0019
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        bmesh.ops.dissolve_degenerate(bm, dist=2e-4, edges=bm.edges[:])
     print("   mjuk", LOD, len(bm.faces), "ytor")
     bpy.data.objects.remove(o), bpy.data.meshes.remove(me), bpy.data.metaballs.remove(mb)
     assert bm.faces

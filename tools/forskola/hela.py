@@ -94,7 +94,7 @@ for m in bpy.data.materials:
         continue
     tx, farg, ti, ro, metall, _ = MAT[k]
     c = (*(ERS.get(k) or farg or ((.52, .50, .47) if k == "bjork" else (.61, .61, .6))), 1)
-    b.inputs["Base Color"].default_value, b.inputs["Metallic"].default_value, b.inputs["Roughness"].default_value = c, metall if k == "spegel" else 0, min(1, .55 * ro)
+    b.inputs["Base Color"].default_value, b.inputs["Metallic"].default_value, b.inputs["Roughness"].default_value = c, metall if k == "spegel" else 0, 1. if k.startswith("plysch") else min(1, .55 * ro)
     f = D / f"SO_Fsk_{tx}_BCR.tif"
     if f.exists():
         t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(f), check_existing=True); t.image.alpha_mode = "CHANNEL_PACKED"

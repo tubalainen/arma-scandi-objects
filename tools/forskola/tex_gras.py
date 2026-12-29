@@ -50,7 +50,6 @@ kant = np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y)) + br * .008
 spara(np.clip((kant - .012) / .05, 0, 1) * np.clip(.90 + br * .06, .7, 1), "SO_Fsk_Matta_A.tif")
 fl = sum(G(q.normal(size=(n, n)), s, mode="wrap") * s * v for s, v in ((60, 1.), (22, .8), (6, .5)))
 fl /= fl.std()
-spara(np.clip((kant - .012) / .05, 0, 1) * np.clip(.62 + fl * .30, .06, .95), "SO_Fsk_Matta2_A.tif")
 (HERE / "rutor.json").write_text(json.dumps(R, indent=1), encoding="utf-8")
 print("gras OK")
 

@@ -701,6 +701,8 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 
 ## Förskolan Älgkalven (ärende 13), pågår
 
+- Vikt 2026-12-29 (`tools\forskola\vikt.py`, utan Workbench): huset 366 delar, 994 000 trianglar nära, 137 000 på längsta LOD, 21 ljus utan skuggor. Skolan: 1 711 delar, 2 240 000 nära, 56 000 på längsta LOD, 6 ljus. Hus och gård 521 delar, 1 220 000. Egna texturer 257 MB (BC7). Längsta LOD i möblerna är alltså förskolans svaga punkt: mät bildfrekvensen på avstånd i pass 2 och glesa LOD2 om det märks.
+- `tools\forskola\dubbel.py` kontrollerar att ingen teckning hänger två gånger i ett rum.
 Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är på Workshop. Huset är spelets `Barracks_USSR_01_military_base`, omklätt med egna barn (panel, entré, altan, rum, fönster).
 
 **Provat i Workbench**

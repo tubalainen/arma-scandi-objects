@@ -83,7 +83,7 @@ r("Hylla_Leksaker_02", 1.0, 3.62, 180), r("Pusselmatta", 3.45, 4.55, 90, .002), 
 r.grupp("Bord_Runt", 1.55, 4.75, F4, .30, .62), r.element(1.83), lampor(4.5, .6, 3.8)
 # ---- ateljé
 r = Rum(1, -8.7, -8.682, -1.568)
-r.grupp("Bord_Rit", 1.75, 3.5, (*F4, "Rod", "Bla"), .40, .60), r("Staffli", 1.1, 5.9, 100), r("Staffli", 2.5, 6.0, 80), r.syd("Hylla_Leksaker_04", 1.35), r.syd("Teckningar_05", 2.5, 1.75), r.syd("Teckningar_03", 2.5, 1.30), itak("Mobil", 3.2, -3.4), itak("Mobil", 3.0, -6.6, 50)
+r.grupp("Bord_Rit", 1.75, 3.5, (*F4, "Rod", "Bla"), .40, .60), r("Staffli", 1.1, 5.9, 100), r("Staffli_02", 2.5, 6.0, 80), r.syd("Hylla_Leksaker_04", 1.35), r.syd("Teckningar_05", 2.5, 1.60), itak("Mobil", 3.2, -3.4), itak("Mobil", 3.0, -6.6, 50)
 r.norr("Malningar_03", 2.6, 1.55), r.inner("Whiteboard", 1.45, 1.35), r.norr("klocka", 4.55, 2.05), r("Golvlek_02", 3.3, 1.75, 15, .004), r.element(1.83), r.inner("Affisch_Hander", 5.2, 1.3)
 r.syd("Bokhylla", 2.75), r.norr("Hylla_Leksaker_03", 3.95), r.element(5.32), lampor(4.5, -6.7, -3.5)
 # ---- Lingonet: lek och samling
@@ -108,7 +108,7 @@ r("Matta_Trasa", 1.7, 3.45, 0), r.inner("Madrasstapel", 5.75), r.inner("Bokhylla
 K = 1.485
 for n, sida, z in (("Blabaret", 1, .95), ("Atelje", 1, -6.35), ("Lingonet", 1, -13.45), ("Kok", -1, .95), ("Lingonet", -1, -6.35), ("Vilrum", -1, -13.45)):
     s("Skylt_" + n, sida * K, z, 270 if sida > 0 else 90, 1.50)
-s("Teckningar_06", K, -2.0, 270, 1.65), s("Teckningar_01", K, -9.6, 270, 1.65), s("Teckningar_05", -K, -2.4, 90, 1.65), s("Malningar_02", -K, -9.4, 90, 1.50), s("Handdukar", K, 4.0, 270), s("slackare", 1.25, -15.4, 270)
+s("Teckningar_06", K, -2.0, 270, 1.65), s("Malningar_01", K, -9.6, 270, 1.50), s("Teckningar_05", -K, -2.4, 90, 1.65), s("Malningar_02", -K, -9.4, 90, 1.50), s("Handdukar", K, 4.0, 270), s("slackare", 1.25, -15.4, 270)
 s("Siffror", -K, 3.85, 90, 1.50)
 lampor(0., 3.6, -1.6, -6.8, -12.0)
 # ---- krukväxter i fönstren (vaxter.py): aldrig samma uppställning i två fönster. (fönstrets mitt, sida): [(växt, från mitten mot norr)]

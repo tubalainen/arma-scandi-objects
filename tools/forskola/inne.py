@@ -70,12 +70,17 @@ def pennburk(x, y, z):
         ror([(X + .018 * cos(a), Y + .018 * sin(a), z + .125 + .01 * (i % 4)), (X + .020 * cos(a), Y + .020 * sin(a), z + .139 + .01 * (i % 4))], .0042, K_ + "hud", 6, r1=.0008)
 
 
+def tomt(m):
+    """Ett ark som ingen har ritat på än."""
+    lada(-.145, .145, 0, .0008, -.1085, .1085, m, 0)
+
+
 def ritbord():
     """Lågt bord med papper, teckningar som håller på att bli till, pennor."""
     bord(1.2, .8)
-    for i, (x, y, r, t) in enumerate(((-.36, .22, 8, 1), (.02, .25, -12, 7), (.38, .2, 5, 9), (-.34, -.2, 188, 4), (.12, -.24, 172, 12), (.42, -.2, 191, 3))):
+    for i, (x, y, r, t) in enumerate(((-.36, .22, 8, 0), (.02, .25, -12, 7), (.38, .2, 5, 0), (-.34, -.2, 188, 4), (.12, -.24, 172, 2), (.42, -.2, 191, 0))):
         with at(x, y, .522 + i * .0016 * (i % 2), rz=r + 180, rx=-90):
-            bild(f"teckning{t}", 0, 0, 0, .29, .217)
+            bild(f"teckning{t}", 0, 0, 0, .29, .217) if t else tomt(K_ + ("gul", "creme", "rosa")[i % 3])
     pennburk(-.08, .02, .52), pennburk(.2, 0, .52)
     for i, (x, y, r) in enumerate(((-.2, .05, 20), (.3, .02, 70), (-.44, .02, -30), (.08, .1, 140), (.5, .03, 100))):
         with at(x, y, .525, rz=r):
@@ -400,9 +405,9 @@ def golvlek(v=0):
         for i in range(7):
             kloss(-.42 + .13 * i + .05 * q.random(), -.06 + .16 * (q.random() - .5), 0, .06, .06, .06 if i % 2 else .03, B_ if i % 3 == 0 else K_ + FYRA[i % 6], q.random() * 90)
     else:
-        for i, (x, y, r, t) in enumerate(((-.22, .10, 14, 3), (.12, .20, -22, 6), (.20, -.16, 40, 11))):
+        for i, (x, y, r, t) in enumerate(((-.22, .10, 14, 10), (.12, .20, -22, 6), (.20, -.16, 40, 0))):
             with at(x, y, .0008 + i * .0006, rz=r, rx=-90):
-                bild(f"teckning{t}", 0, 0, 0, .29, .217)
+                bild(f"teckning{t}", 0, 0, 0, .29, .217) if t else tomt(K_ + "creme")
         for i in range(8):
             x, y, r = -.36 + .10 * i, -.05 + .22 * (q.random() - .5), q.random() * 6
             ror([(x, y, .005), (x + .085 * cos(r), y + .085 * sin(r), .005)], .0045, K_ + FYRA[i % 6], 8)
@@ -430,7 +435,7 @@ def whiteboard():
     lada(-.30, .30, .0205, .075, -.405, -.397, "stal", .002)
     for i, f in enumerate(("rod", "bla", "gron")):
         ror([(-.22 + i * .14, .046, -.389), (-.10 + i * .14, .050, -.389)], .0075, K_ + f, 10)
-    tavla("teckning12", .36, .0122, .12, .29, .217, .0012), tavla("teckning5", .34, .0122, -.16, .25, .187, .0012)
+    tavla("teckning12", .36, .0122, .02, .29, .217, .0012)
     for i, (x, z) in enumerate(((.27, .21), (.45, .21), (.34, -.08), (-.50, .30), (-.42, .31))):
         svarv([(.013, 0), (.013, .005), (0, .007)], K_ + FYRA[i], 14, x=x, y=0, z=0) if False else klump(x, .0165, z, .013, .006, .013, K_ + FYRA[i], 0, 2)
     if form.LOD == 0:
@@ -444,7 +449,7 @@ def nalle(m="nalle", rosett="rod"):
     for s in (-1, 1):
         D += [(s * .054, .006, .146, .022, .021, .022), (s * .078, .026, .118, .019, .019, .024), (s * .092, .050, .092, .019, .022, .021)]
         D += [(s * .042, .040, .034, .029, .032, .028), (s * .060, .080, .031, .025, .032, .025), (s * .068, .112, .037, .025, .017, .030)]
-    mjuk(D, c)
+    mjuk(D, c, som=True)
     for s in (-1, 1):                                                                # öron med ljus insida, tassar, ögon
         klump(s * .046, .002, .262, .022, .012, .022, c, 0, 3), klump(s * .046, .010, .261, .014, .007, .014, K_ + "hud", 0, 2)
         klump(s * .069, .126, .040, .017, .007, .020, K_ + "hud", 0, 2), klump(s * .023, .064, .223, .0052, .004, .0058, K_ + "svart", 0, 2)
@@ -593,15 +598,15 @@ def docksang():
     kol(-.30, .30, .02, .32, 0, .30)
 
 
-def staffli():
+def staffli(fram=7, bak=3):
     """Tvåsidigt staffli med teckningar, burkar och pensel."""
-    for s, t in ((1, 7), (-1, 4)):
+    for s, t in ((1, fram), (-1, bak)):
         with at(0, 0, 0, rz=0 if s > 0 else 180):
             with at(0, .27, 0, rx=13.5):
                 for x in (-.30, .30):
                     lada(x - .014, x + .014, -.012, .012, 0, 1.12, B_, .003)
                 lada(-.286, .286, -.004, .004, .42, 1.08, K_ + "creme", .001)
-                bild(f"vagg{t - 1 if s > 0 else 1}", 0, .0055, .76, .40, .60)
+                bild(f"vagg{t}", 0, .0055, .76, .40, .60)
                 for x in (-.13, .13):
                     lada(x - .018, x + .018, .004, .016, 1.045, 1.085, "stal", .002)
                 lada(-.286, .286, .004, .09, .36, .372, B_, .002), lada(-.286, .286, .08, .09, .372, .40, B_, .002)
@@ -725,9 +730,10 @@ def teckningsrad(v):
     ror([(-1.2 + 2.4 * i / 12, .012, .02 - .05 * (1 - (i / 6 - 1) ** 2)) for i in range(13)], .0022, K_ + "creme", 5)
     for s in (-1, 1):
         klump(s * 1.2, .008, .02, .008, .008, .008, "stal", 0, 1)
-    M_ = ((1, 5, 9, 3, 11, 8, 2), (4, 6, 12, 7, 10, 3, 9), (10, 2, 7, 1, 6, 11, 4), (12, 8, 5, 10, 4, 1, 7), (3, 12, 6, 2, 9, 10, 1), (7, 11, 4, 8, 12, 5, 6))[v]
+    A, B = (2, 7, 10, 4, 12, 6), (3, 8, 1, 11, 5, 9)                                  # två rader utan gemensamma teckningar: inga dubbletter i ett rum
+    M_ = (A, B, A[2:] + A[:2], B[::-1], B[3:] + B[:3], A[::-1])[v]
     for i, t in enumerate(M_):
-        x = -1.02 + i * .34
+        x = -1.0 + i * .40
         z = .02 - .05 * (1 - (x / 1.2) ** 2)
         with at(x, .014, z, ry=(2, -3, 1, 3, -2, 0, -1)[i]):
             tavla(f"teckning{t}", 0, -.004, -.118, .29, .217, .0015)
@@ -1048,7 +1054,7 @@ INNE = {
     "Bord": (bord, 1.2, .8), "Bord_Runt": (bord, 1.1, 1.1, .52, True), "Bord_Rit": (ritbord,), "Bord_Mellanmal": (matbord,),
     "Kapprad_01": (kapprad, 0), "Kapprad_02": (kapprad, 5, (3,)), "Kapprad_03": (kapprad, 10, (1,)), "Torkskap": (torkskap,), "Stovelhylla": (stovelhylla,),
     "Hylla_Leksaker": (hylla_lek,), "Hylla_Leksaker_02": (hylla_lek, 1), "Hylla_Leksaker_03": (hylla_lek, 2), "Golvlek_01": (golvlek, 0), "Golvlek_02": (golvlek, 1), "Hyllplan": (hyllplan,), "Whiteboard": (whiteboard,), "Nalle": (nalle,), "Klossar": (klossar,), "Matta_Bilar": (matta, "bil"), "Matta_Rund": (matta, "rund"), "Matta_Trasa": (matta, "trasa"),
-    "Bokhylla": (bokhylla,), "Lashorna": (lasvra,), "Lekspis": (lekspis,), "Docksang": (docksang,), "Staffli": (staffli,),
+    "Bokhylla": (bokhylla,), "Lashorna": (lasvra,), "Lekspis": (lekspis,), "Docksang": (docksang,), "Staffli": (staffli,), "Staffli_02": (staffli, 2, 5),
     "Tvattstall": (tvattstall,), "Toalett": (toalett,), "Skotbord": (skotbord,), "Handdukar": (krokrad,),
     "Madrass_01": (madrass,), "Madrass_02": (madrass, "galongron", "ravar", "prick", False), "Madrass_03": (madrass, "galonbla", "faglar", "blad", True), "Madrasstapel": (madrasstapel,),
     "Teckningar_01": (teckningsrad, 0), "Teckningar_02": (teckningsrad, 1), "Teckningar_03": (teckningsrad, 2), "Teckningar_04": (teckningsrad, 3), "Malningar_01": (vaggbilder, 0), "Malningar_02": (vaggbilder, 1),
