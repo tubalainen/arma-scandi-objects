@@ -1,0 +1,34 @@
+GenericEntity : "{76E1D268D03D16F0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Veckoschema.et" {
+ ID "8E0D9F01C5AA7916"
+ components {
+  SCR_EditableEntityComponent "{A637AB605EBBB694}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, veckoschema (preschool, weekly schedule)"
+    m_Image "{E4B71771467407B8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Veckoschema.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1D7C45E2D04DC430}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{73066482E914A3ED}" {
+     m_iParentID -1
+     m_Mesh "{804F9A32AABEEFD1}Assets/Props/Nordic/Forskola/SO_Fsk_Veckoschema.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{386AA639F3A04EB2}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

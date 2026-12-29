@@ -1,0 +1,34 @@
+GenericEntity : "{45E01BEDA96A81CE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et" {
+ ID "31863E5567AE04D5"
+ components {
+  SCR_EditableEntityComponent "{0350D6859267AC39}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, födelsedagar (preschool, birthday chart)"
+    m_Image "{89C638DC5C1F5120}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Fodelsedagar.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{6AAB8D5798E8DB61}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E8EE6F83AF58878E}" {
+     m_iParentID -1
+     m_Mesh "{11D838F07257D257}Assets/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{0B36A8E7CCF839ED}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

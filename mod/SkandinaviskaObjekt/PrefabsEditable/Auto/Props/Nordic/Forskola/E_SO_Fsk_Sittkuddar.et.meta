@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E099D0F330F747FB}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Sittkuddar.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

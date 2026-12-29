@@ -80,6 +80,7 @@ NAMN = {
  "SO_Systembolaget_01": "Systembolaget (Swedish liquor store)",
  "SO_Polishus_SE_Villa": "Polisstation med arrest, Sverige (police station with cell, Sweden)",
  "SO_Polishus_SE": "Polishus, Sverige (police station, Sweden)",
+ "SO_Forskola_01": "Förskolan Älgkalven (preschool)",
 
 }
 MOTIV = {
@@ -105,6 +106,8 @@ HELA = {
  "Tips": "Polisen, tipsa oss (tip line, Swedish)",
  "Inbrott": "Polisen, grannsamverkan (burglary, Swedish)",
 }
+sys.path.append(str(ROOT / "tools/forskola"))
+from namn import NAMN as FORSKOLA  # noqa: E402
 # lösa delar som också ska gå att placera (ägaren 2026-12-22: "alla typer av objekt allt från hus/fastigheter till tavlor").
 # mapp: (tema, typ, {prefab: namn}); framsidan är lokal +Z
 DELAR = {
@@ -169,6 +172,8 @@ DELAR = {
   "SO_Rabatt_Ande_Var": "Rabatt, ände, vår (flower bed, end, spring)",
   "SO_Rabatt_Ande_Sommar": "Rabatt, ände, sommar (flower bed, end, summer)",
   "SO_Rabatt_Ande_Host": "Rabatt, ände, höst (flower bed, end, autumn)"}),
+ "Props/Nordic/Forskola": (103, "sak", {k: v for k, v in FORSKOLA.items() if not re.search("Forrad|Vagntak", k)}),
+ "Structures/Houses/Nordic/Forskola": (103, "sak", {k: v for k, v in FORSKOLA.items() if re.search("Forrad|Vagntak", k)}),
  "Props/Decorations/Kyrka": (103, "vagg", {
   "SO_Kyrkkonst_Altartavla": "Altartavla (altarpiece)", "SO_Kyrkkonst_Psalmtavla": "Psalmtavla (hymn board)",
   "SO_Kyrkkonst_Bonad_Barnen": "Kyrkbonad, barnen (church tapestry)", "SO_Kyrkkonst_Bonad_Frid": "Kyrkbonad, frid (church tapestry)",
@@ -181,7 +186,7 @@ DELAR = {
    "Algkaffe": "Älgkaffe", "Bavertand": "Bävertand", "Bergvall": "Bergvall", "Krasch": "Krasch", "Lingona": "Lingona", "Myggfritt": "Myggfritt",
    "Plaskens": "Plaskens", "Polarglass": "Polarglass", "Skogsnet": "Skogsnet", "Tallfon": "Tallfon", "TimmerTage": "Timmer-Tage", "Tuffsing": "Tuffsing"}.items()}),
 }
-INTE = {"SO_Dass_Dorr", "SO_Fontan_01_Torr", "SO_Gatlykta_Glas", "SO_Blomurna_Tom", "SO_Gardesgard_Grindblad", "SO_Rabatt_Rund_Tom", "SO_Rabatt_Rak_Tom", "SO_Rabatt_Horn_Tom", "SO_Rabatt_Ande_Tom"}                                                 # lös dörr, hör till dasset
+INTE = {"SO_Dass_Dorr", "SO_Fsk_Fasad", "SO_Fsk_Entre", "SO_Fsk_Altan", "SO_Fsk_Trappa_Fram", "SO_Fsk_Trappa_Bak", "SO_Fsk_Rum", "SO_Fsk_Fonster", "SO_Fsk_Lysror", "SO_Fsk_Vimplar", "SO_Fsk_Mobil", "SO_Fontan_01_Torr", "SO_Gatlykta_Glas", "SO_Blomurna_Tom", "SO_Gardesgard_Grindblad", "SO_Rabatt_Rund_Tom", "SO_Rabatt_Rak_Tom", "SO_Rabatt_Horn_Tom", "SO_Rabatt_Ande_Tom"}                                                 # lös dörr, hör till dasset
 SMA = re.compile(r"SO_(Brevlada|Postlada|Mjolkpall|Bensinpump|Telefonkiosk|Stoppbock|Eka)_")   # fotas tätt i en gemensam värld
 TEMA = {"Building_House": 105, "Building_Farmhouse": 105, "Building_Apartments": 105, "Building_Garage": 105,
         "Building_Shed": 105, "Building_Barn": 100, "Building_Industrial": 106, "Building_Church": 103,
@@ -227,7 +232,7 @@ def lista(mod=MOD):
     disk = {p.stem: p for p in (mod / "Prefabs").rglob("SO_*.et")}
     for o in objekt:
         n = o["namn"]
-        if not o.get("publik", True):
+        if not o.get("publik", True) or any(n in d[2] for d in DELAR.values()):       # får sin rad ur DELAR nedan, med svenskt och engelskt namn
             continue
         if n not in disk:
             saknas.append(f"{n}: inte byggd än")

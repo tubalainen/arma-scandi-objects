@@ -1,0 +1,31 @@
+MetaFileClass {
+ Name "{ABADF3C3B49D380F}Assets/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7A7373877B6E3E67}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{6168F464D89F593E}" {
+     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
+     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Pusselmatta {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,73 @@
+MetaFileClass {
+ Name "{835F2A40A40F8C6B}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C8237A88AC1E4025}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{BA9CA2FED532F8C0}" {
+     SourceMaterial "SO_Fsk_grafik_A33EB11F179BBC63"
+     AssignedMaterial "{A33EB11F179BBC63}Assets/Props/Nordic/Forskola/Data/SO_Fsk_grafik.emat"
+    }
+    MaterialAssignClass "{DA49C7DEA860E9D5}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{23F1559AE0DCBBD9}" {
+     SourceMaterial "SO_Fsk_plysch_ljusgra_104AF5758062BC55"
+     AssignedMaterial "{104AF5758062BC55}Assets/Props/Nordic/Forskola/Data/SO_Fsk_plysch_ljusgra.emat"
+    }
+    MaterialAssignClass "{6CD230E396C48617}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{36DF3ACA914A8E8C}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{72C36E27C3B014E1}" {
+     SourceMaterial "SO_Fsk_stick_bla_76BB1DC9FD3684A6"
+     AssignedMaterial "{76BB1DC9FD3684A6}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stick_bla.emat"
+    }
+    MaterialAssignClass "{C4A9248B6B756BAF}" {
+     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
+     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Kapprad_02 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Kapprad_02 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Kapprad_02_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

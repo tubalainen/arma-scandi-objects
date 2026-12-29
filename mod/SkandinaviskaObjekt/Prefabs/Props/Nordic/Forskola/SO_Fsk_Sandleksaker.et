@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "8F2C4872270F8ADE"
+ components {
+  MeshObject "{D66B05AE6792AFD3}" {
+   Object "{845F7A265B9B4CD8}Assets/Props/Nordic/Forskola/SO_Fsk_Sandleksaker.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{39514690ABC10E15}" {
+  }
+ }
+}

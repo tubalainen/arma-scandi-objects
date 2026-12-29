@@ -1,0 +1,34 @@
+GenericEntity : "{CE929645AD5DC4EC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.et" {
+ ID "E1F4DBC34CD1F695"
+ components {
+  SCR_EditableEntityComponent "{19C02B61B19BE030}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Vilrum (preschool, sign, rest room)"
+    m_Image "{1FC38C69D3E67688}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Vilrum.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7F0B0BAC6F078D50}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AACD24C1A904FBAF}" {
+     m_iParentID -1
+     m_Mesh "{C691CF6F83F1DA2E}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{411712516961F09F}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

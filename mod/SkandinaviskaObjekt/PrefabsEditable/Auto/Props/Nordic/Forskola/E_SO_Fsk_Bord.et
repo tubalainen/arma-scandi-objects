@@ -1,0 +1,32 @@
+GenericEntity : "{2CED0DCB3831BD20}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord.et" {
+ ID "5AE36E26F9C4A219"
+ components {
+  SCR_EditableEntityComponent "{AA456D5CA887967B}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, lågt bord (preschool, low table)"
+    m_Image "{01B791D20619C238}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Bord.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C48DAE0659B3BC04}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{62756DDC85F0DDA4}" {
+     m_iParentID -1
+     m_Mesh "{885BD515BDC0AB84}Assets/Props/Nordic/Forskola/SO_Fsk_Bord.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

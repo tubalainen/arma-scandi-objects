@@ -1,0 +1,34 @@
+GenericEntity : "{BAEF14D42E2E90B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et" {
+ ID "D4F715AAFE169C42"
+ components {
+  SCR_EditableEntityComponent "{137EB320A878980B}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, siffrorna (preschool, number frieze)"
+    m_Image "{F8D9F36D409ACC85}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Siffror.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{4EA085A440846452}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0CC2619836BC5C16}" {
+     m_iParentID -1
+     m_Mesh "{D81161737915B202}Assets/Props/Nordic/Forskola/SO_Fsk_Siffror.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{CFFFA5967C4F40F7}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

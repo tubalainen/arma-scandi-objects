@@ -1,0 +1,34 @@
+GenericEntity : "{9EE8D866697B3710}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_01.et" {
+ ID "33175846EB26B1A4"
+ components {
+  SCR_EditableEntityComponent "{B605D2A012B7ECA7}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnteckningar 1 (preschool, children's drawings 1)"
+    m_Image "{3C7D36E7E973A481}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Teckningar_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{6B5FFD6F605E1AB6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{EF1633DCEF98C161}" {
+     m_iParentID -1
+     m_Mesh "{55919EC49749E473}Assets/Props/Nordic/Forskola/SO_Fsk_Teckningar_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{F10131A442D85A0A}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

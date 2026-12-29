@@ -1,0 +1,49 @@
+MetaFileClass {
+ Name "{3C2AED9C034BDBF9}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EE513A97806E0215}" {
+     SourceMaterial "SO_Fsk_kruka_04B5EC7FDBDB546C"
+     AssignedMaterial "{04B5EC7FDBDB546C}Assets/Props/Nordic/Forskola/Data/SO_Fsk_kruka.emat"
+    }
+    MaterialAssignClass "{84FDE8B4F7A00016}" {
+     SourceMaterial "SO_Fsk_vaxt_9BF9E55D16E7122A"
+     AssignedMaterial "{9BF9E55D16E7122A}Assets/Props/Nordic/Forskola/Data/SO_Fsk_vaxt.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Pelargon_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Pelargon_01 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Pelargon_01_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{0C63AA54AFA9CC2C}Common/Materials/Game/tiles.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

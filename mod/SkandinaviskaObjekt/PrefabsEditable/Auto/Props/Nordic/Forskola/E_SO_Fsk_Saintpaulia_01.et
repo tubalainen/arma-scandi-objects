@@ -1,0 +1,32 @@
+GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
+ ID "0915AC7443C6BC8D"
+ components {
+  SCR_EditableEntityComponent "{A44389668B8D3C8C}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, Saint Paulia (preschool, African violet)"
+    m_Image "{06127DA669075821}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Saintpaulia_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5243723472B5BDBA}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{34E923695F5F0C6B}" {
+     m_iParentID -1
+     m_Mesh "{4014C1EDD538A2B1}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "C11BE06BB98F36D1"
+ components {
+  MeshObject "{B728678F01C3C47F}" {
+   Object "{1E6CE64E11210D57}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{ADDD7605ADA8D72D}" {
+  }
+ }
+}

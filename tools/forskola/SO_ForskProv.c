@@ -13,7 +13,7 @@ class SO_ForskProv
 	static ref array<string> s_aPlan = {};
 	static ref map<int, int> s_mFas = new map<int, int>();
 	static bool s_bStart, s_bKlar;
-	static int s_iSteg, s_iNasta, s_iId;
+	static int s_iSteg, s_iNasta, s_iId, s_iDelar, s_iVantat;
 
 	static void Say(string s)
 	{
@@ -201,6 +201,12 @@ class SO_ForskProv
 			}
 			vector m[4];
 			e.GetWorldTransform(m);
+			if (v.Count() > 5)		// höjt för hand, som i Game Master
+			{
+				m[3][1] = m[3][1] + v[5].ToFloat();
+				e.SetWorldTransform(m);
+				e.Update();
+			}
 			float lut = Math.Acos(Math.Clamp(m[1][1], -1, 1)) * Math.RAD2DEG;
 			Say("UTE " + v[0] + " mark " + g.ToString(-1, 1) + " grader, objektet lutar " + lut.ToString(-1, 2) + " grader, hojd over mark " + (m[3][1] - Y(m[3][0], m[3][2])).ToString(-1, 3) + " yaw " + Math3D.MatrixToAngles(m)[0].ToString(-1, 0) + " plats " + V(p));
 			if (v[1] == "Staket_2m" || v[1] == "Grind")
@@ -267,17 +273,20 @@ class SO_ForskProv
 	static void Yta(IEntity e, array<string> v)
 	{
 		string r = "YTA " + v[3];
+		float h0 = 1.3;		// strålens start, högre för höjda hus
+		if (v.Count() > 8)
+			h0 = v[8].ToFloat();
 		for (int k = 0; k <= 24; k++)
 		{
 			float s = k / 24.0;
-			vector p = Vector(v[4].ToFloat() + (v[6].ToFloat() - v[4].ToFloat()) * s, 1.3, v[5].ToFloat() + (v[7].ToFloat() - v[5].ToFloat()) * s);
+			vector p = Vector(v[4].ToFloat() + (v[6].ToFloat() - v[4].ToFloat()) * s, h0, v[5].ToFloat() + (v[7].ToFloat() - v[5].ToFloat()) * s);
 			TraceParam t = new TraceParam();
 			t.Start = e.CoordToParent(p);
-			t.End = e.CoordToParent(p - "0 3 0");
+			t.End = e.CoordToParent(p - "0 13 0");
 			t.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
 			t.LayerMask = EPhysicsLayerPresets.Character;
 			float f = GetGame().GetWorld().TraceMove(t, null);
-			r += " " + (1.3 - 3 * f).ToString(-1, 2);
+			r += " " + (h0 - 13 * f).ToString(-1, 2);
 		}
 		Say(r);
 	}
@@ -296,6 +305,45 @@ class SO_ForskProv
 			c = c.GetSibling();
 		}
 		Say("KOMP antal " + n.ToString());
+	}
+
+	// Samma väg som när Game Master drar ett objekt som redan står: SCR_TransformingEditorComponent, StartEditingServer och ConfirmEditingServer
+	static void Flytta(IEntity e, float dx, float dz, float vrid)
+	{
+		SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+		if (!ed)
+		{
+			Say("FEL flytta: inget redigerbart objekt");
+			return;
+		}
+		set<SCR_EditableEntityComponent> alla = new set<SCR_EditableEntityComponent>();
+		alla.Insert(ed);
+		EntitySpawnParams sp = new EntitySpawnParams();
+		sp.TransformMode = ETransformMode.WORLD;
+		e.GetWorldTransform(sp.Transform);
+		ResourceName inget;
+		SCR_RefPreviewEntity re = SCR_RefPreviewEntity.Cast(SCR_RefPreviewEntity.SpawnPreviewFromEditableEntities(alla, "SCR_RefPreviewEntity", GetGame().GetWorld(), sp, inget, EPreviewEntityFlag.IGNORE_PREFAB | EPreviewEntityFlag.ONLY_EDITABLE));
+		if (!re)
+		{
+			Say("FEL flytta: ingen forhandsvisning");
+			return;
+		}
+		vector p = e.GetOrigin() + Vector(dx, 0, dz);
+		p[1] = Y(p[0], p[2]);
+		vector t[4];
+		Math3D.AnglesToMatrix(Vector(e.GetYawPitchRoll()[0] + vrid, 0, 0), t);
+		t[3] = p;
+		re.ApplyReference(SCR_EditorPreviewParams.CreateParams(t, verticalMode: EEditorTransformVertical.TERRAIN));
+		delete re;
+		Say("flyttad till " + V(e.GetOrigin()));
+	}
+
+	static void Dekaler(IEntity e, notnull array<string> ut)
+	{
+		if (DecalEntity.Cast(e))
+			ut.Insert(V(e.GetOrigin()) + " skala " + e.GetScale().ToString(-1, 2) + " ner " + V(e.GetWorldTransformAxis(2)));
+		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
+			Dekaler(b, ut);
 	}
 
 	static void Kam(vector a, vector b)
@@ -335,6 +383,11 @@ class SO_ForskProv
 			return;
 		tw.SetIsDayAutoAdvanced(false);
 		tw.SetTimeOfTheDay(t, true);
+		float upp;
+		float ner;
+		tw.GetSunriseHour(upp);
+		tw.GetSunsetHour(ner);
+		Say("SOL upp " + upp.ToString(-1, 2) + " ner " + ner.ToString(-1, 2) + " nu " + t.ToString(-1, 2));
 	}
 
 	static void Alla(IEntity e, notnull array<IEntity> ut)
@@ -451,18 +504,29 @@ class SO_ForskProv
 		Say(r);
 	}
 
-	static int Ljus(IEntity e, float lv, float radie)
+	static int Ljus(IEntity e, float lv, float radie, bool skugga = false)		// lv < 0: bara läs av lampans egen styrka
 	{
 		int n;
 		LightEntity l = LightEntity.Cast(e);
 		if (l)
 		{
-			l.SetColor(Color.FromRGBA(255, 243, 222, 255), lv);
+			SO_LampComponent k = SO_LampComponent.Cast(l.FindComponent(SO_LampComponent));
+			if (lv < 0)
+			{
+				if (k)
+					Say("LAMPA " + k.GetLevel().ToString(-1, 2) + " skugga " + l.IsCastShadow().ToString());
+				else
+					Say("FEL lampan saknar SO_LampComponent");
+				return 1;
+			}
+			if (k)
+				k.SetLevels(lv, lv);
 			l.SetRadius(radie);
+			l.SetCastShadow(skugga);
 			n = 1;
 		}
 		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
-			n += Ljus(b, lv, radie);
+			n += Ljus(b, lv, radie, skugga);
 		return n;
 	}
 
@@ -552,8 +616,18 @@ class SO_ForskProv
 			Yta(s_aEnt[i], v);
 		else if (v[1] == "komp" && i >= 0)
 			Komp(s_aEnt[i]);
+		else if (v[1] == "dekaler" && i >= 0 && s_aEnt[i])
+		{
+			array<string> dk = {};
+			Dekaler(s_aEnt[i], dk);
+			Say("DEKALER " + v[2] + " antal " + dk.Count().ToString());
+			for (int d2 = 0; d2 < dk.Count() && d2 < 3; d2++)
+				Say("DEKAL " + dk[d2]);
+		}
+		else if (v[1] == "flytta" && i >= 0 && s_aEnt[i])		// flytta <namn> <dx> <dz> <vridning>, som när Game Master flyttar det som redan står
+			Flytta(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat(), v[5].ToFloat());
 		else if (v[1] == "ljus" && i >= 0 && s_aEnt[i])		// ljus <namn> <styrka> <räckvidd>
-			Say(string.Format("ljus %1 antal %2", v[3], Ljus(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat())));
+			Say(string.Format("ljus %1 antal %2", v[3], Ljus(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat(), v.Count() > 5 && v[5] == "1")));
 		else if (v[1] == "kollision")
 			Kollision();
 		else if (v[1] == "riv" && i >= 0)
@@ -618,10 +692,57 @@ class SO_ForskProv
 		Say("SERVER satt objekt");
 	}
 
+	// lampornas styrka: -100 = skriptet har inte kört (så ska det vara på en dedikerad server)
+	static void Lampor(IEntity e, inout int n, inout float lag, inout float hog)
+	{
+		SO_LampComponent k = SO_LampComponent.Cast(e.FindComponent(SO_LampComponent));
+		if (k)
+		{
+			n++;
+			lag = Math.Min(lag, k.GetLevel());
+			hog = Math.Max(hog, k.GetLevel());
+		}
+		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
+			Lampor(b, n, lag, hog);
+	}
+
+	static void LampRapport(string sida)
+	{
+		int n;
+		float lag = 999;
+		float hog = -999;
+		foreach (int i, string s : OBJ)
+		{
+			IEntity e = Hitta(i, MpPlats(i));
+			if (e)
+				Lampor(e, n, lag, hog);
+		}
+		Say("LAMPOR " + sida + " antal " + n.ToString() + " lag " + lag.ToString(-1, 2) + " hog " + hog.ToString(-1, 2));
+	}
+
+	static int Gardsdelar(vector p)
+	{
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(p, 36, Samla);
+		int n;
+		foreach (IEntity e : s_aFunna)
+		{
+			if (e.GetPrefabData() && e.GetPrefabData().GetPrefabName().Contains("SO_"))		// delarna ligger under kompositionen
+				n++;
+		}
+		return n;
+	}
+
 	static void MpLista(string sida, string nar)
 	{
 		foreach (int i, string s : OBJ)
+		{
 			Lista(sida, nar, Hitta(i, MpPlats(i)), s.Substring(0, s.IndexOf(" ")));
+			if (!s.StartsWith("gard "))
+				continue;
+			int n = Gardsdelar(MpPlats(i));
+			Say(sida + " " + nar + " gardens delar " + n.ToString());
+		}
 	}
 
 	// alla dörrar och grindar: samma läge ska synas hos alla
@@ -648,10 +769,9 @@ class SO_ForskProv
 		GetGame().GetPlayerManager().GetPlayers(sp);
 		foreach (int id : sp)
 		{
-			int f = s_mFas.Get(id) + 1;
-			s_mFas.Set(id, f);
-			if (f != 8)
+			if (s_mFas.Get(id) != 1)		// 1 = klienten är redo, 2 = har fått sin figur
 				continue;
+			s_mFas.Set(id, 2);
 			vector p = MpPlats(0) + "-7 0 -3";
 			p[1] = Y(p[0], p[2]) + 0.1;
 			EntitySpawnParams ep = new EntitySpawnParams();
@@ -679,27 +799,47 @@ class SO_ForskProv
 		if (nu < s_iNasta || s_bKlar)
 			return;
 		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
-		if (!pc || !ChimeraCharacter.Cast(pc.GetControlledEntity()))
+		if (!pc)
 			return;
+		if (!ChimeraCharacter.Cast(pc.GetControlledEntity()))
+		{
+			if (pc.GetPlayerId() > 0)
+			{
+				Say("KLIENT redo, ber om en figur");
+				pc.SO_MiKlar();
+			}
+			s_iNasta = nu + 5000;
+			return;
+		}
 		if (s_iId == 0)
 		{
 			s_iId = pc.GetPlayerId();
+			GetGame().GetCallqueue().CallLater(LampRapport, 4000, true, "KLIENT" + s_iId.ToString());
 			s_iNasta = nu + 12000;
 			return;
 		}
 		string jag = "KLIENT" + s_iId.ToString();
+		int delar = Gardsdelar(MpPlats(OBJ.Count() - 2));		// gården är näst sist i listan
+		if (s_iSteg == 0 && (delar < 60 || delar != s_iDelar) && s_iVantat < 90)		// en klient som ansluter får världen bit för bit
+		{
+			s_iDelar = delar;
+			s_iVantat += 3;
+			Say(jag + " laddar, delar " + delar.ToString());
+			s_iNasta = nu + 3000;
+			return;
+		}
 		s_iSteg++;
 		if (s_iSteg == 1)
 		{
 			MpLista(jag, "ute");
 			MpExtra(jag, false);
 			Say("shot " + jag + "_ute");
-			s_iNasta = nu + 3000;
+			s_iNasta = nu + 6000;		// lampornas rapport hinner med före rivningen
 		}
 		else if (s_iSteg == 2 && System.IsCLIParam("soRiv"))
 		{
 			pc.SO_MiRiv();
-			s_iNasta = nu + 9000;
+			s_iNasta = nu + 13000;		// längre än lampans tidtagare
 		}
 		else
 		{
@@ -742,6 +882,7 @@ class SO_ForskProv
 		{
 			GetGame().GetCallqueue().CallLater(MpUt, 4000, false);
 			GetGame().GetCallqueue().CallLater(Server, 1000, true);
+			GetGame().GetCallqueue().CallLater(LampRapport, 15000, true, "SERVER");
 		}
 		else
 			GetGame().GetCallqueue().CallLater(Klient, 100, true);
@@ -751,6 +892,18 @@ class SO_ForskProv
 
 modded class SCR_PlayerController
 {
+	void SO_MiKlar()
+	{
+		Rpc(SO_RpcMiKlar);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void SO_RpcMiKlar()
+	{
+		if (SO_ForskProv.s_mFas.Get(GetPlayerId()) == 0)
+			SO_ForskProv.s_mFas.Set(GetPlayerId(), 1);
+	}
+
 	void SO_MiRiv()
 	{
 		Rpc(SO_RpcMiRiv);

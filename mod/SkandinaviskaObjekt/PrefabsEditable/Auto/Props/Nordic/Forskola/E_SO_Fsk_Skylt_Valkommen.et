@@ -1,0 +1,34 @@
+GenericEntity : "{43EDEA8F8554BDD8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.et" {
+ ID "904065B90FC82327"
+ components {
+  SCR_EditableEntityComponent "{8F6CE98389C90AA1}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Välkommen (preschool, sign, welcome)"
+    m_Image "{CB120FEFB60D3CDD}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Valkommen.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{DB7511828115ACC6}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{C93E5D4FFB46C164}" {
+     m_iParentID -1
+     m_Mesh "{7087E8212B8EAA33}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{F871847AEA59D837}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

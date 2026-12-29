@@ -1,0 +1,32 @@
+GenericEntity : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
+ ID "7035AC5EA584E9D8"
+ components {
+  SCR_EditableEntityComponent "{7909D581478F18A3}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnstol, blå (preschool, child's chair, blue)"
+    m_Image "{CB78F2F9134CA18A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barnstol_Bla.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E2431DE8C57A82A8}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{B478219DB485507E}" {
+     m_iParentID -1
+     m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

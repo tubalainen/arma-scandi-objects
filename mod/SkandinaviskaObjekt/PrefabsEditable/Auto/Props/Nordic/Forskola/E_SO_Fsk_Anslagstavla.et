@@ -1,0 +1,32 @@
+GenericEntity : "{38027FFE24D2DCD3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.et" {
+ ID "522301DDEEB12044"
+ components {
+  SCR_EditableEntityComponent "{35152BAD06493EF9}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, anslagstavla för föräldrar (preschool, parents' notice board)"
+    m_Image "{4EEEDB35E80B8553}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Anslagstavla.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{3B4717FBDF0582E1}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DC18FCF7A4E9275B}" {
+     m_iParentID -1
+     m_Mesh "{99F5E4F5D41CAAAE}Assets/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}
