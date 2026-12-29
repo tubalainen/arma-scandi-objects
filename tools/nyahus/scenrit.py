@@ -1,6 +1,6 @@
 r"""Ritar ett helt hus i Cycles för förhandsbilder: spelets delar (geometri och texturer ur vanilj/spelmat) och våra egna modeller.
 Delar utan läsbara texturkoordinater får upprepad textur per plan yta (ST_-texturer) eller texturens medelfärg."""
-import json, math, sys
+import json, math, os, sys, time
 from pathlib import Path
 import bpy, numpy as np
 H = Path(__file__).resolve().parent; RT = H.parents[1]; W = RT / ".tmp/nyahus"
@@ -111,12 +111,27 @@ def mark(farg=((.045, .08, .02, 1), (.17, .23, .08, 1)), z=-.004):
     bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, z)); bpy.context.object.data.materials.append(gr)
 
 
+def grafikkort(s):
+    """Cycles på grafikkortet: OptiX, annars CUDA. Skriver ut vad som faktiskt är valt och varnar högt om det blir processorn. Brusborttagningen körs också på kortet, och scenen ligger kvar mellan bilderna."""
+    p = bpy.context.preferences.addons["cycles"].preferences
+    for typ in ("OPTIX", "CUDA"):
+        try: p.compute_device_type = typ
+        except TypeError: continue
+        p.get_devices(); valda = [d for d in p.devices if d.type == typ]
+        for d in p.devices: d.use = d.type == typ
+        if valda: break
+    s.cycles.device = "GPU" if valda else "CPU"
+    if os.environ.get("NYAHUS_FORE") != "1": s.cycles.denoising_use_gpu = bool(valda); s.render.use_persistent_data = True
+    print("ENHET", s.render.engine, p.compute_device_type, s.cycles.device, "på:", [d.name for d in p.devices if d.use], "brus:", s.cycles.denoiser, "kort" if s.cycles.denoising_use_gpu else "processor", "kvar mellan bilder:", s.render.use_persistent_data, flush=True)
+    if not valda: print("ENHET VARNING: INGET GRAFIKKORT, RITAR PÅ PROCESSORN", flush=True)
+
+
 def borja(res=(1800, 1100), samples=48, himmel=.8, exp=.55):
-    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module="cycles"); s = bild.scen(res, samples, himmel); s.view_settings.view_transform = "Standard"; s.view_settings.exposure = exp; s.cycles.transparent_max_bounces = 48; return s
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module="cycles"); s = bild.scen(res, samples, himmel); s.view_settings.view_transform = "Standard"; s.view_settings.exposure = exp; s.cycles.transparent_max_bounces = 48; grafikkort(s); return s
 
 
 def ta(fil, a, b, lins, sol):
-    bpy.data.objects["sol"].rotation_euler = [math.radians(q) for q in sol]; bild.ta(fil, a, b, lins)
+    t = time.time(); bpy.data.objects["sol"].rotation_euler = [math.radians(q) for q in sol]; bild.ta(fil, a, b, lins); print("TID", Path(fil).name, round(time.time() - t, 1), "s", flush=True)
 
 
 _egna, EGNA = {}, json.loads((W / "egnamat.json").read_text()) if (W / "egnamat.json").exists() else {}
