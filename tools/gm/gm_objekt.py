@@ -218,6 +218,8 @@ def lista(mod=MOD):
     bort, ut, saknas = undantagna(), [], []
 
     def add(p, titel, tema, yaw, typ):
+        if p.stem in INTE:                                  # delar som bara sitter i hus
+            return
         rel = p.relative_to(mod).as_posix()
         if any(fnmatch.fnmatchcase(rel, "*" + f.lstrip("*")) for f in bort):
             return

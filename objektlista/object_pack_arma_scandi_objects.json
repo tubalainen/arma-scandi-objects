@@ -1480,14 +1480,14 @@
    "class": "StaticModelEntity",
    "relative_y": true,
    "mins": [
-    -2.12,
+    -2.29,
     -1.1,
-    -2.12
+    -2.29
    ],
    "maxs": [
-    2.12,
+    2.29,
     2.355,
-    2.12
+    2.29
    ],
    "tree_mins": null,
    "tree_maxs": null
@@ -1497,14 +1497,14 @@
    "class": "StaticModelEntity",
    "relative_y": true,
    "mins": [
-    -2.12,
+    -2.29,
     -1.1,
-    -2.12
+    -2.29
    ],
    "maxs": [
-    2.12,
+    2.29,
     2.355,
-    2.12
+    2.29
    ],
    "tree_mins": null,
    "tree_maxs": null

@@ -12,7 +12,7 @@ _b = ctypes.create_unicode_buffer(260)
 ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, _b)            # Dokument, som kan ligga i Dropbox
 LOGGAR = Path(_b.value) / "My Games/ArmaReforgerWorkbench/logs"
 
-KLART = ("Project uploaded successfully", "Publishing successful")         # den första stod i loggen för 1.0.0
+KLART = ("Addon processing successful", "Publishing successful")           # "Project uploaded successfully" räcker inte: Workshop behandlar sedan filen i 7 till 30 min och kan underkänna den
 
 
 def rows():
@@ -50,12 +50,12 @@ def publicera(version, kommentar):
         p = wb.launch(i, ["-wbModule=ResourceManager", "-gproj", str(UT / "addon.gproj"), "-addonsDir", str(i.game_addons), "-publishAddon",
                           "-publishAddonDir", str(PACK), "-publishAddonVersion", version, "-publishAddonChangeNoteFile", str(fil), *bilder])
         print("UPPLADDNING", version, "pid", p.pid, flush=True)
-        slut, t = time.time() + 1800, ""
+        slut, t = time.time() + 4500, ""
         while p.poll() is None and time.time() < slut:
             time.sleep(3)
             ny = sorted(set(LOGGAR.glob("logs_*")) - fore)
             t = (ny[0] / "console.log").read_text(encoding="utf-8", errors="replace") if ny and (ny[0] / "console.log").exists() else ""
-            if any(k in t for k in KLART) or "Uploading failed" in t or "Failed to publish" in t:
+            if any(k in t for k in KLART) or "Uploading failed" in t or "Failed to publish" in t or "Addon processing on Workshop side failed" in t:
                 break
         try:
             p.wait(180)
