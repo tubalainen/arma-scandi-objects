@@ -4,7 +4,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path[:0] = [str(H.parent), str(H)]
 from scenrit import *  # noqa: F401,F403
 import scenrit as Q
-arg = sys.argv[sys.argv.index("--") + 1:]; FT = 9.95; VY = arg[0].split(","); PROV = len(arg) > 1; INNE = any(v.startswith("i") for v in VY); FBX = W / "fbx"
+arg = sys.argv[sys.argv.index("--") + 1:]; FT = 9.95; VY = arg[0].split(","); PROV = len(arg) > 1 and arg[1] == "prov"; INNE = any(v.startswith("i") for v in VY); FBX = W / "fbx"
 s = borja((1100, 680) if PROV else (1920, 1200), 24 if PROV else 96, .85, .55); mark()
 eg = lambda n: egetmat("SO_" + n + "_x")
 try: import plan

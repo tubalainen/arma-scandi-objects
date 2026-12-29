@@ -23,7 +23,7 @@ for pre, f, mapp in (("Fsk", RT / "tools/forskola/fsk_mat.py", RT / ".tmp/forsko
                 except Exception as e: print("ingen", q, e)
             if pre != "Fsk" and r["tex"]: r["nmo"] = S.edds(tx + "_NMO.edds")
         elif tx:
-            stam = tx if tx.startswith(("Bst_", "Stad_", "Nat_", "Fyr_", "Verk_", "Jakt_")) else "Fsk_" + tx; m = mapp if not tx.startswith("Fsk_") or pre == "Fsk" else RT / ".tmp/forskola/tex"
+            stam = tx if tx.startswith(("Fsk_", "Bst_", "Stad_", "Nat_", "Fyr_", "Verk_", "Jakt_")) else "Fsk_" + tx; m = mapp if not tx.startswith("Fsk_") or pre == "Fsk" else RT / ".tmp/forskola/tex"
             for k, e in (("tex", "BCR"), ("nmo", "NMO"), ("alfa", "A")):
                 p = m / f"SO_{stam}_{e}.tif"
                 if p.exists(): r[k] = str(p)
