@@ -7,6 +7,9 @@ inredning, en del är egna modeller som byggs av skript i Blender.
 Our own work is MIT licensed. Some textures and prefabs are built on Bohemia Interactive's game data and are
 **not** covered by the MIT license, see [below](#licens).*
 
+**Katalog för kartbyggare (PDF):** [svenska](katalog/Swedish_Objects_katalog_sv.pdf) · [English](katalog/Swedish_Objects_catalogue_en.pdf).
+Alla objekt med namnet i Workbench, beskrivning, mått och bilder. Modversionen som katalogen gäller står på omslaget och på varje sida.
+
 ![Villa från 60–70-talet i tre utföranden](skarmbilder/villa/villa60_oversikt.png)
 
 ## Läge

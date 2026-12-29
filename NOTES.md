@@ -795,3 +795,10 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 
 - Ägaren ordagrant: "Skapa PRs för allt så att vi ett senare skede enkelt kan mergea och göra en release." och "När du är klar, det ska också finnas issues på allt för spårbarhet".
 - Pusha inte till main. Egen gren i egen worktree, bara egna ändringar, ärendets nummer i varje commit. Merga inget utan ägarens ja.
+
+## Katalogen för kartbyggare (PDF, ärende #39)
+
+- `katalog/` har en PDF på svenska och en på engelska. Workshop-beskrivningen länkar till dem på main: byt inte namn eller mapp på filerna.
+- **Bygg om katalogen vid varje ny modversion:** `python3 tools/katalog/bygg_katalog.py --version <x.y.z> --datum <åååå-mm-dd>`. Den läser Game Master-registret och stannar om ett objekt saknar text i `tools/katalog/texter.txt`.
+- Nya objekt: skriv en rad i `texter.txt`, kör `tools/katalog/rendera.py` för bild 2 och 3 (eller lägg foton i `tools/katalog/bilder/`), och uppdatera `tools/gm/matt.txt`. Bild 1 är Game Master-bilden.
+- `tools/gm/matt.txt` har för stora mått på hus med trädfria zoner (villorna 24,6 m djupa i stället för 11,1). Därför går `objektlista/objekt.json` före.
