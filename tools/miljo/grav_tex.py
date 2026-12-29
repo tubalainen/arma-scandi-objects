@@ -64,6 +64,9 @@ if __name__ == "__main__":
     text("platta", ((.22, 44, "GRETA GRANÅS"), (.32, 34, "1902 – 1977"), (.44, 28, "ALLTID SAKNAD")), "georgiab.ttf")
     text("plat", ((.11, 24, "E. M."), (.17, 27, "TALLHED"), (.235, 21, "1839 – 1902"), (.29, 18, "Frid")), "BOOKOSB.TTF")
     text("skylt", ((.052, 21, "HÄNG GÄRNA"), (.090, 21, "TILLBAKA"), (.128, 21, "KANNAN")), "arialbd.ttf")
+    if len(sys.argv) > 2 and sys.argv[2] == "text":                         # bara var texten står, med marginal: där får ingen lav växa (slitage.py)
+        T.resize((W // 2, H // 2), Image.BOX).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(3)).save(Path(sys.argv[1]) / "gravtext.png")
+        raise SystemExit
     m = np.asarray(T.resize((W, H), Image.BOX), np.float32) / 255
     djup = np.asarray(T.resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(1.6)), np.float32) / 255
 

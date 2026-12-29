@@ -44,24 +44,31 @@ def kluven(m, c, R, rng, mat, lods=ALL, varv=((13, 8), (8, 5), (6, 4)), vrid=0.,
         fu = .5 if nu % 2 else 0
         G = [[P(2 * pi * (i + fu) / nu, max(1e-3, min(pi - 1e-3, pi * j / nv))) for i in range(nu)] for j in range(nv + 1)]
         u0, v0 = rng.uniform(0, 3), rng.uniform(0, 3)
+        def mjuk(j, i):                                                     # ytans riktning i hörnet: runda övergångar i stället för platta trianglar
+            if j in (0, nv):
+                t = sum(((G[1 if j == 0 else nv - 1][e] - G[j][e]) for e in range(nu)), Vector((0, 0, 0)))
+                return (-t).normalized()
+            t = (G[j][(i + 1) % nu] - G[j][i - 1]).cross(G[j + 1][i] - G[j - 1][i])
+            return (t if t.dot(G[j][i] - c) > 0 else -t).normalized()
+        SN = [[mjuk(j, i) for i in range(nu)] for j in range(nv + 1)]
         for j_ in range(nv):
             for i_ in range(nu):
                 k = (i_ + 1) % nu
-                Q = [G[j_][i_], G[j_][k], G[j_ + 1][k], G[j_ + 1][i_]]
+                Q = [(G[a][b], SN[a][b]) for a, b in ((j_, i_), (j_, k), (j_ + 1, k), (j_ + 1, i_))]
                 if j_ == 0:
                     Q = Q[1:]
                 elif j_ == nv - 1:
                     Q = Q[:3]
-                for T in ([Q] if len(Q) == 3 else [[Q[0], Q[1], Q[2]], [Q[0], Q[2], Q[3]]]):
+                for TN in ([Q] if len(Q) == 3 else [[Q[0], Q[1], Q[2]], [Q[0], Q[2], Q[3]]]):
+                    T = [q for q, _ in TN]
                     g = (T[1] - T[0]).cross(T[2] - T[0])
                     if g.length < 1e-9:
                         continue
                     g = g if g.dot(sum(T, Vector((0, 0, 0))) / 3 - c) > 0 else -g
                     g.normalize()
                     S = []
-                    for q in T:                                             # brytkanter syns, men mjuka som på en gammal sten
-                        rn = q - c
-                        S.append(tuple((g * .72 + Vector((rn.x / R[0] ** 1, rn.y / R[1] ** 1, rn.z / R[2] ** 1)).normalized() * .28).normalized()))
+                    for _, sn in TN:                                        # brytkanter anas, men mjuka som på en gammal sten
+                        S.append(tuple((g * .22 + sn * .78).normalized()))
                     ax = max(range(3), key=lambda e: abs(g[e]))
                     U = [((q.z, q.y), (q.x, q.z), (q.x, q.y))[ax] for q in T]
                     m.face([tuple(q) for q in T], [((a + u0) / TILE, (b_ + v0) / TILE) for a, b_ in U], tuple(g), mat, (l,), S)
@@ -373,6 +380,11 @@ def dammvaxter():
         nackros(m, (x, VATTEN + .012, z), .085 if o > .5 else .070, rng, farg, o)
     ruggar(m, (-1.55, -.72), .33, 34, rng, 1.05, 1.55, 9)
     ruggar(m, (.95, -1.12), .24, 20, rng, .95, 1.35, 0)
+    r2, driv = random.Random(77), (rng.uniform(0, 6), 2.3, 4.4)             # nedblåsta löv: vinden har samlat de flesta vid kanten på några ställen
+    for i in range(64):
+        a = r2.gauss(driv[i % 3], .34) if i % 4 else r2.uniform(0, 6.28)
+        x, z = strand(a, -.05 - (abs(r2.gauss(0, .10)) if i % 4 else r2.uniform(.1, 1.1)))
+        flytblad(m, (x, VATTEN + .006, z), r2.uniform(.020, .038), r2.uniform(0, 6.28), "blad3", r2, L01)
     m.build()
 
 

@@ -47,7 +47,7 @@ MAT.update({                                                                 # s
     "DammBotten": (SD + "Soil/ST_Soil_01_1m", (.10, .10, .065), 2, .8, 0),
     "BroTra": (SD + "Wood/ST_WoodPlain_Rough_01", (.36, .30, .235), 1, 1.1, 0),
     "BroRacke": (SD + "Wood/ST_WoodPlain_Clean_01", (.36, .085, .055), 1, 1.25, 0),          # falurött räcke
-    "HackKarna": (SD + "Soil/ST_Soil_01_1m", (.16, .27, .07), 2, 1.4, 0),
+    "HackKarna": (SD + "Soil/ST_Soil_01_1m", (.13, .42, .06), 2, 1.4, 0),
 })
 MAT.update({                                                                 # kyrkogard.py (etapp 2)
     "GravSockel": (SD + "Stone/Granite_01", (.46, .445, .42), 2, 1.05, 0),

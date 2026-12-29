@@ -254,12 +254,18 @@ def mur(m, p0, p1, rng, ande=(True, True)):
                 ld = ALL if y1 > .05 else L0
                 if k and rng.random() < .26 and y1 - y0 > .26:                # två mindre stenar ovanpå varandra
                     ym = y0 + (y1 - y0) * rng.uniform(.38, .62)
-                    sten(tm, o, (y0 + ym) / 2, w * .505, (ym - y0) * .52, .165, ld), sten(tm, o, (ym + y1) / 2, w * .505, (y1 - ym) * .52, .165, ld)
+                    sten(tm, o, (y0 + ym) / 2, w * .53, (ym - y0) * .55, .165, ld), sten(tm, o, (ym + y1) / 2, w * .53, (y1 - ym) * .55, .165, ld)
                 else:
-                    sten(tm, o, (y0 + y1) / 2, w * .505, (y1 - y0) * .52, .175, ld)
+                    sten(tm, o, (y0 + y1) / 2, w * .53, (y1 - y0) * .55, .175, ld)
                 if k and rng.random() < .55:                                # skolsten i hålet mellan fyra stenar
                     sten(t + rng.uniform(-.02, .02), sg * (MB - .085), y0 + rng.uniform(-.02, .02), rng.uniform(.045, .085), rng.uniform(.028, .05), .06, L01, varv=((8, 5), (6, 4), (4, 3)))
                 t += w
+        for k in range(1, len(SK)):                                         # småsten och grus i fogarna, så att jorden bryts upp
+            t = rng.uniform(.02, .10)
+            while t < L - .02:
+                bx = rng.uniform(.018, .050)
+                kluven(m, tuple(a + d * t + s * sg * (MB - .085 + rng.uniform(-.015, .015)) + Vector((0, grans(k, t) + rng.uniform(-.045, .045), 0))), (bx, bx * rng.uniform(.5, .9), .045), rng, ton(), L01, varv=((6, 4), (4, 3), (4, 3)), vrid=vr)
+                t += rng.uniform(.07, .20)
         y0 = .0
     for e, t in zip(ande, (.10, L - .10)):
         if e:
@@ -281,7 +287,7 @@ def mur(m, p0, p1, rng, ande=(True, True)):
         while t < L:
             gras(m, tuple(a + d * t + s * sg * (MB + rng.uniform(.0, .05))), rng.uniform(.13, .30), rng, ax=rng.random() < .35)
             t += rng.uniform(.16, .62)
-        for _ in range(int(L * 1.6)):
+        for _ in range(int(L * 4)):
             gras(m, tuple(a + d * rng.uniform(.1, L - .1) + s * sg * (MB - .06) + Vector((0, rng.choice(SK)[1] + .02, 0))), rng.uniform(.07, .14), rng)
 
 

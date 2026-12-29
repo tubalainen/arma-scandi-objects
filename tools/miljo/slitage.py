@@ -87,7 +87,7 @@ def fall_ut(IN, matsf, grupp):
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=2.2 / S, area_weight=0, correct_aspect=False, scale_to_bounds=False)
     bpy.ops.object.mode_set(mode="OBJECT")
-    P, N, M, C, O = (np.zeros((S, S, k), t) for k, t in ((3, "f4"), (3, "f4"), (1, "i2"), (1, "i4"), (1, "i2")))
+    P, N, M, C, O, V = (np.zeros((S, S, k), t) for k, t in ((3, "f4"), (3, "f4"), (1, "i2"), (1, "i4"), (1, "i2"), (2, "f4")))
     M[:], C[:], O[:] = -1, -1, -1
     names = sorted({inv.get(m.name.split(".")[0], m.name) for o in obs for m in o.data.materials})
     for oi, (o, k, (n, l)) in enumerate(zip(obs, kopior, meta)):
@@ -111,7 +111,7 @@ def fall_ut(IN, matsf, grupp):
                 u = min(ql, key=lambda t: (t[0] - c).length_squared)[1]
                 u = (GOMT + u[0] * (1 - GOMT), GOMT + u[1] * (1 - GOMT))
                 uv2.data[li].uv = u
-                T.append((np.array(u) * S - .5, np.array(c), np.array(me.corner_normals[li].vector)))
+                T.append((np.array(u) * S - .5, np.array(c), np.array(me.corner_normals[li].vector), np.array(me.uv_layers[0].data[li].uv)))
             mi, ci = names.index(tn), ca[q.index].value
             for a, b, c in ((T[0], T[i], T[i + 1]) for i in range(1, len(T) - 1)):
                 A, B, D = a[0], b[0], c[0]
@@ -130,6 +130,7 @@ def fall_ut(IN, matsf, grupp):
                 q_ = (Y[i], X[i])
                 W = np.stack([w0[i], w1[i], w2[i]], 1)
                 P[q_], N[q_] = W @ np.stack([a[1], b[1], c[1]]), W @ np.stack([a[2], b[2], c[2]])
+                V[q_] = W @ np.stack([a[3], b[3], c[3]])
                 M[q_], C[q_], O[q_] = mi, ci, oi
     for k in kopior:
         bpy.data.objects.remove(k)
@@ -161,7 +162,7 @@ def fall_ut(IN, matsf, grupp):
         o.hide_render = True
     AO = np.empty(S * S * 4, "f4")
     im.pixels.foreach_get(AO)
-    np.savez(f"{IN}/slit_{grupp}.npz", P=P, N=N, M=M[..., 0], C=C[..., 0], O=O[..., 0], AO=AO.reshape(S, S, 4)[..., 0], names=np.array(names), obj=np.array([f"{n}:{l}" for n, l in meta]))
+    np.savez(f"{IN}/slit_{grupp}.npz", P=P, N=N, V=V, M=M[..., 0], C=C[..., 0], O=O[..., 0], AO=AO.reshape(S, S, 4)[..., 0], names=np.array(names), obj=np.array([f"{n}:{l}" for n, l in meta]))
     print(f"UTFÄLLT {grupp}: {(M >= 0).mean():.0%} av kartan används, {comp0} delar")
     # tillbaka till varje modells egen fil och ny .fbx
     uvs = {(n, l): np.array([tuple(d.uv) for d in o.data.uv_layers["UVMap2"].data], "f4").ravel() for o, (n, l) in zip(obs, meta)}
@@ -229,6 +230,26 @@ def mala(IN, grupp):
             ut += (amp * acc).astype("f4")
             tot, amp = tot + amp, amp * .55
         return np.clip((ut / tot - .5) * 1.7 + .5, 0, 1)
+    def koloni(sk, tat, fro):
+        """Runda kolonier av skorplav: styrka 0..1 med mjuk kant, avståndet från mitten 0..1 och ett slumptal per koloni."""
+        q = [(x + ox) / sk + 3.1 * fro, y / sk + 7.7 * fro, z / sk + 1.9 * fro]
+        b = [np.floor(v).astype(np.int64) for v in q]
+        ut, mitt_, sl = np.zeros(len(x), "f4"), np.zeros(len(x), "f4"), np.zeros(len(x), "f4")
+        kn = (brus(sk * .30, fro=fro + 20, okt=2) - .5) * .34               # ojämn kant
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                for k in (-1, 0, 1):
+                    h = ((b[0] + i) * 73856093 ^ (b[1] + j) * 19349663 ^ (b[2] + k) * 83492791 ^ fro * 7919) & 0x7fffffff
+                    u = []
+                    for _ in range(5):
+                        h = ((h ^ (h >> 13)) * 1274126177 + 12345) & 0x7fffffff
+                        u.append((h >> 8) % 9973 / 9973)
+                    r = .18 + .42 * u[3] ** 1.5
+                    d = np.sqrt((b[0] + i + u[0] - q[0]) ** 2 + (b[1] + j + u[1] - q[1]) ** 2 + (b[2] + k + u[2] - q[2]) ** 2) / r + kn
+                    v = np.clip((1 - d) / .45, 0, 1) * np.clip((tat - u[4]) / .10, 0, 1)
+                    n = v > ut
+                    ut, mitt_, sl = np.where(n, v, ut), np.where(n, np.clip(d, 0, 1), mitt_), np.where(n, u[2], sl)
+        return ut.astype("f4"), mitt_.astype("f4"), sl.astype("f4")
     arI = lambda *n: np.isin(M, [names.index(k) for k in n if k in names])
     jarn, tra = arI(*JARN), arI(*TRA)
     jord = arI("RabattJord", "GravGrus", "DammBotten", "HackKarna")
@@ -246,6 +267,15 @@ def mala(IN, grupp):
     fukt = np.where(grav, np.maximum(fukt, (1 - sm(.06, .20 + .34 * stort, y + .12 * (mel - .5))) * .9), fukt)
     vra = 1 - AO
     text_ = grav * sm(.10, .30, y / np.maximum(otopp[O], .1)) * (1 - sm(.86, .97, y / np.maximum(otopp[O], .1)))
+    if grav.any():                                                          # exakt var bokstäverna står, ur grav_tex.py
+        T_ = np.asarray(Image.open(f"{IN}/gravtext.png").convert("L"), "f4") / 255
+        vv = Z["V"][har]
+        bok = grav * T_[np.clip(((1 - vv[:, 1]) * T_.shape[0]).astype(int), 0, T_.shape[0] - 1), np.clip((vv[:, 0] * T_.shape[1]).astype(int), 0, T_.shape[1] - 1)]
+    else:
+        bok = np.zeros(len(x), "f4")
+    halv = np.zeros(len(obj), "f4")
+    np.maximum.at(halv, O[grav], np.abs(x[grav]))
+    text_ = text_ * (1 - sm(.84, .96, np.abs(x) / np.maximum(halv[O], .05)))    # sidokanterna får behålla sin lav
     f = np.ones((len(x), 3), "f4")
     mul = lambda w, c: f.__imul__(1 - w[:, None] * (1 - np.array(c, "f4")))
     ru = np.zeros(len(x), "f4")
@@ -262,7 +292,7 @@ def mala(IN, grupp):
     alg = s * al * np.clip(fukt * .8 + sm(.5, .8, brus(.35, fro=6)) * .55 + .3 * np.clip(up, 0, 1), 0, 1)
     mul(alg * .8, (.80, .93, .58))
     ru += s * (30 * al + 20 * fukt)
-    tr = np.where(grav, .665 - .16 * al + .075 * text_, .70 - .20 * al * (.35 + r3))
+    tr = np.where(grav, .665 - .16 * al + np.where(al > .95, .095, .17) * text_, .70 - .20 * al * (.35 + r3))
     prick = brus(.075, fro=7, okt=4) * .62 + .38 * brus(.32, fro=8)
     lav = s * sm(tr, tr + .05, prick) * sm(.2, .5, AO) * (1 - .7 * fukt)
     mt = .90 - .27 * al * np.clip(up, 0, 1) - .22 * vra * (up > -.3) - .22 * fukt * al
@@ -271,10 +301,22 @@ def mala(IN, grupp):
     mossa = s * sm(mt, mt + .08, brus(.16, fro=9, okt=4) * .7 + .3 * stort) * (up > -.45)
     mossa = np.where(grav & (al < .5), mossa * .25, mossa)
     polerad = grav & (al < .5)                                              # polerad sten: lav bara i kanten, annars damm och vattenmärken
-    lav = np.where(polerad, lav * .30 * (np.abs(up) > .3), lav)
+    lav = np.where(polerad, lav * np.where(np.abs(up) > .3, .75, 0), lav)
     vm = polerad * sm(.52, .72, brus(.05, sy=.045, fro=12, okt=2)) * vagg * np.exp(-np.maximum(ned, 0) / .55)
-    damm = polerad * np.clip(.9 * vm + .5 * sm(.35, .8, stort) + .8 * fukt, 0, 1) * .38
+    damm = polerad * np.clip(.9 * vm + .5 * sm(.35, .8, stort) + .8 * fukt, 0, 1) * .52
     lav = np.maximum(lav, damm)                                             # damm på mörk sten: en tunn hinna av lavlagret
+    # gravstenarna: skorplav i små runda kolonier, tätast upptill och på baksidan, aldrig över text
+    hojd_ = np.clip(y / np.maximum(otopp[O], .1), 0, 1)
+    tat = al * (.22 + .62 * sm(.40, .95, hojd_) + .35 * np.clip(up, 0, 1) + .25 * (N[:, 1] < -.3)) * (.35 + .65 * sm(.30, .55, .5 * stort + .5 * mel))
+    tat = np.where(polerad, tat * .45, tat) * (y > .02)
+    lavfarg, lavv = np.ones((len(x), 3), "f4"), np.zeros(len(x), "f4")
+    for sk, tk, fro in ((.085, 1., 1), (.042, .95, 2), (.021, .8, 3)):
+        v, d_, u_ = koloni(sk, tat * tk, fro)
+        v = v * grav * (1 - sm(.05, .30, bok))
+        farg_ = np.select([u_[:, None] < .50, u_[:, None] < .92], [np.array([[.86, .88, .80]], "f4"), np.array([[.62, .74, .48]], "f4")], np.array([[.98, .60, .20]], "f4")) * (.78 + .30 * d_ + .25 * (fin - .5))[:, None]
+        n = v > lavv
+        lavfarg, lavv = np.where(n[:, None], farg_, lavfarg), np.maximum(lavv, v)
+    lav = np.where(grav, np.maximum(damm, lavv), lav)
     ru += polerad * (50 * sm(.35, .8, stort) + 60 * vm + 40 * fukt)
     text = grav                                        # texten ska gå att läsa på nära håll
     mitt = text * sm(.10, .30, y / np.maximum(otopp[O], .1)) * (1 - sm(.86, .97, y / np.maximum(otopp[O], .1)))
@@ -285,10 +327,23 @@ def mala(IN, grupp):
     mul(j * al * np.clip(.9 * vra + .7 * rinn + .8 * (1 - sm(0, .10, y - bott[C])) * mel, 0, 1), (.42, .38, .30))
     f *= (1 + j * .9 * al * (sm(.45, .85, mel) * .5 + .7 * np.clip(up, 0, 1)))[:, None] * np.stack([1 + j * .05, np.ones_like(x), 1 - j * .10], 1)
     ru += j * 45
+    kann_ = arI("KannGron", "KannVit").astype("f4")
+    kn_ = np.clip(np.round((x + .68) / .34), 0, 4).astype(int)              # varje kanna sin nyans
+    f *= (1 - kann_[:, None]) + kann_[:, None] * np.array([[.80, .84, .86], [1.15, 1.02, 1.05], [1, 1, 1], [.92, 1.05, .80], [1.05, 1., .92]], "f4")[kn_]
+    f *= (1 + kann_ * .7 * sm(.70, .80, brus(.035, sx=.25, sy=3., sz=.25, fro=30, okt=2)))[:, None]      # repor
+    kann, tak = arI("KannGron", "KannVit", "KannGronJarn").astype("f4"), arI("PavTak").astype("f4")
+    f *= (1 + kann * .45 * sm(.35, .7, stort) * np.clip(.4 + up, 0, 1))[:, None]          # solblekt ovantill
+    mul(kann * .8 * sm(.45, .75, mel), (.62, .60, .48))
+    mul(kann * .9 * (1 - sm(.01, .16, y - bott[C] + .08 * (mel - .5))), (.52, .42, .30))   # jordstänk nertill
+    mul(tak * sm(.70, .78, brus(.035, sx=.35, fro=31, okt=2)) * (.3 + .7 * stort), (.50, .36, .22))      # barr
+    mul(tak * .85 * sm(.42, .72, .5 * mel + .5 * stort), (.55, .55, .44))
+    urna = (arI("FontJarn", "FontJarnKant") & (grupp == "Park")).astype("f4")
+    mul(urna * .85 * sm(.42, .66, brus(.055, sy=.10, fro=32, okt=2)) * vagg, (.50, .50, .42))      # vatten och jord som runnit över kanten
+    mul(urna * .8 * np.clip(vra * 1.3 + 1 - sm(.0, .30, y + .15 * (mel - .5)), 0, 1), (.46, .50, .34))
     matt = arI("KannGron", "KannVit", "PavTak")
     rost = np.clip(vra * 1.1 + .55 * (1 - sm(.02, .22, y)) + .25 * rinn, 0, 1) * .6 + .55 * brus(.05, fro=10, okt=3)
     lav = np.where(jarn, sm(np.where(matt, .74, .67), np.where(matt, .82, .79), rost) * ~arI("KannGron", "KannVit"), lav)
-    mossa = np.where(arI("PavTak"), sm(.62, .8, mel * .6 + stort * .4) * np.clip(up, 0, 1), mossa)
+    mossa = np.where(arI("PavTak"), sm(np.where(al < 1, .54, .62), np.where(al < 1, .68, .8), mel * .6 + stort * .4) * np.clip(up * 1.3, 0, 1), mossa)
     # trä: gråare och mörkare nertill, grönt i skugga
     t = tra.astype("f4")
     f *= (1 + t * (.36 * (r1 - .5)))[:, None]
@@ -296,10 +351,12 @@ def mala(IN, grupp):
     mul(t * al * sm(.45, .8, brus(.4, fro=11)) * .7, (.74, .84, .58))
     ru += t * 25
     malat = arI("PavVit", "PavGron", "BroRacke", "SoffaTra")
+    racke = arI("BroRacke")
+    mul(racke * .75 * sm(.40, .70, brus(.22, fro=33, okt=4)), (.62, .72, .74))      # solblekt och smutsig rödfärg i fläckar
     golv, benk = arI("PavGolv", "BroTra"), arI("SoffaTra")
     flag = brus(.075, fro=14, okt=4) * .65 + .35 * brus(.5, fro=15)
     kant = np.clip(.45 * np.clip(up, 0, 1) + .35 * (1 - sm(.05, .4, y - bott[C])) + .25 * vra, 0, 1)
-    lav = np.where(malat, sm(.74 - .18 * kant + .07 * benk, .765 - .18 * kant + .07 * benk, flag), lav)
+    lav = np.where(malat, sm(.74 - .18 * kant + .07 * benk - .045 * racke, .765 - .18 * kant + .07 * benk - .045 * racke, flag), lav)
     f *= (1 + malat * (.22 * (stort - .5) + .25 * (sm(.3, .8, mel) - .5)))[:, None]
     mul(malat * (.25 + .6 * sm(.35, .75, 1 - stort)), (.72, .70, .60))
     mul(malat * .8 * (1 - sm(.0, .45, y - bott[C])) * (.4 + .6 * mel), (.55, .55, .45))   # smutsigare nertill
@@ -312,9 +369,11 @@ def mala(IN, grupp):
     g = jord.astype("f4")
     f *= (1 - g + g * (.45 + .55 * mel + .42 * stort))[:, None]
     mul(g * sm(.70, .78, brus(.06, fro=13, okt=2)) * .55, (.50, .36, .20))    # löv och barr i gruset
-    mossa = np.where(jord, sm(.68, .80, .6 * stort + .4 * mel + .22 * vra) * .8, mossa)
+    mt = np.where(arI("RabattJord") & (GRUPP[grupp][1][0][:4] == "Kyrk"), .46, .68)          # murens fogar är mossiga
+    mossa = np.where(jord, sm(mt, mt + .12, .6 * stort + .4 * mel + .22 * vra) * .8, mossa)
     w = np.clip(.75 * lav + .60 * mossa, 0, 1)[:, None]                     # kartan ligger även över lav, mossa och rost: släpp fram dem
     f = f * (1 - w) + (.95 + .2 * (mel[:, None] - .5)) * w
+    f = f * (1 - lavv[:, None]) + lavfarg * lavv[:, None]
     if os.environ.get("RENT"):
         f[:], ru[:], lav[:], mossa[:] = 1, 0, 0, 0
     MCR, MA = np.full((S, S, 4), 128., "f4"), np.zeros((S, S, 4), "f4")
