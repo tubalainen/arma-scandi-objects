@@ -27,7 +27,7 @@ class Duk:
         a = np.clip(a, 0, 1); ny = a + s.a * (1 - a); f = np.asarray(farg, float); s.c = np.where(ny[..., None] > 1e-6, (f * a[..., None] + s.c * (s.a * (1 - a))[..., None]) / np.maximum(ny, 1e-6)[..., None], s.c); s.a = ny; return s
 
 
-NIVA = {"Ptegel": .74, "Pputs": .82, "Pplat": .95, "Pgolv": .90, "Pdekal": 1., "Pinne": .92, "Pmobel": .85}                         # hela nivån per underlag
+NIVA = {"Ptegel": .74, "Pputs": .82, "Pplat": .95, "Pgolv": .90, "Pdekal": 1., "Pinne": .92, "Pmobel": .85, "Pute": .90, "Pstig": 1.}                         # hela nivån per underlag
 
 
 def spara(namn, c, a):
@@ -70,9 +70,9 @@ def vaggar(namn, puts, inne=False):
         z = np.linspace(1.6, 0, h)[:, None]; D = Duk(h, W); D.tvatt((96, 84, 62), .20 * steg(1.5 - z, 0, 1.3) * (.4 + .6 * brus(h, W, 40, 80)))
         D.tvatt((58, 50, 39), .52 * steg(.17 + .16 * brus(1, W, 1, 90, 4) - z, 0, .17) * (.6 + .4 * brus(h, W, 8, 14)))
         D.tvatt((40, 36, 32), .60 * steg(brus(h, W, 1.6, 26, 2), .955, .992) * steg(.50 - np.abs(z - .20), .16, .40) * steg(brus(1, W, 1, 70, 3), .42, .72)); D.tvatt((62, 54, 44), .50 * steg(brus(h, W, 1.8, 34, 2), .93, .99) * np.exp(-((z - .84) / .07) ** 2) * steg(brus(1, W, 1, 60, 3), .50, .80))
-        D.tvatt((74, 62, 44), .34 * np.exp(-((z - 1.16) / .24) ** 2) * steg(brus(h, W, 26, 34, 4), .62, .95)); return D
+        D.tvatt((74, 62, 44), .20 * np.exp(-((z - 1.16) / .22) ** 2) * steg(brus(h, W, 16, 60, 4), .55, .98)); return D
     def imitt(h):
-        D = Duk(h, W); D.tvatt((112, 92, 58), .30 * steg(brus(h, W, h / 6, 110, 5), .38, 1.) * (.7 + .3 * brus(h, W, 5, 5))); D.tvatt((206, 198, 176), .16 * steg(brus(h, W, h / 7, 90, 5), .60, .98)); D.tvatt((78, 68, 52), .08 * steg(brus(h, W, h / 3, 5, 3), .66, .98) * steg(brus(h, W, h / 5, 70), .45, .85)); D.tvatt((66, 60, 50), .22 * steg(brus(h, W, 2.2, 2.2, 3), .992, .9998)); return D
+        D = Duk(h, W); D.tvatt((112, 92, 58), .15 * steg(brus(h, W, h / 3, 240, 4), .20, 1.) * (.8 + .2 * brus(h, W, 5, 5))); D.tvatt((206, 198, 176), .09 * steg(brus(h, W, h / 4, 160, 4), .55, .98)); D.tvatt((78, 68, 52), .08 * steg(brus(h, W, h / 3, 5, 3), .66, .98) * steg(brus(h, W, h / 5, 70), .45, .85)); D.tvatt((66, 60, 50), .22 * steg(brus(h, W, 2.2, 2.2, 3), .992, .9998)); return D
     def itopp(h): d = np.linspace(0, 1.5, h)[:, None]; D = Duk(h, W); D.tvatt((86, 74, 52), .42 * np.exp(-d / (.10 + .30 * brus(1, W, 1, 100, 4))) * (.6 + .4 * brus(h, W, 16, 50))); return D
     if inne: fot, mitt, topp = ifot, imitt, itopp
     for n, h, f, wrap in (("fot", hf, fot, 0), ("mitt", hm, mitt, 1), ("topp", ht, topp, 0)):
@@ -88,13 +88,30 @@ def plat():
     D.tvatt((104, 58, 34), .62 * np.exp(-(f / .05) ** 2) * steg(brus(n, n, 14, 5, 3), .88, .99)); D.tvatt((104, 62, 40), .5 * steg(brus(n, n, 4, 3, 3), .982, .999)); D.tvatt((66, 72, 42), .30 * steg(brus(n, n, 26, 26, 4), .86, .99)); spara("Pplat", D.c, D.a)
 
 
-def golv():
-    """Golvsmuts 4 x 4 m: damm, slitna partier, repor och små fläckar."""
-    n = 1024; D = Duk(n, n); D.tvatt((58, 53, 45), .42 * steg(brus(n, n, 70, 70, 6), .42, .98)); D.tvatt((150, 142, 126), .13 * steg(brus(n, n, 60, 80, 6), .55, .98)); r = np.zeros((n, n))
+def golv(namn="Pgolv", ute=False):
+    """Golvsmuts 4 x 4 m: jämn slitageton, repor och små fläckar. Stråken där folk går och kör läggs för sig, se stigar. ute = altaner, kajer och tak: väder i stora mjuka partier."""
+    n = 1024; D = Duk(n, n)
+    if ute: D.tvatt((58, 53, 45), .12 + .16 * steg(brus(n, n, 150, 150, 6), .25, 1.) * (.6 + .4 * brus(n, n, 8, 8))); D.tvatt((150, 142, 126), .13 * steg(brus(n, n, 90, 120, 6), .55, .98)); D.tvatt(MOSSA, .16 * steg(brus(n, n, 14, 14, 5), .90, 1.))
+    else: D.tvatt((66, 59, 48), .13 + .06 * brus(n, n, 190, 190, 3) + .05 * brus(n, n, 5, 5, 3)); D.tvatt((58, 50, 40), .22 * steg(brus(n, n, 2.4, 2.4, 3), .90, .995))
+    r = np.zeros((n, n))
     from PIL import ImageDraw
     im = Image.new("L", (n, n)); d = ImageDraw.Draw(im)
     for _ in range(90): x, y, v, L = *q.uniform(0, n, 2), q.uniform(0, 6.28), q.uniform(15, 130); b = q.uniform(-.5, .5); P = [(x + L * s * np.cos(v + b * s), y + L * s * np.sin(v + b * s)) for s in np.linspace(0, 1, 9)]; [d.line([(a + i, c + j) for a, c in P], fill=int(q.uniform(60, 200)), width=int(q.integers(1, 3))) for i in (-n, 0, n) for j in (-n, 0, n)]
-    D.tvatt((36, 34, 32), .42 * G(np.asarray(im) / 255., .7, mode="wrap")); D.tvatt((34, 30, 26), .34 * steg(brus(n, n, 3.5, 3.5, 3), .975, .999)); spara("Pgolv", D.c, D.a)
+    D.tvatt((36, 34, 32), .34 * G(np.asarray(im) / 255., .7, mode="wrap")); D.tvatt((34, 30, 26), .34 * steg(brus(n, n, 3.5, 3.5, 3), .982, .999)); spara(namn, D.c, D.a)
+
+
+def stigar():
+    """Stråk längs golvet, 6 m långa och skarvfria i längdled, en rad per sort: gang = skor, dack = ett hjulspår, hem = nött hemgolv, kant = dammet längs väggen."""
+    B, h = 2048, 240; m = 8; C, A = np.zeros((1024, B, 3)), np.zeros((1024, B)); Y = np.linspace(-1, 1, h)[:, None]
+    for i, n in enumerate(("gang", "dack", "hem", "kant")):
+        kant = .30 * (brus(h, B, 26, 60, 4) - .5) + .24 * (brus(1, B, 1, 170, 3) - .5); k = steg(.86 - np.abs(Y) + kant, 0, .62) * steg(1 - np.abs(Y), 0, .16); D = Duk(h, B)
+        if n == "gang": D.tvatt((62, 54, 43), .34 * k * (.62 + .38 * brus(h, B, 9, 26, 4))); D.tvatt((44, 38, 31), .13 * k * steg(brus(h, B, 5, 16, 3), .80, .99)); D.tvatt((160, 150, 130), .10 * k * steg(brus(h, B, 3, 40, 3), .70, .98))
+        elif n == "dack":
+            f = steg(.80 - np.abs(Y), 0, .10); ribb = .55 + .45 * (np.abs(((Y + 1) * 3.5) % 1 - .5) > .14); klack = .8 + .2 * np.sin(np.arange(B)[None] / B * 2 * np.pi * 110 + np.abs(Y) * 5); D.tvatt((58, 52, 44), .26 * k); D.tvatt((34, 31, 28), .52 * f * ribb * klack * (.30 + .70 * steg(brus(h, B, 16, 110, 4), .22, .85)))
+        elif n == "hem": D.tvatt((74, 60, 42), .22 * k * (.75 + .25 * brus(h, B, 12, 30, 3))); D.tvatt((186, 168, 134), .10 * steg(.5 - np.abs(Y), 0, .5) * steg(brus(h, B, 2, 34, 3), .60, .96))
+        else: z = (Y + 1) / 2; D.tvatt((58, 51, 41), .55 * steg(.62 * (.5 + .5 * brus(1, B, 1, 50, 4)) - z, 0, .55) * (.5 + .5 * brus(h, B, 9, 14, 3)))                                 # väggen vid nederkanten i bilden
+        y = i * (h + 2 * m) + m; C[y - m:y + h + m], A[y - m:y + h + m] = (np.pad(x, ((m, m), (0, 0)) + ((0, 0),) * (x.ndim - 2), mode="edge") for x in (D.c, D.a)); RUTOR["stig_" + n] = [1 - (y + h) / 1024, 1 - y / 1024]
+    spara("Pstig", C, A)
 
 
 def dekaler():
@@ -127,14 +144,13 @@ def dekaler():
     h = w = 300; Y, X = el(h, w); e = 1 - np.maximum(np.abs(X), np.abs(Y)); B["glas"] = Duk(h, w).tvatt((112, 104, 86), .62 * np.exp(-e / .10) * (.5 + .5 * brus(h, w, 16, 16)) + .55 * np.exp(-(1 - Y) / .16) * brus(h, w, 14, 20) + .10 * brus(h, w, 60, 40))          # damm och smuts i fönsterkanten
     for i in range(3):                                                                                                                                       # dörrblad: solblekt, nött nertill och vid handtaget (vänster, 1 m upp)
         h, w = 620, 340; z, x = np.linspace(2.4, 0, h)[:, None], np.linspace(0, 1.3, w)[None]; D = Duk(h, w); D.tvatt((150, 160, 142), .10 + .15 * steg(brus(h, w, 150, 120, 3), .1, 1.) * (.5 + .5 * steg(z, 0, 1.6)) + .05 * brus(h, w, 5, 5)); D.tvatt((42, 40, 32), .20 * steg(brus(h, w, 130, 5, 4), .45, 1.) * (.6 + .4 * brus(h, w, 20, 30)))
-        D.tvatt((58, 52, 40), .58 * steg(.30 + .22 * brus(1, w, 1, 40) - z, 0, .28) * (.5 + .5 * brus(h, w, 6, 9))); r = np.hypot((x - .10) / .20, (z - 1.05) / .30); D.tvatt((34, 32, 27), .30 * steg(1.1 - r - .4 * (brus(h, w, 14, 14) - .5), 0, .7)); D.tvatt((150, 150, 138), .55 * steg(.45 - r, 0, .3) * steg(brus(h, w, 4, 5, 3), .5, .8))
+        D.tvatt((58, 52, 40), .58 * steg(.30 + .22 * brus(1, w, 1, 40) - z, 0, .28) * (.5 + .5 * brus(h, w, 6, 9)));
         k = np.minimum(np.minimum(x, 1.3 - x), np.minimum(z, 2.4 - z)); fl = steg(.030 * brus(h, w, 5, 5, 3) + .004 - k, 0, .008) * steg(brus(h, w, 14, 9), .74, .86); D.tvatt((92, 74, 58), .75 * fl); D.tvatt((104, 74, 52), .85 * steg(brus(h, w, 3.5, 3.5, 2), .985, .996) * steg(.9 - z, 0, .5)); B[f"dorr{i}"] = D
     for i in range(2):                                                                                                                                       # innerdörr: nött lack vid handtaget, sparkmärken nertill, inga rinnspår
-        h, w = 500, 280; z, x = np.linspace(2.4, 0, h)[:, None], np.linspace(0, 1.3, w)[None]; D = Duk(h, w); D.tvatt((120, 108, 88), .05 + .08 * brus(h, w, 90, 70, 3)); r = np.hypot((x - .12) / .17, (z - 1.05) / .30)
-        D.tvatt((44, 38, 30), .34 * steg(1.15 - r - .5 * (brus(h, w, 16, 14) - .5), 0, .8)); D.tvatt((186, 164, 128), .42 * steg(.55 - r, 0, .4) * steg(brus(h, w, 5, 4, 3), .35, .8))
+        h, w = 500, 280; z, x = np.linspace(2.4, 0, h)[:, None], np.linspace(0, 1.3, w)[None]; D = Duk(h, w); D.tvatt((120, 108, 88), .05 + .08 * brus(h, w, 90, 70, 3))
         D.tvatt((52, 45, 36), .40 * steg(.26 + .10 * brus(1, w, 1, 50) - z, 0, .22) * (.45 + .55 * brus(h, w, 8, 16))); D.tvatt((30, 27, 24), .60 * steg(brus(h, w, 1.6, 15, 2), .88, .98) * steg(.34 - z, 0, .16) * steg(z, .02, .06)); D.tvatt((190, 170, 136), .40 * steg(brus(h, w, 1.3, 20, 2), .93, .99) * steg(.42 - z, 0, .2))
         k = np.minimum(np.minimum(x, 1.3 - x), z); D.tvatt((178, 158, 124), .50 * steg(.016 * brus(h, w, 7, 7, 3) + .004 - k, 0, .007) * steg(brus(h, w, 24, 14), .55, .85)); B[f"idorr{i}"] = D
-        h = w = 200; Y, X = el(h, w); r = np.hypot(X, Y); B[f"nott{i}"] = Duk(h, w).tvatt((50, 46, 38), .36 * steg(.95 - r - .5 * (brus(h, w, 20, 20, 4) - .5), 0, .8)).tvatt((168, 168, 156), .55 * steg(.62 - r - .4 * (brus(h, w, 12, 12) - .5), 0, .4) * steg(brus(h, w, 3, 3, 3), .45, .85))      # nött lack kring vred och handtag
+        h = w = 200; Y, X = el(h, w); r = np.hypot(X, Y); B[f"nott{i}"] = Duk(h, w).tvatt((44, 39, 31), .32 * steg(.92 - r - .30 * (brus(h, w, 24, 24, 3) - .5), 0, .85)).tvatt((150, 144, 126), .26 * steg(.60 - r - .3 * (brus(h, w, 12, 12) - .5), 0, .4) * steg(brus(h, w, 3, 3, 3), .62, .92))      # nött lack kring vred och handtag
         h, w = 640, 26; Y, X = el(h, w); B[f"kant{i}"] = Duk(h, w).tvatt((146, 144, 134), .75 * steg(.55 * brus(h, 1, 7, 1, 3, False) - .12 - np.abs(X), 0, .18) * steg(brus(h, 1, 34, 1, 3, False), .45, .75)).tvatt((60, 54, 44), .25 * steg(1 - np.abs(X), 0, .8) * brus(h, w, 30, 9))                 # kantstötta plåtkanter
     S = 2048; LAGE = None; L = {}
     for n in sorted(B, key=lambda n: -B[n].a.shape[0]):
@@ -146,18 +162,20 @@ def dekaler():
 
 
 def mobel():
-    """Släta skåp, bord och lådor: fingrar, dammiga hörn, repor och nötta kanter. kv = ungefär kvadratisk yta, lang = avlång."""
+    """Släta skåp, bord och lådor: jämnt gulnad ton, smuts längs kanterna och nertill, få repor, nötta kanter. kv, hog, lang = stående ytor med nederkanten neråt; kvb, langb = liggande ytor. Nötningen vid handtagen läggs av form.bruk."""
     S = 1024; C, A = np.zeros((S, S, 3)), np.zeros((S, S)); y = 0
-    for n, w, h, k in (("kv", 332, 332, 3), ("kvb", 332, 332, 3), ("lang", 504, 150, 2)):
-        for i in range(k):
-            Y, X = np.mgrid[0:h, 0:w]; t = max(w, h); kx, ky = np.minimum(X, w - 1 - X) / t, np.minimum(Y, h - 1 - Y) / t; k_ = np.minimum(kx, ky); hx = np.hypot(kx, ky); D = Duk(h, w); b = lambda a, c, o=4: brus(h, w, a, c, o)
-            D.tvatt((92, 78, 54), .30 * steg(b(h / 3.2, w / 3.2), .35, 1.) * (.6 + .4 * b(5, 5))); D.tvatt((60, 52, 40), .38 * steg(.11 + .10 * b(30, 30) - k_, 0, .15) * (.45 + .55 * b(9, 9))); D.tvatt((52, 45, 35), .32 * steg(.20 - hx, 0, .18) * b(14, 14))
-            for _ in range(3): cx, cy, r = q.uniform(.15, .85), q.uniform(.15, .85), q.uniform(.07, .16); D.tvatt((74, 62, 44), .30 * steg(1 - np.hypot((X / w - cx) * w / t, (Y / h - cy) * h / t) / r - .6 * (b(9, 9) - .5), 0, .8))
-            D.tvatt((196, 188, 168), .34 * steg(b(1.2, 22, 2), .972, .996) * steg(b(40, 40), .45, .75)); D.tvatt((44, 38, 32), .40 * steg(b(1.3, 16, 2), .98, .997) * steg(b(40, 40), .45, .75)); D.tvatt((50, 42, 33), .30 * steg(b(1.8, 1.8, 3), .993, .9998))
-            D.tvatt((176, 164, 138), .60 * steg(.010 * b(6, 6, 3) + .0015 - k_, 0, .004) * steg(b(26, 26), .52, .82)); x = i * (w + 8); C[y:y + h, x:x + w], A[y:y + h, x:x + w] = D.c, D.a; RUTOR[f"{n}{i}"] = [(x + 2) / S, 1 - (y + h - 2) / S, (x + w - 2) / S, 1 - (y + 2) / S]
-        y += h + 8
+    for rad in (((332, 332, "kv", 3),), ((332, 332, "kvb", 1), (160, 332, "hog", 4)), ((504, 150, "lang", 1), (504, 150, "langb", 1))):
+        x = 0
+        for w, h, n, antal in rad:
+            for i in range(antal):
+                Y, X = np.mgrid[0:h, 0:w]; t = min(max(w, h), 332); kx, ky = np.minimum(X, w - 1 - X) / t, np.minimum(Y, h - 1 - Y) / t; k_ = np.minimum(kx, ky); D = Duk(h, w); b = lambda a, c, o=4: brus(h, w, a, c, o); z = (h - 1 - Y) / t
+                D.tvatt((126, 102, 58), .20 + .05 * b(h / 2, w / 2, 2)); D.tvatt((62, 53, 40), .34 * steg(.030 + .035 * b(60, 60, 3) - k_, 0, .055) * (.55 + .45 * b(9, 9)))
+                if n[-1] != "b": D.tvatt((58, 50, 38), .36 * steg(.10 + .08 * brus(1, w, 1, 40, 3) - z, 0, .15) * (.5 + .5 * b(7, 14))); D.tvatt((46, 40, 33), .45 * steg(b(1.4, 14, 2), .95, .99) * steg(.16 - z, 0, .10))
+                D.tvatt((196, 188, 168), .26 * steg(b(1.2, 22, 2), .985, .998) * steg(b(40, 40), .55, .80)); D.tvatt((50, 42, 33), .26 * steg(b(1.8, 1.8, 3), .996, .9999))
+                D.tvatt((176, 164, 138), .55 * steg(.009 * b(6, 6, 3) + .0010 - k_, 0, .004) * steg(b(26, 26), .60, .86)); C[y:y + h, x:x + w], A[y:y + h, x:x + w] = D.c, D.a; RUTOR[f"{n}{i}"] = [(x + 2) / S, 1 - (y + h - 2) / S, (x + w - 2) / S, 1 - (y + 2) / S]; x += w + 8
+        y += rad[0][1] + 8
     spara("Pmobel", C, A)
 
 
-vaggar("Pinne", True, True); mobel(); vaggar("Ptegel", False); vaggar("Pputs", True); plat(); golv(); dekaler()
+vaggar("Pinne", True, True); mobel(); vaggar("Ptegel", False); vaggar("Pputs", True); plat(); golv(); golv("Pute", True); stigar(); dekaler()
 (HERE / "patina.json").write_text(json.dumps(RUTOR, indent=1)); print("klart", len(RUTOR))

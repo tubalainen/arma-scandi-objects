@@ -38,6 +38,7 @@ for o in D:
     if n.startswith("Door_Garage"): v = "LEFT" in n; [stall(modell(FBX / f"SO_Bst_{q}Port_{'V' if v else 'H'}.blend"), *o["p"], R=o["R"]) for q in ("", "Slit_")]; continue
     b = {}
     for m in json.loads(str(np.load(o["npz"])["mats"])):
+        if n.startswith("Win") and "white" in m[1] and "MLOD" not in m[1]: b[m[0]] = eg("Bst_fonster")
         if n.startswith("LampFluorescent") and "cover" in m[1]: b[m[0]] = eg("Bst_lyse")
         if n.startswith("Radiator") and "Palet" not in m[1]: b[m[0]] = eg("Bst_element")
     stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"])

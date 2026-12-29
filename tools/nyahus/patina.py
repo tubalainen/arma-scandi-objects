@@ -81,14 +81,15 @@ def vaggar(namn, slots, sort, mark, fas=0., bara=None, topp=True, fot=True, mitt
     """Väderslitage på fasaden: mitt = blekta och sotiga partier, fot = fukt och mossa, topp = sot och rinnspår under takfoten. mark(x, z) = markens eller sockelns överkant; bara(mitt, normal) väljer ytor."""
     if form.LOD > 2: return
     T, N, A, S, _ = tri or las(namn); q = np.isin(S, slots) & (np.abs(N[:, 1]) < .12) & (A > .0015); q &= np.array([bara is None or bara(t.mean(0), n) for t, n in zip(T, N)]) if bara else True; G = {}
-    for i in np.flatnonzero(q): n = N[i]; G.setdefault((round(n[0], 1) + 0., round(n[2], 1) + 0., round(float(n @ T[i][0]) * 5)), []).append(i)
+    def rikt(n): v = round(math.atan2(n[0], n[2]) / math.radians(15)) % 24 * math.radians(15); return np.array((round(math.sin(v), 3) + 0., 0., round(math.cos(v), 3) + 0.))             # små ojämnheter i väggen får inte ge en egen bit av bilden
+    for i in np.flatnonzero(q): n = rikt(N[i]); G.setdefault((n[0], n[2], round(float(n @ T[i].mean(0)) * 5)), []).append(i)
     for k in sorted(G):                                                                           # ojämna väggar: delar av samma vägg hålls ihop
         for g in [g for g in G if g[:2] == k[:2] and 0 < g[2] - k[2] < 2 and k in G]: G[k] += G.pop(g)
     band = lambda b: J[f"P{sort[:5] if sort[0] == 't' else sort[:4]}_{b}"]; m = "p" + sort; vf = lambda b, t: band(b)[0] + (band(b)[1] - band(b)[0]) * t
     for k, I in sorted(G.items()):
-        n = N[I[0]]; h = np.array((n[2], 0, -n[0])); h /= np.linalg.norm(h); U = (T[I] @ h); Y = T[I][:, :, 1]
+        n = rikt(N[I[0]]); h = np.array((n[2], 0, -n[0])); U = (T[I] @ h); Y = T[I][:, :, 1]
         if np.ptp(U) < .10: continue
-        rnd = random.Random(str(k) + namn); du = fas + rnd.random() * 10
+        du = fas + math.degrees(math.atan2(n[0], n[2])) / 15 * 1.37
         def tak(u):
             """Väggens överkant vid u."""
             b = -99.
@@ -205,6 +206,18 @@ def sockel(B, z0=-.4, sort="puts"):
                 f = lambda s, d: (p[0] + D[0] * s + N[0] * (e - d), p[1] + D[1] * s + N[1] * (e - d)); ruta([(*f(s0, k[0]), a), (*f(s1, k[0]), a), (*f(s1, k[1]), b), (*f(s0, k[1]), b)], [(u + s0 / 10, v(a)), (u + s1 / 10, v(a)), (u + s1 / 10, v(b)), (u + s0 / 10, v(b))], "p" + sort, (*N, 0))
 
 
+def _grepp(T, N, val, gx0, gx1, gy0, gy1, i):
+    """Nötning runt och bakom ett handtag: dörrens egna ytor inom handtagets låda plus en handsbredd."""
+    r = form.R[f"nott{i % 2}"]
+    if form.LOD > 1: return
+    x0, x1, y0, y1 = gx0 - .055, gx1 + .055, gy0 - .10, gy1 + .075; x0, x1 = (x0, x1) if x1 - x0 < .34 else ((x0 + x1) / 2 - .17, (x0 + x1) / 2 + .17)
+    for t, n in zip(T[val], N[val]):
+        if abs(n[2]) < .55 or t[:, 0].max() < x0 or t[:, 0].min() > x1 or t[:, 1].max() < y0 or t[:, 1].min() > y1: continue
+        Q = [tuple(p) for p in t]
+        for f in (lambda p: p[0] - x0, lambda p: x1 - p[0], lambda p: p[1] - y0, lambda p: y1 - p[1]): Q = klipp(Q, f) if len(Q) > 2 else Q
+        if len(Q) > 2: lagg(Q, lambda p: (r[0] + (r[2] - r[0]) * (p[0] - x0) / (x1 - x0), r[1] + (r[3] - r[1]) * (p[1] - y0) / (y1 - y0)), "pdekal", n, .0042)
+
+
 def dorr(namn, ref, i=0, b=1.3, h=2.4, vag=1, ute=0):
     """Dörrblad: solblekt, smutsigt nertill och nött vid handtaget, på båda sidor. Blir barn till dörrbladets prefab och följer med när den öppnas. vag = -1: gångjärnen i x = b. ute = 1 eller -1: utsidan vetter mot +z eller -z och har väderslitage; 0: båda sidor är inne, nött lack och sparkmärken."""
     T, N, A, S, d = las(namn, ref); _, w = np.unique(d["P"].round(3), axis=0, return_inverse=True); w = w.ravel()[d["F"]]; far = list(range(w.max() + 1))
@@ -215,6 +228,11 @@ def dorr(namn, ref, i=0, b=1.3, h=2.4, vag=1, ute=0):
     g = np.array([rot(x) for x in w[:, 0]]); stor = {k for k in np.unique(g) if np.ptp(T[g == k].reshape(-1, 3), axis=0).max() > .34}; B = T[np.isin(g, list(stor))].reshape(-1, 3) if stor else T.reshape(-1, 3); x0, x1, y0, y1 = B[:, 0].min(), B[:, 0].max(), B[:, 1].min(), B[:, 1].max()
     for t, n, a, k in zip(T, N, A, g):
         if k in stor and abs(n[2]) > .55 and a > .0004: r = form.R[f"dorr{i % 3}" if n[2] * ute > 0 else f"idorr{(i + (n[2] < 0)) % 2}"]; lagg([tuple(p) for p in t], lambda p: (r[0] + (r[2] - r[0]) * (max(0, min(1, (x1 - p[0]) / (x1 - x0))) if vag > 0 else max(0, min(1, (p[0] - x0) / (x1 - x0)))), r[1] + (r[3] - r[1]) * max(0, min(1, (p[1] - y0) / (y1 - y0)))), "pdekal", n, .003)
+    if form.LOD > 1: return
+    sma = [k for k in np.unique(g) if k not in stor and .75 < T[g == k][:, :, 1].mean() < 1.4 and np.ptp(T[g == k].reshape(-1, 3), axis=0).max() > .05]
+    if sma: Q = T[np.isin(g, sma)].reshape(-1, 3); Q = Q[(Q[:, 0] > (x0 + x1) / 2) == (vag > 0)]
+    if sma and len(Q): _grepp(T, N, np.isin(g, list(stor)) & (A > .0004), Q[:, 0].min(), Q[:, 0].max(), Q[:, 1].min(), Q[:, 1].max(), i)
+    else: print("INGET HANDTAG", namn, ref)
 
 
 def portblad(tri, slots, i, b, h, grepp=1.16):
@@ -224,6 +242,26 @@ def portblad(tri, slots, i, b, h, grepp=1.16):
         if s not in slots or abs(n[2]) < .55 or a < .004: continue
         r = form.R[f"dorr{(i + (n[2] < 0)) % 3}"]; k = lambda y: .54 * y / grepp if y < grepp else .54 + .46 * (y - grepp) / (h - grepp)
         lagg([tuple(p) for p in t], lambda p: (r[0] + (r[2] - r[0]) * max(0, min(1, 1 - p[0] / b)), r[1] + (r[3] - r[1]) * max(0, min(1, k(p[1])))), "pdekal", n, .003)
+    q = np.isin(S, [form.MN(m) for m in ("stal", "rostfri", "guld")]) & (T[:, :, 1].mean(1) > .8) & (T[:, :, 1].mean(1) < 1.7)
+    if q.any() and form.LOD < 2: Q = T[q].reshape(-1, 3); _grepp(T, N, np.isin(S, list(slots)) & (A > .004), Q[:, 0].min(), Q[:, 0].max(), Q[:, 1].min(), Q[:, 1].max(), i)
+
+
+def stig(P, y, w=.9, sort="gang", fas=0., andar=True):
+    """Stråk på golvet längs punkterna (x, z), mjukt böjt, w brett: skor, hjul eller nött hemgolv. Runda, utfasade ändar."""
+    if form.LOD > 1: return
+    Q = [np.array(p, float) for p in P]; Q = [2 * Q[0] - Q[1], *Q, 2 * Q[-1] - Q[-2]]; K = []
+    for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:]):
+        n = max(1, round(np.linalg.norm(c - b) / (.35 if form.LOD == 0 else .8)))
+        for i in range(n): t = i / n; K.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    K.append(Q[-2]); v0, v1 = J["stig_" + sort]
+    D = [K[min(i + 1, len(K) - 1)] - K[max(i - 1, 0)] for i in range(len(K))]; R_ = [np.array((d[1], -d[0])) / max(np.linalg.norm(d), 1e-6) for d in D]; s = fas * 6; hw = w / 2
+    pt = lambda q: (q[0], q[1], y)
+    for i in range(len(K) - 1):
+        L = float(np.linalg.norm(K[i + 1] - K[i])); a, b = K[i], K[i + 1]; ruta([pt(a - R_[i] * hw), pt(b - R_[i + 1] * hw), pt(b + R_[i + 1] * hw), pt(a + R_[i] * hw)], [(s / 6, v0), ((s + L) / 6, v0), ((s + L) / 6, v1), (s / 6, v1)], "pstig", (0, 0, 1)); s += L
+    if andar:
+        for c, r, u, tk in ((K[0], R_[0], fas, -1), (K[-1], R_[-1], s / 6, 1)):
+            f = np.array((-r[1], r[0])) * tk; n = 8; vm = (v0 + v1) / 2; pk = [c + r * hw * math.cos(math.pi * k / n) + f * hw * math.sin(math.pi * k / n) for k in range(n + 1)]; uu = [u + tk * hw * math.sin(math.pi * k / n) / 6 for k in range(n + 1)]
+            for k in range(n): ruta([pt(c), pt(pk[k]), pt(pk[k + 1])], [(u, vm), (uu[k], v1), (uu[k + 1], v1)], "pstig", (0, 0, 1))
 
 
 def marke(n, x, z, w, h, y=.0065, vand=False):

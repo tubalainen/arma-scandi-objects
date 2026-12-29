@@ -584,14 +584,13 @@ def rum():
                 u = q.random(); ruta([(0, y, G), (L, y, G), (L, y, G + hh), (0, y, G + hh)], [(u, 0), (u + L / 4, 0), (u + L / 4, 1), (u, 1)], br, (0, 1, 0))
                 for xe, nx in ((0, -1), (L, 1)): ruta([(xe, 0, G), (xe, y, G), (xe, y, G + hh), (xe, 0, G + hh)], [(0, 0), (.02, 0), (.02, .5), (0, .5)], "malat_gra", (nx, 0, 0))
                 e0, e1 = (0, L) if w[0] == 0 else (.032 if min(abs(w[3] - x0), abs(w[4] - x1)) < .01 and abs((w[3] if w[2] > 0 else w[4]) - (x0 if w[2] > 0 else x1)) < .01 else 0, L - (.032 if abs((w[4] if w[2] > 0 else w[3]) - (x1 if w[2] > 0 else x0)) < .01 else 0))
-                if form.LOD < 2: lada(e0, e1, 0, .026, G + hh - .002 + dz, 1.228 + dz, "malat_ljus", .004, adr=0), lada(e0, e1, 0, .030, G + .004 + dz, G + .09 + dz, "malat_gra", .005, adr=0)
-                if form.LOD == 0:
-                    if L > .5: slitruta("sula", [(0, y + .0014, G + .09), (min(L, 4), y + .0014, G + .09), (min(L, 4), y + .0014, G + .35), (0, y + .0014, G + .35)], (0, 1, 0), 0, min(1, L / 4))
+                if n != "larm" and form.LOD < 2 and w[:2] == (0, 2.2):                                # dörrsidorna: list över spelets kakelkant
+                    for d0, d1 in ((.75, 2.17), (-1.27, .15)):
+                        if abs(w[4] - d0 + .08) < .01: lada(-.088, 0, 0, .0275, G + .004, 1.2585 + dz, "malat_ljus", .004, adr=0)
+                        if abs(w[3] - d1 - .08) < .01: lada(L, L + .088, 0, .0275, G + .004, 1.2585 + dz, "malat_ljus", .004, adr=0)
+                if form.LOD < 2: lada(e0, e1, 0, .026, G + hh - .002 + dz, 1.2555 + dz, "malat_ljus", .004, adr=0), lada(e0, e1, 0, .030, G + .004 + dz, G + .09 + dz, "malat_gra", .005, adr=0)
     for m, x0, x1, z0, z1 in TROSKLAR: ruta([(x0, z0, G + .005), (x1, z0, G + .005), (x1, z1, G + .005), (x0, z1, G + .005)], [(a / 2, b / 2) for a, b in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], m, (0, 0, 1))
     if form.LOD == 0:
-        for i, (x, y, w, d, rz, n) in enumerate(((-.2, -5.2, 3.6, 1.5, 90, "strak"), (-.2, -1.2, 4, 1.5, 90, "strak"), (-.2, 1.6, 2.3, 1.7, 0, "under"), (3.1, 1.6, 1.4, 1.4, 0, "under"), (3.1, -.6, 1.5, 1.4, 90, "under"), (3.8, -2.9, 2.4, 1.2, 0, "under"), (-.2, -6.4, 1.8, 1.4, 180, "lera"))):
-            z = G + .0072 + i * .0005
-            with at(x, y, 0, rz=rz): slitruta(n, [(-w / 2, -d / 2, z), (w / 2, -d / 2, z), (w / 2, d / 2, z), (-w / 2, d / 2, z)], (0, 0, 1))
         # vagnhallen: gula körfältslinjer, durkplåt över smörjgropen
         for x in (-6.95, -3.15): ruta([(x - .05, -5.2, G + .004), (x + .05, -5.2, G + .004), (x + .05, 4.2, G + .004), (x - .05, 4.2, G + .004)], [(form.R["farg_gul"][i], form.R["farg_gul"][j]) for i, j in ((0, 1), (2, 1), (2, 3), (0, 3))], "farg", (0, 0, 1))
         for i in range(5): y = -3.41 + i * 1.0; lada(-5.52, -4.49, y + .006, y + .994, G + .002, G + .012, ST, .002, adr=0); [lada(-5.42 + j * .102, -5.40 + j * .102, y + .05, y + .95, G + .012, G + .015, ST, 0, adr=1) for j in range(10)]

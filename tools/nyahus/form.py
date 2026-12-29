@@ -5,6 +5,7 @@ Material: 'farg:rod', 'tyg:svamp' (rutor i en gemensam karta), 'bjork', 'tra', '
 import json, math, random, sys
 from contextlib import contextmanager
 from pathlib import Path
+import math
 import bmesh
 from mathutils import Matrix, Vector, noise
 HERE = Path(__file__).resolve().parent
@@ -497,17 +498,32 @@ RENT = ("p", "s_", "glas", "spegel", "sgraf", "grafik", "ngraf", "hgraf", "fgraf
 
 
 def bruk(alla, namn):
-    """Bruksspår på alla större släta ytor: fingrar, dammiga hörn, repor, nötta kanter. Egen hinna 0,9 mm utanför."""
-    rnd, ut = random.Random(namn + "bruk"), []
+    """Bruksspår på stora släta ytor: gulnad ton, smuts längs kanter och nertill (0,9 mm utanför), och nötning runt handtagen där händerna tar (1,3 mm utanför)."""
+    rnd, ut = random.Random(namn + "bruk"), []; blank = {MN(m) for m in ("rostfri", "stal", "guld")}; gr = {}
+    for f in alla:
+        if f[3] in blank and 0 in f[4]: gr.setdefault(0, []).append(sum((Vector(p) for p in f[0]), Vector()) / len(f[0]))
+    gr = gr.get(0, [])
     for P, U, n, m, L, N in ((*f[:5], None) for f in alla):
         if L[0] > 1 or len(P) != 4 or n[1] < -.5 or m.startswith(RENT) and not m.startswith("platsvart") and not m.startswith("port_"): continue
         q = [Vector(p) for p in P]; a, b = (q[1] - q[0]), (q[3] - q[0]); A, B = a.length, b.length
         if min(A, B) < (.12 if L[0] == 0 else .3) or A * B < .03 or abs(a.dot(b)) > .15 * A * B or (q[2] - q[1] - b).length > .1 * max(A, B): continue
-        if B > A: q = [q[3], q[0], q[1], q[2]]; A, B = B, A
-        k = R[f"lang{rnd.randrange(2)}" if A > 2.1 * B else f"kv{rnd.choice(('', 'b'))}{rnd.randrange(3)}"]; u, v = (k[0], k[2]), (k[1], k[3])
+        st = abs(n[1]) < .5
+        if abs(a[1]) > abs(b[1]) if st else B > A: q = [q[3], q[0], q[1], q[2]]; a, b = (q[1] - q[0]), (q[3] - q[0]); A, B = B, A
+        if st and b[1] < 0: q = [q[3], q[2], q[1], q[0]]; b = -b
+        k = R["lang0" if A > 2.1 * B else f"hog{rnd.randrange(4)}" if B > 1.45 * A else f"kv{rnd.randrange(3)}"] if st else R["langb0" if A > 2.1 * B else "kvb0"]; u, v = (k[0], k[2]), (k[1], k[3])
         if rnd.random() < .5: u = u[::-1]
-        if rnd.random() < .5: v = v[::-1]
-        ut.append(([tuple(p + Vector(n) * .0009) for p in q], [(u[0], v[0]), (u[1], v[0]), (u[1], v[1]), (u[0], v[1])], n, "pmobel", L, [n] * 4))
+        nv = Vector(n); lagt = lambda Q, uv, mat: ut.append((Q, uv, n, mat, L, [n] * 4) if (Q[1] - Q[0]).cross(Q[2] - Q[0]).dot(nv) * (q_ := (Vector(P[1]) - Vector(P[0])).cross(Vector(P[2]) - Vector(P[0])).dot(nv)) >= 0 else (Q[::-1], uv[::-1], n, mat, L, [n] * 4))
+        lagt([p + nv * .0009 for p in q], [(u[0], v[0]), (u[1], v[0]), (u[1], v[1]), (u[0], v[1])], "pmobel")
+        if not st or L[0]: continue
+        ax, ay = a / A, b / B; H_ = [((g - q[0]).dot(ax), (g - q[0]).dot(ay)) for g in gr if .003 < (g - q[0]).dot(nv) < .075]; H_ = [h for h in H_ if -.01 < h[0] < A + .01 and -.01 < h[1] < B + .01]
+        kl = []
+        for h in sorted(H_):                                                                     # ett märke per handtag
+            v = [c for c in kl if any(math.dist(h, o) < .13 for o in c)]; kl = [c for c in kl if c not in v] + [sum(v, []) + [h]]
+        for c in kl:
+            x0, x1, y0, y1 = min(h[0] for h in c), max(h[0] for h in c), min(h[1] for h in c), max(h[1] for h in c)
+            if not .05 < max(x1 - x0, y1 - y0) < .5: continue
+            r = R[f"nott{rnd.randrange(2)}"]; m_ = .06; X0, X1, Y0, Y1 = x0 - m_, x1 + m_, y0 - m_ * 1.2, y1 + m_; c0, c1, d0, d1 = max(.004, X0), min(A - .004, X1), max(.004, Y0), min(B - .004, Y1); w = lambda x, y: (r[0] + (r[2] - r[0]) * (x - X0) / (X1 - X0), r[1] + (r[3] - r[1]) * (y - Y0) / (Y1 - Y0))
+            V = ((c0, d0), (c1, d0), (c1, d1), (c0, d1)); lagt([q[0] + ax * x + ay * y + nv * .0013 for x, y in V], [w(*t) for t in V], "pdekal")
     return ut
 
 

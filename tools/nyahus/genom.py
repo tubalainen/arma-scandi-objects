@@ -12,10 +12,10 @@ plan = g["plan"]; I, PY = dict(plan.INNE), dict(plan.PYNT)
 for k in I:
     for o in list(bpy.data.objects):
         if o.type == "MESH": bpy.data.objects.remove(o)
-    plan.INNE, plan.PYNT = {k: [t for t in I[k] if t[0].startswith("Rum")]}, {k: []}; g["hus"](k, 0, inne=True); bpy.context.view_layer.update()
+    plan.INNE, plan.PYNT = {k: [t for t in I[k] if t[0].startswith("Rum")]}, {k: []}; g["hus"](k, inne=True); bpy.context.view_layer.update()
     V, F = [], []
     for o in bpy.data.objects:
-        if o.type != "MESH" or not o.data.name.startswith(("skal", "Sta_Rum", "dorr")): continue
+        if o.type != "MESH" or (not o.data.name.startswith(("skal", "Sta_Rum", "dorr")) if mapp in ("stad", "nat") else "Slit" in o.data.name): continue
         n0 = len(V); V += [o.matrix_world @ v.co for v in o.data.vertices]; F += [[n0 + i for i in p.vertices] for p in o.data.polygons]
     B = BVHTree.FromPolygons(V, F); print("SKAL", k, len(F))
     for lista, sort in ((I[k], 0), (PY[k], 1)):
@@ -26,7 +26,7 @@ for k in I:
             if sort: (g["klocka"] if "Moraklocka" in n else g["prefab"])(n, x, y, z, yaw)
             elif n.startswith("spel:"): g["stall"](g["spelmodell"](g["SPARADE"][n[5:]]), x, y, z, yaw)
             else:
-                f = g["FBX"] / (n if n.endswith(".blend") else f"SO_{n if n[:4] in ('Bst_', 'Fsk_') else PRE[mapp] + n}.blend"); f = f if f.exists() else g["W"].parents[1] / n
+                f = g["FBX"] / (n if n.endswith(".blend") else f"SO_{n if n[:4] in ('Bst_', 'Fsk_', 'Sta_', 'Nat_') else PRE[mapp] + n}.blend"); f = f if f.exists() else g["W"].parents[1] / n
                 g["stall"](g["modell"](f), x, y, z, yaw)
             bpy.context.view_layer.update(); tr = {}
             for o in set(bpy.context.scene.objects) - fore:

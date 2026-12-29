@@ -112,7 +112,7 @@ def mark(farg=((.045, .08, .02, 1), (.17, .23, .08, 1)), z=-.004):
 
 
 def borja(res=(1800, 1100), samples=48, himmel=.8, exp=.55):
-    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module="cycles"); s = bild.scen(res, samples, himmel); s.view_settings.view_transform = "Standard"; s.view_settings.exposure = exp; return s
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module="cycles"); s = bild.scen(res, samples, himmel); s.view_settings.view_transform = "Standard"; s.view_settings.exposure = exp; s.cycles.transparent_max_bounces = 48; return s
 
 
 def ta(fil, a, b, lins, sol):

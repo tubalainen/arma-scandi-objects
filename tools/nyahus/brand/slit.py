@@ -39,7 +39,11 @@ def hus():
     # inne
     p.plan(n_, ("firestation_internal_floor", "firestation_internal_walls"), "pgolv", lambda c, m: c[1] < .2 and c[0] < -2.6, 2.9, fas=(.3, .2)); p.plan("tillbygge", (bet,), "pgolv", lambda c, m: 0 < c[1] < .2 and c[2] < 4.2, 3.0, fas=(.6, .4), tri=B)
     for i, (x, z, s) in enumerate(((-5.9, -2.3, .8), (-4.2, .9, .6), (-6.1, 1.8, .5), (-10.6, -2.0, .9), (-11.9, 1.1, .6), (-9.9, .6, .5))): p.flack(f"olja{i % 3}", x, z, .0565 + .0004 * i, s, s * .85, i * 67)
-    p.flack("gang0", -3.6, -1.6, .0555, 6.0, .9, 90); p.flack("gang1", -9.2, -1.5, .0555, 6.0, .9, 90)
+    for x in (-5.95, -4.35, -11.75, -10.15): p.stig([(x, 4.25), (x + .02, 2.2), (x - .03, .4), (x + .02, -1.7)], .0550 + .0002 * (x < -9), .36, "dack", x * .37)            # däckspår från portarna
+    p.stig([(-3.35, 3.7), (-3.3, 1.4), (-3.1, -1.4), (-3.4, -4.2), (-4.4, -6.2)], .0554, 1.0, "gang", .2); p.stig([(-2.75, -2.19), (-3.25, -2.1), (-4.0, -2.2)], .0556, 1.3, "gang", .6); p.stig([(-9.0, 3.6), (-8.95, 1.6), (-9.3, -1.2), (-10.4, -4.2), (-11.8, -5.6)], .0554, 1.0, "gang", .4)
+    G_ = .05 + .0120                                                                               # larmhallen, dagrummet och ledningsrummet: mellan dörrarna och runt bänkar och bord
+    for i, (w, P) in enumerate(((1.35, ((-.2, -7.05), (-.15, -5.4), (.15, -3.6), (.1, -1.6), (-.1, .6), (-.17, 2.75))), (1.7, ((-2.1, -2.19), (-1.2, -2.15), (.0, -1.9))), (.95, ((.1, -.9), (1.0, -.6), (2.0, -.55))), (.95, ((.0, 1.0), (.9, 1.4), (2.0, 1.46))), (.9, ((.1, -4.4), (.9, -4.95), (1.9, -5.05))),
+                                (.9, ((2.25, -.55), (3.0, -.9), (3.5, -2.1), (3.7, -2.9))), (.8, ((3.1, -2.95), (4.1, -3.02), (5.2, -2.95))), (.9, ((2.25, 1.46), (3.3, 1.55), (4.4, 1.75), (5.1, 1.6))), (.8, ((3.0, 1.3), (3.05, 2.4), (3.6, 3.4))))): p.stig(P, G_ + .0003 * (i % 5 > 0), w, "gang" if i < 5 else "hem", i * .31)
     from inne import RUM, G, rum
     p.vaggar(n_, ("firestation_internal_walls",), "inne", lambda x, z: .05, 1.3, lambda c, m: abs(c[0]) < 7.4 and c[1] < 8); p.vaggar("rum", ("brost_gron", "brost_bla"), "inne", lambda x, z: .05, 3.1, topp=False, mitt=False, tri=p.egen(rum)); p.vaggar("tillbygge", (bet, "puts", "nljus"), "inne", lambda x, z: .05, 5.3, lambda c, m: -13.6 < c[0] < -8.2 and -7.1 < c[2] < 4.2, tri=B)
     for k, (n, (golv, br, (x0, x1, z0, z1), V_)) in enumerate(RUM.items()):
