@@ -9,11 +9,10 @@ class SO_LampComponent : ScriptComponent
 	[Attribute("10.4", desc: "LV in daylight. One step up is twice the light.")]
 	protected float m_fDay;
 
-	[Attribute("6", desc: "LV at night.")]
+	[Attribute("5.7", desc: "LV at night.")]
 	protected float m_fNight;
 
 	protected static const int PERIOD = 10000;		// ms
-	protected static const float RAMP = 1.5;		// hours from sunrise to full daylight level, same before sunset: the eye is still used to the dark at sunrise
 	protected float m_fLast = -100;
 
 	//------------------------------------------------------------------------------------------------
@@ -63,7 +62,8 @@ class SO_LampComponent : ScriptComponent
 		if (!time.GetSunriseHour(sunrise))		// the sun never rises
 			return 0;
 		float now = time.GetTimeOfTheDay();
-		return Math.Clamp(Math.Min(now - sunrise, sunset - now) / RAMP, 0, 1);
+		float hours = Math.Max(0, Math.Min(now - sunrise, sunset - now));
+		return 1 - Math.Pow(2.718, -hours);		// measured: the picture adapts from night to day like this, half way after 45 minutes
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -307,6 +307,45 @@ class SO_ForskProv
 		Say("KOMP antal " + n.ToString());
 	}
 
+	// Samma väg som när Game Master drar ett objekt som redan står: SCR_TransformingEditorComponent, StartEditingServer och ConfirmEditingServer
+	static void Flytta(IEntity e, float dx, float dz, float vrid)
+	{
+		SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+		if (!ed)
+		{
+			Say("FEL flytta: inget redigerbart objekt");
+			return;
+		}
+		set<SCR_EditableEntityComponent> alla = new set<SCR_EditableEntityComponent>();
+		alla.Insert(ed);
+		EntitySpawnParams sp = new EntitySpawnParams();
+		sp.TransformMode = ETransformMode.WORLD;
+		e.GetWorldTransform(sp.Transform);
+		ResourceName inget;
+		SCR_RefPreviewEntity re = SCR_RefPreviewEntity.Cast(SCR_RefPreviewEntity.SpawnPreviewFromEditableEntities(alla, "SCR_RefPreviewEntity", GetGame().GetWorld(), sp, inget, EPreviewEntityFlag.IGNORE_PREFAB | EPreviewEntityFlag.ONLY_EDITABLE));
+		if (!re)
+		{
+			Say("FEL flytta: ingen forhandsvisning");
+			return;
+		}
+		vector p = e.GetOrigin() + Vector(dx, 0, dz);
+		p[1] = Y(p[0], p[2]);
+		vector t[4];
+		Math3D.AnglesToMatrix(Vector(e.GetYawPitchRoll()[0] + vrid, 0, 0), t);
+		t[3] = p;
+		re.ApplyReference(SCR_EditorPreviewParams.CreateParams(t, verticalMode: EEditorTransformVertical.TERRAIN));
+		delete re;
+		Say("flyttad till " + V(e.GetOrigin()));
+	}
+
+	static void Dekaler(IEntity e, notnull array<string> ut)
+	{
+		if (DecalEntity.Cast(e))
+			ut.Insert(V(e.GetOrigin()) + " skala " + e.GetScale().ToString(-1, 2) + " ner " + V(e.GetWorldTransformAxis(2)));
+		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
+			Dekaler(b, ut);
+	}
+
 	static void Kam(vector a, vector b)
 	{
 		SCR_ManualCamera mc = SCR_ManualCamera.Cast(GetGame().GetCameraManager().CurrentCamera());
@@ -344,6 +383,11 @@ class SO_ForskProv
 			return;
 		tw.SetIsDayAutoAdvanced(false);
 		tw.SetTimeOfTheDay(t, true);
+		float upp;
+		float ner;
+		tw.GetSunriseHour(upp);
+		tw.GetSunsetHour(ner);
+		Say("SOL upp " + upp.ToString(-1, 2) + " ner " + ner.ToString(-1, 2) + " nu " + t.ToString(-1, 2));
 	}
 
 	static void Alla(IEntity e, notnull array<IEntity> ut)
@@ -572,6 +616,16 @@ class SO_ForskProv
 			Yta(s_aEnt[i], v);
 		else if (v[1] == "komp" && i >= 0)
 			Komp(s_aEnt[i]);
+		else if (v[1] == "dekaler" && i >= 0 && s_aEnt[i])
+		{
+			array<string> dk = {};
+			Dekaler(s_aEnt[i], dk);
+			Say("DEKALER " + v[2] + " antal " + dk.Count().ToString());
+			for (int d2 = 0; d2 < dk.Count() && d2 < 3; d2++)
+				Say("DEKAL " + dk[d2]);
+		}
+		else if (v[1] == "flytta" && i >= 0 && s_aEnt[i])		// flytta <namn> <dx> <dz> <vridning>, som när Game Master flyttar det som redan står
+			Flytta(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat(), v[5].ToFloat());
 		else if (v[1] == "ljus" && i >= 0 && s_aEnt[i])		// ljus <namn> <styrka> <räckvidd>
 			Say(string.Format("ljus %1 antal %2", v[3], Ljus(s_aEnt[i], v[3].ToFloat(), v[4].ToFloat(), v.Count() > 5 && v[5] == "1")));
 		else if (v[1] == "kollision")

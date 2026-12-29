@@ -200,7 +200,7 @@ def lysror():
 
 
 LV_DAG = 10.4                                                                       # SO_LampComponent följer solen: samma styrka som är lagom på dagen bländar på natten
-LV = 6                                                                              # ljusstyrkan väljs efter prov i Workbench (steget ljus)
+LV = 5.7                                                                             # ljusstyrkan väljs efter prov i Workbench (steget ljus)
 
 
 def assigns(par, key, fast={}):
@@ -314,9 +314,15 @@ def prefabar():
     TITEL[prel("Grind")] = "Fsk_Grind_Stolpar"
 
 
+DEKALSKRIPT = lambda k: f'  SO_GroundDecalsComponent "{{{gid("gd:" + k)}}}" {{\n  }}\n'
+
+
 def dekal(nyckel, emat, xyz, sk, djup, yaw=0, ind=" "):
-    """Dekal som ligger på marken och bara där (TerrainOnly), och som tar bort kartans gräs (ClutterOccluder). djup räknas nedåt från xyz."""
-    t = f'DecalEntity : "{ref("Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et")}" {{\n ID "{gid("id:" + nyckel)}"\n components {{\n  Hierarchy "{{{gid("hi2:" + nyckel)}}}" {{\n  }}\n }}\n coords {f3(xyz)}\n angles -90 {yaw} 0\n scale {sk}\n FarPlane {djup:g}\n TerrainOnly 1\n ClutterOccluder 1\n Mat "{egen(mrel(emat))}"\n}}\n'
+    """Dekal som ligger på marken och bara där (TerrainOnly), och som tar bort kartans gräs (ClutterOccluder). djup räknas nedåt från xyz.
+    Varje sort är en egen prefab: SO_GroundDecalsComponent skapar dem på nytt när huset flyttas, och då följer bara läge, vridning och skala med."""
+    n = f"{P}/Delar/SO_Fsk_Dekal_{emat}_{djup:g}.et".replace("1.", "1_")
+    ut(n, f'DecalEntity : "{ref("Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et")}" {{\n ID "{gid("root:" + n)}"\n components {{\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n FarPlane {djup:g}\n TerrainOnly 1\n ClutterOccluder 1\n Mat "{egen(mrel(emat))}"\n}}\n', EP)
+    t = f'DecalEntity : "{egen(n)}" {{\n ID "{gid("id:" + nyckel)}"\n coords {f3(xyz)}\n angles -90 {yaw} 0\n scale {sk}\n}}\n'
     return "".join(ind + r + "\n" for r in t.splitlines())
 
 
@@ -325,13 +331,13 @@ def barmark():
     ut(mrel("barmark"), f'MatPBRDecal : "{ref("Assets/Decals/Dirt/Patch/Data/Decal_DirtPatch_01.emat")}" {{\n SortBias 2\n}}\n', "EMATResourceClass")
     for n, a, c in (("matta", "Matta_A", ".55 .68 .50 1"),):
         ut(mrel(n), f'MatPBRDecal {{\n Color {c}\n AlphaTest 0.02\n AlphaMul 1\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel("Matta_BCR"))}"\n OpacityMap "{egen(trel(a))}"\n NormalPower 1\n NMOMap "{egen(trel("Matta_NMO"))}"\n}}\n', "EMATResourceClass")
-    ut(f"{P}/SO_Fsk_Barmark.et", f'GenericEntity {{\n ID "{gid("root:barmark")}"\n components {{\n  Hierarchy "{{{gid("hi:barmark")}}}" {{\n  }}\n }}\n {{\n{dekal("barmark", "barmark", (0, .3, 0), 1.9, 1.5)} }}\n}}\n', EP)
+    ut(f"{P}/SO_Fsk_Barmark.et", f'GenericEntity {{\n ID "{gid("root:barmark")}"\n components {{\n  Hierarchy "{{{gid("hi:barmark")}}}" {{\n  }}\n{DEKALSKRIPT("barmark")} }}\n {{\n{dekal("barmark", "barmark", (0, .3, 0), 1.9, 1.5)} }}\n}}\n', EP)
     for i, n in enumerate(("Grasmatta_01", "Grasmatta_02")):
         k = "g:" + n
-        ut(f"{P}/SO_Fsk_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{egen(f"{A}/SO_Fsk_{n}.xob")}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90 * i) + (dekal(k + ":nott", "barmark", (.5, .6, -.4), 1.7, 1.7, 40) if i else "")} }}\n}}\n', EP)
+        ut(f"{P}/SO_Fsk_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{egen(f"{A}/SO_Fsk_{n}.xob")}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n{DEKALSKRIPT(k)} }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90 * i) + (dekal(k + ":nott", "barmark", (.5, .6, -.4), 1.7, 1.7, 40) if i else "")} }}\n}}\n', EP)
 
     k = "g:Grasmatta_03"                                                            # utan strån: under golv, ramper och sandlåda
-    ut(f"{P}/SO_Fsk_Grasmatta_03.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90)} }}\n}}\n', EP)
+    ut(f"{P}/SO_Fsk_Grasmatta_03.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n{DEKALSKRIPT(k)} }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90)} }}\n}}\n', EP)
 
 
 def kring_huset():
@@ -425,6 +431,7 @@ def hus():
     t = f'''SCR_DestructibleBuildingEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et")}" {{
  ID "F0DBA538AC2A0552"
  components {{
+{DEKALSKRIPT("hus")}
   MeshObject "{{506EDA9D46FC6C06}}" {{
 {assigns([(k, k) for k in ("EXT_Walls", "EXT_Roof", "EXT_Details", "INT_Walls", "MLOD")], "hus:", {"EXT_Walls": "64F48555C6277A45", "MLOD": "64F48555C6277A3A"})}  }}
   SCR_DestructibleBuildingComponent "{{5D7E937B62062DE5}}" {{

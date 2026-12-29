@@ -14,7 +14,7 @@ from PIL import Image  # noqa: E402
 K, gen, MOD, SRC, TMP, skriv = F.K, F.gen, F.MOD, F.SRC, F.TMP, F.skriv
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
-SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta", "SO_Forskola_01_Backe": "gm_hus", "SO_Forskola_01_Gard_Backe": "gm_gard"}
+SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta", "SO_Forskola_01_Backe": "gm_backe", "SO_Forskola_01_Gard_Backe": "gm_gardbacke"}
 bref = lambda n: f'{{{K.gid("BILD" + n)}}}{BILD}/{n}.edds'
 NY = re.compile(r"/Nordic/Forskola/|SkandinaviskaObjekt/(E_SO_Forskol|SO_Forskol|SO_Fsk_)")
 
@@ -36,6 +36,13 @@ def bilder():
     ark.save(TMP / "menybilder.jpg", quality=88)
 
 
+def importera_bilder():
+    bilder()
+    shutil.rmtree(SRC / "Scripts", ignore_errors=True)                              # importen ska inte falla på provskriptet
+    F.lampskript()
+    return K.imp((), [SRC / BILD / f"{n}.tif" for n in SKOTT])
+
+
 def installera():
     n = 0
     for d in ("Assets", "Prefabs", "UI"):
@@ -48,7 +55,8 @@ def installera():
                     m.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, m)
                     n += 1
-    skriv(MOD / F.LAMPA, (HERE / "SO_LampComponent.c").read_text(encoding="utf-8"))
+    for r in F.SKRIPT:
+        skriv(MOD / r, (HERE / Path(r).name).read_text(encoding="utf-8"))
     print("filer lagda i mod", n)
     mf = K.ROOT / "tools/gm/matt.txt"                                       # delas med andra: läs om strax före
     t = mf.read_bytes().decode("utf-8")
@@ -73,7 +81,8 @@ def ur_mod():
     shutil.rmtree(ny, ignore_errors=True)
     for d in ("Scripts", "Worlds"):
         shutil.copytree(SRC / d, ny / d)
-    (ny / F.LAMPA).unlink(missing_ok=True)                                           # finns i mod\ nu
+    for r in F.SKRIPT:
+        (ny / r).unlink(missing_ok=True)                                           # finns i mod\ nu
     shutil.copyfile(SRC / "addon.gproj", ny / "addon.gproj")
     K.SRC = ny
 
@@ -87,7 +96,7 @@ def slot(nat):
             def prov():
                 ur_mod()
                 return K.spel(rensa=False)
-            for s, f in (("bilder", lambda: K.imp((), [SRC / BILD / f"{n}.tif" for n in SKOTT])), ("installera", installera), ("prov", prov), *((("nat", lambda: F.nat(False)),) if nat else ())):
+            for s, f in (("menybilder", lambda: F.spel("gm")), ("bilder", importera_bilder), ("installera", installera), ("prov", prov), *((("nat", lambda: F.nat(False)),) if nat else ())):
                 ok = f()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
