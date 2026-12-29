@@ -4,6 +4,8 @@ FSK = ("farg", "bjork", "malat_falu", "malat_ljus", "malat_gra", "golv_gra", "go
 MAT = {
     **{"p" + n: ("Bst_P" + n, None, 1, 1, 0, "plaster") for n in ("tegel", "puts", "plat", "golv", "dekal", "inne", "mobel", "ute", "stig")},                       # gemensamt slitage, ../tex_patina.py
     "ptegell": ("Bst_Ptegel", None, 1, 1, 0, "plaster"), "pputsl": ("Bst_Pputs", None, 1, 1, 0, "plaster"), "pgolvl": ("Bst_Pgolv", None, 1, 1, 0, "plaster"), "pinnel": ("Bst_Pinne", None, 1, 1, 0, "plaster"), "pmur": ("Bst_Pute", None, 1, 1, 0, "plaster"),                                  # samma bilder, svagare: se STYRKA
+    "bgjut": ("Bst_Gjut", (.60, .58, .55), 1, 1, 0, "metal"), "brost": ("Bst_Gjut", (.52, .27, .17), 1, 1.15, 0, "metal"), "bmotgron": ("Bst_Gjut", (.19, .34, .24), 1, .8, 0, "metal"), "bmotbla": ("Bst_Gjut", (.18, .29, .42), 1, .8, 0, "metal"), "balu": ("Bst_Galv", (.60, .58, .54), 1, .85, .3, "metal"), "bolja": (SD + "Metal/ST_MetalPaint_Mate_1m", (.012, .010, .008), 1, .35, 0, "metal"),
+    "bgalv": ("Bst_Galv", None, 1, 1, .3, "metal"), "bvit": ("Bst_Vit", None, 1, 1, 0, "wood"), "btrapp": ("Bst_Betong", None, 1, 1, 0, "concrete"),
     "grafik": ("Bst_Grafik", None, 1, 1, 0, "metal"), "larm": ("Bst_Larm", (.030, .034, .046), 1, 1, 0, "fabric"), "larm_gul": ("Bst_Larm", (.36, .24, .075), 1, 1, 0, "fabric"),
     "tegel": (SD + "Brick/ST_Bricks_Clean_01", (.47, .40, .235), 1, 1, 0, "brick"), "puts": (SD + "Plaster/ST_Plaster_Clean_White_01", (.56, .545, .475), 1, 1, 0, "plaster"),
     "platrod": (SD + "Metal/ST_MetalPaint_Mate_1m", (.205, .030, .022), 1, 1.8, 0, "metal"), "platsvart": (SD + "Metal/ST_MetalPaint_Mate_1m", (.035, .037, .04), 1, 1.8, 0, "metal"),

@@ -4,7 +4,7 @@ BORT = ("ShelfBarracks_01", "Chair_*", "PlantRoom_04", "CabinetMetal_01_*", "Wor
 INNE = [("Trasmatta", 4.86, .064, -.80, 2.5),
     # omklädning
     ("Larmstall_1", -2.18, .055, -5.44, 90), ("Larmstall_2", -2.18, .055, 1.16, 90), ("Bank", -1.12, .055, -5.44, 90), ("Bank", -1.12, .055, 1.16, 90), ("Luftstall", 1.78, .055, -3.20, 270), ("Tvattho", 1.78, .055, -6.50, 270),
-    ("Affisch_Varnare", 1.20, 1.72, -7.145, 0), ("Affisch_Oppet", -1.62, 1.72, 2.775, 180), ("Skylt_led", 1.785, 1.72, .45, 270), ("Skylt_dag", 1.785, 2.02, -1.50, 270), ("Skylt_wc", 1.785, 1.72, -6.04, 270), ("Skylt_torn", .78, 1.72, 2.775, 180), ("Skylt_hall", -2.185, 1.72, -.56, 90),
+    ("Affisch_Varnare", 1.20, 1.72, -7.145, 0), ("Affisch_Oppet", -1.32, 1.72, 2.775, 180), ("Skylt_led", 1.785, 1.72, .45, 270), ("Skylt_dag", 1.785, 2.02, -1.50, 270), ("Skylt_wc", 1.785, 1.72, -6.04, 270), ("Skylt_torn", .78, 1.72, 2.775, 180), ("Skylt_hall", -2.185, 1.72, -.56, 90),
     # tornet
     ("Slangtork", -1.85, .05, 4.21, 90), ("Brandslackare", 1.78, .25, 6.6, 270),
     # vagnhallen
