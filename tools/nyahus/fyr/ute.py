@@ -99,7 +99,7 @@ STEG = ((.75, 4.64, 13.6), (.56, 4.81, 13.9), (.37, 5.40, 18.4), (.18, 5.90, 23.
 def trappa():
     """Kråkskär: omgjutna steg med hela kanter utanpå de gamla. De går ner i marken för sluttande tomter."""
     for j, (y1, r1, hv) in enumerate(STEG):
-        n = form.nn(14, 6); hv += (.0, .22, .44)[j % 3]; V = [math.radians(-hv + 2 * hv * i / n) for i in range(n + 1)]; R = r1 + .068; y1 += .0015 * (j % 2)
+        n = form.nn(14, 6); hv += .055 * ((j * 7) % 18); V = [math.radians(-hv + 2 * hv * i / n) for i in range(n + 1)]; R = r1 + .068; y1 += .0015 * (j % 2)
         platta([(R * sin(a), R * cos(a)) for a in V] + [((r1 - .62) * sin(a), (r1 - .62) * cos(a)) for a in (V[-1], V[0])], min(y1 - .40, -.27 * R - 1.0), y1 + .026, "btrapp", .012)      # ner under marken också i 15 graders lutning
         if j > 7:
             for a in (-2 / 3, 0, 2 / 3):
