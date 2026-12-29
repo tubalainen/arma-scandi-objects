@@ -28,6 +28,14 @@ def form(f):
     bal = steg(V[:, 2], .86, 1.02) * (1 - steg(V[:, 2], 1.22, 1.38)) * ~arm
     V[:, 0] *= 1 + .05 * bal
     V[:, 1] -= .022 * bal * (V[:, 1] < 0)
+    E = np.array([(q[i], q[(i + 1) % len(q)]) for q in f.F for i in range(len(q))])     # muskler syns inte genom en tjock rock: bål och armar slätas
+    n = np.bincount(E.ravel(), minlength=len(V))[:, None]
+    m = (steg(V[:, 2], .98, 1.06) * (1 - steg(V[:, 2], 1.36, 1.43)) * (1 - steg(abs(V[:, 0]), .40, .48)))[:, None]
+    for _ in range(45):
+        S_ = np.zeros_like(V)
+        np.add.at(S_, E[:, 0], V[E[:, 1]])
+        np.add.at(S_, E[:, 1], V[E[:, 0]])
+        V += (S_ / np.maximum(n, 1) - V) * .5 * m
 
 
 f = Figur(IN, "male", form)
@@ -48,12 +56,12 @@ h, R["handV"] = f.grepp_vid("handV", (-.10, -.98, -.10), (0, -.05, 1), (.389, -.
 R["overV"], R["underV"] = f.na("overV", "underV", h, (.55, .45, -.75))
 h, R["handH"] = f.grepp_vid("handH", (.62, -.70, -.30), RR, (.389, -.150, .8115), RULLE)
 R["overH"], R["underH"] = f.na("overH", "underH", h, (-.55, .55, -.6))
-FOTMAL = {"V": (.20, -.17), "H": (-.125, .035)}
+FOTMAL = {"V": (.175, -.10), "H": (-.125, .035)}
 f.pose(R, G)
 for q in "VH":
     ank = Vector(f.B["fot" + q][0])
     R["lar" + q], R["vad" + q] = f.na("lar" + q, "vad" + q, (*FOTMAL[q], ank.z), (.25 if q == "V" else -.18, -1, 0))
-    R["fot" + q] = Matrix.Rotation(math.radians(16 if q == "V" else -14), 3, "Z")
+    R["fot" + q] = Matrix.Rotation(math.radians(16 if q == "V" else -14), 3, "Z") @ Matrix.Rotation(math.radians(7.2), 3, "X")   # klacken lyfter hälen
 f.pose(R, G)
 KV = f.stall(V, W)
 fot = {q: KV[f.vikt("fot" + q) > .5] for q in "VH"}
@@ -141,10 +149,10 @@ def kappa(*_):
 ingen = np.zeros(len(V), bool)
 ingen[[i for q in F[:2] for i in q]] = True                                  # tyg() vill ha några ytor att börja med; extra byter ut dem
 PLAGG = {
-    "byxor": dict(valj=(V[:, 2] > .425) & (V[:, 2] < 1.0) & (ARM < .3), ut=.012, krymp=-.30, styv=1.4, massa=.25, bilder=66, pinna=lambda p, w: 1. if p[2] > .955 or p[2] < .455 else 0.),
-    "rock": dict(valj=((V[:, 2] > .94) & (V[:, 2] < 1.445) & (ARM < .5)) | ((ARM >= .3) & (V[:, 2] > .905) & (f.vikt("hand") < .5)), ut=.013, krymp=-.045, styv=1.0, massa=.3, bilder=66,
+    "byxor": dict(valj=(V[:, 2] > .425) & (V[:, 2] < 1.0) & (ARM < .3), ut=.014, krymp=-.20, styv=2.2, massa=.25, bilder=66, pinna=lambda p, w: 1. if p[2] > .955 or p[2] < .455 else 0.),
+    "rock": dict(valj=((V[:, 2] > .94) & (V[:, 2] < 1.445) & (ARM < .5)) | ((ARM >= .3) & (V[:, 2] > .905) & (f.vikt("hand") < .5)), ut=.020, krymp=-.03, styv=2.0, massa=.3, bilder=66,
                  pinna=lambda p, w: 1. if (abs(p[0]) < .24 and (p[2] < 1.035 or p[2] > 1.40)) or (abs(p[0]) > .27 and p[2] < .945) else .04),
-    "skort": dict(valj=ingen, ut=0, krymp=-.02, styv=1.6, massa=.3, bilder=76, kropp=V + N * (.030 * bredd)[:, None], extra=ringar(1.030, .735, 18, .0052, .020), pinna=lambda p, w: 1. if p[2] > 1.0 else 0.),
+    "skort": dict(valj=ingen, ut=0, krymp=-.02, styv=1.6, massa=.3, bilder=76, kropp=V + N * (.040 * bredd)[:, None], extra=ringar(1.030, .735, 18, .0080, .026), pinna=lambda p, w: 1. if p[2] > 1.0 else 0.),
     "kappa": dict(valj=ingen, ut=0, krymp=-.02, styv=1.2, massa=.35, bilder=100, kropp=V + N * (.034 * np.clip((V[:, 2] - .45) / .1, 0, 1) * (V[:, 2] < 1.43))[:, None], extra=kappa, pinna=lambda p, w: 1. if p[2] > 1.425 else 0.),
 }
 TY = {}
@@ -251,22 +259,35 @@ sp = [pc + MR @ Vector((x, 0, z)) for x, z in ((-.034, -.036), (.034, -.036), (.
 slinga("spanne", [sp, [pc + MR @ Vector((0, -.004, -.036)), pc + MR @ Vector((0, -.004, .036))]], lambda t, k: .0055, 8, BRONS)
 KN, KM = 132, 10
 BR, BT = f.R["brost"], f.T["brost"]
-kr = [[None] * KN for _ in range(KM)]
+kappb = BVHTree.FromPolygons([tuple(p) for p in TY["kappa"][0]], [q for q in TY["kappa"][1]])
+XY, Z = np.zeros((KM, KN, 2)), np.zeros((KM, KN))
 for i in range(KN):                                                         # från halsen ut över axlarna, öppen fram, uddkant
-    a = 2 * math.pi * (.025 + .95 * i / (KN - 1))
-    ut_ = 1 + .16 * abs(math.sin(a))
+    a = 2 * math.pi * (.022 + .956 * i / (KN - 1))
     for j in range(KM):
         t = j / (KM - 1)
-        r = (.060 + .104 * t + (.009 * abs(math.sin(a * 11)) if t > .99 else 0)) * (1 + (ut_ - 1) * t)
-        p = BR @ Vector((math.sin(a) * r, -.012 - math.cos(a) * r * .95, 1.468 - .018 * t)) + BT
-        n = rockb.ray_cast(p + Vector((0, 0, .12)), Vector((0, 0, -1)))[0]
-        kr[j][i] = [p, (n.z if n else p.z - .20) + .015]
-    z = [q[1] for q in kr[0:]and [kr[j][i] for j in range(KM)]]
-    for j in range(KM):                                                     # aldrig brantare inåt än rocken, slät linje från halsen
-        t = j / (KM - 1)
-        lin = kr[0][i][0].z * (1 - t) + z[-1] * t + .014 * math.sin(math.pi * t)
-        kr[j][i][0].z = max(lin, z[j] if t > .25 else lin) + .003 * math.sin(a * 22) * t
-o = objekt("krage", [tuple(q[0]) for rad in kr for q in rad], rutnat(KM, KN), BRONS)
+        r = (.062 + .112 * t) * (1 + .30 * abs(math.sin(a)) * t)
+        p = BR @ Vector((math.sin(a) * r, -.010 - math.cos(a) * r * .92, 1.47)) + BT
+        n = [q.z for b in (rockb, kappb) for q in [b.ray_cast(p + Vector((0, 0, .12)), Vector((0, 0, -1)))[0]] if q and q.z < p.z + .04]
+        XY[j, i], Z[j, i] = p.xy, max(n, default=np.nan)
+hals_ = (BR @ Vector((0, -.01, 1.472)) + BT).z
+for j in range(KM):                                                         # luckor fylls, sedan en stel slät yta som ligger ovanpå alla veck
+    m_ = np.isnan(Z[j])
+    Z[j, m_] = np.interp(np.flatnonzero(m_), np.flatnonzero(~m_), Z[j, ~m_]) if (~m_).any() else hals_ - .10 * j / KM
+T2 = np.linspace(0, 1, KM)[:, None]
+for _ in range(30):
+    Zp = np.pad(Z, ((1, 1), (2, 2)), mode="edge")
+    Z = np.maximum(Z, (Zp[:-2, 2:-2] + Zp[2:, 2:-2] + Zp[1:-1, :-4] + Zp[1:-1, 4:] + Zp[1:-1, 1:-3] + Zp[1:-1, 3:-1]) / 6) if _ < 12 else (Zp[:-2, 2:-2] + Zp[2:, 2:-2] + Zp[1:-1, 1:-3] + Zp[1:-1, 3:-1]) / 4
+Z = Z + .016
+Z = Z * steg(T2, 0, .35) + (hals_ + (Z[-1] - hals_) * T2 ** .8) * (1 - steg(T2, 0, .35))
+kr = []
+for j in range(KM):
+    for i in range(KN):
+        a = 2 * math.pi * (.022 + .956 * i / (KN - 1))
+        udd = .011 * abs(math.sin(a * 11)) if j == KM - 1 else 0
+        c_ = np.array((BR @ Vector((0, -.01, 1.47)) + BT).xy)
+        d_ = (XY[j, i] - c_) / (np.linalg.norm(XY[j, i] - c_) + 1e-9)
+        kr.append((*(XY[j, i] + d_ * udd), Z[j, i] - udd * .5 + .003 * math.sin(a * 22) * T2[j, 0]))
+o = objekt("krage", kr, rutnat(KM, KN), BRONS)
 mod(o, "SMOOTH", factor=.35, iterations=2)
 mod(o, "SOLIDIFY", thickness=.006, offset=1)
 w = np.zeros((1, len(f.NAMN)))
@@ -409,7 +430,9 @@ slinga("fjader", strn, lambda t, k: .0042 * (1 - .55 * t), 5, BRONS, .55)
 slinga("fjaderskaft", [[HM @ Vector(p) for p in ax]], lambda t, k: .0045 * (1 - .7 * t), 6, BRONS)
 
 # ------------------------------------------------------------------ sockeln
-Z0 = -.040
+LAG = {n + q: min(x.co.z for x in bpy.data.objects[n + q].data.vertices) for n in ("sula", "klack") for q in "VH"}
+print("mot plattan", {k: round(x, 4) for k, x in LAG.items()})
+Z0 = max(LAG.values()) - .001                                               # sulorna sjunker några mm i plattan, som gjutet i ett
 o = objekt("platta", [(x, y, z) for z in (Z0 - .055, Z0) for x, y in ((-.40, -.42), (.52, -.42), (.52, .34), (-.40, .34))], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], BRONS, False)
 mod(o, "BEVEL", width=.010, segments=3)
 
@@ -424,6 +447,17 @@ block("sockel1", T_ - .12, T_, .56, .50, .022)
 block("sockel2", T_ - .95, T_ - .12, .50, .44, .012)
 block("sockel3", T_ - 1.15, T_ - .95, .60, .54, .022)
 block("sockel4", T_ - 1.75, T_ - 1.15, .74, .68, .015)
+yf = -.04 - .44
+o = objekt("skylt", [(.06 + x * .30, y, T_ - .52 + z * .125) for y in (yf + .01, yf - .012) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3), (7, 6, 5, 4), (4, 5, 1, 0), (5, 6, 2, 1), (6, 7, 3, 2), (7, 4, 0, 3)], BRONS, False)
+mod(o, "BEVEL", width=.006, segments=2)
+for txt, z, st_ in (("MÅNS STAKE", .035, .078), ("STADENS GRUNDLÄGGARE", -.030, .036), ("1641", -.090, .042)):   # påhittat namn
+    bpy.ops.object.text_add(location=(.06, yf - .012, T_ - .52 + z), rotation=(math.pi / 2, 0, 0))
+    o = bpy.context.object
+    o.data.body, o.data.size, o.data.align_x, o.data.extrude, o.data.bevel_depth, o.data.resolution_u = txt, st_, "CENTER", .003, .0008, 4
+    bpy.ops.object.convert(target="MESH")
+    o.name = "text" + txt[:4]
+    o.data.materials.clear()
+    o.data.materials.append(BRONS)
 bpy.ops.wm.save_as_mainfile(filepath=BLEND, compress=True)
 mark = bild.material("mark", (.20, .20, .19), 0, .9)
 objekt("mark", [(-30, -30, T_ - 1.32), (30, -30, T_ - 1.32), (30, 30, T_ - 1.32), (-30, 30, T_ - 1.32)], [(0, 1, 2, 3)], mark, False)
@@ -431,7 +465,7 @@ m = Vector((.05, -.05, .45))
 fm = Vector((.05, -.05, .95))
 hc = hv((0, -.06, 1.60))
 VYER = {"hel": ((-1.2, -6.6, .4), m, 62), "fram": ((-.7, -5.0, 1.2), fm, 72), "snett": ((3.0, -3.9, 1.3), fm, 72), "hoger": ((-3.6, -3.3, 1.3), fm, 72), "bak": ((1.4, 4.8, 1.5), fm, 72),
-        "ansikte": (hc + Vector((.35, -1.6, .02)), hc, 75), "kropp": ((-.5, -3.4, 1.2), (0, -.1, 1.05), 75), "ben": ((-.8, -3.0, .5), (.05, -.1, .32), 70), "handV": (STANG + Vector((-.3, -1.3, 1.35)), STANG + Vector((0, 0, 1.15)), 75), "handH": (RULLE + Vector((-.5, -1.2, .2)), RULLE, 75)}
+        "ansikte": (hc + Vector((.35, -1.6, .02)), hc, 75), "kropp": ((-.5, -3.4, 1.2), (0, -.1, 1.05), 75), "skylt": ((.5, -2.6, T_ - .3), (.06, -.4, T_ - .5), 75), "ben": ((-.8, -3.0, .5), (.05, -.1, .32), 70), "handV": (STANG + Vector((-.3, -1.3, 1.35)), STANG + Vector((0, 0, 1.15)), 75), "handH": (RULLE + Vector((-.5, -1.2, .2)), RULLE, 75)}
 for b in BILDER:
     if b:
         bild.ta(f"{UT}{b}.png", *(tuple(x) if not isinstance(x, (int, float)) else x for x in VYER[b]))

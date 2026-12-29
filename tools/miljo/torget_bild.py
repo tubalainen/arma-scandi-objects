@@ -3,6 +3,7 @@ import bpy, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bild
 from mil_mat import MAT, BAKAT
+import slitage
 IN, UT, *VAL = sys.argv[sys.argv.index("--") + 1:]
 S = os.environ.get("PEL", "")
 SCENER = {                                                                   # namn: ([(modell, x)], kamera, mål, lins, lod)
@@ -79,7 +80,7 @@ def tex(n, bcr, a):
     return m
 
 
-VX = {"VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
+VX = {"VxAvenTorr": ("avenbok", (1.25, .80, .42)), "VxGras": ("gras", (1.4, 1.5, 1.1)), "VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
 
 
 def vaxt(k):
@@ -144,9 +145,55 @@ def spelmat(k, stam, farg, ti, ro, me):
     return m
 
 
+def vader(k, m, grupp, typ):
+    """Som MatPBRMulti med GlobalMCRMap och MaskMap på UV set 2."""
+    t = m.node_tree
+    l, p, N = t.links, t.nodes["Principled BSDF"], lambda n: t.nodes.new("ShaderNode" + n)
+    u2, mc, ma, se = N("UVMap"), N("TexImage"), N("TexImage"), N("SeparateColor")
+    u2.uv_map = "UVMap2"
+    for i, x in ((mc, "MCR"), (ma, "MASK")):
+        i.image = bpy.data.images.load(f"{IN}/Data/SO_Miljo_{grupp}_{x}.tif")
+        i.image.colorspace_settings.name, i.image.alpha_mode = "Non-Color", "CHANNEL_PACKED"
+        l.new(u2.outputs[0], i.inputs[0])
+    l.new(ma.outputs[0], se.inputs[0])
+    ut = p.inputs["Base Color"].links[0].from_socket
+    LAG = {"sten": (("Granite_Lichen_DT_01", (1.15, 1.13, 1.0), 2), ("ST_Moss_Green_01", (.34, .42, .27), 2)), "jarn": (("ST_Metal_Rust_01", (.62, .56, .52), 3),), "tra": (("ST_WoodPlain_Rough_01", (.33, .30, .26), 1), ("ST_Moss_Green_01", (.34, .42, .27), 2))}[typ]
+    for i, (fil, c, ti) in enumerate(LAG):
+        uv, mp, b, x, y = N("UVMap"), N("Mapping"), N("TexImage"), N("MixRGB"), N("MixRGB")
+        uv.uv_map, mp.inputs["Scale"].default_value = "UVMap", (ti, ti, 1)
+        b.image = bpy.data.images.load(f"{IN}/../spel/{fil}_BCR.png")
+        b.image.alpha_mode = "CHANNEL_PACKED"
+        x.blend_type, x.inputs[0].default_value, x.inputs[2].default_value = "MULTIPLY", 1, (*c, 1)
+        l.new(uv.outputs[0], mp.inputs[0]), l.new(mp.outputs[0], b.inputs[0]), l.new(b.outputs[0], x.inputs[1])
+        l.new(se.outputs[i], y.inputs[0]), l.new(ut, y.inputs[1]), l.new(x.outputs[0], y.inputs[2])
+        ut = y.outputs[0]
+    a, d, ga = N("VectorMath"), N("VectorMath"), N("Gamma")                 # kartan ligger sist, även över lav och mossa, och räknas i sRGB
+    ga.inputs[1].default_value = 2.2
+    a.operation, d.operation, d.inputs[3].default_value = "MULTIPLY", "SCALE", 2 ** 2.2 * slitage.LJUS(k.split("_")[0])
+    l.new(ut, a.inputs[0]), l.new(mc.outputs[0], ga.inputs[0]), l.new(ga.outputs[0], a.inputs[1]), l.new(a.outputs[0], d.inputs[0])
+    l.new(d.outputs[0], p.inputs["Base Color"])
+    rs = p.inputs["Roughness"].links[0].from_socket
+    q = N("Math")
+    q.operation, q.use_clamp = "MULTIPLY_ADD", True
+    q.inputs[1].default_value = 1
+    r0 = N("Math")
+    r0.operation, r0.inputs[1].default_value = "SUBTRACT", .5
+    l.new(mc.outputs[1], r0.inputs[0]), l.new(rs, q.inputs[0]), l.new(r0.outputs[0], q.inputs[2]), l.new(q.outputs[0], p.inputs["Roughness"])
+
+
 def matr(k):
     if k in MATR:
         return MATR[k]
+    if "_" in k:
+        t, g = k.split("_")
+        MATR.pop(t, None)
+        m = matr(t)
+        MATR.pop(t)
+        m.name = k
+        if not os.environ.get("RENT"):
+            vader(k, m, g, "jarn" if t in slitage.JARN else "tra" if t in slitage.TRA else "sten")
+        MATR[k] = m
+        return m
     if k in VX:
         MATR[k] = vaxt(k)
         return MATR[k]
@@ -180,11 +227,11 @@ def matr(k):
 
 def hamta(n, l):
     if (n, l) not in HIT:
-        with bpy.data.libraries.load(f"{IN}/SO_{n}.blend") as (a, b):
+        with bpy.data.libraries.load(f"{IN}/{'slit/' if os.path.exists(f'{IN}/slit/SO_{n}.blend') else ''}SO_{n}.blend") as (a, b):
             b.objects = [x for x in a.objects if x == f"{n}_LOD{l}"]
         o = b.objects[0]
         for s in o.material_slots:
-            s.material = matr(s.material.name.split("_")[2].split(".")[0])
+            s.material = matr("_".join(s.material.name.split(".")[0].split("_")[2:-1]))
         HIT[n, l] = o
     return HIT[n, l]
 

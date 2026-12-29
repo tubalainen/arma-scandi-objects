@@ -65,6 +65,9 @@ KVIST = (BJ(60, 176, 300, 270), BJ(75, 284, 300, 402), BJ(134, 400, 300, 484), B
 RIS = (BJ(262, 8, 360, 174, "ner"), BJ(364, 8, 480, 174, "ner"))                                       # upprätta ris
 TOFS = (BJ(710, 193, 773, 230), BJ(595, 286, 651, 332), BJ(735, 416, 793, 492, "upp"), BJ(705, 288, 748, 332, "upp"), BJ(612, 144, 672, 168), BJ(110, 64, 246, 138, "upp"))
 BEG = lambda *a, fot="ner": r("VxBegonia", *a, 2000, 2000, fot)
+GR = lambda *a: r("VxGras", *a, 1024, 1024)
+GRAS = (GR(298, 600, 530, 1005), GR(575, 596, 770, 1005), GR(765, 650, 1000, 1005))
+AX = (GR(300, 100, 550, 1005), GR(0, 95, 130, 1005))
 B_BLAD = (BEG(35, 645, 336, 988), BEG(378, 618, 682, 992), BEG(35, 645, 336, 988), BEG(726, 733, 968, 988))
 B_OPPEN = {"rod": BEG(20, 82, 246, 385), "rosa": BEG(260, 80, 490, 383), "vit": BEG(502, 80, 723, 390)}
 B_KLASE = {"rod": BEG(20, 412, 248, 625), "rosa": BEG(258, 412, 486, 625), "vit": BEG(498, 405, 725, 616)}
@@ -353,6 +356,18 @@ def ljung(m, p, s, rng, topp=.35):
         a = v + j * 2.39996
         d = Vector((sin(a), 0, cos(a)))
         kort(m, p - UPP * .015 + d * .012, UPP + d * (.10 + .10 * j), Vector((sin(a + 1.2), .1, cos(a + 1.2))), rng.uniform(.20, .27) * s * (1 - .03 * j), LJUNG, (0, topp), TREV(j), None, .08, 2 if j < 2 else 1)
+
+
+def gras(m, p, s, rng, ax=0, topp=.35):
+    """Grästuva: korta blad åt alla håll, ibland ett strå med ax. s = höjden i meter."""
+    p, v = Vector(p), rng.uniform(0, 3)
+    for j in range(5):
+        a = v + j * 2.39996
+        d = Vector((sin(a), 0, cos(a)))
+        kort(m, p - UPP * .02 + d * .02, UPP + d * rng.uniform(.15, .55), Vector((sin(a + 1.3), .1, cos(a + 1.3))), s * rng.uniform(.75, 1.15), rng.choice(GRAS), (0, topp), TREV(j), None, rng.uniform(.05, .25), 2 if j < 2 else 1)
+    for j in range(ax):
+        a = rng.uniform(0, 6)
+        kort(m, p - UPP * .02, UPP + Vector((sin(a), 0, cos(a))) * .12, Vector((sin(a + 1.3), 0, cos(a + 1.3))), s * rng.uniform(1.7, 2.3), rng.choice(AX), (0, topp * 1.4), L01, None, .08, 2)
 
 
 def buske(m, p, s, rng, slag, topp=.7):

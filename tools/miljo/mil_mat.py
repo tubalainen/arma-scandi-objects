@@ -51,10 +51,12 @@ MAT.update({                                                                 # s
 })
 MAT.update({                                                                 # kyrkogard.py (etapp 2)
     "GravSockel": (SD + "Stone/Granite_01", (.46, .445, .42), 2, 1.05, 0),
+    "MurRod": (SD + "Stone/Granite_01", (.47, .375, .32), 2, 1.15, 0),                        # rödgrå och ljusare gråsten i muren
+    "MurLjus": (SD + "Stone/Granite_01", (.60, .56, .49), 2, 1.15, 0),
     "GravGrus": (SD + "Stone/Granite_01", (.44, .41, .36), 5, 1.4, 0),
     "KannGron": (SD + "Metal/ST_Metal_Hammer_01", (.022, .090, .036), 9, 1.5, 0),
     "KannGronJarn": (SD + "Metal/ST_Metal_Hammer_01", (.030, .075, .045), 4, 1.5, .03),
-    "KannVit": (SD + "Metal/ST_Metal_Hammer_01", (.50, .49, .44), 9, 1.5, 0),
+    "KannVit": (SD + "Metal/ST_Metal_Hammer_01", (.36, .35, .30), 9, 1.5, 0),
 })
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
@@ -99,6 +101,18 @@ VAXT = {
  SSSColor 0.392 0.392 0.392 1
  SSSColorMultiply 1
 """),
+    "VxAvenTorr": (None, """ Color 1.25 0.80 0.42 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "@Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_BCR.edds"
+ OpacityMap "@Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_A.edds"
+ NTCMap "@Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_NTC.edds"
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.392 0.392 0.392 1
+ SSSColorMultiply 1
+"""),
     "VxVass": (None, """ SpecularIBL 0.4 0.42 0.32 1
  SpecularMul 0.4
  RoughnessScale 1.1
@@ -110,6 +124,7 @@ VAXT = {
  SSSColor 0.157 0.157 0.157 1
  SSSColorMultiply 1
 """),
+    "VxGras": ("Assets/Clutter/Vegetation/Grass/Arrhenatherum_elatius/Data/c_Arrhenatherum_elatius_polyplane.emat", " Color 1.15 1.2 0.95 1\n CastShadow 1\n"),
     **{b: (None, f""" Color 0.75 0.75 0.75 1
  SpecularMul 0.4
  RoughnessScale 1

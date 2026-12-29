@@ -15,6 +15,58 @@ import blom4_tex  # noqa: E402
 G8 = pi / 8
 
 
+# ---------------------------------------------------------------- kluven sten, delas med kyrkogard.py
+def kluven(m, c, R, rng, mat, lods=ALL, varv=((13, 8), (8, 5), (6, 4)), vrid=0., flat=(0, 1, 0), hog=9, lut=.16, tapp=.93):
+    """Kluven gråsten: en låda med skeva sidor och avslagna hörn. R = halva måtten, flat = sidan som ligger mest i plan (muren utsida)."""
+    PL = []
+    for ax in range(3):
+        for sg in (-1, 1):
+            n = Vector([sg if i == ax else rng.uniform(-lut, lut) for i in range(3)]).normalized()
+            PL.append((n, rng.uniform(tapp, 1.05)))
+    for _ in range(7):                                                      # avslagna hörn och kanter
+        n = Vector([rng.choice((-1, 1)) * rng.uniform(.35, 1) for _ in range(3)])
+        n[rng.randrange(3)] *= rng.choice((.1, .5, 1))
+        n.normalize()
+        PL.append((n, rng.uniform(.80, 1.02) * sum(abs(x) for x in n) * .74))
+    f = [(Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))).normalized(), rng.uniform(3, 7), rng.uniform(0, 6)) for _ in range(5)]
+    cc, ss, c = cos(vrid), sin(vrid), Vector(c)
+    tl = rng.uniform(-.07, .07)
+
+    def P(u, v):
+        d = Vector((sin(v) * sin(u), cos(v), sin(v) * cos(u)))
+        r = sum(max(0, d.dot(n) / h) ** hog for n, h in PL) ** (-1 / hog)
+        r *= 1 + .035 * sum(math.sin(d.dot(a) * b_ + e) for a, b_, e in f) / 2
+        q = Vector((d.x * r * R[0], d.y * r * R[1], d.z * r * R[2]))
+        q = Vector((q.x * cos(tl) - q.y * sin(tl), q.x * sin(tl) + q.y * cos(tl), q.z))
+        return c + Vector((q.x * cc + q.z * ss, q.y, -q.x * ss + q.z * cc))
+    for l in lods:
+        nu, nv = varv[l]
+        fu = .5 if nu % 2 else 0
+        G = [[P(2 * pi * (i + fu) / nu, max(1e-3, min(pi - 1e-3, pi * j / nv))) for i in range(nu)] for j in range(nv + 1)]
+        u0, v0 = rng.uniform(0, 3), rng.uniform(0, 3)
+        for j_ in range(nv):
+            for i_ in range(nu):
+                k = (i_ + 1) % nu
+                Q = [G[j_][i_], G[j_][k], G[j_ + 1][k], G[j_ + 1][i_]]
+                if j_ == 0:
+                    Q = Q[1:]
+                elif j_ == nv - 1:
+                    Q = Q[:3]
+                for T in ([Q] if len(Q) == 3 else [[Q[0], Q[1], Q[2]], [Q[0], Q[2], Q[3]]]):
+                    g = (T[1] - T[0]).cross(T[2] - T[0])
+                    if g.length < 1e-9:
+                        continue
+                    g = g if g.dot(sum(T, Vector((0, 0, 0))) / 3 - c) > 0 else -g
+                    g.normalize()
+                    S = []
+                    for q in T:                                             # brytkanter syns, men mjuka som på en gammal sten
+                        rn = q - c
+                        S.append(tuple((g * .72 + Vector((rn.x / R[0] ** 1, rn.y / R[1] ** 1, rn.z / R[2] ** 1)).normalized() * .28).normalized()))
+                    ax = max(range(3), key=lambda e: abs(g[e]))
+                    U = [((q.z, q.y), (q.x, q.z), (q.x, q.y))[ax] for q in T]
+                    m.face([tuple(q) for q in T], [((a + u0) / TILE, (b_ + v0) / TILE) for a, b_ in U], tuple(g), mat, (l,), S)
+
+
 def kloss(m, c, yaw, bx, y0, y1, bz, mat, lods=ALL, col=None):
     """Låda med halva bredden bx och halva djupet bz, vriden yaw kring y."""
     U, W = Vector((cos(yaw), 0, -sin(yaw))), Vector((sin(yaw), 0, cos(yaw)))
@@ -176,7 +228,7 @@ def damm():
         n = VARV[l]
         ring = lambda R, sg, mat: yta(m, [[P(2 * pi * i / n, d + .02 * sin(9 * 2 * pi * i / n + 7 * y), y) for i in range(n)] for d, y in R], mat, l, sg)
         ring([(.52, -1.30), (.36, -.30), (.30, .10), (.26, .30)], -1, "DammStenMork")
-        ring([(.02, .36), (-.06, .20), (-.20, .06), (-.60, -.02), (-1.30, -.06), (-1.72, -.06)], 1, "DammBotten")
+        ring([(.02, .36), (-.06, .27), (-.20, .22), (-.60, .20), (-1.30, .19), (-1.72, .19)], 1, "DammBotten")     # ovanför marken även i 6 graders slänt: annars sticker kartans gräs upp genom vattnet
         yta(m, [[(x, .31, z) for x, _, z in (P(2 * pi * i / n, d, 0) for i in range(n))] for d in (.27, .0)], "DammStenMork", l, -1)
     # stenarna runt kanten: två skift, inget är lika
     M_ = 720
@@ -191,7 +243,7 @@ def damm():
             t = ((i + o + rng.uniform(-.08, .08)) % n) / n * S_[-1]
             j = min(M_ - 1, next(k for k in range(M_) if S_[k + 1] >= t))
             (x, z), (x1, z1) = B_[j], B_[j + 1]
-            knol(m, (x, y + rng.uniform(-.012, .012), z), (bas * rng.uniform(.94, 1.14), platt0 * rng.uniform(.92, 1.15), .185 * rng.uniform(.9, 1.1)), rng, "DammStenMork" if rng.random() < .35 else "DammSten", ALL if y > 0 else L01, varv=((11, 7), (8, 5), (5, 3)), ojamn=.14, vrid=math.atan2(-(z1 - z), x1 - x), kantig=.6)
+            kluven(m, (x, y + rng.uniform(-.012, .012), z), (bas * rng.uniform(.98, 1.22), platt0 * rng.uniform(.98, 1.25), .185 * rng.uniform(.9, 1.1)), rng, rng.choice(("DammSten", "DammSten", "DammStenMork", "MurRod", "MurLjus")), ALL if y > 0 else L01, varv=((11, 7), (8, 5), (5, 3)), vrid=math.atan2(-(z1 - z), x1 - x) + rng.uniform(-.08, .08))
     for x, z, s in ((1.75, -.75, .26), (-1.55, .72, .20), (1.32, -1.05, .17)):      # några stenar i vattnet
         knol(m, (x, .18, z), (s * 1.2, s, s), rng, "DammStenVat", ALL, varv=((11, 7), (8, 5), (5, 3)), ojamn=.18, vrid=rng.uniform(0, 3), kantig=.3)
     N = 18
@@ -414,7 +466,10 @@ HB, HH = .32, 1.28                                                          # ha
 
 
 def bekla(m, ytor, rng, tat=1.):
-    """Klär ytor med löv. ytor = [(f(u, v) -> (punkt, normal), area)]."""
+    """Klär ytor med löv. ytor = [(f(u, v) -> (punkt, normal), area)]. Några vissna löv i klungor, och skotten som hunnit växa sedan klippningen."""
+    torr = [(rng.uniform(0, 9), rng.uniform(0, 9)) for _ in range(3)]
+    vissen = lambda p: sum(sin(3.1 * p.x + a) * sin(3.7 * p.y + b) * cos(2.9 * p.z + a - b) for a, b in torr) / 3
+    byt = lambda ruta, p: ("VxAvenTorr", *ruta[1:]) if rng.random() < (.30 if vissen(p) > .42 else .025) else ruta
     for f, yt in ytor:
         for l, (n, h0, h1) in ((0, (78, .20, .28)), (1, (34, .32, .43)), (2, (13, .52, .68))):
             b_ = math.dist(f(0, .5)[0], f(.5, .5)[0]) + math.dist(f(.5, .5)[0], f(1, .5)[0])
@@ -430,19 +485,19 @@ def bekla(m, ytor, rng, tat=1.):
                 langs = (u * cos(a) + s * sin(a) + no * rng.uniform(.08, .42)).normalized()
                 h = rng.uniform(h0, h1)
                 ut = (no + Vector((rng.uniform(-.35, .35), rng.uniform(-.1, .5), rng.uniform(-.35, .35)))).normalized()
-                ruta = rng.choice(MATTA)
+                ruta = byt(rng.choice(MATTA), p)
                 kort(m, p - langs * h * .5 - no * .035, langs, ut, h, ruta, (.10, .32), (l,), None, .10 if l == 0 else 0, 1, 0, .25, no)
             if l == 0:                                                      # små skott som sticker ut: nyklippt men levande
-                for _ in range(int(yt * 26 * tat)):
+                for _ in range(int(yt * 34 * tat)):
                     p, no = f(rng.random(), rng.random())
                     no = Vector(no)
                     d = (no + Vector((rng.uniform(-.5, .5), rng.uniform(.1, .9), rng.uniform(-.5, .5)))).normalized()
-                    kort(m, Vector(p) - no * .03, d, Vector((rng.uniform(-1, 1), .6, rng.uniform(-1, 1))), rng.uniform(.07, .115), rng.choice(SKOTT), (.15, .5), (0,), None, .1, 1, 0, .4, no)
+                    kort(m, Vector(p) - no * .03, d, Vector((rng.uniform(-1, 1), .6, rng.uniform(-1, 1))), rng.uniform(.07, .115) if rng.random() < .85 else rng.uniform(.14, .22), byt(rng.choice(SKOTT), Vector(p)), (.15, .5), (0,), None, .1, 1, 0, .4, no)
 
 
 def rektyta(o, a, b, n):
     o, a, b, n = map(Vector, (o, a, b, n))
-    buk = lambda u, v: .012 * sin(7 * u + 3 * v) + .010 * sin(11 * v + 2)      # klippt för hand: inte spikrak
+    buk = lambda u, v: (.020 * sin(7 * u + 3 * v) + .016 * sin(11 * v + 2) + .014 * sin(17 * u + 5 * v + 1)) * sin(pi * min(1, max(0, u))) ** .3      # klippt för hand: inte spikrak, men lika i ändarna så att bitarna möts
     return (lambda u, v: (o + a * u + b * v + n * buk(u, v), n)), a.length * b.length
 
 

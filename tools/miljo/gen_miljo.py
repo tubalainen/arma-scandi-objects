@@ -12,6 +12,7 @@ ROOT = HERE.parent.parent
 sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline" / "tools"), str(HERE)]
 import rdb, wb  # noqa: E402
 from mil_mat import MAT, LYKTGLAS, VAXT, STYV, BAKAT  # noqa: E402
+import slitage  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 MOD, T = ROOT / "mod/SkandinaviskaObjekt", ROOT / ".tmp/miljo"
 IN, F = T / "in", T / "fbx"
@@ -22,9 +23,11 @@ gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
 egen = lambda r: f"{{{gid(r)}}}{r}"
 TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A", "Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", *(f"Nack{n}_{k}" for n in ("Brons", "Berg") for k in ("BCR", "NMO"))] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
 TEXMAT = {"Grav": "Grav", **{n: n for n in ("NackBrons", "NackBerg")}, "LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt", **{n: n for n in BAKAT}}
+SLIT = {f"{t}_{g}": (t, g) for g in slitage.GRUPP for t in [*MAT, "Grav"]}         # samma ytor med gruppens egen väderkarta
+TEX += [f"{g}_{k}" for g in slitage.GRUPP for k in ("MCR", "MASK")]
 mrel = lambda n: f"{A}/Data/SO_Miljo_{n}.emat"
 trel = lambda t: f"{A}/Data/SO_Miljo_{t}.edds"
-ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, LYKTGLAS, *(n + k for n in VAXT for k in STYV)]
+ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, LYKTGLAS, *(n + k for n in VAXT for k in STYV), *SLIT]
 PP = "Prefabs/Props/Nordic/Miljo"                                              # soffa och pollare: följer markens lutning i Game Master
 PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt", "Hack_Rak", "Hack_Horn")
 mapp = lambda n: PP if n.startswith(PROPS) else P
@@ -50,6 +53,20 @@ def material():
            + (f" Roughness_1 {ro:g}\n" if ro != 1 else "") + f" Metalness_1 {me:g}\n}}\n", "EMATResourceClass")
     for n in TEXMAT:
         ut(mrel(n), f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n}}\n', "EMATResourceClass")
+    anv = {m for g in slitage.GRUPP for f in [F / f"ut_slit_{g}.json"] if f.exists() for v in json.loads(f.read_text()).values() for m in v}
+    LAG = {"sten": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (1.15, 1.13, 1.0), 2, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.34, .42, .27), 2, 2.)),
+           "jarn": (("Assets/_SharedData/Metal/ST_Metal_Rust_01", (.62, .56, .52), 3, 1.),), "tra": (("Assets/_SharedData/Wood/ST_WoodPlain_Rough_01", (.33, .30, .26), 1, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.34, .42, .27), 2, 2.))}
+    for n, (t, g) in SLIT.items():
+        if SLOT[n] not in anv:
+            continue
+        if t == "Grav":
+            lager1 = f' Color_1 {slitage.LJUS(t):g} {slitage.LJUS(t):g} {slitage.LJUS(t):g} 1\n BCR_1 "{egen(trel("Grav_BCR"))}"\n NMO_1 "{egen(trel("Grav_NMO"))}"\n Metalness_1 1\n'
+        else:
+            stam, c, ti, ro, me = MAT[t]
+            lager1 = f' Color_1 {" ".join(f"{x * slitage.LJUS(t):g}" for x in c)} 1\n BCR_1 "{ref(stam + "_BCR.edds")}"\n NMO_1 "{ref(stam + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{gid("uvt:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n'
+        lager = "".join(f' Enabled_{i} 1\n Color_{i} {" ".join(f"{x * slitage.LJUS(t):g}" for x in c)} 1\n BCR_{i} "{ref(stam + "_BCR.edds")}"\n NMO_{i} "{ref(stam + "_NMO.edds")}"\n UVTransform_{i} MatUVTransform "{{{gid(f"uvt{i}:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n MaskSharpness_{i} {sh:g}\n Metalness_{i} 0\n'
+                        for i, (stam, c, ti, sh) in enumerate(LAG["jarn" if t in slitage.JARN else "tra" if t in slitage.TRA else "sten"], 2))
+        ut(mrel(n), f'MatPBRMulti {{\n{lager1} UVSrcGlobalMaps "UV set 2"\n GlobalMCRMap "{egen(trel(g + "_MCR"))}"\n OverlayBlackPower 1\n OverlayWhitePower 0\n MaskMap "{egen(trel(g + "_MASK"))}"\n{lager}}}\n', "EMATResourceClass")
     brus = ref("Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds")
     for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3), ("FontFilm", ".060 .068 .066", .26, .05, .22, 3)):
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
@@ -68,7 +85,10 @@ def texturer():
     for t in TEX:
         (IN / A / "Data").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(F / f"Data/SO_Miljo_{t}.tif", IN / A / f"Data/SO_Miljo_{t}.tif")
-        m = mall["m_A" if t.endswith("_A") else t[-3:]].read_bytes().decode("utf-8")
+        m = mall["m_A" if t.endswith("_A") else "BCR" if t.endswith(("_MCR", "_MASK")) else t[-3:]].read_bytes().decode("utf-8")
+        if t.endswith(("_MCR", "_MASK")):
+            typ = "TextureMCRMap" if t.endswith("_MCR") else "TextureMask"
+            m = re.sub(r'"\{[0-9A-F]+\}(Configs/System/ResourceTypes/\w+/)TextureColorMap\.conf"', lambda q: f'"{ref(q[1] + typ + ".conf")}"', m)
         (IN / (trel(t) + ".meta")).write_bytes(re.sub(r'Name "[^"]+"', f'Name "{egen(trel(t))}"', m, count=1).encode("utf-8"))
 
 
@@ -128,11 +148,14 @@ YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02"
 def modeller():
     for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json"):
         INFO.update(json.loads((F / f).read_text()))
+    for g in slitage.GRUPP:
+        for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
+            INFO[n]["mats"] = [m for m in mm if m in SLOT.values()]
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"
         shutil.copyfile(F / f"SO_{n}.fbx", IN / A / f"SO_{n}.fbx")
         inv = {s: k for k, s in SLOT.items()}
-        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Gravsten", "Gravstaket", "Minneslund", "Damm_")) else "")))}"\n    }}\n' for s in v["mats"])
+        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_")) else "")))}"\n    }}\n' for s in v["mats"])
         ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
         geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n not in ("Gardesgard_Grindblad", "Kyrkogrind_Blad") else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"

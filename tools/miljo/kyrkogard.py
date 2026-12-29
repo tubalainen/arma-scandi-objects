@@ -10,9 +10,9 @@ import fontan as F  # noqa: E402
 from fontan import M, ALL, L0, L01, TILE, GM, sin, cos, pi, Vector, mid, kurva, ror, svarv, yta, mo  # noqa: E402
 from torget import kula, svarv_vid, kantig, lada, rund_ring  # noqa: E402
 from vaxter import knol  # noqa: E402
-from vaxtbas import V, L1, L2, L12, begonia, pelargon, ljung, pense, tagetes  # noqa: E402
+from vaxtbas import V, L1, L2, L12, begonia, pelargon, ljung, pense, tagetes, gras  # noqa: E402
 from grav_tex import RUTA, uv  # noqa: E402
-from stadspark import lodrat  # noqa: E402
+from stadspark import lodrat, kluven  # noqa: E402
 JARN, STEN, STENM = "TorgJarn", "DammSten", "DammStenMork"
 
 
@@ -142,30 +142,59 @@ lju = lambda m, p, s, rng, i: ljung(m, p, s, rng)
 pen = lambda m, p, s, rng, i: pense(m, p, s, rng, ("pense_bla", "pense_gul", "pense_vit")[i % 3])
 
 
+def luta(m, n0, c0, grad):
+    """Stenen har satt sig: vrid allt från yta n0 och kropp c0 några grader i sidled kring marken."""
+    a = math.radians(grad)
+    v = lambda p: (p[0] * cos(a) - p[1] * sin(a), p[0] * sin(a) + p[1] * cos(a), p[2])
+    for i in range(n0, len(m.f)):
+        P, u, n, *rest = m.f[i]
+        if len(rest) > 2 and rest[2]:
+            rest[2] = [v(q) for q in rest[2]]
+        m.f[i] = ([v(p) for p in P], u, v(n), *rest)
+    for i in range(c0, len(m.col)):
+        P, c, g = m.col[i]
+        m.col[i] = ([[v(p) for p in f] for f in P], v(c), g)
+
+
+def tuvor(m, rng, L):
+    """Gräs som inte klippts intill stenen: (x, z, höjd)."""
+    for x, z, s in L:
+        gras(m, (x + rng.uniform(-.02, .02), 0, z), s, rng, ax=rng.random() < .3)
+
+
 def gravstenar():
     m, rng = ny("Gravsten_01"), random.Random(1)                            # hög svart sten på huggen sockel
     sockel(m, .84, .30, .42, "GravSockel")
     sockel(m, .74, .40, .32, "GravSockel", djup=.29)
     hall(m, gotisk(.62, 1.16, .16), .15, "svart", y0=.40)
+    tuvor(m, rng, ((-.46, -.10, .14), (.47, .4, .10), (.2, -.26, .18)))
     rabatt(m, .84, .215, .95, rng, beg("rod"))
     m.build()
     m, rng = ny("Gravsten_02"), random.Random(2)                            # bred familjegrav
     sockel(m, 1.16, .16, .34, "GravSockel")
     hall(m, bage(.98, .84, .12), .16, "gra", y0=.16)
+    luta(m, 0, 0, 1.1)
+    tuvor(m, rng, ((-.62, -.05, .16), (-.60, .5, .11), (.61, .10, .13), (.35, -.22, .20), (-.2, -.23, .15)))
     rabatt(m, 1.16, .175, .85, rng, pel, n=(4, 1))
     m.build()
     m, rng = ny("Gravsten_03"), random.Random(3)                            # låg röd sten
     sockel(m, 1.10, .09, .30, "GravSockel")
     hall(m, bage(.96, .74, .05), .14, "rod", y0=.09)
+    tuvor(m, rng, ((-.57, .02, .10), (.30, -.20, .14), (-.35, -.19, .11)))
     rabatt(m, .90, .155, .66, rng, pen, n=(5, 2))
     m.build()
     m = ny("Gravsten_04")                                                   # gammal kalksten, lutar lite och står direkt i marken
     hall(m, bage(.66, 1.12, .20), .10, "kalk", lut=-.045)
     m.box(-.33, .33, -.60, .004, -.052, .050, "DammSten", col="concrete")
+    luta(m, 0, 0, -3.2)
+    rng = random.Random(4)
+    tuvor(m, rng, ((-.30, .07, .20), (-.05, .08, .13), (.24, .075, .24), (.37, .0, .17), (-.36, -.02, .15), (.1, -.10, .25)))
     m.build()
     m, rng = ny("Gravsten_05"), random.Random(5)                            # naturform
     sockel(m, .86, .08, .36, "GravSockel")
     hall(m, rast(.80, .82, 12), .17, "natur", y0=.06, fas=.022)
+    luta(m, 0, 0, 1.9)
+    tuvor(m, rng, ((-.46, .05, .20), (.47, -.08, .16), (.42, .45, .12), (-.1, -.22, .22)))
     rabatt(m, .80, .185, .62, rng, lju, n=(4, 1))
     m.build()
     m = ny("Gravsten_06")                                                   # liten sten i gräset, lutar mot den som läser
@@ -184,6 +213,7 @@ def gravstenar():
         P, c, g = m.col[i]
         m.col[i] = ([[vr(p) for p in f] for f in P], vr(c), g)
     m.box(-.33, .33, -.5, .02, -.23, .23, "GravSockel", col="concrete")
+    tuvor(m, random.Random(6), ((-.38, .1, .12), (.39, -.1, .14), (.1, .29, .09), (-.2, -.29, .13)))
     m.build()
 
 
@@ -192,47 +222,74 @@ MH, MB = 1.08, .34                                                          # h�
 
 
 def mur(m, p0, p1, rng, ande=(True, True)):
-    """Kallmur av gråsten mellan två punkter (x, z): stenar i skift på båda sidor, breda krönstenar."""
+    """Kallmur av kluven gråsten mellan två punkter (x, z): ojämna skift på båda sidor, stora stenar nere, småsten i hålen, krönstenar av olika storlek."""
     a, b = Vector((p0[0], 0, p0[1])), Vector((p1[0], 0, p1[1]))
     d, L = (b - a).normalized(), (b - a).length
     s = Vector((-d.z, 0, d.x))
     vr = math.atan2(-d.z, d.x)
+    ton = lambda: rng.choice((STEN, STEN, STENM, "MurRod", "MurLjus"))
 
-    def sten(t, o, y, bx, by, bz, lods, varv=((9, 6), (6, 4), (5, 3)), kn=.68):
-        mat, c = STENM if rng.random() < .38 else STEN, tuple(a + d * t + s * o + Vector((0, y, 0)))
-        knol(m, c, (bx, by, bz), rng, mat, tuple(l for l in lods if l < 2), varv=varv, ojamn=.13, vrid=vr, kantig=kn)
-        if 2 in lods:                                                       # få hörn krymper stenen: gör den större på håll
-            knol(m, c, (bx * 1.16, by * 1.28, bz * 1.12), rng, mat, L2, varv=varv, ojamn=.06, vrid=vr, kantig=.9)
-    hor = [[tuple(a + d * t + s * o + Vector((0, y, 0))) for t, o in ((.05, -MB + .07), (L - .05, -MB + .07), (L - .05, MB - .07), (.05, MB - .07))] for y in (-1.0, MH - .06)]
-    m.solid([hor[0], hor[1]] + [[hor[0][i], hor[0][(i + 1) % 4], hor[1][(i + 1) % 4], hor[1][i]] for i in range(4)], STENM, ALL, None)
+    def sten(t, o, y, bx, by, bz, lods, **k):
+        mat, c = ton(), tuple(a + d * t + s * o + Vector((0, y, 0)))
+        kluven(m, c, (bx, by, bz), rng, mat, tuple(l for l in lods if l < 2), vrid=vr + rng.uniform(-.06, .06), **k)
+        if 2 in lods:
+            kluven(m, c, (bx * 1.06, by * 1.10, bz * 1.05), rng, mat, L2, vrid=vr, **k)
+    hor = [[tuple(a + d * t + s * o + Vector((0, y, 0))) for t, o in ((.05, -MB + .09), (L - .05, -MB + .09), (L - .05, MB - .09), (.05, MB - .09))] for y in (-1.0, MH - .08)]
+    m.solid([hor[0], hor[1]] + [[hor[0][i], hor[0][(i + 1) % 4], hor[1][(i + 1) % 4], hor[1][i]] for i in range(4)], "RabattJord", ALL, None)
     Q = [[tuple(a + d * t + s * o + Vector((0, y, 0))) for t, o in ((0, -MB), (L, -MB), (L, MB), (0, MB))] for y in (-1.0, MH + .10)]
     m.col.append(([Q[0], Q[1]] + [[Q[0][i], Q[0][(i + 1) % 4], Q[1][(i + 1) % 4], Q[1][i]] for i in range(4)], mid(Q[0] + Q[1]), GM["concrete"]))
-    y = -.42
-    for h in (.30, .27, .27, .25, .22, .21):
-        for sg in (-1, 1):
-            t = 0
+    SK = [(-.45, .02), (.02, .42), (.42, .74), (.74, MH - .02)]              # skiftens ungefärliga gränser; varje sten avviker
+    for sg in (-1, 1):
+        fas = [rng.uniform(0, 6) for _ in SK] + [0]
+        grans = lambda k, t: (SK[k][0] if k < len(SK) else MH - .02) + (.055 * sin(t * 2.3 + fas[k]) + .03 * sin(t * 5.1 + 2 * fas[k])) * (0 < k < len(SK))
+        for k in range(len(SK)):
+            t = -.02
             while t < L - .02:
-                w = rng.uniform(.30, .62) if h > .22 else rng.uniform(.24, .48)
-                w = L - t if L - t - w < .20 else w
-                sten(t + w / 2, sg * (MB - .125 - .03 * (y + .4)), y + h / 2 + rng.uniform(-.01, .01), w * .56, h * .575, .17, ALL if y + h > .05 else L0)
+                w = rng.uniform(*((.45, .85), (.36, .80), (.26, .66), (.22, .56))[k])
+                w = L + .02 - t if L + .02 - t - w < .22 else w
+                tm = t + w / 2
+                y0, y1 = grans(k, tm), grans(k + 1, tm)
+                y0, y1 = max(y0, SK[k][0] - .06), y1
+                o = sg * (MB - .165 - .02 * max(0, y0) + rng.uniform(-.012, .012))
+                ld = ALL if y1 > .05 else L0
+                if k and rng.random() < .26 and y1 - y0 > .26:                # två mindre stenar ovanpå varandra
+                    ym = y0 + (y1 - y0) * rng.uniform(.38, .62)
+                    sten(tm, o, (y0 + ym) / 2, w * .505, (ym - y0) * .52, .165, ld), sten(tm, o, (ym + y1) / 2, w * .505, (y1 - ym) * .52, .165, ld)
+                else:
+                    sten(tm, o, (y0 + y1) / 2, w * .505, (y1 - y0) * .52, .175, ld)
+                if k and rng.random() < .55:                                # skolsten i hålet mellan fyra stenar
+                    sten(t + rng.uniform(-.02, .02), sg * (MB - .085), y0 + rng.uniform(-.02, .02), rng.uniform(.045, .085), rng.uniform(.028, .05), .06, L01, varv=((8, 5), (6, 4), (4, 3)))
                 t += w
-        for e, t in zip(ande, (.10, L - .10)):
-            if e:
-                sten(t, 0, y + h / 2, .14, h * .56, MB * .62, ALL if y + h > .05 else L0)
-        y += h
-    t = 0
-    while t < L - .02:                                                      # krönet
-        w = rng.uniform(.42, .74)
-        w = L - t if L - t - w < .30 else w
-        sten(t + w / 2, rng.uniform(-.015, .015), MH + .045, w * .57, .085, MB * 1.10, ALL, ((11, 6), (8, 4), (5, 3)), .74)
+        y0 = .0
+    for e, t in zip(ande, (.10, L - .10)):
+        if e:
+            y = -.4
+            while y < MH - .06:
+                h = rng.uniform(.24, .42)
+                h = MH - .03 - y if MH - .03 - y - h < .16 else h
+                sten(t, rng.uniform(-.03, .03), y + h / 2, .14, h * .52, MB * .60, ALL if y + h > .05 else L0)
+                y += h
+    t = -.02
+    while t < L - .02:                                                      # krönet: flata stenar, olika tjocka
+        w = rng.uniform(.30, .80)
+        w = L + .02 - t if L + .02 - t - w < .28 else w
+        h = rng.uniform(.065, .105)
+        sten(t + w / 2, rng.uniform(-.025, .025), MH - .03 + h, w * .505, h, MB * rng.uniform(.98, 1.10), ALL, lut=.07)
         t += w
+    for sg in (-1, 1):                                                      # gräs vid foten och i några fogar
+        t = rng.uniform(.05, .4)
+        while t < L:
+            gras(m, tuple(a + d * t + s * sg * (MB + rng.uniform(.0, .05))), rng.uniform(.13, .30), rng, ax=rng.random() < .35)
+            t += rng.uniform(.16, .62)
+        for _ in range(int(L * 1.6)):
+            gras(m, tuple(a + d * rng.uniform(.1, L - .1) + s * sg * (MB - .06) + Vector((0, rng.choice(SK)[1] + .02, 0))), rng.uniform(.07, .14), rng)
 
 
 def murar():
-    m = M("Kyrkogardsmur_Rak")
+    m = ny("Kyrkogardsmur_Rak")
     mur(m, (-1.5, 0), (1.5, 0), random.Random(3))
     m.build()
-    m = M("Kyrkogardsmur_Horn")
+    m = ny("Kyrkogardsmur_Horn")
     rng = random.Random(8)
     mur(m, (-1.5, 0), (MB, 0), rng, (True, True)), mur(m, (0, MB - .06), (0, 1.5), rng, (False, True))
     m.build()

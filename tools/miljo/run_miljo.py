@@ -224,7 +224,12 @@ def imp(modeller=MODELLER, texturer=None):
                         print("omstämplad", x.name, flush=True)
     threading.Thread(target=stampla, daemon=True).start()
     try:
-        r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", SESSION, "--timeout", "1200"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        for varv in (1, 2):
+            r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", SESSION, "--timeout", "1200"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            fel = [x.strip() for x in r.stdout.partition("PROBLEMS:")[2].splitlines() if x.strip()]
+            if not (varv == 1 and r.returncode == 3 and fel and all(x.startswith("log:") and "Wrong GUID" in x for x in fel)):
+                break
+            print("importen körs om: texturerna registrerades i samma körning,", len(fel), "varningar", flush=True)    # känt, se harness docs/project-files.md
     finally:
         stopp.set()
         gproj(True)

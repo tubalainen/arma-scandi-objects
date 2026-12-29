@@ -9,7 +9,7 @@ import in_i_mod as I  # noqa: E402
 K = I.K
 MODELL = ("Musikpaviljong", "Trabro", "Nacken", "Damm", "Damm_Vatten", "Damm_Vaxter", "Hack_Rak", "Hack_Horn", "Hack_Port", *(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad",
           "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Midsommarstang")
-TEX = ("Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", "NackBrons_BCR", "NackBrons_NMO", "NackBerg_BCR", "NackBerg_NMO")
+TEX = tuple(f"{g}_{k}" for g in ("KyrkSten", "KyrkMur") for k in ("MCR", "MASK")) + ("Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", "NackBrons_BCR", "NackBrons_NMO", "NackBerg_BCR", "NackBerg_NMO")
 VY = {"pav": ("4.5 3.2 11.5", "0 2.7 0"), "bro": ("3.6 2.2 5.4", "0 .4 0"), "nack": ("1.3 1.5 3.4", "0 .75 0"), "damm": ("2.6 2.6 5.6", "0 .4 0"), "dammnack": ("1.8 2.0 4.6", "0 .85 0"), "hack": ("1.4 1.8 3.8", "0 .75 0"), "hackhorn": ("2.8 2.2 3.6", "-.2 .7 .2"),
       "hackport": ("1.6 1.8 5.6", "0 1.4 0"), "grav": (".8 1.4 2.5", "0 .5 .2"), "mur": ("1.4 1.8 4.4", "0 .5 0"), "murhorn": ("2.8 2.2 4.4", "-.4 .5 .4"), "kgrind": ("1.4 1.8 5.4", "0 .9 0"), "minne": ("1.7 2.2 4.6", "0 .3 0"),
       "jarn": (".8 1.5 2.9", "0 .8 0"), "gravstak": ("1.8 2.2 3.6", "0 .6 0"), "vpost": ("1.2 1.5 2.7", "0 .55 .2"), "kannor": ("1.0 1.6 3.4", "0 .85 0")}
@@ -79,7 +79,29 @@ def plan(P, kort):
     return L
 
 
+KYRK = ("grav1", "grav2", "grav3", "grav4", "grav5", "grav6", "mur", "murhorn", "kgrind", "minne", "jarn", "gravstak", "vpost", "kannor", "dammros", "pav", "bro", "hack", "hackhorn", "hackport")
+
+
+def kyrkplan(P):
+    """Bara ytorna: kyrkogården på nära håll, 5, 10 och 15 meter, i rad och i slänt. Samma kameror som i det stora provet."""
+    L = plan(plats(), False)
+    ut, i = L[:2], 2
+    vill = re.compile(r"bild (gm_(%s)|st_(grav\d_text|mur_nara|grind_nara|minne_nara|staket_nara|post_nara|kannor_nara|damm_kant|damm_ros|pav_inne|bro_ga|hack_nara|rad_[kih]0|rad_murhorn|lut_[gkitnpvbwh]\d+))$" % "|".join(KYRK))
+    ut += [x for x in L[2:] if " granne " in x and True]
+    for a, b in zip(L[2:], L[3:]):
+        if vill.search(b) and (" kam " in a or " ned " in a):
+            ut += [a, b]
+    m = {p.split()[1]: p.split()[0] for p in reversed(P)}
+    for o, h in (("grav2", .4), ("grav4", .4), ("mur", .5), ("minne", .4), ("gravstak", .6), ("vpost", .5), ("pav", 2.2), ("bro", .6), ("hack", .7), ("dammros", .4)):
+        ut += [x for d in (5, 10, 15) for x in (f"2500 kam {m[o]} {d * .3:g} 1.7 {d * .954:g} 0 {h:g} 0", f"600 bild st_av_{o}_{d}")]
+    return ut
+
+
 def satt(kort=False):
+    if kort == "kyrk":
+        P = [p for p in plats() if p.split()[1] in KYRK and p[0] != "f"]
+        K.PLATS_PARK, K.plan_park = P, lambda: kyrkplan(P)
+        return
     P = plats(kort)
     K.PLATS_PARK, K.plan_park = P, lambda: plan(P, kort)
 
@@ -96,6 +118,12 @@ def imp():
 
 def prov():
     torr()
+    return K.spel(rensa=False)
+
+
+def kyrk():
+    satt("kyrk")
+    K.bygg("park")
     return K.spel(rensa=False)
 
 
@@ -127,14 +155,14 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: parken och kyrkogarden, import, prov, in i mod", 25)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 25 if "prov" in steg else 12)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "in": lagg, "mod": mod}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1
