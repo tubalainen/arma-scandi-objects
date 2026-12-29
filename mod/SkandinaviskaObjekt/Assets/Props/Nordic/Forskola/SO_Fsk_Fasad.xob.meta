@@ -1,0 +1,67 @@
+MetaFileClass {
+ Name "{E07F181ED37838FF}Assets/Props/Nordic/Forskola/SO_Fsk_Fasad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D5695372BE122259}" {
+     SourceMaterial "SO_Fsk_malat_falu_1412D49DE3D2B1E7"
+     AssignedMaterial "{1412D49DE3D2B1E7}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_falu.emat"
+    }
+    MaterialAssignClass "{2F62B8A1140B4EFB}" {
+     SourceMaterial "SO_Fsk_malat_gul_5AF454D44CEDE352"
+     AssignedMaterial "{5AF454D44CEDE352}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gul.emat"
+    }
+    MaterialAssignClass "{39AA9DD0D2C15B67}" {
+     SourceMaterial "SO_Fsk_malat_ljus_601C272FAA78CE16"
+     AssignedMaterial "{601C272FAA78CE16}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_ljus.emat"
+    }
+    MaterialAssignClass "{3BB64333363A888C}" {
+     SourceMaterial "SO_Fsk_panel_D5D3FE7D5B35F42C"
+     AssignedMaterial "{D5D3FE7D5B35F42C}Assets/Props/Nordic/Forskola/Data/SO_Fsk_panel.emat"
+    }
+    MaterialAssignClass "{AE9B26DAF6CC1EC7}" {
+     SourceMaterial "SO_Fsk_panelfar_5DCA966A49FDD6F2"
+     AssignedMaterial "{5DCA966A49FDD6F2}Assets/Props/Nordic/Forskola/Data/SO_Fsk_panelfar.emat"
+    }
+    MaterialAssignClass "{6CB9C2C7D48825FF}" {
+     SourceMaterial "SO_Fsk_plat_3D9464C350E656C3"
+     AssignedMaterial "{3D9464C350E656C3}Assets/Props/Nordic/Forskola/Data/SO_Fsk_plat.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Fasad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Fasad {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Fasad_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

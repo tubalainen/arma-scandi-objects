@@ -1,0 +1,32 @@
+GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
+ ID "D799F20F2AF1FA9D"
+ components {
+  SCR_EditableEntityComponent "{F4797A4341CB9DE2}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, pelargon, rosa i målad kruka (preschool, geranium, pink, painted pot)"
+    m_Image "{3021EF83C40AF83F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Pelargon_02.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B4C73438D8FD4ECC}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{476AE9B10EFD6E6F}" {
+     m_iParentID -1
+     m_Mesh "{D05FDFC96D91D752}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

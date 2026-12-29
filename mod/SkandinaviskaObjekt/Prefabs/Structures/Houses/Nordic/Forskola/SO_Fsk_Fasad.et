@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "CD5C0274921EFE14"
+ components {
+  MeshObject "{C794992B38D7C7FD}" {
+   Object "{E07F181ED37838FF}Assets/Props/Nordic/Forskola/SO_Fsk_Fasad.xob"
+   LODFactors {
+    160 30 6 1 1
+   }
+  }
+  RigidBody "{945A6A9587615D8A}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6E6EF2EA106FE96F}" {
+  }
+ }
+}

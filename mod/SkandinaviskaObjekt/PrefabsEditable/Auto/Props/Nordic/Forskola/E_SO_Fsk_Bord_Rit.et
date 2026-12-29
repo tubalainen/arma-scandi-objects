@@ -1,0 +1,32 @@
+GenericEntity : "{7EC576505881D661}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.et" {
+ ID "52AD2B6737D37646"
+ components {
+  SCR_EditableEntityComponent "{A7AEAA755083AC17}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, ritbord med kritor (preschool, drawing table)"
+    m_Image "{18AF5D42366B50CE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Bord_Rit.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0825BD5DBCDF3664}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E73668B4911DECE5}" {
+     m_iParentID -1
+     m_Mesh "{7116C406691DA34B}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

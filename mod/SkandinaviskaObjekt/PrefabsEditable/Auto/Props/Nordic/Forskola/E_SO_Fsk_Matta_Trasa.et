@@ -1,0 +1,34 @@
+GenericEntity : "{03C30700861268C1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et" {
+ ID "119BD2679B3F2BBB"
+ components {
+  SCR_EditableEntityComponent "{74BA9754031C7A5D}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, trasmatta (preschool, rag rug)"
+    m_Image "{6AEA82BE739A8ACC}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Matta_Trasa.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D73970A52C5F844B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A4EE7923C1C86740}" {
+     m_iParentID -1
+     m_Mesh "{091F84177DD9D17E}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{4728B473693585E4}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

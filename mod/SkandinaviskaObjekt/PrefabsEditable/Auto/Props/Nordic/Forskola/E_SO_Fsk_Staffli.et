@@ -1,0 +1,32 @@
+GenericEntity : "{00C95DC2FCEBE2BD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli.et" {
+ ID "A6F7B13128CF1D25"
+ components {
+  SCR_EditableEntityComponent "{D5657C372EF30572}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, staffli (preschool, easel)"
+    m_Image "{3E1F83F4EC89A8D7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Staffli.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A12BD1B0BB0CE3A8}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{793C587F20000161}" {
+     m_iParentID -1
+     m_Mesh "{C0AA112D086055E1}Assets/Props/Nordic/Forskola/SO_Fsk_Staffli.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

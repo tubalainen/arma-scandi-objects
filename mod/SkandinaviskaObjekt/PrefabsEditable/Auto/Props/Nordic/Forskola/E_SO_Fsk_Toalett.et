@@ -1,0 +1,32 @@
+GenericEntity : "{ACAA1253696690F1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et" {
+ ID "D04275771063A48D"
+ components {
+  SCR_EditableEntityComponent "{FEED507DDF0AB8EA}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barntoalett (preschool, child's toilet)"
+    m_Image "{E43393095777B969}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Toalett.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5D2629861993D6E9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0D48F8EA31FCB857}" {
+     m_iParentID -1
+     m_Mesh "{AA016FB6EB4FD36A}Assets/Props/Nordic/Forskola/SO_Fsk_Toalett.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

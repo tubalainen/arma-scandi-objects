@@ -1,0 +1,32 @@
+GenericEntity : "{1A27880D5F5F9D1B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Gron.et" {
+ ID "C171A47458290DBA"
+ components {
+  SCR_EditableEntityComponent "{2B8CF5B11A6D12DA}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnvagn, grön (preschool, pram, green)"
+    m_Image "{00F63662023F6E2E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barnvagn_Gron.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{32BDFFE67CE7C313}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{95CFD386126FED50}" {
+     m_iParentID -1
+     m_Mesh "{E650E7E8447FF7AB}Assets/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Gron.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

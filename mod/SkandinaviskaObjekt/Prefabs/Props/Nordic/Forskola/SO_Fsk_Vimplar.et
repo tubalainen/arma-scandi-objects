@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "92233E099C5D9908"
+ components {
+  MeshObject "{0B2BAB0A08948927}" {
+   Object "{136C77B5569C594B}Assets/Props/Nordic/Forskola/SO_Fsk_Vimplar.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{4589E1482A4FB276}" {
+  }
+ }
+}

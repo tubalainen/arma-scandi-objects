@@ -1,0 +1,32 @@
+GenericEntity : "{658BE1EEB70121FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et" {
+ ID "F788F535571A8FD2"
+ components {
+  SCR_EditableEntityComponent "{2F45E3E9432CF5B8}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, torkskåp (preschool, drying cabinet)"
+    m_Image "{29741A433211A602}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Torkskap.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{20E4E619C6274151}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3FB8D0FC82987318}" {
+     m_iParentID -1
+     m_Mesh "{F43BC9F0010CDFCB}Assets/Props/Nordic/Forskola/SO_Fsk_Torkskap.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

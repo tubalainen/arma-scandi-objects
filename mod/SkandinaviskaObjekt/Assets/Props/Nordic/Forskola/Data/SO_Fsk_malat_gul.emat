@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.43 0.29 0.1 1
+ BCR_1 "{85D03AC05E50DBC2}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Malat_BCR.edds"
+ NMO_1 "{2B9879FB57DA949D}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Malat_NMO.edds"
+ UVTransform_1 MatUVTransform "{B5ECDFDD7C25435C}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

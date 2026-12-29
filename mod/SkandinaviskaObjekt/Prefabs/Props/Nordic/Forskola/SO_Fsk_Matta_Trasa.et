@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "119BD2679B3F2BBB"
+ components {
+  MeshObject "{0D157E3FD62C97CE}" {
+   Object "{091F84177DD9D17E}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{4E55B7936B2DA5FE}" {
+  }
+ }
+}

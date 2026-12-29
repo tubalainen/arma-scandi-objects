@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "C32B7BD8DAE8D4F2"
+ components {
+  MeshObject "{F8C02D225A535EE3}" {
+   Object "{9285C5BB24CA472C}Assets/Props/Nordic/Forskola/SO_Fsk_Matsedel.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{24E9A6B4CB70E63C}" {
+  }
+ }
+}

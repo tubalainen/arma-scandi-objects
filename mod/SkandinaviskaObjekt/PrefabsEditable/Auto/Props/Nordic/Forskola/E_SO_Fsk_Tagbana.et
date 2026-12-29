@@ -1,0 +1,34 @@
+GenericEntity : "{7EFB9660EB08C610}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tagbana.et" {
+ ID "9982B0C2683E16C2"
+ components {
+  SCR_EditableEntityComponent "{189740A0AF86AE91}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, tågbana av trä (preschool, wooden train set)"
+    m_Image "{81885552EA2F793A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Tagbana.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{FDC5B95913CC263C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{711F1B9FEDF6E059}" {
+     m_iParentID -1
+     m_Mesh "{157B41AA12A2D5ED}Assets/Props/Nordic/Forskola/SO_Fsk_Tagbana.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{EB6873A9DA7376D5}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

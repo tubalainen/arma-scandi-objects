@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color .62 .62 .61 1
+ BCRMap "{9845EAB4997F3B8B}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Grafik_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

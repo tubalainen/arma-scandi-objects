@@ -1,0 +1,32 @@
+GenericEntity : "{7BA751A93DD0D1A6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et" {
+ ID "231C1E2A90A6E856"
+ components {
+  SCR_EditableEntityComponent "{3236153A45084FDF}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, lekspis (preschool, toy kitchen)"
+    m_Image "{4AA24E9E4087B0AC}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Lekspis.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{3EFC2D75567162A8}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{63F8B2C336374B4F}" {
+     m_iParentID -1
+     m_Mesh "{3E91876684AD2A8B}Assets/Props/Nordic/Forskola/SO_Fsk_Lekspis.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

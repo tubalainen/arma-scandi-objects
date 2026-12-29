@@ -1,0 +1,32 @@
+GenericEntity : "{1057207BD60C802B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m_B.et" {
+ ID "82C79B39DACB91AB"
+ components {
+  SCR_EditableEntityComponent "{67FC1855FD8D1A4D}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, staket med färgade ribbor, 2 m (preschool, fence, coloured slats, 2 m)"
+    m_Image "{72EE615C7C2AB12E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Staket_2m_B.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8445D9BEB59C35AD}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DF20BE1F5DCB1F35}" {
+     m_iParentID -1
+     m_Mesh "{9AF49A1065F93855}Assets/Props/Nordic/Forskola/SO_Fsk_Staket_2m_B.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

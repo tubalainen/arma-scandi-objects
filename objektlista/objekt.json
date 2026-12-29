@@ -1560,6 +1560,53 @@
    "saknas": []
   },
   {
+   "namn": "SO_Forskola_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Forskola_01.et",
+   "guid": "D6D01CAB7FEE7B8C",
+   "resurs": "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/Nordic/Forskola/SO_Forskola_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Military/Houses/Barracks_01/Barracks_01.xob",
+   "matt_kalla": "läst ur modellfilen",
+   "mins": [
+    -7.968,
+    -5.883,
+    -16.283
+   ],
+   "maxs": [
+    7.969,
+    5.799,
+    13.857
+   ],
+   "bredd_x": 15.9,
+   "djup_z": 30.1,
+   "hojd": 5.8,
+   "grund_m": 5.88,
+   "centrum_xz": [
+    0.0,
+    -1.21
+   ],
+   "yta_m2": 480,
+   "svenskt_namn": "Förskolan Älgkalven",
+   "kategori": "Building_School",
+   "osm": [
+    "building=kindergarten",
+    "amenity=kindergarten"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Skola"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.12,
+   "golv_kalla": "vanilla-huset det bygger på (generatorns mätning)",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Dedikerad server med två klienter 2026-12-29: dörrar, lampor, sen anslutning och rivning. Vanliga huset ska stå på nästan plan mark.",
+   "saknas": []
+  },
+  {
    "namn": "SO_Lanthandel_01",
    "prefab": "Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et",
    "guid": "1987DCCD622E0AC2",
@@ -6537,6 +6584,934 @@
    "typ": "inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen"
   },
   {
+   "namn": "SO_Fsk_Dekal_barmark_10",
+   "prefab": "Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_10.et",
+   "guid": "A03FA9F02EEAEF27",
+   "resurs": "{A03FA9F02EEAEF27}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_10.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Dekal_barmark_1_5",
+   "prefab": "Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_1_5.et",
+   "guid": "CF3EC7C65A92856C",
+   "resurs": "{CF3EC7C65A92856C}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_1_5.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Dekal_barmark_1_7",
+   "prefab": "Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_1_7.et",
+   "guid": "01C8919EB893F5EF",
+   "resurs": "{01C8919EB893F5EF}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_1_7.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Dekal_matta_10",
+   "prefab": "Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et",
+   "guid": "5FA7CB4D61E2FC59",
+   "resurs": "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Dekal_matta_1_7",
+   "prefab": "Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_1_7.et",
+   "guid": "2DC196AB7076AEC9",
+   "resurs": "{2DC196AB7076AEC9}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_1_7.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Grindblad",
+   "prefab": "Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Grindblad.et",
+   "guid": "33C093965FE7E5EB",
+   "resurs": "{33C093965FE7E5EB}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Grindblad.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Affisch_Hander",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et",
+   "guid": "08BC4DCF5EDB4945",
+   "resurs": "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Affisch_Skor",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.et",
+   "guid": "CEFFBDC31B5AB59B",
+   "resurs": "{CEFFBDC31B5AB59B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Alfabet",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Alfabet.et",
+   "guid": "E6630703334E8E64",
+   "resurs": "{E6630703334E8E64}Prefabs/Props/Nordic/Forskola/SO_Fsk_Alfabet.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Ampellilja_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et",
+   "guid": "B4ABC9E632127B63",
+   "resurs": "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Ampellilja_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et",
+   "guid": "8BBD7160C75CF1C6",
+   "resurs": "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Anslagstavla",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.et",
+   "guid": "38027FFE24D2DCD3",
+   "resurs": "{38027FFE24D2DCD3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barmark",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barmark.et",
+   "guid": "361AC3669F277EC1",
+   "resurs": "{361AC3669F277EC1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barmark.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barncykel_Rod",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Rod.et",
+   "guid": "80EFACA10E6F43FD",
+   "resurs": "{80EFACA10E6F43FD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Rod.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barncykel_Turkos",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Turkos.et",
+   "guid": "71F1C61059269134",
+   "resurs": "{71F1C61059269134}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Turkos.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barnstol_Bla",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et",
+   "guid": "BF6206F7806E618D",
+   "resurs": "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barnstol_Gron",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et",
+   "guid": "BE0361FDBEB32F36",
+   "resurs": "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barnstol_Gul",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et",
+   "guid": "A64BAA3C667A298A",
+   "resurs": "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barnstol_Rod",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et",
+   "guid": "1FC1651ECB536AD6",
+   "resurs": "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barnvagn_Bla",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Bla.et",
+   "guid": "916A1AB0087D1E54",
+   "resurs": "{916A1AB0087D1E54}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Bla.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Barnvagn_Gron",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Gron.et",
+   "guid": "1A27880D5F5F9D1B",
+   "resurs": "{1A27880D5F5F9D1B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Gron.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Bokhylla",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et",
+   "guid": "4E598CBC68CE8E80",
+   "resurs": "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Bord",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord.et",
+   "guid": "2CED0DCB3831BD20",
+   "resurs": "{2CED0DCB3831BD20}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Bord_Mellanmal",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.et",
+   "guid": "EB268891F7B7E07A",
+   "resurs": "{EB268891F7B7E07A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Bord_Rit",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.et",
+   "guid": "7EC576505881D661",
+   "resurs": "{7EC576505881D661}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Bord_Runt",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.et",
+   "guid": "B2394E2999BA7062",
+   "resurs": "{B2394E2999BA7062}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Cykelstall",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Cykelstall.et",
+   "guid": "5C9FE0003FA0C64A",
+   "resurs": "{5C9FE0003FA0C64A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Cykelstall.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Docksang",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Docksang.et",
+   "guid": "48ABE09E33396007",
+   "resurs": "{48ABE09E33396007}Prefabs/Props/Nordic/Forskola/SO_Fsk_Docksang.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Dockvagn",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Dockvagn.et",
+   "guid": "7EC7849BABF74566",
+   "resurs": "{7EC7849BABF74566}Prefabs/Props/Nordic/Forskola/SO_Fsk_Dockvagn.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Fodelsedagar",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et",
+   "guid": "45E01BEDA96A81CE",
+   "resurs": "{45E01BEDA96A81CE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Golvlek_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_01.et",
+   "guid": "BF1717A973F4117C",
+   "resurs": "{BF1717A973F4117C}Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Golvlek_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_02.et",
+   "guid": "1D9487D9FF3F06B3",
+   "resurs": "{1D9487D9FF3F06B3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Grasmatta_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_01.et",
+   "guid": "6C67F800A0ED7CC2",
+   "resurs": "{6C67F800A0ED7CC2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Grasmatta_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_02.et",
+   "guid": "E559B06A95521813",
+   "resurs": "{E559B06A95521813}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Grasmatta_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_03.et",
+   "guid": "E797AF8C61E21370",
+   "resurs": "{E797AF8C61E21370}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Grind",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Grind.et",
+   "guid": "6D216CEC7D486191",
+   "resurs": "{6D216CEC7D486191}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grind.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Gunghast",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et",
+   "guid": "1DA37403DDBDE0D8",
+   "resurs": "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Handdukar",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Handdukar.et",
+   "guid": "B402C566A777F1DC",
+   "resurs": "{B402C566A777F1DC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Handdukar.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hylla_Leksaker",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker.et",
+   "guid": "AA3361D2D91541F9",
+   "resurs": "{AA3361D2D91541F9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hylla_Leksaker_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_02.et",
+   "guid": "05EBEE3DDC30CC25",
+   "resurs": "{05EBEE3DDC30CC25}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hylla_Leksaker_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_03.et",
+   "guid": "B37432C80266A27B",
+   "resurs": "{B37432C80266A27B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hylla_Leksaker_04",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.et",
+   "guid": "83EF5F4B5EC52F0E",
+   "resurs": "{83EF5F4B5EC52F0E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hylla_Leksaker_05",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.et",
+   "guid": "4D5F3E97BBD31C59",
+   "resurs": "{4D5F3E97BBD31C59}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hylla_Leksaker_06",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et",
+   "guid": "A4E6D0A46BB50BF1",
+   "resurs": "{A4E6D0A46BB50BF1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Hyllplan",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et",
+   "guid": "80A89C3993C23DE2",
+   "resurs": "{80A89C3993C23DE2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Kalas",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Kalas.et",
+   "guid": "BA4191B535A7F742",
+   "resurs": "{BA4191B535A7F742}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kalas.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Kapprad_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_01.et",
+   "guid": "EB02628F8D08C2D9",
+   "resurs": "{EB02628F8D08C2D9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Kapprad_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.et",
+   "guid": "3D8E77AA0F2BA9E8",
+   "resurs": "{3D8E77AA0F2BA9E8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Kapprad_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et",
+   "guid": "222F50942306F33E",
+   "resurs": "{222F50942306F33E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Klossar",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Klossar.et",
+   "guid": "1888EA7036EAB060",
+   "resurs": "{1888EA7036EAB060}Prefabs/Props/Nordic/Forskola/SO_Fsk_Klossar.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Koja",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Koja.et",
+   "guid": "CBD3A63E52C4CEA0",
+   "resurs": "{CBD3A63E52C4CEA0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Koja.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Krasse_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et",
+   "guid": "1E678FAC34602010",
+   "resurs": "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Lashorna",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et",
+   "guid": "3FC2DA8D7FCEE4F2",
+   "resurs": "{3FC2DA8D7FCEE4F2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Lekspis",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et",
+   "guid": "7BA751A93DD0D1A6",
+   "resurs": "{7BA751A93DD0D1A6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Lysror",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et",
+   "guid": "FC6FA3914AF131CD",
+   "resurs": "{FC6FA3914AF131CD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lysror.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Madrass_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et",
+   "guid": "D5A4AD2A972B90C6",
+   "resurs": "{D5A4AD2A972B90C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Madrass_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et",
+   "guid": "B26A9DABEF2B1C8E",
+   "resurs": "{B26A9DABEF2B1C8E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Madrass_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_03.et",
+   "guid": "3382AFDFA60E88ED",
+   "resurs": "{3382AFDFA60E88ED}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Madrasstapel",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.et",
+   "guid": "746FFC349F262BA2",
+   "resurs": "{746FFC349F262BA2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Malningar_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et",
+   "guid": "7FB46E3468EAEB65",
+   "resurs": "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Malningar_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_02.et",
+   "guid": "5605A3DDC19849C7",
+   "resurs": "{5605A3DDC19849C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Malningar_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_03.et",
+   "guid": "C933967D6E259686",
+   "resurs": "{C933967D6E259686}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Malningar_04",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_04.et",
+   "guid": "2A511E4721FCF730",
+   "resurs": "{2A511E4721FCF730}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_04.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Matsedel",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et",
+   "guid": "A583378AFE1CF772",
+   "resurs": "{A583378AFE1CF772}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Matta_Bilar",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.et",
+   "guid": "ACEFB3D7C7C7D33F",
+   "resurs": "{ACEFB3D7C7C7D33F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Matta_Rund",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.et",
+   "guid": "93603C0CD021D173",
+   "resurs": "{93603C0CD021D173}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Matta_Trasa",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et",
+   "guid": "03C30700861268C1",
+   "resurs": "{03C30700861268C1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Mobil",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Mobil.et",
+   "guid": "52647AE3CF2BE3DD",
+   "resurs": "{52647AE3CF2BE3DD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Mobil.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Nalle",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et",
+   "guid": "E740AF7095820441",
+   "resurs": "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Nalle_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_02.et",
+   "guid": "4BD3E60CD33CE36E",
+   "resurs": "{4BD3E60CD33CE36E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Nalle_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_03.et",
+   "guid": "58756B1450B37C6E",
+   "resurs": "{58756B1450B37C6E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Pelargon_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et",
+   "guid": "93DE7353DF44B297",
+   "resurs": "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Pelargon_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et",
+   "guid": "575B04A09259B17F",
+   "resurs": "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Picknickbord",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Picknickbord.et",
+   "guid": "EF05A5E12EB6367E",
+   "resurs": "{EF05A5E12EB6367E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Picknickbord.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Pusselmatta",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.et",
+   "guid": "F795A7F905EA2E62",
+   "resurs": "{F795A7F905EA2E62}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Saintpaulia_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et",
+   "guid": "B5A322080B441E66",
+   "resurs": "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Saintpaulia_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et",
+   "guid": "E994CFD6EFEAE4BC",
+   "resurs": "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Sandleksaker",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Sandleksaker.et",
+   "guid": "55FEB76CCB7632BE",
+   "resurs": "{55FEB76CCB7632BE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sandleksaker.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Serveringsvagn",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Serveringsvagn.et",
+   "guid": "BB687F479C54520A",
+   "resurs": "{BB687F479C54520A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Serveringsvagn.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Siffror",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et",
+   "guid": "BAEF14D42E2E90B7",
+   "resurs": "{BAEF14D42E2E90B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Sittkuddar",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.et",
+   "guid": "F0ED5C1CB82088C7",
+   "resurs": "{F0ED5C1CB82088C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skarmvagg",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.et",
+   "guid": "CB80B23E74FDD79D",
+   "resurs": "{CB80B23E74FDD79D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skotbord",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skotbord.et",
+   "guid": "1D39A6CF11B955D1",
+   "resurs": "{1D39A6CF11B955D1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skotbord.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Atelje",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.et",
+   "guid": "401F99A99378DB31",
+   "resurs": "{401F99A99378DB31}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Blabaret",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et",
+   "guid": "DC55C972ADD8A7AE",
+   "resurs": "{DC55C972ADD8A7AE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Kok",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.et",
+   "guid": "9FC1307515E02B04",
+   "resurs": "{9FC1307515E02B04}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Lingonet",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et",
+   "guid": "8CC9E2961DD60000",
+   "resurs": "{8CC9E2961DD60000}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Personal",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.et",
+   "guid": "D2DD023ECEF46523",
+   "resurs": "{D2DD023ECEF46523}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Skotrum",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.et",
+   "guid": "0C8FB8703E143733",
+   "resurs": "{0C8FB8703E143733}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Valkommen",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.et",
+   "guid": "43EDEA8F8554BDD8",
+   "resurs": "{43EDEA8F8554BDD8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Skylt_Vilrum",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.et",
+   "guid": "CE929645AD5DC4EC",
+   "resurs": "{CE929645AD5DC4EC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Solros_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_01.et",
+   "guid": "A9ED77738F6F4362",
+   "resurs": "{A9ED77738F6F4362}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Solros_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_02.et",
+   "guid": "08C2076D366A0EF0",
+   "resurs": "{08C2076D366A0EF0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Staffli",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli.et",
+   "guid": "00C95DC2FCEBE2BD",
+   "resurs": "{00C95DC2FCEBE2BD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Staffli_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli_02.et",
+   "guid": "520CD6A01113AB18",
+   "resurs": "{520CD6A01113AB18}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Staket_1m",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_1m.et",
+   "guid": "ABA21D3A23651BA1",
+   "resurs": "{ABA21D3A23651BA1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_1m.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Staket_2m",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m.et",
+   "guid": "D1BCA51F71136891",
+   "resurs": "{D1BCA51F71136891}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Staket_2m_B",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m_B.et",
+   "guid": "1057207BD60C802B",
+   "resurs": "{1057207BD60C802B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m_B.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Staket_Stolpe",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_Stolpe.et",
+   "guid": "D5CFC87C735F9D06",
+   "resurs": "{D5CFC87C735F9D06}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_Stolpe.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Stovelhylla",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.et",
+   "guid": "AE09BB7683F33B5D",
+   "resurs": "{AE09BB7683F33B5D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Tagbana",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Tagbana.et",
+   "guid": "7EFB9660EB08C610",
+   "resurs": "{7EFB9660EB08C610}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tagbana.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Teckningar_01",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_01.et",
+   "guid": "9EE8D866697B3710",
+   "resurs": "{9EE8D866697B3710}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_01.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Teckningar_02",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_02.et",
+   "guid": "2A98D433E23D8CF2",
+   "resurs": "{2A98D433E23D8CF2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_02.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Teckningar_03",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_03.et",
+   "guid": "3D96EFCF86C28877",
+   "resurs": "{3D96EFCF86C28877}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_03.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Teckningar_04",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_04.et",
+   "guid": "1CD57AC34C070743",
+   "resurs": "{1CD57AC34C070743}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_04.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Teckningar_05",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.et",
+   "guid": "ED7B6DF759F164FF",
+   "resurs": "{ED7B6DF759F164FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Teckningar_06",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.et",
+   "guid": "F31E2A42238A6393",
+   "resurs": "{F31E2A42238A6393}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Toalett",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et",
+   "guid": "ACAA1253696690F1",
+   "resurs": "{ACAA1253696690F1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Torkskap",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et",
+   "guid": "658BE1EEB70121FF",
+   "resurs": "{658BE1EEB70121FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Trehjuling_Gul",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.et",
+   "guid": "A5425623A068E067",
+   "resurs": "{A5425623A068E067}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Trehjuling_Rod",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Rod.et",
+   "guid": "17109B8CAC997706",
+   "resurs": "{17109B8CAC997706}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Rod.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Tvattstall",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Tvattstall.et",
+   "guid": "6EA529C24D9390B7",
+   "resurs": "{6EA529C24D9390B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tvattstall.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Utkladning",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Utkladning.et",
+   "guid": "D5BBD8618C886098",
+   "resurs": "{D5BBD8618C886098}Prefabs/Props/Nordic/Forskola/SO_Fsk_Utkladning.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Veckoschema",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Veckoschema.et",
+   "guid": "76E1D268D03D16F0",
+   "resurs": "{76E1D268D03D16F0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Veckoschema.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Vimplar",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Vimplar.et",
+   "guid": "8D49633AD9EB294E",
+   "resurs": "{8D49633AD9EB294E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Vimplar.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Whiteboard",
+   "prefab": "Prefabs/Props/Nordic/Forskola/SO_Fsk_Whiteboard.et",
+   "guid": "85A4CCA48DE7BFDD",
+   "resurs": "{85A4CCA48DE7BFDD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Whiteboard.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
    "namn": "SO_Gardesgard_Grindblad",
    "prefab": "Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grindblad.et",
    "guid": "C98FF997BF7307A1",
@@ -7935,6 +8910,94 @@
    "resurs": "{0F38631E34BD2574}Prefabs/Structures/Houses/Nordic/Dst/SO_Skola_Tegel_Ruin.et",
    "publik": true,
    "typ": "ras, byts in av huset när det förstörs"
+  },
+  {
+   "namn": "SO_Forskola_01_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Inredning.et",
+   "guid": "F5985C2A7D0AA571",
+   "resurs": "{F5985C2A7D0AA571}Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Forskola_01_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Ruin.et",
+   "guid": "A71D26D9B760E0F1",
+   "resurs": "{A71D26D9B760E0F1}Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fsk_Altan",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Altan.et",
+   "guid": "38DB524727B03003",
+   "resurs": "{38DB524727B03003}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Altan.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Entre",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Entre.et",
+   "guid": "A2F8F442B91F59A2",
+   "resurs": "{A2F8F442B91F59A2}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Entre.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Fasad",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Fasad.et",
+   "guid": "E6891A2A0ACA53EC",
+   "resurs": "{E6891A2A0ACA53EC}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Fasad.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Fonster",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Fonster.et",
+   "guid": "D25B52E36D0A1129",
+   "resurs": "{D25B52E36D0A1129}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Fonster.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Forrad",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Forrad.et",
+   "guid": "779B6AC312C7B481",
+   "resurs": "{779B6AC312C7B481}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Forrad.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Rum",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Rum.et",
+   "guid": "D05B224CC446A617",
+   "resurs": "{D05B224CC446A617}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Rum.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Trappa_Bak",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Bak.et",
+   "guid": "4259C8728FC031E5",
+   "resurs": "{4259C8728FC031E5}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Bak.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Trappa_Fram",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Fram.et",
+   "guid": "76946CFC5C37B305",
+   "resurs": "{76946CFC5C37B305}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Fram.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
+  },
+  {
+   "namn": "SO_Fsk_Vagntak",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Vagntak.et",
+   "guid": "83AF0666628ED510",
+   "resurs": "{83AF0666628ED510}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Vagntak.et",
+   "publik": true,
+   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
   },
   {
    "namn": "SO_FarmHouse_E_1L01_furniture_sv",
