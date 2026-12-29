@@ -717,7 +717,7 @@ Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är p�
 - Fönsterbräda ovanpå spelets, krukorna höjda. Flackare gardinveck. Större skylt. Dovare rött. Skorstenarna klädda i plåt (del av fasaden: kontrollera vid rivning).
 - Nya saker: gunghäst, dockvagn, vimplar, stjärnor i taket, pusselmatta, nallekalas, tre hyllor, fler teckningar, nya utklädningskläder, mjuka nallar.
 
-**Nästa steg när Workbench är ledig:** egen rad i kön, sedan `run_forskola.py slot import,ljus,gard,spel1,spel2,spel3`. Därefter `in_i_mod.py bilder` och `in_i_mod.py slot,nat` (rivning av lösa föremål med server och två klienter). Sist objektlistan, utställningen och bildsidan.
+**Nästa steg när Workbench är ledig:** egen rad i kön, sedan `run_forskola.py slot import,ljus,gard`. Välj `LV` efter bilderna, kör `gen.py`, sedan `slot spel1,spel2,spel3`. Titta efter kala rutor där `Grasmatta_03` ligger. Lysrör, vimplar och takstjärnor hänger under sin nollpunkt och är därför inte med i Game Master-listan. Därefter `in_i_mod.py bilder` och `in_i_mod.py slot,nat` (rivning av lösa föremål med server och två klienter). Sist objektlistan, utställningen och bildsidan.
 
 **Lärdomar**
 - `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.

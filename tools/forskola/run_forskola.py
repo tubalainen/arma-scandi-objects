@@ -22,7 +22,7 @@ EREF, TIT = {}, {}
 for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines():
     v = r.split("|")
     TIT[Path(v[1].split("}")[1]).stem] = v
-SAKER = [n for n in TIT if not re.search(r"_(Fasad|Entre|Altan|Rum|Fonster)$", n)]                 # det som ska gå att placera
+SAKER = [n for n in TIT if not re.search(r"_(Fasad|Entre|Altan|Rum|Fonster|Lysror|Vimplar|Mobil)$", n)]                 # det som ska gå att placera
 kort = lambda n: "hus" if n == "SO_Forskola_01" else n.replace("SO_Fsk_", "")
 erel = lambda rel: "PrefabsEditable/Auto/" + rel[8:].rsplit("/", 1)[0] + f"/E_{Path(rel).stem}.et"
 

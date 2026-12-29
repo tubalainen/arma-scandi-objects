@@ -163,7 +163,7 @@ def lysror():
     }}
    }}
    coords 0 -0.25 0
-   Color 1 .90 .74 1
+   Color 1 .953 .87 1
    LV {LV}
    CastShadow 0
    ClipEV -10

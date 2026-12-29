@@ -88,7 +88,7 @@ r.norr("Malningar_03", 2.6, 1.55), r.inner("Whiteboard", 1.45, 1.35), r.norr("kl
 r.syd("Bokhylla", 2.75), r.norr("Hylla_Leksaker_03", 3.95), r.element(5.32), lampor(4.5, -6.7, -3.5)
 # ---- Lingonet: lek och samling
 r = Rum(1, -15.8, -15.798, -8.884)
-r("Matta_Rund", 2.0, 2.2), r("Sittkuddar", 2.0, 2.2, 0, .017), r.syd("Bokhylla", 1.3), r.syd("Hylla_Leksaker_05", 2.75), r("Hylla_Leksaker_06", 1.0, 3.92, 180), r("Kalas", 3.55, 4.75, 20, .003), r("Gunghast", 3.65, 2.75, 35), itak("Vimplar", 3.3, -12.0, 90), r.norr("klocka", 4.0, 2.05), r.syd("Siffror", 2.0, 1.55), r.norr("Lekspis", 1.15), r.norr("Docksang", 2.10), r.norr("Malningar_04", 2.7, 1.55)
+r("Matta_Rund", 2.0, 2.2), r("Sittkuddar", 2.0, 2.2, 0, .017), r.syd("Bokhylla", 1.3), r.syd("Hylla_Leksaker_05", 2.75), r("Hylla_Leksaker_06", 1.0, 3.92, 180), r("Kalas", 3.45, 4.75, 20, .003), r("Gunghast", 3.5, 6.25, 8), itak("Vimplar", 3.3, -12.0, 90), r.norr("klocka", 4.0, 2.05), r.syd("Siffror", 2.0, 1.55), r.norr("Lekspis", 1.15), r.norr("Docksang", 2.10), r.norr("Malningar_04", 2.7, 1.55)
 r.grupp("Bord", 1.6, 5.0, F4, .30, .60), r.inner("Lashorna", 5.75), r.inner("Fodelsedagar", 1.35, 1.40), r.element(1.63), r.element(5.12), r.syd("Utkladning", 4.45, 0, .24), r("Nalle", 2.05, 2.3, 30, .017), lampor(4.5, -13.8, -10.6)
 # ---- köket (väster)
 r = Rum(-1, -1.4, -1.364, 5.718)
