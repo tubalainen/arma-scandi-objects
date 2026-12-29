@@ -150,14 +150,26 @@ def langt_bort(m, H, arm, rep, kransar):
             L = L0_ * rng.uniform(.8, 1.15)
             e = t * rng.choice((1, 1, -1)) + ut * rng.uniform(.0, .30) + t.cross(ut) * rng.uniform(-.3, .3)
             kort(m, vag[k] + t * (s - d[k]) + ut * tj * rng.uniform(1.0, 1.9) - e.normalized() * L * .5, e, ut, L, rng.choice(X.KVIST), (0, .4 * hojd), L3, L * .52, .04, 1, 0, .2, ut)
-    RUTA = {"prast": (X.EGEN["krage"], .050), "klint": (X.EGEN["klint"], .046), "smor": (X.EGEN["narc"], .042), "klover": (X.K_HUV[0], .058), "kex": (X.HUNDKEX[0], .092)}
     for i, (p, e, typ) in enumerate(BLOM):
-        if i % 5 < 2:
-            ruta, b = RUTA[typ]
-            b *= 1.45                                                       # två av fem är kvar, så varje ruta är större: samma mängd färg på håll
-            e = Vector(e).normalized()
-            u = e.orthogonal().normalized()
-            kort(m, Vector(p) + e * .02 - u * b / 2, u, e, b, ruta, (.3, .3), L3, b, 0, 1, 0, 0, e)
+        if i % 5 < 2:                                                       # två av fem är kvar, så varje fläck är större: samma mängd färg på håll
+            flack(m, p, e, typ, L3)
+
+
+# täckt fläck i blommans egen färg: (ruta, punkt i rutan, blommans radie). Bladen är genomskinliga vid kanten och tunnas ut på håll, det gör inte fläcken
+FLACK = {"prast": ("krage", .5, .6, .040), "kex": ("krage", .3, .7, .044), "klint": ("klint", .5, .60, .025), "smor": ("narc", .5, .6, .026), "klover": ("aster", .5, .6, .030)}
+FLACKSKALA = ((.62, -.0015, 6), (1.05, .002, 6), (1.5, .014, 5), (2.2, .026, 5))      # per nivå: storlek, läge längs blommans riktning, hörn
+
+
+def flack(m, p, axel, typ, lods):
+    ruta, x, y, R = FLACK[typ]
+    a = Vector(axel).normalized()
+    u = a.orthogonal().normalized()
+    v = a.cross(u)
+    H = X.EGEN[ruta][1]
+    for l in lods:
+        s, dy, n = FLACKSKALA[l]
+        W = [2 * pi * k / n + .4 for k in range(n)]
+        m.yta([tuple(Vector(p) + a * dy + (u * cos(w) + v * sin(w)) * R * s) for w in W], [X.bland(H, x + .03 * cos(w), y + .03 * sin(w)) for w in W], [tuple(a)] * n, "Blom3", [.3] * n, (l,), ut=a)
 
 
 def styv_blomma(m, i0, axel, vikt=.30):
@@ -189,6 +201,7 @@ def strodd(m, p, ut, rng, w, i, tat=True):
         kupol(m, p, a, rng.uniform(.038, .050), rng.choice(X.K_HUV), w, lod, .35, rng.uniform(0, 6))
     else:
         kupol(m, p, a, rng.uniform(.08, .11), X.r("VxRollika", 128, 125, 256, 269, 500), w, lod, .15, rng.uniform(0, 6))
+    flack(m, p, a, BLOM[-1][2], lod)
     styv_blomma(m, i0, a)
 
 
@@ -226,6 +239,7 @@ def pynt(m, vag, r0, r1, rng, avst, n0, n1, glest=False):
                 kupol(m, p, e, rng.uniform(.054, .072), rng.choice(X.K_HUV), w, lod, .40, rng.uniform(0, 6))
             else:
                 kupol(m, p + ut * .012, e, rng.uniform(.075, .115), rng.choice(X.HUNDKEX), w, lod, .14, rng.uniform(0, 6))
+            flack(m, p, e, typ, lod)
             styv_blomma(m, i0, e)
         s0 += avst * rng.uniform(.55, 1.5)
         k += 1
