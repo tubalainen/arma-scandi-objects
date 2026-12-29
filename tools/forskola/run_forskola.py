@@ -129,7 +129,7 @@ def plan(steg):
             L += vy(g, {f"tr_{g}_a": ("9 1 30", "0 -1.5 18"), f"tr_{g}_b": ("-9 4 -28", "0 0 -19")}) + [f"300 yta {g} entre 0 31 0 13"]
     elif steg == "ljus3":                                                         # skuggor eller inte: läcker ljuset, vad kostar det; sedan entrén och altanen i backe
         rum = ("lingonet", "blabaret2", "korridor", "matrum")
-        fall = {"a": "6 4.2 0", "b": "6 7 1", "c": "7 7 1", "d": "8 7 1"}
+        fall = {"a": "6 4.2 0", "b": "6 7 1", "c": "7 7 1", "d": "8 7 1", "e": "9 7 1"}
         for tid in (14.5, 23):
             L += [f"2500 tid {tid}"]
             for k, v in fall.items():
