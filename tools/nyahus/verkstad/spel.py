@@ -19,7 +19,7 @@ def bygg(s):
     by = lambda y, namn: {a: s.arv(f"{A}/Data/SO_Verk_{namn}{b}.emat", fil(a), {**s.lager(1, y), **s.lager(2, y, 1.05), "MudOpacity": .2, "DirtOpacity": .15}) for a, b in (("Doors_Village_E", ""), ("Doors_Village_E_INT", "_Inne"))}
     port = {"door": s.dorrfarg("Port", fil("Garage_E_01_multi03"), "Verk_vbla", (1, 2)), "door_INT": s.dorrfarg("Port_Inne", fil("Garage_E_01_multi03_INT"), "Verk_vbla", (1, 2))}
     ind = {"Doors_Industial_A": s.dorrfarg("Dorr_Industri", fil("Doors_Industial_A"), "Verk_vbla"), "Doors_Industial_A_INT": s.dorrfarg("Dorr_Industri_Inne", fil("Doors_Industial_A_INT"), "Verk_vbla")}
-    dorr = {"b": {**by("Verk_vbla", "Dorr_Bla"), **port, **ind}, "g": by("Verk_vgron", "Dorr_Gron")}; tr = s.eget("Bst_btrapp"); trapp = {"Entry_slope_01": tr, "Entry_direct_01": tr}
+    dorr = {"b": {**by("Verk_vbla", "Dorr_Bla"), **port, **ind}, "g": by("Verk_vgron", "Dorr_Gron")}; tr = s.ute("SO_Bst_btrapp_x"); trapp = {"Entry_slope_01": tr, "Entry_direct_01": tr}
     byt = lambda n: s.spelfiler_i(re.sub("_(barewood|brown)$", "", n) + ".et") if n.lower().startswith("win_") else n                                                                   # vita fönster
     fjarr = lambda far, n: s.arv(f"{A}/Data/SO_Verk_Fjarr_{n}.emat", far, {"BCRMap": f'"{s.texref("Verk_Fjarr_" + n, "BCR")}"'})
     e = lambda n, far, p: s.arv(f"{A}/Data/SO_Verkstad_{n}.emat", far, p); trasig = {"MudOpacity": .4, "DirtOpacity": .6}
