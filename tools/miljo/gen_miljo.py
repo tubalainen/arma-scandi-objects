@@ -55,17 +55,18 @@ def material():
         ut(mrel(n), f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n}}\n', "EMATResourceClass")
     anv = {m for g in slitage.GRUPP for f in [F / f"ut_slit_{g}.json"] if f.exists() for v in json.loads(f.read_text()).values() for m in v}
     LAG = {"sten": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (1.15, 1.13, 1.0), 2, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.34, .42, .27), 2, 2.)),
+           "grav": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (2.3, 2.25, 1.75), 3, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.42, .50, .30), 3, 2.)),
            "jarn": (("Assets/_SharedData/Metal/ST_Metal_Rust_01", (1.2, 1.08, 1.0), 3, 1.),), "tra": (("Assets/_SharedData/Wood/ST_WoodPlain_Rough_01", (.84, .80, .76), 1, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.34, .42, .27), 2, 2.))}
     for n, (t, g) in SLIT.items():
         if SLOT[n] not in anv:
             continue
         if t == "Grav":
-            lager1 = f' Color_1 .62 .61 .57 1\n BCR_1 "{egen(trel("Grav_BCR"))}"\n NMO_1 "{egen(trel("Grav_NMO"))}"\n Metalness_1 1\n'
+            lager1 = f' Color_1 .50 .53 .57 1\n BCR_1 "{egen(trel("Grav_BCR"))}"\n NMO_1 "{egen(trel("Grav_NMO"))}"\n Metalness_1 1\n'
         else:
             stam, c, ti, ro, me = MAT[t]
             lager1 = f' Color_1 {" ".join(f"{x * slitage.LJUS(t):g}" for x in c)} 1\n BCR_1 "{ref(stam + "_BCR.edds")}"\n NMO_1 "{ref(stam + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{gid("uvt:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n'
         lager = "".join(f' Enabled_{i} 1\n Color_{i} {" ".join(f"{x * slitage.LJUS(t) * (.42 if t == "Grav" else 1):g}" for x in c)} 1\n BCR_{i} "{ref(stam + "_BCR.edds")}"\n NMO_{i} "{ref(stam + "_NMO.edds")}"\n UVTransform_{i} MatUVTransform "{{{gid(f"uvt{i}:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n MaskSharpness_{i} {sh:g}\n Metalness_{i} 0\n'
-                        for i, (stam, c, ti, sh) in enumerate(LAG["jarn" if t in slitage.JARN else "tra" if t in slitage.TRA else "sten"], 2))
+                        for i, (stam, c, ti, sh) in enumerate(LAG["grav" if t == "Grav" else "jarn" if t in slitage.JARN else "tra" if t in slitage.TRA else "sten"], 2))
         ut(mrel(n), f'MatPBRMulti {{\n{lager1} UVSrcGlobalMaps "UV set 2"\n GlobalMCRMap "{egen(trel(g + "_MCR"))}"\n OverlayBlackPower 1\n OverlayWhitePower 0\n MaskMap "{egen(trel(g + "_MASK"))}"\n{lager}}}\n', "EMATResourceClass")
     brus = ref("Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds")
     for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3), ("FontFilm", ".060 .068 .066", .26, .05, .22, 3)):

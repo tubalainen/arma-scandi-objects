@@ -240,10 +240,12 @@ def mala(IN, grupp):
     stort, mel, fin = brus(.55, fro=1), brus(.14, fro=2, okt=4), brus(.03, fro=3)
     vagg = 1 - sm(.55, .85, np.abs(up))
     ned = np.where(grav | tra, topp[C] - y, topp[C] - y)
-    rinn = sm(.50, .74, brus(.045, sy=.05, fro=4, okt=2)) * np.exp(-np.maximum(ned, 0) / .42) * sm(.0, .03, ned) * vagg
+    rinn = sm(np.where(grav, .44, .50), np.where(grav, .62, .74), brus(.045, sy=.05, fro=4, okt=2)) * np.exp(-np.maximum(ned, 0) / np.where(grav, .75, .42)) * sm(.0, .03, ned) * vagg
     ljusrinn = sm(.60, .80, brus(.030, sy=.04, fro=5, okt=2)) * np.exp(-np.maximum(ned, 0) / .6) * vagg
     fukt = 1 - sm(.02, .16 + .30 * stort, y + .10 * (mel - .5))
+    fukt = np.where(grav, np.maximum(fukt, (1 - sm(.06, .20 + .34 * stort, y + .12 * (mel - .5))) * .9), fukt)
     vra = 1 - AO
+    text_ = grav * sm(.10, .30, y / np.maximum(otopp[O], .1)) * (1 - sm(.86, .97, y / np.maximum(otopp[O], .1)))
     f = np.ones((len(x), 3), "f4")
     mul = lambda w, c: f.__imul__(1 - w[:, None] * (1 - np.array(c, "f4")))
     ru = np.zeros(len(x), "f4")
@@ -260,7 +262,7 @@ def mala(IN, grupp):
     alg = s * al * np.clip(fukt * .8 + sm(.5, .8, brus(.35, fro=6)) * .55 + .3 * np.clip(up, 0, 1), 0, 1)
     mul(alg * .8, (.80, .93, .58))
     ru += s * (30 * al + 20 * fukt)
-    tr = np.where(grav, .73 - .19 * al, .70 - .20 * al * (.35 + r3))
+    tr = np.where(grav, .665 - .16 * al + .075 * text_, .70 - .20 * al * (.35 + r3))
     prick = brus(.075, fro=7, okt=4) * .62 + .38 * brus(.32, fro=8)
     lav = s * sm(tr, tr + .05, prick) * sm(.2, .5, AO) * (1 - .7 * fukt)
     mt = .90 - .27 * al * np.clip(up, 0, 1) - .22 * vra * (up > -.3) - .22 * fukt * al
@@ -271,12 +273,12 @@ def mala(IN, grupp):
     polerad = grav & (al < .5)                                              # polerad sten: lav bara i kanten, annars damm och vattenmärken
     lav = np.where(polerad, lav * .30 * (np.abs(up) > .3), lav)
     vm = polerad * sm(.52, .72, brus(.05, sy=.045, fro=12, okt=2)) * vagg * np.exp(-np.maximum(ned, 0) / .55)
-    damm = polerad * np.clip(.9 * vm + .5 * sm(.35, .8, stort) + .8 * fukt, 0, 1) * .20
+    damm = polerad * np.clip(.9 * vm + .5 * sm(.35, .8, stort) + .8 * fukt, 0, 1) * .38
     lav = np.maximum(lav, damm)                                             # damm på mörk sten: en tunn hinna av lavlagret
     ru += polerad * (50 * sm(.35, .8, stort) + 60 * vm + 40 * fukt)
     text = grav                                        # texten ska gå att läsa på nära håll
     mitt = text * sm(.10, .30, y / np.maximum(otopp[O], .1)) * (1 - sm(.86, .97, y / np.maximum(otopp[O], .1)))
-    lav, mossa = lav * (1 - .60 * mitt), mossa * (1 - .75 * mitt)
+    mossa = mossa * (mitt < .5)                                              # laven glesas ut med tröskeln ovan: halv styrka syns inte i spelet
     # järn: matt, damm i vrårna, en antydan rost där delar möts och nertill
     j = jarn.astype("f4")
     mul(j * .75 * sm(.30, .75, 1 - stort), (.58, .57, .52))
@@ -285,7 +287,7 @@ def mala(IN, grupp):
     ru += j * 45
     matt = arI("KannGron", "KannVit", "PavTak")
     rost = np.clip(vra * 1.1 + .55 * (1 - sm(.02, .22, y)) + .25 * rinn, 0, 1) * .6 + .55 * brus(.05, fro=10, okt=3)
-    lav = np.where(jarn, sm(.66, .88, rost) * .85 * al * np.where(matt, .25, 1), lav)
+    lav = np.where(jarn, sm(np.where(matt, .74, .67), np.where(matt, .82, .79), rost) * ~arI("KannGron", "KannVit"), lav)
     mossa = np.where(arI("PavTak"), sm(.62, .8, mel * .6 + stort * .4) * np.clip(up, 0, 1), mossa)
     # trä: gråare och mörkare nertill, grönt i skugga
     t = tra.astype("f4")

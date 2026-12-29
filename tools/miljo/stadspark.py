@@ -228,7 +228,10 @@ def damm():
         n = VARV[l]
         ring = lambda R, sg, mat: yta(m, [[P(2 * pi * i / n, d + .02 * sin(9 * 2 * pi * i / n + 7 * y), y) for i in range(n)] for d, y in R], mat, l, sg)
         ring([(.52, -1.30), (.36, -.30), (.30, .10), (.26, .30)], -1, "DammStenMork")
-        ring([(.02, .36), (-.06, .27), (-.20, .22), (-.60, .20), (-1.30, .19), (-1.72, .19)], -1, "DammBotten")    # ytan måste vara vänd uppåt: annars syns den inte och håller inte undan gräset
+        ring([(.02, .36), (-.06, .27), (-.20, .22), (-.60, .20)], -1, "DammBotten")
+        kr = [strand(2 * pi * i / n, -.60) for i in range(n)]
+        yta(m, [[(x * k, .20 - .01 * (1 - k), z * k) for x, z in kr] for k in (1, .6, .25, 1e-4)], "DammBotten", l, -1)      # mitten skalas inåt: med avdrag korsar ringarna varandra och det blir hål
+        #    # ytan måste vara vänd uppåt: annars syns den inte och håller inte undan gräset
         yta(m, [[(x, .31, z) for x, _, z in (P(2 * pi * i / n, d, 0) for i in range(n))] for d in (.27, .0)], "DammStenMork", l, -1)
     # stenarna runt kanten: två skift, inget är lika
     M_ = 720
