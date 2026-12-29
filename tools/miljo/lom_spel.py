@@ -273,7 +273,7 @@ def baka(namn):
     bpy.ops.wm.open_mainfile(filepath=NAT)
     S = bpy.context.scene
     S.render.engine = "CYCLES"
-    grafik.valj(S)
+    grafik.grafikkort(S)
     S.cycles.samples, S.cycles.use_denoising = 8, False
     o = bpy.data.objects[namn + "0"]
     for x in list(bpy.data.objects):                                        # bara det som skuggar varandra i verkligheten

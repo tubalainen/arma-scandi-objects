@@ -17,7 +17,7 @@ GRUPP = {                                                                   # gr
 JARN = ("TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
 TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit")
 LJUS = lambda t: 1.9 if t in JARN else 1.3                                  # kartan får bara mörka ned (se mala): grundfärgen höjs så mycket i materialet
-UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
+UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
 GOMT = .012                                                                 # hörnbit i kartan för allt som ligger under marken
 
 
@@ -139,7 +139,7 @@ def fall_ut(IN, matsf, grupp):
     sc = bpy.context.scene
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import grafik, time
-    grafik.valj(sc)
+    grafik.grafikkort(sc)
     sc.cycles.samples, t0 = 24, time.time()
     sc.world = sc.world or bpy.data.worlds.new("w")
     sc.world.light_settings.distance = .45
@@ -345,7 +345,7 @@ def mala(IN, grupp):
     urna = (arI("FontJarn", "FontJarnKant") & (grupp == "Park")).astype("f4")
     mul(urna * .85 * sm(.42, .66, brus(.055, sy=.10, fro=32, okt=2)) * vagg, (.50, .50, .42))      # vatten och jord som runnit över kanten
     mul(urna * .8 * np.clip(vra * 1.3 + 1 - sm(.0, .30, y + .15 * (mel - .5)), 0, 1), (.46, .50, .34))
-    matt = arI("KannGron", "KannVit", "PavTak")
+    matt = arI("KannGron", "KannVit", "PavTak", "TorgZink", "CykelGron", "CykelBla", "CykelRod")
     rost = np.clip(vra * 1.1 + .55 * (1 - sm(.02, .22, y)) + .25 * rinn, 0, 1) * .6 + .55 * brus(.05, fro=10, okt=3)
     lav = np.where(jarn, sm(np.where(matt, .74, .67), np.where(matt, .82, .79), rost) * ~arI("KannGron", "KannVit", "KlockVit"), lav)
     mossa = np.where(arI("PavTak"), sm(np.where(al < 1, .54, .62), np.where(al < 1, .68, .8), mel * .6 + stort * .4) * np.clip(up * 1.3, 0, 1), mossa)

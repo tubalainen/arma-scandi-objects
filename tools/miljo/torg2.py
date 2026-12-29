@@ -29,6 +29,20 @@ def flytta(m, n0, c, lut=0., vrid=0.):
         m.f[i] = ([T(p, c) for p in P], uv, T(n), mat, lods, [T(q) for q in sm] if sm else sm)
 
 
+def delat(m, n0):
+    """Delar fyrhörningar i trianglar längs samma diagonal på båda sidor av tunn väv. Annars delar motorn dem olika och insidan sticker ut genom utsidan."""
+    ut = []
+    for f in m.f[n0:]:
+        P, uv, n, mat, lods, sm = f
+        if len(P) != 4:
+            ut.append(f)
+            continue
+        k = min(range(4), key=lambda i: P[i])
+        for t in ((k, (k + 1) % 4, (k + 2) % 4), (k, (k + 2) % 4, (k + 3) % 4)):
+            ut.append(([P[i] for i in t], [uv[i] for i in t], n, mat, lods, [sm[i] for i in t] if sm else sm))
+    m.f[n0:] = ut
+
+
 def text(m, s, stl, c, mat, lods=L0, lut=0.):
     """Text som plan yta, rakt mot +Z, mitten i c."""
     bpy.ops.object.text_add()
@@ -40,7 +54,7 @@ def text(m, s, stl, c, mat, lods=L0, lut=0.):
         P = [tuple(o.data.vertices[i].co) for i in p.vertices]
         if p.normal.z < 0:
             P = P[::-1]
-        m.face([(x, y, 0) for x, y, _ in P], [(x / TILE, y / TILE) for x, y, _ in P], (0, 0, 1), mat, lods)
+        m.face([(-x, y, 0) for x, y, _ in P][::-1], [(x / TILE, y / TILE) for x, y, _ in P][::-1], (0, 0, 1), mat, lods)      # +x ligger till vänster framifrån i spelet
     bpy.data.objects.remove(o)
     flytta(m, n0, c, lut)
 
@@ -62,10 +76,11 @@ def tak(m):
         z = ZN + t * ((ZF if s > 0 else ZB) - ZN)
         y = YN + t * ((YF if s > 0 else YB) - YN)
         u = x / XV
-        y -= .040 * sin(pi * t) * (1 - .55 * abs(sin(pi * (u + 1)))) + .018 * sin(pi * min(1, abs(u))) * (1 - t * .3)
+        ror_ = 1 - math.exp(-((abs(x) - (B / 2 - .02)) / .16) ** 2)         # väven ligger an mot gavelrören och hänger emellan
+        y -= (.052 * sin(pi * t) * (1 - .25 * abs(sin(pi * u))) + .018 * sin(pi * min(1, abs(u))) * (1 - t * .3)) * ror_
         y += .006 * sin(x * 7 + fas[0]) * sin(z * 8 + fas[1]) + .003 * sin(x * 17 + fas[2] + 4 * z)
         return x, y, z
-    N = 14                                                                  # ränder
+    N, n0 = 14, len(m.f)                                                    # ränder
     for l in ALL:
         nx, nz = ((3, 7), (2, 4), (1, 2))[l]
         for k in range(N):
@@ -81,13 +96,14 @@ def tak(m):
                 nu = (6, 3, 1)[l]
                 XK = [a + (b - a) * i / nu for i in range(nu + 1)]
                 G = [[(x, P(x, s)[1] - h * (.150 + .050 * sin(pi * i / nu if nu > 1 else pi / 2)), P(x, s)[2] + ut * (.004 + .018 * h * sin(x * 9 + fas[3]))) for i, x in enumerate(XK)] for h in (0, .5, 1)]
-                yta(m, G, mat, l, -ut, False)
-                yta(m, [[(x, y, z - ut * .004) for x, y, z in r] for r in G], mat, l, ut, False)
+                yta(m, G, mat, l, ut, False)
+                yta(m, [[(x, y, z - ut * .004) for x, y, z in r] for r in G], mat, l, -ut, False)
         for sx in (-1, 1):                                                  # gavelkappor, helt gröna
             S = [i / (4 * nz) * 2 - 1 for i in range(4 * nz + 1)]
             G = [[(sx * (XV + .003 + .012 * h * sin(s * 9)), P(sx * XV, s)[1] - h * (.150 + .050 * abs(sin(pi * s * 4))), P(sx * XV, s)[2]) for s in S] for h in (0, .5, 1)]
-            yta(m, G, "DukGron", l, sx, False)
-            yta(m, [[(x - sx * .004, y, z) for x, y, z in r] for r in G], "DukGron", l, -sx, False)
+            yta(m, G, "DukGron", l, -sx, False)
+            yta(m, [[(x - sx * .004, y, z) for x, y, z in r] for r in G], "DukGron", l, sx, False)
+    delat(m, n0)
     m.col.append(tak_kol(XV, YN, YF, ZN, ZF, 1))
     m.col.append(tak_kol(XV, YN, YB, ZN, ZB, -1))
 
@@ -141,7 +157,10 @@ def ladan(m, c, lut, vara, rng):
         m.box(sx * LB - .005, sx * LB + .005, .004, LH - .004, -LD + .006, LD - .006, TRL, L01, None)
         for sz in (-1, 1):
             m.box(sx * (LB - .018) - .011, sx * (LB - .018) + .011, 0, LH + .012, sz * (LD - .018) - .011, sz * (LD - .018) + .011, TRL, L01, None)
-    m.box(-LB, LB, 0, LH - .004, -LD, LD, TRL, L2, None)
+    for sz in (-1, 1):
+        m.box(-LB, LB, .004, LH, sz * LD - .005, sz * LD + .005, TRL, L2, None)
+    for sx in (-1, 1):
+        m.box(sx * LB - .005, sx * LB + .005, .004, LH, -LD + .006, LD - .006, TRL, L2, None)
     m.box(-LB + .006, LB - .006, .002, .010, -LD + .006, LD - .006, TRL, L01, None)
     topp = .098
     m.box(-LB + .007, LB - .007, .012, topp, -LD + .007, LD - .007, vara["botten"], ALL, None)      # fyllning, syns mellan varorna
@@ -197,17 +216,19 @@ def kalhuvud(m, rng, y):
                 nu, nv = ((6, 4), (4, 2))[l]
                 G = []
                 for j in range(nv + 1):
-                    v = pi * (.80 - .52 * j / nv)
+                    v = pi * (.80 - .62 * j / nv)
                     rr = r * (1.05 + .13 * (j / nv) ** 2)
                     rad = []
                     for q in range(nu + 1):
                         s = q / nu * 2 - 1
-                        a = a0 + s * .62 * (1 - .35 * (j / nv) ** 3)
-                        w = rr * (1 + .035 * sin(s * 9 + k) * (j / nv))
+                        a = a0 + s * .80 * (1 - .60 * (j / nv) ** 3)
+                        w = rr * (1 + .035 * sin(s * 9 + k) * (j / nv) - .012 * (abs(s) < .12) + .010 * cos(s * 16) * (1 - j / nv))
                         rad.append((x + sin(v) * sin(a) * w, y + .05 + cos(v) * .86 * w, z + sin(v) * cos(a) * w))
                     G.append(rad)
-                yta(m, G, "KalMork", l, 1, False)
-                yta(m, [[(x + (px - x) * .985, py, z + (pz - z) * .985) for px, py, pz in rd] for rd in G], "KalMork", l, -1, False)
+                n1 = len(m.f)
+                yta(m, G, "KalBlad", l, -1, False)
+                yta(m, [[(x + (px - x) * .985, py, z + (pz - z) * .985) for px, py, pz in rd] for rd in G], "KalBlad", l, 1, False)
+                delat(m, n1)
 
 
 VAROR = {"apple": dict(botten="ApplRod", f=runda(("ApplRod", "ApplRod", "ApplGul"), .037, 7, 5, skaft="GardVidja")),
@@ -215,7 +236,7 @@ VAROR = {"apple": dict(botten="ApplRod", f=runda(("ApplRod", "ApplRod", "ApplGul
          "tomat": dict(botten="Tomat", f=runda(("Tomat",), .032, 8, 5, .82)),
          "paron": dict(botten="ApplGul", f=runda(("ApplGul", "ApplGul", "KalLjus"), .035, 7, 5, 1.15, skaft="GardVidja", oj=.12)),
          "lok": dict(botten="Lok", f=runda(("Lok", "Lok", "LokMork"), .034, 8, 5, .88, skaft="LokMork")),
-         "morot": dict(botten="Morot", f=avlanga(("Morot", "Morot", "MorotLjus"), .0155, .25, 15, "KalMork", .22)),
+         "morot": dict(botten="LadTra", f=avlanga(("Morot", "Morot", "MorotLjus"), .0155, .25, 15, "KalMork", .22)),
          "gurka": dict(botten="KalMork", f=avlanga(("KalMork",), .023, .31, 11, None, .85)), "kal": dict(botten="KalMork", f=kalhuvud)}
 
 
@@ -254,8 +275,8 @@ def torgstand():
     # vågen på bordets baksida
     F.VARV = (24, 14, 8)
     vx, vz = -.78, -.43
-    m.box(vx - .12, vx + .12, BORD, BORD + .085, vz - .11, vz + .11, "CykelGron", ALL, "metal")
-    m.box(vx - .10, vx + .10, BORD + .085, BORD + .235, vz - .025, vz + .025, "CykelGron", ALL, None)
+    m.box(vx - .12, vx + .12, BORD, BORD + .085, vz - .11, vz + .11, "VagGron", ALL, "metal")
+    m.box(vx - .10, vx + .10, BORD + .085, BORD + .235, vz - .025, vz + .025, "VagGron", ALL, None)
     svarv_vid(m, vx, vz, [[(.015, BORD + .235), (.015, BORD + .262)], kurva([(1e-5, BORD + .262), (.09, BORD + .264), (.135, BORD + .275), (.145, BORD + .292)], 3)], ST, ALL)
     svarv_vid(m, vx, vz, [kurva([(.145, BORD + .292), (.133, BORD + .279), (.09, BORD + .268), (1e-5, BORD + .266)], 3)], ST, ALL)
     # hopvikta papperskassar och en trave tomlådor bakom ståndet
@@ -310,12 +331,12 @@ def klocka():
         n0 = len(m.f)
         for k in range(60):
             tim = k % 5 == 0
-            a = 2 * pi * k / 60
+            a = -2 * pi * k / 60
             b, r0, r1 = (.013 if k % 15 else .019, .295, .388) if tim else (.0035, .368, .388)
             U, W = Vector((cos(a), -sin(a), 0)), Vector((sin(a), cos(a), 0))
             Q = [W * r0 - U * b, W * r0 + U * b, W * r1 + U * b, W * r1 - U * b]
             m.face([(q.x, YC + q.y, T + .003) for q in Q][::-1], [(q.x, q.y) for q in Q][::-1], (0, 0, 1), J, ALL if tim else L01)
-        for v, r0, r1, b0, b1, z in ((2 * pi * (10 + 9 / 60) / 12, -.06, .235, .017, .011, .010), (2 * pi * 9 / 60, -.075, .345, .012, .006, .016)):      # nio minuter över tio
+        for v, r0, r1, b0, b1, z in ((-2 * pi * (10 + 9 / 60) / 12, -.06, .235, .017, .011, .010), (-2 * pi * 9 / 60, -.075, .345, .012, .006, .016)):      # nio minuter över tio
             U, W = Vector((cos(v), -sin(v), 0)), Vector((sin(v), cos(v), 0))
             Q = [W * r0 - U * b0, W * r0 + U * b0, W * r1 + U * b1, W * r1 - U * b1]
             A = [[(q.x, YC + q.y, T + z + d) for q in Q] for d in (0, .004)]
@@ -371,7 +392,7 @@ def cykel(m, x0, lack, rng, dam=True, korg=False, z0=.80, lut=0.):
             for r, rr, mat in ((RH, .0175, GU), (RH - .024, .0105, KR)):
                 G = [[Q(fa + sin(2 * pi * j / n) * (r + rr * cos(2 * pi * i / k)), RH + .0175 + cos(2 * pi * j / n) * (r + rr * cos(2 * pi * i / k)), rr * 1.05 * sin(2 * pi * i / k)) for i in range(k)] for j in range(n + 1)]
                 if l < 2 or mat == GU:
-                    yta(m, G, mat, l, 1)
+                    yta(m, G, mat, l, -1)
         for i in range(28):                                                 # ekrar
             a, s = 2 * pi * i / 28, .026 * (-1) ** i
             b = a + .55 * (-1) ** (i // 2)
@@ -398,8 +419,9 @@ def cykel(m, x0, lack, rng, dam=True, korg=False, z0=.80, lut=0.):
     for s in (-1, 1):
         ror(m, [Q(.585, .982, s * .287), Q(.64, .991, s * .278), Q(.70, 1.000, s * .265)], lambda t: .0160, GU, ALL, (8, 5, 4))
     kula(m, *Q(.72, 1.020, -.225), .022, KR, L0, .8)
-    m.box(-.030, .030, .86, .925, -.90, -.845, "CykelGummi", L01, None)
-    m.box(-.024, .024, .867, .918, -.905, -.900, "KlockVit", L01, None)
+    m.lathe([(.010, -.985), (.040, -.985), (.043, -.975), (.040, -.935), (.026, -.905), (.008, -.895)], KR, (14, 9, 6), "z", (0, .800, 0), L01, caps=False)      # lyktan
+    m.lathe([(.001, -.9865), (.036, -.9862)], "KlockVit", (14, 9, 6), "z", (0, .800, 0), L01, caps=False)
+    m.box(-.008, .008, .785, .80, -.905, -.815, KR, L01, None)
     # sadeln
     for l in ALL:
         nf, na = ((10, 10), (7, 8), (4, 6))[l]
@@ -421,7 +443,7 @@ def cykel(m, x0, lack, rng, dam=True, korg=False, z0=.80, lut=0.):
             n = (16, 9, 5)[l]
             for sg, r in ((1, .372), (-1, .3695)):
                 G = [[Q(fa + sin(a) * (r - .010 * abs(s) ** 2), NAV + cos(a) * (r - .010 * abs(s) ** 2), s * .027) for s in ((-1, -.5, 0, .5, 1) if l == 0 else (-1, 0, 1))] for a in (math.radians(a0 + (a1 - a0) * j / n) for j in range(n + 1))]
-                yta(m, G, lack, l, sg, False)
+                yta(m, G, lack, l, -sg, False)
     # pakethållare
     for s in (-1, 1):
         ror(m, [Q(.24, .748, s * .055), Q(.02, .748, s * .066), Q(-.18, .748, s * .066)], lambda t: .0055, KR, ALL, (5, 4, 3))
@@ -445,16 +467,17 @@ def cykel(m, x0, lack, rng, dam=True, korg=False, z0=.80, lut=0.):
         b0, b1, d0, d1, y0, y1 = .125, .165, .085, .115, .745, .985
         zc = -.965
         for l in ALL:
-            n = (28, 16, 8)[l]
+            n, n1 = (48, 16, 8)[l], len(m.f)
             form = lambda t, i, ut=0.: (lambda a, e=.55: ((b0 + (b1 - b0) * t + ut) * math.copysign(abs(cos(a)) ** e, cos(a)), y0 + (y1 - y0) * t, zc + (d0 + (d1 - d0) * t + ut) * math.copysign(abs(sin(a)) ** e, sin(a))))(2 * pi * i / n)
-            rader = (13, 7, 2)[l]
-            G = [[form(j / rader, i, (.004 * (-1) ** (i + j) if l == 0 else 0)) for i in range(n)] for j in range(rader + 1)]
-            yta(m, G, "GardVidja", l, 1)
-            yta(m, [[(x * .955, y, zc + (z - zc) * .955) for x, y, z in r] for r in G], "GardVidja", l, -1)
+            rader = (16, 7, 2)[l]
+            G = [[form(j / rader, i, (.0032 * (-1) ** (i // 2 + j) if l == 0 else 0)) for i in range(n)] for j in range(rader + 1)]
+            yta(m, G, "KorgVidja", l, 1)
+            yta(m, [[(x * .955, y, zc + (z - zc) * .955) for x, y, z in r] for r in G], "KorgVidja", l, -1)
+            delat(m, n1)
             P = [form(0, i) for i in range(n)]
-            m.face([(x, y + .008, z) for x, y, z in P][::-1], [(x, z) for x, y, z in P][::-1], (0, 1, 0), "GardVidja", (l,))
-            m.face(P, [(x, z) for x, y, z in P], (0, -1, 0), "GardVidja", (l,))
-        ror(m, [((b1 + .002) * math.copysign(abs(cos(a)) ** .55, cos(a)), y1, zc + (d1 + .002) * math.copysign(abs(sin(a)) ** .55, sin(a))) for a in (2 * pi * i / 28 for i in range(29))], lambda t: .0095, "GardVidja", L01, (6, 4, 3))
+            m.face([(x, y + .008, z) for x, y, z in P][::-1], [(x, z) for x, y, z in P][::-1], (0, 1, 0), "KorgVidja", (l,))
+            m.face(P, [(x, z) for x, y, z in P], (0, -1, 0), "KorgVidja", (l,))
+        ror(m, [((b1 + .002) * math.copysign(abs(cos(a)) ** .55, cos(a)), y1, zc + (d1 + .002) * math.copysign(abs(sin(a)) ** .55, sin(a))) for a in (2 * pi * i / 28 for i in range(29))], lambda t: .0095, "KorgVidja", L01, (6, 4, 3))
     for i in range(n0, len(m.f)):                                           # luta lite åt sidan mot byglarna och ställ på plats
         P, uv, n, mat, lods, sm = m.f[i]
         c_, s_ = cos(lut), sin(lut)

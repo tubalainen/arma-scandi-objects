@@ -7,7 +7,7 @@ import grafik  # noqa: E402
 
 def scen(res=(700, 1000), samples=48, himmel=.9):
     s = bpy.context.scene
-    grafik.valj(s)
+    s.render.engine = "CYCLES"
     s.cycles.samples, s.cycles.use_denoising = samples, True
     s.render.resolution_x, s.render.resolution_y = res
     s.view_settings.view_transform = "AgX"
@@ -22,6 +22,7 @@ def scen(res=(700, 1000), samples=48, himmel=.9):
     k = bpy.data.objects.new("kam", bpy.data.cameras.new("kam"))
     s.collection.objects.link(k)
     s.camera = k
+    grafik.grafikkort(s)
     return s
 
 

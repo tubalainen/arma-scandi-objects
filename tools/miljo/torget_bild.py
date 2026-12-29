@@ -54,7 +54,7 @@ HOJD = {"stang": (1.6, 4.0, 4.4), "lykta": (1.7, 1.8, 1.8), "dala": (1.6, 1.4, 1
 SCENER.update({f"{k}@{d}": (v, (d * .3, d * .954, 1.7), (0, 0, HOJD.get(k, (.55, .5, 1))[i]), (32, 40, 90)[i], (0, 0, 1)[i]) for k, v in ALLT.items() for i, d in enumerate((2, 8, 30))})      # ögonhöjd 1,7 m
 SCENER.update({f"stanglod{l}@{d}": ([("Midsommarstang", 0)], (d * .3, d * .954, 1.7), (0, 0, 4.4), z, l) for l in (0, 1, 2, 3) for d, z in ((30, 90), (60, 180), (100, 300))})
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bild.scen((900, 900), 40, .8)
+bild.scen((int(os.environ.get("STORLEK", 900)),) * 2, 40, .8)
 w = bpy.context.scene.world.node_tree                                        # klar dag med riktig himmel, ungefär som spelets ljus klockan 14
 sk = w.nodes.new("ShaderNodeTexSky")
 sk.sky_type, sk.sun_disc, sk.sun_elevation, sk.sun_rotation = "NISHITA", False, math.radians(42), math.radians(145)
