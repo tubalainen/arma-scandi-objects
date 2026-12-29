@@ -161,6 +161,33 @@ def modell(fil):
     return _me[fil]
 
 
+def svav(namn, tal=.03):
+    """Letar slitage som ligger i luften: varje yta i ett slitagematerial ska ha en vanlig yta inom tal meter."""
+    import re
+    from mathutils.bvhtree import BVHTree
+    P, F, S = [], [], []; bpy.context.view_layer.update()
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or len(o.data.vertices) < 3 or max(o.dimensions) > 300: continue
+        m = o.data; M = o.matrix_world; V = [M @ v.co for v in m.vertices]; ar = [bool(x and re.search(r"SO_\w+?_p(tegell?|putsl?|plat|golvl?|dekal|innel?|mobel)(_|$|\.)", x.name)) for x in m.materials]; n0 = len(P); P += V
+        for f in m.polygons:
+            if ar and ar[f.material_index]: S.append((o.data.name, [V[i] for i in f.vertices]))
+            else: F.append([n0 + i for i in f.vertices])
+    T = BVHTree.FromPolygons(P, F); G = {}; ut = 0.
+    for n, Q in S:
+        c = sum(Q, Q[0] * 0) / len(Q); d = 0
+        for q in (c, *[c + (q - c) * .93 for q in Q]): d = max(d, T.find_nearest(q)[3])
+        if d > tal: a = sum(((Q[i] - Q[0]).cross(Q[i + 1] - Q[0])).length / 2 for i in range(1, len(Q) - 1)); ut += a; G.setdefault((n, round(c.x), round(c.y), round(c.z)), []).append((d, a))
+    dolda = {}
+    for n, Q in S:                                                                                 # begravda ytor: något ligger tätt framför mitten
+        k = (Q[1] - Q[0]).cross(Q[2] - Q[0])
+        if k.length < 2e-3: continue
+        k.normalize(); c = sum(Q, Q[0] * 0) / len(Q); h = T.ray_cast(c + k * .0002, k, .03)
+        if h[0] is not None and h[1].dot(k) > .5: g = (n, round(c.x), round(c.y), round(c.z)); dolda[g] = dolda.get(g, 0) + sum(((Q[i] - Q[0]).cross(Q[i + 1] - Q[0])).length / 2 for i in range(1, len(Q) - 1))
+    print(f"SVAV {namn}: dolda bakom väggen {sum(dolda.values()):.2f} m2", [(*k[1:], round(v, 2)) for k, v in sorted(dolda.items(), key=lambda t: -t[1])[:12]])
+    print(f"SVAV {namn}: {len(S)} slitageytor, {sum(map(len, G.values()))} utanför, {ut:.2f} m2")
+    for k, v in sorted(G.items(), key=lambda t: -sum(a for _, a in t[1]))[:25]: print("  SVAV", namn, k[0], "x,z,y", k[1:], "antal", len(v), f"längst {max(d for d, _ in v):.2f} m, yta {sum(a for _, a in v):.3f}")
+
+
 def lampa(x, y, z, watt, w=1.2, d=.3, farg=(1, .93, .82), yaw=0):
     """Taklampa som lyser nedåt, Enfusion-läge."""
     l = bpy.data.lights.new("l", "AREA"); l.shape, l.size, l.size_y, l.energy, l.color = "RECTANGLE", w, d, watt, farg; o = bpy.data.objects.new("l", l); o.location, o.rotation_euler = (x, z, y), (0, 0, math.radians(yaw)); bpy.context.scene.collection.objects.link(o); return o

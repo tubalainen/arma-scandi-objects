@@ -493,6 +493,24 @@ def glesa(F, namn):
     return ut
 
 
+RENT = ("p", "s_", "glas", "spegel", "sgraf", "grafik", "ngraf", "hgraf", "fgraf", "tyg", "larm", "vaxt", "gummi", "lyse", "lek", "slit", "tapet", "golv", "guld", "nnat")      # tyg, bilder, glas, växter och annat som har eget slitage
+
+
+def bruk(alla, namn):
+    """Bruksspår på alla större släta ytor: fingrar, dammiga hörn, repor, nötta kanter. Egen hinna 0,9 mm utanför."""
+    rnd, ut = random.Random(namn + "bruk"), []
+    for P, U, n, m, L, N in ((*f[:5], None) for f in alla):
+        if L[0] > 1 or len(P) != 4 or n[1] < -.5 or m.startswith(RENT) and not m.startswith("platsvart") and not m.startswith("port_"): continue
+        q = [Vector(p) for p in P]; a, b = (q[1] - q[0]), (q[3] - q[0]); A, B = a.length, b.length
+        if min(A, B) < (.12 if L[0] == 0 else .3) or A * B < .03 or abs(a.dot(b)) > .15 * A * B or (q[2] - q[1] - b).length > .1 * max(A, B): continue
+        if B > A: q = [q[3], q[0], q[1], q[2]]; A, B = B, A
+        k = R[f"lang{rnd.randrange(2)}" if A > 2.1 * B else f"kv{rnd.choice(('', 'b'))}{rnd.randrange(3)}"]; u, v = (k[0], k[2]), (k[1], k[3])
+        if rnd.random() < .5: u = u[::-1]
+        if rnd.random() < .5: v = v[::-1]
+        ut.append(([tuple(p + Vector(n) * .0009) for p in q], [(u[0], v[0]), (u[1], v[0]), (u[1], v[1]), (u[0], v[1])], n, "pmobel", L, [n] * 4))
+    return ut
+
+
 def bygg(namn, fn, *a, **k):
     global LOD, MOD
     MOD = M(namn)
@@ -504,6 +522,7 @@ def bygg(namn, fn, *a, **k):
         random.seed(namn)
         fn(*a, **k)
     LOD = 0
+    if MOD.slit and "kv0" in R: MOD.fardiga += bruk(MOD.f + MOD.fardiga, namn)
     alla = MOD.f + MOD.fardiga
     modell.ALL = (0, 1, 2)
     if not namn[4:].startswith(HELA):

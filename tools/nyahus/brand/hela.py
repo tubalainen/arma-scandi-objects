@@ -32,7 +32,8 @@ for o in D:
     if not o.get("npz") or n in BORT or any(n.startswith(b[:-1]) for b in BORT if b.endswith("*")): continue
     if n.endswith(("_COV_B_red",)) or (n.startswith("Door_") and any(abs(o["p"][0] - a) + abs(o["p"][2] - b) < .02 for a, b in ((2.0, -.55), (-.2, -7.36)))): continue           # luckornas förval, ritas annars dubbelt
     if Path(o["npz"]).stem.startswith("FireStation_E_01_") and "urn" not in o["npz"] and len(o["vag"]) < 3 or n == "FireStation_E_01": stall(skal(o["npz"]), *o["p"], R=o["R"]); continue
-    if (FBX / f"SO_Bst_Slit_{n}.blend").exists(): stall(modell(FBX / f"SO_Bst_Slit_{n}.blend"), *o["p"], R=o["R"])
+    q = ("Inne_" if n.startswith("Door_Industrial") and o["p"][0] < -2 and o["p"][2] < 0 else "") + n
+    if (FBX / f"SO_Bst_Slit_{q}.blend").exists(): stall(modell(FBX / f"SO_Bst_Slit_{q}.blend"), *o["p"], R=o["R"])
     if n.startswith("Door_Industrial"): stall(spelmodell(o["npz"], {m[0]: eg("Bst_platrod") for m in json.loads(str(np.load(o["npz"])["mats"])) if "ecal" not in m[1]}), *o["p"], R=o["R"]); continue
     if n.startswith("Door_Garage"): v = "LEFT" in n; [stall(modell(FBX / f"SO_Bst_{q}Port_{'V' if v else 'H'}.blend"), *o["p"], R=o["R"]) for q in ("", "Slit_")]; continue
     b = {}
@@ -56,5 +57,6 @@ if INNE:
     for x, y, z, w, l, d in getattr(plan, "LJUS", ((-5, 4.2, 0, 160, 3, .4), (-.2, 2.95, -3.6, 60, 1.2, .3), (-.2, 2.95, .3, 60, 1.2, .3), (4.6, 2.95, -1.8, 70, 1.2, .3), (4.5, 2.95, 2.2, 70, 1.2, .3))): lampa(x, y, z, w, l, d)
 KAM = {"fram": ((-13.5, 26, 2.6), (-3.2, 3, 3.9), 30, (50, 0, 150), .55), "hoger": ((17, 20, 3), (-1, 1.5, 3), 32, (50, 0, 150), .55), "bak": ((13, -20, 3.2), (-2.5, -2, 2.4), 30, (48, 0, -28), .55), "port": ((-7, 13.5, 1.7), (-5.5, 4.5, 2.3), 26, (50, 0, 150), .55)}
 KAM.update(getattr(plan, "KAM", {}))
+if "svav" in arg: svav("brand"); VY = []
 for v in VY:
     a, b, l, sol, e = KAM[v]; s.view_settings.exposure = e; ta(W / f"h_{v}.png", a, b, l, sol)

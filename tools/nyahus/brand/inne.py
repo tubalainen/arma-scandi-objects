@@ -760,7 +760,7 @@ INNE = {"Rum": (rum,), "Trasmatta": (trasmatta, "t_rand"), "Fonster": (fonster,)
 
 def _anv(fn, sort, bar):
     def g(*a, **k):
-        with form.slitet(sort, 0, kant=0, bar=bar): fn(*a, **k)
+        with form.slitet(sort, 1 if fn.__name__ in ("stol", "hjalmkrok") else 0, kant=0, bar=bar): fn(*a, **k)
     return g
 
 
