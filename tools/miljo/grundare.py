@@ -36,6 +36,8 @@ def form(f):
         np.add.at(S_, E[:, 0], V[E[:, 1]])
         np.add.at(S_, E[:, 1], V[E[:, 0]])
         V += (S_ / np.maximum(n, 1) - V) * .5 * m
+    hand = steg(-V[:, 2], -.885, -.850) * (abs(V[:, 0]) > .28)              # grövre händer
+    V += fg.normaler(V, f.F) * (.0030 * hand + .0030 * steg(-V[:, 2], -.815, -.795) * (hand > 0))[:, None]
 
 
 f = Figur(IN, "male", form)
@@ -45,7 +47,7 @@ N = fg.normaler(V, F)
 # ------------------------------------------------------------------ ställningen: tyngden på höger ben, vänster ben fram
 G = {"V": {"a": (48, 70, 40, 2), "b": (54, 72, 42, 0), "c": (58, 74, 42, 0), "d": (62, 74, 42, -2), "t": (22, 34, 18)},
      "H": {"a": (44, 62, 36, 2), "b": (48, 64, 38, 0), "c": (52, 66, 38, 0), "d": (56, 68, 38, -2), "t": (20, 30, 16)}}
-R = {"pelvis": (-.035, .0, 1), "rygg": (.03, -.01, 1), "brost": (.02, .015, 1), "hals": (.0, -.16, 1), "larV": (.17, -.30, -1), "vadV": (.10, .10, -1), "larH": (-.06, .03, -1), "vadH": (-.04, .07, -1), "nyckelV": (.95, -.10, .06), "nyckelH": (-.95, -.16, -.02)}
+R = {"pelvis": (.085, .0, 1), "rygg": (-.03, -.02, 1), "brost": (-.085, .025, 1), "hals": (-.01, -.16, 1), "larV": (.17, -.30, -1), "vadV": (.10, .10, -1), "larH": (-.06, .03, -1), "vadH": (-.04, .07, -1), "nyckelV": (.95, -.10, .06), "nyckelH": (-.95, -.16, -.02)}
 f.pose(dict(R), G)
 R["huvud"] = f.R["brost"] @ Matrix.Rotation(math.radians(24), 3, "Z") @ Matrix.Rotation(math.radians(5), 3, "X")
 STANG = Vector((.44, -.27, 0))                                              # mätstången står på marken
@@ -56,19 +58,27 @@ h, R["handV"] = f.grepp_vid("handV", (-.10, -.98, -.10), (0, -.05, 1), (.389, -.
 R["overV"], R["underV"] = f.na("overV", "underV", h, (.55, .45, -.75))
 h, R["handH"] = f.grepp_vid("handH", (.62, -.70, -.30), RR, (.389, -.150, .8115), RULLE)
 R["overH"], R["underH"] = f.na("overH", "underH", h, (-.55, .55, -.6))
-FOTMAL = {"V": (.175, -.10), "H": (-.125, .035)}
+FOTMAL = {"V": (.180, -.145), "H": (-.080, .030)}                           # höger ben bär: höften skjuter ut och upp, axlarna lutar åt andra hållet
 f.pose(R, G)
 for q in "VH":
     ank = Vector(f.B["fot" + q][0])
-    R["lar" + q], R["vad" + q] = f.na("lar" + q, "vad" + q, (*FOTMAL[q], ank.z + (.011 if q == "H" else 0)), (.25 if q == "V" else -.18, -1, 0))
-    R["fot" + q] = Matrix.Rotation(math.radians(16 if q == "V" else -14), 3, "Z") @ Matrix.Rotation(math.radians(7.2), 3, "X")   # klacken lyfter hälen
+    R["lar" + q], R["vad" + q] = f.na("lar" + q, "vad" + q, (*FOTMAL[q], ank.z + .013), (.25 if q == "V" else -.18, -1, 0))
+    R["fot" + q] = Matrix.Rotation(math.radians(16 if q == "V" else -14), 3, "Z") @ Matrix.Rotation(math.radians(9.5), 3, "X")   # klacken lyfter hälen
 f.pose(R, G)
+for q, c_, ax_, r_ in (("V", STANG, Vector((0, 0, 1)), .0165), ("H", RULLE, RR, .026)):      # fingrarna sluter om stången och rullen
+    for g_ in "abcdt":
+        led_ = [n for n in f.NAMN if n[0] == g_ and n[1].isdigit() and n[2] == q]
+        kn, sp_ = f.led(led_[0]) - c_, f.led(led_[-1], True) - c_
+        l_ = ax_.dot(kn) if g_ != "t" else ax_.dot(sp_)
+        d_ = (sp_ - ax_ * ax_.dot(sp_)).normalized()
+        f.tryck(g_ + q, c_ + ax_ * l_ + d_ * (r_ + .0085), **({} if g_ == "t" else {"grans": ((-12, 85), (6, 95), (4, 62), (-4, 4))}))
 KV = f.stall(V, W)
 fot = {q: KV[f.vikt("fot" + q) > .5] for q in "VH"}
 print("fötter", {q: p.min(0).round(3).tolist() for q, p in fot.items()}, "topp", KV[:, 2].max().round(3))
 
 # ------------------------------------------------------------------ material
-import lom_spel as LS                                                       # samma brons och granit som Lommannen och Näcken
+import lom_spel as LS
+LS.PRE = "grund"                                                        # samma brons och granit som Lommannen och Näcken
 
 
 def lommat(namn, brons):
@@ -211,13 +221,50 @@ for q in "VH":
     mod(o, "SUBSURF", levels=1, render_levels=1)
     mod(o, "REMESH", mode="VOXEL", voxel_size=.006)
     mod(o, "SMOOTH", factor=.5, iterations=9)
+    vs, fs_ = fg.farvat(o)                                                  # läderveck: djupa runt vristen, glesare rynkor upp mot kragen
+    bpy.data.objects.remove(o)
+    a0, a1 = f.led("vad" + q, True), f.led("vad" + q)
+    ax = (a1 - a0).normalized()
+    fr = (f.R["fot" + q] @ Vector((0, -1, 0)))
+    fr = (fr - ax * fr.dot(ax)).normalized()
+    sd = ax.cross(fr)
+    r_ = vs - np.array(a0)
+    s_, az = r_ @ np.array(ax), np.arctan2(r_ @ np.array(sd), r_ @ np.array(fr))
+    br = np.array([noise.noise(Vector((p * 9).tolist())) for p in vs])
+    fas = s_ / .052 * 2 * math.pi + 2.2 * np.sin(az + sg) + 5.5 * br
+    amp = .0052 * steg(s_, -.035, .0) * (1 - steg(s_, .06, .15)) * (.65 + .35 * np.cos(az)) + .0011 * steg(s_, .08, .16)
+    vs = vs + fg.normaler(vs, fs_) * (amp * (np.abs(np.sin(fas / 2)) ** .7 * 1.6 - .9) + .003 * br * steg(s_, .05, .15))[:, None]
+    o = objekt("stovel" + q, vs, fs_, BRONS)
+    mod(o, "SMOOTH", factor=.4, iterations=2)
+    stb = BVHTree.FromPolygons([tuple(p) for p in vs], fs_)
+    # sporrläder: rem runt vristen och en fjärilsformad läderlapp på vristens framsida
+    cr = a0 + ax * .012 + fr * .012
+    nv = (ax + fr * .55).normalized()
+    e1 = (fr - nv * fr.dot(nv)).normalized()
+    e2 = nv.cross(e1)
+    def yta_(c_, d_, ut_):
+        t_ = stb.ray_cast(c_ + d_ * .3, -d_)[0]
+        return (t_ if t_ else c_ + d_ * .05) + d_ * ut_
+    rem = []
+    for b_, u_ in ((-.010, -.004), (-.010, .004), (.010, .004), (.010, -.004)):
+        rem += [tuple(yta_(cr + nv * b_, e1 * math.cos(w_) + e2 * math.sin(w_), u_)) for w_ in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
+    objekt("sporrem" + q, rem, rutnat(4, 48, True), BRONS)
+    lp = []
+    for i in range(9):
+        for j in range(15):
+            u_, w_ = i / 8 * 2 - 1, j / 14 * 2 - 1
+            halv = .030 + .013 * abs(w_) ** 1.3                              # smalast på mitten, breda flikar
+            lp.append(tuple(yta_(cr + nv * u_ * halv, e1 * math.cos(w_ * .92) + e2 * math.sin(w_ * .92), .0075)))
+    o = objekt("sporrlader" + q, lp, rutnat(9, 15), BRONS)
+    mod(o, "SMOOTH", factor=.5, iterations=3)
+    mod(o, "SOLIDIFY", thickness=.004, offset=0)
     T = f.R["fot" + q].to_4x4()
     fp = V[mask & (V[:, 2] < .05)]
     # sula och klack
     hal = np.array([(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)])
     kant = [max(fp[:, :2], key=lambda p: p @ d) for d in hal]
     c = np.mean(kant, 0)
-    kant = np.array([c + (k - c) * 1.0 + d * .013 for k, d in zip(kant, hal)])
+    kant = np.array([c + (k - c) * 1.0 + d * .017 for k, d in zip(kant, hal)])
     wf = np.zeros((1, len(f.NAMN)))
     wf[0, ix["fot" + q]] = 1
     v = [(x, y, z) for z in (-.016, .006, .012) for x, y in kant]
@@ -225,7 +272,7 @@ for q in "VH":
     hk = kant[kant[:, 1] > np.quantile(kant[:, 1], .62)]
     n_ = len(hk)
     hk = hk[np.argsort(np.arctan2(hk[:, 1] - hk[:, 1].mean(), hk[:, 0] - hk[:, 0].mean()))]
-    v = [(x, y, z) for z in (-.040, -.014) for x, y in hk]
+    v = [(x, y, z) for z in (-.052, -.014) for x, y in hk]
     objekt("klack" + q, f.stall(np.array(v), np.repeat(wf, len(v), 0)), rutnat(2, n_, True) + [tuple(range(n_))[::-1], tuple(range(n_, 2 * n_))], BRONS, False)
     # den nedvikta kragen under knät
     c0 = Vector(f.mitt(.42, *sorted((sg * .02, sg * .3))))
@@ -304,6 +351,14 @@ for q in "VH":
             v.append(tuple(p1 + B_ @ Vector((s_ - (.008 * abs(math.sin(a * 6)) if r > .06 else 0) - .006, math.cos(a) * r, math.sin(a) * r * 1.08))))
     o = objekt("manschett" + q, v, rutnat(5, 72, True), BRONS)
     mod(o, "SOLIDIFY", thickness=.0045, offset=1)
+    v = []                                                                  # skjortans manschett innanför: fyller ut mot handleden
+    for s_, r, vk in ((-.012, .020, 0), (.006, .031, 0), (.014, .037, .0015), (.012, .043, .003), (-.002, .046, .003), (-.030, .048, .002), (-.055, .046, 0)):
+        for i in range(72):
+            a = 2 * math.pi * i / 72
+            k_ = r + vk * math.sin(a * 12)
+            v.append(tuple(p1 + B_ @ Vector((s_, math.cos(a) * k_, math.sin(a) * k_ * 1.10))))
+    o = objekt("skjorta" + q, v, rutnat(7, 72, True), BRONS)
+    mod(o, "SUBSURF", levels=1, render_levels=1)
 bm = [f.stall(np.array([p]), w)[0] for p in ((-.012, -.085, 1.440), (.012, -.085, 1.440))]
 # knappar i rocken
 kn = []
@@ -319,7 +374,11 @@ for i in range(9):
         k.data.shade_smooth()
 
 # ------------------------------------------------------------------ mätstång och stadsplan
-slinga("stang", [[STANG + Vector((0, 0, z)) for z in np.linspace(-.04, 1.98, 60)]], lambda t, k: .0165 + (.0035 if min(abs(t * 2.02 - .04 - x) for x in (.06, .36, .66, .96, 1.5, 1.8)) < .012 else 0), 16, BRONS)
+slinga("stang", [[STANG + Vector((0, 0, z)) for z in np.linspace(-.04, 1.98, 60)]], lambda t, k: .0165, 20, BRONS)
+for i, z in enumerate(np.arange(.15, 1.96, .15)):                           # måttringar: raka och jämna, var femtonde centimeter, bredare varannan
+    if abs(z - 1.17) > .07:
+        b_ = .010 if i % 2 else .005
+        slinga(f"matt{i}", [[STANG + Vector((0, 0, z + e)) for e in (-b_, b_)]], lambda t, k: .0202, 20, BRONS, 1.).data.shade_flat()
 slinga("spets", [[STANG + Vector((0, 0, z)) for z in (1.97, 1.985, 2.00, 2.03, 2.06, 2.09, 2.12)]], lambda t, k: (.026, .028, .015, .022, .019, .010, .002)[round(t * 6)], 16, BRONS)
 sv = []
 for i in range(150):                                                        # rullen: ett ark lindat fyra varv
@@ -381,21 +440,21 @@ for i in range(420):                                                        # pi
     if p:
         sk.append((hv(p + n * .001), HR @ (Vector((-x * 5, -.45, -1)) + n * .35)))
 SK = [[p.lerp(hv((0, -.135, 1.398)), .55 * (j / (len(P) - 1)) ** 1.5) for j, p in enumerate(P)] for P in fg.har(BVH, sk, lambda p, k: rng.uniform(.045, .075), rng, .003, .004, .5, .002)]
-for i in range(150):
+for i in range(300):
     s_, u = rng.choice((-1, 1)), rng.random()
-    x, z = s_ * (.0035 + .024 * u), 1.5225 - .004 * u + rng.uniform(-.003, .003)
+    x, z = s_ * (.0025 + .025 * u), 1.5235 - .006 * u + rng.uniform(-.0045, .0045)
     p, n, _, _ = grund.ray_cast(Vector((x, -.5, z)), Vector((0, 1, 0)))
     if p:
-        P, d, q = [p + n * .001], Vector((s_, -.10, -.15)), p + n * .001
-        for j in range(9):                                                  # spetsarna vrids uppåt, som modet var
-            d = (d + Vector((0, .03, .06 * (j > 3)))).normalized()
-            q = q + d * .0042
+        P, d, q = [p + n * .001], Vector((s_, -.10, -.50)), p + n * .001
+        for j in range(rng.randint(9, 12)):                                                  # spetsarna vrids uppåt, som modet var
+            d = (d + Vector((0, .03, .16 * (j > 3)))).normalized()
+            q = q + d * .0040
             h_, no, _, _ = grund.find_nearest(q)
-            q = h_ + no * max(.004, (q - h_).dot(no))
+            q = h_ + no * max(.0030 + .0035 * (1 - u) * (j < 7), min(.007, (q - h_).dot(no)))
             P.append(q.copy())
         mu.append([hv(q) for q in P])
 slinga("skagg", SK, lambda t, k: .0038 * (1 - .75 * t ** 1.6), 5, BRONS, .7)
-slinga("mustasch", mu, lambda t, k: .0036 * (1 - .7 * t ** 2), 5, BRONS, .8)
+slinga("mustasch", mu, lambda t, k: .0027 * (1 - .75 * t ** 2), 5, BRONS, .9)
 
 # ------------------------------------------------------------------ hatten: bred brätte, ena sidan uppvikt, strutsfjäder
 HM = Matrix.Translation(HT) @ HR.to_4x4() @ Matrix.Translation((0, -.020, 1.662)) @ Matrix.Rotation(math.radians(-13), 4, "X") @ Matrix.Rotation(math.radians(5), 4, "Y")
@@ -440,6 +499,8 @@ mod(o, "BEVEL", width=.010, segments=3)
 def block(namn, z0, z1, b, d, fas):
     o = objekt(namn, [(.06 + x * b, -.04 + y * d, z) for z in (z0, z1) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], GRANIT, False)
     mod(o, "BEVEL", width=fas, segments=3)
+    for n_, w_ in (("rinn", [0.] * 4 + [1.] * 4), ("hojd", [z0 - (Z0 - .055 - 1.32)] * 4 + [z1 - (Z0 - .055 - 1.32)] * 4)):      # 1 under listen, 0 nertill; höjd över marken
+        o.data.attributes.new(n_, "FLOAT", "POINT").data.foreach_set("value", w_)
 
 
 T_ = Z0 - .055

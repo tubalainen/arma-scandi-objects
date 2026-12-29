@@ -244,8 +244,15 @@ def kanaler(brons):
         flack = N.brus(3.1, 6, P)
         farg = N.mix(N.ma("MULTIPLY", N.ramp(flack, .45, .75), .35), ljus, (.17, .165, .15))
         lav = N.ma("MULTIPLY", N.ramp(N.brus(16, 6, P), .60, .68), N.ramp(N.brus(2.3, 2, P), .50, .62))
+        if PRE == "grund":                                                 # hållen sten i staden: ingen lav, svaga rinnmärken under listerna, grönt bara i fogar och mot marken
+            li, ho = (N("Attribute", 2, _attr={"attribute_name": n}) for n in ("rinn", "hojd"))
+            strimma = N.ma("MULTIPLY", N.ramp(N.brus(1., 5, N("Mapping", 0, Vector=P, Scale=(30., 30., 1.6))), .46, .66), N.ma("MULTIPLY", li, li))
+            lav = N.ma("MULTIPLY", lav, 0.)
+            farg = N.mix(N.ma("MULTIPLY", strimma, .55), farg, (.105, .105, .095))
         farg = N.mix(N.ma("MULTIPLY", lav, .7), farg, (.30, .31, .21))
         mossa = N.ma("MULTIPLY", N.ramp(z, .32, -.02), N.ramp(N.brus(12, 6, P), .42, .62))
+        if PRE == "grund":
+            mossa = N.ma("MULTIPLY", N.ma("ADD", N.ramp(ho, .16, 0.), N.ma("MULTIPLY", N.ma("SUBTRACT", 1., ao), .9), klamp=True), N.ramp(N.brus(12, 6, P), .38, .62))
         farg = N.mix(N.ma("MULTIPLY", mossa, .65), farg, (.075, .090, .038))
         farg = N.mix(N.ma("MULTIPLY", N.ma("SUBTRACT", 1., ao), .75), farg, (.045, .045, .038))
         farg = N.mix(1., (0., 0., 0.), N("VectorMath", 0, _attr={"operation": "MULTIPLY"}, i0=farg, i1=(.40, .40, .41)))
