@@ -69,9 +69,14 @@ foto("foto1", 300, 210, b1, "Fyrplatsen omkring 1910"); foto("foto2", 210, 270, 
 im, d = ny(330, 450, PAPP); t(d, (330, 60), "Ljuset på skäret", "georgiab", 66, BLA, mx=580); d.line((60, 104, 600, 104), fill=BLA, width=4)                                     # väggtavla om fyren
 for i, s in enumerate(("Kråkskärs fyr tändes första", "gången hösten 1891. Lampan", "brann med fotogen till 1934", "då fyren fick elektriskt ljus.", "", "Fyrmästaren bodde här med", "familj, en ko och två getter.", "Sedan 1972 sköter fyren sig", "själv. Vi fyrvänner målar,", "lagar och håller öppet.")): t(d, (60, 150 + i * 46), s, "georgia", 36, ank="lm")
 torn(d, 330, 850, 44, 150, False, FARG); in_("p_historia", im)
-im, d = ny(260, 180, VIT); d.rectangle((6, 6, 513, 353), outline=SVART, width=4); t(d, (260, 50), "Tärnholmens fyr", "arialbd", 46)
-for i, s in enumerate(("Vit blixt var 10:e sekund", "Höjd över havet 31 m", "Lysvidd 18 sjömil", "Reservlampa i lådan")): t(d, (34, 120 + i * 58), s, "arial", 38, ank="lm", mx=450)
-in_("p_karaktar", im)
+im, d = ny(330, 450, PAPP); t(d, (330, 60), "Fyren på Tärnholmen", "georgiab", 60, BLA, mx=580); d.line((60, 104, 600, 104), fill=BLA, width=4)
+for i, s in enumerate(("Tornet murades sommaren", "1874 av folk från Björkön.", "Det svarta bandet målades", "1902 så att fyren syns även", "mot snö och ljus himmel.", "", "Här har sex fyrmästare", "bott. Den siste flyttade i", "land 1969. Nu sköts lyktan", "på distans och ses till", "två gånger om året.")): t(d, (60, 150 + i * 46), s, "georgia", 36, ank="lm")
+torn(d, 330, 866, 40, 120, True); in_("p_historia_t", im)
+for n, a, rad in (("p_karaktar", "Tärnholmens fyr", ("Vit blixt var 10:e sekund", "Höjd över havet 31 m", "Lysvidd 18 sjömil", "Reservlampa i lådan")), ("p_karaktar_s", "Kråkskärs fyr", ("Två vita blixtar var 15:e s", "Höjd över havet 24 m", "Lysvidd 14 sjömil", "Rör inte linsen")),
+                  ("p_karaktar_o", "Måsklippans fyr", ("Röd blixt var 6:e sekund", "Höjd över havet 29 m", "Lysvidd 11 sjömil", "Batteri byts i maj")), ("p_karaktar_b", "Lillhällans fyr", ("Vit klipp var 3:e sekund", "Höjd över havet 12 m", "Lysvidd 6 sjömil", "Stäng luckan ordentligt"))):
+    im, d = ny(260, 180, VIT); d.rectangle((6, 6, 513, 353), outline=SVART, width=4); t(d, (260, 50), a, "arialbd", 46, mx=470)
+    for i, s in enumerate(rad): t(d, (34, 120 + i * 58), s, "arial", 38, ank="lm", mx=450)
+    in_(n, im)
 im, d = ny(120, 170, BLA); d.rectangle((0, 210, 239, 339), fill=(120, 150, 160)); torn(d, 120, 270, 26, 110, False, FARG); t(d, (120, 44), "Kråkskär", "georgiab", 44, VIT); in_("broschyr", im)
 
 S = 1024; R = {}; rs = np.random.default_rng(3)

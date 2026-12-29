@@ -1,5 +1,5 @@
 r"""blender -b --factory-startup --python tools\nyahus\fyr\hela.py -- <vy,vy,...> [prov]   Fyrarna: m_* = Tärnholmen, s_* = Kråkskär, o_* = Måsklippan, b_* = Lillhällan. Vyer på olika fyrar kan blandas; ute och inne ska köras var för sig."""
-import sys
+import math, sys
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path[:0] = [str(H.parent), str(H)]
 from scenrit import *  # noqa: F401,F403
@@ -14,6 +14,17 @@ BYT = {"m": {"LighthouseMedium_01_mat0": "fvit", "LighthouseMedium_01_mat1": "fs
 DORR = {"m": "fgronm", "s": "frodm", "o": "fgronm", "b": "frodm"}
 
 
+def runda(me, vinkel=32):
+    """Nätet är avläst utan spelets normaler: slätas som i spelet, så att de runda tornen inte ser kantiga ut."""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0008); bm.to_mesh(me); bm.free(); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.set_sharp_from_angle(angle=math.radians(vinkel)); me.update(); return me
+
+
+def ruta_(n):
+    """Hel ruta med måtten i namnet (Glass_88x154): spelets glas går inte att läsa av rätt."""
+    b, h = (int(v) / 200 for v in n.split("_")[-1].split("x")); me = bpy.data.meshes.new(n); me.from_pydata([(-b, 0, -h), (b, 0, -h), (b, 0, h), (-b, 0, h)], [], [(0, 1, 2, 3)]); me.materials.append(glas("ruta")); return me
+
+
 def stomme(o, k):
     d = np.load(o["npz"]); P, F, M, UV = d["P"], d["F"], d["M"], d["UV"].copy(); mm = json.loads(str(d["mats"])); T = P[F]; c = T.mean(1); mats, N = [], np.full(len(F), -1)
     def m_(x):
@@ -24,15 +35,16 @@ def stomme(o, k):
         if not q.any() or "ecal" in slot or "MLOD" in e or "PRT_" in e: continue
         if slot in BYT[k]:
             N[q] = m_(fy(BYT[k][slot])); UV[q] = np.nan
-            if k == "o" and slot.endswith("Metal_EXT"): N[q & (c[:, 1] > 28.35) & (c[:, 1] < 29.25)] = -1       # trasiga huven ligger under vår
+            if k == "o" and slot.endswith("Metal_EXT"): N[q] = -1                                      # hela metalldelen ersätts av vår: räcket och huven är trasiga i spelets modell. I spelet ett genomskinligt material på den ytan.
         else: N[q] = m_(spelmat(e, bool(np.isfinite(UV[q][:, 0, 0]).mean() > .5)))
-    v = N >= 0; return lagg(P, F[v], N[v], UV[v], mats, "stomme")
+    v = N >= 0; return runda(lagg(P, F[v], N[v], UV[v], mats, "stomme"))
 
 
 def hus(k, inne=False):
     namn, B = HUS[k]
     for o in json.loads((W / f"s_{namn}.json").read_text()):
         n = (o.get("ref") or "").split("/")[-1][:-3]
+        if k == "s" and n.startswith("Glass_") and o["p"][1] > 1: stall(ruta_(n), *o["p"], R=o["R"]); continue
         if not o.get("npz") or plan and any(n.startswith(b) for b in plan.BORT[k]): continue
         if n.startswith("Door_") and any(abs(o["p"][0] - a) < .01 for a in (0,)): continue                            # luckornas förval ritas annars dubbelt
         if n == namn: stall(stomme(o, k), *o["p"], R=o["R"]); continue

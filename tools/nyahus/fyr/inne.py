@@ -6,6 +6,7 @@ import form, patina
 _s = importlib.util.spec_from_file_location("nat_inne", Path(__file__).resolve().parents[1] / "nat/inne.py"); _u = sys.modules["ute"]
 _n = importlib.util.spec_from_file_location("nat_ute", Path(__file__).resolve().parents[1] / "nat/ute.py"); sys.modules["ute"] = importlib.util.module_from_spec(_n); _n.loader.exec_module(sys.modules["ute"])
 ni = importlib.util.module_from_spec(_s); _s.loader.exec_module(ni); sys.modules["ute"] = _u; bi = ni.bi
+_p = importlib.util.spec_from_file_location("stad_inne", Path(__file__).resolve().parents[1] / "stad/inne.py"); si = importlib.util.module_from_spec(_p); _p.loader.exec_module(si); sys.modules["ute"] = _u
 ATLAS = 1024 / 1024                                                                  # bildens höjd / bredd
 S_, K_, BJ, G_ = "platsvart", "farg:", "bjork", "fgraf"
 ni.G_ = G_                                                                          # journalerna ligger i fyrarnas egen bild
@@ -53,8 +54,8 @@ def rockar():
     """Krokbräda med två oljerockar, sydväst och ett par stövlar under."""
     lada(-.42, .42, 0, .022, 1.72, 1.83, "malat_ljus", .005, adr=0)
     for x in (-.30, -.10, .10, .30): ror([(x, .02, 1.79), (x, .075, 1.785), (x, .092, 1.81)], .007, S_, 8, .02); klump(x, .093, 1.813, .010, .010, .010, S_)
-    bi.larmjacka(-.27, .0, 1.80, 1, 0, "larm_gul", False); bi.larmjacka(.12, .0, 1.80, 3, 0, "larm_gul", False)
-    for x, r in ((-.16, 8), (-.03, -5)): bi.stovel(x, .17, 0, "gron", r, .34)
+    bi.larmjacka(-.27, .0, 1.80, 1, 0, "frock", False); bi.larmjacka(.12, .0, 1.80, 3, 0, "frock", False)
+    for x, r in ((-.16, 8), (-.03, -5)): bi.stovel(x, .17, 0, "gron", r, .34, oppen=True)
     ni.slinga(.345, 1.79, .15, K_ + "creme", 6, 2.1, 1.5)
 
 
@@ -87,7 +88,8 @@ def batterier():
         x = -.27 + i * .27; lada(x - .105, x + .105, .08, .27, .155, .34, K_ + ("svart" if i != 1 else "morkgra"), .008); lada(x - .108, x + .108, .076, .274, .3265, .352, K_ + "morkgra", .006)
         for s, f in ((-1, "rod"), (1, "bla")): cyl(x + s * .065, .13, .35, .378, .011, "stal", 12); cyl(x + s * .065, .13, .352, .362, .018, K_ + f, 12)
         if i < 2: ror([(x + .065, .13, .374), (x + .10, .15, .41), (x + .17, .15, .41), (x + .205, .13, .374)], .008, K_ + "svart", 8, .03)
-    ror([(-.335, .13, .374), (-.36, .06, .43), (-.33, .03, .60)], .008, K_ + "rod", 8, .05); ror([(.335, .13, .374), (.36, .06, .43), (.33, .03, .60)], .008, K_ + "svart", 8, .05); kol(-.42, .42, .03, .33, 0, .37, "metal")
+    # kablarna går i klammer längs väggen upp i elskåpets botten (skåpet hänger 0,92 m över golvet)
+    ror([(-.335, .13, .374), (-.36, .09, .44), (-.30, .05, .54), (-.06, .06, .70), (-.045, .09, .94)], .009, K_ + "rod", 8, .06); ror([(.335, .13, .374), (.36, .09, .44), (.30, .05, .54), (.06, .06, .70), (.045, .09, .94)], .009, K_ + "svart", 8, .06); lada(-.10, .10, .015, .075, .690, .712, "stal", .003); kol(-.42, .42, .03, .33, 0, .37, "metal")
 
 
 def gastbord():
@@ -129,4 +131,6 @@ def _anv(fn, sort, niva):
     return g
 
 
-INNE = {n: (_anv(v[0], "plast", 1 if n in ("Tross", "Batterier") else 0), *v[1:]) for n, v in INNE.items()}
+INNE.update({"Historia_T": (tavlor, (("p_historia_t", 0, 0, .52, "malat_falu"),)), **{"Karaktar_" + k: (tavlor, (("p_karaktar_" + k.lower(), 0, 0, .34, "malat_falu"),)) for k in "SOB"}, "Dunkar": (bi.dunkar,), "Brandslackare": (bi.brandslackare,), "Pinnstol": (si.pinnstol,)})
+NOTT = ("Tross", "Batterier", "Dunkar", "Brandslackare", "Pinnstol", "Livrakning", "Rockar", "Gastbord")
+INNE = {n: (_anv(v[0], {"Pinnstol": "tra", "Brandslackare": "plat"}.get(n, "plast"), 1 if n in NOTT else 0), *v[1:]) for n, v in INNE.items()}
