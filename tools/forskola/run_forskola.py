@@ -105,7 +105,10 @@ PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 
 
 
 VAGG = [n for n in SAKER if b_(n)[1] < -.06 and not re.search(r"Staket|Grind|Forrad|Vagntak|Forskola_01", n)]                                              # väggsaker: nollpunkten mitt i, lyfts för bilden
+PL["racke"] = ["g0 gard 0.5 30 30", "bu8 backe 8 120 18", "bn8 backe 8 300 18", "h8 hus 8 120 18"]
 PL["meny"] = [f"m{i} {kort(n)} 0.5 205 3" + (f" {.02 - b_(n)[1]:.3f}" if n in VAGG else "") for i, n in enumerate(VAGG + [x for x in SAKER[88:] if kort(x) != "hus" and x not in VAGG])] + ["h0 hus 0.5 205 24"]      # samma två planer som de 60 första: på de andra två står nu högt gräs och hus
+KVAR_ = [n for n in SAKER if kort(n) not in {p.split()[1] for p in PL["meny"]} and kort(n) != "hus"]                             # resten: slitna möbler före nallar, växter och staket
+PL["meny2"] = [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(sorted(KVAR_, key=lambda n: bool(re.search("Vaxt|Pelargon|Ampel|Saint|Solros|Krasse|Nalle|Staket|Trehjul|Matta|Tagbana|Klossar|Sandlek", n)))[:60])] + ["h0 hus 0.5 205 24"]
 
 
 FPS = (("tomt", "g0 -60 4 40 -160 1 90"), ("200m", "g0 -140 14 -160 0 1 -10"), ("90m", "g0 -62 8 -72 0 1 -10"), ("gard", "g0 -9 2 -40 0 1 -16"), ("fram", "h0 5 1.8 32 0 1.5 13"), ("blabaret", "h0 " + " ".join(RUM["in_blabaret2"])),
@@ -166,8 +169,8 @@ def plan(steg):
             if p.startswith("h0"):
                 L += [f"3500 kam {p}", f"3400 mat skugga4_{n}"]
         L += vy("gu8", {"tr5_ovan": ("24 17 -48", "-1 0 -20"), "tr5_trapp": ("-8 5 -33", "1 1 -22"), "tr5_fot": ("6 2 -35", "0 -2 -28")}, 3500)
-    elif steg == "meny":
-        for i, p in enumerate(PL["meny"]):
+    elif steg in ("meny", "meny2"):
+        for i, p in enumerate(PL[steg]):
             n, o = p.split()[:2]
             if o != "hus":
                 k = "kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o))
@@ -176,6 +179,11 @@ def plan(steg):
     elif steg == "gm":                                                            # nya menybilder av det som är stort, huset har ändrats sedan spel3
         L += vy("h0", {"varm1": ("11 3.4 27", "0 1.5 11.5")}, 6000) + vy("h0", {"gm_hus": ("11 3.4 27", "0 1.5 11.5")}, 3000) + vy("g0", {"gm_gard": ("22 15 -47", "-1 0 -20")}, 5000) + vy("u0", {"gm_yta": ("18 9 20", "0 0 -1")}, 5000)
         L += vy("bu8", {"gm_backe": ("15 3 34", "0 1.6 11")}, 5000) + vy("gu8", {"gm_gardbacke": ("20 12 -46", "-1 0 -18")}, 5000)
+    elif steg == "racke":                                                         # trappräcket: osynligt på plan mark, på plats i backe
+        L += vy("g0", {"varm": GARDEN["gard_lek"]}, 8000) + vy("g0", {"rk_bak": GARDEN["gard_lek"], "rk_bak2": ("3.4 1.6 -23.5", "0 .1 -20.2"), "rk_bak3": ("-2.6 .9 -24", "0 .1 -19.5"), "rk_fram": ("4.6 1.7 22", "0 .2 18.4"), "rk_fram2": ("-3.2 .9 22.5", "0 .1 18.2")}, 3000)
+        L += vy("g0", {f"sl_{n}": RUM[n] for n in ("in_skotrum", "in_skotrum2", "in_kapprum", "in_blabaret", "in_lingonet", "in_matrum", "in_atelje", "nara_krokar", "hus_entre")}, 3500)
+        for g in ("bu8", "bn8", "h8"):
+            L += vy(g, {f"rk_{g}_bak": ("-8 4 -31", "0 0 -20"), f"rk_{g}_fram": ("9 4 30", "0 0 19")}, 5000)
     elif steg == "mark":                                                          # gräsmattan i backe: satt ut långt bort, sedan skapad på nytt med kameran nära. Lekredskapen var för sig
         trapp, lek = ("-8 5 -33", "1 1 -22"), ("11 2.4 -34", "5 .3 -28")
         nar = {"sand": ("9.8 1.7 -24.6", "6.7 .2 -27.9"), "torn": ("2.2 1.6 -26.6", "5.6 .6 -31.5"), "alg": ("-.6 1.5 -24.8", "2.3 .5 -28.5"), "ovan": ("24 17 -48", "-1 0 -20")}
@@ -240,7 +248,7 @@ def bygg(steg="spel1"):
             m.write_bytes(b)
     e_filer(SRC)
     obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}"]
-    if steg in ("ljus3", "ljus4", "ljus5", "ljus6", "gm", "mark"):                                                             # hela hus får inte plats i serverprovets rutnät
+    if steg in ("ljus3", "ljus4", "ljus5", "ljus6", "gm", "mark", "racke"):                                                             # hela hus får inte plats i serverprovets rutnät
         obj += [f"backe {EREF['E_SO_Forskola_01_Backe']}", f"gardbacke {EREF['E_SO_Forskola_01_Gard_Backe']}"]
     if steg == "ljus2":
         obj.append("v_barack " + gen.ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et"))

@@ -170,10 +170,10 @@ def racke(P, x, mat="stal", steg=1.3, mitt=.45):
 
 
 def trappracke(w, n):
-    """Räcket börjar i golvhöjd vid översta steget och ligger under marken på plan mark."""
-    L = .25 * n
+    """Räcket ligger minst 30 cm under rampens nederkant där trappan är grund, så att det inte syns på plan mark. Längre ner är det 90 cm över stegen."""
+    L, G, y1 = .25 * n, -.30, (.90 + .30 - .05) / .72                                 # i husen för backe sticker det upp ur trappan efter ett par steg
     for s in (-1, 1):
-        racke([(.02, -.05, -.035), (1.27, -.05 - .72 * 1.27, -.035), (L, -.05 - .72 * L, -.05 - .72 * L + .9)], s * (w / 2 - .07))
+        racke([(.02, -.05, G), (y1, -.05 - .72 * y1, G), (L, -.05 - .72 * L, -.05 - .72 * L + .9)], s * (w / 2 - .07))
 
 
 def trappa(w, n=46):
@@ -353,7 +353,7 @@ def grindblad():
 
 
 # ---------------------------------------------------------------- gårdens saker
-def barnvagn(f, niva=0):
+def barnvagn(f, niva=1):
     with slitet("plast", niva, zoner=((0, -.64, 1.0, .24, 1),)):
         barnvagn_(f)
 
@@ -475,7 +475,7 @@ def cykelstall():
     kol(-1.1, 1.1, -.24, .24, 0, .40, "metal")
 
 
-@sliten("plat", 0, zoner=((0, .24, .47, .09, 1), (0, -.04, .2, .10, 1)))
+@sliten("plat", 1, zoner=((0, .24, .47, .09, 1), (0, -.04, .2, .10, 1)))
 def barncykel(f):
     for y in (-.36, .36):
         hjul(0, y, .20, .20, .038, K_ + "svart", K_ + "ljusgra", "x", .84)

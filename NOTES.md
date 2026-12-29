@@ -747,7 +747,12 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 
 **Slitage:** ägaren har godkänt leksakernas slitage ("Ja, slitaget ser ok ut"). Ändra det inte. Materialet `SO_Fsk_lek` (8 x 8 rutor à 30 cm, ritas av `tex.py lek`) har trä, plåt, plast och tyg i flera slitnivåer. `slitet()` och `@sliten` i `form.py` väljer nivå per yta.
 
+**Arbetsmappar:** ägaren valde 2026-12-29 att behålla `.tmp\forskola` (3,6 GB provfiler) tills vidare. Radera, flytta eller döp inte om den. `.tmp\fsk_behall` ligger också kvar som den är.
+
 **Lärdomar**
+- **Lätt slitage på möbler, vitvaror, papper och skyltar** (2026-12-29): `bruk.py` lägger smuts, repor och nötta kanter på texturerna Bjork, Farg, Tyg och Grafik när `tex.py` körs. `smuts()` i `inne.py` lägger märken på enskilda ytor. Leksakernas material `lek` rörs inte. Dekalen `stank` är färgstänk och hör bara hemma i ateljén, inte på speglar eller serveringsvagn. Starkt solljus bleker slitaget, så det syns tydligast inomhus och på nära håll.
+- **Samma filer i både `mod\` och ett provaddon slås ihop av motorn.** Prefabben får dubbla komponenter ("cannot be combined with component") och ställs inte ut. Prova därför ur `mod\` utan egna kopior: `in_i_mod.py slot,racke`.
+- Trappräcket under marken ska ligga minst 30 cm ner där trappan är grund. Med 1,4 cm marginal stack det upp ur gräset på plan mark.
 - Väggsaker har nollpunkten i mitten, som spelets affischer, och ska lyftas upp på väggen efter utsättning. Barnteckningarna hade den i snöret och försvann helt under marken. Nu centrerade.
 - **`DecalEntity` följer inte med när ett objekt flyttas i Game Master** (#32). `SO_GroundDecalsComponent.c` skapar dekalerna på nytt lokalt hos varje spelare. Varje dekal måste vara en egen prefab. Arvet från spelets `Decal_Dirt_Patch_01` har `scale 2.5`, som multipliceras med den nya skalan om prefaben inte själv sätter `scale 1`.
 - `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.
