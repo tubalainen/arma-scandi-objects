@@ -212,7 +212,7 @@ else:
 # ------------------------------------------------------------------ kroppen: det tyget täcker tas bort helt
 dold = np.zeros(len(V), bool)
 if TY:
-    dold = (V[:, 2] < .985) & (V[:, 2] > .70) & (arm < .3) & (abs(V[:, 0]) < .30)
+    dold = (V[:, 2] < .985) & (V[:, 2] > .80) & (arm < .3) & (abs(V[:, 0]) < .30)
 KF = [q for q in F if not dold[list(q)].all()] if TY else F
 kropp = objekt("kropp", KV, KF, BRONS)
 mod(kropp, "SUBSURF", levels=1, render_levels=2)
@@ -223,6 +223,65 @@ if TY:
     t.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.ones(len(t.data.vertices), np.float32))      # fina veck i ytan, som på Lommannens rock
     mod(t, "SMOOTH", factor=.4, iterations=3)
     mod(t, "SOLIDIFY", thickness=.007, offset=1)
+if TY:                                                                      # ett mjukt veck mellan låren, ned mot stenen: täcker från alla håll
+    tb = BVHTree.FromPolygons([tuple(p) for p in TY[0]], [tuple(q) for q in TY[1]])
+    st = BVHTree.FromPolygons([tuple(q.co) for q in bpy.data.objects["sten"].data.vertices], [tuple(q.vertices) for q in bpy.data.objects["sten"].data.polygons])
+    YP, lar = -.255, []
+    for n in ("larH", "larV"):
+        q = KV[(f.vikt(n) > .5) & (abs(KV[:, 1] - YP) < .025)]
+        lar.append(((q.min(0) + q.max(0)) / 2, np.ptp(q[:, 0]) / 2))
+    (cH, rH), (cV, rV) = lar
+    x0, x1 = cH[0] + .15 * rH, cV[0] - .15 * rV
+    NU, NV = 56, 34
+    print("förkläde", round(x0, 3), round(x1, 3), "lår", cH.round(3), cV.round(3))
+    v, topp_ = [], []
+    for i in range(NU):
+        x = x0 + (x1 - x0) * i / (NU - 1)
+        h_ = [tb.ray_cast(Vector((x, YP + d, 1.4)), Vector((0, 0, -1)))[0] for d in (0, .02, .04)]
+        topp_.append(min((p.z for p in h_ if p), default=float(np.interp(x, [cH[0], cV[0]], [cH[2] + .08, cV[2] + .08]))) - .004)
+    topp_ = np.convolve(np.pad(topp_, 3, mode="edge"), np.ones(7) / 7, "valid")
+    for j in range(NV):
+        t = j / (NV - 1)
+        for i in range(NU):
+            u = i / (NU - 1)
+            x = x0 + (x1 - x0) * u
+            m_ = (2 * u - 1) ** 6                                            # nästan rak fåll, bara hörnen rundas upp mot låren
+            bot = (1 - m_) * (VY + .185 + .022 * math.sin(5.5 * u + .6)) + m_ * ((cH[2] - .03) * (1 - u) + (cV[2] - .03) * u)      # rund nederkant, ändarna inne i låren
+            z = topp_[i] + (bot - topp_[i]) * t
+            veck = (.016 * math.sin(2 * math.pi * (3.2 * u + .10 * t)) + .007 * math.sin(2 * math.pi * (7.3 * u + .3 - .25 * t))) * float(steg(t, .02, .45)) * (1 - m_)
+            y = YP + .035 * math.sin(math.pi * min(1, t * 1.1)) * (1 - m_) + veck
+            s0 = st.ray_cast(Vector((x, -1.2, z)), Vector((0, 1, 0)))[0]
+            if s0:
+                y = min(y, s0.y - .010 + veck * .3)
+            v.append((x, y, z))
+    o = objekt("forklade", v, [(j * NU + i, j * NU + i + 1, (j + 1) * NU + i + 1, (j + 1) * NU + i) for j in range(NV - 1) for i in range(NU - 1)], BRONS)
+    o.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.ones(len(v), np.float32))
+    import bmesh                                                            # det hopkorvade tyget innanför vecket syns inte: bort med dess trasiga kanter
+    b_ = bmesh.new()
+    b_.from_mesh(bpy.data.objects["tyg"].data)
+    bmesh.ops.delete(b_, geom=[q for q in b_.faces if (lambda c: c.y < -.09 and c.z < .87 and cH[0] - .35 * rH < c.x < cV[0] + .35 * rV)(q.calc_center_median())], context="FACES")
+    hb = BVHTree.FromPolygons([tuple(p) for p in KV], [q for q in F if arm[list(q)].max() < .3])
+    for q in b_.verts:                                                      # det som är kvar går in om låret: slät kant, inga lösa flikar
+        k = float(steg(-q.co.y, .05, .12) * steg(-q.co.z, -.93, -.86))
+        if k > 0:
+            h_, n_, _, _ = hb.find_nearest(q.co)
+            q.co = q.co.lerp(h_ + n_ * .006, k)
+    b_.to_mesh(bpy.data.objects["tyg"].data)
+    b_.free()
+    mod(o, "SMOOTH", factor=.5, iterations=4)
+    mod(o, "SOLIDIFY", thickness=.007, offset=0)
+    # tyget han sitter på: ett hopvikt stycke mellan låren och stenen, så att man inte ser in från sidan
+    mx, NA, NB = (cH[0] + cV[0]) / 2, 64, 26
+    v = []
+    for j in range(NB + 1):
+        ph = math.pi * j / NB
+        for i in range(NA):
+            a_ = 2 * math.pi * i / NA
+            k = 1 + .045 * math.sin(9 * a_ + 3 * ph) * math.sin(ph) + .03 * math.sin(5 * ph + 2 * a_)
+            v.append((mx + .205 * abs(math.sin(ph)) ** .7 * math.cos(a_) * k, -.075 + .125 * abs(math.sin(ph)) ** .7 * math.sin(a_) * k, (cH[2] + cV[2]) / 2 - .075 + .10 * math.cos(ph)))
+    sit = objekt("sittyg", v, [(j * NA + i, (j + 1) * NA + i, (j + 1) * NA + (i + 1) % NA, j * NA + (i + 1) % NA) for j in range(NB) for i in range(NA)], BRONS)
+    sit.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.ones(len(v), np.float32))
+    mod(o, "BEVEL", width=.0025, segments=2)
 bv, bf = fg.farvat(kropp)
 BVH = BVHTree.FromPolygons([tuple(p) for p in bv], [tuple(q) for q in bf])
 if TY:                                                                      # tygets övre kant är vriden till en valk om midjan
@@ -384,7 +443,7 @@ c = Vector((0, -.12, (VY + KV[:, 2].max()) / 2))
 hc = hv((0, -.06, 1.57))
 VYER = {"fram": ((-.5, -3.9, c.z + .25), c, 82), "snett": ((2.5, -2.9, c.z + .35), c, 82), "hoger": ((-2.9, -2.4, c.z + .3), c, 82), "bak": ((-1.4, 3.6, c.z + .6), c, 82),
         "ansikte": (hc + Vector((-.55, -1.25, .10)), hc + Vector((0, 0, -.05)), 70), "handV": (pf(.42, 0, 0) + Vector((-.10, -.55, .45)), pf(.40, 0, 0), 65),
-        "handV2": (pf(.42, 0, 0) + Vector((.8, -.1, .2)), pf(.40, 0, 0), 65), "handH": (frosch + Vector((-.6, -.6, .35)), frosch, 65), "ovan": (hc + Vector((-.1, -.7, 1.3)), hc + Vector((.05, -.15, -.12)), 50)}
+        "handV2": (pf(.42, 0, 0) + Vector((.8, -.1, .2)), pf(.40, 0, 0), 65), "handH": (frosch + Vector((-.6, -.6, .35)), frosch, 65), "lag": ((-.15, -2.6, VY + .30), (0, 0, .82), 62), "lagV": ((.9, -2.2, VY + .25), (0, 0, .80), 70), "lagH": ((-1.1, -2.1, VY + .25), (0, 0, .80), 70), "sidH": ((-1.5, -.9, VY + .55), (0, -.05, .82), 75), "sidV": ((1.5, -.9, VY + .55), (0, -.05, .82), 75), "ovan": (hc + Vector((-.1, -.7, 1.3)), hc + Vector((.05, -.15, -.12)), 50)}
 for b in BILDER:
     if b:
         bild.ta(f"{UT}{b}.png", *(tuple(x) if not isinstance(x, (int, float)) else x for x in VYER[b]))

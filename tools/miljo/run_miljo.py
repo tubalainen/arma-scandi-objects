@@ -348,7 +348,7 @@ def spel(rensa=True):
     pid, sett, t0, klar = int(m[1]), 0, time.time(), False
     if rensa:
         shutil.rmtree(TMP / "shots", ignore_errors=True)
-    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / "niva.txt"), "500"])      # slutar själv när Workbench stängs
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / "niva.txt"), "900"])      # slutar själv när Workbench stängs
     try:
         while not klar and time.time() - t0 < 1000 and wb.pid_alive(pid):
             rader = wb.console_log(TMP / "wb/profile").splitlines()

@@ -48,6 +48,12 @@ h, R["handV"] = f.grepp_vid("handV", (-.10, -.98, -.10), (0, -.05, 1), (.389, -.
 R["overV"], R["underV"] = f.na("overV", "underV", h, (.55, .45, -.75))
 h, R["handH"] = f.grepp_vid("handH", (.62, -.70, -.30), RR, (.389, -.150, .8115), RULLE)
 R["overH"], R["underH"] = f.na("overH", "underH", h, (-.55, .55, -.6))
+FOTMAL = {"V": (.20, -.17), "H": (-.125, .035)}
+f.pose(R, G)
+for q in "VH":
+    ank = Vector(f.B["fot" + q][0])
+    R["lar" + q], R["vad" + q] = f.na("lar" + q, "vad" + q, (*FOTMAL[q], ank.z), (.25 if q == "V" else -.18, -1, 0))
+    R["fot" + q] = Matrix.Rotation(math.radians(16 if q == "V" else -14), 3, "Z")
 f.pose(R, G)
 KV = f.stall(V, W)
 fot = {q: KV[f.vikt("fot" + q) > .5] for q in "VH"}
@@ -371,7 +377,7 @@ slinga("skagg", SK, lambda t, k: .0038 * (1 - .75 * t ** 1.6), 5, BRONS, .7)
 slinga("mustasch", mu, lambda t, k: .0036 * (1 - .7 * t ** 2), 5, BRONS, .8)
 
 # ------------------------------------------------------------------ hatten: bred brätte, ena sidan uppvikt, strutsfjäder
-HM = Matrix.Translation(HT) @ HR.to_4x4() @ Matrix.Translation((0, -.022, 1.655)) @ Matrix.Rotation(math.radians(-13), 4, "X") @ Matrix.Rotation(math.radians(5), 4, "Y")
+HM = Matrix.Translation(HT) @ HR.to_4x4() @ Matrix.Translation((0, -.020, 1.662)) @ Matrix.Rotation(math.radians(-13), 4, "X") @ Matrix.Rotation(math.radians(5), 4, "Y")
 prof = [(.086, -.010), (.090, .004), (.150, .006), (.215, .004), (.262, .0), (.268, .004), (.262, .009), (.205, .014), (.150, .016), (.100, .017), (.093, .026), (.091, .060), (.087, .100), (.080, .128), (.066, .139), (.035, .142), (.001, .143)]
 v = []
 for r, z in prof:

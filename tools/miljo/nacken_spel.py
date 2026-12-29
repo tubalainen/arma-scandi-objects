@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 import lom_spel as LS  # noqa: E402
 LS.NAT, LS.PRE, LS.SNO = str(LS.OUT / "nack_nat.blend"), "nack", 0
-TRI = {"kropp": 14000, "tyg": 11000, "valk": 2600, "har": 13000, "skagg": 3000, "mustasch": 900, "krans": 5200, "vattenblad": 2400, "vattenrosor": 4600}
+TRI = {"kropp": 14000, "tyg": 11000, "valk": 2600, "forklade": 3200, "sittyg": 900, "har": 13000, "skagg": 3000, "mustasch": 900, "krans": 5200, "vattenblad": 2400, "vattenrosor": 4600}
 
 
 def nat():
@@ -44,9 +44,9 @@ def nat():
             continue
         LS.gles(o, TRI.get(n, 3400))
         fig.append(o)
-        o.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.full(len(o.data.vertices), float(n == "tyg"), np.float32))
+        o.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.full(len(o.data.vertices), float(n in ("tyg", "forklade", "sittyg")), np.float32))
         o.data.attributes.new("blank", "FLOAT", "POINT")
-        kod = {"kropp": 1, "tyg": 2, "valk": 2, "har": 3, "skagg": 3, "mustasch": 3, "krans": 3, "vattenblad": 5, "vattenrosor": 5}.get(n, 4)
+        kod = {"kropp": 1, "tyg": 2, "forklade": 2, "sittyg": 2, "valk": 2, "har": 3, "skagg": 3, "mustasch": 3, "krans": 3, "vattenblad": 5, "vattenrosor": 5}.get(n, 4)
         o.data.attributes.new("del", "INT", "POINT").data.foreach_set("value", np.full(len(o.data.vertices), kod, np.int32))
     LS.valj(*fig)
     bpy.ops.object.join()
