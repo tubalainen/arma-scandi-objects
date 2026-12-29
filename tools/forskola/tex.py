@@ -477,7 +477,7 @@ if "slit" in VAL:                                                             # 
         return np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255
     # kanter: v = 0,5 är själva kanten, slitaget avtar åt båda hållen
     v = np.abs(np.linspace(-1, 1, 96, dtype=np.float32))[:, None]
-    for n, y, f, trosk, tack in (("kanttra", 0, TR_, .55, 1.), ("kantsmuts", 128, SM * 1.35, .15, .36)):
+    for n, y, f, trosk, tack in (("kanttra", 0, TR_, .72, .8), ("kantsmuts", 128, SM * 1.35, .35, .24)):
         lag = b2(N, 96, (2.5, 5), 1 + y) * .55 + b2(N, 96, (30, 60), 2 + y) * .8
         a = sm(lag - trosk - v * 2.6 + .5, 0, .35 if tack == 1 else 1.6) * tack
         lagg(n, 0, y, f * (1 + b2(N, 96, 1.2, 5) * .05)[..., None], a)

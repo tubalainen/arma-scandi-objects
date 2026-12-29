@@ -136,7 +136,12 @@ def dorrar():
    }}
   }}
 '''
-        t += re.sub(r"( *)Materials \{ (MaterialAssignClass \S+ \{) (SourceMaterial \S+) (AssignedMaterial \S+) \} \}", r"\1Materials {\n\1 \2\n\1  \3\n\1  \4\n\1 }\n\1}", rad)
+        nr = iter("abc")
+        def byt(q, i=i, k=k, nr=nr):
+            p = q[1]
+            insida = "" if k != "ut" else f'{p} MaterialAssignClass "{{{gid(f"dorrinsida:{i}:{next(nr)}")}}}" {{\n{p}  SourceMaterial "Barracks_01_Door_INT"\n{p}  AssignedMaterial "{egen(hrel("Dorr_inne"))}"\n{p} }}\n'      # ytterdörrens insida är en egen plats i modellen
+            return f"{p}Materials {{\n{p} {q[2]}\n{p}  {q[3]}\n{p}  {q[4]}\n{p} }}\n{insida}{p}}}"
+        t += re.sub(r"( *)Materials \{ (MaterialAssignClass \S+ \{) (SourceMaterial \S+) (AssignedMaterial \S+) \} \}", byt, rad)
     return t
 
 
