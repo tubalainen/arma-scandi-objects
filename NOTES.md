@@ -777,3 +777,10 @@ Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är p�
 
 - Ägaren ordagrant: "Skapa PRs för allt så att vi ett senare skede enkelt kan mergea och göra en release." och "När du är klar, det ska också finnas issues på allt för spårbarhet".
 - Pusha inte till main. Egen gren i egen worktree, bara egna ändringar, ärendets nummer i varje commit. Merga inget utan ägarens ja.
+
+### Miljöobjekt etapp 2: arbetssätt (ärende 16, 2026-12-29)
+
+- **Städa efter varje omgång.** Disken Q: tog slut 2026-12-29 och då kunde texturer inte sparas. Ta bort `shots*`, `packad`, `imp`, `kor`, bakade `.npy`, `.blend1` och bildark i `.tmp\miljo` när omgången är provad, och resten när etappen är klar. Behåll `fbx`, `in`, `addons` och `hbm` tills dess.
+- En egen worktree är 4,3 GB. Med `git sparse-checkout set --cone` och bara miljömapparna blir den under 1 GB. Ta bort den med `git worktree remove` när grenen är pushad och klar.
+- Statyerna byggs i `figur.py` (ställning, tyg, hår). Tyget mäts ut mot kroppen utan armar: masken måste ta med alla fingerleder, annars mäts tyget ut mot händerna. Ett tyg runt utspärrade lår kryper uppåt om det får räkna för länge: stanna när det har lagt sig (Näcken: bild 60) och kontrollera med `TYGSPAR`.
+- `stad_prov.py` är hela köplatsen för stadsparken och kyrkogården.
