@@ -1,0 +1,412 @@
+# Katalogens texter. Rader:  == svensk rubrik | engelsk rubrik          (objektstyp, i katalogens ordning)
+#   Namn (utan SO_) | svensk beskrivning | engelsk beskrivning | ev. svenskt namn | ev. engelskt namn
+# Namnen tas annars ur Game Master-fliken, "Svenskt namn (english name)". bygg_katalog.py stannar om ett objekt saknar text.
+== Bostadshus | Homes
+House_Wooden_E_1I01_Falu | Litet rödfärgat trähus med vita knutar, möblerat i svensk stil. Passar som torp, stuga eller äldre bostadshus. | Small red-painted wooden house with white corner boards, furnished in Swedish style. Works as a cottage, cabin or older family home.
+FarmHouse_E_1L01_Falu | Röd bondgård i vinkel där bostad och lada sitter ihop. Möblerad. Bra som mittpunkt på en gård. | Red L-shaped farmhouse with home and barn joined together. Furnished. A good centrepiece for a farm.
+Villa60_TegelRod | Villa från 60–70-talet med fasad i rött tegel. Hall, kök, vardagsrum, sovrum, tonårsrum och inbyggt garage, allt möblerat. Entréer på båda långsidorna. | 1960s–70s house with a red brick facade. Hall, kitchen, living room, bedroom, teenager's room and built-in garage, all furnished. Entrances on both long sides.
+Villa60_PanelBrun | Samma villa med brun träpanel. Blanda de tre fasaderna för ett levande villakvarter. | The same house with brown wood panelling. Mix the three facades for a varied neighbourhood.
+Villa60_PanelGul | Samma villa med gul panel. | The same house with yellow panelling.
+Lamellhus_3van | Gulputsat hyreshus i tre våningar från folkhemstiden. Trapphus, möblerade lägenheter, balkonger och stege till en taklucka som går att öppna. | Yellow rendered three-storey apartment block from the mid-1900s. Stairwell, furnished flats, balconies and a ladder to a roof hatch that opens.
+Radhus_4 | Länga med fyra radhus i två våningar, i olika färger. Varje bostad är möblerad och har egen altan på baksidan. | Row of four two-storey terraced houses in different colours. Each home is furnished and has its own patio at the back.
+== Garage, förråd och uthus | Garages, sheds and outbuildings
+Garage_Vit | Fristående garage i vit puts med port, arbetsbänk och verktyg. | Detached garage in white render with a door, workbench and tools.
+Garage_Gul | Samma garage i gul puts. | The same garage in yellow render.
+Carport_01 | Öppen carport med röda stolpar och platt tak, för en bil. Står bra intill en villa. | Open carport with red posts and a flat roof, for one car. Goes well beside a house. | Carport | Carport
+Friggebod_Falu | Liten röd gäststuga med säng och enkel inredning. Utemöbler och solstolar ingår. | Small red guest cabin with a bed and simple furniture. Outdoor furniture and deckchairs are included.
+Forrad_Falu | Rött träförråd med redskap och bråte. Dörren sitter på husets -X-sida. | Red wooden shed with tools and clutter. The door is on the -X side.
+Forrad_Liten_Falu | Mindre rött förråd med hyllor och lådor. | Smaller red shed with shelves and boxes.
+Vedbod_Falu | Öppen röd vedbod med staplad ved och huggkubbe. | Open red woodshed with stacked firewood and a chopping block.
+Dass_01 | Klassiskt utedass i trä med dörr som går att öppna och inredning. Passar vid stugor, sjöbodar och äldre gårdar. | Classic wooden outhouse with a working door and interior. Suits cabins, fishing sheds and old farms.
+== Vid vattnet | By the water
+Sjobod_01 | Röd sjöbod i två plan på pålar, med brygga åt vattnet, arbetsrum nere och sovloft uppe. Vänd +Z mot vattnet. | Red two-level fishing shed on stilts, with a jetty towards the water, a workroom downstairs and a sleeping loft above. Turn +Z towards the water.
+Sjobod_01_Gul | Samma sjöbod i gult. | The same fishing shed in yellow.
+Sjobod_01_Gra | Samma sjöbod i grått. | The same fishing shed in grey.
+Sjobod_01_Vit | Samma sjöbod i vitt. | The same fishing shed in white.
+Bathus_01 | Rött båthus med portar mot vattnet och båtplats inne. Origo är vattenytan: ställ huset i strandkanten på vattnets höjd, med +Z mot vattnet. | Red boathouse with doors to the water and a berth inside. The origin is the water surface: place it on the shoreline at water level, with +Z towards the water.
+Bathus_01_Gra | Samma båthus i grått. Placeras på samma sätt. | The same boathouse in grey. Place it the same way.
+Eka_01 | Roddbåt i trä med åror och liten utombordare. Kan inte köras. Origo är vattenytan och båten ligger längs Z. | Wooden rowing boat with oars and a small outboard motor. It cannot be driven. The origin is the water surface and the boat lies along Z.
+== Lantbruk och industri | Farming and industry
+Ladugard_01 | Traditionell röd ladugård med brutet tak. Båsplatser, mjölkrum, loge och höskulle. Portar på båda långsidorna. | Traditional red barn with a gambrel roof. Stalls, milk room, threshing floor and hayloft. Large doors on both long sides.
+Maskinhall_Falu | Lång röd hall för traktorer och redskap, med verkstadshörna och fikaplats. | Long red shed for tractors and implements, with a workshop corner and a break area.
+Maskinhall_Ljusgra | Samma hall i ljusgrått. Passar även som lager eller mindre industri. | The same shed in light grey. Also works as a warehouse or small industry.
+Fabrik | Äldre fabrik i flera våningar med verkstad, kontor, omklädningsrum, lasttak och skyltar. | Older multi-storey factory with workshop, office, changing room, loading canopy and signs.
+Vattentorn_Svamp | Svampformat vattentorn i betong från 60-talet, drygt 31 m högt. Driftrum i botten, spiraltrappa och utgång på taket. | Mushroom-shaped concrete water tower from the 1960s, just over 31 m high. Plant room at the base, spiral stairs and access to the roof.
+Vattentorn_Tegel | Runt vattentorn i tegel från 1910-talet, cirka 28 m högt, med koppartak. Trappa upp till ett möblerat utsiktsrum. | Round brick water tower from the 1910s, about 28 m high, with a copper roof. Stairs lead to a furnished lookout room.
+== Samhälle: kyrka, skola, förskola, polis | Community: church, school, preschool, police
+Kyrka_Landsort | Vitputsad landsortskyrka med torn, skiffertak, bänkar, altartavla, psalmtavla och bokbord. | White-rendered country church with tower, slate roof, pews, altarpiece, hymn board and book table.
+Skola_Tegel | Stor tegelskola från 60–70-talet i flera våningar. Möblerad, med anslagstavlor, toaletter och mycket klotter. | Large multi-storey brick school from the 1960s–70s. Furnished, with notice boards, toilets and plenty of graffiti.
+Skola_Tegel_UtanKlotter | Samma skola utan klotter. Välj den för en välskött skola. | The same school without graffiti. Choose it for a well-kept school.
+Forskola_01 | Bara huset: förskola i ett plan med kapprum, två avdelningar (Blåbäret och Lingonet), ateljé, kök, matrum, vilrum och skötrum. Fullt inredd. Behöver nästan plan mark. | The building only: single-storey preschool with cloakroom, two sections (Blåbäret and Lingonet), studio, kitchen, dining room, rest room and changing room. Fully furnished. Needs nearly flat ground.
+Forskola_01_Gard | Färdig förskola: huset tillsammans med inhägnad gård, lekplats, förråd, cyklar och leksaker. För plan mark. | Complete preschool: the building together with a fenced yard, playground, shed, bikes and toys. For flat ground.
+Forskolegard_01 | Bara den inhägnade gården med lekplats och lösa saker. Använd den vid ett annat hus. | Only the fenced yard with playground and loose items. Use it next to another building.
+Forskola_01_Backe | Huset höjt 2,7 m för mark som lutar upp till cirka 8 grader. | The building raised 2.7 m for ground sloping up to about 8 degrees.
+Forskola_01_Gard_Backe | Hus och gård för mark som lutar upp till cirka 8 grader. | Building and yard for ground sloping up to about 8 degrees.
+Polishus_SE | Modern polisstation i tegel i ett plan. Reception, kontor, utrustningsrum och arrest med celler som går att låsa. Låset kan dyrkas upp inifrån. | Modern single-storey brick police station. Reception, offices, equipment room and custody cells that can be locked. The lock can be picked from inside.
+Polishus_SE_Villa | Äldre gulputsad polisstation i flera plan, med kontor, kök, vapenrum och cell med låsbar dörr. | Older yellow-rendered police station on several floors, with offices, kitchen, weapons room and a cell with a lockable door.
+== Järnväg | Railway
+Station_01 | Ljust stationshus i trä, "Älgsjö", med väntsal, kiosk och möblerad bostad på övervåningen. Gatan ligger mot +Z och spåret mot -Z. | Light wooden station building, "Älgsjö", with waiting room, kiosk and a furnished flat upstairs. The street is on +Z and the track on -Z.
+Station_01_Rod | Samma stationshus i rött. | The same station building in red. | | Railway station, red
+Perrong_20m | Perrongdel på 20 m. Ställ flera efter varandra för en längre perrong. | 20 m platform section. Place several in a row for a longer platform.
+Perrong_Ramp | Ramp som avslutar perrongen. | Ramp that ends the platform.
+Spar_20m | Rakt järnvägsspår på 20 m, bara som dekor. Ligger längs X. | 20 m of straight track, for decoration only. Lies along X.
+Stoppbock | Stoppbock för spårets slut. Spåret ska komma från +Z. | Buffer stop for the end of the track. The track should come from +Z.
+== Butiker och service | Shops and services
+Lanthandel_01 | Livsmedelsbutiken CIPCA med fyllda hyllor, kyldiskar, fruktdisk, kassor, lager och personalrum. | The CIPCA grocery store with stocked shelves, chillers, fruit counter, checkouts, storeroom and staff room.
+Systembolaget_01 | Systembolagets butik med hyllor för vin, öl och sprit, kassor, lager och personalrum. | Systembolaget, the Swedish state liquor store, with shelves of wine, beer and spirits, checkouts, storeroom and staff room.
+Bensinstation_Mackapar | Hela bensinstationen i en prefab: butik, skärmtak, pumpar, prisskylt och asfalt. Enklaste valet. | The whole petrol station in one prefab: shop, canopy, pumps, price sign and tarmac. The easiest choice.
+Bensinstation_Butik | Bara macken MACKAPÄRS butik, med hyllor, lösgodis, kassa och fikahörna. | Only the MACKAPÄR shop, with shelves, pick-and-mix sweets, counter and a coffee corner.
+Bensinstation_Skarmtak | Bara skärmtaket med pumpöar. | Only the canopy with pump islands.
+Bensinstation_Prisskylt | Hög prisskylt till vägen. Skylten är bred längs X, så vänd kortsidan mot vägen. | Tall roadside price sign. The sign is wide along X, so turn the short side towards the road.
+Bensinpump_01 | Lös bensinpump, till exempel till en gårdstank eller en egen mack. Bred längs X. | Single petrol pump, for example for a farm or your own station. Wide along X.
+Korvkiosk_01 | Korvkiosken Gladkorven med full köksinredning, lucka och menyskyltar. | The Gladkorven hot dog stand with a full kitchen, serving hatch and menu signs.
+== Gata, väg och torg | Streets, roads and squares
+Busskur_Glas_01 | Busskur i glas och metall med bänk och papperskorg. Framsidan mot vägen. | Glass and metal bus shelter with bench and litter bin. Front towards the road.
+Busskur_Tra_01 | Busskur i trä för landsbygden. Framsidan mot vägen. | Wooden bus shelter for the countryside. Front towards the road.
+Hallplats_01 | Hållplatsstolpe med skylt och tidtabell. | Bus stop post with sign and timetable.
+Telefonkiosk_01 | Orange telefonkiosk med dörr, telefon och hylla. | Orange phone booth with door, telephone and shelf.
+Brevlada_01_Svart | Brevlåda på stolpe med tidningsrör, svart. Ställ den vid vägen eller infarten. | Mailbox on a post with a newspaper tube, black. Place it by the road or driveway.
+Brevlada_01_Gron | Samma brevlåda i grönt. | The same mailbox in green.
+Brevlada_01_Vit | Samma brevlåda i vitt. | The same mailbox in white.
+Brevlada_01_Rod | Samma brevlåda i rött. | The same mailbox in red.
+Brevlada_Rad3 | Ställ med tre brevlådor, vanligt där flera hus delar infart. | Rack with three mailboxes, common where several homes share a driveway.
+Brevlada_Rad6 | Ställ med tak och sex brevlådor i olika färger. | Roofed rack with six mailboxes in different colours.
+Postlada_Gul | Gul postlåda för brev till hela landet. | Yellow post box for national mail.
+Postlada_Bla | Blå postlåda för lokala brev. | Blue post box for local mail.
+Anslagstavla_01 | Röd anslagstavla i trä med tak och lappar. | Red wooden notice board with a roof and notes.
+Anslagstavla_Landsbygd_01 | Bred anslagstavla, full av lappar, för byn eller bygdegården. | Wide notice board, covered in notes, for a village or community hall.
+Anslagstavla_Tatort_01 | Anslagstavla i metall med papperskorg, för tätorten. | Metal notice board with a litter bin, for towns.
+Anslagstavla_Tatort_01_Sliten | Samma tavla, sliten och överklistrad. | The same board, worn and plastered with notes.
+Flaggstang_Flagga | Vit flaggstång med svensk flagga som rör sig i vinden. | White flagpole with a Swedish flag that moves in the wind.
+Flaggstang_Vimpel | Vit flaggstång med blågul vimpel som rör sig i vinden. | White flagpole with a blue and yellow pennant that moves in the wind.
+Flaggstang_Tom | Flaggstång utan flagga. | Flagpole without a flag.
+Mjolkpall_01 | Mjölkpall i grånat trä med trappa, vid vägen till gården. | Milk churn stand in weathered wood with steps, by the farm road.
+Mjolkpall_01_Kannor | Samma mjölkpall med mjölkkannor. | The same stand with milk churns. | | Milk churn stand with churns
+Mjolkpall_01_Rod | Röd mjölkpall. | Red milk churn stand.
+Mjolkpall_01_Rod_Kannor | Röd mjölkpall med mjölkkannor. | Red milk churn stand with churns. | | Milk churn stand, red, with churns
+Gatlykta_01 | Gatlykta i gjutjärn med en arm. Tänds av sig själv när det blir mörkt. Armen pekar åt framsidan. | Cast-iron street lamp with one arm. Lights up by itself after dark. The arm points to the front.
+Gatlykta_02 | Gatlykta i gjutjärn med två armar. Tänds av sig själv när det blir mörkt. | Cast-iron street lamp with two arms. Lights up by itself after dark.
+Parksoffa_01 | Grön parksoffa för torg och park. Följer markens lutning. | Green park bench for squares and parks. Follows the slope of the ground.
+Parksoffa_01_Sliten | Samma parksoffa, lite mer sliten. | The same bench, a little more worn.
+Pollare_01 | Låg pollare som stänger av för bilar. Avslutar också en rad med kedjor. | Low bollard that keeps cars out. Also ends a row with chains.
+Pollare_01_Kedja | Pollare med 2 m kedja längs X. Ställ dem 2 m isär och avsluta med SO_Pollare_01. | Bollard with 2 m of chain along X. Place them 2 m apart and finish with SO_Pollare_01.
+== Återvinning | Recycling
+Atervinningsstation_01 | Hel återvinningsstation med behållare, plank, tavla och lite skräp, cirka 14 × 3 m. Framsidan mot vägen eller parkeringen. | Complete recycling station with containers, fence, sign and some litter, about 14 × 3 m. Front towards the road or car park.
+Atervinning_Glas_Fargat | Grön rund behållare för färgat glas. | Round green container for coloured glass.
+Atervinning_Glas_Ofargat | Vit rund behållare för ofärgat glas. | Round white container for clear glass.
+Atervinning_Metall | Grön behållare för metallförpackningar. | Green container for metal packaging.
+Atervinning_Papper | Grön behållare för pappersförpackningar. | Green container for paper packaging.
+Atervinning_Plast | Grön behållare för plastförpackningar. | Green container for plastic packaging.
+Atervinning_Tidningar | Grön behållare för tidningar. | Green container for newspapers.
+Atervinning_Plank_3m | Plank på 3 m som skärmar av stationen. Passar även på andra ställen. | 3 m fence section that screens off the station. Also useful elsewhere.
+Atervinning_Tavla | Informationstavla på två stolpar. | Information board on two posts.
+Atervinning_Skrap | Kartong och skräp som ställts bredvid behållarna. | Cardboard and rubbish left beside the containers.
+== Lekplats | Playground
+Lekplats_01 | Hel lekplats med gungor, torn, sandlåda, gungälg och skylt, cirka 12 × 9 m. | Complete playground with swings, tower, sandbox, spring moose and sign, about 12 × 9 m.
+Lek_Gungor | Gungställning med två gungor. | Swing set with two swings.
+Lek_Torn | Lektorn med tak och gul rutschkana. | Play tower with a roof and yellow slide.
+Lek_Sandlada | Sandlåda med träkant och leksaker. | Sandbox with a wooden edge and toys.
+Lek_Alg | Gungdjur i form av en älg på fjäder. | Spring rider shaped like a moose.
+Lek_Skylt | Lekplatsskylt på stolpe. | Playground sign on a post.
+== Statyer, fontäner och minnesmärken | Statues, fountains and monuments
+Fontan_01 | Fontän i gjutjärn med rinnande vatten och ljud, 4,3 m bred. Står alltid lodrätt. Grunden går 1,1 m ner i marken. | Cast-iron fountain with running water and sound, 4.3 m wide. Always stands upright. The base goes 1.1 m into the ground.
+Fontan_01_Lov | Samma fontän avstängd för hösten, med löv i bassängen. | The same fountain turned off for autumn, with leaves in the basin.
+Fontan_02 | Låg rund fontän i granit med vatten. | Low round granite fountain with water.
+Fontan_02_Torr | Samma granitfontän, avstängd. | The same granite fountain, turned off.
+Lommannen | Bronsstaty av en man med lomvingar, på hög stensockel med skylt. Egen påhittad figur. En per karta räcker. | Bronze statue of a man with a loon's wings, on a tall stone plinth with a plaque. An invented figure of our own. One per map is enough.
+Lommannen_Lag | Samma staty på en låg sten. | The same statue on a low rock.
+Lommannen_Sno | Samma staty på hög sockel, med snö för vinterkartor. | The same statue on the tall plinth, with snow for winter maps.
+Lommannen_Lag_Sno | Samma staty på låg sten, med snö. | The same statue on the low rock, with snow.
+Alg_Brons | Liggande älg i brons på en sten. | Bronze moose lying on a rock.
+Dalahast | Röd dalahäst, 3 m hög, på sockel. Passar vid en infart eller rastplats. | Red Dala horse, 3 m high, on a base. Suits a town entrance or rest area.
+Runsten_01 | Runsten med ristning och röd färg, Ulvs sten. | Runestone with carving and red paint, Ulv's stone.
+Runsten_02 | Runsten med annan ristning, Gunnhilds sten. | Runestone with a different carving, Gunnhild's stone.
+Runsten_03 | Runsten med en tredje ristning, Håkans sten. | Runestone with a third carving, Håkan's stone.
+Midsommarstang | Lövad midsommarstång med två kransar och blommor, 9 m hög. | Leaf-clad maypole with two wreaths and flowers, 9 m high.
+Midsommarstang_Kal | Samma stång utan löv, för resten av året. | The same pole without leaves, for the rest of the year.
+== Blomurnor och rabatter | Flower urns and flower beds
+Blomurna_Pense | Grön gjutjärnsurna med penséer, för våren. | Green cast-iron urn with pansies, for spring.
+Blomurna_Pelargon | Samma urna med röda pelargoner, för sommaren. | The same urn with red geraniums, for summer.
+Blomurna_Ljung | Samma urna med ljung, för hösten. | The same urn with heather, for autumn.
+Rabatt_Rund_Var | Rund rabatt med stenkant och vårblommor. Följer markens lutning. | Round flower bed with a stone edge and spring flowers. Follows the slope of the ground.
+Rabatt_Rund_Sommar | Rund rabatt med sommarblommor. | Round bed with summer flowers.
+Rabatt_Rund_Host | Rund rabatt med höstblommor. | Round bed with autumn flowers.
+Rabatt_Rak_Var | Rak rabattdel med vårblommor. Bygg ihop med hörn och ändar. | Straight section with spring flowers. Combine with corners and ends.
+Rabatt_Rak_Sommar | Rak rabattdel med sommarblommor. | Straight section with summer flowers.
+Rabatt_Rak_Host | Rak rabattdel med höstblommor. | Straight section with autumn flowers.
+Rabatt_Horn_Var | Hörndel till de raka delarna, vår. | Corner piece for the straight sections, spring.
+Rabatt_Horn_Sommar | Hörndel, sommar. | Corner piece, summer.
+Rabatt_Horn_Host | Hörndel, höst. | Corner piece, autumn.
+Rabatt_Ande_Var | Avslutning till de raka delarna, vår. | End piece for the straight sections, spring.
+Rabatt_Ande_Sommar | Avslutning, sommar. | End piece, summer.
+Rabatt_Ande_Host | Avslutning, höst. | End piece, autumn.
+== Gärdesgård | Wooden roundpole fence
+Gardesgard_Rak | Mittdel på 2 m av traditionell gärdesgård. Ligger längs X, ställ delarna 2 m isär och avsluta med en ände åt varje håll. | 2 m middle section of traditional roundpole fence. Lies along X, place sections 2 m apart and finish with an end piece on each side.
+Gardesgard_Ande_V | Vänster ände, sedd framifrån. Slanorna är sågade i +X. | Left end, seen from the front. The poles are sawn off at +X.
+Gardesgard_Ande_H | Höger ände, sedd framifrån. Slanorna är sågade i -X. | Right end, seen from the front. The poles are sawn off at -X.
+Gardesgard_Horn | Hörndel som svänger gärdesgården. | Corner piece that turns the fence.
+Gardesgard_Grind | Grind av slanor som går att öppna. | Pole gate that opens.
+Gardesgard_Kort | Fristående bit på 2 m, sågad i båda ändar. | Free-standing 2 m piece, sawn off at both ends.
+== Förskola: gård och uteleksaker | Preschool: yard and outdoor toys
+Fsk_Staket_1m | Spjälstaket, 1 m. | Picket fence, 1 m.
+Fsk_Staket_2m | Spjälstaket, 2 m. | Picket fence, 2 m.
+Fsk_Staket_2m_B | Spjälstaket, 2 m, med några målade ribbor. | Picket fence, 2 m, with some painted slats.
+Fsk_Staket_Stolpe | Stolpe för hörn och slut på staketet. | Post for fence corners and ends.
+Fsk_Grind | Grind med barnsäker regel. Går att öppna. | Gate with a childproof latch. It opens.
+Fsk_Forrad | Litet rött förråd med dörrar i olika färger, för uteleksaker. | Small red shed with doors in different colours, for outdoor toys.
+Fsk_Vagntak | Tak med väggar där barnvagnarna står. | Roofed shelter where prams are kept.
+Fsk_Cykelstall | Cykelställ för barncyklar. | Bike rack for children's bikes.
+Fsk_Barncykel_Rod | Röd barncykel med stödhjul. | Red child's bike with training wheels.
+Fsk_Barncykel_Turkos | Turkos barncykel med stödhjul. | Turquoise child's bike with training wheels.
+Fsk_Trehjuling_Rod | Röd trehjuling. | Red tricycle.
+Fsk_Trehjuling_Gul | Gul trehjuling. | Yellow tricycle.
+Fsk_Barnvagn_Bla | Blå barnvagn. | Blue pram.
+Fsk_Barnvagn_Gron | Grön barnvagn. | Green pram.
+Fsk_Picknickbord | Lågt picknickbord i barnhöjd. | Low picnic table at child height.
+Fsk_Sandleksaker | Hinkar, spadar och formar för sandlådan. | Buckets, spades and moulds for the sandbox.
+Fsk_Barmark | Markfläck med upptrampad jord. Ligger platt på marken. Kan bli kvar om den flyttas i Game Master. | Ground patch of trampled soil. Lies flat on the ground. May stay behind if moved in Game Master.
+Fsk_Grasmatta_01 | Fläck med klippt gräs, variant 1. Ligger på marken. | Patch of mown grass, variant 1. Lies on the ground.
+Fsk_Grasmatta_02 | Fläck med klippt gräs, variant 2. | Patch of mown grass, variant 2.
+Fsk_Grasmatta_03 | Fläck med klippt gräs, variant 3. | Patch of mown grass, variant 3.
+== Förskola: möbler och inredning | Preschool: furniture and fittings
+Fsk_Barnstol_Bla | Barnstol i trä med blått underrede. | Child's wooden chair with a blue frame.
+Fsk_Barnstol_Gron | Barnstol i trä med grönt underrede. | Child's wooden chair with a green frame.
+Fsk_Barnstol_Gul | Barnstol i trä med gult underrede. | Child's wooden chair with a yellow frame.
+Fsk_Barnstol_Rod | Barnstol i trä med rött underrede. | Child's wooden chair with a red frame.
+Fsk_Bord | Lågt rektangulärt bord i barnhöjd. | Low rectangular table at child height.
+Fsk_Bord_Runt | Lågt runt bord. | Low round table.
+Fsk_Bord_Mellanmal | Lågt bord dukat med mellanmål. | Low table laid with a snack.
+Fsk_Bord_Rit | Lågt bord med papper och kritor. | Low table with paper and crayons.
+Fsk_Bokhylla | Låg hylla med barnböcker som visar framsidan. | Low shelf with children's books facing out.
+Fsk_Hylla_Leksaker | Låg hylla med leksaker och lådor, variant 1. | Low shelf with toys and boxes, variant 1.
+Fsk_Hylla_Leksaker_02 | Samma hylla med andra leksaker, variant 2. | The same shelf with other toys, variant 2.
+Fsk_Hylla_Leksaker_03 | Samma hylla med andra leksaker, variant 3. | The same shelf with other toys, variant 3.
+Fsk_Hylla_Leksaker_04 | Samma hylla med andra leksaker, variant 4. | The same shelf with other toys, variant 4.
+Fsk_Hylla_Leksaker_05 | Samma hylla med andra leksaker, variant 5. | The same shelf with other toys, variant 5.
+Fsk_Hylla_Leksaker_06 | Samma hylla med andra leksaker, variant 6. | The same shelf with other toys, variant 6.
+Fsk_Hyllplan | Vägghylla med småsaker. | Wall shelf with small items.
+Fsk_Kapprad_01 | Kapprad med fack, krokar och kläder, variant 1. | Row of coat hooks with cubbies and clothes, variant 1.
+Fsk_Kapprad_02 | Kapprad med fack, krokar och kläder, variant 2. | Row of coat hooks with cubbies and clothes, variant 2.
+Fsk_Kapprad_03 | Kapprad med fack, krokar och kläder, variant 3. | Row of coat hooks with cubbies and clothes, variant 3.
+Fsk_Stovelhylla | Hylla med små stövlar. | Shelf with small boots.
+Fsk_Handdukar | Rad med krokar och handdukar till tvättrummet. | Row of hooks with towels for the washroom.
+Fsk_Tvattstall | Två låga tvättställ med speglar. | Two low washbasins with mirrors.
+Fsk_Toalett | Låg toalett med blått lock. | Low toilet with a blue lid.
+Fsk_Skotbord | Skötbord med trappa och lådor. | Changing table with steps and boxes.
+Fsk_Torkskap | Högt torkskåp för blöta kläder. | Tall drying cabinet for wet clothes.
+Fsk_Serveringsvagn | Serveringsvagn i metall med matkantiner och porslin. | Metal serving trolley with food containers and crockery.
+Fsk_Skarmvagg | Låg skärmvägg som delar av ett rum. | Low partition that divides a room.
+Fsk_Staffli | Barnstaffli med målning, variant 1. | Children's easel with a painting, variant 1.
+Fsk_Staffli_02 | Barnstaffli med målning, variant 2. | Children's easel with a painting, variant 2.
+Fsk_Madrass_01 | Vilmadrass med täcke och kudde, variant 1. | Rest mattress with cover and pillow, variant 1.
+Fsk_Madrass_02 | Vilmadrass med täcke och kudde, variant 2. | Rest mattress with cover and pillow, variant 2.
+Fsk_Madrass_03 | Vilmadrass med täcke och kudde, variant 3. | Rest mattress with cover and pillow, variant 3.
+Fsk_Madrasstapel | Undanstaplade vilmadrasser. | Rest mattresses stacked away.
+Fsk_Sittkuddar | Färgade sittkuddar i ring till samlingen. | Coloured cushions in a ring for circle time.
+Fsk_Matta_Bilar | Lekmatta med vägar. | Play rug with roads.
+Fsk_Matta_Rund | Rund randig matta. | Round striped rug.
+Fsk_Matta_Trasa | Lång trasmatta. | Long rag rug.
+Fsk_Whiteboard | Whiteboard för väggen. | Whiteboard for the wall.
+== Förskola: leksaker och lek | Preschool: toys and play
+Fsk_Nalle | Sittande nalle, mellanbrun. | Sitting teddy bear, mid-brown.
+Fsk_Nalle_02 | Sittande nalle, ljus. | Sitting teddy bear, light.
+Fsk_Nalle_03 | Sittande nalle, mörkbrun. | Sitting teddy bear, dark brown.
+Fsk_Gunghast | Gunghäst i trä med röda medar. | Wooden rocking horse with red rockers.
+Fsk_Docksang | Docksäng i trä med sängkläder. | Wooden doll's bed with bedding.
+Fsk_Dockvagn | Röd dockvagn med en nalle i. | Red doll's pram with a teddy in it.
+Fsk_Klossar | Byggklossar i olika färger på golvet. | Building blocks in different colours on the floor.
+Fsk_Tagbana | Tågbana av trä i en ring. | Wooden train track in a circle.
+Fsk_Golvlek_01 | Utspridda leksaker på golvet, variant 1. | Toys scattered on the floor, variant 1.
+Fsk_Golvlek_02 | Utspridda leksaker på golvet, variant 2. | Toys scattered on the floor, variant 2.
+Fsk_Pusselmatta | Färgad pusselmatta med leksaker. | Coloured foam puzzle mat with toys.
+Fsk_Lekspis | Lekspis i trä med ugn och grytor. | Wooden toy kitchen with oven and pots.
+Fsk_Koja | Tält att leka i, med kuddar. | Play tent with cushions.
+Fsk_Lashorna | Läshörna med kuddar och böcker. | Reading corner with cushions and books.
+Fsk_Kalas | Nallekalas på en filt. | Teddy bears' picnic on a blanket.
+Fsk_Utkladning | Klädställ med utklädningskläder. | Clothes rail with dressing-up clothes.
+== Förskola: på väggen | Preschool: on the wall
+Fsk_Affisch_Hander | Affisch som visar hur man tvättar händerna. | Poster showing how to wash your hands.
+Fsk_Affisch_Skor | Affisch som ber besökare ta av skorna. | Poster asking visitors to take off their shoes.
+Fsk_Alfabet | Lång rad med alfabetet. | Long strip with the alphabet.
+Fsk_Siffror | Lång rad med siffror. | Long strip with numbers.
+Fsk_Anslagstavla | Anslagstavla med lappar till föräldrarna. | Notice board with notes for parents.
+Fsk_Fodelsedagar | Tavla med barnens födelsedagar. | Chart with the children's birthdays.
+Fsk_Matsedel | Veckans matsedel. | The week's food menu.
+Fsk_Veckoschema | Veckoschema. | Weekly schedule.
+Fsk_Malningar_01 | Fyra barnmålningar i rad, variant 1. | Four children's paintings in a row, variant 1.
+Fsk_Malningar_02 | Fyra barnmålningar i rad, variant 2. | Four children's paintings in a row, variant 2.
+Fsk_Malningar_03 | Fyra barnmålningar i rad, variant 3. | Four children's paintings in a row, variant 3.
+Fsk_Malningar_04 | Fyra barnmålningar i rad, variant 4. | Four children's paintings in a row, variant 4.
+Fsk_Teckningar_01 | Rad med små barnteckningar, variant 1. | Row of small children's drawings, variant 1.
+Fsk_Teckningar_02 | Rad med små barnteckningar, variant 2. | Row of small children's drawings, variant 2.
+Fsk_Teckningar_03 | Rad med små barnteckningar, variant 3. | Row of small children's drawings, variant 3.
+Fsk_Teckningar_04 | Rad med små barnteckningar, variant 4. | Row of small children's drawings, variant 4.
+Fsk_Teckningar_05 | Rad med små barnteckningar, variant 5. | Row of small children's drawings, variant 5.
+Fsk_Teckningar_06 | Rad med små barnteckningar, variant 6. | Row of small children's drawings, variant 6.
+Fsk_Skylt_Atelje | Dörrskylt "Ateljé". | Door sign "Ateljé" (studio).
+Fsk_Skylt_Blabaret | Dörrskylt för avdelningen Blåbäret. | Door sign for the section Blåbäret (the blueberry).
+Fsk_Skylt_Kok | Dörrskylt "Kök". | Door sign "Kök" (kitchen).
+Fsk_Skylt_Lingonet | Dörrskylt för avdelningen Lingonet. | Door sign for the section Lingonet (the lingonberry).
+Fsk_Skylt_Personal | Dörrskylt "Personal". | Door sign "Personal" (staff).
+Fsk_Skylt_Skotrum | Dörrskylt "Skötrum". | Door sign "Skötrum" (changing room).
+Fsk_Skylt_Valkommen | Välkomstskylt till entrén. | Welcome sign for the entrance.
+Fsk_Skylt_Vilrum | Dörrskylt "Vilrum". | Door sign "Vilrum" (rest room).
+== Krukväxter | Potted plants
+Fsk_Pelargon_01 | Röd pelargon i kruka. Passar i alla husens fönster, inte bara på förskolan. | Red geranium in a pot. Suits any window, not just the preschool.
+Fsk_Pelargon_02 | Rosa pelargon i målad kruka. | Pink geranium in a painted pot.
+Fsk_Saintpaulia_01 | Saint Paulia i kruka. | African violet in a pot.
+Fsk_Saintpaulia_02 | Saint Paulia i målad kruka. | African violet in a painted pot.
+Fsk_Ampellilja_01 | Ampellilja i målad kruka. | Spider plant in a painted pot.
+Fsk_Ampellilja_02 | Ampellilja i blå kruka. | Spider plant in a blue pot.
+Fsk_Krasse_01 | Krasse som odlas i en form. | Garden cress growing in a tray.
+Fsk_Solros_01 | Solrosplantor i tre mjölkkartonger. | Sunflower seedlings in three milk cartons.
+Fsk_Solros_02 | Solrosplantor i två mjölkkartonger. | Sunflower seedlings in two milk cartons.
+== Butiksinredning: livsmedel | Shop fittings: groceries
+Butik_Gondol_A | Fristående hylla med varor på båda sidor, sortiment A. | Free-standing shelf with goods on both sides, range A.
+Butik_Gondol_B | Samma hylla med sortiment B. | The same shelf with range B.
+Butik_Gondol_C | Samma hylla med sortiment C. | The same shelf with range C.
+Butik_Gondol_D | Samma hylla med sortiment D. | The same shelf with range D.
+Butik_Vagghylla_A | Hög hylla att ställa mot vägg, sortiment A. | Tall shelf to stand against a wall, range A.
+Butik_Vagghylla_B | Samma vägghylla med sortiment B. | The same wall shelf with range B.
+Butik_Vagghylla_C | Samma vägghylla med sortiment C. | The same wall shelf with range C.
+Butik_Gavel_Falukorv | Reklamgavel till hyllans kortsida, falukorv. | End-of-aisle advert, falukorv sausage.
+Butik_Gavel_Glass | Reklamgavel, glass. | End-of-aisle advert, ice cream.
+Butik_Gavel_Kaffe | Reklamgavel, kaffe. | End-of-aisle advert, coffee.
+Butik_Gavel_Knacke | Reklamgavel, knäckebröd. | End-of-aisle advert, crispbread.
+Butik_Gavel_Sill | Reklamgavel, sill och färskpotatis. | End-of-aisle advert, herring and new potatoes.
+Butik_Fruktdisk_A | Grön disk med frukt och grönt, sortiment A. | Green stand with fruit and vegetables, range A.
+Butik_Fruktdisk_B | Grön disk med frukt och grönt, sortiment B. | Green stand with fruit and vegetables, range B.
+Butik_Mejerikyl | Röd kyldisk med mejerivaror. | Red chiller with dairy products.
+Butik_Kioskhylla | Hylla med kioskvaror till kassan. | Shelf with kiosk goods for the checkout.
+Butik_Kassa_H | Kassadisk med band och kassa, högerutförande. | Checkout with belt and till, right-hand version.
+Butik_Kassa_V | Kassadisk med band och kassa, vänsterutförande. | Checkout with belt and till, left-hand version.
+== Butiksinredning: Systembolaget | Shop fittings: Systembolaget
+Bolag_Gondol_Vin | Fristående hylla med vin. | Free-standing shelf with wine.
+Bolag_Gondol_Ol | Fristående hylla med öl. | Free-standing shelf with beer.
+Bolag_Vagghylla_Rott | Vägghylla med rött vin. | Wall shelf with red wine.
+Bolag_Vagghylla_Vitt | Vägghylla med vitt vin. | Wall shelf with white wine.
+Bolag_Vagghylla_Bubbel | Vägghylla med mousserande vin. | Wall shelf with sparkling wine.
+Bolag_Vagghylla_Ol | Vägghylla med öl och cider. | Wall shelf with beer and cider.
+Bolag_Vagghylla_Sprit | Vägghylla med sprit. | Wall shelf with spirits.
+Bolag_Vagghylla_Alkoholfritt | Vägghylla med alkoholfria drycker. | Wall shelf with alcohol-free drinks.
+Bolag_Ronddisk | Runt bord med flaskor i nivåer. | Round table with tiers of bottles.
+Bolag_Flak | Pall med ölflak och prisskylt. | Pallet with trays of beer and a price sign.
+Bolag_Broschyrstall | Ställ med broschyrer. | Rack with brochures.
+Bolag_Kassa_H | Kassadisk i trä, högerutförande. | Wooden checkout counter, right-hand version.
+Bolag_Kassa_V | Kassadisk i trä, vänsterutförande. | Wooden checkout counter, left-hand version.
+Bolag_Skyltpelare | Grön skylt på stolpar, för utsidan. | Green sign on posts, for outdoors.
+== Polis: inredning och skyltar | Police: fittings and signs
+Polis_Disk_SE | Receptionsdisk med texten POLIS. | Reception desk with the text POLIS.
+Polis_Vantbank | Väntbänk med tre blå säten. | Waiting bench with three blue seats.
+Polis_Radiobord_SE | Skrivbord med radio och skärm för ledningscentralen. | Desk with radio and screen for the control room.
+Polis_Forhorsbord | Bord till förhörsrummet, med bandspelare. | Table for the interview room, with a recorder.
+Polis_Fotovagg_SE | Höjdskala att fotografera gripna framför. | Height chart for photographing detainees.
+Polis_Klappskap | Klädskåp i metall. | Metal lockers.
+Polis_Vapenskap | Låst vapenskåp med vapen bakom galler. | Locked gun cabinet with weapons behind bars.
+Polis_Brits | Fast cellbrits med blå madrass. | Fixed cell bunk with a blue mattress.
+Polis_Celltoalett | Toalett och handfat i ett, för celler. | Combined toilet and basin for cells.
+Polis_Whiteboard_SE | Whiteboard med veckoschema. | Whiteboard with a weekly schedule. | | Police Sweden, whiteboard
+Polis_Anslagstavla_SE | Anslagstavla med polisens information. | Notice board with police information.
+Polis_Vaggskylt_SE | Blå väggskylt POLIS. | Blue POLIS wall sign.
+Polis_Flaggskylt_SE | Skylt med polisens vapen som sticker ut från väggen. | Sign with the police emblem that projects from the wall.
+Polis_Skyltstolpe_SE | Fristående skylt med polisens vapen och 112. | Free-standing sign with the police emblem and 112.
+Polis_Flagga_SE | Flaggstång med svensk flagga som rör sig i vinden. | Flagpole with a Swedish flag that moves in the wind.
+Polis_Avsparrning_SE | Bock med texten POLIS AVSPÄRRAT. Bra vid vägspärrar. | Barrier with the text POLIS AVSPÄRRAT (police, closed off). Good for roadblocks.
+Polis_Kon | Orange trafikkon. | Orange traffic cone.
+== Heminredning | Home furnishings
+Moraklocka_Bla | Hög golvklocka från Mora, blå med blommor. | Tall longcase clock from Mora, blue with painted flowers.
+Moraklocka_Gra | Samma klocka i grått. | The same clock in grey.
+Moraklocka_Rod | Samma klocka i rött. | The same clock in red.
+Kakelugn_Rak_Vit | Rak kakelugn med vitt kakel och mässingsluckor. | Square tiled stove with white tiles and brass doors.
+Kakelugn_Rak_Blommig | Rak kakelugn med blommigt kakel. | Square tiled stove with floral tiles.
+Kakelugn_Rund_Vit | Rund vit kakelugn. | Round white tiled stove.
+Kakelugn_Rund_Gron | Rund grön kakelugn. | Round green tiled stove.
+Matta_BlaVit | Trasmatta med blå och vita ränder. | Rag rug with blue and white stripes.
+Matta_RodGra | Trasmatta med röda och grå ränder. | Rag rug with red and grey stripes.
+== Redskap | Tools
+Grep_01 | Grep för gödsel och hö. | Fork for manure and hay.
+Hotjuga_01 | Högaffel med långt skaft. | Hay fork with a long handle.
+Skyffel_01 | Skyffel med brett blad. | Shovel with a wide blade.
+Spade_01 | Spade med träskaft. | Spade with a wooden handle. | Spade | Spade
+== Affischer | Posters
+Affisch_Allemansratten | Affisch om allemansrätten, med tält i skogen. | Poster about the right to roam, with a tent in the forest. | | Poster, the right to roam
+Affisch_Arvikafestivalen2004 | Affisch för Arvikafestivalen 2004. | Poster for the 2004 Arvika music festival. | | Poster, Arvika festival 2004
+Affisch_Dansband | Affisch för dansbandskväll i folkparken. | Poster for a dance band night. | | Poster, dance band night
+Affisch_Fika | Affisch "Dags för fika". | Poster "Dags för fika" (time for coffee). | | Poster, coffee break
+Affisch_Kraftskiva | Affisch för kräftskiva. | Poster for a crayfish party. | | Poster, crayfish party
+Affisch_Loppis | Affisch för loppis i ladan. | Poster for a flea market in the barn. | | Poster, flea market
+Affisch_Midsommar | Affisch för midsommarfirande. | Poster for midsummer celebrations. | | Poster, midsummer
+Affisch_Nationaldag | Affisch för nationaldagen den 6 juni. | Poster for Sweden's national day, 6 June. | | Poster, national day
+Affisch_Norrland | Reseaffisch för Norrland. | Travel poster for Norrland, northern Sweden. | | Poster, Norrland
+Affisch_Socialmoderaterna | Valaffisch för ett påhittat parti. | Election poster for a fictional party. | | Poster, fictional party
+Affisch_Balte | Polisens affisch om bilbälte. | Police poster about wearing seat belts. | | Police poster, seat belt
+Affisch_Inbrott | Polisens affisch om grannsamverkan mot inbrott. | Police poster about neighbourhood watch. | | Police poster, burglary
+Affisch_Tips | Polisens affisch "Har du sett något?". | Police poster "Har du sett något?" (have you seen anything?). | | Police poster, tip line
+Affisch_Langning | Systembolagets affisch mot langning till unga. | Systembolaget poster against buying alcohol for minors. | | Systembolaget poster, no sale to minors
+Affisch_Midsommarnubbe | Systembolagets affisch "Glad midsommar". | Systembolaget poster "Glad midsommar" (happy midsummer). | | Systembolaget poster, midsummer
+Affisch_Vinprovning | Systembolagets affisch om vinprovning. | Systembolaget poster about wine tasting. | | Systembolaget poster, wine tasting
+== Tavlor och bonader | Pictures and wall hangings
+Tavla_Big_AlgarVinter | Stor tavla: Bruno Liljefors, Älgar i vinterlandskap. | Large picture: Bruno Liljefors, Moose in a winter landscape. | | Picture, moose in winter forest
+Tavla_Big_Molnet | Stor tavla: Prins Eugen, Molnet. | Large picture: Prince Eugen, The Cloud. | | Picture, The Cloud
+Tavla_Big_Stadshuset | Stor tavla med Stockholms stadshus. | Large picture of Stockholm City Hall. | | Picture, Stockholm City Hall
+Tavla_Big_Tuvstarr | Stor tavla: John Bauer, prinsessan Tuvstarr. | Large picture: John Bauer, Princess Tuvstarr. | | Picture, Princess Tuvstarr
+Tavla_Small_AlgSkogsbryn | Liten tavla: Bruno Liljefors, Älg vid skogsbrynet. | Small picture: Bruno Liljefors, Moose at the edge of the forest. | | Picture, small, moose
+Tavla_Small_Dalahast | Liten tavla med dalahäst. | Small picture of a Dala horse. | | Picture, small, Dala horse
+Tavla_Small_Midsommardans | Liten tavla: Anders Zorn, Midsommardans. | Small picture: Anders Zorn, Midsummer Dance. | | Picture, small, Midsummer Dance
+Tavla_Small_RottHus | Liten tavla: Carl Larsson, Rött hus, Dalarö. | Small picture: Carl Larsson, Red house, Dalarö. | | Picture, small, red house
+Tavla_Big_BonadBortaBra | Bonad "Borta bra men hemma bäst". | Wall hanging "Borta bra men hemma bäst" (there's no place like home). | | Wall hanging, home is best
+Tavla_Big_BonadHallTruten | Skämtbonad "Håll truten!" med en trut. | Humorous wall hanging "Håll truten!" (shut your beak), with a gull. | | Wall hanging, shut your beak
+Tavla_Big_BonadHallTrutenNabb | Samma skämt med annat motiv: en hand om näbben. | The same joke with another motif: a hand around the beak. | | Wall hanging, shut your beak 2
+Tavla_Big_BonadHjarterum | Bonad "Där det finns hjärterum finns det stjärterum". | Wall hanging with a saying about always having room for guests. | | Wall hanging, room for guests
+Tavla_Big_BonadVantar | Bonad "Den som väntar på något gott väntar aldrig för länge". | Wall hanging with the saying that good things are worth waiting for. | Bonad, den som väntar | Wall hanging, worth waiting for
+Tavla_Small_BonadEgenHard | Liten bonad "Egen härd är guld värd". | Small wall hanging "Egen härd är guld värd" (a home of your own is worth gold). | | Wall hanging, small, own home
+Tavla_Small_BonadMorgonstund | Liten bonad "Morgonstund har guld i mund". | Small wall hanging "Morgonstund har guld i mund" (the early bird catches the worm). | | Wall hanging, small, early bird
+Tavla_Small_BonadSvenskTiger | Liten bonad "En svensk tiger". | Small wall hanging "En svensk tiger" (a Swede keeps silent, wordplay on tiger). | | Wall hanging, small, a Swedish tiger
+Tavla_Big_AffischArvikafestivalen2004 | Arvikafestivalens affisch i stor ram. | The Arvika festival poster in a large frame. | | Framed poster, Arvika festival 2004
+Tavla_Big_AffischDansband | Dansbandsaffischen i stor ram. | The dance band poster in a large frame. | | Framed poster, dance band night
+Tavla_Big_AffischMidsommar | Midsommaraffischen i stor ram. | The midsummer poster in a large frame. | | Framed poster, midsummer
+Tavla_Big_AffischNationaldag | Nationaldagsaffischen i stor ram. | The national day poster in a large frame. | | Framed poster, national day
+Tavla_Big_AffischNorrland | Norrlandsaffischen i stor ram. | The Norrland poster in a large frame. | | Framed poster, Norrland
+Tavla_Big_AffischSocialmoderaterna | Valaffischen för det påhittade partiet i stor ram. | The fictional party's election poster in a large frame. | | Framed poster, fictional party
+Tavla_Small_AffischAllemansratten | Allemansrättsaffischen i liten ram. | The right to roam poster in a small frame. | | Framed poster, small, right to roam
+Tavla_Small_AffischFika | Fikaaffischen i liten ram. | The coffee break poster in a small frame. | | Framed poster, small, coffee break
+Tavla_Small_AffischKraftskiva | Kräftskiveaffischen i liten ram. | The crayfish party poster in a small frame. | | Framed poster, small, crayfish party
+Tavla_Small_AffischLoppis | Loppisaffischen i liten ram. | The flea market poster in a small frame. | | Framed poster, small, flea market
+== Fotoramar för bord och byrå | Photo frames for tables and dressers
+Foto_Algen | Liten ram att ställa på en möbel. Motiv: älg. | Small frame to stand on furniture. Motif: moose. | | Photo frame, moose
+Foto_Bjorkar | Motiv: björkar. | Motif: birches. | | Photo frame, birches
+Foto_Blabar | Motiv: blåbärsris. | Motif: blueberry bushes. | | Photo frame, blueberries
+Foto_Dalarna | Motiv: dalahäst, hälsning från Dalarna. | Motif: Dala horse, greetings from Dalarna. | | Photo frame, Dalarna
+Foto_Eka | Motiv: eka vid sjön. | Motif: rowing boat by the lake. | | Photo frame, rowing boat
+Foto_Fjall | Motiv: fjäll och sjö. | Motif: mountains and lake. | | Photo frame, mountains
+Foto_Fyren | Motiv: fyr vid havet. | Motif: lighthouse by the sea. | | Photo frame, lighthouse
+Foto_GodJul | Motiv: stuga i snö, julhälsning. | Motif: cottage in snow, Christmas greeting. | | Photo frame, Christmas
+Foto_Lucia | Motiv: luciatåg. | Motif: Lucia procession. | | Photo frame, Lucia
+Foto_Midsommar | Motiv: midsommarstång. | Motif: maypole. | | Photo frame, midsummer
+Foto_Norrsken | Motiv: norrsken. | Motif: northern lights. | | Photo frame, northern lights
+Foto_Skargarden | Motiv: segelbåt i skärgården. | Motif: sailing boat in the archipelago. | | Photo frame, archipelago
+Foto_Sommarstugan | Motiv: röd sommarstuga. | Motif: red summer cottage. | | Photo frame, summer cottage
+== Kyrkkonst | Church art
+Kyrkkonst_Altartavla | Altartavla med kors och solstrålar. | Altarpiece with a cross and rays of sunlight.
+Kyrkkonst_Psalmtavla | Psalmtavla med nummer. | Hymn board with numbers.
+Kyrkkonst_Bonad_Barnen | Bonad "Låten barnen komma till mig". | Wall hanging "Låten barnen komma till mig" (let the children come to me).
+Kyrkkonst_Bonad_Frid | Bonad "Frid vare med eder". | Wall hanging "Frid vare med eder" (peace be with you).
+Kyrkkonst_Bonad_GudKarlek | Bonad "Gud är kärlek". | Wall hanging "Gud är kärlek" (God is love).
+Kyrkkonst_Bonad_Herde | Bonad "Herren är min herde". | Wall hanging "Herren är min herde" (the Lord is my shepherd).
+Kyrkkonst_Bonad_Kommen | Bonad "Kommen till mig". | Wall hanging "Kommen till mig" (come to me).
+Kyrkkonst_Bonad_Valkommen | Bonad "Välkommen till Guds hus". | Wall hanging "Välkommen till Guds hus" (welcome to God's house).
+== Reklam och varningsskyltar | Adverts and safety signs
+Reklam_Algkaffe | Reklamaffisch för Älgkaffe, ett påhittat kaffe. | Advert for Älgkaffe, a fictional coffee. | | Advert, Älgkaffe
+Reklam_Bavertand | Reklam för tandkrämen Bävertand, påhittad. | Advert for Bävertand toothpaste, fictional. | | Advert, Bävertand
+Reklam_Bergvall | Reklam för bilen Bergvall Kombi, påhittad. | Advert for the Bergvall Kombi car, fictional. | | Advert, Bergvall
+Reklam_Krasch | Reklam för kakan Krasch, påhittad. | Advert for Krasch, a fictional biscuit. | | Advert, Krasch
+Reklam_Lingona | Reklam för drycken Lingona, påhittad. | Advert for the drink Lingona, fictional. | | Advert, Lingona
+Reklam_Myggfritt | Reklam för myggmedlet Myggfritt, påhittat. | Advert for Myggfritt mosquito repellent, fictional. | | Advert, Myggfritt
+Reklam_Plaskens | Reklam för regnkläder från Plaskens, påhittat märke. | Advert for Plaskens rainwear, a fictional brand. | | Advert, Plaskens
+Reklam_Polarglass | Reklam för Polarglass, påhittad glass. | Advert for Polarglass, a fictional ice cream. | | Advert, Polarglass
+Reklam_Skogsnet | Reklam för bredband från Skogsnet, påhittat. | Advert for Skogsnet broadband, fictional. | | Advert, Skogsnet
+Reklam_Tallfon | Reklam för mobiltelefonen Tallfon 3000, påhittad. | Advert for the Tallfon 3000 mobile phone, fictional. | | Advert, Tallfon
+Reklam_TimmerTage | Reklam för motorsågar från Timmer-Tage, påhittat. | Advert for Timmer-Tage chainsaws, fictional. | | Advert, Timmer-Tage
+Reklam_Tuffsing | Reklam för chokladbiten Tuffsing, påhittad. | Advert for the Tuffsing chocolate bar, fictional. | | Advert, Tuffsing
+Skylt_Glasogon | Påbudsskylt "Använd skyddsglasögon". | Mandatory sign "Använd skyddsglasögon" (wear eye protection).
+Skylt_Rokning | Skylt "Rökning och öppen eld förbjuden". | Sign "Rökning och öppen eld förbjuden" (no smoking or open flames).
