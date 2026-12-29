@@ -115,7 +115,7 @@ def verkstan():
     for r, pl in (("n", 3.605), ("s", -1.632), ("v", -5.90)):
         for q in FM[r]: gate = q[1] - q[0] > 2.5; foder(r, pl, *(q[:2]), .19 if q[2] < 1 else q[2], q[3], dorr=q[2] < 1, w=.10, inat=.03 if gate or q[2] < 1 else .10, mat="vslat" if not gate else "vbla")
     with vid("s", -1.635):
-        vagglampa(-1.87, 0, 2.62); skylt("s_oppet", -1.95, 1.70, .36, .012)
+        vagglampa(-1.87, 0, 2.62); skylt("s_oppet", -1.890, 1.72, .275, .012)   # ryms mellan fönstrets och portens foder
     with vid("s", -3.635): skylt("s_lillb", 3.30, 2.28, 2.9, .012, t=.022); ventil(5.45, .62)
     with vid("n", 3.61):
         skylt("s_kontor", 2.44, 2.93, .62, .028); vagglampa(3.62, 0, 2.55); skylt("s_lillb", -.15, 2.35, 2.9, .012, t=.022); brevlada(3.62, 1.32); ventil(5.2, .62); ventil(-5.2, .62); [lada(x - .02, x + .02, 0, .013, 2.10, 2.60, "stal", 0) for x in (-1.2, .9)]
@@ -168,7 +168,7 @@ def panel(r, plan, a, b, z0, topp, hal=(), steg=.21):
 
 
 def hornbrada(x, y, sx, sy, z0, z1, b=.115):
-    a = sorted((x - sx * b, x + sx * .034)); c = sorted((y + sy * -.01, y + sy * .034)); lada(*a, *c, z0, z1, "vvit", .003, adr=2); a = sorted((x - sx * .01, x + sx * .0335)); c = sorted((y - sy * b, y - sy * .011)); lada(*a, *c, z0, z1 - .002, "vvit", .003, adr=2)
+    a = sorted((x - sx * b, x + sx * .034)); c = sorted((y + sy * -.01, y + sy * .034)); lada(*a, *c, z0, z1, "bvit", .003, adr=2); a = sorted((x - sx * .01, x + sx * .0335)); c = sorted((y - sy * b, y - sy * .011)); lada(*a, *c, z0, z1 - .002, "bvit", .003, adr=2)
 
 
 def mekaniska():
@@ -177,9 +177,9 @@ def mekaniska():
     panel("s", SY, -BX, -AX - .02, .47, gav); panel("s", SY, AX + .02, BX, .47, gav); panel("s", SY, -AX - .02, AX + .02, 3.80, gav); panel("s", AY, -AX, AX, .47, lambda x: 3.04); panel("o", AX, AY, SY, .47, bak); panel("v", -AX, AY, SY, .47, bak, FW["va"])
     for x, y, sx, sy, t in ((BX, NY, 1, 1, 3.66), (-BX, NY, -1, 1, 3.66), (BX, SY, 1, -1, 3.66), (-BX, SY, -1, -1, 3.66), (AX, AY, 1, -1, 2.99), (-AX, AY, -1, -1, 2.99)): hornbrada(x, y, sx, sy, .455, t)
     for r, pl, L in (("o", BX, FW["o"]), ("v", -BX, FW["v"]), ("n", NY, FW["n"]), ("v", -AX, FW["va"])):
-        for q in L: foder(r, pl, q[0], q[1], .50 if q[2] < 1 else q[2], q[3], "vvit", .105, .032, .12, dorr=q[2] < 1, topp=.015)
+        for q in L: foder(r, pl, q[0], q[1], .50 if q[2] < 1 else q[2], q[3], "bvit", .105, .032, .12, dorr=q[2] < 1, topp=.015)
     for r, pl, a, b, h in (("o", BX, SY, NY, ()), ("v", -BX, SY, NY, ()), ("n", NY, -BX, BX, FW["n"]), ("s", SY, -BX, -AX, ()), ("s", SY, AX, BX, ()), ("s", AY, -AX, AX, ()), ("o", AX, AY, SY, ()), ("v", -AX, AY, SY, FW["va"])): sockel(r, pl - (.035 if r in "no" else -.035), a, b, .465, [q[:2] for q in h], ut=.05, bot=-2.95)
-    with vid("n", NY): skylt("s_storang", 0, 3.52, 2.9, .022, t=.022, ram="vvit"); vagglampa(-1.15, .02, 2.62); skylt("s_glasogon", 1.18, 1.95, .27, .022); brevlada(1.25, 1.35, "vgron")
+    with vid("n", NY): skylt("s_storang", 0, 3.52, 2.9, .022, t=.022, ram="bvit"); vagglampa(-1.15, .02, 2.62); skylt("s_glasogon", 1.18, 1.95, .27, .022); brevlada(1.25, 1.35, "vgron")
     with vid("v", -AX): vagglampa(-6.35, .02, 2.72); skylt("s_rok", -6.28, 1.9, .24, .022)
     with vid("o", BX):
         with at(-.22, .02, 1.55): elskap_()

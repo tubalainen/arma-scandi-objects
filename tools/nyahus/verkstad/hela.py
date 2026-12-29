@@ -20,6 +20,8 @@ def stomme(o, k):
         return mats.index(x)
     def lagt(q, x):
         if q.any(): N[q] = m_(fy(x)); UV[q] = np.nan
+    def bs_(q, x):
+        if q.any(): N[q] = m_(bs(x)); UV[q] = np.nan
     for i, (slot, e) in enumerate(mm):
         q = M == i
         if not q.any() or "ecal" in slot or "MLOD" in e or "PRT_" in e: continue
@@ -28,7 +30,8 @@ def stomme(o, k):
         elif slot.endswith("01_int_walls"): lagt(q, "vinne"); lagt(q & (c[:, 1] < .25) & (nv[:, 1] > .5), "vgolv")
         elif slot.endswith("01_ext_roof"): lagt(q, "vtak")
         elif slot == "workshop02_interior": lagt(q, "vinne"); lagt(q & (c[:, 1] < .55) & (nv[:, 1] > .5), "vgolv")
-        elif slot == "workshop_02_walls": lagt(q, "vvit")
+        elif slot == "workshop_02_walls": bs_(q, "btrapp")
+        elif slot == "workshop_02_exterior": bs_(q, "bgalv"); bs_(q & (c[:, 1] < .52), "btrapp")
         else: N[q] = m_(spelmat(e, bool(np.isfinite(UV[q][:, 0, 0]).mean() > .5)))
     if k == "m":                                                                                                      # rummens väggar är trasiga i vår kopia av nätet; Rum_M täcker dem
         ax = lambda j, L: (np.abs(nv[:, j]) > .99) & np.any([np.abs(c[:, j] - v) < .02 for v in L], axis=0); i = next(i for i, m in enumerate(mm) if m[0].endswith("int_walls")); N[(M == i) & (ax(0, (-.63, 5.53, -1.05, -5.5)) | ax(2, (3.2, -1.24, -3.24)) | ((np.abs(nv) < .99).all(1)))] = -1
@@ -45,7 +48,7 @@ def hus(k, inne=False):
         for m in json.loads(str(np.load(o["npz"])["mats"])):
             if n.startswith("Door") and "INT" not in n and "ecal" not in m[1]: b[m[0]] = fy(DF[k])
             if n.lower().startswith("win_") and "ecal" not in m[1] and "lass" not in m[1]: b[m[0]] = fy("vvit")
-            if n.startswith("Entry_"): b[m[0]] = fy("vsock")
+            if n.startswith("Entry_"): b[m[0]] = bs("btrapp")
         stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"]); f = next((f for f in (FBX / f"SO_{x}_Slit_{n}.blend" for x in ("Verk", "Bst")) if f.exists()), FBX / "finns_inte")
         if f.exists(): stall(modell(f), *o["p"], R=o["R"])
     for n in ("Fasad_", "Slit_"): stall(modell(FBX / f"SO_Verk_{n}{B}.blend"), 0, 0, 0)

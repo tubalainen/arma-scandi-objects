@@ -34,7 +34,7 @@ def rum(k):
     ruta([(-1.05, -3.24, .1945), (-5.5, -3.24, .1945), (-5.5, 3.2, .1945), (-1.05, 3.2, .1945)], [(-1.05, -3.24), (-5.5, -3.24), (-5.5, 3.2), (-1.05, 3.2)], "golv_gra", (0, 0, 1))
 
 
-def blad(n, w, y=.0, k="farg:creme"): h = matt(n, w); lada(-w / 2, w / 2, y, y + .002, -h / 2, h / 2, k, 0); bild(n, 0, y + .0045, 0, w, h, G_)
+def blad(n, w, y=.0, k="farg:creme"): h = matt(n, w); lada(-w / 2, w / 2, y - .008, y + .0095, -h / 2, h / 2, k, 0); bild(n, 0, y + .0115, 0, w, h, G_)   # putsen är ojämn: baksidan går in, bilden ligger en centimeter ut
 def tavla_(n, w): h = matt(n, w); lada(-w / 2 - .02, w / 2 + .02, 0, .016, -h / 2 - .02, h / 2 + .02, S_, .003); bild(n, 0, .0185, 0, w, h, G_)
 def platar(): [(lada(x - .262, x + .262, .0, .004, z - .059, z + .059, ST, .001), bild(n, x, .0065, z, .52, .1156, G_)) for n, x, z in (("r_1", -.03, .09), ("r_2", .02, -.06))]
 
@@ -56,8 +56,24 @@ def dackstall(L=1.9, n=6, fas=0):
             with at(x + b / 2, (.12 + D - .10) / 2, zc, rz=lut, ry=90):
                 with at(0, 0, -b / 2, rz=i * 47): dack(r, b, ("rostfri", "vmotor", "rostfri", None)[(i + fas + int(z * 2)) % 4])
             x += b + .025
-    if form.LOD < 2: lada(-.16, .16, D + .015, D + .019, 1.60, 1.70, K_ + "creme", 0)
     kol(-L / 2, L / 2, .0, D + .06, 0, 1.72, "metal")
+
+
+def dacklappar(rad, L=1.9, n=6, fas=0):
+    """Lappar med plats och kund under varje hjul, och ställets skylt överst. Samma lägen som i dackstall."""
+    D = .46; h = matt("hylla_" + rad, .30); lada(-.155, .155, D + .010, D + .020, 1.71 - h, 1.72, K_ + "creme", .001); bild("hylla_" + rad, 0, D + .0225, 1.715 - h / 2, .30, h, G_); j = 0
+    for z in (.16, 1.02):
+        x = -L / 2 + .13
+        for i in range(n + 2):
+            b = (.175, .19, .205)[(i * 2 + fas) % 3]
+            if x + b > L / 2 - .02 or (i * 5 + fas + int(z)) % 9 == 7: x += b + .03; continue
+            k = f"lapp_{rad}{j}"; j += 1; w = .125; hh = matt(k, w)
+            with at(x + b / 2, D - .078, z - .012 - hh / 2, ry=2.5 * sin(i * 3.1 + z * 5)): lada(-w / 2, w / 2, -.0012, .0012, -hh / 2, hh / 2 + .012, K_ + "creme", 0); bild(k, 0, .0030, 0, w, hh, G_); cyl_nal2(0, hh / 2 + .006)
+            x += b + .025
+
+
+def cyl_nal2(x, z):
+    if form.LOD == 0: lada(x - .004, x + .004, -.018, .003, z - .004, z + .004, S_, 0)
 
 
 def flaska(x, y, z, f, h=.24, r=.045, rz=0):
@@ -77,6 +93,16 @@ def burk(x, y, z, n, f, r=.055, h=.15, rz=0):
         for i in range(N_): u, v = i / N_, (i + 1) / N_; p, q = [(W_ * (t - .5)) for t in (u, v)]; P = [((r + .002) * sin(-t), (r + .002) * cos(t), z_) for t, z_ in ((p, h * .45 - H_ / 2), (q, h * .45 - H_ / 2), (q, h * .45 + H_ / 2), (p, h * .45 + H_ / 2))]; ruta(P, [(a + (c - a) * u, b), (a + (c - a) * v, b), (a + (c - a) * v, d), (a + (c - a) * u, d)], G_, (0, 1, 0))
 
 
+def batteri(x, y, z, rz, n):
+    """Bilbatteri: svart låda med fot, lock, cellpluggar, poler och bärhandtag."""
+    with at(x, y, z, rz=rz):
+        lada(-.100, .100, -.082, .082, 0, .020, S_, .004); lada(-.096, .096, -.078, .078, .018, .150, S_, .007); lada(-.100, .100, -.082, .082, .148, .172, "vmotor" if n else S_, .005); lada(-.085, .085, .012, .058, .170, .178, S_, .003)
+        for i in range(6): cyl(-.070 + .028 * i, .035, .176, .183, .010, K_ + "gul" if n is None else S_, 12, .001)
+        for s in (-1, 1): svarv([(.014, .168), (.013, .174), (.0095, .176), (.0085, .194), (0, .194)], ST, 14, 35, s * .072, -.045)
+        ror([(-.092, -.020, .172), (-.075, -.022, .200), (.075, -.022, .200), (.092, -.020, .172)], .005, S_, 6, .02)
+        if n: bild(n, 0, .0805, .085, .085, matt(n, .085), G_)
+
+
 def oljehylla():
     """Plåthylla med oljor, burkar, trasor och reservdelar i lådor."""
     L, D = 1.05, .36
@@ -88,7 +114,7 @@ def oljehylla():
     for i in range(5): n, f = E_[(i * 3) % 4]; dunk(-.40 + i * .19, .22 + .02 * (i % 2), Z[2], n, f, rz=6 * sin(i * 2.3))
     for i in range(6): n, f = (("e_fett", "gul"), ("e_motor", "rod"), ("e_kylar", "gron"))[(i * 2) % 3]; burk(-.42 + i * .145, .21 + .03 * (i % 2), Z[3], n, f, rz=17 * sin(i * 1.9), h=.13 + .03 * (i % 2))
     for i in range(4): flaska(-.40 + i * .115, .20 + .03 * (i % 2), Z[1], ("svart", "bla", "gul", "svart")[i], .22 + .03 * (i % 3))
-    lada(.10, .46, .06, .33, Z[1], Z[1] + .17, K_ + "ljusgra", .010); [klump(.16 + .075 * (i % 4), .13 + .11 * (i // 4), Z[1] + .165, .045, .045, .030, (S_, ST, "vmotor")[i % 3]) for i in range(8)]
+    batteri(.16, .19, Z[1], 4, "e_motor"); batteri(.385, .20, Z[1], -7, None)
     for i, (x, w, f) in enumerate(((-.32, .30, "brun"), (.05, .34, "creme"), (.36, .22, "brun"))):
         with at(x, .19, Z[0], rz=4 * (i - 1)): lada(-w / 2, w / 2, -.13, .13, 0, .20 + .05 * (i % 2), K_ + f, .004)
     lada(-.45, -.10, .07, .32, Z[4], Z[4] + .15, K_ + "brun", .004); [cyl(.12 + .16 * i, .18, Z[4], Z[4] + .16, .062, K_ + ("rod", "bla")[i], 18, .004) for i in range(2)]
@@ -116,18 +142,125 @@ def oljefat():
     kol(-.30, .30, -.30, .30, 0, .93, "metal")
 
 
+def _skruv(x, y, z, r=.007, h=.006, ax="z", s=1, m=ST):
+    """Sexkantskruv med bricka."""
+    if form.LOD: return
+    with at(x, y, z, **{"z": dict(rx=0 if s > 0 else 180), "x": dict(ry=90 * s), "y": dict(rx=-90 * s)}[ax]): svarv([(r, -.002), (r, h * .8), (r * .8, h)], m, 6, 30)
+
+
+def _tvar(P, y0, y1, mat, f=.004):
+    """Kontur i (x, z), utdragen längs y."""
+    with at(rz=90): profil([(-x, z) for x, z in P], y0, y1, mat, f)
+
+
+def _skiva(x, y, z, r, mat, h=.024):
+    """Remskiva med spår, nav och mittskruv, axeln längs y framåt."""
+    with at(x, y, z, rx=-90): svarv([(0, 0), (r * .30, 0), (r * .36, .006), (r - .014, .006), (r - .004, 0), (r, .002), (r, .005), (r - .010, .010), (r - .010, .013), (r, .018), (r, .021), (r - .004, h), (r - .014, .016), (r * .40, .013), (r * .30, .022), (r * .16, .024), (0, .024)], mat, 26, 30)
+    _skruv(x, y + .023, z, .009, .008, "y")
+    if form.LOD == 0:
+        for i in range(4): a = pi / 4 + i * pi / 2; _skruv(x + r * .56 * cos(a), y + .012, z + r * .56 * sin(a), .0045, .004, "y") if r > .045 else None
+
+
+def _rem(C, y0, y1, t=.007):
+    """Kilrem runt skivorna C = [(x, z, r)...]: det konvexa höljet, med tjocklek."""
+    n = nn(28, 12); P = sorted({(round(x + r * cos(2 * pi * i / n), 5), round(z + r * sin(2 * pi * i / n), 5)) for x, z, r in C for i in range(n)})
+    def halva(P):
+        H = []
+        for p in P:
+            while len(H) > 1 and (H[-1][0] - H[-2][0]) * (p[1] - H[-2][1]) - (H[-1][1] - H[-2][1]) * (p[0] - H[-2][0]) <= 0: H.pop()
+            H.append(p)
+        return H[:-1]
+    H = halva(P) + halva(P[::-1]); cx, cz = (sum(p[i] for p in H) / len(H) for i in (0, 1)); N = []
+    for i, p in enumerate(H): a, b = H[i - 1], H[(i + 1) % len(H)]; d = (b[1] - a[1], a[0] - b[0]); L = math.hypot(*d); N.append((p[0] - d[0] / L * t, p[1] - d[1] / L * t))
+    u = 0
+    for i in range(len(H)):
+        j = (i + 1) % len(H); L = math.dist(H[i], H[j]); m = ((H[i][0] + H[j][0]) / 2, (H[i][1] + H[j][1]) / 2); n_ = (H[j][1] - H[i][1], 0, H[i][0] - H[j][0]); k = [(u, 0), (u + L, 0), (u + L, .02), (u, .02)]; u += L
+        ruta([(H[i][0], y0, H[i][1]), (H[j][0], y0, H[j][1]), (H[j][0], y1, H[j][1]), (H[i][0], y1, H[i][1])], k, "gummi", n_); ruta([(N[i][0], y0, N[i][1]), (N[j][0], y0, N[j][1]), (N[j][0], y1, N[j][1]), (N[i][0], y1, N[i][1])], k, "gummi", tuple(-v for v in n_))
+        for y, s in ((y0, -1), (y1, 1)): ruta([(H[i][0], y, H[i][1]), (H[j][0], y, H[j][1]), (N[j][0], y, N[j][1]), (N[i][0], y, N[i][1])], k, "gummi", (0, s, 0))
+
+
 def motorbock():
-    """Bilmotor på rullbock: block, topplock med kåpa, remskivor, avgasgrenrör."""
-    for sx in (-1, 1): lada(sx * .30 - .030, sx * .30 + .030, -.42, .38, .10, .16, "vrodm", .006); [hjul(sx * .30, y, .05, .05, .035, S_, ST) for y in (-.38, .34)]
-    lada(-.30, .30, -.40, -.34, .10, .16, "vrodm", .006); lada(-.035, .035, -.42, -.35, .10, .92, "vrodm", .006); ror([(0, -.36, .84), (0, -.24, .84)], .045, "vrodm", 14); lada(-.17, .17, -.25, -.225, .70, .98, "vrodm", .004)
-    lada(-.13, .13, -.22, .28, .62, .92, "vmotor", .020); lada(-.115, .115, -.20, .26, .48, .63, S_, .030); lada(-.145, .145, -.215, .275, .92, 1.03, "rostfri", .010); lada(-.10, .10, -.20, .25, 1.03, 1.11, "vmotor", .022); cyl(-.03, .10, 1.105, 1.135, .030, S_, 14)
-    for i in range(4): klump(.0, -.14 + .11 * i, 1.115, .012, .016, .012, S_); ror([(.0, -.14 + .11 * i, 1.12), (.10, -.12 + .10 * i, 1.16), (.17, .0 + .04 * i, 1.10), (.18, .10 + .02 * i, .95)], .0055, S_, 6, .04); ror([(-.14, -.15 + .11 * i, .97), (-.22, -.15 + .11 * i, .95), (-.235, -.08 + .07 * i, .82), (-.235, .03, .66)], .022, K_ + "brun", 10, .05)
-    for i in range(5): lada(.128, .150, -.19 + .10 * i, -.185 + .10 * i + .012, .66, .90, "vmotor", .003)
-    for x, z, r in ((0, .60, .075), (.09, .82, .045), (-.09, .86, .040), (.02, 1.0, .055)):
-        with at(x, .28, z, rx=-90): svarv([(0, 0), (r * .5, 0), (r, .008), (r - .006, .018), (r, .028), (r * .6, .030), (0, .036)], ST, 22, 35)
-    with at(.17, .02, .72, ry=90): cyl(0, 0, -.03, .09, .042, K_ + "bla", 18)
-    lada(-.30, .30, -.10, .28, .012, .030, "vmotor", .004); [klump(-.12 + .16 * i, .05 + .07 * (i % 2), .034, .05, .03, .010, S_) for i in range(3)] if form.LOD == 0 else None
-    kol(-.32, .32, -.42, .38, 0, 1.12, "metal")
+    """Fyrcylindrig bilmotor på rullbock, med droppfat under. Vevaxeln längs y, remmarna framåt (+y), avgassidan mot -x."""
+    CY = [-.145 + .11 * i for i in range(4)]
+    # bocken: rör, ledad infästning, snedstag och länkhjul
+    for s in (-1, 1):
+        lada(s * .30 - .025, s * .30 + .025, -.42, .40, .105, .155, "vrodm", .006); lada(s * .30 - .027, s * .30 + .027, .398, .406, .103, .157, S_, .003); ror([(s * .285, -.375, .15), (s * .03, -.385, .52)], .014, "vrodm", 10); lada(s * .30 - .035, s * .30 + .035, .30, .37, .099, .105, ST, .001)
+        for y in (-.38, .335):
+            hjul(s * .30, y, .045, .045, .030, S_, ST); [lada(s * .30 + k * .023 - .002, s * .30 + k * .023 + .002, y - .018, y + .018, .040, .102, ST, .001) for k in (-1, 1)]; _skruv(s * .30 + s * .025, y, .045, .007, .006, "x", s)
+    lada(-.30, .30, -.405, -.355, .106, .154, "vrodm", .006); lada(-.032, .032, -.415, -.35, .12, .90, "vrodm", .006); lada(-.075, .075, -.44, -.32, .10, .108, "vrodm", .002)
+    with at(0, -.43, .76, rx=-90): svarv([(0, 0), (.046, 0), (.046, .150), (.041, .150), (.041, .004)], "vrodm", 18, 35); cyl(0, 0, .15, .185, .038, ST, 20)
+    ror([(-.17, -.425, .76), (.17, -.425, .76)], .010, ST, 10); [klump(s * .17, -.425, .76, .016, .016, .016, S_) for s in (-1, 1)]; _skruv(0, -.35, .809, .008, .02)
+    with at(0, -.247, .76, rx=-90): svarv([(0, 0), (.072, 0), (.074, .002), (.074, .010), (0, .010)], "vrodm", 20, 35)
+    for i in range(4):
+        a = pi / 4 + i * pi / 2; x, z = .118 * cos(a) * .95, .76 + .118 * sin(a) * 1.1; ror([(.050 * cos(a), -.236, .76 + .050 * sin(a)), (x, -.234, z)], .010, "vrodm", 8); ror([(x, -.244, z), (x, -.205, z)], .011, ST, 10); _skruv(x, -.244, z, .009, .008, "y", -1); _skruv(.050 * cos(a), -.246, .76 + .05 * sin(a), .008, .007, "y", -1)
+    # blocket: vevhus, vattenmantel runt cylindrarna, ribbor, frostpluggar och skruvrad
+    _tvar([(-.112, .582), (-.126, .600), (-.126, .690), (-.092, .742), (-.092, .898), (.092, .898), (.092, .742), (.126, .690), (.126, .600), (.112, .582)], -.200, .238, "bgjut", .007)
+    _tvar([(-.140, .575), (-.150, .64), (-.142, .82), (-.112, .885), (.112, .885), (.142, .82), (.150, .64), (.140, .575)], -.205, -.188, "bgjut", .005)                     # svänghjulskåpans fläns
+    for s in (-1, 1):
+        for i, y in enumerate(CY):
+            with at(s * .066, y, 0): svarv([(0, .735), (.040, .737), (.046, .746), (.046, .884), (.042, .896), (0, .897)], "bgjut", 22, 40)
+            if i < 3:
+                lada(s * .109 - .014, s * .109 + .014, y + .051, y + .059, .592, .725, "bgjut", .003)
+                if form.LOD < 2:
+                    with at(s * .1105, y + (0 if i else .0), .815, ry=90 * s): svarv([(0, .0005), (.013, .0005), (.0155, .0035), (.0175, .0035), (.0175, -.004)], "brost" if (i + s) % 2 else ST, 18, 35)
+        lada(s * .127 - .005, s * .127 + .005, -.185, .232, .652, .660, "bgjut", .003); lada(s * .098 - .007, s * .098 + .007, -.186, .232, .744, .752, "bgjut", .003); lada(s * .124 - .010, s * .124 + .010, -.196, .236, .574, .588, "bgjut", .003)
+        for i in range(7): _skruv(s * .126, -.170 + .064 * i, .572, .006, .005, "z", -1)
+    lada(.090, .098, .02, .12, .70, .73, "bgjut", .002)
+    # oljetråg i pressad plåt, packningar och avtappningsplugg
+    lada(-.134, .134, -.196, .236, .5695, .5745, S_, .001); lada(-.130, .130, -.194, .234, .563, .5695, "bmotbla", .001)
+    with at(0, 0, 0): profil([(-.186, .565), (.226, .565), (.226, .535), (.200, .520), (.045, .508), (.010, .488), (-.010, .440), (-.030, .428), (-.165, .428), (-.186, .446)], -.106, .106, "bmotbla", .013)
+    with at(0, -.187, .455, rx=90): cyl(0, 0, 0, .004, .015, ST, 16); _skruv(0, 0, .003, .009, .009)
+    # topplock i lättmetall, topplockspackning, ventilkåpa med flänsar och lock
+    lada(-.099, .099, -.198, .236, .8965, .9005, S_, 0); _tvar([(-.097, .900), (-.106, .912), (-.106, .960), (-.088, .986), (.088, .986), (.106, .960), (.106, .912), (.097, .900)], -.196, .234, "balu", .005)
+    for y in CY[:3]: lada(-.110, -.096, y + .051, y + .059, .902, .970, "balu", .002); lada(.096, .110, y + .051, y + .059, .902, .970, "balu", .002)
+    lada(-.090, .090, -.188, .226, .9845, .9885, S_, 0); lada(-.092, .092, -.190, .228, .988, .996, "balu", .003); _tvar([(-.080, .994), (-.080, 1.030), (-.070, 1.050), (-.048, 1.062), (.048, 1.062), (.070, 1.050), (.080, 1.030), (.080, .994)], -.178, .216, "bmotgron", .012)
+    for i in range(5): lada(-.044 + .022 * i - .003, -.044 + .022 * i + .003, -.150, .100 if i in (1, 2, 3) else .186, 1.058, 1.068, "balu", .002)
+    for s in (-1, 1): [_skruv(s * .085, -.165 + .122 * i, .996, .0055, .005) for i in range(4)]
+    with at(.0, .148, 1.060): svarv([(.0, 0), (.026, 0), (.026, .008), (.022, .010), (.030, .011), (.031, .014), (.031, .026), (.028, .030), (.012, .031), (.011, .036), (0, .036)], S_, 20, 35)
+    if form.LOD == 0:
+        for i in range(12): a = 2 * pi * i / 12; svarv([(.003, 1.072), (.003, 1.086)], S_, 5, 30, .031 * cos(a), .148 + .031 * sin(a))
+    ror([(.055, -.14, 1.055), (.075, -.14, 1.085), (.12, -.13, 1.08), (.165, -.10, 1.035)], .009, "gummi", 10, .03)
+    # kamkedjekåpa och vevtätning
+    _tvar([(-.070, .584), (-.096, .612), (-.096, .70), (-.074, .80), (-.074, .975), (-.060, .990), (.060, .990), (.074, .975), (.074, .80), (.096, .70), (.096, .612), (.070, .584)], .232, .258, "balu", .008)
+    for s in (-1, 1): [_skruv(s * x, .2575, z, .0055, .005, "y") for x, z in ((.082, .625), (.083, .70), (.066, .80), (.064, .885), (.060, .968))]
+    with at(0, .256, .640, rx=-90): svarv([(0, 0), (.046, 0), (.042, .010), (.030, .012), (0, .012)], "balu", 20, 35)
+    with at(0, .256, .815, rx=-90): svarv([(0, 0), (.050, 0), (.050, .006), (.036, .012), (.026, .020), (0, .020)], "balu", 20, 35)
+    # generator på fäste, remskivor och kilrem
+    with at(-.178, .118, .742, rx=-90):
+        svarv([(0, 0), (.030, 0), (.050, .010), (.055, .022), (.055, .044), (.052, .046), (.052, .070), (.055, .072), (.055, .100), (.046, .116), (.020, .122), (.012, .150), (0, .150)], "balu", 30, 35)
+        if form.LOD == 0:
+            for i in range(12): a = 2 * pi * i / 12; ruta([(.0555 * cos(a + u), .0555 * sin(a + u), z) for u, z in ((-.09, .080), (.09, .080), (.09, .096), (-.09, .096))], [(0, 0), (.1, 0), (.1, .1), (0, .1)], S_, (cos(a), sin(a), 0))
+    ror([(-.115, .150, .678), (-.178, .150, .686)], .010, "bgjut", 8); ror([(-.115, .205, .678), (-.178, .205, .686)], .010, "bgjut", 8); ror([(-.07, .262, .86), (-.13, .250, .835), (-.178, .242, .797)], .007, ST, 8); _skruv(-.178, .248, .797, .007, .006, "y"); klump(-.205, .128, .775, .010, .010, .010, S_)
+    SK = ((0, .640, .066), (0, .815, .054), (-.178, .742, .034)); _skiva(0, .268, .640, .066, "brost"); _skiva(0, .275, .815, .054, ST); _skiva(-.178, .272, .742, .034, ST)
+    _rem([(x, z, r + .001) for x, z, r in SK], .2785, .2885)
+    # avgassidan: fläns, grenrör som går ihop, nedre fläns med pinnbultar
+    for i, y in enumerate(CY):
+        with at(-.106, y, .932, rz=90): platta(runda(.082, .010, .004, 0, .005, 2), -.024, .024, "brost", .002)
+        for d in (-.031, .031): _skruv(-.116, y + d, .932 + .010 * (1 if d > 0 else -1), .0065, .008, "x", -1, "brost")
+        k = (i - 1.5) * .017; ror([(-.110, y, .932), (-.150, y, .930), (-.176, y * .55 - .02, .880), (-.180, -.045 + k, .800)], .0185, "brost", 12, .035, 4); ror([(-.112, y, .932), (-.121, y, .932)], .023, "brost", 14)
+    with at(-.180, -.045, 0): loft([(0, 0, .822, .026, .050), (0, 0, .795, .027, .050), (0, 0, .755, .025, .034), (0, 0, .700, .023, .023), (0, 0, .668, .023, .023)], "brost", 22); platta(runda(.092, .060, .022, 0, 0, 4), .660, .670, "brost", .002); [(_skruv(s * .034, 0, .670, .007, .008, m="brost"), cyl(s * .034, 0, .640, .670, .004, "brost", 8, .001)) for s in (-1, 1)]
+    # insugssidan: grenrör, plenum och förgasare
+    for i, y in enumerate(CY): ror([(.104, y, .940), (.150, y, .945), (.182, y * .8, .985)], .0165, "balu", 12, .03); _skruv(.110, y + .030, .948, .006, .006, "x"); lada(.1045, .1115, y - .036, y + .036, .915, .966, "balu", .003)
+    with at(.186, 0, .995): ror([(0, -.15, 0), (0, .16, 0)], .027, "balu", 18); [klump(0, y, 0, .027, .012, .027, "balu") for y in (-.15, .16)]
+    with at(.186, .02, 1.018): platta(runda(.066, .076, .012), 0, .008, "balu", .002); platta(runda(.056, .066, .014), .008, .046, "balu", .004); svarv([(0, .046), (.034, .046), (.034, .062), (.029, .062), (.026, .050), (0, .050)], "balu", 20, 35); lada(-.044, -.026, -.020, .020, .012, .034, "balu", .004); ror([(.030, -.036, .030), (.046, -.038, .030), (.046, -.038, .055)], .003, ST, 6); [_skruv(sx * .026, sy * .031, .008, .005, .005) for sx in (-1, 1) for sy in (-1, 1)]
+    # oljefilter, bränslepump och oljesticka
+    with at(.120, .150, .665, ry=90): svarv([(0, 0), (.040, 0), (.040, .006), (.037, .008), (.037, .012), (.0385, .014), (.0385, .078), (.036, .086), (.030, .090), (0, .090)], K_ + "creme", 20, 35)
+    if form.LOD == 0: [lada(.196, .2095, .150 + .036 * cos(a) - .0025, .150 + .036 * cos(a) + .0025, .665 + .036 * sin(a) - .0025, .665 + .036 * sin(a) + .0025, K_ + "creme", 0) for a in (i * pi / 5 for i in range(10))]
+    with at(.118, -.06, .690, ry=90): svarv([(0, 0), (.028, 0), (.028, .010), (.034, .014), (.034, .022), (.024, .034), (.010, .038), (0, .038)], "balu", 18, 35)
+    ror([(.13, -.125, .60), (.142, -.13, .72), (.135, -.135, .90)], .004, ST, 6, .04); ror([(.135, -.135, .90), (.135, -.120, .925), (.135, -.140, .93), (.135, -.135, .90)], .0025, K_ + "gul", 6)
+    # tändstift, kablar och fördelare
+    with at(-.128, -.165, .930, rx=14): svarv([(0, -.075), (.016, -.075), (.018, -.02), (.029, -.010), (.030, .010), (0, .010)], "balu", 18, 35); svarv([(0, .009), (.034, .009), (.035, .014), (.033, .032), (.024, .040), (0, .041)], K_ + "brun", 24, 35); [cyl(.021 * cos(a), .021 * sin(a), .030, .052, .0055, K_ + "brun", 10, .001) for a in (.6 + pi / 2 * i for i in range(4))]; cyl(0, 0, .035, .056, .0055, K_ + "brun", 10, .001)
+    for i, y in enumerate(CY):
+        y += .030
+        with at(-.094, y, .972, ry=-38): cyl(0, 0, -.006, .006, .011, ST, 6, .001); cyl(0, 0, .004, .020, .0065, K_ + "creme", 12, .001); svarv([(0, .012), (.009, .012), (.0085, .040), (.0065, .046), (0, .047)], "gummi", 12, 40)
+        a = .6 + pi / 2 * i; f = (-.128 + .021 * cos(a), -.177 + .021 * sin(a), .984); ror([(-.122, y, 1.008), (-.132, y - .012, 1.022), (-.112 - .007 * (i % 2), y - .045 - .02 * i, 1.030 - .008 * (i % 2)), (-.118 + .004 * i, -.135 + .004 * i, 1.036), (f[0], f[1], 1.018), f], .0036, "gummi", 5, .03, 2)
+    # termostathus och avkapad kylarslang med klämma
+    with at(.045, .234, .945, rx=-90): svarv([(0, 0), (.026, 0), (.026, .008), (.020, .012), (.018, .030), (0, .030)], "balu", 18, 35)
+    ror([(.045, .258, .945), (.045, .292, .950), (.060, .318, .975), (.078, .330, 1.012)], .021, "gummi", 16, .03); ror([(.045, .264, .945), (.045, .274, .9455)], .0225, ST, 16)
+    # droppfat med spillolja
+    with at(0, .02, 0): svarv([(0, .004), (.205, .004), (.222, .012), (.238, .056), (.246, .060), (.250, .057), (.249, .053), (.243, .053), (.228, .008), (.208, 0), (0, 0)], "balu", 40, 30); platta([((.150 + .022 * sin(3 * a + 1) + .014 * sin(5 * a)) * cos(a) + .015, (.140 + .020 * sin(2 * a) + .012 * sin(7 * a)) * sin(a) - .02) for a in (2 * pi * i / nn(40, 12) for i in range(nn(40, 12)))], .0042, .0062, "bolja", 0)
+    if form.LOD == 0: [platta(rund(r, x, y, 12), .0042, .0058, "bolja", 0) for x, y, r in ((.17, .08, .008), (-.16, .10, .012), (.10, .17, .006), (-.12, -.13, .009))]
+    kol(-.33, .33, -.42, .40, 0, .16, "metal"); kol(-.17, .20, -.44, .30, .42, 1.08, "metal"); kol(-.04, .04, -.42, -.34, .1, .9, "metal")
 
 
 def domkraft():
@@ -239,7 +372,7 @@ def cyl_(x, z): ror([(x, .018, z), (x, .046, z), (x, .050, z + .012)], .0028, ST
 def korktavla():
     """Anslagstavla med arbetsorder, prislista, ritning och kalenderblad."""
     lada(-.62, .62, 0, .018, -.42, .42, BJ, .004); lada(-.585, .585, .018, .0195, -.385, .385, K_ + "brun", 0)
-    for i, (n, x, z, w, v) in enumerate((("p_order", -.42, .15, .20, 3), ("p_order", -.40, -.16, .20, -5), ("p_pris", -.12, .06, .26, 1), ("p_ritning", .25, .19, .38, -2), ("p_order", .16, -.18, .19, 6), ("p_vinter", .44, -.14, .19, -3))):
+    for i, (n, x, z, w, v) in enumerate((("p_order", -.42, .15, .20, 3), ("p_order2", -.40, -.16, .20, -5), ("p_pris", -.12, .06, .26, 1), ("p_ritning", .25, .19, .38, -2), ("p_order3", .16, -.18, .19, 6), ("p_vinter", .44, -.14, .19, -3))):
         h = matt(n, w)
         with at(x, .0205, z, ry=v): lada(-w / 2, w / 2, 0, .0006 + .0002 * i, -h / 2, h / 2, K_ + "creme", 0); bild(n, 0, .0024 + .0002 * i, 0, w, h, G_); [cyl_nal(s * w * .42, h * .44, K_ + ("rod", "bla", "gul")[(i + s) % 3]) for s in ((-1, 1) if i % 2 else (1,))]
 
@@ -283,6 +416,6 @@ def _anv(fn, sort, niva):
     return g
 
 
-INNE = {"Verktygstavla": (verktygstavla,), "Korktavla": (korktavla,), "Skrivbord": (skrivbord,), "Parmhylla": (parmhylla,), "Dackstall": (dackstall,), "Dackstall_2": (dackstall, 1.9, 6, 4), "Oljehylla": (oljehylla,), "Lagersaker": (lagersaker,), "Oljefat": (oljefat,), "Motorbock": (motorbock,), "Domkraft": (domkraft,), "Kassadisk": (kassadisk,), "Gasvagn": (gasvagn,), "Pelarborr": (pelarborr,), "Svetsbord": (svetsbord,), "Stangstall": (stangstall,), "Platar": (platar,),
+INNE = {"Verktygstavla": (verktygstavla,), "Korktavla": (korktavla,), "Skrivbord": (skrivbord,), "Parmhylla": (parmhylla,), "Dackstall": (dackstall,), "Dackstall_2": (dackstall, 1.9, 6, 4), **{f"Dacklappar_{r}": (dacklappar, r, 1.9, 6, f) for r, f in (("A", 0), ("B", 4), ("C", 4), ("D", 0))}, "Oljehylla": (oljehylla,), "Lagersaker": (lagersaker,), "Oljefat": (oljefat,), "Motorbock": (motorbock,), "Domkraft": (domkraft,), "Kassadisk": (kassadisk,), "Gasvagn": (gasvagn,), "Pelarborr": (pelarborr,), "Svetsbord": (svetsbord,), "Stangstall": (stangstall,), "Platar": (platar,),
         "Affisch_Pris": (tavla_, "p_pris", .50), "Affisch_Vinter": (blad, "p_vinter", .55), "Kalender": (blad, "p_kalender", .32), "Ritning": (blad, "p_ritning", .60), "Affisch_Oga": (blad, "p_oga", .42), "Skylt_Glasogon": (blad, "s_glasogon", .28, 0., "stal"), "Skylt_Rokning": (blad, "s_rok", .26, 0., "stal")}
 INNE = {n: (_anv(v[0], "plast", 1), *v[1:]) for n, v in INNE.items()}; INNE.update({"Rum_" + k: (rum, k) for k in "MGW"})
