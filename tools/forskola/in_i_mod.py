@@ -87,7 +87,7 @@ def slot(nat):
             def prov():
                 ur_mod()
                 return K.spel(rensa=False)
-            for s, f in (("bilder", lambda: K.imp((), [SRC / BILD / f"{n}.tif" for n in SKOTT])), ("installera", installera), ("prov", prov), *((("nat", K.nat),) if nat else ())):
+            for s, f in (("bilder", lambda: K.imp((), [SRC / BILD / f"{n}.tif" for n in SKOTT])), ("installera", installera), ("prov", prov), *((("nat", lambda: F.nat(False)),) if nat else ())):
                 ok = f()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:

@@ -638,6 +638,34 @@ class SO_ForskProv
 		Say("SERVER satt objekt");
 	}
 
+	// lampornas styrka: -100 = skriptet har inte kört (så ska det vara på en dedikerad server)
+	static void Lampor(IEntity e, inout int n, inout float lag, inout float hog)
+	{
+		SO_LampComponent k = SO_LampComponent.Cast(e.FindComponent(SO_LampComponent));
+		if (k)
+		{
+			n++;
+			lag = Math.Min(lag, k.GetLevel());
+			hog = Math.Max(hog, k.GetLevel());
+		}
+		for (IEntity b = e.GetChildren(); b; b = b.GetSibling())
+			Lampor(b, n, lag, hog);
+	}
+
+	static void LampRapport(string sida)
+	{
+		int n;
+		float lag = 999;
+		float hog = -999;
+		foreach (int i, string s : OBJ)
+		{
+			IEntity e = Hitta(i, MpPlats(i));
+			if (e)
+				Lampor(e, n, lag, hog);
+		}
+		Say("LAMPOR " + sida + " antal " + n.ToString() + " lag " + lag.ToString(-1, 2) + " hog " + hog.ToString(-1, 2));
+	}
+
 	static void MpLista(string sida, string nar)
 	{
 		foreach (int i, string s : OBJ)
@@ -704,6 +732,7 @@ class SO_ForskProv
 		if (s_iId == 0)
 		{
 			s_iId = pc.GetPlayerId();
+			GetGame().GetCallqueue().CallLater(LampRapport, 4000, true, "KLIENT" + s_iId.ToString());
 			s_iNasta = nu + 12000;
 			return;
 		}
@@ -719,7 +748,7 @@ class SO_ForskProv
 		else if (s_iSteg == 2 && System.IsCLIParam("soRiv"))
 		{
 			pc.SO_MiRiv();
-			s_iNasta = nu + 9000;
+			s_iNasta = nu + 13000;		// längre än lampans tidtagare
 		}
 		else
 		{
@@ -762,6 +791,7 @@ class SO_ForskProv
 		{
 			GetGame().GetCallqueue().CallLater(MpUt, 4000, false);
 			GetGame().GetCallqueue().CallLater(Server, 1000, true);
+			GetGame().GetCallqueue().CallLater(LampRapport, 15000, true, "SERVER");
 		}
 		else
 			GetGame().GetCallqueue().CallLater(Klient, 100, true);

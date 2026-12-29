@@ -4,7 +4,7 @@ r"""Förskolan: prov i ett eget litet addon (könamn nordic-forskola). mod\ rör
     python tools\forskola\run_forskola.py slot import,spel1,...   väntar på turen och kör stegen under ett lås
 Steg: ljus = lampornas styrka; import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server och två klienter
 Allt sätts ut som Game Master gör det. Bygger på fontänens provkit i tools\miljo."""
-import hashlib, json, re, shutil, sys, time
+import hashlib, json, re, shutil, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -189,7 +189,9 @@ def bygg(steg="spel1"):
             m.parent.mkdir(parents=True, exist_ok=True)
             m.write_bytes(b)
     e_filer(SRC)
-    obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}", f"backe {EREF['E_SO_Forskola_01_Backe']}", f"gardbacke {EREF['E_SO_Forskola_01_Gard_Backe']}"]
+    obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}"]
+    if steg == "ljus3":                                                             # hela hus får inte plats i serverprovets rutnät
+        obj += [f"backe {EREF['E_SO_Forskola_01_Backe']}", f"gardbacke {EREF['E_SO_Forskola_01_Gard_Backe']}"]
     if steg == "ljus2":
         obj.append("v_barack " + gen.ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et"))
     if steg == "gras":
@@ -251,9 +253,74 @@ def spel(steg):
     return ok and not fel
 
 
-def nat():
-    bygg("spel1")
-    return K.nat()
+def nat(packa_om=True):
+    """Dedikerad server med två klienter samtidigt: klient 2 ansluter sent och river allt medan klient 1 ser på och lamporna lyser."""
+    if packa_om:
+        bygg("spel1")
+    ut = TMP / "packad/SO_MiljoProv"
+    shutil.rmtree(ut, ignore_errors=True)
+    ut.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "pack", str(K.SRC), str(ut), "--session", K.SESSION, "--addons-dir", str(K.PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print((r.stdout + r.stderr)[-900:], flush=True)
+    if r.returncode:
+        return False
+    bas, procs, prof, sett = TMP / "kor" / time.strftime("%m%d_%H%M%S"), {}, {}, {}
+    gem = ["-addonsDir", f"{TMP / 'packad'},{K.PACKAD}", "-addons", K.GUID, "-soMiljoMp"]
+    logg = lambda n: K.wb.console_log(prof[n])
+
+    def start(n, exe, extra):
+        prof[n], sett[n] = bas / n, 0
+        prof[n].mkdir(parents=True)
+        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
+
+    def vanta(n, ok, tid):
+        t0 = time.time()
+        while time.time() - t0 < tid and procs[n].poll() is None:
+            for m in prof:
+                rader = logg(m).splitlines()
+                for l in rader[sett[m]:]:
+                    if x := re.search(r"\[SO\] MI shot (\S+?)'?$", l):
+                        K.grip(procs[m].pid, "Arma", TMP / f"shots/{x[1]}.png")
+                sett[m] = len(rader)
+            if re.search(ok, logg(n)):
+                return True
+            time.sleep(.3)
+        return False
+    fel = []
+    try:
+        start("server", K.M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"])
+        if not vanta("server", "MI SERVER satt objekt", 150):
+            print("servern startade inte\n" + "\n".join(logg("server").splitlines()[-25:])[:3000])
+            return False
+        for n in ("klient1", "klient2"):
+            start(n, K.M.SPEL, ["-client", "-window", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
+            if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 260) or "MI KLIENT klar" not in logg(n):
+                fel.append(n + " blev inte klar")
+                break
+        time.sleep(14)                                                              # lampans tidtagare hinner gå ett varv efter rivningen
+        fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
+    finally:
+        for p in list(procs.values())[::-1]:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+    for n in prof:
+        t = logg(n)
+        fel += [f"{n}: {x}" for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t]
+        L = [(int(a), float(b), float(c)) for a, b, c in re.findall(r"LAMPOR \S+ antal (\d+) lag (\S+) hog ([-\d.]+)", t)]
+        med = [x for x in L if x[0]]
+        print(n, "lampor", L[:2], "...", L[-2:])
+        if n == "server":
+            fel += ["servern kör lampskriptet"] if any(x[2] > -99 for x in med) else []
+        else:
+            fel += [f"{n}: inga lampor lästa"] if not med else [f"{n}: lampa utan styrka"] if med[-1][1] < 0 else []
+            fel += [f"{n}: lampor kvar efter rivningen"] if L and L[-1][0] else []
+        for l in t.splitlines():
+            if re.search(K.VISA, l) and "LAMPOR" not in l:
+                print(n, l[-420:])
+    print("NAT", "FEL " + "; ".join(fel) if fel else "OK", flush=True)
+    return not fel
 
 
 def slot(steg):
