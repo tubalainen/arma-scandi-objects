@@ -245,6 +245,37 @@ def pynt(m, vag, r0, r1, rng, avst, n0, n1, glest=False):
         k += 1
 
 
+def fjarrblom(m, vag, r0, r1, rng, avst, n0, n1):
+    """Täckta stjärnformade blommor i klasar längst ut i lövet, från nivå 1. Nivå 0 (nära håll) är godkänd och rörs inte."""
+    vag = [Vector(p) for p in vag]
+    d = [0.]
+    for a, b in zip(vag, vag[1:]):
+        d.append(d[-1] + (b - a).length)
+    s0, k, j = avst * .5, 0, 0
+    while s0 < d[-1]:
+        varv, sort = k * 2.39996 + rng.uniform(-.5, .5), (("prast", "prast", "klint"), ("kex", "prast", "smor"), ("klint", "klover", "prast"), ("smor", "prast", "kex"))[k % 4]
+        for i in range(rng.randint(n0, n1)):
+            s = min(d[-1] - .01, max(.01, s0 + rng.gauss(0, .085)))
+            q = max(e for e in range(len(d) - 1) if d[e] <= s)
+            t = (vag[q + 1] - vag[q]).normalized()
+            u = t.orthogonal().normalized()
+            f = varv + rng.gauss(0, .55)
+            ut = u * cos(f) + t.cross(u) * sin(f)
+            p, e, typ = vag[q] + t * (s - d[q]) + ut * rng.uniform(r0, r1), ut + t * rng.uniform(-.3, .3), rng.choice(sort)
+            ruta, x, y, R = FLACK[typ]
+            a = e.normalized()
+            u = a.orthogonal().normalized()
+            v, H, g = a.cross(u), X.EGEN[ruta][1], rng.uniform(0, 6)
+            for l, sk, n in ((1, 1.15, 10), (2, 1.5, 6), (3, 2.3, 5)):
+                if l == 2 and j % 5 == 4 or l == 3 and j % 3:
+                    continue
+                W = [2 * pi * c / n + g for c in range(n)]
+                m.yta([tuple(p + (u * cos(w) + v * sin(w)) * R * sk * (.70 if l == 1 and c % 2 else 1)) for c, w in enumerate(W)], [X.bland(H, x + .03 * cos(w), y + .03 * sin(w)) for w in W], [tuple(a)] * n, "Blom3", [.3] * n, (l,), ut=a)
+            j += 1
+        s0 += avst * rng.uniform(.7, 1.3)
+        k += 1
+
+
 def band(m, p, L, b, farg, rng, w0=.05, w1=1.):
     """Sidenband som hänger, vrider sig och är klippt snett."""
     p, v = Vector(p), rng.uniform(0, 6)
@@ -345,6 +376,11 @@ def stang(lov):
         pynt(m, [arm(-HL + 2 * HL * i / 8) for i in range(9)], .088, .130, b, .195, 5, 8, True)
         for P in rep:
             pynt(m, P, .058, .090, b, .200, 4, 7, True)
+        fr = random.Random(30)                                              # ärende 30: egna slumptal, så att inget annat flyttas
+        fjarrblom(m, H, .165, .205, fr, .135, 4, 7)
+        fjarrblom(m, [arm(-HL + 2 * HL * i / 8) for i in range(9)], .115, .145, fr, .19, 3, 5)
+        for P in rep:
+            fjarrblom(m, P, .078, .100, fr, .22, 3, 5)
         t = Vector((krok(TOPP)[0], TOPP, krok(TOPP)[1]))
         for i in range(9):                                                  # toppens ris
             a = i * 1.9
