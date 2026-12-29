@@ -26,7 +26,7 @@ def bygg(s):
         port = m("Port", "Assets/Structures/BuildingsParts/Doors/Data/House_Town_E_2I02_Brown_B.emat", p); pin = m("Port_Inne", "Assets/Structures/BuildingsParts/Doors/Data/House_Town_E_2I02_Brown_B_INT.emat", {f"Color_{i}": fr(PORT[h], q) for i, q in ((1, 1.6), (2, 2.4), (3, 3))})
 
         def over(n, piv, i):
-            if n.startswith("DoorSet_House_Town"): return s.dorr(ref("Prefabs/Structures/BuildingParts/Doors/" + n + ".et"), i, piv, {"Door_E_2I02_01_Brown": port, "Door_E_2I02_01_Brown_INT": pin})
+            if n.startswith("DoorSet_House_Town"): return s.malad(ref("Prefabs/Structures/BuildingParts/Doors/" + n + ".et"), i, piv, {"Door_E_2I02_01_Brown": port, "Door_E_2I02_01_Brown_INT": pin})
         byt = lambda n: next((q for q in R if q.startswith(W) and q.lower() == (W + n.replace("_brown", "") + ".et").lower()), n) if n.lower().startswith("win_village") and n.endswith("_brown") else n
         kids = s.spelets_barn((T if h == "b" else S + "_foodstore") + ("_Base.et" if h == "b" else ".et"), bort=("*furniture*", "SignCommercial*", "SignPub*"), over=over, byt=byt) + s.delar((f"Fasad_{h.upper()}", f"Slit_{h.upper()}"))
         lampor = "".join(s.barn(s.ljus("Ljus_Rum", 6.5), f"ljus:{h}:{i}", (q[0], q[1] - .35, q[2])) for i, q in enumerate(plan.LJUS[h]))
