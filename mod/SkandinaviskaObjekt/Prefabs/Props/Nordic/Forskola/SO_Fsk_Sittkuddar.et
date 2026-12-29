@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F7313D2ED24EA6C1"
+ components {
+  MeshObject "{EC53FBAF60C2EBAE}" {
+   Object "{19928B15747EDE2B}Assets/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{EF9B78720EF794E0}" {
+  }
+ }
+}

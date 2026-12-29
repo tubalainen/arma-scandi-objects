@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DC55C972ADD8A7AE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

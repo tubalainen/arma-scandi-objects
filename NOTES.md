@@ -730,43 +730,53 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - **In i `mod\`:** `in_i_mod.py bada bilder`, sedan `in_i_mod.py bada slot[,nat]` (hela etappen i en köplats). Efteråt `gen_objektlista.py`.
 - **Kontroller:** `baksidor.py` på alla modeller efter varje ombyggnad (spelet ritar bara framsidor). Blender-bilderna behöver `transparent_max_bounces = 96`.
 
-## Förskolan Älgkalven (ärende 13), pågår
+## Förskolan Älgkalven (ärende 13)
 
-- Panelen flimrade på håll (streckade mörka linjer i `gard_oversikt2`): lockläkternas 22 mm skuggsidor blev tunnare än en bildpunkt. Från LOD1 är läkterna nu målade i texturen `Panelfar` och fasaden har LODFactors 160 30 6 1 1 (spelets House_Wooden har 500 75 3). Inte provat i Workbench än.
-- Steget `spel1` mäter också bildfrekvens (`mat` i `SO_ForskProv.c`, rader `[SO] MI FPS`), med tomt fält som jämförelse.
-- Workbench pass 2, 2026-12-29 10:44-11:00: 14 dörrblad och grinden öppnas helt, 26 gångsträckor fria, rivningen lämnar bara spelets rasmassor, panelens flimmer borta. Bildfrekvens: tomt fält 104-109, 200 m 81, gården 75, framsidan 94, rummen 91-99.
-- **Fel i pass 2:** rummen lika mörka som i pass 1 (medelvärde 74 mot 77) trots ljusare väggar, eftersom exponeringen jämnar ut det. `LV` är tvåpotenser: +1 är dubbelt så starkt. Spelets `LampFluorescent_01_glass` har LV 8 och räckvidd 15, vårt lysrör LV 6 och 4,2. Steget `ljus2` provar 8-12 mot spelets egen barack.
-- **Trapporna slutade i luften i 15 graders backe.** Nu egna modeller, `Trappa_Fram` och `Trappa_Bak`, 46 steg och 36 graders lutning, ner till -8,6 m. Inte provade än.
-- **`STEG spel3 OK` var fel:** bara 55 av 110 lösa föremål sattes ut, platssökaren hittade inte fler plana ytor. Nu står de i rutnät på asfalt, och steget faller om loggen har en rad `MI FEL`.
-- **Regel från ägaren 2026-12-29, gäller allt vi gör:** "allt vi gör ska inte se nytt ut men inte heller allt för slitet/trasigt/använt om jag inte explicit ber om det." Leksakernas slitage är godkänt ("Ja, slitaget ser ok ut") och ändras inte.
-- Ytterdörrarnas insida är en egen materialplats, `Barracks_01_Door_INT`. Utan egen tilldelning visar den spelets kritvita, flagnade färg. Nu `Dorr_inne`, inte provad än.
-- Kartans gräs växte genom entrérampen och altanen. `kring_huset` har fått dekaler där också. Mössorna har egen textur, `Stick`. Rävgardinens "avskurna" rävar var veck, nu grundare.
-- Slitage på leksakerna 2026-12-29: materialet `SO_Fsk_lek` (8 x 8 rutor à 30 cm, ritas av `tex.py lek`) har trä, plåt, plast och tyg i flera slitnivåer med samma märken, så att nivåerna möts utan skarv. `slitet()` och `@sliten` i `form.py` väljer nivå per yta: kanter och zoner där barn tar i är mest nötta. Triangelantalet är i stort sett oförändrat (1 236 000 för hus och gård).
-- Workbench pass 1, 2026-12-29 09:52-09:58: import, ljusprov och gård OK. Kartans gräs är borta på gården, gardiner och krukor rätt. Lampornas LV gör liten skillnad på dagen eftersom exponeringen styrs av fönstren; vald nivå LV 6 och ljusare väggar och bröstning. Slitaget och de ljusare färgerna är inte provade i Workbench än (pass 2).
-- Vikt 2026-12-29 (`tools\forskola\vikt.py`, utan Workbench): huset 365 delar, 1 002 000 trianglar nära, 33 000 på sista LOD (137 000 före LOD3), 21 ljus utan skuggor. Hus och gård 520 delar, 1 227 000 nära, 56 000 på sista LOD (183 000 före). Skolan: 1 711 delar, 2 240 000 nära, 56 000 på sista LOD, 6 ljus. Egna texturer 257 MB (BC7). Lösa saker har fyra LOD: `form.glesa` gör LOD3 av LOD2. Fasad, rum, fönster, altan, entré och gräs har kvar sina tre med öppningarna. Kvar i Workbench: att LODFactors (5 2 1.5 1 1 1) byter till LOD3 först långt bort och att inget hoppar synligt genom fönstren, samt bildfrekvensen.
-- `tools\forskola\dubbel.py` kontrollerar att ingen teckning hänger två gånger i ett rum.
-Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är på Workshop. Huset är spelets `Barracks_USSR_01_military_base`, omklätt med egna barn (panel, entré, altan, rum, fönster).
+Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Inte på Workshop. Huset är spelets `Barracks_USSR_01_military_base`, omklätt med egna barn (panel, entré, altan, rum, fönster). Gren `forskola-algkalven`, PR 23, egen worktree `.tmp\github\fsk-pr`. Rader i delade filer: `gm_objekt.py`, `run_gm.py`, `dampa.py`, `katalog.py`.
 
-**Provat i Workbench**
-- Hus, rum och gård på plan mark. Inga skriptfel. Dörrarna öppnas. Gångvägarna är fria utom till runda bordet i Blåbäret (möblerat rum, se nedan).
-- Växterna i fönstren (`tex_vaxt.py`, `vaxter.py`): rätt färg och ljus.
-- Slänt 8 och 15 grader: huset står lodrätt, grund och trappa räcker, gården följer marken. Med baksidan mot backen hamnar bakre delen under marken vid 15 grader.
-- Grinden öppnas och går att gå igenom. Huset rivs utan att något hänger kvar.
-- Klippt gräsmatta (`tex_gras.py`, `Grasmatta_01/_02`): fungerar på plan mark.
+**Kör:** `gen.py` skriver allt till provaddonet, `koll.py` och `vagg.py` kontrollerar utan Workbench, `run_forskola.py slot <steg>` provar, `in_i_mod.py slot,nat` lägger in i `mod\` och provar därifrån. Egen rad i Workbench-kön först.
 
-**Ändrat 2026-12-29 i filerna, provat bara i Blender och med koll.py/vagg.py (inte i Workbench)**
-- Gräs: `lagom()` i `vaxter.py`, som håller krukväxter från rutan, klämde också ihop gräsmattans strån till en rad i kanten. Rättat. Det kan vara tuvorna i skarvarna. Större dekaler med överlapp, grönare färg, `Grasmatta_03` utan strån under ramp, vagntak, altan, sandlåda och förråd.
-- Väggar och tak: smutslagret och barackens stora kakel bytt mot ren puts. Dörrar: egna material (blågrå ute, gräddvita inne).
-- Ljus: `SO_Fsk_Lysror`, tänt lysrör. Styrkan `LV` i `gen.py` väljs efter steget `ljus`.
-- Fönsterbräda ovanpå spelets, krukorna höjda. Flackare gardinveck. Större skylt. Dovare rött. Skorstenarna klädda i plåt (del av fasaden: kontrollera vid rivning).
-- Nya saker: gunghäst, dockvagn, vimplar, stjärnor i taket, pusselmatta, nallekalas, tre hyllor, fler teckningar, nya utklädningskläder, mjuka nallar.
+**Fyra färdiga varianter i Game Master**
+- `E_SO_Forskola_01_Gard` (hus och gård) och `E_SO_Forskolegard_01` (bara gården) för plan mark.
+- `E_SO_Forskola_01_Backe` och `E_SO_Forskola_01_Gard_Backe`: samma hus höjt 2,7 m, för cirka 8 graders lutning åt båda hållen. I 15 grader räcker inte grunden (5,9 m) till höjt hus. Det vanliga huset klarar 15 grader bara när framsidan vetter nedför (#22).
+- Huset står alltid lodrätt. Med baksidan uppför hamnar bakdörren under mark redan vid några graders lutning.
 
-**Nästa steg när Workbench är ledig:** egen rad i kön, sedan `run_forskola.py slot import,ljus,gard`. Välj `LV` efter bilderna, kör `gen.py`, sedan `slot spel1,spel2,spel3`. Titta efter kala rutor där `Grasmatta_03` ligger. Lysrör, vimplar och takstjärnor hänger under sin nollpunkt och är därför inte med i Game Master-listan. Därefter `in_i_mod.py bilder` och `in_i_mod.py slot,nat` (rivning av lösa föremål med server och två klienter). Sist objektlistan, utställningen och bildsidan.
+**Provat i Workbench 2026-12-29**
+- 14 dörrblad och grinden öppnas helt, 26 gångsträckor fria, rivningen lämnar bara spelets rasmassor, panelen flimrar inte på håll.
+- Gården i 8 grader åt båda hållen: gräset täcker hela gården, varje lekredskap följer marken, gården följer marken efter flytt i Game Master.
+- Lampor: jämnt ljus vid nio klockslag från 6 till 23, mätt i Lingonet och korridoren. Inget synligt läckage genom tak och väggar på natten.
+- Bildfrekvens före lampornas skuggor: tomt fält 104-109, 200 m 81, gården 75, framsidan 94, rummen 91-99. Med skuggor: korridoren 77, Blåbäret 87, framsidan 89, Lingonet 108. Olika körningar, så ungefärligt. `SetCastShadow(false)` under körning hade ingen effekt, därför finns ingen ren jämförelse.
+- Dedikerad server och två klienter, laddat ur `mod\` (kl. 15:34): huset, gårdens 81 delar och 15 dörrar och grindar ligger lika hos alla. Klient 2 anslöt sent, och huset och de lösa sakerna revs medan lamporna lyste. Inga lampor blev kvar, inget avbrott, inga skriptfel. Servern kör inte lampskriptet. Två tidigare körningar föll på provet självt, se Lärdomar.
+
+**Inte provat:** backehusen med separat server och klient, trappräcken har ingen kollision (man kan gå igenom dem), flytt av huset på en server med flera spelare.
+
+**Vikt** (`vikt.py`): huset 365 delar och cirka 1 002 000 trianglar nära, 33 000 på sista LOD, 21 lampor. Hus och gård 520 delar, 1 227 000 nära, 56 000 på sista LOD. Skolan som jämförelse: 1 711 delar, 2 240 000 nära.
+
+**Slitage:** ägaren har godkänt leksakernas slitage ("Ja, slitaget ser ok ut"). Ändra det inte. Materialet `SO_Fsk_lek` (8 x 8 rutor à 30 cm, ritas av `tex.py lek`) har trä, plåt, plast och tyg i flera slitnivåer. `slitet()` och `@sliten` i `form.py` väljer nivå per yta.
+
+**Arbetsmappar:** ägaren valde 2026-12-29 att behålla `.tmp\forskola` (3,6 GB provfiler) tills vidare. Radera, flytta eller döp inte om den. `.tmp\fsk_behall` ligger också kvar som den är.
 
 **Lärdomar**
+- **Lätt slitage på möbler, vitvaror, papper och skyltar** (2026-12-29): `bruk.py` lägger smuts, repor och nötta kanter på texturerna Bjork, Farg, Tyg och Grafik när `tex.py` körs. `smuts()` i `inne.py` lägger märken på enskilda ytor. Leksakernas material `lek` rörs inte. Dekalen `stank` är färgstänk och hör bara hemma i ateljén, inte på speglar eller serveringsvagn. Starkt solljus bleker slitaget, så det syns tydligast inomhus och på nära håll.
+- **Samma filer i både `mod\` och ett provaddon slås ihop av motorn.** Prefabben får dubbla komponenter ("cannot be combined with component") och ställs inte ut. Prova därför ur `mod\` utan egna kopior: `in_i_mod.py slot,racke`.
+- **Slitage nr 2** (2026-12-29): atlasen `Slit2` (kalk, tvål, avloppsring, nött lack, damm, lera; `tex.py slit2`) för tvättställ, toalett, stolar och cyklar. Motorn visar dekalerna ungefär hälften så starkt som Blender, så ställ in `STYRKA` efter bilder ur Workbench. Tvättställets underplåt låg 1,5 cm över hons botten och dolde avloppet, rättat. Inomhus syns smuts på ljusa ytor starkare än i sol: granska där. Den uppvikta golvkanten har golvets eller väggens normal, annars blänker lampan som en vit strimma. Speglar är matt grå utan metall (metall blir svart inomhus). Skötrummet har två lampor så att båda båsen är ljusa. Spelets `PlantRoom_02` har grova blad på nära håll: använd `PlantRoom_01`.
+- Trappräcket under marken ska ligga minst 30 cm ner där trappan är grund. Med 1,4 cm marginal stack det upp ur gräset på plan mark.
+- Väggsaker har nollpunkten i mitten, som spelets affischer, och ska lyftas upp på väggen efter utsättning. Barnteckningarna hade den i snöret och försvann helt under marken. Nu centrerade.
+- **`DecalEntity` följer inte med när ett objekt flyttas i Game Master** (#32). `SO_GroundDecalsComponent.c` skapar dekalerna på nytt lokalt hos varje spelare. Varje dekal måste vara en egen prefab. Arvet från spelets `Decal_Dirt_Patch_01` har `scale 2.5`, som multipliceras med den nya skalan om prefaben inte själv sätter `scale 1`.
 - `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.
-- `ClutterOccluder 1` på en dekal tar bort kartans gräs, även när prefaben skapas under spel. Samma inställning på en modell av bara grässtrån gav ingenting. `TerrainOnly 1` fungerar. Prov: `grasprov.py`.
+- `ClutterOccluder 1` på en dekal tar bort kartans gräs, även när prefaben skapas under spel. `TerrainOnly 1` fungerar. På en modell av bara grässtrån gav det ingenting. Prov: `grasprov.py`.
+- **`MatPBRTreeCrown` på en stor platta med grässtrån ska ha `WindStiffness 0`.** Redan 0,002 drog ut stråna till meterlånga taggar när plattan lutade. På plan mark syntes inget.
+- **En lekplats som ett enda föremål lutar efter marken i sin mitt.** Lägg varje redskap för sig i kompositionen (`LEK` i `gen.py`).
+- Lampor: `LV` är tvåpotenser, +1 är dubbelt så starkt, och exponeringen jämnar ut det mesta. Fast styrka blir antingen mörk på dagen eller utfrätt på natten. `SO_LampComponent.c` följer solen (dag 10,4, natt 5,7), var tionde sekund, inte på dedikerad server.
+- Lampor utan `CastShadow` lyser genom tak och väggar på natten.
+- Ytterdörrarnas insida är en egen materialplats, `Barracks_01_Door_INT`. Utan egen tilldelning visar den spelets kritvita, flagnade färg.
+- Detaljer tunnare än en bildpunkt flimrar på håll: lockläkterna är målade i texturen från LOD1.
+- `set` är ett typnamn i Enforce och får inte vara variabelnamn.
 - Workbench väntar för evigt på en TIF i gråskala. Spara alltid som RGB.
+- De första bilderna i en Workbench-start har oladdade texturer. Ta en eller två uppvärmningsbilder först.
+- Prov med två klienter på samma dator (8 GB grafikminne): små fönster, `-maxFPS 30`, `-forceupdate`, och servern ger figuren först när klienten ber om den. Annars kan klient 2 bli utan.
+- En provrad som säger OK räcker inte: stegen faller nu om något föremål saknas eller om en modell inte importerades.
+- `dubbel.py` kontrollerar att ingen teckning hänger två gånger i ett rum.
 
 ## Byggregel: varken nytt eller nedgånget (ägaren 2026-12-29, gäller allt vi gör)
 

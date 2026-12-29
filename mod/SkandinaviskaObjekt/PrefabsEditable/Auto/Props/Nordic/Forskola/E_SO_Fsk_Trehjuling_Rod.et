@@ -1,0 +1,32 @@
+GenericEntity : "{17109B8CAC997706}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Rod.et" {
+ ID "B70AB9E458359B07"
+ components {
+  SCR_EditableEntityComponent "{885D924A72C9A3FE}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, trehjuling, röd (preschool, tricycle, red)"
+    m_Image "{790810FD8B42C64E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Trehjuling_Rod.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D9514D0E7CEE8745}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A6CB9659563EA1FA}" {
+     m_iParentID -1
+     m_Mesh "{B7598FD54495C95C}Assets/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Rod.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

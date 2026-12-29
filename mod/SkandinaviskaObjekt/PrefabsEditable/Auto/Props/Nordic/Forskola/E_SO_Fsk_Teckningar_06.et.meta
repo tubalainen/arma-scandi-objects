@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7BDF13A6E81E5505}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Teckningar_06.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

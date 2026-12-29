@@ -1,0 +1,32 @@
+GenericEntity : "{08C2076D366A0EF0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_02.et" {
+ ID "3BF431554FD42868"
+ components {
+  SCR_EditableEntityComponent "{4D41534447ED73E7}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, solrosplantor i två mjölkkartonger (preschool, sunflower seedlings, two cartons)"
+    m_Image "{F795FE6D9413E2DA}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Solros_02.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{79E9A63815442B36}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{75B886CD66598753}" {
+     m_iParentID -1
+     m_Mesh "{08BC6874EF2CE740}Assets/Props/Nordic/Forskola/SO_Fsk_Solros_02.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

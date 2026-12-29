@@ -1,0 +1,34 @@
+GenericEntity : "{4BD3E60CD33CE36E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_02.et" {
+ ID "AA427F98B0FDAD63"
+ components {
+  SCR_EditableEntityComponent "{A5E71A20110A9B0E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, nalle, ljus (preschool, teddy bear, light)"
+    m_Image "{8914436B41119363}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Nalle_02.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{3969C45813D58498}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AB4A0CA0D07A259E}" {
+     m_iParentID -1
+     m_Mesh "{A9EE150BCA9686DB}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle_02.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{1A38CCD1E79348F9}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

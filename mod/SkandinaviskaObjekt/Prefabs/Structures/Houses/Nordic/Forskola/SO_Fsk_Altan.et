@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "94B8725D70EC50F1"
+ components {
+  MeshObject "{71FB5A8E560DBFAD}" {
+   Object "{8B9A03D0BAF9E12C}Assets/Props/Nordic/Forskola/SO_Fsk_Altan.xob"
+   LODFactors {
+    12 6 2 1 1
+   }
+  }
+  RigidBody "{589CCBEBE859DAAC}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{38DAB526255CFF71}" {
+  }
+ }
+}

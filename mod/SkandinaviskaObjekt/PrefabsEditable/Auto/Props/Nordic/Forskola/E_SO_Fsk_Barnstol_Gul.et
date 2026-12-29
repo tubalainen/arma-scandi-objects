@@ -1,0 +1,32 @@
+GenericEntity : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
+ ID "9B12741E6FAE933E"
+ components {
+  SCR_EditableEntityComponent "{5EB670BA9B1690F3}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, barnstol, gul (preschool, child's chair, yellow)"
+    m_Image "{ADB26FA34EF49B4C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barnstol_Gul.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{51D352D9141C58AA}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{3DA759DB19E7C0C7}" {
+     m_iParentID -1
+     m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B26A9DABEF2B1C8E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

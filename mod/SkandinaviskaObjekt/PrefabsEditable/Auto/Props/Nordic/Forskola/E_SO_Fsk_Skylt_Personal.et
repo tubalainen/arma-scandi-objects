@@ -1,0 +1,34 @@
+GenericEntity : "{D2DD023ECEF46523}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.et" {
+ ID "DA238B22847CED42"
+ components {
+  SCR_EditableEntityComponent "{C56DA4E2A3249CFF}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Personal (preschool, sign, staff)"
+    m_Image "{F37F958F6707321E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Personal.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{278D69A388BF2C11}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{BD30587C5B43116E}" {
+     m_iParentID -1
+     m_Mesh "{8433668FF6BBCFA5}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{006AD90DADC1A635}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

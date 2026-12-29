@@ -1,0 +1,34 @@
+GenericEntity : "{85A4CCA48DE7BFDD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Whiteboard.et" {
+ ID "01274A2277A86F0E"
+ components {
+  SCR_EditableEntityComponent "{78385E31917D3C69}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skrivtavla (preschool, whiteboard)"
+    m_Image "{CFFE274B06F5A1CA}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Whiteboard.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{9BDB63D6A8A7A72B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D06678D2A0C325E9}" {
+     m_iParentID -1
+     m_Mesh "{79C45D1AFDA02611}Assets/Props/Nordic/Forskola/SO_Fsk_Whiteboard.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{6DA22F2BE9AF6A90}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{33C093965FE7E5EB}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Grindblad.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

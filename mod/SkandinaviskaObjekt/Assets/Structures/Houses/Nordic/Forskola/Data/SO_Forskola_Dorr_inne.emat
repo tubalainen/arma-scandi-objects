@@ -1,0 +1,7 @@
+MatPBRMulti : "{FEBFADE41C20E188}Assets/Structures/BuildingsParts/Doors/Data/Door_Barracks_01_white_B.emat" {
+ Color_1 .50 .465 .385 1
+ Color_2 .48 .445 .37 1
+ MudOpacity .10
+ MudColor .40 .36 .29 1
+ DirtOpacity .10
+}

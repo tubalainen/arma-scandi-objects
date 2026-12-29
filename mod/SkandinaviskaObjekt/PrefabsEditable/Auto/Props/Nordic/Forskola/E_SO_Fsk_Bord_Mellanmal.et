@@ -1,0 +1,32 @@
+GenericEntity : "{EB268891F7B7E07A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.et" {
+ ID "58BEC82600FD4004"
+ components {
+  SCR_EditableEntityComponent "{AA3740D45A67B735}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, bord med mellanmål (preschool, snack table)"
+    m_Image "{CD7F319FDA679C37}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Bord_Mellanmal.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A548F036042CDFC0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DDCBB576512FF569}" {
+     m_iParentID -1
+     m_Mesh "{1BDCB3F4040E5CF0}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

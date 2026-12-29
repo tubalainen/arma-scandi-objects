@@ -1,0 +1,32 @@
+GenericEntity : "{3FC2DA8D7FCEE4F2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et" {
+ ID "1922CA3B4415E6C7"
+ components {
+  SCR_EditableEntityComponent "{350030DA4C29999B}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, läshörna (preschool, reading corner)"
+    m_Image "{AD100CC197230EDD}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Lashorna.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F356F6F7C89C1C2A}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0B9F12270B4A33C9}" {
+     m_iParentID -1
+     m_Mesh "{E0AD1FE6C8DF01D8}Assets/Props/Nordic/Forskola/SO_Fsk_Lashorna.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

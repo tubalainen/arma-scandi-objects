@@ -1,0 +1,16 @@
+MatPBRTreeCrown {
+ Color .60 .60 .59 1
+ Cull none
+ RoughnessScale 1
+ MetalnessScale 0
+ BCRMap "{AC4D0A928FAAE1EA}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Vaxt_BCR.edds"
+ OpacityMap "{507B4D7E9BC5B25B}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Vaxt_A.edds"
+ NTCMap "{912BF93A6BDB6D0F}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Vaxt_NTC.edds"
+ WindStiffness 0
+ WindLocalBranchSpeed 0
+ WindLocalBranchLength 0
+ GeometryAOIntensity 0
+ ThicknessScale 0.5
+ SSSColor .30 .38 .16 1
+ SSSColorMultiply 1
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8D9DC42C51BDB791}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Grasmatta_02.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}
