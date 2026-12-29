@@ -44,6 +44,9 @@ def dov(c, tx):
     m = dampa.medel(tx + "_BCR.edds"); L = sum(a * b * w for a, b, w in zip(c, m, dampa.LUM)); f = (.15 + .10 * (1 - math.exp(-(L - .15) / .10))) / L if L > .15 else 1; return tuple(x * f for x in c)
 
 
+UTE = ("Fasad", "Gavel", "Port_", "Tillbygge", "Ruin_")                            # modeller som sitter utomhus
+
+
 @lru_cache(None)
 def egen_ljus(tx, c):
     """Våra egna helfärgsbilder: ljusa ytor dämpas till spelets nivå (gånger 0,62), mörka lämnas som de är. Förskolans är redan avvägda."""
@@ -60,6 +63,7 @@ class Hus:
         s.namn, s.H = namn, HERE / namn; sys.path.insert(0, str(s.H)); s.c = c = importlib.import_module("spel"); s.plan = getattr(c, "plan", None)
         s.pre, s.A, s.P, s.IN = c.PRE, c.A, c.P, T / f"spel/{namn}/in"; s.GF = s.H / "guids.json"; s.G = json.loads(s.GF.read_text()); s.SLOT = json.loads((F / "mats.json").read_text())
         s.INFO = {k[len(s.pre) + 1:]: v for k, v in ALLT.items() if k.startswith(s.pre + "_") and (F / f"SO_{k}.fbx").exists() and not any(fnmatch(k, f"{s.pre}_{b}") for b in getattr(c, "EJ", ()))}; s.MATT = {}
+        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Fsk)_[A-Za-z_]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
 
     gid = lambda s, k: s.G.setdefault(k, secrets.token_hex(8).upper())
     egen = lambda s, r: f"{{{s.gid(r)}}}{r}"
@@ -114,6 +118,15 @@ class Hus:
 
     def eget(s, k): return s.matref(f"SO_{k}_x")
 
+    def ute(s, slot):
+        """Materialet för en yta utomhus. DisableInteriorProbes: annars lyses den av rummets mörka ljus och blir svart så fort den hamnar i skugga."""
+        k, r = slot.rsplit("_", 1)[0][3:], s.matref(slot)
+        if k.endswith(("_glas", "_lyse")) or k in INOMHUS or k in getattr(s.c, "INNEYTOR", ()) or k.split("_")[1][0] == "p" and s.arslit(k): return r
+        klass = re.match(r"\ufeff?(\w+)", (MOD / r.split("}")[1]).read_text(encoding="utf-8"))[1] if k.startswith("Fsk_") else "MatPBRMulti" if (YTOR[k][0] or "").startswith("Assets/") else "MatPBRBasic"
+        return s.ut(f"{s.A}/Data/SO_{s.pre}_Ute_{k}.emat", f'{klass} : "{r}" {{\n DisableInteriorProbes 1\n}}\n', "EMATResourceClass")
+
+    def arslit(s, k): return bool(YTOR[k][0]) and (TEX / f"SO_{YTOR[k][0]}_A.tif").exists()
+
     def lager(s, i, k, m=1, tab=None):
         """Lager i i ett av spelets MatPBRMulti får en av våra ytor (Nat_ntegel). tab = (guid, upprepning) när lagrets skala ska ändras."""
         tx, c, _, ro, me, _ = YTOR[k]; c = c or (1, 1, 1); d = {} if i == 1 else {f"Enabled_{i}": 1}; vart = not tx.startswith("Assets/"); c = tuple(x * egen_ljus(tx, tuple(c)) for x in c) if vart else c if k in INOMHUS else dov(c, tx); bild = (lambda b: s.texref(tx, b)) if vart else (lambda b: ref(f"{tx}_{b}.edds"))
@@ -136,7 +149,7 @@ class Hus:
     def modeller(s):
         for n, v in s.INFO.items():
             k = f"{s.pre}_{n}"; rel = f"{s.A}/SO_{k}.xob"; (s.IN / s.A).mkdir(parents=True, exist_ok=True); shutil.copyfile(F / f"SO_{k}.fbx", s.IN / s.A / f"SO_{k}.fbx")
-            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{s.matref(m)}"\n    }}\n' for m in v["mats"])
+            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
             ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in v["yta"])
             geo = "".join(f'    GeometryParam UTM_{k}{a} {{\n     LayerPreset "{l}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for a, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
             t = f'MetaFileClass {{\n Name "{s.egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {k} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
@@ -150,8 +163,9 @@ class Hus:
             if n in getattr(s.c, "BLAD", ()): continue
             if not v["col"] or stomme:
                 lod = "160 30 6 1 1" if n.startswith("Fasad") else "14 5 2 1 1" if stomme else "5 2 1.5 1 1 1"
+                occ = "   ClutterOccluder 1\n   ClutterOccluderClipPlane 1\n" if stomme and not n.startswith("Slit") else ""                                          # inget gräs genom våra golv
                 rb = f'  RigidBody "{{{s.gid("rb:" + n)}}}" {{\n   ModelGeometry 1\n   Static 1\n  }}\n' if v["col"] else ""
-                s.ut(s.prel(n), f'GenericEntity {{\n ID "{s.gid("root:" + n)}"\n components {{\n  MeshObject "{{{s.gid("mo:" + n)}}}" {{\n   Object "{s.xob(n)}"\n   LODFactors {{\n    {lod}\n   }}\n  }}\n{rb}  Hierarchy "{{{s.gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n')
+                s.ut(s.prel(n), f'GenericEntity {{\n ID "{s.gid("root:" + n)}"\n components {{\n  MeshObject "{{{s.gid("mo:" + n)}}}" {{\n   Object "{s.xob(n)}"\n   LODFactors {{\n    {lod}\n   }}\n{occ}  }}\n{rb}  Hierarchy "{{{s.gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n')
             else: m = v["yta"] == ["metal"]; s.ut(s.prel(n), s.forstorbar(n, s.xob(n), 600 if v["bounds"][4] < 1.3 else 2000, metall if m else tra, m))
 
     def forstorbar(s, k, xob, halsa, bitar, metall):

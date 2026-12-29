@@ -57,6 +57,30 @@ def bygg(steg):
     lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {gen.ref(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
     li = lambda L: ", ".join(f'"{x}"' for x in L); c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(prov.PLATS[steg if steg in prov.PLATS else "ute"]))
     assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; g = "\t\tstring tr;\n\t\tfor (int k = 4; k + 3 < v.Count(); k += 2)"; c = c.replace("\r", ""); assert c.count(g) == 1
+    kam = "Kam(s_aEnt[i].CoordToParent(Vec(v, 3)), s_aEnt[i].CoordToParent(Vec(v, 6)));"; fr = 'v[1] == "kam" && i >= 0 && s_aEnt[i])'; ut = '\t\tif (v[1] == "ut")\n'; assert c.count(kam) == c.count(fr) == c.count(ut) == 1          # kameran ska stå kvar när huset är rivet
+    c = c.replace(fr, 'v[1] == "kam" && i >= 0)').replace(kam, "Kam(Lage(i, Vec(v, 3)), Lage(i, Vec(v, 6)));").replace(ut, "\t\tSparaLage();\n" + ut)
+    c = c.replace("\tstatic void Kam(vector a, vector b)", """\tstatic ref array<vector> s_aLage = {};
+\tstatic void SparaLage()
+\t{
+\t\tfor (int k = 0; k < s_aEnt.Count(); k++)
+\t\t{
+\t\t\twhile (s_aLage.Count() < k * 4 + 4)
+\t\t\t\ts_aLage.Insert("0 0 0");
+\t\t\tif (!s_aEnt[k])
+\t\t\t\tcontinue;
+\t\t\tvector m[4];
+\t\t\ts_aEnt[k].GetWorldTransform(m);
+\t\t\tfor (int r = 0; r < 4; r++)
+\t\t\t\ts_aLage[k * 4 + r] = m[r];
+\t\t}
+\t}
+
+\tstatic vector Lage(int i, vector p)
+\t{
+\t\treturn s_aLage[i * 4 + 3] + s_aLage[i * 4] * p[0] + s_aLage[i * 4 + 1] * p[1] + s_aLage[i * 4 + 2] * p[2];
+\t}
+
+\tstatic void Kam(vector a, vector b)""", 1); assert "s_aLage.Insert" in c
     c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)

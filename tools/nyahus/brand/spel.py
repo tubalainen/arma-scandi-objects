@@ -4,6 +4,7 @@ PRE, A, P = "Bst", "Assets/Structures/Services/Nordic/Brandstation", "Prefabs/St
 NAMN = "SO_Brandstation_01"
 EJ = ()                                                                             # slitlagren för garagedörrar, elskåp och transformatorer används av de andra husen och ligger här
 BLAD = ("Port_H", "Port_V")
+INNEYTOR = ("Bst_puts", "Fsk_malat_gra", "Fsk_malat_ljus")                          # tillbyggnadens insida
 SP = "Prefabs/Structures/Services/Fire/FireStation_E_01/FireStation_E_01"
 D = "Assets/Structures/Services/Fire/FireStation_E_01/Data/"
 SD = "Assets/_SharedData/"
@@ -25,7 +26,7 @@ def bygg(s):
     HUSMAT = {"Firestation_external_walls": m["Tegel"], "firestation_external_details": m["Tak"], "firestation_internal_walls": m["Puts"], "firestation_internal_floor": m["Golv"], "Firestation_MLod": m["MLOD"]}
 
     # portarna: spelets karm med våra blad
-    DP = "Prefabs/Structures/BuildingParts/Doors/"; gar = ref(DP + "DoorSet_Garage_E_03_EXT_red.et")
+    DP = "Prefabs/Structures/BuildingParts/Doors/"; gar = ref(DP + "DoorSet_Garage_E_03_EXT.et"); mt = "door_garage_e_02_EXT_COV_Metal_0"
     blad = lambda i, n: f'''  GenericEntity {{
    ID "{i}"
    components {{
@@ -40,7 +41,7 @@ def bygg(s):
 {s.barn(s.egen(s.prel("Slit_" + n)), "slit:" + n, tab="    ")}   }}
   }}
 '''
-    port = s.ut(f"{P}/Delar/SO_Bst_Portar.et", f'GenericEntity : "{gar}" {{\n ID "51DEB810936D4A06"\n {{\n{blad("5864884E712012FA", "Port_H")}{blad("5864884E7120121A", "Port_V")} }}\n}}\n')
+    port = s.ut(f"{P}/Delar/SO_Bst_Portar.et", f'GenericEntity : "{gar}" {{\n ID "51DEB810936D4A06"\n components {{\n  MeshObject "{{61B367470698533A}}" {{\n{s.assigns({mt + "4_handle" + i: ref(f"Assets/Structures/BuildingsParts/Doors/Data/{mt}6{i}.emat") for i in ("", "_INT")}, "portkarm:")}  }}\n }}\n {{\n{blad("5864884E712012FA", "Port_H")}{blad("5864884E7120121A", "Port_V")} }}\n}}\n')
     s.hang = port
 
     def over(n, piv, i):

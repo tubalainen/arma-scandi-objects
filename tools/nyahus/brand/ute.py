@@ -185,9 +185,9 @@ def platta_nr(n, x, z, w=.32):
     lada(x - w / 2 - .01, x + w / 2 + .01, .002, .046, z - w / 2 - .01, z + w / 2 + .01, "stal", .003); bild(f"nr{n}", x, .0485, z, w, w)
 
 
-def platta_ramp(xm, y, w=4.7, L=2.6, d=4.4):
-    """Betongramp framför porten med kanter en bit ner i marken, som spelets."""
-    kon = [(0, -d), (L, -d), (L, -.20), (0, .035)]
+def platta_ramp(xm, y, w=4.7, L=6.0, d=4.4):
+    """Betongramp framför porten, som spelets: på plan mark ligger den nästan helt under jord, i lutning når den ner till marken."""
+    kon = [(0, -d), (L, -d), (L, -2.45), (0, .035)]
     with at(xm, y, 0): profil(kon, -w / 2, w / 2, "betong", .02, adr=0)
     if form.LOD == 0:
         q = [E(T[-1] @ Vector((xm + s * w / 2, y + a, b))) for s in (-1, 1) for a, b in kon]
