@@ -60,7 +60,7 @@ FOTMAL = {"V": (.175, -.10), "H": (-.125, .035)}
 f.pose(R, G)
 for q in "VH":
     ank = Vector(f.B["fot" + q][0])
-    R["lar" + q], R["vad" + q] = f.na("lar" + q, "vad" + q, (*FOTMAL[q], ank.z), (.25 if q == "V" else -.18, -1, 0))
+    R["lar" + q], R["vad" + q] = f.na("lar" + q, "vad" + q, (*FOTMAL[q], ank.z + (.011 if q == "H" else 0)), (.25 if q == "V" else -.18, -1, 0))
     R["fot" + q] = Matrix.Rotation(math.radians(16 if q == "V" else -14), 3, "Z") @ Matrix.Rotation(math.radians(7.2), 3, "X")   # klacken lyfter hälen
 f.pose(R, G)
 KV = f.stall(V, W)
