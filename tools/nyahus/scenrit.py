@@ -15,7 +15,7 @@ def medel(f):
     return _med[f]
 
 
-def bildmat(namn, tex, farg, strav=.75, metall=0., ti=(1, 1), alfa=None, nmo=None, bump=0.):
+def bildmat(namn, tex, farg, strav=.75, metall=0., ti=(1, 1), alfa=None, nmo=None, bump=0., styrka=1.):
     m = bild.material(namn, farg, metall, strav); N, L = m.node_tree.nodes, m.node_tree.links; b = N["Principled BSDF"]
     if tex:
         uv = N.new("ShaderNodeUVMap"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (*ti, 1); L.new(uv.outputs[0], mp.inputs[0])
@@ -28,7 +28,7 @@ def bildmat(namn, tex, farg, strav=.75, metall=0., ti=(1, 1), alfa=None, nmo=Non
         elif bump:
             bu = N.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = bump; bu.inputs["Distance"].default_value = .01; L.new(t.outputs[0], bu.inputs["Height"]); L.new(bu.outputs[0], b.inputs["Normal"])
         if alfa:
-            t2 = N.new("ShaderNodeTexImage"); t2.image = bpy.data.images.load(str(alfa), check_existing=True); t2.image.colorspace_settings.name = "Non-Color"; L.new(mp.outputs[0], t2.inputs[0]); L.new(t2.outputs[0], b.inputs["Alpha"])
+            t2 = N.new("ShaderNodeTexImage"); t2.image = bpy.data.images.load(str(alfa), check_existing=True); t2.image.colorspace_settings.name = "Non-Color"; L.new(mp.outputs[0], t2.inputs[0]); mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = styrka; L.new(t2.outputs[0], mu.inputs[0]); L.new(mu.outputs[0], b.inputs["Alpha"])
     return m
 
 
@@ -45,6 +45,24 @@ def spelmat(namn, har_uv):
     elif l["tex"] and (har_uv or Path(l["tex"]).name.startswith("ST_")): m = bildmat(kort + str(har_uv), l["tex"], l["farg"], ti=l["ti"])
     else: m = bild.material(kort + "_medel", tuple(a * b for a, b in zip(medel(l["tex"]) if l["tex"] else (1, 1, 1), l["farg"])), 0, .7)
     _mat[k] = m; return m
+
+
+def enkelsidig(m):
+    """Som i spelet: baksidan av en yta ritas inte."""
+    n = m.name + "_ens"
+    if n in bpy.data.materials: return bpy.data.materials[n]
+    m = m.copy(); m.name = n; N, L = m.node_tree.nodes, m.node_tree.links; ut = next(x for x in N if x.type == "OUTPUT_MATERIAL"); k = ut.inputs[0].links[0].from_socket
+    g, t, b = N.new("ShaderNodeNewGeometry"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader"); L.new(g.outputs["Backfacing"], b.inputs[0]); L.new(k, b.inputs[1]); L.new(t.outputs[0], b.inputs[2]); L.new(b.outputs[0], ut.inputs[0]); return m
+
+
+def delar(P, F):
+    """Sammanhängande delar: ett nummer per triangel."""
+    _, w = np.unique(P.round(3), axis=0, return_inverse=True); w = w.ravel(); far = np.arange(w.max() + 1)
+    def rot(a):
+        while far[a] != a: far[a] = far[far[a]]; a = far[a]
+        return a
+    for a, b, c in w[F]: far[rot(b)] = rot(a); far[rot(c)] = rot(a)
+    return np.array([rot(a) for a in w[F[:, 0]]])
 
 
 def lagg(P, F, M, UV, mats, namn="spel"):
@@ -129,7 +147,7 @@ def egetmat(namn):
         if k.endswith("_glas"): _egna[k] = glas(k)
         elif k.endswith("_lyse"): _egna[k] = lysmat(k)
         elif r is None: _egna[k] = bild.material(k, (.5, .5, .5)); print("OKÄNT MATERIAL", namn)
-        else: _egna[k] = bildmat(k, r["tex"], r["farg"], r["ro"], 0 if r["me"] < .6 else .6, (1, 1), r["alfa"], r["nmo"])
+        else: _egna[k] = bildmat(k, r["tex"], r["farg"], r["ro"], 0 if r["me"] < .6 else .6, (1, 1), r["alfa"], r["nmo"], styrka=r.get("styrka", 1))
     return _egna[k]
 
 

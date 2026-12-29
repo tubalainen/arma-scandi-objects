@@ -6,13 +6,16 @@ import spelmat as S
 import vanilj as V
 
 
-def tab(f): m = importlib.util.spec_from_file_location("m", f); x = importlib.util.module_from_spec(m); m.loader.exec_module(x); return x.MAT
+STYRKA = {}
+
+
+def tab(f): m = importlib.util.spec_from_file_location("m", f); x = importlib.util.module_from_spec(m); m.loader.exec_module(x); STYRKA.update(getattr(x, "STYRKA", {})); return x.MAT
 
 
 ERS = {"tra": (.30, .22, .13), "betong": (.33, .325, .31), "stal": (.35, .36, .37), "plat": (.10, .105, .11), "sand": (.45, .36, .23)}; A = {}
 for pre, f, mapp in (("Fsk", RT / "tools/forskola/fsk_mat.py", RT / ".tmp/forskola/tex"), *[(p, H / d / "mat.py", RT / ".tmp/nyahus/in") for p, d in (("Bst", "brand"), ("Stad", "stad"), ("Nat", "nat"), ("Fyr", "fyr"), ("Verk", "verkstad"), ("Jakt", "jakt")) if (H / d / "mat.py").exists()]):
     for n, (tx, farg, ti, ro, me, *_ ) in tab(f).items():
-        r = dict(farg=list(farg or (.95, .95, .95)), ro=min(1, .55 * ro), me=me, ti=ti, tex=None, nmo=None, alfa=None)
+        r = dict(farg=list(farg or (.95, .95, .95)), ro=min(1, .55 * ro), me=me, ti=ti, tex=None, nmo=None, alfa=None, styrka=STYRKA.get(n, 1))
         if pre == "Fsk" and n in ERS: r["farg"] = ERS[n]
         if tx and tx.startswith("Assets/") and tx.count("/") > 2:
             for q in (tx + "_BCR.edds",):

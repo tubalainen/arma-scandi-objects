@@ -32,17 +32,18 @@ for o in D:
     if not o.get("npz") or n in BORT or any(n.startswith(b[:-1]) for b in BORT if b.endswith("*")): continue
     if n.endswith(("_COV_B_red",)) or (n.startswith("Door_") and any(abs(o["p"][0] - a) + abs(o["p"][2] - b) < .02 for a, b in ((2.0, -.55), (-.2, -7.36)))): continue           # luckornas förval, ritas annars dubbelt
     if Path(o["npz"]).stem.startswith("FireStation_E_01_") and "urn" not in o["npz"] and len(o["vag"]) < 3 or n == "FireStation_E_01": stall(skal(o["npz"]), *o["p"], R=o["R"]); continue
+    if (FBX / f"SO_Bst_Slit_{n}.blend").exists(): stall(modell(FBX / f"SO_Bst_Slit_{n}.blend"), *o["p"], R=o["R"])
     if n.startswith("Door_Industrial"): stall(spelmodell(o["npz"], {m[0]: eg("Bst_platrod") for m in json.loads(str(np.load(o["npz"])["mats"])) if "ecal" not in m[1]}), *o["p"], R=o["R"]); continue
-    if n.startswith("Door_Garage"): v = "LEFT" in n; stall(modell(FBX / f"SO_Bst_Port_{'V' if v else 'H'}.blend"), *o["p"], R=o["R"]); continue
+    if n.startswith("Door_Garage"): v = "LEFT" in n; [stall(modell(FBX / f"SO_Bst_{q}Port_{'V' if v else 'H'}.blend"), *o["p"], R=o["R"]) for q in ("", "Slit_")]; continue
     b = {}
     for m in json.loads(str(np.load(o["npz"])["mats"])):
         if n.startswith("LampFluorescent") and "cover" in m[1]: b[m[0]] = eg("Bst_lyse")
         if n.startswith("Radiator") and "Palet" not in m[1]: b[m[0]] = eg("Bst_element")
     stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"])
-for n in ("Fasad", "Tillbygge", "Rum", "Fonster", "Smygar", "Hallsaker"):
+for n in ("Fasad", "Tillbygge", "Rum", "Fonster", "Smygar", "Hallsaker", "Slit"):
     if (FBX / f"SO_Bst_{n}.blend").exists(): stall(modell(FBX / f"SO_Bst_{n}.blend"), 0, 0, 0)
 karm = next(o for o in D if (o.get("ref") or "").endswith("DoorSet_Garage_E_03_EXT_red.et")); xm = -10.95; stall(spelmodell(karm["npz"]), xm, .05, 4.12)
-stall(modell(FBX / "SO_Bst_Port_H.blend"), xm - 2.15, .07, 4.15), stall(modell(FBX / "SO_Bst_Port_V.blend"), xm + 2.15, .07, 4.15, 180)
+[(stall(modell(FBX / f"SO_Bst_{q}Port_H.blend"), xm - 2.15, .07, 4.15), stall(modell(FBX / f"SO_Bst_{q}Port_V.blend"), xm + 2.15, .07, 4.15, 180)) for q in ("", "Slit_")]
 if plan:
     for n, x, y, z, yaw in plan.INNE:
         f = FBX / f"SO_Bst_{n}.blend"
