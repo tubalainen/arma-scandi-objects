@@ -23,9 +23,9 @@ def dorrar(stam):
     ut = []
     for i, o in enumerate(json.loads((T / f"s_{stam}.json").read_text())):
         n = (o.get("ref") or "").split("/")[-1][:-3]
-        if not n.startswith("DoorSet") or not o.get("npz"): continue
+        if not (n.startswith("DoorSet") or n.startswith("Door_") and o["vag"].count("/") == 1) or not o.get("npz"): continue                 # dörrar med karm och lösa dörrblad direkt i huset
         P = np.load(o["npz"])["P"]; R, p = np.array(o["R"]), np.array(o["p"]); m = (P.min(0) + P.max(0)) / 2; c = p + R @ m; ax = R @ np.array([0, 0, 1.] if np.ptp(P[:, 0]) > np.ptp(P[:, 2]) else [1., 0, 0]); y = (p + R @ np.array([m[0], P[:, 1].min(), m[2]]))[1]
-        a, b = c - ax * 1.1, c + ax * 1.1; ut.append((f"{n[8:26]}_{i}@{y + .08:.2f}", f"{a[0]:.2f} {a[2]:.2f} {c[0]:.2f} {c[2]:.2f} {b[0]:.2f} {b[2]:.2f}"))
+        a, b = c - ax * 1.1, c + ax * 1.1; ut.append((f"{n[n.index("_") + 1:][:18]}_{i}@{y + .08:.2f}", f"{a[0]:.2f} {a[2]:.2f} {c[0]:.2f} {c[2]:.2f} {b[0]:.2f} {b[2]:.2f}"))
     return ut
 
 
