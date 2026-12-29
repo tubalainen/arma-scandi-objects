@@ -16,6 +16,8 @@ def hus(k):
         if r[0] != k: continue
         p.vaggar(r, tuple(q for q in ("tapet_a", "tapet_b", "tapet_c", "tapet_d", "tapet_e", "ptapet", "port_gron")), "innel", lambda x, z: y0, fas + i * 1.7, lambda c, m, y0=y0, y1=y1: y0 - .02 < c[1] < y1 + .05, topp=False, tri=t)
         p.plan(r, tuple({MN(g[0]) for g in inne.GOLV[r]}), "pgolvl", lambda c, m, y0=y0: abs(c[1] - y0) < .05, 3.7, fas=(i * .37, i * .23), tri=t)
+    port = lambda c, m: c[0] < -1.5 and .19 < c[1] < 3.9 and (c[1] > .5 or m[1] < .5 or v)                       # portgången: cyklar, barnvagnar och soptunnor i fyrtio år
+    p.vaggar(n, ("House_Town_E_2I01_Int",), "inne", lambda x, z: .2, fas + 5.3, port, topp=False); p.plan(n, ("House_Town_E_2I01_Floors",), "pgolv", lambda c, m: c[0] < -1.5 and c[1] < .4, 3.4, fas=(.15 + fas / 7, .4))
     with at(6.055, 0, 0, rz=-90):                                                                   # gavlarna: några lagningar, sprickor och rinnspår
         p.marke("spricka0", 3.2 - 2 * v, 6.4, .6, 1.1); p.marke("lag1", -2.6 + 3 * v, 3.1, 1.3, .9); p.rinn(1, -4.8, 9.2, 1.7, .4); p.rinn(2, 1.9, 10.4, 1.5, .4)
     with at(-6.0, 0, 0, rz=90):
