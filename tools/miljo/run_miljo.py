@@ -16,6 +16,9 @@ wb, KIT, PY, WBQ, MOD, skriv = M.wb, M.KIT, M.PY, M.WBQ, M.MOD, M.skriv
 SESSION = M.SESSION = "nordic-miljo"
 TMP, PACKAD = ROOT / ".tmp/miljo", ROOT / ".tmp/publik_packad"
 IN, SRC = TMP / "in", TMP / "addons/SO_MiljoProv"
+sys.path.append(str(HERE))
+import slitage  # noqa: E402
+slitgrupper = tuple(slitage.GRUPP)
 GUID, VARLD = "5A07E57A11D1DE00", "5A07E57A11D1DE01"
 A, P = "Assets/Structures/Cultural/Nordic/Miljo", "Prefabs/Structures/Cultural/Nordic/Miljo"
 MODELLER = ("Fontan_Granit", "Fontan_Granit_Vatten", "Gatlykta_01", "Gatlykta_02", "Gatlykta_Glas", "Parksoffa", "Blomurna", "Blomurna_Pense", "Blomurna_Pelargon", "Blomurna_Ljung", "Pollare", "Pollare_Kedja")

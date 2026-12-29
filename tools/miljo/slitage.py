@@ -9,12 +9,14 @@ import numpy as np
 GRUPP = {                                                                   # grupp: (bildens sida, modeller)
     "KyrkSten": (2048, [f"Gravsten_0{i}" for i in range(1, 7)] + ["Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall"]),
     "Pav": (2048, ["Musikpaviljong"]), "Bro": (1024, ["Trabro"]), "Damm": (1024, ["Damm"]),
+    "Park": (2048, ["Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna"]),
+    "Gard": (2048, [f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")]),
     "KyrkMur": (2048, ["Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad"]),
 }
-JARN = ("TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak")
-TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten")
+JARN = ("TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant")
+TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja")
 LJUS = lambda t: 1.9 if t in JARN else 1.3                                  # kartan får bara mörka ned (se mala): grundfärgen höjs så mycket i materialet
-UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm")                                          # växter och glas har egna material
+UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt")                                          # växter och glas har egna material
 GOMT = .012                                                                 # hörnbit i kartan för allt som ligger under marken
 
 
@@ -231,7 +233,7 @@ def mala(IN, grupp):
     jarn, tra = arI(*JARN), arI(*TRA)
     jord = arI("RabattJord", "GravGrus", "DammBotten", "HackKarna")
     sten = ~jarn & ~tra & ~jord
-    ALDER = {"Gravsten_01": .42, "Gravsten_02": .72, "Gravsten_03": .45, "Gravsten_04": 1., "Gravsten_05": .85, "Gravsten_06": .6, "Minneslund": .6, "Jarnkors": .85, "Gravstaket": .85, "Vattenpost": .7, "Kannstall": .95}
+    ALDER = {"Gravsten_01": .42, "Gravsten_02": .72, "Gravsten_03": .45, "Gravsten_04": 1., "Gravsten_05": .85, "Gravsten_06": .6, "Minneslund": .6, "Jarnkors": .85, "Gravstaket": .85, "Vattenpost": .7, "Kannstall": .95, "Parksoffa": .75, "Pollare": .8, "Pollare_Kedja": .8, "Gatlykta_01": .6, "Gatlykta_02": .6, "Blomurna": .6}
     al = np.array([ALDER.get(o, 1.) for o in obj], "f4")[O]
     grav = arI("Grav")
     al = np.where(sten & ~grav, np.maximum(al, .6), al)                     # socklarna är äldre än de putsade stenarna
@@ -292,10 +294,10 @@ def mala(IN, grupp):
     mul(t * al * sm(.45, .8, brus(.4, fro=11)) * .7, (.74, .84, .58))
     ru += t * 25
     malat = arI("PavVit", "PavGron", "BroRacke", "SoffaTra")
-    golv = arI("PavGolv", "BroTra")
+    golv, benk = arI("PavGolv", "BroTra"), arI("SoffaTra")
     flag = brus(.045, fro=14, okt=3) * .65 + .35 * brus(.5, fro=15)
     kant = np.clip(.45 * np.clip(up, 0, 1) + .35 * (1 - sm(.05, .4, y - bott[C])) + .25 * vra, 0, 1)
-    lav = np.where(malat, sm(.77 - .16 * kant, .795 - .16 * kant, flag) * .85, lav)
+    lav = np.where(malat, sm(.77 - .16 * kant + .07 * benk, .795 - .16 * kant + .07 * benk, flag) * .85, lav)
     f *= (1 + malat * (.22 * (stort - .5) + .25 * (sm(.3, .8, mel) - .5)))[:, None]
     mul(malat * (.25 + .5 * sm(.35, .75, 1 - stort)), (.84, .82, .70))
     f = np.where((tra & (up < -.6))[:, None], f ** .55, f)                   # undersidor och innertak: torrt, bara lite gulnat

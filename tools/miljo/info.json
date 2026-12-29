@@ -296,10 +296,10 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_FontJarnKant_825B4AFBFB5D2CA0",
-   "SO_Miljo_FontJarn_B5A2AAEFC683B019",
-   "SO_Miljo_FontSten_91512857D64A1A0A",
-   "SO_Miljo_TorgJord_5F730A1609E342AD"
+   "SO_Miljo_FontJarnKant_Park_D226999CF5870E27",
+   "SO_Miljo_FontJarn_Park_67F5EAD63FB25310",
+   "SO_Miljo_FontSten_Park_9F2A26C8158AEC76",
+   "SO_Miljo_TorgJord_Park_52E2DE9B667F67C4"
   ],
   "tris": [
    29440,
@@ -535,12 +535,12 @@
  },
  "Damm": {
   "bounds": [
-   -2.829,
+   -2.865,
    -1.3,
-   -2.417,
-   2.892,
-   0.469,
-   2.586
+   -2.475,
+   2.903,
+   0.482,
+   2.599
   ],
   "col": [
    [
@@ -779,10 +779,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_DammBotten_9B0A1A6A709E04D4",
-   "SO_Miljo_DammStenMork_D5A8E9E67A598745",
-   "SO_Miljo_DammStenVat_43DB1D5E5F815B32",
-   "SO_Miljo_DammSten_E61D60F31FD519FF"
+   "SO_Miljo_DammBotten_Damm_0A88199424C2D7CA",
+   "SO_Miljo_DammStenMork_Damm_25DEB474402188D9",
+   "SO_Miljo_DammStenVat_Damm_832A00BC9D94F5B2",
+   "SO_Miljo_DammSten_Damm_41276DA79B957C58",
+   "SO_Miljo_MurLjus_Damm_F0608DF90AF34A7F",
+   "SO_Miljo_MurRod_Damm_9FBF6B1F175DF83F"
   ],
   "tris": [
    22812,
@@ -1370,10 +1372,10 @@
   "kids": [],
   "mats": [
    "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
   ],
   "tris": [
    13118,
@@ -1412,10 +1414,10 @@
   "kids": [],
   "mats": [
    "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
   ],
   "tris": [
    13230,
@@ -1465,8 +1467,8 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
   ],
   "tris": [
    3816,
@@ -1504,9 +1506,9 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC"
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC"
   ],
   "tris": [
    3526,
@@ -1556,10 +1558,10 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
   ],
   "tris": [
    10796,
@@ -1598,10 +1600,10 @@
   "kids": [],
   "mats": [
    "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
   ],
   "tris": [
    17260,
@@ -1639,10 +1641,10 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
   ],
   "tris": [
    9212,
@@ -1728,8 +1730,8 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_TorgJarnKant_B1C01F2286F8143C",
-   "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+   "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59",
+   "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF"
   ],
   "tris": [
    13876,
@@ -1839,8 +1841,8 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_TorgJarnKant_B1C01F2286F8143C",
-   "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+   "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59",
+   "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF"
   ],
   "tris": [
    20920,
@@ -2544,12 +2546,12 @@
  },
  "Hack_Horn": {
   "bounds": [
-   -1.388,
+   -1.384,
    -0.5,
-   -0.812,
-   0.677,
-   1.73,
-   1.484
+   -0.815,
+   0.832,
+   1.787,
+   1.383
   ],
   "col": [
    [
@@ -2585,22 +2587,23 @@
   "kids": [],
   "mats": [
    "SO_Miljo_HackKarna_6298332B2526C470",
+   "SO_Miljo_VxAvenTorr_10E16FC32596ECDB",
    "SO_Miljo_VxAvenbok_A2343A29246E81AE"
   ],
   "tris": [
-   1812,
+   1954,
    624,
    244
   ]
  },
  "Hack_Port": {
   "bounds": [
-   -1.662,
+   -1.597,
    -0.95,
-   -0.832,
-   1.734,
-   3.116,
-   0.814
+   -0.791,
+   1.739,
+   3.162,
+   0.835
   ],
   "col": [
    [
@@ -2708,22 +2711,23 @@
   "kids": [],
   "mats": [
    "SO_Miljo_HackKarna_6298332B2526C470",
+   "SO_Miljo_VxAvenTorr_10E16FC32596ECDB",
    "SO_Miljo_VxAvenbok_A2343A29246E81AE"
   ],
   "tris": [
-   3496,
+   3744,
    1256,
    536
   ]
  },
  "Hack_Rak": {
   "bounds": [
-   -1.42,
+   -1.404,
    -0.5,
-   -0.717,
-   1.422,
-   1.709,
-   0.704
+   -0.688,
+   1.42,
+   1.73,
+   0.747
   ],
   "col": [
    [
@@ -2747,10 +2751,11 @@
   "kids": [],
   "mats": [
    "SO_Miljo_HackKarna_6298332B2526C470",
+   "SO_Miljo_VxAvenTorr_10E16FC32596ECDB",
    "SO_Miljo_VxAvenbok_A2343A29246E81AE"
   ],
   "tris": [
-   1666,
+   1794,
    556,
    220
   ]
@@ -4026,11 +4031,11 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_PavGolv_36D0F62686D274AC",
-   "SO_Miljo_PavGron_FEEE933FD4E690BC",
-   "SO_Miljo_PavSten_75E2F8678B314EB9",
-   "SO_Miljo_PavTak_01FAACF4DC09A45A",
-   "SO_Miljo_PavVit_FAC7D8D1FC2AB3D7"
+   "SO_Miljo_PavGolv_Pav_F5AECA7131ECDA4A",
+   "SO_Miljo_PavGron_Pav_7557CE2C544B2275",
+   "SO_Miljo_PavSten_Pav_DB35E10B611F4E82",
+   "SO_Miljo_PavTak_Pav_263658B1BBD31349",
+   "SO_Miljo_PavVit_Pav_3815560CDFA7116A"
   ],
   "tris": [
    34068,
@@ -4263,9 +4268,9 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_SoffaTra_2D3ADE23EF956118",
-   "SO_Miljo_TorgJarnKant_B1C01F2286F8143C",
-   "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+   "SO_Miljo_SoffaTra_Park_18E01395C0C23FC3",
+   "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59",
+   "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF"
   ],
   "tris": [
    11508,
@@ -4327,8 +4332,8 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_TorgJarnKant_B1C01F2286F8143C",
-   "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+   "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59",
+   "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF"
   ],
   "tris": [
    5408,
@@ -4438,9 +4443,9 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_TorgJarnKant_B1C01F2286F8143C",
-   "SO_Miljo_TorgJarn_FFF13E26C54038E4",
-   "SO_Miljo_TorgKedja_D8359AE13EC31697"
+   "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59",
+   "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF",
+   "SO_Miljo_TorgKedja_Park_0040E17208445B6E"
   ],
   "tris": [
    12296,
@@ -5555,12 +5560,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Miljo_BroRacke_8DB486F4BE730374",
-   "SO_Miljo_BroTra_7E5034EEABDA3A9F",
-   "SO_Miljo_DammBotten_9B0A1A6A709E04D4",
-   "SO_Miljo_DammStenMork_D5A8E9E67A598745",
-   "SO_Miljo_DammSten_E61D60F31FD519FF",
-   "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+   "SO_Miljo_BroRacke_Bro_2F8F7AE74DE9F50E",
+   "SO_Miljo_BroTra_Bro_E0CA21C7F8DA144D",
+   "SO_Miljo_DammBotten_Bro_D43C0A1C5E45CBA8",
+   "SO_Miljo_DammStenMork_Bro_67A626B1DCB65496",
+   "SO_Miljo_DammSten_Bro_507D8CAB4DC8132A",
+   "SO_Miljo_TorgJarn_Bro_E3DB373C5073705B"
   ],
   "tris": [
    33888,
