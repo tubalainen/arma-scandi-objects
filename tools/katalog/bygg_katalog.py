@@ -124,7 +124,7 @@ def dok(sp, reg, typer, namn, mt, a, sidor):
         h.append(f'<section class="typ{" flyt" if i and len(t["obj"]) < 60 else ""}"><h2 id="t{i}">{q(t[sp])}<em>{len(t["obj"])} {L["antal"]}</em></h2>')
         for n in t['obj']:
             o = bn[n]; d = namn[n]; m = mattext(mt.get(o['prefab']), sp); p = o['prefab'] or o['e']
-            h.append(f'<div class="o" id="o_{n}"><div class="t"><div class="n"{" style=font-size:7.9pt" if len(vis(o)) > 33 else ""}>{vis(o)}</div><div class="r">{q(titel(o, d, sp))}</div><p>{q(d[1 if sp == "sv" else 2])}</p>'
+            h.append(f'<div class="o" id="o_{n}"><div class="t"><div class="n"{f" style=font-size:{300 / len(vis(o)):.1f}pt" if len(vis(o)) > 32 else ""}>{vis(o)}</div><div class="r">{q(titel(o, d, sp))}</div><p>{q(d[1 if sp == "sv" else 2])}</p>'
                      + (f'<div class="m">{m}</div>' if m else '') + f'<div class="p">{os.path.dirname(p)}/' + ('' if o['prefab'] else f' ({L["gmplac"]})') + f'</div></div><div class="b">{"".join(jpg(o, k) for k in (1, 2, 3))}</div></div>')
         h.append('</section>')
     h.append(f'<section class="ny"><h2 class="s" id="bil">{L["bil"]}</h2>')
