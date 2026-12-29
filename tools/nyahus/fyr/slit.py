@@ -43,8 +43,7 @@ def s():
     n = "LighthouseSmall_01"; f = p.egen(*ute.UTE["Fasad_S"]); p.stod(n, f); huv(n, f, 21.5); s_ = ("Lighthouse_Small_01_mat0",); tw = lambda c, k: (c[0] ** 2 + c[2] ** 2) ** .5 < 3.3
     p.rund(n, s_, "puts", .75, 18.7, .003, tw, fas=.4, topp=(18.7,)); p.rund(n, s_, "putsl", .75, 1.95, .003, lambda c, k: not tw(c, k), topp=(1.95,))
     p.plan(n, s_, "pute", lambda c, k: -.3 < c[1] < 2.2, 2.9, e=.004); p.plan(n, ("Lighthouse_Small_01_mat2",), "pute", lambda c, k: 19.2 < c[1] < 19.9, 2.4, e=.004); p.plan(n, None, "pgolv", lambda c, k: 16.0 < c[1] < 16.6 and tw(c, k), 2.0, e=.004)
-    p.rund(n, s_, "putsl", -.55, .62, .014, lambda c, k: c[1] < .70, fas=.6, lut=.7); st = (form.MN("fsten"),); p.plan(n, st, "pute", lambda c, k: c[1] > -1, 2.4, e=.003, fas=(.3, .1), tri=f)          # sockeln och trappan lika gamla som väggen
-    for y1, r1, hv in ute.STEG: p.rund(n, st, "putsl", y1 - .40, y1 - .004, .003, lambda c, k, y1=y1, r1=r1: abs(math.hypot(c[0], c[2]) - r1 - .04) < .10 and y1 - .45 < c[1] < y1, tri=f, fas=r1)
+    p.rund(n, s_, "putsl", -.55, .62, .014, lambda c, k: c[1] < .70, fas=.6, lut=.7); st = (form.MN("btrapp"),); p.plan(n, st, "pute", lambda c, k: c[1] > -1, 2.4, e=.003, fas=(.3, .1), tri=f)          # sockeln och trappan lika gamla som väggen
     fler(2.955, 18.6, 9, 41); fler(2.955, 11.4, 4, 100); runtom(2.955, ((20, 18.6, 1.3, .4, "rost"), (95, 18.6, 1.6, .4, "regn"), (170, 18.6, 1.1, .4, "rost"), (250, 18.6, 1.5, .4, "regn"), (330, 18.6, 1.2, .4, "rost"), (0, 8.75, .9, .3, "regn"), (180, 10.6, .9, .3, "rost"), (31, 2.22, .6, .4, "regn")))
     p.stig([(0, 2.6), (.1, 1.6), (.9, .5)], .8065, .9, "gang")
     for v, z, k in ((62, 6.2, "spricka1"), (300, 12.8, "spricka0")):

@@ -93,14 +93,17 @@ def ute_s():
     trappa(); aska(lambda z: 2.96, 1.0, 18.6, 152); aska(lambda z: 2.96, 1.0, 18.6, 212)
 
 
-STEG = ((.75, 4.64, 13.6), (.56, 4.81, 13.9), (.37, 5.40, 18.4), (.18, 5.90, 23.), (-.01, 6.41, 23.), (-.20, 6.91, 23.), (-.39, 7.41, 23.), (-.58, 7.91, 23.))
+STEG = ((.75, 4.64, 13.6), (.56, 4.81, 13.9), (.37, 5.40, 18.4), (.18, 5.90, 23.), (-.01, 6.41, 23.), (-.20, 6.91, 23.), (-.39, 7.41, 23.), (-.58, 7.91, 23.)) + tuple((round(-.58 - .19 * i, 2), round(7.91 + .30 * i, 2), math.degrees(math.asin(3.09 / (7.91 + .30 * i)))) for i in range(1, 11))   # de tio sista syns bara där marken faller
 
 
 def trappa():
     """Kråkskär: omgjutna steg med hela kanter utanpå de gamla. De går ner i marken för sluttande tomter."""
     for j, (y1, r1, hv) in enumerate(STEG):
-        n = form.nn(10, 4); V = [math.radians(-hv + 2 * hv * i / n) for i in range(n + 1)]; R = r1 + .040; y1 += .0015 * (j % 2)
-        platta([(R * sin(a), R * cos(a)) for a in V] + [((r1 - .62) * sin(a), (r1 - .62) * cos(a)) for a in (V[-1], V[0])], y1 - .40, y1 + .026, "fsten", .012)
+        n = form.nn(14, 6); hv += (.0, .22, .44)[j % 3]; V = [math.radians(-hv + 2 * hv * i / n) for i in range(n + 1)]; R = r1 + .068; y1 += .0015 * (j % 2)
+        platta([(R * sin(a), R * cos(a)) for a in V] + [((r1 - .62) * sin(a), (r1 - .62) * cos(a)) for a in (V[-1], V[0])], min(y1 - .40, -.27 * R - 1.0), y1 + .026, "btrapp", .012)      # ner under marken också i 15 graders lutning
+        if j > 7:
+            for a in (-2 / 3, 0, 2 / 3):
+                with at(rz=-a * hv): kol(-R * math.radians(hv) / 3 - .02, R * math.radians(hv) / 3 + .02, R - .40, R * .996, y1 - .60, y1 + .026, "concrete")
 
 
 def racke_o():
@@ -157,7 +160,7 @@ def ute_o():
     p.malat(n, s, "frod", 14.6, 25.36, .012, lambda c, m: abs(c[0]) + abs(c[2]) < 1.7); p.malat(n, s, "fsten", -4.0, .33, .010); p.malat(n, s, "frod", 25.62, 26.95, .012, lambda c, m: math.hypot(c[0], c[2]) < 1.1)
     lykta_o(); racke_o()
     with at(0, 1.285, 0): skylt("s_mask", 0, 2.575, .72, .168, 0)
-    with g(90): skylt("s_obeh", 0, 1.75, .40, .252, 1.10)
+    with g(90): skylt("s_obeh", 0, 1.75, .40, .252, 1.135)
     aska(lambda z: 1.10 if z < 4.3 else 1.07, .5, 25.2, 135)
 
 
