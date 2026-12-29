@@ -144,12 +144,12 @@ def malat(namn, slots, mat, z0, z1, e=.012, bara=None, skala=2., tri=None):
         for f in V: form.MOD.fardiga.append(f); _rund(n)
 
 
-def rund(namn, slots, sort, z0, zt, e=.0025, bara=None, fas=0., topp=(), tri=None, mork=()):
+def rund(namn, slots, sort, z0, zt, e=.0025, bara=None, fas=0., topp=(), tri=None, mork=(), lut=.3):
     """Väderslitage runt ett torn från z0 till zt. topp = höjder där sot och rinnspår börjar, till exempel under balkongen. mork = målade mörka band (från, till) utan blekta partier och lagningar."""
     if form.LOD > 2: return
     T, N, A, S, _ = tri or las(namn); m = "p" + sort; b_ = lambda b: J[f"P{sort[:5] if sort[0] == 't' else sort[:4]}_{b}"]; vf = lambda b, t: b_(b)[0] + (b_(b)[1] - b_(b)[0]) * max(.01, min(.99, t)); L = [(z0 + i * 4, z0 + i * 4 + 4, "mitt", i % 2, 0) for i in range(int((zt - z0) // 4) + 1)] + [(z0, z0 + 1.6, "fot", 0, .002)] + [(z - 1.5, z, "topp", 0, .002) for z in topp]
     for t, n, s in zip(T, N, S):
-        if s not in slots or abs(n[1]) > .3 or n[0] * (t[:, 0].mean() - MITT[0]) + n[2] * (t[:, 2].mean() - MITT[1]) <= .3 or bara and not bara(t.mean(0), n): continue
+        if s not in slots or abs(n[1]) > lut or n[0] * (t[:, 0].mean() - MITT[0]) + n[2] * (t[:, 2].mean() - MITT[1]) <= .3 or bara and not bara(t.mean(0), n): continue
         c = math.atan2(*(t.mean(0)[[0, 2]] - MITT)); k = max(1, round(2 * math.pi * math.hypot(*(t.mean(0)[[0, 2]] - MITT)) / 10))
         for a, b, x, sp, de in L:
             if t[:, 1].max() < a or t[:, 1].min() > min(b, zt): continue
@@ -162,11 +162,11 @@ def rund(namn, slots, sort, z0, zt, e=.0025, bara=None, fas=0., topp=(), tri=Non
             for f in V: form.MOD.fardiga.append(f); _rund(n)
 
 
-def plan(namn, slots, mat, bara, skala=4., ref=None, e=.003, fas=(0, 0), tri=None):
+def plan(namn, slots, mat, bara, skala=4., ref=None, e=.003, fas=(0, 0), tri=None, lut=.5):
     """Smuts på golv, bjälklag och tak: ytor som vetter uppåt, texturen från ovan."""
     T, N, A, S, _ = tri or las(namn, ref)
     for t, n, a, s in zip(T, N, A, S):
-        if (slots is None or s in slots) and n[1] > .5 and a > .002 and bara(t.mean(0), n): lagg([tuple(p) for p in t], lambda p: (p[0] / skala + fas[0], p[2] / skala + fas[1]), mat, n, e)
+        if (slots is None or s in slots) and n[1] > lut and a > .002 and bara(t.mean(0), n): lagg([tuple(p) for p in t], lambda p: (p[0] / skala + fas[0], p[2] / skala + fas[1]), mat, n, e)
 
 
 def runt(namn, ref=None, skala=2.6, minst=.010, e=.0025, slots=None, bara=None, tri=None, mat="pgolv"):
@@ -255,6 +255,7 @@ def stig(P, y, w=.9, sort="gang", fas=0., andar=True):
         for i in range(n): t = i / n; K.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     K.append(Q[-2]); v0, v1 = J["stig_" + sort]
     D = [K[min(i + 1, len(K) - 1)] - K[max(i - 1, 0)] for i in range(len(K))]; R_ = [np.array((d[1], -d[0])) / max(np.linalg.norm(d), 1e-6) for d in D]; s = fas * 6; hw = w / 2
+    if sort == "dack": s = 6 - sum(float(np.linalg.norm(b - a)) for a, b in zip(K, K[1:])); andar = False          # spåret tonar ut i slutpunkten: texturen är tom vid 0 och 6 m
     pt = lambda q: (q[0], q[1], y)
     for i in range(len(K) - 1):
         L = float(np.linalg.norm(K[i + 1] - K[i])); a, b = K[i], K[i + 1]; ruta([pt(a - R_[i] * hw), pt(b - R_[i + 1] * hw), pt(b + R_[i + 1] * hw), pt(a + R_[i] * hw)], [(s / 6, v0), ((s + L) / 6, v0), ((s + L) / 6, v1), (s / 6, v1)], "pstig", (0, 0, 1)); s += L

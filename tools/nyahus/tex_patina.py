@@ -58,7 +58,7 @@ def vaggar(namn, puts, inne=False):
         D.tvatt((80, 73, 58) if puts else SOT, .22 * steg(brus(h, W, h / 3, 3.2, 3), .60, .98) * steg(brus(h, W, h / 5, 60), .35, .8))                               # lodräta rinnspår
         for _ in range(5 if puts else 7):                                                                                                                      # lagade partier
             cx, cy, a, b = q.uniform(0, W), q.uniform(.2, .8) * h, q.uniform(.12, .42) * PM, q.uniform(.10, .30) * h / 4; dx = (np.arange(W) - cx + W / 2) % W - W / 2; Y = (np.arange(h) - cy)[:, None]
-            f = np.maximum(np.abs(dx / a), np.abs(Y / b)) + .30 * (brus(h, W, 8, 14, 3) - .5); D.tvatt((186, 176, 150) if puts else (150, 134, 116), (.36 if puts else .24) * steg(1.0 - f, -.02, .10))
+            f = (np.hypot(dx / a, Y / b) + .55 * (brus(h, W, 26, 34, 4) - .5)) if puts else np.maximum(np.abs(dx / a), np.abs(Y / b)) + .30 * (brus(h, W, 8, 14, 3) - .5); D.tvatt((186, 176, 150) if puts else (150, 134, 116), (.13 if puts else .24) * steg(1.0 - f, -.02, .34 if puts else .10))
         return D
     def topp(h):
         d = np.linspace(0, 1.5, h)[:, None]; D = Duk(h, W); langd = .20 + 1.05 * (.45 * brus(1, W, 1, 16, 3) + .55 * brus(1, W, 1, 5, 3)) ** 2 * (.30 + .70 * brus(1, W, 1, 120)); sp = .25 + .75 * brus(h, W, h, 7, 3)
@@ -107,7 +107,7 @@ def stigar():
         kant = .30 * (brus(h, B, 26, 60, 4) - .5) + .24 * (brus(1, B, 1, 170, 3) - .5); k = steg(.86 - np.abs(Y) + kant, 0, .62) * steg(1 - np.abs(Y), 0, .16); D = Duk(h, B)
         if n == "gang": D.tvatt((62, 54, 43), .25 * k * (.80 + .20 * brus(h, B, 9, 40, 4))); D.tvatt((44, 38, 31), .10 * k * steg(brus(h, B, 1.6, 30, 3), .72, .98)); D.tvatt((160, 150, 130), .10 * k * steg(brus(h, B, 3, 40, 3), .70, .98))
         elif n == "dack":
-            f = steg(.80 - np.abs(Y), 0, .10); ribb = .55 + .45 * (np.abs(((Y + 1) * 3.5) % 1 - .5) > .14); klack = .8 + .2 * np.sin(np.arange(B)[None] / B * 2 * np.pi * 110 + np.abs(Y) * 5); D.tvatt((58, 52, 44), .26 * k); D.tvatt((34, 31, 28), .52 * f * ribb * klack * (.30 + .70 * steg(brus(h, B, 16, 110, 4), .22, .85)))
+            f = steg(.80 - np.abs(Y), 0, .10); ribb = .55 + .45 * (np.abs(((Y + 1) * 3.5) % 1 - .5) > .14); klack = .8 + .2 * np.sin(np.arange(B)[None] / B * 2 * np.pi * 110 + np.abs(Y) * 5); D.tvatt((58, 52, 44), .22 * k); D.tvatt((34, 31, 28), .42 * f * ribb * klack * (.30 + .70 * steg(brus(h, B, 16, 110, 4), .22, .85))); D.a = D.a * steg(1 - np.arange(B)[None] / B, .01, .34)
         elif n == "hem": D.tvatt((74, 60, 42), .22 * k * (.75 + .25 * brus(h, B, 12, 30, 3))); D.tvatt((186, 168, 134), .10 * steg(.5 - np.abs(Y), 0, .5) * steg(brus(h, B, 2, 34, 3), .60, .96))
         else: z = (Y + 1) / 2; D.tvatt((58, 51, 41), .55 * steg(.62 * (.5 + .5 * brus(1, B, 1, 50, 4)) - z, 0, .55) * (.5 + .5 * brus(h, B, 9, 14, 3)))                                 # väggen vid nederkanten i bilden
         y = i * (h + 2 * m) + m; C[y - m:y + h + m], A[y - m:y + h + m] = (np.pad(x, ((m, m), (0, 0)) + ((0, 0),) * (x.ndim - 2), mode="edge") for x in (D.c, D.a)); RUTOR["stig_" + n] = [1 - (y + h) / 1024, 1 - y / 1024]
