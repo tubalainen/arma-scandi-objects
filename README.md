@@ -14,7 +14,7 @@ Alla objekt med namnet i Workbench, beskrivning, mått och bilder. Modversionen 
 
 ## Läge
 
-Senaste version på Workshop är 1.0.10 (2026-12-28). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
+Senaste version på Workshop är 1.0.11 (2026-12-29). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
 GUID, prefabnamnen och sökvägarna är oförändrade. De norska, danska och finska objekten och Alko togs bort i 1.0.8.
 
 Pågående arbete. Husen och sakerna är importerade i Arma Reforger Workbench, men det samlade testet i spelet (dörrar,
@@ -44,10 +44,11 @@ Repot fylls på löpande.
 | Maskinhall och fabrik | `SO_Maskinhall_*`, `SO_Fabrik` | vanilla-hallar, nya färger, skyltar och egna påbyggnader |
 | Sjöbod, båthus och eka | `Sjobod/` | egna modeller |
 | Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
-| Fontän och statyn Lommannen | `Structures/Cultural/Nordic/Miljo/` | egna modeller |
+| Torget och parken: fontäner, statyn Lommannen, bronsälg, dalahäst, runstenar, midsommarstång, gatlyktor, soffor, gärdesgård och rabatter | `Structures/Cultural/Nordic/Miljo/`, `Props/Nordic/Miljo/` | egna modeller |
+| Förskolan Älgkalven med gård och 110 lösa föremål | `Houses/Nordic/Forskola/`, `Props/Nordic/Forskola/` | spelets barack omklädd, egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
-| Flik i Game Master, "Swedish Objects", med 225 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
+| Flik i Game Master, "Swedish Objects", med 381 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 
 Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
