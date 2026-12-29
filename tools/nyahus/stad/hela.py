@@ -88,7 +88,7 @@ def hus(k, x0=0, inne=False):
         for m in json.loads(str(np.load(o["npz"])["mats"])):
             if n.startswith(("Door_House_Town", "DoorSet_House_Town")) and "ecal" not in m[1]: b[m[0]] = st(port)
             if n.startswith("Radiator") and "Palet" not in m[1]: b[m[0]] = bs("element")
-            if n.startswith("Win") and "window_white" in m[1]: b[m[0]] = st("fonstervit")
+            if n.startswith("Win") and ("window_white" in m[1] or "window_brown" in m[1]): b[m[0]] = st("port_gron" if "brown" in m[1] else "fonstervit")
         stall(dorr(o["npz"], b, st("guld") if "House_Town" in n else bs("rostfri")) if n.startswith("Door") and "Bars" not in n else spelmodell(o["npz"], b or None), *p, R=o["R"])
     stall(modell(FBX / f"SO_Sta_{fas}.blend"), x0, 0, 0); stall(modell(FBX / f"SO_Sta_Slit_{k.upper()}.blend"), x0, 0, 0)
     if plan:
