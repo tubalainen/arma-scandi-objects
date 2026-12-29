@@ -4,11 +4,11 @@ from pathlib import Path
 sys.dont_write_bytecode = True; H = Path(__file__).resolve().parent; sys.path[:0] = [str(H), str(H.parent)]
 from form import bygg, modell  # noqa: E402
 import form  # noqa: E402
-form.R.update(json.loads((H / "rutor.json").read_text()))
+form.R.update(json.loads((H / "rutor.json").read_text())); form.R.update(json.loads((H / "rutor_hem.json").read_text()))
 from ute import UTE  # noqa: E402
 A = dict(UTE)
 try:
-    from inne import INNE; A.update(INNE)  # noqa: E702
+    from hem import INNE; A.update(INNE)  # noqa: E702
 except ModuleNotFoundError: pass
 arg = sys.argv[sys.argv.index("--") + 1:]
 for n, (fn, *x) in A.items():

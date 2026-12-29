@@ -42,9 +42,39 @@ def lisener():
 
 def sockel():
     """Slätputsad sockel utanför spelets ojämna natursten, ner i marken."""
-    for a, b in ((-6.16, -5.40), (-2.22, 6.23)): lada(a, b, -.05, .185, -4.4, .695, "psock", .012, adr=0)
+    for a, b in ((-6.16, -5.40), (-2.22, 6.23)): lada(a, b, -.05, .185, -4.405, .695, "psock", .012, adr=0)
     for a, b in ((-6.16, -5.40), (-2.22, 6.23)):
         with at(0, 0, .69, rx=-8): lada(a, b, -.04, .20, 0, .014, S_, .002, adr=0)
+
+
+def sockel_runt(butik):
+    """Samma släta sockel längs gavlarna och baksidan, utanpå naturstenen. Husets koordinater. Lucka för portgången och butikens bakdörr."""
+    B_ = [("x", 6.00, 6.235, -8.42, 7.72, 1), ("x", -6.175, -5.97, -6.68, 7.72, -1), ("x", -2.09, -1.86, -8.745, -6.50, -1), ("y", -8.755, -8.50, -2.09, 2.85, -1), ("x", 2.74, 2.87, -8.755, -8.40, 1), ("y", -6.69, -6.48, -6.175, -5.40, -1), ("y", -6.69, -6.48, -2.24, -2.05, -1)]
+    B_ += [("y", -8.425, -8.20, 2.86, 3.52, -1), ("y", -8.425, -8.20, 5.28, 6.235, -1)] if butik else [("y", -8.425, -8.20, 2.86, 6.235, -1)]
+    for ax, a, b, c, d, s in B_:
+        q = (a, b, c, d) if ax == "x" else (c, d, a, b); i_ = B_.index((ax, a, b, c, d, s)); lada(*q, -4.4 + .003 * i_, .690 - .003 * i_, "psock", .012, adr=1 if ax == "x" else 0)
+        yt = b if s > 0 else a                                                              # fallplåt med droppkant
+        for (y0, y1, z0, z1) in ((yt - .19 * s, yt + .016 * s, .688, .702), (yt + .014 * s, yt + .018 * s, .672, .702)): lo, hi = sorted((y0, y1)); lada(*((lo, hi, c, d) if ax == "x" else (c, d, lo, hi)), z0 - .003 * i_, z1 - .003 * i_, S_, .001, adr=1 if ax == "x" else 0)
+        if form.LOD == 0: kol(*q, -4.4, .70, "concrete")
+
+
+def smutsruta(n, p, q, z0, z1, N, u0=0., u1=1.):
+    a, b, c, d = form.R[n]; ruta([(*p, z0), (*q, z0), (*q, z1), (*p, z1)], [(a + (c - a) * u, b + (d - b) * v) for u, v in ((u0, 0), (u1, 0), (u1, 1), (u0, 1))], "fasadsmuts", (*N, 0))
+
+
+def smuts(butik):
+    """Svag smutston ovanför sockeln runt huset och små regnspår under fönsterbleckens ändar."""
+    if form.LOD > 1: return
+    e = .006; i = 0
+    for p, q, N in (((-5.72, 7.533), (-5.62, 7.533), (0, 1)), ((-2.0, 7.533), (5.76, 7.533), (0, 1)), ((6.05, -8.2), (6.05, 7.45), (1, 0)), ((-6.03, -6.5), (-6.03, 7.45), (-1, 0)), ((-1.91, -8.5), (-1.91, -6.5), (-1, 0)), ((-1.9, -8.53), (2.76, -8.53), (0, -1)), *((((2.78, -8.23), (3.52, -8.23), (0, -1)), ((5.30, -8.23), (6.04, -8.23), (0, -1))) if butik else (((2.78, -8.23), (6.04, -8.23), (0, -1)),))):
+        if butik and N == (0, 1) and p[0] > -3: q = (-.20, q[1])
+        L = ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** .5; k = max(1, round(L / 4.)); o = (N[0] * e, N[1] * e)
+        for j in range(k): f = lambda t: (p[0] + (q[0] - p[0]) * t + o[0], p[1] + (q[1] - p[1]) * t + o[1]); w = min(.98, L / k / 4.); u = (i * .37) % (1 - w + .001); smutsruta("s_band", f(j / k), f((j + 1) / k), .70, 1.55 + .12 * (i % 3), N, u, u + w); i += 1
+    F_ = [(x, 5.18, .85 if not butik else 1.02) for x in (-3.92, .27, 3.89)] + ([] if butik else [(x, 1.08, .85) for x in (.27, 3.89)])
+    for x, z, w in F_:
+        for sd in (-1, 1): c = x + sd * (w - .02); h = .62 if z > 2 else .36; smutsruta(f"s_regn{i % 4}", (c - .19, 7.533 + e + .002), (c + .19, 7.533 + e + .002), z - h, z, (0, 1)); i += 1
+    for x0, x1, z, y in ((4.52, 5.50, 5.29, -8.23), (-.23, 1.15, 3.20, -8.53), (-.23, 1.15, 7.37, -8.53), *(() if butik else ((4.52, 5.50, 1.19, -8.23),))):
+        for c in (x0 + .06, x1 - .06): smutsruta(f"s_regn{i % 4}", (c - .17, y - e - .002), (c + .17, y - e - .002), z - (.60 if z > 2 else .42), z, (0, -1)); i += 1
 
 
 def nummer(n, x, z): lada(x - .135, x + .135, 0, .012, z - .105, z + .105, K_ + "bla", .003); bild(f"nr{n}s", x, .0145, z, .25, .192, "sgraf")
@@ -122,7 +152,7 @@ def fasad(butik=False):
             lada(-.20, 4.36, -.01, .07, 3.50, 4.16, "port_gron", .012, adr=0); bild("kond", 2.08, .0725, 3.83, 4.30, .602, "sgraf")
             markis(-.16, 4.32, 3.40), kringla(-1.02, 3.66), nummer(14, -1.55, 2.36), porttelefon(-1.62, 1.62), lada(-1.30, -.90, .0, .014, 1.40, 1.875, "port_gron", .003), bild("oppet", -1.10, .0165, 1.6375, .37, .436, "sgraf")
             for x in (.7, 3.45): vagg_(x, 4.30)
-    tak()
+    tak(), sockel_runt(butik), smuts(butik)
     if form.LOD == 0: kol(-6.16, -5.40, Y - .05, Y + .185, -4.4, .70, "concrete"), kol(-2.22, 6.23, Y - .05, Y + .185, -4.4, .70, "concrete")
 
 

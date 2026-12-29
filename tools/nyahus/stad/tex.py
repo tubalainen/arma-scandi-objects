@@ -34,7 +34,7 @@ im, d = ny(900, 560, (46, 50, 47)); t(d, (900, 90), "Konditoriet bjuder", HAND, 
 for i, (a, b) in enumerate((("Bryggkaffe med påtår", "18"), ("Te", "16"), ("Varm choklad", "25"), ("Kanelbulle", "17"), ("Kardemummabulle", "17"), ("Dammsugare", "15"), ("Prinsesstårta", "32"), ("Budapestbakelse", "32"), ("Ostfralla", "25"), ("Räksmörgås", "65"), ("Mazarin", "18"), ("Saft och bulle, barn", "22"))):
     x, y = 70 + i // 6 * 880, 240 + i % 6 * 125; t(d, (x, y), a, HAND, 60, CREME, "lm", 620); t(d, (x + 780, y), b, HAND, 60, CREME, "rm")
 t(d, (900, 1050), "Semlor från januari till påsk", HAND, 60, GULD); in_("meny", im)
-for i, (a, b) in enumerate((("Kanelbulle", "17:-"), ("Prinsesstårta", "32:-"), ("Dammsugare", "15:-"), ("Mazarin", "18:-"), ("Budapest", "32:-"), ("Ostfralla", "25:-"), ("Chokladboll", "15:-"), ("Limpa", "38:-"))): im, d = ny(160, 90, PAPP); t(d, (160, 62), a, HAND, 48, mx=290); t(d, (160, 130), b, "georgiab", 56, GRON); in_(f"pris{i + 1}", im)
+for i, (a, b) in enumerate((("Kanelbulle", "17:-"), ("Prinsesstårta", "32:-"), ("Dammsugare", "15:-"), ("Mazarin", "18:-"), ("Budapest", "32:-"), ("Ostfralla", "25:-"), ("Chokladboll", "15:-"), ("Limpa", "38:-"), ("Fralla", "6:-"))): im, d = ny(160, 90, PAPP); t(d, (160, 62), a, HAND, 48, mx=290); t(d, (160, 130), b, "georgiab", 56, GRON); in_(f"pris{i + 1}", im)
 
 
 def vav(c, h, w): y, x = np.mgrid[0:h, 0:w]; return np.array(c, "f4") * (1 + .08 * np.sin(x * np.pi / 2) * np.sin(y * np.pi / 2) + G(q.normal(size=(h, w)), 3, mode="wrap") * .2 + G(q.normal(size=(h, w)), 40, mode="wrap") * 1.2)[..., None]

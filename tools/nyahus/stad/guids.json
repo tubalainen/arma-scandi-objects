@@ -1,7 +1,18 @@
 {
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_fasadsmuts.emat": "49D3C515288738CB",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_fonstervit.emat": "742D53494269D4E5",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_golv_furu.emat": "B001E4428E82FD43",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_golv_schack.emat": "5F0914A245F37D70",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_guld.emat": "139634349764305F",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_hgraf.emat": "075A548EEC5B6500",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jbla.emat": "216E1F23E06B1792",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jbrun.emat": "89AF161E1F010ACD",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jgra.emat": "8A10C3B6D20FD815",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jgron.emat": "83F31B8E793AB4A9",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jgul.emat": "067A697D55EFD846",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jrod.emat": "4C08A7D3B26E17FE",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jrosa.emat": "1B32DC2D17E31B9D",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jsvart.emat": "0431CB231B18259B",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_pgron.emat": "B2FA731F464193A3",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_pgul.emat": "F28CA24525A2FA06",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_pljus.emat": "22CFD8D2305E6FEA",
@@ -15,5 +26,7 @@
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tak.emat": "C33E43B2AC4632D5",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_a.emat": "89B67BD7F00F09BF",
  "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_b.emat": "681533BE557E3A3A",
- "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_c.emat": "28811C62204A8FBC"
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_c.emat": "28811C62204A8FBC",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_d.emat": "EB3CAA113DBF5196",
+ "Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_e.emat": "A246AC053B9C23D1"
 }

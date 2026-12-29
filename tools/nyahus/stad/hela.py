@@ -1,6 +1,7 @@
 r"""blender -b --factory-startup --python tools\nyahus\stad\hela.py -- <vy,vy,...> [prov]   Stadskärnehusen: b_* = bostadshuset, k_* = konditorihuset, gata = båda sida vid sida."""
 import sys
 from pathlib import Path
+from mathutils import Matrix
 H = Path(__file__).resolve().parent; sys.path[:0] = [str(H.parent), str(H)]
 from scenrit import *  # noqa: F401,F403
 arg = sys.argv[sys.argv.index("--") + 1:]; VY = arg[0].split(","); PROV = len(arg) > 1 and arg[1] == "prov"; FBX = W / "fbx"
@@ -27,16 +28,57 @@ def skal(o, puts):
         q = M == i
         if not q.any() or any(k in e for k in ("ecal", "PRT_", "MLOD")): continue
         if slot.endswith("Ext_Details"):
-            r = (c[:, 1] > 8.22) & q; sk = r & (c[:, 1] > 12.2) & (c[:, 0] > 2.3) & (c[:, 0] < 3.6) & (c[:, 2] > -.1); ror_ = q & ~r & (c[:, 0] > 5.35) & (c[:, 0] < 5.75) & (abs(c[:, 2]) > 7.55); N[r] = m_(st("tak")); N[q & ~r] = m_(st("pljus")); N[ror_] = m_(bs("platsvart")); N[sk] = m_(st("skorsten")); UV[q & ~r] = np.nan; UV[sk] = np.nan
+            r = (c[:, 1] > 8.22) & q; ror_ = q & ~r & (c[:, 0] > 5.35) & (c[:, 0] < 5.75) & (abs(c[:, 2]) > 7.55); N[r] = m_(st("tak")); N[q & ~r] = m_(st("pljus")); N[ror_] = m_(bs("platsvart")); UV[q & ~r] = np.nan
         elif "_Ext_" in slot: N[q] = m_(st("psock" if "Foundation" in slot else puts)); UV[q] = np.nan
-        else: N[q] = m_(spelmat(e, bool(np.isfinite(UV[q][:, 0, 0]).mean() > .5)))
+        else: N[q] = m_(ton(spelmat(e, bool(np.isfinite(UV[q][:, 0, 0]).mean() > .5)), (.60, .565, .47)) if "Int_Details" in slot else spelmat(e, bool(np.isfinite(UV[q][:, 0, 0]).mean() > .5)))
     k = N >= 0; return lagg(P, F[k], N[k], UV[k], mats, "skal")
+
+
+def ton(m, f):
+    """Samma material, tonat: i spelet lagrets färg i vårt eget barnmaterial."""
+    n = m.name + "_ton"
+    if n in bpy.data.materials: return bpy.data.materials[n]
+    m = m.copy(); m.name = n
+    for x in m.node_tree.nodes:
+        if x.type == "MIX": x.inputs[7].default_value = (*[a * b for a, b in zip(x.inputs[7].default_value, f)], 1)
+    return m
+
+
+def dorr(npz, byt, metall):
+    """Dörr med handtag, lås och gångjärn i metall: små sammanhängande delar för sig."""
+    d = np.load(npz); P, F, M, UV = d["P"], d["F"], d["M"].copy(), d["UV"]; mm = json.loads(str(d["mats"])); _, w = np.unique(P.round(4), axis=0, return_inverse=True); w = w.ravel(); far = np.arange(w.max() + 1)
+    def rot(a):
+        while far[a] != a: far[a] = far[far[a]]; a = far[a]
+        return a
+    for a, b, c in w[F]: far[rot(b)] = rot(a); far[rot(c)] = rot(a)
+    g = np.array([rot(a) for a in w[F[:, 0]]])
+    for k in np.unique(g):
+        q = g == k; m = P[F[q]].reshape(-1, 3); e = m.max(0) - m.min(0)
+        if e.max() < .34 and sorted(e)[0] > .006 and q.sum() >= 24: M[q] = len(mm)
+    mats = [byt[s_] if s_ in byt else None if any(x in e for x in ("ecal", "Palet", "palette", "MLOD")) else spelmat(e, bool(np.isfinite(UV[d["M"] == i][:, 0, 0]).mean() > .5) if (d["M"] == i).any() else False) for i, (s_, e) in enumerate(mm)] + [metall]
+    # Vanillakarmarna har en bakvänd yta i samma plan som framsidan. Spelet ritar inte baksidor; här lyfts varje yta 2 mm, karmarnas 8 mm åt det håll den vetter.
+    T = P[F]; n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; P = (T + n[:, None] * (.008 if "DoorSet" in str(npz) or len(F) < 200 else .002)).reshape(-1, 3); F = np.arange(len(P)).reshape(-1, 3)
+    return lagg(P, F, M, UV, mats, "dorr")
+
+
+def klocka(rel, x, y, z, yaw):
+    """Moraklockan är modens egen modell: läses ur sin FBX."""
+    f = next((W.parents[1] / "mod").rglob("SO_Moraklocka.fbx"), None) or next((W.parent / "gmmeny").rglob("SO_Moraklocka.fbx")); fore = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=str(f)); nya = [o for o in bpy.data.objects if o not in fore]; farg = rel.split("_")[-1][:-3]; t = next(f.parent.rglob(f"SO_Moraklocka_{farg}_BCR.tif"))
+    for o in nya:
+        if o.type != "MESH" or any(q in o.name for q in ("LOD1", "LOD2", "LOD3", "UCX", "UBX", "UTM", "UCL")): bpy.data.objects.remove(o); continue
+        mw = o.matrix_world.copy(); o.parent = None; o.data.transform(mw); o.matrix_world = Matrix.Identity(4); o.data.materials.clear(); o.data.materials.append(bildmat("mora_" + farg, t, (1, 1, 1), .5))
+        zz = [v.co for v in o.data.vertices]; print("KLOCKA", o.name, [round(min(p[i] for p in zz), 2) for i in range(3)], [round(max(p[i] for p in zz), 2) for i in range(3)]); o.location = (x, z, y); o.rotation_euler = (0, 0, -math.radians(yaw))
+
+
+SPARADE = {}
 
 
 def hus(k, x0=0, inne=False):
     namn, fas, puts, port = HUS[k]; D = json.loads((W / f"s_{namn}.json").read_text()); BORT = plan.BORT[k] if plan else ()
     for o in D:
         n = (o.get("ref") or "").split("/")[-1][:-3]; p = (o["p"][0] + x0, *o["p"][1:])
+        if o.get("npz") and n.startswith("Piano_01"): SPARADE[n] = o["npz"]
+        if n.startswith("LampFluorescent") and k == "k" and p[2] > -1: continue
         if not o.get("npz") or n in BORT or any(n.startswith(b[:-1]) for b in BORT if b.endswith("*")) or n.startswith(("SignCommercial", "SignPub")) or n.startswith("Faucet") and 2.9 < p[2] < 3.3: continue
         if "_red" in n and n.startswith("Door"): continue
         if o["vag"] == "" and n == namn: stall(skal(o, puts), *p, R=o["R"]); continue
@@ -44,14 +86,16 @@ def hus(k, x0=0, inne=False):
         for m in json.loads(str(np.load(o["npz"])["mats"])):
             if n.startswith(("Door_House_Town", "DoorSet_House_Town")) and "ecal" not in m[1]: b[m[0]] = st(port)
             if n.startswith("Radiator") and "Palet" not in m[1]: b[m[0]] = bs("element")
-        stall(spelmodell(o["npz"], b or None), *p, R=o["R"])
+            if n.startswith("Win") and "window_white" in m[1]: b[m[0]] = st("fonstervit")
+        stall(dorr(o["npz"], b, st("guld") if "House_Town" in n else bs("rostfri")) if n.startswith("Door") and "Bars" not in n else spelmodell(o["npz"], b or None), *p, R=o["R"])
     stall(modell(FBX / f"SO_Sta_{fas}.blend"), x0, 0, 0)
     if plan:
         for n, x, y, z, yaw in plan.INNE[k]:
-            f = FBX / (n if n.endswith(".blend") else f"SO_{n if '_' in n[:4] else 'Sta_' + n}.blend"); f = f if f.exists() else W.parents[1] / n
+            if n.startswith("spel:"): stall(spelmodell(SPARADE[n[5:]]), x + x0, y, z, yaw); continue
+            f = FBX / (n if n.endswith(".blend") else f"SO_{n if n[:4] in ('Bst_', 'Fsk_') else 'Sta_' + n}.blend"); f = f if f.exists() else W.parents[1] / n
             if f.exists(): stall(modell(f), x + x0, y, z, yaw)
             else: print("SAKNAS", n)
-        for f, x, y, z, yaw in plan.PYNT[k]: prefab(f, x + x0, y, z, yaw)
+        for f, x, y, z, yaw in plan.PYNT[k]: (klocka if "Moraklocka" in f else prefab)(f, x + x0, y, z, yaw)
         if inne:
             for x, y, z, w, l, d in plan.LJUS[k]: lampa(x + x0, y, z, w, l, d)
     elif k == "k": stall(modell(FBX / "SO_Sta_Pratare.blend"), x0 - .9, 0.02, 8.75, 14)
