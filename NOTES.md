@@ -718,6 +718,8 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - **Rättat efter provet:** midsommarstångens blommor drogs isär i vinden (se ovan).
 - `ClutterOccluder 1` håller gräset borta ur rabatter och fontäner när jorden är vänd uppåt. En enstaka tuva kan ändå komma upp nära bassängens kant (gjutjärnsfontänen, f0 i provet).
 - **Gärdesgårdens ändar (ägaren 2026-12-29):** slanorna är sågade lodrätt med ändträ (`kapa()` och `gard_ande()` i `park.py`, texturen `snitt_tex.py`). `Ande_V` är sågad i +x (vänster framifrån), `Ande_H` i -x, `Kort` i båda. Vid grinden: `Ande_H` på +2,4 och `Ande_V` på -2,4. I slänt lutar biten och snittet med marken.
+- **Ärenden:** #12 planen, #15 etapp 1, #16 etapp 2, #17 etapp 3, #18 grästuvan i gjutjärnsfontänen.
+- **Finputs (2026-12-29, #15), gren `miljoobjekt-etapp1-finputs`:** stången har en täckt fläck i blommans färg bakom varje blomma (`flack()` i `vaxter.py`), eftersom genomskinliga kronblad tunnas ut på håll. Fläckarna är större i nivå 2 och 3. Älgen har kluvna klövar och matt brons (egen gren i `kanaler()` i `lom_spel.py`, Lommannen är orörd). Gjutjärn, soffa och rabattjord i `mil_mat.py`, dalahästens flagor i `dala_tex.py` (`FLAG`). Slot: `in_i_mod.py bada slot,puts`.
 - **LOD:** midsommarstången 45 000 / 27 000 / 12 000 / 1 900 trianglar.
 - **Kön:** `vanta_tur()` skriver raden i `queue.txt` och godtar bara ett GO som är nyare än raden. Lägg ingen rad för hand.
 - **In i `mod\`:** `in_i_mod.py bada bilder`, sedan `in_i_mod.py bada slot[,nat]` (hela etappen i en köplats). Efteråt `gen_objektlista.py`.
@@ -765,3 +767,8 @@ Källorna ligger i `tools\forskola\`. Inget finns i `mod\` än, och inget är p�
 
 - Ägaren ordagrant: "allt vi gör ska inte se nytt ut men inte heller allt för slitet/trasigt/använt om jag inte explicit ber om det."
 - I praktiken: lätta skavmärken där händer och skor tar i, lite damm, någon enstaka fläck. Inga kraftigt sotiga eller leriga ytor, inget trasigt, inga bucklor, ingen rost utom en antydan på bultar. Naturliga former och variation är viktigare än mer smuts.
+
+## Arbetsgång: PR och ärende på allt (ägaren 2026-12-29)
+
+- Ägaren ordagrant: "Skapa PRs för allt så att vi ett senare skede enkelt kan mergea och göra en release." och "När du är klar, det ska också finnas issues på allt för spårbarhet".
+- Pusha inte till main. Egen gren i egen worktree, bara egna ändringar, ärendets nummer i varje commit. Merga inget utan ägarens ja.

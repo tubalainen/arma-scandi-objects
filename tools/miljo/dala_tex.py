@@ -169,9 +169,10 @@ lin = lin * (1 - sol) + (lin * .7 + .06) * sol
 v = 1 - np.arange(PX)[:, None] / PX * 1.0
 grå = lin.mean(-1, keepdims=True)
 lin = (lin * .84 + grå * .16) * .82                                          # utomhusfärg efter några år, inte lackad leksak
+FLAG = .768                                                                  # högre = mindre bortflagad färg
 spr = np.asarray(Image.fromarray(((g(300, 14) - .5) * 9).astype(np.float32)))
 spr = np.exp(-(spr / .10) ** 2) * np.clip((g(24, 24) - .60) / .10, 0, 1)    # fina torksprickor längs träet
-flag = np.clip((g(230, 120) * .5 + g(60, 40) * .5 - .715) / .02, 0, 1) * np.clip((g(12, 12) - .55) / .12, 0, 1)      # bortflagad färg
+flag = np.clip((g(230, 120) * .5 + g(60, 40) * .5 - FLAG) / .02, 0, 1) * np.clip((g(12, 12) - .55) / .12, 0, 1)      # bortflagad färg
 lin = lin * (1 - .75 * spr[..., None])
 lin = lin * (1 - flag[..., None]) + np.array([.17, .125, .08]) * (.7 + .6 * pen[..., None]) * flag[..., None]
 smuts = np.clip((.42 - v * M) / .42, 0, 1)[..., None] * .35 * (.5 + g(60, 60))[..., None]
@@ -185,4 +186,4 @@ b8 = lambda a: (np.clip(a, 0, 1) * 255).round().astype("uint8")
 Image.fromarray(b8(np.dstack([sr(lin), .62 + .16 * fl + .10 * flag])), "RGBA").save(ut / "SO_Miljo_Dala_BCR.tif", compression=None)
 Image.fromarray(b8(np.dstack([.5 - dx / l * .5, .5 + dy / l * .5, np.zeros_like(h), np.ones_like(h)])), "RGBA").save(ut / "SO_Miljo_Dala_NMO.tif", compression=None)
 Image.fromarray(b8(sr(lin))).resize((1100, 1100)).save(ut.parent.parent / "t_dalatex.png")
-print("DALA OK")
+print("DALA OK flagat", round(float(flag.mean()) * 100, 2), "%")

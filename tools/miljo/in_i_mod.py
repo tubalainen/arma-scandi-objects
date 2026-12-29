@@ -22,7 +22,7 @@ STANG = re.compile(r"E_SO_Flaggstang_(Flagga|Tom|Vimpel)\.et")
 med = lambda f: "FontanProv" not in f.name and (DEL != "torget" or not PARKFIL.match(f.name))       # provets kopior ska aldrig in
 
 
-def bilder():
+def bilder(SKOTT=SKOTT):
     mall = (MOD / BILD / "SO_Lek_Alg.edds.meta").read_text(encoding="utf-8")
     ark = Image.new("RGB", (1600, 300 * -(-len(SKOTT) // 4)))
     for i, (n, s) in enumerate(SKOTT.items()):
@@ -117,8 +117,63 @@ def installera():
     return True
 
 
+PUTS_NY = {"SO_" + K.OBJ[o]: "gm_" + o for o in ("stang", "alg", "dala", "urnpense", "urnpelar", "urnljung", "soffa", "lykt1", "lykt2", "poll", "kedja")}      # nya menybilder
+
+
+def puts_plats(kort=False):
+    """Finputsningens egen utsättning: bara det som ändrats, på plan mark och i 15 graders slänt."""
+    P = ["f0 font 0.5 205", "f8 font 8 30"] + [f"{k}{g} {o} {max(g, .5)} 205" for k, o in (("s", "stang"), ("a", "alg"), ("d", "dala"), ("b", "rabrak"), ("u", "urnpense"), ("p", "soffa"), ("y", "lykt1")) for g in ((0,) if kort else (0, 15))]
+    P += [] if kort else [f"m{i} {o} 0.5 205" for i, o in enumerate(("urnpelar", "urnljung", "lykt2", "poll", "kedja", "soffslit", "rabrund"))]
+    L = ["12000 ut", "1500 tid 14.5"]
+    for p in P:
+        n, o, g, _ = p.split()
+        if float(g) < 1:
+            L += ["2800 kam %s %s %s" % (n, *K.gmvy(o)), f"700 bild {'mod_' if kort else 'gm_'}{o}"]
+        elif n[0] != "f":
+            a, h, m = {"s": (15, 2, 4), "a": (6.5, 1.5, 1.1), "d": (7.5, 1.5, 1.4), "b": (5, 1.6, .1), "y": (6.5, 1.5, 1.6)}.get(n[0], (3, 1, .45))
+            L += [f"2800 ned {n} {a} 25 {h} {m}", f"700 bild fin_lut_{n}"]
+    if not kort:
+        for n in ("f0", "f8"):                                              # tuvan i bassängen: runt om, uppifrån
+            L += [x for i, (x_, z_) in enumerate(((2.2, 2.2), (-2.2, 2.2), (-2.2, -2.2), (2.2, -2.2))) for x in (f"2200 kam {n} {x_} 2.6 {z_} 0 .4 0", f"500 bild fin_{n}_{i}")]
+        L += ["2500 kam a0 .9 .55 1.9 -.1 .82 .4", "600 bild fin_klov1", "2500 kam a0 -2.6 1.3 .7 -1.4 .80 -.2", "600 bild fin_klov2", "2500 kam a0 .2 1.6 2.9 -.2 1.2 0", "600 bild fin_algnara", "2500 kam d0 -.2 1.9 2.2 .05 1.7 0", "600 bild fin_dala",
+              "2500 kam b0 1.4 1.1 1.7 0 .1 0", "600 bild fin_rab", "2500 kam u0 .35 1.35 .9 0 .85 0", "600 bild fin_urna", "2500 kam p0 1.6 .9 .9 .5 .5 0", "600 bild fin_soffa", "2500 kam y0 1.0 3.0 1.7 0 3.0 .4", "600 bild fin_lykta", "2500 kam m4 .6 .95 1.0 .35 .6 0", "600 bild fin_kedja", "2500 kam s0 2.2 6.4 3.0 1.0 6.6 0", "600 bild fin_krans"]
+        import math
+        for d, n in ((15, 2), (30, 4), (60, 8), (100, 8)):                    # flera håll: på något av dem är sikten fri
+            L += [x for i in range(n) for x in (f"2200 kam s0 {d * math.sin(2 * math.pi * i / n + .3):.1f} {2 if d < 40 else 4} {d * math.cos(2 * math.pi * i / n + .3):.1f} 0 4.5 0", f"500 bild fin_stang_{d}_{i}")]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+
+
+def puts_import():
+    puts_plats()
+    K.bygg("park")
+    D = SRC / K.A / "Data"
+    return K.imp(("Alg_Brons", "Midsommarstang", "Fontan"), [D / f"SO_Miljo_{t}_{k}.tif" for t in ("AlgBrons", "AlgBerg", "Dala") for k in ("BCR", "NMO")])
+
+
+def puts_prov():
+    puts_plats()
+    K.bygg("park")
+    return K.spel(rensa=False)
+
+
+def puts_in():
+    bilder(PUTS_NY)
+    if not K.imp((), [SRC / BILD / f"{n}.tif" for n in PUTS_NY]):
+        return False
+    for f in (MOD / K.A / "Data").glob("SO_*.emat.meta"):                      # metafiler från gamla vindprov: deras material finns inte
+        if re.fullmatch(r"SO_([GST]\d+|Lag)\.emat\.meta", f.name) and not f.with_suffix("").exists():
+            f.unlink()
+            print("bort", f.name)
+    return dampa() and installera()
+
+
+def puts_mod():
+    puts_plats(True)
+    return K.prov_mod("park", False, False)
+
+
 def slot(steg=()):
-    K.vanta_tur(f"etapp 1: {sys.argv[1]} in i mod, prov", 22)
+    K.vanta_tur("etapp 1: finputs in i mod, prov" if "puts" in steg else f"etapp 1: {sys.argv[1]} in i mod, prov", 14 if "puts" in steg else 22)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
@@ -128,7 +183,7 @@ def slot(steg=()):
             for f in (CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt", *(MOD / "PrefabsEditable/Auto/Props/Nordic/Utemiljo").glob("E_SO_Flaggstang_*.et")):
                 shutil.copy2(f, kopia / f.name)
             ny = tuple(f"Gardesgard_{x}" for x in ("Ande_V", "Ande_H", "Kort"))
-            for s, f in (*((("import", lambda: K.imp(ny, [SRC / K.A / f"Data/SO_Miljo_GardSnitt_{k}.tif" for k in ("BCR", "NMO")])), ("gard", K.spel_gard), ("beskar", lambda: bilder() or True)) if DEL == "bada" else ()), ("bilder", lambda: K.imp((), tif)), ("dampa", dampa), ("installera", installera), *((("torget", lambda: K.prov_mod("torget", True, False)), ("park", lambda: K.prov_mod("park", True, False))) if DEL == "bada" else (("prov", lambda: K.prov_mod(DEL)),)), *((("nat", K.nat),) if "nat" in steg else ())):
+            for s, f in (("import", puts_import), ("prov", puts_prov), ("in", puts_in), ("mod", puts_mod)) if "puts" in steg else (*((("import", lambda: K.imp(ny, [SRC / K.A / f"Data/SO_Miljo_GardSnitt_{k}.tif" for k in ("BCR", "NMO")])), ("gard", K.spel_gard), ("beskar", lambda: bilder() or True)) if DEL == "bada" else ()), ("bilder", lambda: K.imp((), tif)), ("dampa", dampa), ("installera", installera), *((("torget", lambda: K.prov_mod("torget", True, False)), ("park", lambda: K.prov_mod("park", True, False))) if DEL == "bada" else (("prov", lambda: K.prov_mod(DEL)),)), *((("nat", K.nat),) if "nat" in steg else ())):
                 ok = f()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
