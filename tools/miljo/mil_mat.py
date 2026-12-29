@@ -36,7 +36,7 @@ MAT.update({                                                                 # v
     "StangSkugga": (SD + "Wood/ST_WoodPlain_Rough_01", (.120, .118, .058), 1, 1.3, 0),       # virket innanför lövet: brungrönt, varken ljust eller svart mellan bladen
 })
 MAT.update({                                                                 # stadspark.py (etapp 2)
-    "PavVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.86, .80, .66), 1, 1.25, 0),            # bruten vit linoljefärg
+    "PavVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.86, .81, .73), 1, 1.25, 0),            # bruten vit linoljefärg
     "PavGron": (SD + "Wood/ST_WoodPlain_Clean_01", (.13, .22, .15), 1, 1.2, 0),
     "PavTak": (SD + "Metal/ST_Metal_Hammer_01", (.115, .165, .135), 2, 1.7, .05),            # målad plåt
     "PavSten": (SD + "Stone/Granite_01", (.50, .48, .45), 2, 1.1, 0),
@@ -126,8 +126,8 @@ VAXT = {
 """),
     "VxGras": ("Assets/Clutter/Vegetation/Grass/Arrhenatherum_elatius/Data/c_Arrhenatherum_elatius_polyplane.emat", " Color 1.15 1.2 0.95 1\n CastShadow 1\n"),
     **{b: (None, f""" Color 0.75 0.75 0.75 1
- SpecularMul 0.4
- RoughnessScale 1
+ SpecularMul {.12 if b == "Blom4" else .4}
+ RoughnessScale {1.4 if b == "Blom4" else 1}
  BCRMap "#{b}_BCR"
  OpacityMap "#{b}_A"
  ThicknessScale 0.4

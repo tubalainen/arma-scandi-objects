@@ -102,6 +102,8 @@ def kyrkplan(P):
 def satt(kort=False):
     if kort == "kyrk":
         P = [p for p in plats() if p.split()[1] in KYRK and p[0] != "f"]
+        i, j = (next(k for k, p in enumerate(P) if p.split()[1] == o) for o in ("grav4", "jarn"))
+        P[i], P[j] = P[j], P[i]                                              # kalkstenen stod i högt gräs och syntes inte
         K.PLATS_PARK, K.plan_park = P, lambda: kyrkplan(P)
         return
     P = plats(kort)

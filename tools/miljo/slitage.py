@@ -295,11 +295,12 @@ def mala(IN, grupp):
     ru += t * 25
     malat = arI("PavVit", "PavGron", "BroRacke", "SoffaTra")
     golv, benk = arI("PavGolv", "BroTra"), arI("SoffaTra")
-    flag = brus(.045, fro=14, okt=3) * .65 + .35 * brus(.5, fro=15)
+    flag = brus(.075, fro=14, okt=4) * .65 + .35 * brus(.5, fro=15)
     kant = np.clip(.45 * np.clip(up, 0, 1) + .35 * (1 - sm(.05, .4, y - bott[C])) + .25 * vra, 0, 1)
-    lav = np.where(malat, sm(.77 - .16 * kant + .07 * benk, .795 - .16 * kant + .07 * benk, flag) * .85, lav)
+    lav = np.where(malat, sm(.74 - .18 * kant + .07 * benk, .765 - .18 * kant + .07 * benk, flag), lav)
     f *= (1 + malat * (.22 * (stort - .5) + .25 * (sm(.3, .8, mel) - .5)))[:, None]
-    mul(malat * (.25 + .5 * sm(.35, .75, 1 - stort)), (.84, .82, .70))
+    mul(malat * (.25 + .6 * sm(.35, .75, 1 - stort)), (.72, .70, .60))
+    mul(malat * .8 * (1 - sm(.0, .45, y - bott[C])) * (.4 + .6 * mel), (.55, .55, .45))   # smutsigare nertill
     f = np.where((tra & (up < -.6))[:, None], f ** .55, f)                   # undersidor och innertak: torrt, bara lite gulnat
     gang = golv * np.clip(up, 0, 1) * np.exp(-(np.minimum(np.abs(x), np.abs(z)) / .7) ** 2)      # där folk går: ljusare och blankare
     f *= (1 + .35 * gang * mel)[:, None]

@@ -154,7 +154,7 @@ def bygg(del_="torget"):
             m.write_bytes(b)
     for f in (MOD / A).rglob("*"):                                           # det som redan ligger i mod\ (gjutjärnsfontänen, Lommannen): utan modellerna syns de inte i provet. mod\ läses bara
         m = SRC / f.relative_to(MOD)
-        if f.is_file() and not m.exists():
+        if f.is_file() and not m.exists() and not (f.suffix in (".xob", ".txo") and (IN / f.relative_to(MOD)).with_suffix(".fbx").exists()):   # gamla byggda modeller ur mod\ skulle hindra importen
             m.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, m)
     urdata = gor_e.G.data

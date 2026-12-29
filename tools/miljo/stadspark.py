@@ -228,7 +228,7 @@ def damm():
         n = VARV[l]
         ring = lambda R, sg, mat: yta(m, [[P(2 * pi * i / n, d + .02 * sin(9 * 2 * pi * i / n + 7 * y), y) for i in range(n)] for d, y in R], mat, l, sg)
         ring([(.52, -1.30), (.36, -.30), (.30, .10), (.26, .30)], -1, "DammStenMork")
-        ring([(.02, .36), (-.06, .27), (-.20, .22), (-.60, .20), (-1.30, .19), (-1.72, .19)], 1, "DammBotten")     # ovanför marken även i 6 graders slänt: annars sticker kartans gräs upp genom vattnet
+        ring([(.02, .36), (-.06, .27), (-.20, .22), (-.60, .20), (-1.30, .19), (-1.72, .19)], -1, "DammBotten")    # ytan måste vara vänd uppåt: annars syns den inte och håller inte undan gräset
         yta(m, [[(x, .31, z) for x, _, z in (P(2 * pi * i / n, d, 0) for i in range(n))] for d in (.27, .0)], "DammStenMork", l, -1)
     # stenarna runt kanten: två skift, inget är lika
     M_ = 720
@@ -259,7 +259,7 @@ def damm():
     for l in ALL:
         n = VARV[l]
         vag = lambda x, z: .0022 * sin(5.1 * x + 2.2 * z) + .0016 * sin(-3.3 * x + 6.4 * z + 1)
-        yta(m, [[(x * k, VATTEN + (vag(x * k, z * k) if l < 2 else 0), z * k) for x, z in (strand(2 * pi * i / n, .15) for i in range(n))] for k in ((1, .85, .7, .55, .4, .25, .12, 1e-4) if l < 2 else (1, .5, 1e-4))], "FontVatten", l, 1)
+        yta(m, [[(x * k, VATTEN + (vag(x * k, z * k) if l < 2 else 0), z * k) for x, z in (strand(2 * pi * i / n, .15) for i in range(n))] for k in ((1, .85, .7, .55, .4, .25, .12, 1e-4) if l < 2 else (1, .5, 1e-4))], "FontVatten", l, -1)
     m.build()
 
 
