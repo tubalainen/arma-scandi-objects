@@ -19,13 +19,13 @@ def skylt(n, x, z, w, y, k="stal", lut=0):
 def plattak():
     """Korrugerad plåt i två varv med överlapp, spikad i vågtopparna, rost i skarvar och kanter."""
     n = form.nn(4, 2) if form.LOD < 2 else 0; X0, X1 = -1.47, 1.49; V = 39; per = (X1 - X0) / V; X = [X0 + per * i / n for i in range(V * n + 1)] if n else [X0, X1]; amp = .009 if n else 0
-    for y0, y1, d in ((-1.52, .08, .062), (-.06, 1.56, .046)):
+    for y0, y1, d in ((-1.52, .08, .084), (-.06, 1.56, .068)):
         f = lambda x, y, k=0: (x, y, tak(0) - .215 * y + d + amp * sin((x - X0) / per * 2 * pi) + k)
         for a, b in zip(X, X[1:]):
             for p, q in ((y0, (y0 + y1) / 2), ((y0 + y1) / 2, y1)): g = lambda x: (-amp * 2 * pi / per * cos((x - X0) / per * 2 * pi), .215, 1); P = [(a, p), (b, p), (b, q), (a, q)]; ruta([f(*c) for c in P], [(c[0], c[1]) for c in P], "jplat", g((a + b) / 2)); ruta([f(*c, -.0015) for c in P], [(c[0], c[1]) for c in P], "jplat", tuple(-v for v in g((a + b) / 2)))
     if form.LOD == 0:
         for i, y in enumerate((-1.36, -.70, -.02, .66, 1.40)):
-            for k in range(13): x = X0 + per * (3 * k + 1.25); klump(x + .002, y + .012 * sin(k * 2.7 + i), tak(0) - .215 * y + (.072 if y < .05 else .056), .012, .012, .004, "jrost")
+            for k in range(13): x = X0 + per * (3 * k + 1.25); klump(x + .002, y + .012 * sin(k * 2.7 + i), tak(0) - .215 * y + (.094 if y < .05 else .078), .012, .012, .004, "jrost")
 
 
 def papptak():
@@ -96,7 +96,7 @@ def torn_b():
     for r, pl, a, b in (("o", 1.150, -1.10, 1.17), ("v", -1.112, -1.17, 1.10), ("s", -1.168, -1.10, 1.07)): panel(r, pl, a, b, 4.62, 5.86)
     for r, pl, a, b in (("o", 1.150, -1.10, 1.17), ("v", -1.112, -1.17, 1.10), ("s", -1.168, -1.10, 1.07)): panel(r, pl, a, b, 7.06, 7.24 if r != "s" else 7.66)
     for a, b in ((-1.10, -.72), (.75, 1.17)): panel("n", 1.090, a, b, 4.62, 5.86)
-    for x, y, sx, sy in ((1.150, -1.168, 1, -1), (-1.112, -1.168, -1, -1)): c = sorted((x - sx * .09, x + sx * .030)); d = sorted((y + sy * .002, y + sy * .030)); lada(*c, *d, 4.60, 5.88, "jvit", .003, adr=2); c = sorted((x + sx * .002, x + sx * .0295)); d = sorted((y - sy * .09, y + sy * .001)); lada(*c, *d, 4.60, 5.879, "jvit", .003, adr=2)
+    for x, y, sx, sy in ((1.150, -1.168, 1, -1), (-1.112, -1.168, -1, -1), (1.150, 1.090, 1, 1), (-1.112, 1.090, -1, 1)): c = sorted((x - sx * .09, x + sx * .030)); d = sorted((y + sy * .002, y + sy * .030)); lada(*c, *d, 4.60, 5.88, "jknut", .003, adr=2); c = sorted((x + sx * .002, x + sx * .0295)); d = sorted((y - sy * .09, y + sy * .001)); lada(*c, *d, 4.60, 5.879, "jknut", .003, adr=2)
     with vid("s", -1.168): skylt("s_12", .42, 5.40, .30, .0235, lut=-1)
     with vid("n", 1.090): skylt("s_risk", .95, 5.55, .26, .0235)
 
