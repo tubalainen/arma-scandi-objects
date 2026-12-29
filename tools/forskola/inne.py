@@ -125,7 +125,8 @@ def jacka(x, y, z, mat, L=.42, regn=False):
         k_ = (.90 + .14 * q.random(), .012 * q.random())
         ror([(x + s * .060, y, z - .072), (x + s * .090, y + .008, z - .15), (x + s * (.098 + k_[1]), y + .016, z - .22), (x + s * .094, y + .024 + k_[1], z - .29), (x + s * .100, y + .030, z - L * .93)], .029, mat, 12, .03, 3, ovalt=.86, r1=.024)
         loft([(x + s * .100, y + .030, z - L * .93 - .022, .021, .020), (x + s * .100, y + .030, z - L * .93, .026, .025)], K_ + "morkgra", 12)
-    klump(x + .006 * sin(fas), y + .022, z - .095, .060, .032, .055, mat, .5, 3)                       # luvan
+    lx = x + .006 * sin(fas)                                                         # luvan: hänger platt med öppningen framåt
+    loft([(lx, y + .030, z - .175, .022, .012), (lx, y + .036, z - .165, .050, .022), (lx, y + .040, z - .135, .066, .030), (lx, y + .038, z - .100, .067, .031), (lx, y + .030, z - .070, .056, .027), (lx, y + .022, z - .052, .034, .018)], mat, 24)
     ror([(x, y + .057, z - .12), (x + v, y + .061, z - L * .6), (x, y + .056 + v, z - L + .015)], .0035, K_ + ("creme" if not regn else "svart"), 6)
     for s in (-1, 1):
         lada(x + s * .06 - .028, x + s * .06 + .028, y + .044, y + .052, z - L * .82, z - L * .70, mat, .003)
@@ -139,8 +140,9 @@ def MOD_rnd():
 def stovel(x, y, z, f, rz=0, s=1.):
     with at(x, y, z, rz=rz, s=s):
         platta([(px, py + .035) for px, py in runda(.062, .165, .03, k=5)], 0, .012, K_ + "creme", .003)
-        loft([(0, .035, .012, .029, .079), (0, .036, .03, .030, .078), (0, .024, .055, .029, .062), (0, .0, .08, .030, .038), (0, -.008, .11, .032, .036), (0, -.008, .185, .036, .040)], K_ + f, 18)
-        svarv([(.034, 0), (.0385, .002), (.0385, .012), (.034, .014)], K_ + "creme", 16, x=0, y=-.008, z=.176)
+        loft([(0, .035, .012, .029, .079), (0, .036, .03, .030, .078), (0, .024, .055, .029, .062), (0, .0, .08, .030, .038), (0, -.008, .11, .032, .036), (0, -.008, .184, .037, .038)], K_ + f, 20)
+        svarv([(.034, 0), (.0405, .002), (.0405, .016), (.037, .018), (.033, .016)], K_ + "creme", 20, x=0, y=-.008, z=.172, tat=False)
+        loft([(0, -.008, .184, .0345, .0345), (0, -.008, .1862, .0345, .0345)], K_ + "svart", 20)          # mörkt skaft
 
 
 @sliten("plast")
@@ -152,9 +154,34 @@ def sko(x, y, z, f, rz=0):
             lada(-.015, .015, .012 + i * .013, .018 + i * .013, .040 - i * .005, .052 - i * .005, K_ + "ljusgra", .001)
 
 
-def mossa(x, y, z, f, f2):
-    loft([(x, y, z, .075, .085), (x, y, z + .035, .078, .088), (x, y, z + .075, .058, .066), (x, y, z + .10, .02, .024)], "tyg:" + f, 18)
-    klump(x, y, z + .115, .022, .022, .022, "tyg:" + f2, .2)
+def mossa(x, y, z, f="gul", rz=0, boll="plysch_creme"):
+    """Barnmössa som ligger och slaknar: uppvikt ribbad mudd, stickad kulle som sjunkit åt sidan, garnboll."""
+    n = form.nn(56, 14)
+    fas, q = MOD_rnd() * 6, MOD_rnd()
+    lut = .020 + .016 * q
+    #    höjd, halvbredd, halvdjup, ribba
+    S = [(.004, .074, .060, .5), (.0, .080, .066, 1), (.012, .087, .072, 1), (.030, .088, .073, 1), (.044, .084, .070, 1), (.047, .078, .064, .7), (.045, .076, .062, 0),
+         (.060, .083, .070, 0), (.080, .082, .069, 0), (.100, .071, .059, 0), (.114, .050, .042, 0), (.120, .026, .022, 0), (.121, .006, .006, 0)]
+    if form.LOD:
+        S = S[1::2] + S[-1:]
+    bm = bmesh.new()
+    R_ = []
+    for h, a, b, r in S:
+        k = max(0, h - .046) / .075                                                 # kullen lutar och får mjuka bucklor, mudden är styv
+        rad = []
+        for i in range(n):
+            v = 2 * pi * i / n
+            m = 1 + (.030 * (1 if sin(v * 14) > 0 else -1) * r if form.LOD == 0 else 0) + k * (.07 * sin(2 * v + fas) + .045 * sin(3 * v + 2 * fas) + .02 * sin(7 * v + fas))
+            hh = h + k * (.012 * sin(v + fas) + .006 * sin(3 * v + fas))
+            rad.append(bm.verts.new((a * m * cos(v) + lut * k * k * 1.6, b * m * sin(v) + .010 * k * sin(fas), hh)))
+        R_.append(rad)
+    for a, b in zip(R_, R_[1:]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bm.faces.new(R_[0][::-1]), bm.faces.new(R_[-1])
+    with at(x, y, z, rz=rz):
+        form.obj(bm, "stick_" + f, 60, adr=2)
+        klump(lut * 1.6 + .004, .010 * sin(fas), .134, .023, .023, .020, boll, .45, 3)
 
 
 @sliten("plast", bar=False)
@@ -195,7 +222,7 @@ def kapprad(n0, tom=()):
         elif r == 1:
             sko(x - .045, .2, .158, "bla", 3), sko(x + .035, .205, .158, "bla", -4)
         elif r == 2:
-            stovel(x - .05, .15, .043, "rod", 0), stovel(x + .04, .155, .043, "rod", 7), mossa(x, .27, .303, "senap", "rott")
+            stovel(x - .05, .15, .043, "rod", 0), stovel(x + .04, .155, .043, "rod", 7), mossa(x, .235, .303, ("gul", "bla", "rod", "gra")[k // 4 % 4], 25 * (k % 5) - 50, ("plysch_creme", "plysch_ljusgra")[k // 4 % 2])
         else:
             sko(x - .045, .2, .043, "orange", 5), sko(x + .04, .2, .158, "morkgra", -4)
     kol(-W / 2, W / 2, 0, .36, 0, .30), kol(-W / 2, W / 2, 0, .36, .97, 1.24), kol(-W / 2, W / 2, 0, .02, .30, .97)
@@ -1015,7 +1042,7 @@ def utkladning():
             else:
                 riddare()
     svarv([(.13, 0), (.165, .17), (.170, .185), (.160, .185), (.125, .01), (0, .01)], "bjork", 24, x=-.36, y=.02, z=.012)
-    mossa(-.41, .04, .11, "senap", "rott")
+    mossa(-.41, .04, .11, "rod", 40)
     with at(-.31, -.02, .10, rx=12, ry=10):                                           # trollkarlshatt
         svarv([(.115, 0), (.118, .004), (.070, .012), (.046, .10), (.024, .19), (.0, .26)], "tyg:blatt", 26, 60, tat=False)
         for a, h in ((.4, .05), (1.5, .10), (2.4, .045), (3.3, .13)):

@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 UT = ROOT / ".tmp/forskola/tex"
 UT.mkdir(parents=True, exist_ok=True)
-VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum", "plysch", "lek"]
+VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum", "plysch", "lek", "stick"]
 las = lambda n: Image.open(HERE / f"kalla/{n}.jpg").convert("RGB")
 F = lambda n, s: ImageFont.truetype(f"C:/Windows/Fonts/{n}.ttf", s)
 RF = HERE / "rutor.json"
@@ -309,6 +309,20 @@ if "plysch" in VAL:                                                            #
     vav = np.sin(n_ * 2 * np.pi / 8)[None] * np.sin(n_ * 2 * np.pi / 8)[:, None]
     v = 205 * (1 + lock * (.045 + .015 * tova) * (1 - .8 * slit) + b3(90, 4) * .010 - .045 * tova * (1 - slit) + slit * (.07 + vav * .03))
     spara("Plysch", np.dstack([v * (1 + .01 * slit), v, v * (1 - .05 * slit)]), .99, lock * (.38 + .55 * tova) * (1 - .8 * slit) + vav * .30 * slit - slit * 2.0 + tova * 1.2)
+
+if "stick" in VAL:                                                            # slätstickning, 8 cm: 16 maskor i bredd och 20 varv
+    N = 1024
+    b3 = lambda s, seed: (lambda a: a / a.std())(G(np.random.default_rng(seed).normal(size=(N, N)).astype(np.float32), s, mode="wrap"))
+    X, Y = np.meshgrid(np.arange(N, dtype=np.float32) / N, np.arange(N, dtype=np.float32) / N)
+    X, Y = X + b3(26, 1) * .0011, Y + b3(26, 2) * .0014                          # ojämna maskor, handstickat
+    u, w = np.abs((X * 16) % 1 - .5) * 2, Y * 20                                 # u: 0 mitt i maskan, 1 mellan maskorna
+    garn = .5 + .5 * np.cos(2 * np.pi * (w + u * .75))
+    form_ = np.clip(1 - np.abs(u - .5) * 1.7, 0, 1) ** .6
+    fiber = np.cos(2 * np.pi * (w * 5 - u * 4)) * .10 + b3(1.0, 3) * .07
+    h = garn ** .7 * form_ + fiber * form_
+    ludd = np.clip((b3(5, 4) - 1.1) / 1.2, 0, 1)
+    v = 212 * (.60 + .40 * np.clip(h, 0, 1.1)) * (1 + b3(60, 5) * .018 + ludd * .06)
+    spara("Stick", np.dstack([v, v, v * .985]), .96, h * 7 * (1 - .4 * ludd), 1.0)
 
 if "farg" in VAL:                                                             # 4 x 4 rutor à 512
     K = 512

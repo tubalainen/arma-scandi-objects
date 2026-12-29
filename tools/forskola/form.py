@@ -47,7 +47,7 @@ def lekruta(mat):
         return None
     f = "ljusgra" if mat[5:] == "nalle" else mat[5:]
     return next(((s + f, n) for s, n in ((LEK[-1][0], {"tra": 2, "tyg": 0}.get(LEK[-1][0], 1)), ("plast", 1)) if f"lek_{s}{f}{n}" in R), None)
-STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "plysch": (.25, .25), "lek": (.30, .30)}       # meter per ruta eller upprepning
+STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "plysch": (.25, .25), "stick": (.08, .08), "lek": (.30, .30)}       # meter per ruta eller upprepning
 KANTVINKEL = 50
 
 

@@ -118,6 +118,7 @@ def plan(steg):
     elif steg == "ljus2":                                                         # starkare lampor mot spelets egen barack, dag och natt; sedan trapporna i backe
         rum = ("lingonet", "blabaret2", "korridor", "matrum")
         L += vy("b9", {f"van_{n}": RUM["in_" + n] for n in rum}, 3500)
+        L += vy("h0", {f"p3_{n}": RUM[n] for n in ("hus_entre", "hus_fram2", "hus_bak2", "vx_pelargon", "nara_krokar", "in_kapprum")}, 3000)      # gräset vid rampen och altanen, gardinen, mössorna
         for tid in (14.5, 23):
             L += [f"2500 tid {tid}"]
             for lv, r in ((8, 7), (10, 7), (11, 7), (12, 7)):

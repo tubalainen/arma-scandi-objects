@@ -133,10 +133,10 @@ def gardin(a, b, z0, z1, tyg):
         ror([(x + (.05 if x < a else -.05), 0, zt), (x + (.05 if x < a else -.05), Y, zt)], .006, "stal", 8)
     for s in (-1, 1):
         x0 = a - .27 if s < 0 else b - .07
-        w = .34
+        w, dj = .34, .55 if tyg == "ravar" else 1                                  # grundare veck: djupa veck skymmer halva rävar från sidan
         def F_(u, v, x0=x0, s=s):
             bredd = 1 - .16 * sin(pi * min(1, v * 1.15)) + .05 * v
-            return (x0 + w / 2 + (u - .5) * w * bredd + .008 * sin(v * 5 + fas), Y + .003 + (.009 + .008 * v) * sin(u * 2 * pi * 2.4 + fas + s + .5 * sin(v * 3)) + .002 * sin(u * 17 + v * 6), zt + .012 - (zt - z0 + .13) * v + .006 * sin(u * 9 + fas) * v)
+            return (x0 + w / 2 + (u - .5) * w * bredd + .008 * sin(v * 5 + fas), Y + .003 + dj * (.009 + .008 * v) * sin(u * 2 * pi * 2.4 + fas + s + .5 * sin(v * 3)) + .002 * sin(u * 17 + v * 6), zt + .012 - (zt - z0 + .13) * v + .006 * sin(u * 9 + fas) * v)
         tygnat(F_, 1, 3, 40, 2, tyg, .80, 1, .10)
     W = b - a + .56
     k = max(1, round(W / .46))

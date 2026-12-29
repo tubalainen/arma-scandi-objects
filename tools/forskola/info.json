@@ -2985,14 +2985,16 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_grafik_A33EB11F179BBC63",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_creme_734584967061F8DF",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
+   "SO_Fsk_stick_gul_410BE93A2E86F96D",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   17492,
-   7566,
-   4850,
+   19680,
+   8890,
+   5550,
    420
   ],
   "yta": [
@@ -3057,14 +3059,16 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_grafik_A33EB11F179BBC63",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_ljusgra_104AF5758062BC55",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
+   "SO_Fsk_stick_bla_76BB1DC9FD3684A6",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   14462,
-   6038,
-   3918,
+   16142,
+   6974,
+   4402,
    420
   ],
   "yta": [
@@ -3129,14 +3133,18 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_grafik_A33EB11F179BBC63",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_creme_734584967061F8DF",
+   "SO_Fsk_plysch_ljusgra_104AF5758062BC55",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
+   "SO_Fsk_stick_gra_ABCE549C9B359BEE",
+   "SO_Fsk_stick_rod_FCE160A96FEB5512",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   14962,
-   6478,
-   4110,
+   18738,
+   8166,
+   5078,
    420
   ],
   "yta": [
@@ -5164,9 +5172,9 @@
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   11064,
-   5444,
-   3220,
+   13790,
+   6964,
+   4180,
    420
   ],
   "yta": [
@@ -5753,14 +5761,16 @@
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_creme_734584967061F8DF",
    "SO_Fsk_stal_ACC5CE6D89F63760",
+   "SO_Fsk_stick_rod_FCE160A96FEB5512",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   18052,
-   8504,
-   5169,
-   815
+   19604,
+   8952,
+   5461,
+   807
   ],
   "yta": [
    "wood"

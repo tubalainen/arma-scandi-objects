@@ -319,6 +319,11 @@ def kring_huset():
             ut_ += dekal(f"kring:{sida}:{i}", "matta", (sida * 6.35, 3, -14.9 + i * 3.93), L, 7, 90 * (i % 4), "  ")
         for i in range(3):
             ut_ += dekal(f"kring2:{sida}:{i}", "matta", ((i - 1) * 3.6, 3, 12.65 if sida > 0 else -15.05), L, 7, 90 * (i % 4), "  ")
+    for i, z in enumerate((17.3, 20.6)):                                            # rampen vid entrén och gången fram till den
+        ut_ += dekal(f"kringfram:{i}", "matta", (0, 3, z), L, 10, 90 * i, "  ")
+    ut_ += dekal("kringbak", "matta", (0, 3, -19.4), L, 10, 90, "  ")                # altanens trall och ramp
+    for i, (x, z, sk, yaw) in enumerate(((.15, 18.9, 2.6, 10), (-.2, 20.7, 2.4, 100), (.1, 22.4, 2.2, 200), (0, -20.2, 2.4, 60))):
+        ut_ += dekal(f"kringstig:{i}", "barmark", (x, 3.02, z), sk, 10, yaw, "  ")     # upptrampat där alla går
     return ut_
 
 
