@@ -7,8 +7,10 @@ from fnmatch import fnmatch
 from pathlib import Path
 sys.dont_write_bytecode = True; sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
-sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline/tools"), str(HERE), str(ROOT / "tools/butik"), str(ROOT / "tools/objektlista")]
-import hier, rdb, wb  # noqa: E401,E402
+sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline/tools"), str(HERE), str(ROOT / "tools/butik"), str(ROOT / "tools/objektlista"), str(ROOT / "tools/ljus")]
+import math
+import dampa, hier, rdb, wb  # noqa: E401,E402
+from PIL import Image  # noqa: E402
 import vanilj as V  # noqa: E402
 MOD, T = ROOT / "mod/SkandinaviskaObjekt", ROOT / ".tmp/nyahus"; F, TEX = T / "fbx", T / "in"
 R = rdb.parse_rdb(wb.Install().game_addons / "data" / "resourceDatabase.rdb")
@@ -23,6 +25,7 @@ for pre, d in MAPP.items():
     s = importlib.util.spec_from_file_location("m_" + d, HERE / d / "mat.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
     YTOR.update({f"{pre}_{n}": v for n, v in m.MAT.items()}); STYRKA.update({f"{pre}_{n}": v for n, v in getattr(m, "STYRKA", {}).items()})
     GUIDS.update({k: v for k, v in json.loads((HERE / d / "guids.json").read_text()).items()})
+ANDRAS = {k: v for k, v in GUIDS.items() if k.startswith(("Prefabs/", "Assets/"))}                  # filer hos de andra hustyperna
 ALLT = {}
 for f in sorted(F.glob("info*.json"), key=os.path.getmtime): ALLT.update(json.loads(f.read_text()))
 
@@ -30,6 +33,14 @@ for f in sorted(F.glob("info*.json"), key=os.path.getmtime): ALLT.update(json.lo
 def ref(p):
     """Referens till en fil i spelet eller i modden."""
     return f"{{{R[p]}}}{p}" if p in R else imod(p)
+
+
+INOMHUS = ("Bst_puts", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
+
+
+def dov(c, tx):
+    """Utomhusytor lika ljusa som spelets: puts ligger på 0,13-0,24 och det vitaste på 0,24-0,33 (textur gånger färg). Mörka ytor lämnas."""
+    m = dampa.medel(tx + "_BCR.edds"); L = sum(a * b * w for a, b, w in zip(c, m, dampa.LUM)); f = (.15 + .10 * (1 - math.exp(-(L - .15) / .10))) / L if L > .15 else 1; return tuple(x * f for x in c)
 
 
 class Hus:
@@ -63,7 +74,7 @@ class Hus:
         if stam.startswith("Fsk_"): return imod(f"Assets/Props/Nordic/Forskola/Data/SO_{stam}_{k}.edds")
         rel = f"{s.hemma(stam)}/Data/SO_{stam}_{k}.edds"; f = TEX / f"SO_{stam}_{k}.tif"
         if not f.exists(): return None
-        gf = GEM if not stam.startswith(s.pre + "_") else s.G; g = gf.setdefault(rel, secrets.token_hex(8).upper()); s.tex.add((rel, f, g)); return f"{{{g}}}{rel}"
+        gf = s.G if rel.startswith(s.A) else GEM; g = gf.setdefault(rel, GUIDS.get(rel) or GEM.get(rel) or secrets.token_hex(8).upper()); s.tex.add((rel, f, g)); return f"{{{g}}}{rel}"
 
     def hemma(s, stam):
         k = stam.split("_")[0]; return next(r for r in GUIDS if f"/SO_{k}_" in r).split("/Data/")[0]
@@ -74,7 +85,8 @@ class Hus:
             fr = lambda c, m=1: " ".join(f"{x * m:.4g}" for x in c) + " 1"
             if k.endswith("_lyse"): t = f"MatPBRBasic {{\n Color {fr(c)}\n Emissive 1 .93 .80 1\n EmissiveLV 4\n RoughnessScale .6\n MetalnessScale 0\n}}\n"
             elif tx is None: t = f"MatPBRBasic {{\n Color {fr(c)}\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n}}\n"
-            elif tx.startswith("Assets/"): t = f'MatPBRMulti {{\n Color_1 {fr(c or (1, 1, 1))}\n BCR_1 "{ref(tx + "_BCR.edds")}"\n NMO_1 "{ref(tx + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{s.gid("uvt:" + k)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n}}\n'
+            elif tx.startswith("Assets/"):
+                c = c if k in INOMHUS or c is None else dov(c, tx); t = f'MatPBRMulti {{\n Color_1 {fr(c or (1, 1, 1))}\n BCR_1 "{ref(tx + "_BCR.edds")}"\n NMO_1 "{ref(tx + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{s.gid("uvt:" + k)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n}}\n'
             elif (a := s.texref(tx, "A")): t = f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n AlphaMul {STYRKA.get(k, 1):g}\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{s.texref(tx, "BCR")}"\n OpacityMap "{a}"\n GBufferRoughness 1\n}}\n'      # slitage
             else: n = s.texref(tx, "NMO"); t = f'MatPBRBasic {{\n Color {fr(c or (1, 1, 1), .62)}\n BCRMap "{s.texref(tx, "BCR")}"\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n' + (f' NMOMap "{n}"\n' if n else "") + "}\n"                                          # inget kritvitt; spelets vitaste ytor ligger på 0,24-0,33
             g = GUIDS[rel]; f = s.IN / rel; sp = s.G.get(rel); s.G[rel] = g; s.ut(rel, t, "EMATResourceClass")
@@ -83,7 +95,7 @@ class Hus:
     def texturer(s):
         U = MOD / "Assets/Props/Nordic/Utemiljo/Data"; mall = {k: (U / f"SO_Utemiljo_LekTra_{k}.edds.meta").read_bytes().decode("utf-8") for k in ("BCR", "NMO")}; mall["A"] = (MOD / "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_KlotterB_A.edds.meta").read_bytes().decode("utf-8")
         for rel, f, g in sorted(s.tex):
-            m = s.IN / rel; m.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(f, m.with_suffix(".tif")); s.lan[rel] = g
+            m = s.IN / rel; m.parent.mkdir(parents=True, exist_ok=True); t = m.with_suffix(".tif"); Image.open(f).convert("RGB").save(t) if f.stem.endswith("_A") else shutil.copy2(f, t); s.lan[rel] = g                      # Workbench läser inte TIFF med en kanal
             (s.IN / (rel + ".meta")).write_bytes(re.sub(r'Name "[^"]+"', f'Name "{{{g}}}{rel}"', mall[f.stem.rsplit("_", 1)[1]], count=1).encode("utf-8"))
 
     def arv(s, rel, far, p):
@@ -161,14 +173,15 @@ class Hus:
 
     # ------------------------------------------------------------ barn
     def barn(s, r, key, pos=(0, 0, 0), yaw=0, tab="  ", extra="", kids="", id=None):
-        eg = f"/SO_{s.pre}_" in r
-        los = (lambda n: bool(s.INFO[n]["col"]) and len(s.INFO[n]["tris"]) == 4 if n in s.INFO else False)(r.split(f"/SO_{s.pre}_")[1][:-3]) if eg else hier.loose(r)
+        m = re.search(r"/Delar/SO_(\w+)\.et$", r); v = m and ALLT.get(m[1]); los = bool(v["col"]) and len(v["tris"]) == 4 if v else False if m or f"{s.P}/" in r else hier.loose(r)
         k = (f'{tab}  Hierarchy "{{{s.gid("hier:" + key)}}}" {{\n{tab}  }}\n' if los else "") + extra
         return f'{tab}{s.klass(r)} : "{r}" {{\n{tab} ID "{id or s.gid("ent:" + key)}"\n' + (f"{tab} components {{\n{k}{tab} }}\n" if k else "") + f"{tab} coords {f3(pos)}\n" + (f"{tab} angles 0 {yaw:g} 0\n" if yaw else "") + (f"{tab} {{\n{kids}{tab} }}\n" if kids else "") + f"{tab}}}\n"
 
     def klass(s, r):
         """Instansen ska ha samma klass som prefaben: LightEntity, StaticModelEntity, Building ..."""
-        p = r.split("}")[1]; f = next((x for x in (s.IN / p, MOD / p) if x.exists()), None); return re.match(r"\s*(\w+)", (f.read_text(encoding="utf-8-sig") if f else van(p)))[1]
+        p = r.split("}")[1]; f = next((x for x in (s.IN / p, MOD / p) if x.exists()), None)
+        if not f and p not in R: return "GenericEntity"                               # en annan hustyps del
+        return re.match(r"\s*(\w+)", (f.read_text(encoding="utf-8-sig") if f else van(p)))[1]
 
     def delar(s, namn): return "".join(s.barn(s.egen(s.prel(n)), "hus:" + n) for n in namn)
 
@@ -179,7 +192,7 @@ class Hus:
             t = van(p); ut.update({i: Path(q).stem for q, i in re.findall(r'^  GenericEntity : "\{\w+\}([^"]+/(?:Door|HatchDoor)_[^"]+)" \{\n   ID "(\w+)"', t, re.M)}); m = re.match(r'\w+ : "\{\w+\}([^"]+)"', t); p = m and m[1]
         return ut
 
-    def spelets_barn(s, rel, bort=(), sort=lambda n, piv: "", over=lambda n, piv, i: None):
+    def spelets_barn(s, rel, bort=(), sort=lambda n, piv: "", over=lambda n, piv, i: None, byt=lambda n: n):
         """Dörrar, fönster och trappor ur spelets husprefab. over() ger egen text för en sak, sort() väljer dörrslitage ('' eller 'Inne_')."""
         t = van(rel); L = []; ut = ""
         for m in re.finditer(r'^  \$grp (\w+) : "([^"]+)" \{\n(.*?)^  \}\n', t, re.S | re.M): L += [(m[1], m[2], b) for b in re.findall(r"^   \{\n(.*?)^   \}\n", m[3], re.S | re.M)]
@@ -187,6 +200,7 @@ class Hus:
         for kl, r, b in L:
             n = Path(r).stem; i = re.search(r'ID "(\w+)"', b)[1]; h = re.search(r'Hierarchy "(\{\w+\})" \{(.*?)\}', b, re.S); piv = h and re.search(r'PivotID "([^"]+)"', h[2]); piv = piv and piv[1]; c = re.search(r"^\s+coords (.+)$", b, re.M)
             if any(fnmatch(n, x) for x in bort): continue
+            if byt(n) != n: r = ref(byt(n)); kl = s.klass(r)
             eget = over(n, piv, i)
             if eget is not None: ut += eget; continue
             k = "".join(f'    GenericEntity {{\n     ID "{bi}"\n     {{\n' + s.barn(s.egen(s.prel(sn)), f"slit:{i}:{bi}", tab="      ") + "     }\n    }\n" for bi, bn in s.dorrblad(r).items() if (sn := "Slit_" + sort(n, piv) + bn.replace("_red", "").replace("_brown", "")) in s.INFO) if "DoorSet" in n else ""
@@ -194,23 +208,54 @@ class Hus:
             ut += f'  {kl} : "{r}" {{\n   ID "{i}"\n   components {{\n' + ex + (f'    Hierarchy "{h[1]}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if h else "") + f"   }}\n   coords {c[1] if c else '0 0 0'}\n" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
         return ut
 
-    def spelets_mobler(s, rel, bort, byt={}):
+    def spelets_mobler(s, rel, bort, byt={}, borta=lambda n, p: False):
         """Spelets möblering utan det som tagits bort, som text."""
         t = van(rel); namn = lambda r: Path(r.split("}")[1]).stem; n0 = len(re.findall(r'^ {3,4}ID "', t, re.M)); kvar = []
 
         def f(m):
             n = namn(m[1])
             if any(fnmatch(n, b) for b in bort): return ""
-            kvar.append(n); return m[0].replace(m[1], byt[n]) if n in byt else m[0]
+            b = m[0]
+            for q in re.findall(r"^   \{\n.*?^   \}\n", b, re.S | re.M) if "$grp" in b else [b]:                        # enstaka exemplar, efter läge
+                c = re.search(r"coords (\S+) (\S+) (\S+)", q)
+                if c and borta(n, tuple(float(x) for x in c.groups())): b = b.replace(q, "")
+            if " ID " not in b.replace('ID "', ' ID "'): return ""
+            kvar.append(n); return b.replace(m[1], byt[n]) if n in byt else b
         t = re.sub(r'^  (?:\$grp )?\w+ : "([^"]+)" \{\n(?:   .*\n)+?  \}\n', f, t, flags=re.M); print("  möbler ur spelet:", n0, "->", len(re.findall(r'^ {3,4}ID "', t, re.M)), sorted(set(kvar))); return re.search(r"^ \{\n(.*)^ \}\n\}", t, re.S | re.M)[1]
 
-    def inredning(s, namn, spelets, extra=""):
+    def sak(s, k):
+        """Namnet i planen -> prefab: egen del, brandstationens (Bst_), förskolans eller spelets (spel:)."""
+        if k.startswith("spel:"): n = k[5:]; return next(ref(q) for q in sorted(R) if q.endswith(f"/{n}.et") and not q.startswith("PrefabsEditable"))
+        if k.endswith(".blend") or k.startswith("Fsk_"): return imod(f"Prefabs/Props/Nordic/Forskola/SO_Fsk_{Path(k).stem.split('Fsk_')[1]}.et")
+        if k.startswith("Bst_") and s.pre != "Bst": r = next(r for r in ANDRAS if r.endswith(f"/Delar/SO_{k}.et")); return f"{{{ANDRAS[r]}}}{r}"
+        return s.egen(s.prel(k))
+
+    def inredning(s, namn, spelets, extra="", inne=None, pynt=None):
         p, n, t = s.plan, {}, spelets
-        for d in getattr(p, "INNE", ()):
-            k, x, y, z, yaw = d[:5]; n[k] = n.get(k, 0) + 1; t += s.barn(s.egen(s.prel(k)), f"inne:{namn}:{k}:{n[k]}", (x, y, z), yaw)
+        for d in inne if inne is not None else getattr(p, "INNE", ()):
+            k, x, y, z, yaw = d[:5]; n[k] = n.get(k, 0) + 1; t += s.barn(s.sak(k), f"inne:{namn}:{Path(k).stem}:{n[k]}", (x, y, z), yaw)
         for f, x, y, z, yaw in getattr(p, "ANDRA", ()): k = Path(f).stem; n[k] = n.get(k, 0) + 1; t += s.barn(imod(f"Prefabs/Props/Nordic/Forskola/{k}.et"), f"andra:{namn}:{k}:{n[k]}", (x, y, z), yaw)
-        for f, x, y, z, yaw in getattr(p, "PYNT", ()): k = Path(f).stem; n[k] = n.get(k, 0) + 1; t += s.barn(ref(f), f"pynt:{namn}:{k}:{n[k]}", (x, y, z), yaw)
+        for f, x, y, z, yaw in pynt if pynt is not None else getattr(p, "PYNT", ()): k = Path(f).stem; n[k] = n.get(k, 0) + 1; t += s.barn(ref(f), f"pynt:{namn}:{k}:{n[k]}", (x, y, z), yaw)
         return s.ut(f"{s.P}/Delar/{namn}_Inredning.et", f'GenericEntity {{\n ID "{s.gid("root:inne:" + namn)}"\n components {{\n  Hierarchy "{{{s.gid("hi:inne:" + namn)}}}" {{\n  }}\n }}\n {{\n{t}{extra} }}\n}}\n')
+
+    def dorr(s, r, i, piv, mat, sort="", bort=False):
+        """En av spelets dörruppsättningar med vår färg på karm och blad, och slitaget på bladen. mat: spelets materialnamn -> vårt."""
+        def kedja(p):
+            ut = []
+            while p: t = van(p); ut.append(t); m = re.match(r'\s*\w+ : "\{\w+\}([^"]+)"', t); p = m and m[1]
+            return ut
+
+        def byt(p, comp, key, tab):
+            idn = {}
+            for t in reversed(kedja(p)): idn.update({m[2]: m[1] for m in re.finditer(r'MaterialAssignClass "\{(\w+)\}" \{\s+SourceMaterial "([^"]+)"', t)})
+            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items())
+            return f'{tab}MeshObject "{{{comp}}}" {{\n{tab} Materials {{\n{rad}{tab} }}\n{tab}}}\n'
+        p = r.split("}")[1]; L = {}
+        for t in reversed(kedja(p)): L.update({b_: q for q, b_ in re.findall(r'^  GenericEntity : "\{\w+\}([^"]+/(?:Door|HatchDoor)_[^"]+)" \{\n   ID "(\w+)"', t, re.M)})
+        karm = s.INFO.get("Slit_" + Path(p).stem); k = s.barn(s.egen(s.prel("Slit_" + Path(p).stem)), f"slit:{i}", tab="    ") if karm else ""
+        for b_, q in L.items():
+            n = "Slit_" + sort + Path(q).stem; k += f'    GenericEntity {{\n     ID "{b_}"\n     components {{\n' + byt(q, "309366462BDAFB24", "dorr:" + q, "      ") + "     }\n" + (f"     {{\n{s.barn(s.egen(s.prel(n)), f'slit:{i}:{b_}', tab='      ')}     }}\n" if n in s.INFO else "") + "    }\n"
+        return f'  GenericEntity : "{r}" {{\n   ID "{i}"\n   components {{\n' + byt(p, "61B367470698533A", "karm:" + p, "    ") + f'    Hierarchy "{{612AE78C85563E26}}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n   }}\n   coords 0 0 0\n   {{\n{k}   }}\n  }}\n'
 
     def assigns(s, par, key, tab="   "):
         return f"{tab}Materials {{\n" + "".join(f'{tab} MaterialAssignClass "{{{s.gid(key + a)}}}" {{\n{tab}  SourceMaterial "{a}"\n{tab}  AssignedMaterial "{m}"\n{tab} }}\n' for a, m in par.items()) + f"{tab}}}\n"
@@ -255,7 +300,7 @@ class Hus:
             ids = [i for i in re.findall(r'^\s*ID "(\w+)"', t, re.M)]; dub = {i for i in ids if ids.count(i) > 1 and not (i in s.bladid)}
             if dub: fel.append(f"{f.name}: dubbla ID {dub}")
             for g, p in re.findall(r'"\{([0-9A-F]{16})\}([^"]+)"', t):
-                ok = R[p] == g if p in R else egna[p] == g and ((s.IN / p).exists() or p.endswith((".edds", ".xob")) and (s.IN / (p + ".meta")).exists()) if p in egna else (MOD / (p + ".meta")).exists() and imod(p) == f"{{{g}}}{p}"
+                ok = R[p] == g if p in R else ANDRAS.get(p) == g if p in ANDRAS and not p.startswith((s.A, s.P)) else egna[p] == g and ((s.IN / p).exists() or p.endswith((".edds", ".xob")) and (s.IN / (p + ".meta")).exists()) if p in egna else (MOD / (p + ".meta")).exists() and imod(p) == f"{{{g}}}{p}"
                 if not ok: fel.append(f"{f.name}: {{{g}}}{p}")
         if len(set(s.G.values())) != len(s.G): fel.append("dubbla GUID")
         print("KONTROLL", "FEL" if fel else "OK", sum(1 for _ in s.IN.rglob("*")), "filer,", len(s.INFO), "modeller,", len(s.anv), "material,", len(s.tex), "texturfiler", *sorted(set(fel))[:25], sep="\n  "); return fel

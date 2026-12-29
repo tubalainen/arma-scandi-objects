@@ -57,7 +57,13 @@ def importera():
     klar = lambda n: (SRC / n).with_suffix(".xob" if n.endswith("fbx") else ".edds").exists(); kvar = [n for n in nu if old.get(n) != nu[n] or not klar(n)]
     mo, te = [Path(n).stem[3:] for n in kvar if n.endswith(".fbx")], [SRC / n for n in kvar if n.endswith(".tif")]; print("importerar", len(mo), "modeller", len(te), "texturer", flush=True)
     if not kvar: return True
-    ok = K.imp(tuple(mo), te); saknas = [n for n in nu if not klar(n)]; print("saknas", saknas, flush=True)
+    lan = {m[1] for f in IN.rglob("*.xob.meta") for m in re.finditer(r'AssignedMaterial "\{\w+\}([^"]+)"', f.read_text(encoding="utf-8")) if (MOD / (m[1] + ".meta")).exists() and not (IN / m[1]).exists()}      # importen känner inte till modden: låna in dess material så länge
+    try:
+        for r in lan: skriv(SRC / r, "MatPBRBasic {\n}\n"); shutil.copyfile(MOD / (r + ".meta"), SRC / (r + ".meta"))
+        ok = K.imp(tuple(mo), te)
+    finally:
+        for r in lan: (SRC / r).unlink(missing_ok=True); (SRC / (r + ".meta")).unlink(missing_ok=True)
+    saknas = [n for n in nu if not klar(n)]; print("saknas", saknas, flush=True)
     if ok and not saknas: minne.write_text(json.dumps(nu))
     return ok and not saknas
 
