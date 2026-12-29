@@ -81,14 +81,14 @@ def plan(P, kort):
     return L
 
 
-KYRK = ("grav1", "grav2", "grav3", "grav4", "grav5", "grav6", "mur", "murhorn", "kgrind", "minne", "jarn", "gravstak", "vpost", "kannor", "dammros", "pav", "bro", "hack", "hackhorn", "hackport", *ETAPP1)
+KYRK = ("grav1", "grav2", "grav3", "grav4", "grav5", "grav6", "mur", "murhorn", "kgrind", "minne", "jarn", "gravstak", "vpost", "kannor", "dammros", "pav", "bro", "hack", "hackhorn", "hackport", "stang", *ETAPP1)
 
 
 def kyrkplan(P):
     """Bara ytorna: kyrkogården på nära håll, 5, 10 och 15 meter, i rad och i slänt. Samma kameror som i det stora provet."""
     L = plan(plats(), False)
     ut, i = L[:2], 2
-    vill = re.compile(r"bild (gm_(%s)|st_(grav\d_text|mur_nara|grind_nara|minne_nara|staket_nara|post_nara|kannor_nara|damm_kant|damm_ros|pav_inne|bro_ga|hack_nara|rad_[kih]0|rad_murhorn|lut_[gkitnpvbwh]\d+))$" % "|".join(KYRK))
+    vill = re.compile(r"bild (gm_(%s)|st_(stang_\d+_\d|stang_krans|grav\d_text|mur_nara|grind_nara|minne_nara|staket_nara|post_nara|kannor_nara|damm_kant|damm_ros|pav_inne|bro_ga|hack_nara|rad_[kih]0|rad_murhorn|lut_[gkitnpvbwh]\d+))$" % "|".join(KYRK))
     ut += [x for x in L[2:] if " granne " in x and True]
     for a, b in zip(L[2:], L[3:]):
         if vill.search(b) and (" kam " in a or " ned " in a):
