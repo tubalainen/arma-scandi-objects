@@ -211,7 +211,7 @@ def modeller():
 
 TITEL = {}                                                                          # prefab -> modellens namn, för mått och Game Master
 UTE_ = ("Staket", "Grind", "Barnvagn", "Trehjuling", "Barncykel", "Sandleksaker", "Picknickbord", "Cykelstall", "Forrad", "Vagntak")
-HUSDEL = ("Fasad", "Entre", "Altan", "Rum", "Fonster")
+HUSDEL = ("Fasad", "Entre", "Altan", "Rum", "Fonster", "Trappa_Fram", "Trappa_Bak")
 prel = lambda n: f"{H if n in HUSDEL + ('Forrad', 'Vagntak') else P}/SO_Fsk_{n}.et"
 skrap = lambda k: " ".join(f'"{ref(x)}"' for x in k)
 PLANK = f"Assets/Props/Furniture/Table_01/dst/Table_01_dst_0"
@@ -392,7 +392,7 @@ def hus():
     inne = ut(f"{H}/Delar/SO_Forskola_01_Inredning.et", f'GenericEntity {{\n ID "{gid("root:inne")}"\n components {{\n  Hierarchy "{{{gid("hi:inne")}}}" {{\n  }}\n }}\n {{\n{L} }}\n}}\n', EP)
     ruin = ut(f"{H}/Delar/SO_Forskola_01_Ruin.et", f'StaticModelEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_01_Ruin.et")}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n'
               + assigns([("EXT_Walls", "EXT_Walls_Ruin"), ("EXT_Details", "EXT_Details"), ("EXT_Roof", "EXT_Roof"), ("INT_Walls", "INT_Walls_Ruin"), ("Ruin_MLOD", "Ruin_MLOD")], "ruin:") + "  }\n }\n}\n", EP)
-    kids = barn(egen(prel("Fasad")), "hus:fasad", (0, 0, 0)) + barn(egen(prel("Entre")), "hus:entre", (0, 0, 13.80)) + barn(egen(prel("Altan")), "hus:altan", (0, 0, -16.225), 180) + barn(egen(prel("Rum")), "hus:rum", (0, 0, 0)) + barn(egen(prel("Fonster")), "hus:fonster", (0, 0, 0))
+    kids = barn(egen(prel("Fasad")), "hus:fasad", (0, 0, 0)) + barn(egen(prel("Entre")), "hus:entre", (0, 0, 13.80)) + barn(egen(prel("Altan")), "hus:altan", (0, 0, -16.225), 180) + barn(egen(prel("Trappa_Fram")), "hus:trappa_fram", (0, 0, 18.0)) + barn(egen(prel("Trappa_Bak")), "hus:trappa_bak", (0, 0, -19.405), 180) + barn(egen(prel("Rum")), "hus:rum", (0, 0, 0)) + barn(egen(prel("Fonster")), "hus:fonster", (0, 0, 0))
     kids += f'  GenericEntity : "{inne}" {{\n   ID "{gid("ent:inne")}"\n   coords 0 0 0\n  }}\n' + kring_huset() + dorrar()
     t = f'''SCR_DestructibleBuildingEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et")}" {{
  ID "F0DBA538AC2A0552"

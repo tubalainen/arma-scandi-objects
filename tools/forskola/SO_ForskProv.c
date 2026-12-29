@@ -160,6 +160,17 @@ class SO_ForskProv
 				p[1] = Y(p[0], p[2]);
 				ned = "0 0 1";
 			}
+			else if (v[0].StartsWith("m"))		// menyföremålen: tätt i rutnät på fyra asfaltsplaner, där gräset inte skymmer
+			{
+				int nr = v[0].Substring(1, v[0].Length() - 1).ToInt();
+				int plan = nr / 30;
+				int plats = nr - plan * 30;
+				int rad = plats / 6;
+				array<vector> mitt = {Vector(1436, 0, 2923), Vector(1528, 0, 2714), Vector(1068, 0, 2904), Vector(700, 0, 2543)};
+				p = mitt[plan] + Vector((plats - rad * 6 - 2.5) * 3.5, 0, (rad - 2) * 3.5);
+				p[1] = Y(p[0], p[2]);
+				ned = "0 0 1";
+			}
 			else
 				ok = Leta(v[2].ToFloat(), v[4].ToFloat(), p, ned, g);
 			s_aPos.Insert(p);
@@ -172,11 +183,11 @@ class SO_ForskProv
 				continue;
 			}
 			IEntity e;
-			if (v[1].StartsWith("d_"))
+			if (v[1].StartsWith("d_") || v[1].StartsWith("v_"))		// v_ = spelets eget hus som jämförelse
 			{
 				EntitySpawnParams sp = new EntitySpawnParams();
 				sp.TransformMode = ETransformMode.WORLD;
-				Math3D.MatrixIdentity4(sp.Transform);
+				Math3D.AnglesToMatrix(Vector(v[3].ToFloat(), 0, 0), sp.Transform);
 				sp.Transform[3] = p;
 				e = GetGame().SpawnEntityPrefab(Resource.Load(Res(v[1])), GetGame().GetWorld(), sp);
 			}

@@ -22,7 +22,7 @@ EREF, TIT = {}, {}
 for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines():
     v = r.split("|")
     TIT[Path(v[1].split("}")[1]).stem] = v
-SAKER = [n for n in TIT if not re.search(r"_(Fasad|Entre|Altan|Rum|Fonster|Lysror|Vimplar|Mobil)$", n)]                 # det som ska gå att placera
+SAKER = [n for n in TIT if not re.search(r"_(Fasad|Entre|Altan|Trappa_Fram|Trappa_Bak|Rum|Fonster|Lysror|Vimplar|Mobil)$", n)]                 # det som ska gå att placera
 kort = lambda n: "hus" if n == "SO_Forskola_01" else n.replace("SO_Fsk_", "")
 erel = lambda rel: "PrefabsEditable/Auto/" + rel[8:].rsplit("/", 1)[0] + f"/E_{Path(rel).stem}.et"
 
@@ -95,6 +95,7 @@ def gmvy(n):
 
 PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "ljus": ["h0 hus 0.5 205 24"],
       "spel2": ["h8 hus 8 120 18", "h15 hus 15 200 18", "g8 gard 8 60 24", "g15 gard 15 60 24"] + [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360} 3" for k, o in (("s", "Staket_2m"), ("i", "Grind"), ("p", "Picknickbord"), ("f", "Forrad"), ("v", "Vagntak")) for g in (0, 8, 15)] + ["h1 hus 0.5 20 20", "b0 Bord 0.5 0 3", "k0 Kapprad_01 0.5 0 3"],
+      "ljus2": ["h0 hus 0.5 205 24", "b9 v_barack 0.5 205 24", "h8 hus 8 120 18", "h15 hus 15 200 18"],
       "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
 
 
@@ -114,6 +115,16 @@ def plan(steg):
         for lv in (2, 4, 6, 8):
             L += [f"600 ljus h0 {lv} 4.2"] + vy("h0", {f"ljus{lv}_{n}": RUM["in_" + n] for n in ("blabaret2", "lingonet", "korridor", "matrum")})
         L += ["300 ljus h0 4 4.2", "2500 tid 23"] + vy("h0", {"natt_sida": RUM["hus_sida"], "natt_fram": RUM["hus_fram2"], "natt_in": RUM["in_lingonet"]})
+    elif steg == "ljus2":                                                         # starkare lampor mot spelets egen barack, dag och natt; sedan trapporna i backe
+        rum = ("lingonet", "blabaret2", "korridor", "matrum")
+        L += vy("b9", {f"van_{n}": RUM["in_" + n] for n in rum}, 3500)
+        for tid in (14.5, 23):
+            L += [f"2500 tid {tid}"]
+            for lv, r in ((8, 7), (10, 7), (11, 7), (12, 7)):
+                L += [f"600 ljus h0 {lv} {r}"] + vy("h0", {f"lj{'n' if tid > 20 else 'd'}{lv}_{n}": RUM["in_" + n] for n in (rum if tid < 20 else rum[::2])} | ({f"ljn{lv}_ute": RUM["hus_sida"]} if tid > 20 else {}), 3500)
+        L += ["2500 tid 14.5"]
+        for g in ("h8", "h15"):
+            L += vy(g, {f"tr_{g}_a": ("9 1 30", "0 -1.5 18"), f"tr_{g}_b": ("-9 4 -28", "0 0 -19")}) + [f"300 yta {g} entre 0 31 0 13"]
     elif steg == "spel1":
         L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
         L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]
@@ -136,7 +147,7 @@ def plan(steg):
         for p in PL["spel3"][:-3]:
             n, o = p.split()[:2]
             if o != "hus":
-                L += ["1700 kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o)), f"300 bild gm_{o}"]
+                L += ["1700 kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o)), f"900 bild gm_{o}"]
         L += vy("h0", {"gm_hus": ("11 3.4 27", "0 1.5 11.5")}) + vy("g0", {"gm_gard": ("22 15 -47", "-1 0 -20")}) + vy("u0", {"gm_yta": ("18 9 20", "0 0 -1")})
     return L
 
@@ -153,6 +164,8 @@ def bygg(steg="spel1"):
             m.write_bytes(b)
     e_filer(SRC)
     obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}"]
+    if steg == "ljus2":
+        obj.append("v_barack " + gen.ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et"))
     if steg == "gras":
         import grasprov
         obj += grasprov.filer(SRC, skriv)
@@ -199,7 +212,9 @@ def spel(steg):
     bygg(steg)
     ok = K.spel(rensa=False)
     shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log")
-    return ok
+    fel = re.findall(r"\[SO\] MI (FEL .*)", (TMP / f"{steg}.log").read_text(encoding="utf-8", errors="replace"))
+    print(steg, len(fel), "fel", fel[:5], flush=True)                                # en plan som körs klart räcker inte: allt ska också ha satts ut
+    return ok and not fel
 
 
 def nat():

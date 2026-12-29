@@ -153,14 +153,14 @@ def platta_ramp(w, d, h, ramp, djup=1.6):
         form.MOD.col.append(([[q[i] for i in f] for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], [sum(p[i] for p in q) / 8 for i in range(3)], GM["concrete"]))
 
 
-def slanttrappa(y, w, n=17):
-    """Trappa under marken framför rampen: på plan mark syns den inte, i en nedförsbacke leder den ner till marken."""
-    for i in range(n if form.LOD < 2 else 0):
-        z = -.05 - .17 * i
-        lada(-w / 2, w / 2, y + .30 * i + .001 * i, y + .30 * i + .34, z - .5, z, "betong", .008, adr=0)
+def trappa(w, n=46):
+    """Trappa under marken utanför rampen: på plan mark syns den inte, i en nedförsbacke på högst 15 grader når den ner till marken. Origo = första steget."""
+    H, D = .18, .25                                                                   # 36 grader: marken faller 15, så trappan möter den efter ungefär 11 meter
+    for i in range(n):
+        z = -.05 - H * i
+        lada(-w / 2, w / 2, D * i + .001 * i, D * i + D + .04, z - .5, z, "betong", .008, adr=0)
     if form.LOD == 0:
-        a, d, e = (y, -.03), (y + .3 * n, -.03 - .17 * n), .5
-        q = [E(T[-1] @ Vector((x, p, z))) for x in (-w / 2, w / 2) for p, z in ((a[0], a[1] - e), (d[0], d[1] - e), d, a)]
+        q = [E(T[-1] @ Vector((x, p, z))) for x in (-w / 2, w / 2) for p, z in ((0, -.53), (D * n, -.53 - H * n), (D * n, -.03 - H * n), (0, -.03))]
         form.MOD.col.append(([[q[i] for i in f] for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], [sum(p[i] for p in q) / 8 for i in range(3)], GM["concrete"]))
 
 
@@ -168,7 +168,6 @@ def entre():
     """Entrétak 5,2 x 2,5 m med skylten i framkant, platta och ramp. Origo = marken vid husets vägg."""
     W, D = 5.2, 2.5
     platta_ramp(3.4, 2.7, .115, 1.5)
-    slanttrappa(4.2, 2.4)
     for x, y, f in ((-W / 2 + .16, D - .2, "malat_bla"), (W / 2 - .16, D - .2, GU), (-W / 2 + .16, .22, GU), (W / 2 - .16, .22, "malat_bla")):
         lada(x - .07, x + .07, y - .07, y + .07, -1.4, 2.62, f, .012, adr=2, k="wood")
         lada(x - .085, x + .085, y - .085, y + .085, .0, .14, "stal", .004)
@@ -215,7 +214,6 @@ def beam(a, b, w, h, mat):
 def altan():
     """Trätrall vid dörren mot gården, med ramp och ett litet skärmtak. Origo = marken vid husets vägg."""
     W, D = 4.4, 1.9
-    slanttrappa(D + 1.28, 1.7)
     for x in (-W / 2, -.75, .75, W / 2 - .045):
         lada(x, x + .045, .04, D, -.9, .083, TR, .003, adr=1)
     lada(-W / 2 - .001, W / 2, D, D + .028, -.9, .085, TR, .003, adr=0)
@@ -536,7 +534,7 @@ def vagntak():
 
 BLAP, GUP, ROP, GRP = "malat_bla", GU, RO, "malat_gron"
 UTE = {
-    "Fasad": (fasad,), "Entre": (entre,), "Altan": (altan,),
+    "Fasad": (fasad,), "Entre": (entre,), "Altan": (altan,), "Trappa_Fram": (trappa, 2.4), "Trappa_Bak": (trappa, 1.7),
     "Staket_2m": (staket, 2., {4: BLAP, 13: GUP}), "Staket_2m_B": (staket, 2., {6: ROP, 11: GRP}), "Staket_1m": (staket, 1., {4: GUP}), "Staket_Stolpe": (stolpe, 0.),
     "Grind_Stolpar": (grindstolpar,), "Grind_Blad": (grindblad,),
     "Barnvagn_Bla": (barnvagn, "blatt"), "Barnvagn_Gron": (barnvagn, "gront"), "Trehjuling_Rod": (trehjuling, "rod"), "Trehjuling_Gul": (trehjuling, "gul"), "Sandleksaker": (sandleksaker,),
