@@ -83,7 +83,7 @@ def material():
 BV = "Assets/Structures/Military/Houses/Barracks_01/Data/Barracks_01_"
 PUTS = {"Color_1": ".22 .215 .20 1", "Color_2": ".22 .215 .20 1", "Color_3": ".20 .195 .18 1", "Color_4": ".19 .185 .17 1", "DirtOpacity": ".45"}      # redan spelets ljushet: undantaget i dampa.py
 TAK = {"Color_1": ".095 .097 .10 1", "Color_2": ".085 .086 .088 1", "Color_3": ".36 .34 .29 1", "Color_4": ".34 .32 .27 1", "DirtOpacity": ".4"}
-VAGG = {"Color_1": ".82 .77 .66 1", "Color_2": ".76 .71 .60 1", "BCR_2": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_2": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "Color_4": ".78 .73 .62 1", "Color_3": ".82 .77 .66 1", "BCR_3": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_3": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "DirtOpacity": ".03"}       # fläckarna ljusa: använt, inte mögligt
+VAGG = {"Color_1": ".82 .77 .66 1", "Color_2": ".76 .71 .60 1", "BCR_2": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_2": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "Color_4": ".78 .73 .62 1", "Color_3": ".82 .77 .66 1", "BCR_3": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_3": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "DirtOpacity": ".03", "Roughness_1": "1.5", "Roughness_2": "1.5", "Roughness_3": "1.5"}       # fläckarna ljusa: använt, inte mögligt
 HUSMAT = {"EXT_Walls": ("Multi", "EXT_Walls", PUTS), "EXT_Roof": ("Multi", "EXT_Roof", TAK), "EXT_Details": ("Basic", "EXT_Details", {"Color": ".62 .59 .52 1"}), "INT_Walls": ("Multi", "INT_Walls", VAGG), "MLOD": ("Basic", "MLOD", {"Color": ".26 .12 .10 1"}),
           "EXT_Walls_Ruin": ("Multi", "EXT_Walls_Ruin", {k: v for k, v in PUTS.items() if "Color" in k}), "INT_Walls_Ruin": ("Multi", "INT_Walls_Ruin", {k: v for k, v in VAGG.items() if k in ("Color_1", "Color_2")}), "Ruin_MLOD": ("Basic", "Ruin_MLOD", {"Color": ".5 .25 .2 1"})}
 HA = "Assets/Structures/Houses/Nordic/Forskola/Data"
@@ -179,14 +179,18 @@ def lysror():
     StreetLampComponent "{{55A0954A909C9109}}" {{
      Enabled 0
     }}
+    SO_LampComponent "{{{gid("lamp:Lysror")}}}" {{
+     m_fDay {LV_DAG}
+     m_fNight {LV}
+    }}
    }}
-   coords 0 -0.25 0
+   coords 0 -0.55 0
    Color 1 .953 .87 1
    LV {LV}
-   CastShadow 0
+   CastShadow 1
    ClipEV -10
    Type Point
-   Radius 4.2
+   Radius 7
    NearPlane .1
    LensFlareType Disabled
   }}
@@ -195,6 +199,7 @@ def lysror():
 ''', EP)
 
 
+LV_DAG = 9.5                                                                        # SO_LampComponent följer solen: samma styrka som är lagom på dagen bländar på natten
 LV = 6                                                                              # ljusstyrkan väljs efter prov i Workbench (steget ljus)
 
 
@@ -439,7 +444,9 @@ def hus():
 
 
 # ---------------------------------------------------------------- Game Master: huset och gården som en komposition där varje del får sin egen markhöjd
-KOMP = {"E_SO_Forskola_01_Gard": ("Förskolan Älgkalven med gård (preschool with yard)", True), "E_SO_Forskolegard_01": ("Förskolegård med staket (preschool yard, no house)", False)}
+KOMP = {"E_SO_Forskola_01_Gard": ("Förskolan Älgkalven med gård (preschool with yard)", True), "E_SO_Forskolegard_01": ("Förskolegård med staket (preschool yard, no house)", False),
+        "E_SO_Forskola_01_Backe": ("Förskolan Älgkalven, för backe (preschool, for slopes)", True), "E_SO_Forskola_01_Gard_Backe": ("Förskolan Älgkalven med gård, för backe (preschool with yard, for slopes)", True)}
+HOJD = 2.7                                                                          # backe: huset höjt så att dörren uppför är i markhöjd vid 8 grader, trapporna når ner på andra sidan
 EK = "PrefabsEditable/SkandinaviskaObjekt"
 
 
@@ -449,10 +456,15 @@ def kompositioner(eref, bild):
     for namn, (titel, medhus) in KOMP.items():
         rader_, n = "", 0
         G_ = ([("HUS", 0, 0, 0)] if medhus else []) + [g for g in plan.GARD if medhus or g[2] < -15]
+        backe = namn.endswith("_Backe")
+        if namn == "E_SO_Forskola_01_Backe":
+            G_ = G_[:1]
+        if backe:                                                                   # lekplatsen flyttas undan för altanens trappa
+            G_ = [(g, x + 1.9, z - 2.5, w) if g in ("LEKPLATS", "Sandleksaker") or g == "Barmark" and z < -23 else (g, x, z, w) for g, x, z, w in G_]
         dz = 0 if medhus else 25.5                                                 # gården ensam: origo mitt i
         for g, x, z, yaw in G_:
             e = {"HUS": "SO_Forskola_01", "LEKPLATS": "SO_Lekplats_01", "BREVLADA": "SO_Brevlada_01_Gron", "VIMPEL": "SO_Flaggstang_Vimpel"}.get(g, "SO_Fsk_" + g)
-            rader_ += f'    SCR_EditorLinkEntry "{{{gid(f"link:{namn}:{n}")}}}" {{\n     m_Prefab "{eref(e)}"\n     m_vPosition {f3((x, 0, z + dz))}\n     m_vAngles 0 {yaw:g} 0\n     m_fScale 1\n    }}\n'
+            rader_ += f'    SCR_EditorLinkEntry "{{{gid(f"link:{namn}:{n}")}}}" {{\n     m_Prefab "{eref(e)}"\n     m_vPosition {f3((x, HOJD if backe and g == 'HUS' else 0, z + dz))}\n     m_vAngles 0 {yaw:g} 0\n     m_fScale 1\n    }}\n'
             n += 1
         b = bild(namn)
         t = f'''GenericEntity {{

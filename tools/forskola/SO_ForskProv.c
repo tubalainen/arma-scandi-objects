@@ -273,17 +273,20 @@ class SO_ForskProv
 	static void Yta(IEntity e, array<string> v)
 	{
 		string r = "YTA " + v[3];
+		float h0 = 1.3;		// strålens start, högre för höjda hus
+		if (v.Count() > 8)
+			h0 = v[8].ToFloat();
 		for (int k = 0; k <= 24; k++)
 		{
 			float s = k / 24.0;
-			vector p = Vector(v[4].ToFloat() + (v[6].ToFloat() - v[4].ToFloat()) * s, 1.3, v[5].ToFloat() + (v[7].ToFloat() - v[5].ToFloat()) * s);
+			vector p = Vector(v[4].ToFloat() + (v[6].ToFloat() - v[4].ToFloat()) * s, h0, v[5].ToFloat() + (v[7].ToFloat() - v[5].ToFloat()) * s);
 			TraceParam t = new TraceParam();
 			t.Start = e.CoordToParent(p);
-			t.End = e.CoordToParent(p - "0 11 0");
+			t.End = e.CoordToParent(p - "0 13 0");
 			t.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
 			t.LayerMask = EPhysicsLayerPresets.Character;
 			float f = GetGame().GetWorld().TraceMove(t, null);
-			r += " " + (1.3 - 11 * f).ToString(-1, 2);
+			r += " " + (h0 - 13 * f).ToString(-1, 2);
 		}
 		Say(r);
 	}
@@ -457,13 +460,23 @@ class SO_ForskProv
 		Say(r);
 	}
 
-	static int Ljus(IEntity e, float lv, float radie, bool skugga = false)
+	static int Ljus(IEntity e, float lv, float radie, bool skugga = false)		// lv < 0: bara läs av lampans egen styrka
 	{
 		int n;
 		LightEntity l = LightEntity.Cast(e);
 		if (l)
 		{
-			l.SetColor(Color.FromRGBA(255, 243, 222, 255), lv);
+			SO_LampComponent k = SO_LampComponent.Cast(l.FindComponent(SO_LampComponent));
+			if (lv < 0)
+			{
+				if (k)
+					Say("LAMPA " + k.GetLevel().ToString(-1, 2) + " skugga " + l.IsCastShadow().ToString());
+				else
+					Say("FEL lampan saknar SO_LampComponent");
+				return 1;
+			}
+			if (k)
+				k.SetLevels(lv, lv);
 			l.SetRadius(radie);
 			l.SetCastShadow(skugga);
 			n = 1;

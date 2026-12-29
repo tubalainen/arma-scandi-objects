@@ -14,7 +14,7 @@ from PIL import Image  # noqa: E402
 K, gen, MOD, SRC, TMP, skriv = F.K, F.gen, F.MOD, F.SRC, F.TMP, F.skriv
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
-SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta"}
+SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta", "SO_Forskola_01_Backe": "gm_hus", "SO_Forskola_01_Gard_Backe": "gm_gard"}
 bref = lambda n: f'{{{K.gid("BILD" + n)}}}{BILD}/{n}.edds'
 NY = re.compile(r"/Nordic/Forskola/|SkandinaviskaObjekt/(E_SO_Forskol|SO_Forskol|SO_Fsk_)")
 
@@ -48,6 +48,7 @@ def installera():
                     m.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, m)
                     n += 1
+    skriv(MOD / F.LAMPA, (HERE / "SO_LampComponent.c").read_text(encoding="utf-8"))
     print("filer lagda i mod", n)
     mf = K.ROOT / "tools/gm/matt.txt"                                       # delas med andra: läs om strax före
     t = mf.read_bytes().decode("utf-8")
@@ -72,6 +73,7 @@ def ur_mod():
     shutil.rmtree(ny, ignore_errors=True)
     for d in ("Scripts", "Worlds"):
         shutil.copytree(SRC / d, ny / d)
+    (ny / F.LAMPA).unlink(missing_ok=True)                                           # finns i mod\ nu
     shutil.copyfile(SRC / "addon.gproj", ny / "addon.gproj")
     K.SRC = ny
 
