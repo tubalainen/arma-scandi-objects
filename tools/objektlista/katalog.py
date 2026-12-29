@@ -75,6 +75,8 @@ KATALOG = {
         front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="delvis", bevis="Öppnad i spelläge för ägaren, men inget omdöme är antecknat."),
     "SO_Skola_Tegel_UtanKlotter": dict(namn="Skola, tegel, utan klotter", kat="Building_School", osm=["building=school", "building=kindergarten"], lm=["Samhällsfunktion;Skola"],
         front=0, golv=0.18, golv_kalla="mätt i Workbench med golvdelarna", golv_fast=True, trappa=None, status="bilder", bevis="Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23."),
+    "SO_Forskola_01": dict(namn="Förskolan Älgkalven", kat="Building_School", osm=["building=kindergarten", "amenity=kindergarten"], lm=["Samhällsfunktion;Skola"],
+        front=0, golv=0.12, golv_kalla=V, trappa=False, status="otestad", bevis="Inte provad i spelet än."),
     "SO_Lanthandel_01": dict(namn="Livsmedelsbutik CIPCA", kat="Building_Commercial", osm=["building=supermarket", "shop=supermarket", "shop=convenience"],
         lm=["Verksamhet"], front=0, golv=None, trappa=None, **NY),
     **{n: dict(namn=t, kat="Building_Commercial", osm=["shop=alcohol"], lm=["Verksamhet"], front=0, golv=0.16, golv_kalla=S, trappa=False, status="otestad", bevis="Inte provad i spelet än.")
@@ -164,6 +166,7 @@ DELAR = [
     ("/Inredning/|/Delar/|Korvkiosk_Dorr|Telefonkiosk_(Dorr|Glas)|Dass_Dorr", "byggdel eller butiksinredning, ingår i huset"),
     ("/Reklam/", "reklamaffischer, hängs på väggar"),
     ("Utemiljo/SO_(Atervinning|Lek)_", "enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig"),
+    ("Forskola/SO_Fsk_", "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"),
     ("BuildingParts/Skola/", "skolans anslag och klotter, ingår i skolan"),
     ("BuildingParts/", "byggdel eller fast inredning (till exempel kakelugn), ingår i huset"),
     ("Props/Nordic/Redskap/", "redskap, står inne i ladan och bodarna"),
