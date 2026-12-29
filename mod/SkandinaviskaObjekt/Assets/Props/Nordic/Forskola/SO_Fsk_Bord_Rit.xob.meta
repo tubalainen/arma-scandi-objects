@@ -1,0 +1,61 @@
+MetaFileClass {
+ Name "{7116C406691DA34B}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8C1C0D09FBC99906}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{B39372E0EC0794AE}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{4433FC6FE8D54E35}" {
+     SourceMaterial "SO_Fsk_grafik_A33EB11F179BBC63"
+     AssignedMaterial "{A33EB11F179BBC63}Assets/Props/Nordic/Forskola/Data/SO_Fsk_grafik.emat"
+    }
+    MaterialAssignClass "{DE3CC97927BE9475}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{14DB2F18A87C59DB}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Bord_Rit {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Bord_Rit {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Bord_Rit_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

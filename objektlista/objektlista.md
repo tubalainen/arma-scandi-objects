@@ -7,7 +7,7 @@ Mod: **Swedish Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 | Läge | Antal |
 |---|---|
 | Provad i spelet | 44 |
-| Provkörd av skript i spelet | 60 |
+| Provkörd av skript i spelet | 61 |
 | Delvis provad i spelet | 0 |
 | Provad i spelet, fel att rätta | 0 |
 | Bara bilder i Workbench | 1 |
@@ -47,6 +47,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Kyrka (Landsort) | `SO_Kyrka_Landsort` | 15.5 × 22.3, 24.0 | 1.94 | 0.19 | +Z | Church | `building=church`<br>`building=chapel` | Provkörd av skript i spelet |
 | Skola, tegel | `SO_Skola_Tegel` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Provkörd av skript i spelet |
 | Skola, tegel, utan klotter | `SO_Skola_Tegel_UtanKlotter` | 53.7 × 17.7, 19.8 | 6.02 | 0.18 | +Z | School | `building=school`<br>`building=kindergarten` | Bara bilder i Workbench |
+| Förskolan Älgkalven | `SO_Forskola_01` | 15.9 × 30.1, 5.8 | 5.88 | 0.12 | +Z | School | `building=kindergarten`<br>`amenity=kindergarten` | Provkörd av skript i spelet |
 | Livsmedelsbutik CIPCA | `SO_Lanthandel_01` | 23.2 × 19.4, 6.1 | 1.0 | 0.16 | +Z | Commercial | `building=supermarket`<br>`shop=supermarket`<br>`shop=convenience` | Provkörd av skript i spelet |
 | Systembolaget, butik (Sverige) | `SO_Systembolaget_01` | 19.4 × 16.8, 6.4 | 1.0 | 0.16 | +Z | Commercial | `shop=alcohol` | Provkörd av skript i spelet |
 | Polishus, Sverige | `SO_Polishus_SE` | 24.3 × 16.6, 10.9 | 1.0 | 0.16 | +Z | Civic | `amenity=police` | Provkörd av skript i spelet |
@@ -176,6 +177,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | SO_Kyrka_Landsort | `{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Skola_Tegel | `{562A77BEFF50A5F9}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Skola_Tegel_UtanKlotter | `{F16614F5CD03EEE4}Prefabs/Structures/Houses/Nordic/SO_Skola_Tegel_UtanKlotter.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Forskola_01 | `{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/Nordic/Forskola/SO_Forskola_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Lanthandel_01 | `{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Systembolaget_01 | `{8C8EFD55DDC2E0B9}Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 | SO_Polishus_SE | `{9D1506EFF4B503E6}Prefabs/Structures/Services/Nordic/SO_Polishus_SE.et` | SCR_DestructibleBuildingEntity | höjd över marken |
@@ -293,6 +295,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 - **Kyrka (Landsort)** (`SO_Kyrka_Landsort`): Skriptat speltest 2026-12-28 14:17: 8 av 8 dörrar går upp. 6 av 6 gångvägar fria. efter rivning: 17 ruindelar, 0 annat.
 - **Skola, tegel** (`SO_Skola_Tegel`): Skriptat speltest 2026-12-28 14:17: 79 av 79 dörrar går upp. 14 av 14 gångvägar fria. efter rivning: 21 ruindelar, 0 annat. Dessförinnan: Öppnad i spelläge för ägaren, men inget omdöme är antecknat.
 - **Skola, tegel, utan klotter** (`SO_Skola_Tegel_UtanKlotter`): Samma hus som SO_Skola_Tegel, utan klotterdekalerna. Fotad i Workbench 2026-12-23.
+- **Förskolan Älgkalven** (`SO_Forskola_01`): Dedikerad server med två klienter 2026-12-29: dörrar, lampor, sen anslutning och rivning. Vanliga huset ska stå på nästan plan mark.
 - **Livsmedelsbutik CIPCA** (`SO_Lanthandel_01`): Skriptat speltest 2026-12-28 14:17: 6 av 6 dörrar går upp. 12 av 12 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Systembolaget, butik (Sverige)** (`SO_Systembolaget_01`): Skriptat speltest 2026-12-28 14:17: 6 av 6 dörrar går upp. 10 av 10 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
 - **Polishus, Sverige** (`SO_Polishus_SE`): Skriptat speltest 2026-12-28 14:17: 12 av 12 dörrar går upp. 15 av 15 gångvägar fria. efter rivning: 1 ruindelar, 0 annat.
@@ -395,12 +398,13 @@ Inget.
 Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 
 - bas som andra hus ärver: 4 st
-- byggdel eller butiksinredning, ingår i huset: 79 st
+- byggdel eller butiksinredning, ingår i huset: 87 st
 - byggdel eller fast inredning (till exempel kakelugn), ingår i huset: 4 st
 - byggdel, ingår i huset: 15 st
 - del som andra objekt bär med sig eller ärver: 7 st
 - enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig: 14 st
 - fontänens bas utan vatten, de andra fontänerna ärver den: 1 st
+- förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig: 119 st
 - inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 65 st
 - möbel (moraklocka), ställs inne i husen: 3 st
 - möblering, ingår i huset: 28 st

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5D3F1C2B20D26A11}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Roof.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{1E6CE64E11210D57}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B6F0EC5DE2B18C90}" {
+     SourceMaterial "SO_Fsk_bilmatta_7182DC9FD208792F"
+     AssignedMaterial "{7182DC9FD208792F}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bilmatta.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Matta_Bilar {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

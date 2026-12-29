@@ -1,0 +1,32 @@
+GenericEntity : "{779B6AC312C7B481}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Forrad.et" {
+ ID "77FD5460E6E78EE4"
+ components {
+  SCR_EditableEntityComponent "{7BF4C66F958975AE}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, lekförråd (preschool, toy shed)"
+    m_Image "{3AA71002EF8885C5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Forrad.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{2B3AABE21499B172}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DE7061DB5F6A668A}" {
+     m_iParentID -1
+     m_Mesh "{8A3017DA07A79394}Assets/Props/Nordic/Forskola/SO_Fsk_Forrad.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

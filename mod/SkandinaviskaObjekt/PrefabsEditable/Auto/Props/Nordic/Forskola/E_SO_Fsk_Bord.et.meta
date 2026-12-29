@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2D5D19AED1D5D49D}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Bord.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

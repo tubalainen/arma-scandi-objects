@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "ED7F3DA23BCD6CC7"
+ components {
+  MeshObject "{89ED6082614A01AA}" {
+   Object "{823D0B7A7CFA6451}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{AB58A12C2EBFF033}" {
+  }
+ }
+}

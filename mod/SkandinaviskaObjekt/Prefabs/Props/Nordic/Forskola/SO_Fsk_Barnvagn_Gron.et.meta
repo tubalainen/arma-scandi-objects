@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1A27880D5F5F9D1B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Gron.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

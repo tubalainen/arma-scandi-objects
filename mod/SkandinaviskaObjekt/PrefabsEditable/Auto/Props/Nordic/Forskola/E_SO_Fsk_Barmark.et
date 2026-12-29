@@ -1,0 +1,34 @@
+GenericEntity : "{361AC3669F277EC1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barmark.et" {
+ ID "2A5E4ECB35E354AA"
+ components {
+  SCR_EditableEntityComponent "{66E2EEC8686E7B98}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, nött gräs (preschool, worn grass)"
+    m_Image "{944DA3C221252C1E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Barmark.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{CBCEFE77BA542751}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{25F7D1BA850DD069}" {
+     m_iParentID -1
+     m_Mesh ""
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{5BD647541EA4F3D2}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

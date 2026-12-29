@@ -1,0 +1,34 @@
+GenericEntity : "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et" {
+ ID "D1EB8B2ED44EEF40"
+ components {
+  SCR_EditableEntityComponent "{E1D7369335720B3F}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, väggmålning 1 (preschool, wall painting 1)"
+    m_Image "{1423B02C41767C54}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Malningar_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0837788D77BE46EC}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{ED9870E03248590B}" {
+     m_iParentID -1
+     m_Mesh "{E9985C9BBD20AA51}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{403168F6136EB2C7}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

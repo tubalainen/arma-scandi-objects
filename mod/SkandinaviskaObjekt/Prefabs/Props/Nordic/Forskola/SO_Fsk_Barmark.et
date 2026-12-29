@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "2A5E4ECB35E354AA"
+ components {
+  Hierarchy "{6329C4B70E041BF6}" {
+  }
+  SO_GroundDecalsComponent "{EBD7FE94843ABEAA}" {
+  }
+ }
+ {
+ DecalEntity : "{CF3EC7C65A92856C}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_1_5.et" {
+  ID "E5A38B1FD3AFD669"
+  coords 0 0.3 0
+  angles -90 0 0
+  scale 1.9
+ }
+ }
+}

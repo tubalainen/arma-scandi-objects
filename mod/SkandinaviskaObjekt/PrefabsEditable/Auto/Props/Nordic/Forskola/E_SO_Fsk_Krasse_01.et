@@ -1,0 +1,32 @@
+GenericEntity : "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et" {
+ ID "D891AF70E818CBF5"
+ components {
+  SCR_EditableEntityComponent "{E6570A494522BB98}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, krasse i form (preschool, garden cress)"
+    m_Image "{35D81F9E752631A1}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Krasse_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{033106A6D0CC5FF3}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1DA37C480AD30D7B}" {
+     m_iParentID -1
+     m_Mesh "{5BCB4B7EB85FB4E3}Assets/Props/Nordic/Forskola/SO_Fsk_Krasse_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

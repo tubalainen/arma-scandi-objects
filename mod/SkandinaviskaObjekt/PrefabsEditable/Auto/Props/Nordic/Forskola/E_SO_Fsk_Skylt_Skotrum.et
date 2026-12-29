@@ -1,0 +1,34 @@
+GenericEntity : "{0C8FB8703E143733}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.et" {
+ ID "97F2962B69DBAB93"
+ components {
+  SCR_EditableEntityComponent "{1CEEEE1C55A6DC7E}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, skylt Skötrum (preschool, sign, changing room)"
+    m_Image "{4E710117709D4FCE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Skylt_Skotrum.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C07764A8ADE6F0B9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9C1518D2E9284B41}" {
+     m_iParentID -1
+     m_Mesh "{C9BE24ADE8BED2ED}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{FB5C4172BD0E20C0}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

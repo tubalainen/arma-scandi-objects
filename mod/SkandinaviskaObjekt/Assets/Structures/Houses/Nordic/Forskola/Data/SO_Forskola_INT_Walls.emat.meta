@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{86D268F6BF2D7FA2}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_INT_Walls.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
