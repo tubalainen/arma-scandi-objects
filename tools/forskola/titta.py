@@ -51,6 +51,11 @@ for m in bpy.data.materials:
         mi = N.new("ShaderNodeMix"); mi.data_type, mi.blend_type = "RGBA", "MULTIPLY"; mi.inputs[0].default_value = 1
         mi.inputs[7].default_value = c
         L.new(t.outputs[0], mi.inputs[6]), L.new(mi.outputs[2], b.inputs["Base Color"]), L.new(t.outputs[1], b.inputs["Roughness"])
+    if k == "sand" and not f.exists():
+        b.inputs["Base Color"].default_value = (.42, .34, .23, 1)
+    if k == "slit":                                                                    # dekaler: täckning
+        t2 = N.new("ShaderNodeTexImage"); t2.image = bpy.data.images.load(str(D / "SO_Fsk_Slit_A.tif"), check_existing=True); t2.image.colorspace_settings.name = "Non-Color"
+        L.new(t2.outputs[0], b.inputs["Alpha"])
     if k == "vaxt":                                                                    # blad: täckning och lite genomsken
         t2 = N.new("ShaderNodeTexImage"); t2.image = bpy.data.images.load(str(D / "SO_Fsk_Vaxt_A.tif"), check_existing=True); t2.image.colorspace_settings.name = "Non-Color"
         L.new(t2.outputs[0], b.inputs["Alpha"])

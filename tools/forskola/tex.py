@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 UT = ROOT / ".tmp/forskola/tex"
 UT.mkdir(parents=True, exist_ok=True)
-VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum", "plysch"]
+VAL = sys.argv[1:] or ["grafik", "tyg", "farg", "bjork", "malat", "matta", "slit", "rum", "plysch", "lek"]
 las = lambda n: Image.open(HERE / f"kalla/{n}.jpg").convert("RGB")
 F = lambda n, s: ImageFont.truetype(f"C:/Windows/Fonts/{n}.ttf", s)
 RF = HERE / "rutor.json"
@@ -74,6 +74,38 @@ def klar(im):
     return im.resize((im.size[0] // 2, im.size[1] // 2), Image.LANCZOS)
 
 
+def last(im, i):
+    """Bokomslag som är läst många gånger: vita kanter, veck, hundöra, ibland tejp."""
+    q, (w, h) = np.random.default_rng(300 + i), im.size
+    a = np.asarray(im, np.float32)
+    a = a * .90 + a.mean() * .06 + 8
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    n = G(q.normal(size=(h, w)).astype(np.float32), 1.6); n /= n.std()
+    st = G(q.normal(size=(h, w)).astype(np.float32), 14); st /= st.std()
+    d = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y))
+    hd = np.minimum.reduce([np.hypot(x - cx, y - cy) for cx in (0, w) for cy in (0, h)])
+    m = np.clip((5 + 2.4 * n + 2.5 * st - d) / 3, 0, 1) * .75
+    m = np.maximum(m, np.clip((15 + 4 * n + 3 * st - hd) / 5, 0, 1) * .85)
+    for _ in range(2 + i % 3):                                                      # veck
+        r, c = q.uniform(-.5, .5) + (1.57 if q.random() < .5 else 0), q.uniform(.2, .8)
+        L = np.abs((x - w * c) * np.cos(r) + (y - h * c) * np.sin(r) + 2 * st)
+        m = np.maximum(m, np.clip(1.4 - L, 0, 1) * np.clip(.35 + .3 * st, 0, .6))
+    a = a * (1 - m[..., None]) + np.array((226, 219, 202), np.float32) * m[..., None]
+    if i % 3 != 1:                                                                  # hundöra i nedre eller övre högra hörnet
+        s, o = 24 + 6 * (i % 4), (h - 1 - y) if i % 2 else y
+        t = (w - 1 - x) + o
+        a[t < s] = (214, 206, 188)
+        a[(t >= s) & (t < s + 4)] *= .62
+    if i % 4 == 2:                                                                  # tejpad rygg
+        k = x < 24 + n * .4
+        a[k] = a[k] * .62 + np.array((206, 190, 146), np.float32) * .38
+    if i % 5 == 3:
+        k = np.abs((x - w * .7) * .5 + (y - h * .2) * .86) < 11
+        k &= np.abs((x - w * .7) * .86 - (y - h * .2) * .5) < 46
+        a[k] = a[k] * .66 + np.array((214, 200, 160), np.float32) * .34
+    return Image.fromarray(a.clip(0, 255).astype("uint8"))
+
+
 def papper():
     """Alla blad och skyltar: {namn: bild}"""
     B, djur, tk, vb, bk = {}, las("djur"), las("teckning"), las("vaggbild"), las("bocker") if (HERE / "kalla/bocker.jpg").exists() else None
@@ -116,7 +148,7 @@ def papper():
         B[f"namn{i + 1}"] = klar(im)
     if bk:
         for i in range(15):
-            B[f"bok{i + 1}"] = rutnat(bk, 5, 3, i, .025).resize((224, 308), Image.LANCZOS)
+            B[f"bok{i + 1}"] = last(rutnat(bk, 5, 3, i, .025).resize((224, 308), Image.LANCZOS), i)
     # alfabetet med djur och saker som barnen känner igen
     ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ"
     PF = [ROD, BLA, GRON, (196, 134, 40), (110, 72, 124)]
@@ -260,7 +292,10 @@ if "tyg" in VAL:                                                              # 
         if t not in ("trasmatta", "frotte"):                                     # tvättat tyg: veck, blekta ryggar och nopprig yta
             h[y:y + K, x:x + K] += veck
             b = b * (1 + np.clip(brus(K, (46, 11), 71), -2, 2) * .020 + brus(K, 70, i + 90) * .025)[..., None]
-            b = b * .93 + b.mean() * .07
+            nopp = np.clip((brus(K, 1.7, i + 130) - 2.1) / .7, 0, 1)                                # noppor, blekning och någon urtvättad fläck
+            b = b * .85 + b.mean() * .11 + 6
+            b = b * (1 + nopp * .10 - .10 * np.clip((brus(K, 26, i + 150) - 1.7) / .5, 0, 1))[..., None]
+            h[y:y + K, x:x + K] += nopp * 1.2
         T[y:y + K, x:x + K] = b
         R["tyg_" + t] = [x / 4096, 1 - (y + K) / 4096, (x + K) / 4096, 1 - y / 4096]
     spara("Tyg", T, rf, h, 1.0)
@@ -268,8 +303,12 @@ if "tyg" in VAL:                                                              # 
 if "plysch" in VAL:                                                            # kort lockig päls, 25 cm, färgen kommer ur materialet
     b3 = lambda s, seed: (lambda a: a / a.std())(G(np.random.default_rng(seed).normal(size=(1024, 1024)).astype(np.float32), s, mode="wrap"))
     lock = np.clip(b3((5.5, 1.1), 1) * .55 + b3((2.6, 1.0), 2) * .45 + b3((4, 3), 3) * .25, -2, 2)          # korta strån åt ett håll, inga stora fläckar
-    v = 205 * (1 + lock * .040 + b3(90, 4) * .010)
-    spara("Plysch", np.dstack([v, v, v]), .99, lock * .38)
+    slit = np.clip((b3(34, 5) + b3(7, 6) * .30 - .75) / .7, 0, 1)                    # hoptovade och nötta fläckar där väven syns
+    tova = np.clip((b3((11, 8), 7) - .4) / 1.2, 0, 1)
+    n_ = np.arange(1024, dtype=np.float32)
+    vav = np.sin(n_ * 2 * np.pi / 8)[None] * np.sin(n_ * 2 * np.pi / 8)[:, None]
+    v = 205 * (1 + lock * (.045 + .015 * tova) * (1 - .8 * slit) + b3(90, 4) * .010 - .045 * tova * (1 - slit) + slit * (.07 + vav * .03))
+    spara("Plysch", np.dstack([v * (1 + .01 * slit), v, v * (1 - .05 * slit)]), .99, lock * (.38 + .55 * tova) * (1 - .8 * slit) + vav * .30 * slit - slit * 2.0 + tova * 1.2)
 
 if "farg" in VAL:                                                             # 4 x 4 rutor à 512
     K = 512
@@ -291,6 +330,88 @@ if "farg" in VAL:                                                             # 
         h[y:y + K, x:x + K] = brus(K, .8, i + 80) * .05 if t == "nalle" else brus(K, 9, i + 80) * .12 - rep * .3
         R["farg_" + t] = [x / 2048, 1 - (y + K) / 2048, (x + K) / 2048, 1 - y / 2048]
     spara("Farg", T, rf, h)
+
+if "lek" in VAL:                                                              # 8 x 8 rutor à 512, 30 cm: samma märken i alla nivåer, bara fler, så att gränsen mellan två rutor inte syns
+    K = 512
+    for k_ in [k_ for k_ in R if k_.startswith("lek_")]:
+        del R[k_]
+    FN = {"rod": (158, 50, 40), "gul": (214, 164, 54), "bla": (58, 98, 146), "gron": (86, 128, 76), "orange": (196, 110, 50), "creme": (208, 199, 176), "turkos": (92, 148, 144), "brun": (104, 71, 47),
+          "ljusgra": (170, 172, 167), "morkgra": (76, 79, 80), "svart": (40, 41, 42), "rosa": (194, 140, 134), "lila": (118, 98, 138), "porslin": (208, 206, 194), "hud": (204, 162, 130)}
+    RAD = [("tra", c, n) for c in ("rod", "gul", "bla", "gron", "orange", "creme", "turkos", "brun") for n in (0, 1, 2)] + [("bar", "", n) for n in (0, 1)]
+    RAD += [("plast", c, n) for c in [c for c in FN if c not in ("brun", "hud", "lila")] for n in (0, 1)] + [("tyg", c, 0) for c in ("rosa", "morkgra", "ljusgra", "gul")] + [("plat", c, n) for c in ("rod", "gul", "bla", "gron", "turkos") for n in (0, 1)]
+    assert len(RAD) <= 64, len(RAD)
+    T, rf, h = np.zeros((4096, 4096, 3), np.float32) + 128, np.full((4096, 4096), .7, np.float32), np.zeros((4096, 4096), np.float32)
+    sm = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1)
+    virke = np.asarray(Image.open(UT / "SO_Fsk_Bjork_BCR.tif").convert("RGB").resize((4096, 4096), Image.LANCZOS), np.float32)
+    virke = virke / virke.mean((0, 1)) * (212, 186, 126)
+
+    def streck(antal, langd, bredd, seed, lo=60, hi=255):
+        q, im = np.random.default_rng(seed), Image.new("L", (K * 2, K * 2), 0)
+        d = ImageDraw.Draw(im)
+        for _ in range(antal):
+            x, y, r, L = q.uniform(0, K * 2), q.uniform(0, K * 2), q.uniform(0, 6.28), langd * 2 * q.lognormal(0, .6)
+            b = q.normal(0, .35)
+            P = [(x + L * t * np.cos(r + b * t), y + L * t * np.sin(r + b * t)) for t in (0, .33, .66, 1)]
+            d.line(P, fill=int(q.integers(lo, hi)), width=max(1, int(bredd * 2 * q.uniform(.6, 1.6))))
+        return np.asarray(im.resize((K, K), Image.LANCZOS), np.float32) / 255
+    for c in dict.fromkeys((s, c) for s, c, n in RAD):
+        s, c = c
+        i0 = sum(map(ord, s + c))
+        flag = brus(K, (1.5, 2.6), i0) * .50 + brus(K, 9, i0 + 1) * .72 + brus(K, .8, i0 + 2) * .14            # var färgen släpper
+        fett, blek = brus(K, 22, i0 + 3), brus(K, 70, i0 + 4)
+        for s_, c_, n in RAD:
+            if (s_, c_) != (s, c):
+                continue
+            j = RAD.index((s, c, n))
+            x, y = j % 8 * K, j // 8 * K
+            tr = virke[y:y + K, x:x + K] * (.90 + .05 * np.clip(fett, -2, 1))[..., None]
+            rep = streck((34, 90, 170)[n], 26, 1.0, i0 + 9)
+            if s == "tyg":                                                          # urtvättat bomullstyg med noppor och blekta veck
+                n_ = np.arange(K, dtype=np.float32)
+                vav = np.sin(n_ * 2 * np.pi / 4)[None] * np.sin(n_ * 2 * np.pi / 4)[:, None]
+                veck = np.clip(brus(K, (22, 6), i0 + 40), -2, 2) + np.clip(brus(K, (7, 26), i0 + 41), -2, 2) * .8
+                nopp = sm(brus(K, 1.5, i0 + 42), 1.9, 2.7)
+                f = np.array(FN[c], np.float32) * .86 + 22
+                T[y:y + K, x:x + K] = f[None, None] * (1 + vav * .035 + veck * .035 + nopp * .10 + blek * .04 - .07 * sm(fett, 1., 2.2))[..., None]
+                rf[y:y + K, x:x + K], h[y:y + K, x:x + K] = .95, vav * .25 + veck * 1.6 + nopp * 1.2
+            elif s == "bar":
+                b = tr * 1.0 * (1 - .13 * sm(fett, .2, 1.8) - .30 * rep)[..., None]
+                m = streck(2 + 2 * n, 60, 2.6, i0 + 31, 150, 210)
+                b = b * (1 - m[..., None] * .62) + np.array(((52, 78, 128), (150, 58, 50))[n], np.float32) * m[..., None] * .62      # tusch
+                T[y:y + K, x:x + K], rf[y:y + K, x:x + K] = b, .60 - .10 * sm(fett, 0, 1.5)
+                h[y:y + K, x:x + K] = -rep * .8 - sm(brus(K, 5, i0 + 5), 2.0, 2.6) * 2.4
+            else:
+                f = np.array(FN[c], np.float32)
+                g = f.mean()
+                f = (f * (1 - .05 * n) + g * .05 * n)[None, None] * (1 + blek * .03 + fett * .018)[..., None]
+                gran = {"tra": (2.25, 1.30, .45), "plat": (2.3, 1.35), "plast": (9, 9)}[s][n]
+                bort = np.maximum(sm(flag, gran, gran + .07), sm(rep, .62, .80) * (s != "plast"))
+                kant = np.maximum(sm(flag, gran - .16, gran - .02), bort)                                    # blek grundfärg syns runt flagan
+                smuts = np.array((74, 64, 52), np.float32)
+                b = f * (1 - .07 * sm(fett, .2, 2.4))[..., None]
+                b = b * (1 - .30 * kant[..., None]) + (f * .5 + 104) * .30 * kant[..., None]
+                if s == "tra":
+                    under = tr * (.93 - .10 * sm(blek, 0, 2))[..., None]
+                elif s == "plat":
+                    ros = sm(brus(K, 4, i0 + 7) + brus(K, 14, i0 + 8) * .6, .1, 1.1)[..., None]
+                    under = np.array((108, 109, 107), np.float32) * (1 - ros) + np.array((112, 66, 40), np.float32) * ros * (1 + brus(K, 2, i0 + 6) * .10)[..., None]
+                else:
+                    under = b
+                b = b * (1 - bort[..., None]) + under * bort[..., None]
+                if s == "plast":                                                                        # vita repor, blekta fält, svarta skavmärken
+                    ljus = np.clip(rep * (.34 + .16 * n) + sm(blek, .6, 2.) * (.05 + .10 * n), 0, .6)[..., None]
+                    b = b * (1 - ljus) + (b * .35 + 142) * ljus
+                    sk = G(streck(3 + 5 * n, 34, 3.5, i0 + 15, 90, 200), 1.2) * sm(brus(K, 3, i0 + 16), -.8, .8)
+                    b = b * (1 - .55 * sk[..., None]) + smuts * .75 * .55 * sk[..., None]
+                else:
+                    b = b * (1 - .20 * rep * (1 - bort))[..., None]
+                prick = np.maximum(sm(brus(K, 1.6, i0 + 17), 2.5, 3.1) * .5, sm(brus(K, 30, i0 + 19) + brus(K, 4, i0 + 20) * .35, .7, 2.) * (.10, .24, .24)[n] * (s == "plast"))[..., None]
+                T[y:y + K, x:x + K] = b * (1 - prick) + smuts * prick
+                rf[y:y + K, x:x + K] = np.clip((.50 if s != "plast" else .44 + .10 * n) + rep * .14 + bort * .20 - .06 * sm(fett, .3, 1.8) + .02 * blek, .3, .95)
+                h[y:y + K, x:x + K] = -bort * 1.5 - rep * .55 + brus(K, 9, i0 + 18) * .12
+            R[f"lek_{s}{c}{n}"] = [x / 4096, 1 - (y + K) / 4096, (x + K) / 4096, 1 - y / 4096]
+    spara("Lek", T, rf, h)
+    Image.fromarray(T.clip(0, 255).astype("uint8")).resize((1600, 1600), Image.LANCZOS).save(ROOT / ".tmp/forskola/lekatlas.jpg")
 
 if "bjork" in VAL:                                                            # ådring längs u; en upprepning = 1 m
     a = np.rot90(np.asarray(las("bjork"), np.float32), 1)
@@ -314,6 +435,9 @@ if "malat" in VAL:                                                            # 
 
 if "matta" in VAL:                                                            # 2,4 x 1,8 m i en kvadratisk bild
     b = np.asarray(las("bilmatta").resize((2048, 2048), Image.LANCZOS), np.float32)
+    st = np.clip((brus(2048, 60, 12) - .8) / 1., 0, 1)[..., None]
+    b = b * .80 + b.mean() * .13 + 10                                              # blekt, nött längs vägarna, några fläckar
+    b = b * (1 - .13 * st) * (1 + np.clip(brus(2048, 1.6, 13), -2, 2) * .025)[..., None]
     spara("Bilmatta", b * .94, .95, brus(2048, 1.0, 9) * .5)
 
 if "slit" in VAL:                                                             # dekaler: färg + täckning. 1 rad = 4096 bildpunkter

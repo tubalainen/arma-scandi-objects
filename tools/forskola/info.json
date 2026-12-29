@@ -263,7 +263,7 @@
    -0.001,
    0.834,
    0.532,
-   0.022
+   0.023
   ],
   "col": [
    [
@@ -293,7 +293,7 @@
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   876,
+   888,
    438,
    438,
    108
@@ -333,7 +333,7 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
@@ -377,7 +377,7 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
@@ -434,7 +434,7 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
@@ -491,7 +491,7 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
@@ -548,7 +548,7 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
@@ -605,7 +605,7 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
@@ -661,13 +661,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   5568,
+   5556,
    2834,
    1540,
    384
@@ -719,7 +718,7 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
@@ -765,12 +764,11 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
-   "SO_Fsk_slit_9C9AC131333EAF56"
+   "SO_Fsk_lek_C3E2E52D1F233115"
   ],
   "tris": [
-   854,
+   738,
    506,
    506,
    126
@@ -815,7 +813,7 @@
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   1860,
+   1872,
    520,
    344,
    90
@@ -856,11 +854,11 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   6218,
+   6236,
    2558,
    1694,
    420
@@ -875,7 +873,7 @@
    0.0,
    -0.401,
    0.601,
-   0.689,
+   0.683,
    0.401
   ],
   "col": [
@@ -903,13 +901,14 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   3056,
+   3074,
    1270,
    846,
-   211
+   212
   ],
   "yta": [
    "wood"
@@ -951,7 +950,7 @@
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   2200,
+   2206,
    568,
    376,
    94
@@ -1034,13 +1033,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   2738,
+   2708,
    712,
    408,
    102
@@ -1093,15 +1091,15 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_creme_734584967061F8DF",
-   "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   12206,
-   4826,
-   3180,
+   12688,
+   4962,
+   3280,
    420
   ],
   "yta": [
@@ -2253,7 +2251,7 @@
    "SO_Fsk_tra_ED8EF24787E38290"
   ],
   "tris": [
-   4744,
+   4906,
    1296,
    654,
    164
@@ -2267,7 +2265,7 @@
    -0.45,
    -0.004,
    -0.384,
-   0.43,
+   0.416,
    0.284,
    0.384
   ],
@@ -2280,14 +2278,15 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_plysch_creme_734584967061F8DF"
+   "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_creme_734584967061F8DF",
+   "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   13408,
-   2560,
-   2192,
+   13864,
+   2640,
+   2272,
    420
   ],
   "yta": []
@@ -2295,29 +2294,27 @@
  "Fsk_Golvlek_02": {
   "bounds": [
    -0.456,
-   -0.001,
+   0.0,
    -0.353,
    0.644,
-   0.117,
+   0.118,
    0.501
   ],
   "col": [],
   "coplanar": [
    0,
-   2,
-   2,
+   1,
+   1,
    0
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   1938,
+   2264,
    492,
    348,
    90
@@ -2428,7 +2425,7 @@
    "SO_Fsk_tra_ED8EF24787E38290"
   ],
   "tris": [
-   1918,
+   1930,
    652,
    552,
    138
@@ -2539,8 +2536,7 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
@@ -2608,7 +2604,7 @@
    0.0,
    0.61,
    0.976,
-   0.385
+   0.386
   ],
   "col": [
    [
@@ -2625,9 +2621,9 @@
    ]
   ],
   "coplanar": [
-   3,
-   10,
-   10,
+   4,
+   7,
+   7,
    0
   ],
   "kids": [],
@@ -2635,13 +2631,15 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_nalle_FE03EC0994B6168C",
-   "SO_Fsk_slit_9C9AC131333EAF56"
+   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   27058,
-   3760,
-   3254,
+   27922,
+   3914,
+   3400,
    420
   ],
   "yta": [
@@ -2651,7 +2649,7 @@
  "Fsk_Hylla_Leksaker_02": {
   "bounds": [
    -0.608,
-   0.001,
+   0.002,
    0.0,
    0.61,
    1.083,
@@ -2672,7 +2670,7 @@
    ]
   ],
   "coplanar": [
-   6,
+   7,
    10,
    10,
    0
@@ -2682,14 +2680,15 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_nalle_FE03EC0994B6168C",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   26132,
-   3644,
-   3242,
+   26614,
+   3798,
+   3388,
    420
   ],
   "yta": [
@@ -2721,19 +2720,19 @@
   ],
   "coplanar": [
    2,
-   6,
-   6,
+   5,
+   5,
    0
   ],
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   6470,
+   6626,
    2276,
    1914,
    420
@@ -2747,7 +2746,7 @@
    -0.608,
    0.001,
    0.0,
-   0.609,
+   0.61,
    0.937,
    0.386
   ],
@@ -2767,22 +2766,23 @@
   ],
   "coplanar": [
    4,
-   7,
-   7,
+   10,
+   10,
    0
   ],
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_ljusgra_104AF5758062BC55",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   13964,
-   4260,
-   3704,
+   14670,
+   4334,
+   3770,
    420
   ],
   "yta": [
@@ -2813,9 +2813,9 @@
    ]
   ],
   "coplanar": [
-   3,
-   13,
-   13,
+   6,
+   8,
+   8,
    0
   ],
   "kids": [],
@@ -2823,11 +2823,12 @@
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   16896,
+   16902,
    2026,
    1820,
    420
@@ -2861,23 +2862,24 @@
   ],
   "coplanar": [
    3,
-   7,
-   7,
+   8,
+   8,
    0
   ],
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_brun_5745593DCC8EAE3D",
    "SO_Fsk_plysch_creme_734584967061F8DF",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   21808,
-   5966,
-   5018,
+   22286,
+   6046,
+   5098,
    420
   ],
   "yta": [
@@ -2890,26 +2892,26 @@
    -0.2,
    -0.019,
    0.498,
-   0.242,
+   0.241,
    0.239
   ],
   "col": [],
   "coplanar": [
+   3,
    2,
-   4,
-   4,
+   2,
    0
   ],
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   1908,
+   1866,
    656,
    582,
    146
@@ -2935,15 +2937,16 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_brun_5745593DCC8EAE3D",
    "SO_Fsk_plysch_creme_734584967061F8DF",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   14938,
-   4900,
-   3812,
-   418
+   15428,
+   4980,
+   3892,
+   420
   ],
   "yta": []
  },
@@ -3003,14 +3006,14 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   17510,
+   17492,
    7566,
    4850,
    420
@@ -3025,7 +3028,7 @@
    0.002,
    0.001,
    0.77,
-   1.24,
+   1.241,
    0.397
   ],
   "col": [
@@ -3075,14 +3078,14 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   14510,
+   14462,
    6038,
    3918,
    420
@@ -3147,14 +3150,14 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   14998,
+   14962,
    6478,
    4110,
    420
@@ -3181,12 +3184,10 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_slit_9C9AC131333EAF56"
+   "SO_Fsk_lek_C3E2E52D1F233115"
   ],
   "tris": [
-   6600,
+   6390,
    454,
    444,
    110
@@ -3226,13 +3227,14 @@
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_ljusgra_104AF5758062BC55",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   12088,
-   3804,
-   2500,
+   12288,
+   3878,
+   2566,
    420
   ],
   "yta": [
@@ -3328,13 +3330,14 @@
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_nalle_FE03EC0994B6168C",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   10956,
-   2828,
-   2012,
+   11450,
+   2982,
+   2158,
    372
   ],
   "yta": [
@@ -3385,12 +3388,12 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   4544,
+   4514,
    1900,
    1248,
    312
@@ -3431,13 +3434,14 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_nalle_FE03EC0994B6168C",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   8756,
-   2660,
-   1908,
+   9250,
+   2814,
+   2054,
    268
   ],
   "yta": [
@@ -3519,13 +3523,14 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_plysch_nalle_FE03EC0994B6168C",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   8756,
-   2660,
-   1908,
+   9250,
+   2814,
+   2054,
    268
   ],
   "yta": [
@@ -3726,7 +3731,7 @@
    0.0,
    -0.9,
    1.2,
-   0.008,
+   0.054,
    0.9
   ],
   "col": [],
@@ -3741,10 +3746,10 @@
    "SO_Fsk_bilmatta_7182DC9FD208792F"
   ],
   "tris": [
-   188,
-   60,
-   44,
-   44
+   404,
+   168,
+   84,
+   40
   ],
   "yta": []
  },
@@ -3853,13 +3858,15 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_plysch_nalle_FE03EC0994B6168C"
+   "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_nalle_FE03EC0994B6168C",
+   "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   6632,
-   1992,
-   1640,
-   410
+   7126,
+   2146,
+   1786,
+   418
   ],
   "yta": []
  },
@@ -3882,13 +3889,15 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_plysch_creme_734584967061F8DF"
+   "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_creme_734584967061F8DF",
+   "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   6632,
-   1992,
-   1640,
-   410
+   7024,
+   2072,
+   1720,
+   418
   ],
   "yta": []
  },
@@ -3911,10 +3920,12 @@
   "kids": [],
   "mats": [
    "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_plysch_brun_5745593DCC8EAE3D"
+   "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_brun_5745593DCC8EAE3D",
+   "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   6632,
+   6730,
    1992,
    1640,
    410
@@ -4076,12 +4087,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tra_ED8EF24787E38290"
   ],
   "tris": [
-   2192,
+   2264,
    502,
    396,
    98
@@ -4092,12 +4103,12 @@
  },
  "Fsk_Pusselmatta": {
   "bounds": [
-   -0.746,
-   0.0,
+   -0.797,
+   -0.002,
    -0.596,
    0.746,
    0.217,
-   0.596
+   0.653
   ],
   "col": [],
   "coplanar": [
@@ -4108,15 +4119,14 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   8708,
-   1880,
-   1676,
-   419
+   8184,
+   1852,
+   1648,
+   411
   ],
   "yta": []
  },
@@ -4264,7 +4274,7 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_sand_8D285F9FB697F010"
   ],
   "tris": [
@@ -4446,7 +4456,7 @@
    ]
   ],
   "coplanar": [
-   0,
+   1,
    2,
    2,
    0
@@ -4455,11 +4465,12 @@
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
   "tris": [
-   25244,
+   25262,
    4692,
    540,
    134
@@ -4826,10 +4837,10 @@
  },
  "Fsk_Staffli": {
   "bounds": [
-   -0.313,
+   -0.312,
    -0.003,
    -0.282,
-   0.315,
+   0.314,
    1.092,
    0.28
   ],
@@ -4855,14 +4866,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   1978,
+   1924,
    820,
    556,
    112
@@ -4873,10 +4882,10 @@
  },
  "Fsk_Staffli_02": {
   "bounds": [
-   -0.313,
+   -0.312,
    -0.003,
    -0.282,
-   0.315,
+   0.314,
    1.092,
    0.28
   ],
@@ -4902,14 +4911,12 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   1978,
+   1924,
    820,
    556,
    112
@@ -4968,7 +4975,7 @@
    "SO_Fsk_tra_ED8EF24787E38290"
   ],
   "tris": [
-   932,
+   938,
    288,
    286,
    90
@@ -5088,7 +5095,7 @@
    "SO_Fsk_tra_ED8EF24787E38290"
   ],
   "tris": [
-   1448,
+   1472,
    528,
    524,
    130
@@ -5174,12 +5181,12 @@
   "kids": [],
   "mats": [
    "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   11052,
+   11064,
    5444,
    3220,
    420
@@ -5206,12 +5213,11 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56"
   ],
   "tris": [
-   9214,
+   9278,
    4874,
    530,
    132
@@ -5498,7 +5504,7 @@
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   856,
+   868,
    322,
    266,
    90
@@ -5538,12 +5544,11 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   2762,
+   2744,
    1560,
    876,
    218
@@ -5583,12 +5588,11 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   2762,
+   2744,
    1560,
    876,
    218
@@ -5602,7 +5606,7 @@
    -0.57,
    0.286,
    0.0,
-   0.868,
+   0.869,
    1.215,
    0.41
   ],
@@ -5647,7 +5651,7 @@
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],
   "tris": [
-   3192,
+   3198,
    1346,
    750,
    188
@@ -5687,8 +5691,8 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
    "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_stal_ACC5CE6D89F63760",
    "SO_Fsk_tyg_8A52CD0DEBF743E1"
   ],
@@ -5696,7 +5700,7 @@
    18052,
    8504,
    5169,
-   807
+   815
   ],
   "yta": [
    "wood"
@@ -5837,7 +5841,7 @@
    "SO_Fsk_tra_ED8EF24787E38290"
   ],
   "tris": [
-   3664,
+   3898,
    756,
    756,
    188
@@ -5924,8 +5928,8 @@
   ],
   "kids": [],
   "mats": [
-   "SO_Fsk_farg_68357447E1E4D162",
    "SO_Fsk_grafik_A33EB11F179BBC63",
+   "SO_Fsk_lek_C3E2E52D1F233115",
    "SO_Fsk_slit_9C9AC131333EAF56",
    "SO_Fsk_stal_ACC5CE6D89F63760"
   ],

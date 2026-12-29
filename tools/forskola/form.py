@@ -14,7 +14,40 @@ from modell import GM, M  # noqa: E402
 pi, sin, cos = math.pi, math.sin, math.cos
 R = json.loads((HERE / "rutor.json").read_text())
 T, LOD, MOD = [Matrix()], 0, None
-STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "plysch": (.25, .25)}       # meter per ruta eller upprepning
+LEK = []                                                                          # slitna leksaker, se slitet()
+
+
+@contextmanager
+def slitet(sort, niva=0, zoner=(), kant=1, bar=True):
+    """Färgerna inuti blir använda leksaker. sort = tra (färg över trä), plat (färg över plåt) eller plast.
+    zoner = [(x, y, z, r, nivå)]: där barn håller, sitter och biter. kant = hur mycket mer kanterna är nötta. bar: björk blir omålat, fingrat trä."""
+    X = T[-1]
+    LEK.append((sort, niva, [(X @ Vector(q[:3]), q[3] * X.to_scale()[0], q[4]) for q in zoner], kant, bar))
+    yield
+    LEK.pop()
+
+
+def sliten(sort, niva=0, **k):
+    """Dekorator: allt som funktionen bygger är använt."""
+    def d(f):
+        def g(*a, **b):
+            with slitet(sort, niva, **k):
+                f(*a, **b)
+        return g
+    return d
+
+
+def lekruta(mat):
+    """-> (sort och färg, högsta nivå) för ett slitet material, annars None"""
+    if not LEK:
+        return None
+    if mat == "bjork":
+        return ("bar", 1) if LEK[-1][4] else None
+    if not mat.startswith("farg:"):
+        return None
+    f = "ljusgra" if mat[5:] == "nalle" else mat[5:]
+    return next(((s + f, n) for s, n in ((LEK[-1][0], {"tra": 2, "tyg": 0}.get(LEK[-1][0], 1)), ("plast", 1)) if f"lek_{s}{f}{n}" in R), None)
+STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "plysch": (.25, .25), "lek": (.30, .30)}       # meter per ruta eller upprepning
 KANTVINKEL = 50
 
 
@@ -44,14 +77,21 @@ def obj(bm, mat, vinkel=KANTVINKEL, adr=None, plan=False, uv=None):
     bm.normal_update()                                                             # annars delas inbuktande ytor fel
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="EAR_CLIP")
     bm.normal_update()
-    bm.verts.index_update()
+    bm.verts.index_update(), bm.faces.index_update()
     V = [v.co.copy() for v in bm.verts]
     lo, hi = [min(v[i] for v in V) for i in range(3)], [max(v[i] for v in V) for i in range(3)]
     d = [hi[i] - lo[i] for i in range(3)]
     g = adr if adr is not None else max(range(3), key=lambda i: d[i])
+    lek = lekruta(mat)
+    if lek:
+        sort_, hogst = lek
+        grund = LEK[-1][1] + (MOD.rnd.random() < .35) - (MOD.rnd.random() < .25)
+        mat = f"lek:{sort_}0"
     fam, _, sort = mat.partition(":")
     fam = fam.partition("_")[0]
     su, sv = STORLEK.get(fam, (1., 1.))
+    if lek:                                                                        # flagorna är lika stora också på uppskalade leksaker
+        su, sv = (q / T[-1].to_scale()[0] for q in (su, sv))
     ruta = R[mat.replace(":", "_")] if sort else None
     rnd = MOD.rnd
     ou, ov = rnd.random(), rnd.random()
@@ -60,6 +100,16 @@ def obj(bm, mat, vinkel=KANTVINKEL, adr=None, plan=False, uv=None):
     cosv = cos(math.radians(vinkel))
     for f in bm.faces:
         n = f.normal
+        if lek:                                                                    # nivån per yta: kanter och där barn tar i är mest nötta
+            niva = grund
+            if LEK[-1][3] and LOD == 0 and sum(abs(q) > .2 for q in n) > 1 and plan:
+                niva += LEK[-1][3] * (1 + ((MOD.nr * 7 + f.index * 5) % 3 == 0))
+            if LEK[-1][2]:
+                c_ = X @ f.calc_center_median()
+                for z_, r_, n_ in LEK[-1][2]:
+                    if (c_ - z_).length < r_:
+                        niva = max(niva, n_ - ((c_ - z_).length > r_ * .7))
+            ruta = R[f"lek_{sort_}{max(0, min(hogst, niva))}"]
         a = max(range(3), key=lambda i: abs(n[i]))
         k = [i for i in range(3) if i != a]
         if g in k:
@@ -131,7 +181,7 @@ def slitkant(lo, hi, f, sort):
     q, e = MOD.rnd, .0006
     for si in (0, 1):
         for sj in (0, 1):
-            if q.random() > .55:
+            if q.random() > .72:
                 continue
             L = min(d[g] - 2 * f, 3.6)
             u = q.random() * (1 - L / 4)
@@ -171,7 +221,7 @@ def lada(x0, x1, y0, y1, z0, z1, mat, f=.004, adr=None, k=None, uv=None):
     if f > 5e-4 and (LOD == 0 or LOD == 1 and f > .012):
         bmesh.ops.bevel(bm, geom=bm.edges[:], offset=f, segments=(1 if f < .005 else 2 if f < .012 else 3) if LOD == 0 else 1, profile=.5, affect="EDGES")
     obj(bm, mat, adr=adr, plan=True, uv=uv)
-    if LOD == 0 and getattr(MOD, "slit", True) and mat.startswith(("bjork", "tra", "malat_", "farg:")):
+    if LOD == 0 and getattr(MOD, "slit", True) and mat.startswith(("bjork", "tra", "malat_", "farg:")) and not lekruta(mat):
         slitkant((x0, y0, z0), (x1, y1, z1), max(0, f) if f > 5e-4 else 0, "kanttra" if mat.startswith("malat_") else "kantsmuts")
 
 

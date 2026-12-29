@@ -313,7 +313,12 @@ def grindblad():
 
 
 # ---------------------------------------------------------------- gårdens saker
-def barnvagn(f):
+def barnvagn(f, niva=0):
+    with slitet("plast", niva, zoner=((0, -.64, 1.0, .24, 1),)):
+        barnvagn_(f)
+
+
+def barnvagn_(f):
     mat = "tyg:" + f
     for s in (-1, 1):
         for y, r in ((-.30, .145), (.33, .115)):
@@ -336,6 +341,7 @@ def barnvagn(f):
     kol(-.22, .22, -.40, .44, .0, .80, "metal"), kol(-.21, .21, -.42, 0, .8, 1.03, "metal")
 
 
+@sliten("plat", 0, zoner=((.2, .14, .545, .07, 1), (-.2, .14, .545, .07, 1), (0, .08, .27, .10, 1), (0, -.27, .17, .16, 1)))
 def trehjuling(f):
     hjul(0, .27, .15, .15, .042, K_ + "svart", K_ + "ljusgra", "x", .76)
     for s in (-1, 1):
@@ -353,6 +359,7 @@ def trehjuling(f):
     kol(-.22, .22, -.36, .40, 0, .38)
 
 
+@sliten("plast", 1)
 def hink(x, y, z, f, rz=0, sand=True, s=1.):
     with at(x, y, z, rz=rz, s=s):
         svarv([(.058, 0), (.078, .13), (.083, .13), (.083, .137), (.075, .137), (.056, .005), (0, .005)], K_ + f, 24)
@@ -361,12 +368,14 @@ def hink(x, y, z, f, rz=0, sand=True, s=1.):
         ror([(.081, 0, .125), (.075, .03, .17), (0, .06, .215), (-.075, .03, .17), (-.081, 0, .125)], .004, K_ + "creme", 6, .05)
 
 
+@sliten("plast", 1)
 def spade(x, y, z, f, rz=0, rx=0):
     with at(x, y, z, rz=rz, rx=rx):
         ror([(0, -.02, .012), (0, .20, .016)], .009, K_ + f, 10), ror([(-.04, .20, .016), (.04, .20, .016)], .010, K_ + f, 10)
         duk(lambda u, v: ((u - .5) * .085 * (1 - .35 * v ** 3), -.13 * v, .010 + .018 * (2 * u - 1) ** 2), K_ + f, 8, 6, .004)
 
 
+@sliten("plast", 1)
 def sandleksaker():
     hink(0, 0, 0, "rod"), hink(.30, .16, .078, "bla", 40, False) if False else None
     with at(.27, .13, .083, rx=90, rz=30):
@@ -414,6 +423,7 @@ def cykelstall():
     kol(-1.1, 1.1, -.24, .24, 0, .40, "metal")
 
 
+@sliten("plat", 0, zoner=((0, .24, .47, .09, 1), (0, -.04, .2, .10, 1)))
 def barncykel(f):
     for y in (-.36, .36):
         hjul(0, y, .20, .20, .038, K_ + "svart", K_ + "ljusgra", "x", .84)
