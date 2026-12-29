@@ -130,7 +130,7 @@ def pulpet():
 def visare(x, z, w=.15, n="instr"):
     """Instrument i svart sarg, glas framför."""
     svarv([(w * .50, 0), (w * .56, .004), (w * .56, .026), (w * .51, .030), (w * .50, .022)], S_, 28, 40, tat=False) if False else None
-    lada(x - w * .58, x + w * .58, .03, .052, z - w * .58, z + w * .58, S_, .006); bild(n, x, .0535, z, w, w, G_)
+    lada(x - w * .58, x + w * .58, .03, .052, z - w * .58, z + w * .58, S_, .006); bild(n, x, .0560, z, w, w, G_)
     for s in ((-1, -1), (1, -1), (-1, 1), (1, 1)): klump(x + s[0] * w * .53, .053, z + s[1] * w * .53, .004, .002, .004, "stal")
 
 
@@ -224,7 +224,7 @@ def kabeltrumma(R_=.55, B_=.62, kabel=.8):
 def tidning(x, y, z, rz):
     """Hopvikt tidning med korsordet uppåt."""
     with at(x, y, z, rz=rz): lada(-.112, .112, -.152, .152, 0, .0055, K_ + "ljusgra", .002); lada(-.108, .110, -.150, .149, .0056, .0095, K_ + "creme", .001)
-    with at(x, y, z + .0102, rz=rz, rx=90): bild("p_korsord", 0, 0, 0, .212, .286, "hgraf")
+    with at(x, y, z + .0128, rz=rz, rx=90): bild("p_korsord", 0, 0, 0, .212, .286, "hgraf")
 
 
 def vaggskap():
