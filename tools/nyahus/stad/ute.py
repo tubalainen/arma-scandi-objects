@@ -42,7 +42,7 @@ def lisener():
 
 def sockel():
     """Slätputsad sockel utanför spelets ojämna natursten, ner i marken."""
-    for a, b in ((-6.16, -5.40), (-2.22, 6.23)): lada(a, b, -.05, .185, -4.405, .695, "psock", .012, adr=0)
+    for a, b in ((-6.16, -5.40), (-2.22, 6.23)): lada(a, b, -.05, .185, -4.405, .708, "psock", .012, adr=0)
     for a, b in ((-6.16, -5.40), (-2.22, 6.23)):
         with at(0, 0, .69, rx=-8): lada(a, b, -.04, .20, 0, .014, S_, .002, adr=0)
 
