@@ -496,7 +496,7 @@ def glesa(F, namn):
 def bygg(namn, fn, *a, **k):
     global LOD, MOD
     MOD = M(namn)
-    MOD.slit = namn not in tuple(a + b for a in ("Bst_",) for b in HELA)
+    MOD.slit = not namn[4:].startswith(HELA)
     MOD.rnd = random.Random(namn)
     for LOD in (0, 1, 2):
         MOD.nr = 0

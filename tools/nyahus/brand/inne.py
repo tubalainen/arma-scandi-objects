@@ -78,7 +78,7 @@ def larmjacka(x, y, z, nr=0, rz=0, mat="larm"):
             U_ = _np.roll(A[:-1], -1, 0) - _np.roll(A[:-1], 1, 0); V_ = (A[:, -1] - A[:, 0])[:-1, None]; K = _np.cross(U_, V_); K /= _np.maximum(_np.linalg.norm(K, axis=-1, keepdims=True), 1e-9); K = K if (K * (A[:-1] - A[:-1].mean((0, 1)))).sum() > 0 else -K; A[-1] = A[0]
             for i_ in range(len(A) - 1):
                 for j_ in range(A.shape[1]):
-                    k_ = Vector(K[i_, j_].tolist()); p_ = Vector(A[i_, j_].tolist()); h_ = trad.ray_cast(p_ + k_ * .05, -k_, .09)[0]; A[i_, j_] = (h_ if h_ is not None else p_) + k_ * (.0085 if form.LOD == 0 else .012)
+                    k_ = Vector(K[i_, j_].tolist()); p_ = Vector(A[i_, j_].tolist()); h_ = trad.ray_cast(p_ + k_ * .05, -k_, .09)[0]; A[i_, j_] = (h_ if h_ is not None else p_) + k_ * (.0125 if form.LOD == 0 else .014)
             A[:-1] = .6 * A[:-1] + .2 * (_np.roll(A[:-1], 1, 0) + _np.roll(A[:-1], -1, 0)); A[-1] = A[0]; idx = sorted({*range(0, len(A), st), len(A) - 1}); remsa(A[idx][:, (0, 1, 2) if form.LOD == 0 else (0, 2)].tolist(), "grafik", r2, False)
         if form.LOD < 2:
             remsa(J[f"blixt_{nr}"].tolist(), mat, lambda u, v: (u * 1.5, v * .1), True)
@@ -195,17 +195,16 @@ def slangstall():
 
 def slangrulle(r, b, tyg, svans=None):
     """Dubbelrullad vävslang med axeln längs x. Varven ligger lite ojämnt, slutet hänger löst med kopplingen."""
-    n = form.nn(18, 8); a0, b0, a1, b1 = form.R[tyg.replace("s_", "h_")]; w = 3 if form.LOD == 0 else 1; f = rnd() * 6; ov = lambda t, q: 1 + (.022 * sin(t * 2 + f) + .012 * sin(t * 3 + 2 * f)) * q / r
+    n = form.nn(24, 10); a0, b0, a1, b1 = form.R[tyg.replace("s_", "h_")]; w = 5 if form.LOD == 0 else 1; f = rnd() * 6; ov = lambda t, q: 1 + (.022 * sin(t * 2 + f) + .012 * sin(t * 3 + 2 * f)) * q / r
     dx = [(rnd() - .5) * .010 if form.LOD == 0 else 0 for _ in range(w + 1)]
     for i in range(n):
         t0, t1 = 2 * pi * i / n, 2 * pi * (i + 1) / n; u = lambda k: a0 + (a1 - a0) * (((i % 10) + k) / 10 * .96 + .02); K0, K1 = ov(t0, r), ov(t1, r); xb = b / 2 + dx[-1]; xa = -b / 2 + dx[-1]
         P = [(xa, r * K0 * cos(t0), r * K0 * sin(t0)), (xb, r * K0 * cos(t0), r * K0 * sin(t0)), (xb, r * K1 * cos(t1), r * K1 * sin(t1)), (xa, r * K1 * cos(t1), r * K1 * sin(t1))]; ruta(P, [(u(0), b0), (u(0), b1), (u(1), b1), (u(1), b0)], "grafik", (0, cos((t0 + t1) / 2), sin((t0 + t1) / 2)))
         for s in (-1, 1):
             for k in range(w):
-                q0, q1 = .03 + (r - .03) * k / w, .03 + (r - .03) * (k + 1) / w; e = .006 if form.LOD == 0 else 0; X_ = s * b / 2 + dx[k + 1]
-                for (ra, xa_), (rb, xb_) in (((q0, X_ - s * e), ((q0 + q1) / 2, X_)), (((q0 + q1) / 2, X_), (q1, X_ - s * e))) if e else (((q0, X_), (q1, X_)),):
-                    P = [(xa_, ra * ov(t0, ra) * cos(t0), ra * ov(t0, ra) * sin(t0)), (xb_, rb * ov(t0, rb) * cos(t0), rb * ov(t0, rb) * sin(t0)), (xb_, rb * ov(t1, rb) * cos(t1), rb * ov(t1, rb) * sin(t1)), (xa_, ra * ov(t1, ra) * cos(t1), ra * ov(t1, ra) * sin(t1))]; m = b0 + (b1 - b0) * .02; h = (b1 - b0) * .05
-                    ruta(P, [(u(0), m), (u(0), m + h), (u(1), m + h), (u(1), m)], "grafik", Vector((s, 0, 0)) + Vector((0, cos((t0 + t1) / 2), sin((t0 + t1) / 2))) * (s * (xa_ - xb_) / max(1e-4, rb - ra)))
+                ra, rb = .03 + (r - .03) * k / w, .03 + (r - .03) * (k + 1) / w; e = .007 if form.LOD == 0 else 0; X_ = s * b / 2 + dx[-1]; xa_, xb_ = X_ - s * e * (k % 2), X_ - s * e * ((k + 1) % 2) * (k + 1 < w)
+                P = [(xa_, ra * ov(t0, ra) * cos(t0), ra * ov(t0, ra) * sin(t0)), (xb_, rb * ov(t0, rb) * cos(t0), rb * ov(t0, rb) * sin(t0)), (xb_, rb * ov(t1, rb) * cos(t1), rb * ov(t1, rb) * sin(t1)), (xa_, ra * ov(t1, ra) * cos(t1), ra * ov(t1, ra) * sin(t1))]; m = b0 + (b1 - b0) * .02; h = (b1 - b0) * .05
+                ruta(P, [(u(0), m), (u(0), m + h), (u(1), m + h), (u(1), m)], "grafik", Vector((s, 0, 0)) + Vector((0, cos((t0 + t1) / 2), sin((t0 + t1) / 2))) * (s * (xa_ - xb_) / max(1e-4, rb - ra)))
     if form.LOD < 2:
         v = svans if svans is not None else .9 + rnd() * .5; p = Vector((dx[-1] * .5, r * 1.02 * cos(v), r * 1.02 * sin(v))); q = Vector((0, sin(v), -cos(v))); koppling(p, p + q * .085 + Vector((0, .012, 0)), .031), cyl_x(-b / 2 + .01, 0, 0, .030, b - .02, RF)
 
@@ -570,7 +569,7 @@ def rum():
     if form.LOD: lada(-5.52, -4.49, -3.40, 1.58, G + .002, G + .012, ST, 0)
 
 
-def gardin(a, b, z0, z1, tyg, langd=.10):
+def gardin(a, b, z0, z1, tyg, langd=.10, mat="grafik"):
     """Två längder på stång, fria från fönsterbrädan, och en kappa."""
     zt, f, Y = z1 + .11, rnd() * 6, .125; r = form.R[tyg]; ror([(a - .24, Y, zt), (b + .24, Y, zt)], .010, S_, 10); [klump(x, Y, zt, .017, .017, .017, S_, 0, 1) for x in (a - .24, b + .24)]; [ror([(x, 0, zt), (x, Y, zt)], .006, S_, 8) for x in (a - .20, b + .20)]
 
@@ -582,7 +581,7 @@ def gardin(a, b, z0, z1, tyg, langd=.10):
                 for u, v in ((i / n, j / m), ((i + 1) / n, j / m), ((i + 1) / n, (j + 1) / m), (i / n, (j + 1) / m)):
                     P.append(g(u, v)); U.append((r[0] + (u0 + um * u) * (r[2] - r[0]), r[3] - (vm * v) * (r[3] - r[1]))); k = (g(u + h, v) - g(u - h, v)).cross(g(u, v + h) - g(u, v - h)).normalized(); N.append(k if k.y > 0 else -k)
                 Nm = sum(N, Vector()).normalized()
-                for t in (1, -1): Q = P if ((P[1] - P[0]).cross(P[2] - P[0]).dot(Nm) > 0) == (t > 0) else P[::-1]; W_ = N if Q is P else N[::-1]; V_ = U if Q is P else U[::-1]; form.MOD.fardiga.append(([E(X @ p) for p in Q], V_, E(X.to_3x3() @ (Nm * t)), "grafik", (form.LOD,), [E(X.to_3x3() @ (w * t)) for w in W_]))
+                for t in (1, -1): Q = P if ((P[1] - P[0]).cross(P[2] - P[0]).dot(Nm) > 0) == (t > 0) else P[::-1]; W_ = N if Q is P else N[::-1]; V_ = U if Q is P else U[::-1]; form.MOD.fardiga.append(([E(X @ p) for p in Q], V_, E(X.to_3x3() @ (Nm * t)), form.MN(mat) if mat != "grafik" else mat, (form.LOD,), [E(X.to_3x3() @ (w * t)) for w in W_]))
     for s in (-1, 1):
         w = .30; xm = a - .06 if s < 0 else b + .06
         duk_(lambda u, v: (xm + (u - .5) * w * (1 - .14 * sin(pi * min(1, v * 1.1))) + .006 * sin(v * 5 + f), Y + (.010 + .010 * v) * sin(u * 2 * pi * 2.5 + f + s), zt + .012 - (zt - z0 + langd) * v), 26, 5, .8, .98, .1 if s > 0 else 0)

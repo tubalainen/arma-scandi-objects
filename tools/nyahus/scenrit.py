@@ -117,7 +117,7 @@ def flagga(x, y, z, yaw=0, w=2.4, h=1.5, n=48):
     for i in range(n):
         for j in range(8):
             q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; k = [a_ * 9 + b_ for a_, b_ in q]
-            for t in ((0, 1, 2), (0, 2, 3)): F.append([k[o] for o in t]); U.append([(u[q[o][0]], .005 + .615 * v[q[o][1]]) for o in t])
+            for t in ((0, 1, 2), (0, 2, 3)): F.append([k[o] for o in t]); U.append([(u[q[o][0]], .022 + .575 * v[q[o][1]]) for o in t])
     e = next(e for e in SPEL if e.endswith("SO_Utemiljo_Flagga.emat")); m = bildmat("flagga", SPEL[e]["L"]["tex"], (1, 1, 1), .8); o = stall(lagg(np.array(P), np.array(F), np.zeros(len(F), int), np.array(U, "f4"), [m], "flagga"), 0, 0, 0); [setattr(f, "use_smooth", True) for f in o.data.polygons]
 
 

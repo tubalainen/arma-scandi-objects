@@ -169,7 +169,7 @@ def tillbygge():
     with at(0, y1, 0):
         for a, c in ((a0 - .20, a0 + .005), (a1 - .005, a1 + .20)): lada(a, c, -.05, .035, .06, ph + .02, S_, .004, adr=2)
         lada(a0 - .20, a1 + .20, -.05, .036, ph + .02, ph + .14, S_, .004, adr=0)
-        platta_nr(2, (a0 + a1) / 2, 4.19, .24); None; vagglampa((a0 + a1) / 2, .0, 4.46)
+        platta_nr(2, (a0 + a1) / 2, 4.19, .24); vagglampa(a0 + .55, .0, 4.46)
     for x in (x0 + .16,):                                                                       # stuprör
         ror([(x, y1 + .07, 4.6), (x, y1 + .07, .32), (x, y1 + .17, .22)], .04, S_, 12, .05); lada(x - .1, x + .1, y1 + .04, y1 + .14, 4.56, 4.74, S_, .01)
     platta_ramp((a0 + a1) / 2, y1 + .02)
