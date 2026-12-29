@@ -38,7 +38,11 @@ def skal(o, puts, k):
         elif slot.endswith("EXT_Roof"): N[q] = m_(spelmat(e, False)); lagt(q & (y < .95) & vagg, st("nsock")); lagt(q & (y < 1.35) & (z > 5.02) & (k == "n"), st("nbetong"))
         elif slot.endswith("INT_Walls") or slot == "Interior": N[q] = m_(spelmat(e, False)); lagt(q & ~((nv[:, 1] > .7) & (y < 5.3)), st("ninne"))
         elif slot == "TransformerStation_E_02_INT_Details": lagt(q, st("ngra"))
-        elif slot == "Details_interior": lagt(q, st("nskap"))
+        elif slot == "Details_interior":
+            lagt(q, st("nskap")); g = delar(P, F[q]); i_ = np.flatnonzero(q)
+            for v_ in np.unique(g):                                                        # vred och spakar i bakelit
+                w_ = P[F[i_[g == v_]]].reshape(-1, 3); lo, hi = w_.min(0), w_.max(0)
+                if lo[0] > .9 and hi[1] < 2.3 and (hi - lo).max() < .42 and (g == v_).sum() >= 50: N[i_[g == v_]] = m_(bs("platsvart"))
         else: N[q] = m_(spelmat(e, bool(np.isfinite(UV[q][:, 0, 0]).mean() > .5)))
     v = N >= 0; return lagg(P, F[v], N[v], UV[v], mats, "skal")
 
@@ -55,9 +59,17 @@ def dorr(npz, byt, metall):
         q = g == k; m = P[F[q]].reshape(-1, 3); e = m.max(0) - m.min(0)
         if e.max() < .34 and sorted(e)[0] > .006 and q.sum() >= 24: M[q] = len(mm)
     mats = [byt[s_] if s_ in byt else None if any(x in e for x in ("ecal", "Palet", "palette", "MLOD")) else spelmat(e, bool(np.isfinite(UV[d["M"] == i][:, 0, 0]).mean() > .5) if (d["M"] == i).any() else False) for i, (s_, e) in enumerate(mm)] + [metall]
-    # Vanillakarmarna har en bakvänd yta i samma plan som framsidan. Spelet ritar inte baksidor; här lyfts varje yta 2 mm, karmarnas 8 mm åt det håll den vetter.
-    T = P[F]; n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; P = (T + n[:, None] * (.008 if "DoorSet" in str(npz) or len(F) < 200 else .002)).reshape(-1, 3); F = np.arange(len(P)).reshape(-1, 3)
-    return lagg(P, F, M, UV, mats, "dorr")
+    # Vanillakarmarna har en bakvänd yta i samma plan som framsidan. Spelet ritar inte baksidor; här lyfts varje yta 1,5 mm åt det håll den vetter och är enkelsidig.
+    T = P[F]; n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]; P = (T + n[:, None] * .0015).reshape(-1, 3); F = np.arange(len(P)).reshape(-1, 3)
+    return lagg(P, F, M, UV, [m and enkelsidig(m) for m in mats], "dorr")
+
+
+def trafo(npz):
+    """Transformatorns genomföringar i brunt porslin, som lagret i spelets material."""
+    d = np.load(npz); M = d["M"].copy(); mm = json.loads(str(d["mats"])); i = next(i for i, m in enumerate(mm) if "body" in m[0]); q = np.flatnonzero(M == i); g = delar(d["P"], d["F"][q])
+    for v in np.unique(g):
+        if (g == v).sum() in (214, 310): M[q[g == v]] = len(mm)
+    return lagg(d["P"], d["F"], M, d["UV"], [None if "alette" in e or "ecal" in e else spelmat(e, False) for _, e in mm] + [bild.material("porslin", (.115, .042, .020), 0, .22)], "trafo")
 
 
 SPARADE = {}
@@ -69,7 +81,8 @@ def hus(k, x0=0, inne=False, z0=0, yaw0=0):
     for o in json.loads((W / f"s_{namn}.json").read_text()):
         n = (o.get("ref") or "").split("/")[-1][:-3]
         if not o.get("npz") or any(n.startswith(b) for b in BORT): continue
-        R = (R0 @ np.array(o["R"])).tolist()
+        R = (R0 @ np.array(o["R"])).tolist(); o["p"] = plan.FLYTT.get(n, o["p"]) if plan else o["p"]
+        if n.startswith("Transformer110kV"): stall(trafo(o["npz"]), *pl(*o["p"]), R=R); stall(modell(FBX / f"SO_Bst_Slit_{n}.blend"), *pl(*o["p"]), R=R); continue
         if o["vag"] == "" and n == namn: stall(skal(o, puts, k), *pl(*o["p"]), R=R); continue
         b = {}
         if n.startswith("Door_WireMesh"): r = EGNA["SO_Nat_nnat"]; m_ = bildmat("nnat_dorr", r["tex"], r["farg"], r["ro"], .6, (2.5, 2.5), r["alfa"], r["nmo"]); b = {m[0]: m_ for m in json.loads(str(np.load(o["npz"])["mats"])) if any(z in m[1].lower() for z in ("mesh", "net")) and m[0] != "Door_WireMesh_01"}
@@ -78,7 +91,9 @@ def hus(k, x0=0, inne=False, z0=0, yaw0=0):
             if n.startswith("Win_Office") and "indow" in m[1] and "lass" not in m[1]: b[m[0]] = st("nljus")
             if n.startswith("ElectricCabinet") and "ecal" not in m[1]: b[m[0]] = st("nskap")
         stall(dorr(o["npz"], b, bs("rostfri")) if n.startswith("Door") and "WireMesh" not in n else spelmodell(o["npz"], b or None), *pl(*o["p"]), R=R)
-    stall(modell(FBX / f"SO_Nat_{fas}.blend"), x0, 0, z0, yaw0)
+        f = FBX / f"SO_Bst_Slit_{n}.blend"
+        if f.exists(): stall(modell(f), *pl(*o["p"]), R=R)
+    stall(modell(FBX / f"SO_Nat_{fas}.blend"), x0, 0, z0, yaw0); stall(modell(FBX / f"SO_Nat_Slit_{fas[-1]}.blend"), x0, 0, z0, yaw0)
     if plan:
         for n, x, y, z, yaw in plan.INNE[k]:
             f = FBX / (n if n.endswith(".blend") else f"SO_{n if n[:4] in ('Bst_', 'Fsk_', 'Sta_') else 'Nat_' + n}.blend"); f = f if f.exists() else W.parents[1] / n

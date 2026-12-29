@@ -156,7 +156,6 @@ def instrumenttavla():
             bild(f"f{i + 1}", x, .0325, 1.41, .13, .13 * matt("f1", 1), G_); lyse_(x + .06, 1.30, "rod"), lyse_(x - .06, 1.30, "gron"); vred(x, 1.14, (0, 90, 0, 0, 90, 0)[i])
             lada(x - .15, x + .15, .028, .036, .34, .92, "nskap", .004); ror([(x - .12, .035, .60), (x - .12, .062, .61), (x - .12, .062, .69), (x - .12, .035, .70)], .006, "rostfri", 8, .012)
             [lada(x - .11, x + .11, .029, .031, .17 + .022 * k, .177 + .022 * k, S_, 0) for k in range(5)] if form.LOD < 2 else None
-        with at(W_ / 2 - .2 - 3 * .4 + .02, .078, 1.045, ry=5): bricka(0, 0, .085)
     kol(-W_ / 2, W_ / 2, 0, .37, 0, 2.1, "metal")
 
 
@@ -221,10 +220,24 @@ def kabeltrumma(R_=.55, B_=.62, kabel=.8):
     kol(-B_ / 2, B_ / 2, -R_ * .8, R_ * .8, 0, R_ * 2, "wood")
 
 
-def fikagrejer():
-    """Montörernas rast på arbetsbordet: termos, muggar, matlåda, journal, penna och tändstickor."""
+def tidning(x, y, z, rz):
+    """Hopvikt tidning med korsordet uppåt."""
+    with at(x, y, z, rz=rz): lada(-.112, .112, -.152, .152, 0, .0055, K_ + "ljusgra", .002); lada(-.108, .110, -.150, .149, .0056, .0095, K_ + "creme", .001)
+    with at(x, y, z + .0102, rz=rz, rx=90): bild("p_korsord", 0, 0, 0, .212, .286, "hgraf")
+
+
+def vaggskap():
+    """Elskåp i grålackad plåt: lucka med gångjärn, vridlås och varningstriangel."""
+    lada(-.37, .37, 0, .095, -.48, .48, "ngra", .008); lada(-.345, .345, .090, .108, -.455, .455, "ngra", .005)
+    for z in (-.33, .33): cyl(-.352, .106, z - .045, z + .045, .009, "stal", 12)
+    with at(.29, .108, 0, rx=-90): svarv([(.026, 0), (.026, .006), (.018, .010), (0, .010)], "stal", 20, 40)
+    lada(.284, .296, .116, .128, -.020, .020, K_ + "svart", .003); triangel(-.02, .17, .20, y=.108); kol(-.37, .37, 0, .108, -.48, .48, "metal")
+
+
+def fikagrejer(sort="s"):
+    """Montörernas rast: termos, muggar, matlåda, tändstickor och en tidning."""
     bi.termos(-.36, -.10, 0); bi.mugg(-.18, .06, 0, "bla", 30, kaffe=True); bi.mugg(-.30, .15, 0, "gron", 200)
-    bok("journal", .20, .05, 0, .40, 8); penna(.44, .16, .0, 62, "rod")
+    if sort == "s": tidning(.22, -.03, 0, 188); penna(.42, .16, .0, 62, "rod")
     with at(-.02, -.16, 0, rz=-7): lada(-.10, .10, -.07, .07, 0, .055, K_ + "ljusgra", .016); lada(-.104, .104, -.074, .074, .055, .070, K_ + "bla", .008); lada(-.03, .03, .072, .080, .040, .066, K_ + "bla", .004)
     with at(.05, .22, 0, rz=25): lada(-.026, .026, -.018, .018, 0, .014, K_ + "gul", .001)
 
@@ -257,8 +270,8 @@ def skyltar(k):
     v = lambda x, z, yaw: at(x, z, 0, rz=-yaw)                                                                        # yaw som i spelet
     blad = lambda n, x, z, w: (lada(x - w / 2, x + w / 2, 0, .0012, z - w * matt(n, 1) / 2, z + w * matt(n, 1) / 2, K_ + "creme", 0), bild(n, x, .003, z, w - .002, w * matt(n, 1) - .002, G_), [klump(x + s * (w / 2 - .012), .004, z + w * matt(n, 1) / 2 - .012, .005, .003, .005, K_ + "rod") for s in (-1, 1)] if form.LOD == 0 else None)
     ram = lambda n, x, z, w: ([lada(x + s * w / 2 - .011, x + s * w / 2 + .011, 0, .016, z - w * matt(n, 1) / 2 - .011, z + w * matt(n, 1) / 2 + .011, BJ, .003, adr=2) for s in (-1, 1)], [lada(x - w / 2 + .011, x + w / 2 - .011, 0, .0155, z + s * w * matt(n, 1) / 2 - .011, z + s * w * matt(n, 1) / 2 + .011, BJ, .003, adr=0) for s in (-1, 1)], bild(n, x, .006, z, w, w * matt(n, 1), G_))
-    if k == "T":
-        with v(-1.485, .0, 90): ram("p_elolycka", .55, 1.72, .30); blad("p_koppling", .15, 1.70, .20)
+    if k in "TR":
+        with v(-1.485, .0, 90): ram("p_elolycka", .55, 1.72, .30); blad("p_koppling_" + k.lower(), .15, 1.70, .20)
         with v(0, -1.485, 0): skylt("s_fara", .85, 1.95, .40)
     if k == "S":
         for i, x in enumerate((-5.75, -4.05, -2.27)):
@@ -283,7 +296,7 @@ def skyltar(k):
         with v(6.585, -1.05, 270): ram("p_elolycka", 0, 1.75, .34)
 
 
-INNE = {"Nat_S": (nat, "S"), "Nat_N": (nat, "N"), "Malning_T": (malning, "T"), "Malning_S": (malning, "S"), "Malning_N": (malning, "N"), "Skyltar_T": (skyltar, "T"), "Skyltar_S": (skyltar, "S"), "Skyltar_N": (skyltar, "N"), "Manoverstanger": (manoverstanger,), "Jordlinor": (jordlinor,), "Gummimatta": (gummimatta,), "Gummimatta_Kort": (gummimatta, 1.5, .8), "Pulpet": (pulpet,), "Instrumenttavla": (instrumenttavla,), "Sakringstavla": (sakringstavla,), "Hjalmkrok": (hjalmkrok,), "Kabeltrumma": (kabeltrumma,), "Kabeltrumma_Liten": (kabeltrumma, .40, .46, .55), "Fikagrejer": (fikagrejer,), "Bord": (bord,), "Verktygslada": (verktygslada,)}
+INNE = {"Nat_S": (nat, "S"), "Nat_N": (nat, "N"), "Malning_T": (malning, "T"), "Malning_S": (malning, "S"), "Malning_N": (malning, "N"), "Skyltar_T": (skyltar, "T"), "Skyltar_R": (skyltar, "R"), "Vaggskap": (vaggskap,), "Fikagrejer_N": (fikagrejer, "n"), "Skyltar_S": (skyltar, "S"), "Skyltar_N": (skyltar, "N"), "Manoverstanger": (manoverstanger,), "Jordlinor": (jordlinor,), "Gummimatta": (gummimatta,), "Gummimatta_Kort": (gummimatta, 1.5, .8), "Pulpet": (pulpet,), "Instrumenttavla": (instrumenttavla,), "Sakringstavla": (sakringstavla,), "Hjalmkrok": (hjalmkrok,), "Kabeltrumma": (kabeltrumma,), "Kabeltrumma_Liten": (kabeltrumma, .40, .46, .55), "Fikagrejer": (fikagrejer,), "Bord": (bord,), "Verktygslada": (verktygslada,)}
 
 
 def _anv(fn, sort, bar):
@@ -292,5 +305,5 @@ def _anv(fn, sort, bar):
     return g
 
 
-SLITNA = {"Manoverstanger": ("plast", True), "Jordlinor": ("plast", True), "Pulpet": (None, True), "Bord": (None, True), "Sakringstavla": (None, True), "Hjalmkrok": ("plast", True), "Kabeltrumma": (None, True), "Kabeltrumma_Liten": (None, True), "Verktygslada": ("plast", True)}
+SLITNA = {"Manoverstanger": ("plast", True), "Jordlinor": ("plast", True), "Pulpet": (None, True), "Bord": (None, True), "Vaggskap": ("plat", False), "Sakringstavla": (None, True), "Hjalmkrok": ("plast", True), "Kabeltrumma": (None, True), "Kabeltrumma_Liten": (None, True), "Verktygslada": ("plast", True)}
 INNE = {n: ((_anv(v[0], *SLITNA[n]), *v[1:]) if n in SLITNA else v) for n, v in INNE.items()}

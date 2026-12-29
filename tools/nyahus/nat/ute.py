@@ -57,7 +57,7 @@ def torn(tegel):
         for k in range(n):
             if form.LOD > 1: break
             t0 = math.radians((k - n / 2) * 4.75 + .24); t1 = math.radians((k + 1 - n / 2) * 4.75 - .24); q_ = lambda r, t: (r * sin(t), 1.243 + r * cos(t))
-            with at(rx=90): platta([q_(1.252, t0), q_(1.252, t1), q_(1.498, t1), q_(1.498, t0)], -(FA + .010 + .003 * (k * 7 % 3)), -(FA - .03), ("nsten", "nsten2", "nsten")[k * 5 % 3], .004)
+            with at(rx=90): platta([q_(1.252, t0), q_(1.252, t1), q_(1.498, t1), q_(1.498, t0)], -(FA + .010 + .003 * (k * 7 % 3)), -(FA - .018 - .002 * (k % 2)), ("nsten", "nsten2", "nsten")[k * 5 % 3], .004)
         P = [(r * sin(math.radians(v)), r * cos(math.radians(v))) for r, V in ((1.25, range(-40, 41, 5)), (1.50, range(40, -41, -5))) for v in V]
         with at(rx=90): platta([(x, 1.243 + z) for x, z in P], -(FA + .004), -(FA - .03), "nbruk" if form.LOD < 2 else "nsten", 0)
     else:
@@ -72,10 +72,7 @@ def torn(tegel):
     with at(0, FA, 0): skylt(sk, 1.16, 1.86, .44); skylt("s_fara", 1.16, 1.545, .44); vagglampa(0, .0, 2.95)
     with at(0, -FA, 0, rz=180): triangel(0, 1.75, .34); skylt("s_obehorig", 0, 1.44, .36)
     with at(FA, 0, 0, rz=-90): skylt("s_fara", 1.05, 1.95, .40)
-    if not tegel:
-        for i, (p, q, N) in enumerate((((-1.39, 1.75), (-.91, 1.75), (0, 1)), ((.91, 1.75), (1.39, 1.75), (0, 1)), ((-1.39, -1.75), (1.39, -1.75), (0, -1)), ((-1.75, -1.39), (-1.75, 1.39), (-1, 0)), ((1.75, -1.39), (1.75, -.62), (1, 0)))): smutsband(p, q, .385, 1.12 + .1 * (i % 2), N, i)
-        for rz in (90, 180): 
-            with at(rz=rz): regn(rz // 90, -.6, 1.757, 3.655, .7); regn(rz // 90 + 1, .75, 1.757, 3.655, .5)
+    for s in (-1, 1): q = sorted((s * .662, s * .738)); lada(*q, 1.655, 1.698, .02, 2.27 if tegel else 2.47, "ngron", .004, adr=2)                                   # rak karm utanpå spelets
     lada(-.95, .95, 1.72, 2.62, -1.2, .019, "nbetong", .015); kol(-.95, .95, 1.72, 2.62, -1.2, .019, "concrete")                                 # trappsten
 
 
@@ -109,7 +106,7 @@ def galler(x0, x1, z0, z1, mat="ngron", ut=.075, s=.10):
     ruta([(x1, .055, z0), (x0, .055, z0), (x0, .055, z1), (x1, .055, z1)], [(x1, z0), (x0, z0), (x0, z1), (x1, z1)], S_, (0, 1, 0))
     if form.LOD < 2:
         n = max(2, round((z1 - z0) / s)); h = (z1 - z0) / n
-        for k in range(n): a, b = z0 + k * h, z0 + (k + 1) * h; ruta([(x1, ut + .006, a + .012), (x0, ut + .006, a + .012), (x0, .057, b - .004), (x1, .057, b - .004)], [(x1, 0), (x0, 0), (x0, h), (x1, h)], mat, (0, h, .03)); ruta([(x1, ut + .006, a + .012), (x0, ut + .006, a + .012), (x0, .058, a + .006), (x1, .058, a + .006)], [(x1, 0), (x0, 0), (x0, .02), (x1, .02)], mat, (0, 0, -1))
+        for k in range(n): a, b = z0 + k * h, z0 + (k + 1) * h; ruta([(x1, ut + .006, a + .012), (x0, ut + .006, a + .012), (x0, .057, b - .004), (x1, .057, b - .004)], [(x1, 0), (x0, 0), (x0, h), (x1, h)], mat, (0, h, .03)); ruta([(x1, ut + .009, a + .013), (x0, ut + .009, a + .013), (x0, .060, b - .003), (x1, .060, b - .003)], [(x1 / 4 + z0, a / 4), (x0 / 4 + z0, a / 4), (x0 / 4 + z0, b / 4), (x1 / 4 + z0, b / 4)], "pplat", (0, h, .03)); ruta([(x1, ut + .006, a + .012), (x0, ut + .006, a + .012), (x0, .058, a + .006), (x1, .058, a + .006)], [(x1, 0), (x0, 0), (x0, .02), (x1, .02)], mat, (0, 0, -1))
         if x1 - x0 > 1.6: m = (x0 + x1) / 2; lada(m - .025, m + .025, .02, ut + .010, z0, z1, mat, .002, adr=2)
 
 
@@ -134,6 +131,7 @@ def stort():
     with at(0, b, 0, rz=180): skylt("s_obehorig", 7.10, 1.75, .40); skylt("s_fara", 7.10, 1.50, .40); vagglampa(8.25, 0, 2.72); triangel(-3.4, 1.9, .42)
     with at(r, 0, 0, rz=-90): skylt("s_obehorig", 1.35, 1.80, .40); triangel(1.35, 2.13, .30)
     with at(l, 0, 0, rz=90): triangel(0, 1.95, .45)
+    for x0, x1, y0, y1 in ((-10.33, -7.66, 3.60, 3.775), (11.10, 11.275, -3.30, -1.72), (-9.05, -7.44, -3.775, -3.60)): lada(x0, x1, y0, y1, -.4, .047, "nbetong", .006)          # trösklar
     ranna(-10.72, 10.82, -4.05, 4.12, [(-10.45, b), (.6, b), (10.62, b)])
 
 
@@ -145,6 +143,7 @@ def norra():
     with at(0, b, 0, rz=180):
         galler(-.42, 1.27, 6.17, 9.05, s=.12); galler(-4.90, -3.30, 3.46, 4.51); galler(-.37, 1.20, 3.46, 4.51); galler(2.21, 3.79, 3.46, 4.51)
         skylt("s_obehorig", 1.62, 1.85, .40); skylt("s_fara", 1.62, 1.60, .40); vagglampa(-1.35, 0, 2.62)
+    for x0, x1, y0, y1 in ((4.12, 5.69, 4.86, 5.035), (-1.21, .36, -5.035, -4.86)): lada(x0, x1, y0, y1, -.4, .058, "nbetong", .006)
     with at(0, 2.215, 0): skylt("s_elverk", -1.80, 7.35, 5.2, t=.02)
     with at(r, 0, 0, rz=-90): triangel(-2.1, 2.0, .42)
 

@@ -48,19 +48,35 @@ in_("journal", im)
 im, d = ny(260, 360, PAPP); t(d, (260, 50), "Jourschema elverket", "arialbd", 44, mx=480)
 for i, (a, b) in enumerate((("v 36", "Ek"), ("v 37", "Sandin"), ("v 38", "Norell"), ("v 39", "Ek"), ("v 40", "Åberg"), ("v 41", "Sandin"), ("v 42", "Norell"))): y = 130 + i * 72; d.rectangle((40, y - 32, 480, y + 36), outline=(120, 118, 108), width=2); t(d, (60, y), a, "arial", 40, ank="lm"); t(d, (220, y), b, HAND, 40, (40, 52, 92), "lm")
 t(d, (260, 670), "Byte görs på måndagar", "ariali", 34); in_("p_jour", im)
-im, d = ny(260, 360, (222, 214, 190)); t(d, (260, 56), "Kopplingssedel", "arialbd", 50)
-for i, s in enumerate(("Fack:  4", "Från:  12/9  08.20", "Jordat:  ja", "Provat:  ja", "Till:  12/9  15.10", "Sign:  L. Ek")): y = 150 + i * 88; d.line((40, y + 30, 480, y + 30), fill=(130, 124, 108), width=2); t(d, (50, y), s, HAND, 38, (40, 52, 92), "lm", 420)
-in_("p_koppling", im)
+SEDEL = {"p_koppling": ("Fack:  4", "Från:  12/9  08.20", "Jordat:  ja", "Provat:  ja", "Till:  12/9  15.10", "Sign:  L. Ek"), "p_koppling_t": ("Station:  T 214", "Från:  3/6  09.05", "Jordat:  ja", "Bytt säkring", "Till:  3/6  10.40", "Sign:  Sandin"), "p_koppling_r": ("Station:  T 087", "Från:  21/8  13.15", "Jordat:  ja", "Kvistat linje", "Till:  21/8  15.50", "Sign:  Norell")}
+for namn, rader in SEDEL.items():
+  im, d = ny(260, 360, (222, 214, 190)); t(d, (260, 56), "Kopplingssedel", "arialbd", 50)
+  for i, s in enumerate(rader): y = 150 + i * 88; d.line((40, y + 30, 480, y + 30), fill=(130, 124, 108), width=2); t(d, (50, y), s, HAND, 38, (40, 52, 92), "lm", 420)
+  in_(namn, im)
 for namn, lage in (("instr", 6.2), ("instr_b", 3.4), ("instr_c", 0.3)):
     im, d = ny(300, 300, (206, 201, 186)); d.ellipse((20, 20, 579, 579), fill=CREME, outline=MORK, width=10)                                                                      # visarinstrument
     for i in range(11): v = np.radians(215 - i * 25); a, b = np.cos(v), -np.sin(v); d.line((300 + 235 * a, 320 + 235 * b, 300 + (190 if i % 5 else 172) * a, 320 + (190 if i % 5 else 172) * b), fill=MORK, width=9)
     v = np.radians(215 - lage * 25); d.line((300, 320, 300 + 205 * np.cos(v), 320 - 205 * np.sin(v)), fill=ROD, width=10); d.ellipse((276, 296, 324, 344), fill=MORK); t(d, (300, 460), "A", "arialbd", 84); in_(namn, im, .35)
-S = 2048; A = np.zeros((S // 2, S, 3), "f4") + 120; R = {}; RADER = []; hh = 0
-for n, im in sorted(B.items(), key=lambda k: -k[1].size[1]):
-    w, h = im.size; rad = next((r for r in RADER if r[0] + w + 8 <= S), None)
-    if rad is None: rad = [0, hh, h]; RADER.append(rad); hh += h + 8
-    x, y = rad[:2]; rad[0] += w + 8; a = np.asarray(im, "f4"); br = G(q.normal(size=(h, w)), 14); a = a * (1 + br / br.std() * .025)[..., None] * (.985, .97, .93); A[y:y + h, x:x + w] = a; R[n] = [(x + 1.5) / S, 1 - (y + h - 1.5) * 2 / S, (x + w - 1.5) / S, 1 - (y + 1.5) * 2 / S]
-assert hh <= S // 2 + 8, hh
+S = 2048; A = np.zeros((S // 2, S, 3), "f4") + 120; R = {}
+
+
+def packa(namn):
+    L = {}
+    for n in namn:
+        w, h = B[n].size; V = list(L.values()); fri = lambda x, y: x + w <= S and all(x >= c or x + w + 6 <= a or y >= d or y + h + 6 <= b for a, b, c, d in V)
+        y, x = min((y, x) for x in {0, *(v[2] for v in V)} for y in {0, *(v[3] for v in V)} if fri(x, y)); L[n] = (x, y, x + w + 6, y + h + 6)
+    return L, max(v[3] for v in L.values()) - 6
+
+
+rs = np.random.default_rng(3); NAMN = sorted(B, key=lambda n: -B[n].size[1]); LAGE, hh = packa(NAMN)
+for i in range(3000):                                                                                   # tätaste av många ordningar
+    if hh <= S // 2: break
+    L_, h_ = packa(sorted(B, key=lambda n: -(B[n].size[1] + B[n].size[0] * .3) * rs.uniform(.6, 1.4)))
+    if h_ < hh: LAGE, hh = L_, h_
+print("höjd", hh); assert hh <= S // 2, hh
+for n, im in B.items():
+    (x, y), (w, h) = LAGE[n][:2], im.size
+    a = np.asarray(im, "f4"); br = G(q.normal(size=(h, w)), 14); a = a * (1 + br / br.std() * .025)[..., None] * (.985, .97, .93); A[y:y + h, x:x + w] = a; R[n] = [(x + 1.5) / S, 1 - (y + h - 1.5) * 2 / S, (x + w - 1.5) / S, 1 - (y + 1.5) * 2 / S]
 A = np.minimum(A, 226); Image.fromarray(np.dstack([A, np.full((S // 2, S), .62 * 255)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Nat_Grafik_BCR.tif"); Image.fromarray(A.clip(0, 255).astype("uint8")).save(ROOT / ".tmp/nyahus/a_nat.jpg", quality=88)
 (HERE / "rutor.json").write_text(json.dumps(R, indent=1)); print(len(R), "rutor, fyllt till", hh)
 
