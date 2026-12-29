@@ -1,0 +1,86 @@
+r"""De nya hustyperna: prov i ett eget litet addon (könamn nordic-nyahus). mod\ rörs inte.
+
+    python tools\nyahus\run_nyahus.py brand torr                bygger provaddonet (ingen Workbench)
+    python tools\nyahus\run_nyahus.py brand slot import,ute,... väntar på turen och kör stegen under ett lås
+Stegen (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
+import hashlib, importlib, json, re, shutil, sys, time
+from pathlib import Path
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
+sys.path[:0] = [str(ROOT / "tools/miljo"), str(HERE), str(HERE / sys.argv[1])]
+import run_miljo as K, gen  # noqa: E401,E402
+import prov  # noqa: E402
+MOD, skriv, gor_e, NAMN = K.MOD, K.skriv, K.gor_e, sys.argv[1]
+TMP = K.TMP = ROOT / f".tmp/nyahus/spel/{NAMN}"; IN = K.IN = TMP / "in"; SRC = K.SRC = TMP / "addons/SO_MiljoProv"
+K.SESSION = K.M.SESSION = "nordic-nyahus"
+K.GUID, K.VARLD, K.A, K.PACKAD = "5A07E57A11D1E000", "5A07E57A11D1E001", importlib.import_module("spel").A, MOD.parent
+K.VISA = r"\[SO\] MI (?!shot|KOMP)|SCRIPT +\(E\)|Hierarchy cannot|SO_(Bst|Stad|Nat|Fyr|Verk|Jakt|Brandstation)|RplCreationError"
+RADER = [r.split("|") for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines()]
+kort = lambda n: n.replace("SO_", "")
+
+
+def e_filer(mal):
+    """Game Master-varianterna, så att husen sätts ut som i Game Master."""
+    ur = gor_e.G.data; gor_e.G.data = lambda r: (IN / r).read_bytes() if (IN / r).exists() else ur(r); gor_e.G.data.cache_clear = lambda: None; gor_e.las.cache_clear(); ut = {}
+    k = "".join(f"  EntityTemplateResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
+    for v in RADER:
+        rel = v[1].split("}")[1]; n = Path(rel).stem; e = "PrefabsEditable/Auto/" + rel[8:].rsplit("/", 1)[0] + f"/E_{n}.et"; ut[n] = f"{{{gor_e.guid(rel, 'META')}}}{e}"
+        t = gor_e.gor(v[1], n, "105", "", [float(x) for x in v[4].split()], [float(x) for x in v[5].split()], 401100); assert t.count("{") == t.count("}"), e
+        skriv(mal / e, t); skriv(mal / (e + ".meta"), f'MetaFileClass {{\n Name "{ut[n]}"\n Configurations {{\n{k} }}\n}}')
+    gor_e.G.data = ur; return ut
+
+
+def bygg(steg):
+    for d in ("Prefabs", "PrefabsEditable", "Scripts", "Worlds"): shutil.rmtree(SRC / d, ignore_errors=True)
+    for f in IN.rglob("*"):
+        if f.is_file():
+            m, b = SRC / f.relative_to(IN), f.read_bytes()
+            if m.exists() and (m.read_bytes() == b or f.name.endswith(".edds.meta")): continue
+            if f.name.endswith(".xob.meta") and m.exists():                             # Workbench har skrivit om filen: byt bara om vår har ändrats
+                spar = TMP / "xobmeta.json"; h = json.loads(spar.read_text()) if spar.exists() else {}; nu = hashlib.sha1(b).hexdigest()
+                if h.get(f.name) == nu: continue
+            m.parent.mkdir(parents=True, exist_ok=True); m.write_bytes(b)
+    (TMP / "xobmeta.json").write_text(json.dumps({f.name: hashlib.sha1(f.read_bytes()).hexdigest() for f in IN.rglob("*.xob.meta")}))
+    for f in (SRC / K.A).glob("*.fbx"):
+        if not (IN / K.A / f.name).exists(): [f.with_name(f.name.replace(".fbx", e)).unlink(missing_ok=True) for e in (".fbx", ".xob", ".xob.meta")]                      # delar som inte längre finns
+    E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {gen.ref(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
+    li = lambda L: ", ".join(f'"{x}"' for x in L); c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(prov.PLATS[steg if steg in prov.PLATS else "ute"]))
+    assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
+    k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
+    skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)
+    L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
+
+
+def importera():
+    """Bara det som ändrats sedan förra lyckade importen."""
+    bygg("ute"); shutil.rmtree(SRC / "Scripts", ignore_errors=True); minne = TMP / "importerat.json"; old = json.loads(minne.read_text()) if minne.exists() else {}; d = SRC / K.A
+    h = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest(); nu = {str(f.relative_to(IN)): h(f, f.with_suffix(".xob.meta")) for f in (IN / K.A).glob("*.fbx")}; nu.update({str(f.relative_to(IN)): h(f) for f in IN.rglob("*.tif")})
+    klar = lambda n: (SRC / n).with_suffix(".xob" if n.endswith("fbx") else ".edds").exists(); kvar = [n for n in nu if old.get(n) != nu[n] or not klar(n)]
+    mo, te = [Path(n).stem[3:] for n in kvar if n.endswith(".fbx")], [SRC / n for n in kvar if n.endswith(".tif")]; print("importerar", len(mo), "modeller", len(te), "texturer", flush=True)
+    if not kvar: return True
+    ok = K.imp(tuple(mo), te); saknas = [n for n in nu if not klar(n)]; print("saknas", saknas, flush=True)
+    if ok and not saknas: minne.write_text(json.dumps(nu))
+    return ok and not saknas
+
+
+def spel(steg):
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); fel = re.findall(r"\[SO\] MI (FEL .*)", (TMP / f"{steg}.log").read_text(encoding="utf-8", errors="replace")); print(steg, len(fel), "fel", fel[:5], flush=True); return ok and not fel
+
+
+def slot(steg):
+    import subprocess
+    upptaget = lambda: "ArmaReforgerWorkbench" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout          # kön är inget klartecken om någon annan (Garphyttan) har Workbench öppet
+    while not K.M.min_tur() or upptaget(): time.sleep(3)
+    print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
+    try:
+        with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
+            for s in steg:
+                ok = importera() if s == "import" else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+                if not ok: return 1
+        return 0
+    finally:
+        q = K.WBQ / "queue.txt"; q.write_bytes(b"".join(r for r in q.read_bytes().splitlines(keepends=True) if r.split(b"|")[0].strip() != K.SESSION.encode())); print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace"); a = sys.argv[2:]
+    raise SystemExit(slot(a[1].split(",")) if a[0] == "slot" else not all(bygg(s) for s in prov.PLATS))

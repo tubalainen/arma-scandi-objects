@@ -1,7 +1,9 @@
 r"""Brandstationens utsida: tornets plåt, skyltar, portblad och tillbyggd vagnhall. Husets koordinater: x, y = husets z, z = höjd."""
 from form import *  # noqa: F401,F403
 import form
-import bmesh
+import bmesh, random
+import numpy as np
+from pathlib import Path
 R_, S_, K_ = "platrod", "platsvart", "farg:"
 TORN = (-2.60, 2.20, 2.79, 7.59, 9.65)                                              # x0 x1 z0 z1 topp, uppmätt
 FT = [(-.65, .27, 4.23, 5.66), (-.65, .27, 7.23, 8.67)]                             # tornets fönster i fronten
@@ -87,6 +89,7 @@ def fasad():
         for a, b, c, d in ((-7.29, -5.32, 2.63, 3.41), (-4.80, -2.83, 2.63, 3.41)): omfattning(-b, -a, c, d, w=.07, ut=.035)
         lada(-1.15, 1.55, .0, 1.05, 2.86, 2.93, S_, .01); [ror([(x, .01, 2.35), (x, .95, 2.86)], .018, S_, 8) for x in (-1.0, 1.4)]; vagglampa(1.25, 0, 2.45)
         lada(-1.52, -1.22, .0, .012, 1.45, 1.75, "stal", .002); bild("marke_ruta", -1.37, .0145, 1.6, .28, .28)
+    svarv([(.24, -4.4), (.24, -.02), (.20, .03), (0, .035)], "betong", 20, 50, 6.6, 9.2)                                 # flaggstångens fundament, djupt för lutande mark
     # rak takfot på baksidan utanför den gamla vågiga: takfotsbräda, undersida och hängränna
     lada(-7.92, 7.60, -7.90, -7.50, 4.075, 4.10, S_, .003, adr=0); lada(-7.93, 7.62, -7.935, -7.895, 4.07, 4.43, S_, .004, adr=0); ror([(-8.02, -7.965, 4.44), (7.74, -7.965, 4.44)], .078, S_, 14); [lada(x - .012, x + .012, -8.052, -7.93, 4.37, 4.385, S_, .001) for x in [-7.4 + k * 1.05 for k in range(15)]]
     if form.LOD == 0:                                                                    # svag jordstänk på teglet ovanför sockeln
@@ -182,7 +185,7 @@ def platta_nr(n, x, z, w=.32):
     lada(x - w / 2 - .01, x + w / 2 + .01, .002, .046, z - w / 2 - .01, z + w / 2 + .01, "stal", .003); bild(f"nr{n}", x, .0485, z, w, w)
 
 
-def platta_ramp(xm, y, w=4.7, L=2.6, d=1.7):
+def platta_ramp(xm, y, w=4.7, L=2.6, d=4.4):
     """Betongramp framför porten med kanter en bit ner i marken, som spelets."""
     kon = [(0, -d), (L, -d), (L, -.20), (0, .035)]
     with at(xm, y, 0): profil(kon, -w / 2, w / 2, "betong", .02, adr=0)
@@ -191,4 +194,30 @@ def platta_ramp(xm, y, w=4.7, L=2.6, d=1.7):
         form.MOD.col.append(([[q[i] for i in f] for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], [sum(p[i] for p in q) / 8 for i in range(3)], GM["concrete"]))
 
 
-UTE = {"Fasad": (fasad,), "Tillbygge": (tillbygge,), "Port_H": (port, "h"), "Port_V": (port, "v")}
+def gavel():
+    """Rött på spelets gavlar: samma trianglar som i huset, 12 mm utanför. I Blender målas de direkt i hela.py."""
+    d = np.load(next((Path(__file__).resolve().parents[3] / ".tmp/nyahus/mesh").glob("FireStation_E_01_bba521.npz"))); mm = [m[0] for m in __import__("json").loads(str(d["mats"]))]
+    V = d["P"][d["F"][d["M"] == next(i for i, m in enumerate(mm) if "external_details" in m)]]; n = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]; c = V.mean(1)
+    for s, x in ((1, 7.53), (-1, -7.925)):
+        for tri in V[(n[:, 0] * s > .98) & (abs(c[:, 0] - x) < .03) & (c[:, 1] > 4.1) & (c[:, 1] < 6.8)]:
+            form.MOD.fardiga.append(([(float(p[0]) + s * .012, float(p[1]), float(p[2])) for p in tri], [(float(p[2]), float(p[1])) for p in tri], (s, 0, 0), MN(R_), (form.LOD,), [(s, 0, 0)] * 3))
+
+
+def ruin_till():
+    """Tillbyggnaden efter rivning: grund, golv och trasiga murstumpar i samma gula tegel. Spelets ruin täcker bara det gamla huset."""
+    x0, x1, y0, y1, r = AX0, AX1, AZ0, AZ1, random.Random(19)
+    def mur(L, h, t):
+        P, y = [], 0.
+        while y < L: P.append((y, h(y / L) + r.uniform(-.16, .16))); y += r.uniform(.16, .52)
+        P.append((L, h(1)))
+        P = [q for a, b in zip(P, P[1:]) for q in (a, (b[0] - .012, a[1]))] + [P[-1]]                                     # trappsteg som i brutet tegel
+        profil([(0, .30), (L, .30)] + P[::-1], 0, t, "tegel", .0, adr=0); lada(-.01, t + .01, -.006, L + .006, -4.4, .32, "betong", .006, adr=0)
+    with at(x0, y0, 0): mur(y1 - y0, lambda u: 2.5 - 2.0 * u, .30)
+    with at(x0 + .30, y0 + .30, 0, rz=-90): mur(x1 - x0 - .3, lambda u: 2.3 - 1.2 * abs(u - .3) * 2, .30)
+    with at(x0 + .30, y1, 0, rz=-90): mur(.36, lambda u: .8, .30)
+    with at(-8.8, y1, 0, rz=-90): mur(.5, lambda u: 1.5, .30)
+    lada(x0 + .1, x1 - .1, y0 + .1, y1 - .1, -.35, .048, "betong", 0, adr=0); platta_ramp((PORT[0] + PORT[1]) / 2, y1 + .02)
+    if form.LOD == 0: kol(x0, x1, y0, y1, -.5, .048, "concrete"), kol(x0, x0 + .3, y0, y0 + 6, -.5, 1.4, "concrete"), kol(x0, x1, y0, y0 + .3, -.5, 1.2, "concrete")
+
+
+UTE = {"Gavel": (gavel,), "Ruin_Till": (ruin_till,), "Fasad": (fasad,), "Tillbygge": (tillbygge,), "Port_H": (port, "h"), "Port_V": (port, "v")}
