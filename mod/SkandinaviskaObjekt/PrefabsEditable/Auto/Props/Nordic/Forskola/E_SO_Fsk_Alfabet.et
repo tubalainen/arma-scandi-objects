@@ -1,0 +1,34 @@
+GenericEntity : "{E6630703334E8E64}Prefabs/Props/Nordic/Forskola/SO_Fsk_Alfabet.et" {
+ ID "B82BB517294FA621"
+ components {
+  SCR_EditableEntityComponent "{A810AF5C80F5B394}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, alfabetet (preschool, alphabet frieze)"
+    m_Image "{66504DE34ACE32FD}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Alfabet.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{30791ADFB384C3D0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D1B078F0807C065F}" {
+     m_iParentID -1
+     m_Mesh "{17C2F2C93C94C9EF}Assets/Props/Nordic/Forskola/SO_Fsk_Alfabet.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{6CC1047200796DF1}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

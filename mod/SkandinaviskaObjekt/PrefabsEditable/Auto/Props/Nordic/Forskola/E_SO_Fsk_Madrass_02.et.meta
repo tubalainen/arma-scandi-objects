@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4EA5B0CF7F45F97C}PrefabsEditable/Auto/Props/Nordic/Forskola/E_SO_Fsk_Madrass_02.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

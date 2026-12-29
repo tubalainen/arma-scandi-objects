@@ -1,0 +1,85 @@
+MetaFileClass {
+ Name "{8A3017DA07A79394}Assets/Props/Nordic/Forskola/SO_Fsk_Forrad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{02DB8D8375D14BBC}" {
+     SourceMaterial "SO_Fsk_betong_ED873E20C9A3EE5C"
+     AssignedMaterial "{ED873E20C9A3EE5C}Assets/Props/Nordic/Forskola/Data/SO_Fsk_betong.emat"
+    }
+    MaterialAssignClass "{B0FFEAFEAE75BAD3}" {
+     SourceMaterial "SO_Fsk_malat_bla_E00BFC203BBC7987"
+     AssignedMaterial "{E00BFC203BBC7987}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_bla.emat"
+    }
+    MaterialAssignClass "{6803C011E615C495}" {
+     SourceMaterial "SO_Fsk_malat_falu_1412D49DE3D2B1E7"
+     AssignedMaterial "{1412D49DE3D2B1E7}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_falu.emat"
+    }
+    MaterialAssignClass "{D59419FCA7161DF4}" {
+     SourceMaterial "SO_Fsk_malat_gul_5AF454D44CEDE352"
+     AssignedMaterial "{5AF454D44CEDE352}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gul.emat"
+    }
+    MaterialAssignClass "{8559A6820251EAF5}" {
+     SourceMaterial "SO_Fsk_malat_ljus_601C272FAA78CE16"
+     AssignedMaterial "{601C272FAA78CE16}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_ljus.emat"
+    }
+    MaterialAssignClass "{DAFFF58DBF12440F}" {
+     SourceMaterial "SO_Fsk_panel_D5D3FE7D5B35F42C"
+     AssignedMaterial "{D5D3FE7D5B35F42C}Assets/Props/Nordic/Forskola/Data/SO_Fsk_panel.emat"
+    }
+    MaterialAssignClass "{09302C26C50E0058}" {
+     SourceMaterial "SO_Fsk_panelfar_5DCA966A49FDD6F2"
+     AssignedMaterial "{5DCA966A49FDD6F2}Assets/Props/Nordic/Forskola/Data/SO_Fsk_panelfar.emat"
+    }
+    MaterialAssignClass "{E0715AC8045EC32C}" {
+     SourceMaterial "SO_Fsk_plat_3D9464C350E656C3"
+     AssignedMaterial "{3D9464C350E656C3}Assets/Props/Nordic/Forskola/Data/SO_Fsk_plat.emat"
+    }
+    MaterialAssignClass "{780D25673A06C830}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{9F01569FC02BB98B}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{2A48AD33AC623A0B}" {
+     SourceMaterial "SO_Fsk_tra_ED8EF24787E38290"
+     AssignedMaterial "{ED8EF24787E38290}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tra.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fsk_Forrad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fsk_Forrad {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fsk_Forrad_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

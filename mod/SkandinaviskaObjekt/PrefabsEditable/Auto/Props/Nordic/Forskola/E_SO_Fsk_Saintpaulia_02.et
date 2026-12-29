@@ -1,0 +1,32 @@
+GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
+ ID "A23E62BE50793831"
+ components {
+  SCR_EditableEntityComponent "{C38708A2BD563CA5}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, Saint Paulia i målad kruka (preschool, African violet, painted pot)"
+    m_Image "{1EBC53BD99253755}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Saintpaulia_02.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{79ABB32912B69A10}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{29C7D106387BC125}" {
+     m_iParentID -1
+     m_Mesh "{2587A041052A7132}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

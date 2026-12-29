@@ -1,0 +1,32 @@
+GenericEntity : "{AE09BB7683F33B5D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.et" {
+ ID "ADFE8CE7016480C5"
+ components {
+  SCR_EditableEntityComponent "{8B47EE915927BCD3}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, stövelhylla (preschool, boot shelf)"
+    m_Image "{148C3580A749B253}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Stovelhylla.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{FA4E4CB9EAD963C0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{934119C629A9A3F6}" {
+     m_iParentID -1
+     m_Mesh "{C45DF29B74B2D155}Assets/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

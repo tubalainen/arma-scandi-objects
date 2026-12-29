@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "FEA7D0BD9FF7763F"
+ components {
+  MeshObject "{2ED9E76A670CEDAF}" {
+   Object "{883697F4831CA2F7}Assets/Props/Nordic/Forskola/SO_Fsk_Golvlek_01.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{57227E09F07F3178}" {
+  }
+ }
+}

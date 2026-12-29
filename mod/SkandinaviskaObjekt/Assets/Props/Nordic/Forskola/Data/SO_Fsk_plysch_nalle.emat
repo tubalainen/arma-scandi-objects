@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.36 0.2 0.095 1
+ BCR_1 "{2901DDCCA74C22FA}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Plysch_BCR.edds"
+ NMO_1 "{A965AF2DE437250F}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Plysch_NMO.edds"
+ UVTransform_1 MatUVTransform "{6890DDAB93FBEC74}" {
+  TilingU 1
+  TilingV 1
+ }
+ Metalness_1 0
+}

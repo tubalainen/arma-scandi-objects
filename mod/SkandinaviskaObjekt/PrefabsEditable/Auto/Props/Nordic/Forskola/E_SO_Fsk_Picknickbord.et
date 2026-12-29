@@ -1,0 +1,32 @@
+GenericEntity : "{EF05A5E12EB6367E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Picknickbord.et" {
+ ID "CBF5ED1A6DF3E11D"
+ components {
+  SCR_EditableEntityComponent "{22721BE5F81B8848}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, lågt picknickbord (preschool, low picnic table)"
+    m_Image "{C0165D3538B8FB3B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Picknickbord.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C4A68CA576FE7D3D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{449AC7ED741B66BA}" {
+     m_iParentID -1
+     m_Mesh "{9022E43E67B5C99C}Assets/Props/Nordic/Forskola/SO_Fsk_Picknickbord.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

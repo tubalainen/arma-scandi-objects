@@ -55,14 +55,14 @@ def material():
            "betong": tuple(ref(f"{SD}Concrete/ST_Concrete_Clean_01_{k}.edds") for k in ("BCR", "NMO")), "plat": tuple(ref(f"{SD}Metal/ST_MetalPaint_Mate_1m_{k}.edds") for k in ("BCR", "NMO"))}
     for n, (tx, c, ti, ro, me, yta) in MAT.items():
         c = c or (1, 1, 1)
-        if n == "slit":                                                             # dekal: färg + täckning, som spelets DecalInterior_01
-            ut(mrel(n), f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel("Slit_BCR"))}"\n OpacityMap "{egen(trel("Slit_A"))}"\n GBufferRoughness 1\n}}\n', "EMATResourceClass")
+        if n in ("slit", "slit2"):                                                             # dekal: färg + täckning, som spelets DecalInterior_01
+            ut(mrel(n), f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel(tx + "_BCR"))}"\n OpacityMap "{egen(trel(tx + "_A"))}"\n GBufferRoughness 1\n}}\n', "EMATResourceClass")
             continue
         if n == "vaxt":                                                             # blad: spelets växtmaterial, stilla luft
-            ut(mrel(n), f'MatPBRTreeCrown {{\n Color .60 .60 .59 1\n Cull none\n RoughnessScale 1\n MetalnessScale 0\n BCRMap "{egen(trel("Vaxt_BCR"))}"\n OpacityMap "{egen(trel("Vaxt_A"))}"\n NTCMap "{egen(trel("Vaxt_NTC"))}"\n WindStiffness 0.002\n WindLocalBranchSpeed 0\n WindLocalBranchLength 0\n GeometryAOIntensity 0\n ThicknessScale 0.5\n SSSColor .30 .38 .16 1\n SSSColorMultiply 1\n}}\n', "EMATResourceClass")
+            ut(mrel(n), f'MatPBRTreeCrown {{\n Color .60 .60 .59 1\n Cull none\n RoughnessScale 1\n MetalnessScale 0\n BCRMap "{egen(trel("Vaxt_BCR"))}"\n OpacityMap "{egen(trel("Vaxt_A"))}"\n NTCMap "{egen(trel("Vaxt_NTC"))}"\n WindStiffness 0\n WindLocalBranchSpeed 0\n WindLocalBranchLength 0\n GeometryAOIntensity 0\n ThicknessScale 0.5\n SSSColor .30 .38 .16 1\n SSSColorMultiply 1\n}}\n', "EMATResourceClass")
             continue
-        if n == "gras":                                                             # gräsmattans strån
-            ut(mrel(n), f'MatPBRTreeCrown {{\n Color .80 .80 .76 1\n Cull none\n RoughnessScale 1\n MetalnessScale 0\n BCRMap "{egen(trel("Gras_BCR"))}"\n OpacityMap "{egen(trel("Gras_A"))}"\n NTCMap "{egen(trel("Gras_NTC"))}"\n WindStiffness 0.002\n WindLocalBranchSpeed 0\n WindLocalBranchLength 0\n GeometryAOIntensity 0\n ThicknessScale 0.5\n SSSColor .30 .38 .16 1\n SSSColorMultiply 1\n}}\n', "EMATResourceClass")
+        if n == "gras":                                                             # gräsmattans strån. WindStiffness 0: allt annat drar ut stråna till meterlånga taggar när plattan lutar
+            ut(mrel(n), f'MatPBRTreeCrown {{\n Color .80 .80 .76 1\n Cull none\n RoughnessScale 1\n MetalnessScale 0\n BCRMap "{egen(trel("Gras_BCR"))}"\n OpacityMap "{egen(trel("Gras_A"))}"\n NTCMap "{egen(trel("Gras_NTC"))}"\n WindStiffness 0\n WindLocalBranchSpeed 0\n WindLocalBranchLength 0\n GeometryAOIntensity 0\n ThicknessScale 0.5\n SSSColor .30 .38 .16 1\n SSSColorMultiply 1\n}}\n', "EMATResourceClass")
             continue
         if n in PAR:
             b, m = PAR[n]
@@ -83,7 +83,7 @@ def material():
 BV = "Assets/Structures/Military/Houses/Barracks_01/Data/Barracks_01_"
 PUTS = {"Color_1": ".22 .215 .20 1", "Color_2": ".22 .215 .20 1", "Color_3": ".20 .195 .18 1", "Color_4": ".19 .185 .17 1", "DirtOpacity": ".45"}      # redan spelets ljushet: undantaget i dampa.py
 TAK = {"Color_1": ".095 .097 .10 1", "Color_2": ".085 .086 .088 1", "Color_3": ".36 .34 .29 1", "Color_4": ".34 .32 .27 1", "DirtOpacity": ".4"}
-VAGG = {"Color_1": ".82 .77 .66 1", "Color_2": ".76 .71 .60 1", "BCR_2": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_2": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "Color_4": ".78 .73 .62 1", "Color_3": ".82 .77 .66 1", "BCR_3": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_3": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "DirtOpacity": ".03"}       # fläckarna ljusa: använt, inte mögligt
+VAGG = {"Color_1": ".82 .77 .66 1", "Color_2": ".76 .71 .60 1", "BCR_2": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_2": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "Color_4": ".78 .73 .62 1", "Color_3": ".82 .77 .66 1", "BCR_3": '"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"', "NMO_3": '"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"', "DirtOpacity": ".03", "Roughness_1": "1.5", "Roughness_2": "1.5", "Roughness_3": "1.5"}       # fläckarna ljusa: använt, inte mögligt
 HUSMAT = {"EXT_Walls": ("Multi", "EXT_Walls", PUTS), "EXT_Roof": ("Multi", "EXT_Roof", TAK), "EXT_Details": ("Basic", "EXT_Details", {"Color": ".62 .59 .52 1"}), "INT_Walls": ("Multi", "INT_Walls", VAGG), "MLOD": ("Basic", "MLOD", {"Color": ".26 .12 .10 1"}),
           "EXT_Walls_Ruin": ("Multi", "EXT_Walls_Ruin", {k: v for k, v in PUTS.items() if "Color" in k}), "INT_Walls_Ruin": ("Multi", "INT_Walls_Ruin", {k: v for k, v in VAGG.items() if k in ("Color_1", "Color_2")}), "Ruin_MLOD": ("Basic", "Ruin_MLOD", {"Color": ".5 .25 .2 1"})}
 HA = "Assets/Structures/Houses/Nordic/Forskola/Data"
@@ -145,6 +145,19 @@ def dorrar():
     return t
 
 
+def utan_spelets_trappor():
+    """Spelets egna entrétrappor ligger under marken på plan mark men syntes under vår platta i brant backe. Samma delar, utan modell."""
+    return "".join(f'''  StaticModelEntity {{
+   ID "{i}"
+   components {{
+    MeshObject "{{547A8804AA50F719}}" {{
+     Object ""
+    }}
+   }}
+  }}
+''' for i in ("64F4855215743A27", "64F4855215743A2A"))
+
+
 def lysror():
     """Spelets lysrörsarmatur är bara en attrapp. Vår är tänd: ett svagt varmt ljus utan skuggor, med kort räckvidd så att det inte når marken utanför."""
     ut(f"{P}/SO_Fsk_Lysror.et", f'''GenericEntity : "{ref("Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et")}" {{
@@ -166,14 +179,18 @@ def lysror():
     StreetLampComponent "{{55A0954A909C9109}}" {{
      Enabled 0
     }}
+    SO_LampComponent "{{{gid("lamp:Lysror")}}}" {{
+     m_fDay {LV_DAG}
+     m_fNight {LV}
+    }}
    }}
-   coords 0 -0.25 0
+   coords 0 -0.55 0
    Color 1 .953 .87 1
    LV {LV}
-   CastShadow 0
+   CastShadow 1
    ClipEV -10
    Type Point
-   Radius 4.2
+   Radius 7
    NearPlane .1
    LensFlareType Disabled
   }}
@@ -182,7 +199,8 @@ def lysror():
 ''', EP)
 
 
-LV = 6                                                                              # ljusstyrkan väljs efter prov i Workbench (steget ljus)
+LV_DAG = 10.4                                                                       # SO_LampComponent följer solen: samma styrka som är lagom på dagen bländar på natten
+LV = 5.7                                                                             # ljusstyrkan väljs efter prov i Workbench (steget ljus)
 
 
 def assigns(par, key, fast={}):
@@ -296,9 +314,15 @@ def prefabar():
     TITEL[prel("Grind")] = "Fsk_Grind_Stolpar"
 
 
+DEKALSKRIPT = lambda k: f'  SO_GroundDecalsComponent "{{{gid("gd:" + k)}}}" {{\n  }}\n'
+
+
 def dekal(nyckel, emat, xyz, sk, djup, yaw=0, ind=" "):
-    """Dekal som ligger på marken och bara där (TerrainOnly), och som tar bort kartans gräs (ClutterOccluder). djup räknas nedåt från xyz."""
-    t = f'DecalEntity : "{ref("Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et")}" {{\n ID "{gid("id:" + nyckel)}"\n components {{\n  Hierarchy "{{{gid("hi2:" + nyckel)}}}" {{\n  }}\n }}\n coords {f3(xyz)}\n angles -90 {yaw} 0\n scale {sk}\n FarPlane {djup:g}\n TerrainOnly 1\n ClutterOccluder 1\n Mat "{egen(mrel(emat))}"\n}}\n'
+    """Dekal som ligger på marken och bara där (TerrainOnly), och som tar bort kartans gräs (ClutterOccluder). djup räknas nedåt från xyz.
+    Varje sort är en egen prefab: SO_GroundDecalsComponent skapar dem på nytt när huset flyttas, och då följer bara läge, vridning och skala med."""
+    n = f"{P}/Delar/SO_Fsk_Dekal_{emat}_{djup:g}.et".replace("1.", "1_")
+    ut(n, f'DecalEntity : "{ref("Prefabs/Decals/Dirt/Decal_Dirt_Patch_01.et")}" {{\n ID "{gid("root:" + n)}"\n components {{\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n scale 1\n FarPlane {djup:g}\n TerrainOnly 1\n ClutterOccluder 1\n Mat "{egen(mrel(emat))}"\n}}\n', EP)
+    t = f'DecalEntity : "{egen(n)}" {{\n ID "{gid("id:" + nyckel)}"\n coords {f3(xyz)}\n angles -90 {yaw} 0\n scale {sk}\n}}\n'
     return "".join(ind + r + "\n" for r in t.splitlines())
 
 
@@ -307,13 +331,13 @@ def barmark():
     ut(mrel("barmark"), f'MatPBRDecal : "{ref("Assets/Decals/Dirt/Patch/Data/Decal_DirtPatch_01.emat")}" {{\n SortBias 2\n}}\n', "EMATResourceClass")
     for n, a, c in (("matta", "Matta_A", ".55 .68 .50 1"),):
         ut(mrel(n), f'MatPBRDecal {{\n Color {c}\n AlphaTest 0.02\n AlphaMul 1\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{egen(trel("Matta_BCR"))}"\n OpacityMap "{egen(trel(a))}"\n NormalPower 1\n NMOMap "{egen(trel("Matta_NMO"))}"\n}}\n', "EMATResourceClass")
-    ut(f"{P}/SO_Fsk_Barmark.et", f'GenericEntity {{\n ID "{gid("root:barmark")}"\n components {{\n  Hierarchy "{{{gid("hi:barmark")}}}" {{\n  }}\n }}\n {{\n{dekal("barmark", "barmark", (0, .3, 0), 1.9, 1.5)} }}\n}}\n', EP)
+    ut(f"{P}/SO_Fsk_Barmark.et", f'GenericEntity {{\n ID "{gid("root:barmark")}"\n components {{\n  Hierarchy "{{{gid("hi:barmark")}}}" {{\n  }}\n{DEKALSKRIPT("barmark")} }}\n {{\n{dekal("barmark", "barmark", (0, .3, 0), 1.9, 1.5)} }}\n}}\n', EP)
     for i, n in enumerate(("Grasmatta_01", "Grasmatta_02")):
         k = "g:" + n
-        ut(f"{P}/SO_Fsk_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{egen(f"{A}/SO_Fsk_{n}.xob")}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90 * i) + (dekal(k + ":nott", "barmark", (.5, .6, -.4), 1.7, 1.7, 40) if i else "")} }}\n}}\n', EP)
+        ut(f"{P}/SO_Fsk_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  MeshObject "{{{gid("mo:" + k)}}}" {{\n   Object "{egen(f"{A}/SO_Fsk_{n}.xob")}"\n  }}\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n{DEKALSKRIPT(k)} }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90 * i) + (dekal(k + ":nott", "barmark", (.5, .6, -.4), 1.7, 1.7, 40) if i else "")} }}\n}}\n', EP)
 
     k = "g:Grasmatta_03"                                                            # utan strån: under golv, ramper och sandlåda
-    ut(f"{P}/SO_Fsk_Grasmatta_03.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90)} }}\n}}\n', EP)
+    ut(f"{P}/SO_Fsk_Grasmatta_03.et", f'GenericEntity {{\n ID "{gid("root:" + k)}"\n components {{\n  Hierarchy "{{{gid("hi:" + k)}}}" {{\n  }}\n{DEKALSKRIPT(k)} }}\n {{\n{dekal(k, "matta", (0, .6, 0), 5.4, 1.7, 90)} }}\n}}\n', EP)
 
 
 def kring_huset():
@@ -321,9 +345,9 @@ def kring_huset():
     L, ut_ = 5.4, ""
     for sida in (-1, 1):
         for i in range(8):
-            ut_ += dekal(f"kring:{sida}:{i}", "matta", (sida * 6.35, 3, -14.9 + i * 3.93), L, 7, 90 * (i % 4), "  ")
+            ut_ += dekal(f"kring:{sida}:{i}", "matta", (sida * 6.35, 3, -14.9 + i * 3.93), L, 10, 90 * (i % 4), "  ")
         for i in range(3):
-            ut_ += dekal(f"kring2:{sida}:{i}", "matta", ((i - 1) * 3.6, 3, 12.65 if sida > 0 else -15.05), L, 7, 90 * (i % 4), "  ")
+            ut_ += dekal(f"kring2:{sida}:{i}", "matta", ((i - 1) * 3.6, 3, 12.65 if sida > 0 else -15.05), L, 10, 90 * (i % 4), "  ")
     for i, z in enumerate((17.3, 20.6)):                                            # rampen vid entrén och gången fram till den
         ut_ += dekal(f"kringfram:{i}", "matta", (0, 3, z), L, 10, 90 * i, "  ")
     ut_ += dekal("kringbak", "matta", (0, 3, -19.4), L, 10, 90, "  ")                # altanens trall och ramp
@@ -403,10 +427,11 @@ def hus():
     ruin = ut(f"{H}/Delar/SO_Forskola_01_Ruin.et", f'StaticModelEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_01_Ruin.et")}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n'
               + assigns([("EXT_Walls", "EXT_Walls_Ruin"), ("EXT_Details", "EXT_Details"), ("EXT_Roof", "EXT_Roof"), ("INT_Walls", "INT_Walls_Ruin"), ("Ruin_MLOD", "Ruin_MLOD")], "ruin:") + "  }\n }\n}\n", EP)
     kids = barn(egen(prel("Fasad")), "hus:fasad", (0, 0, 0)) + barn(egen(prel("Entre")), "hus:entre", (0, 0, 13.80)) + barn(egen(prel("Altan")), "hus:altan", (0, 0, -16.225), 180) + barn(egen(prel("Trappa_Fram")), "hus:trappa_fram", (0, 0, 18.0)) + barn(egen(prel("Trappa_Bak")), "hus:trappa_bak", (0, 0, -19.405), 180) + barn(egen(prel("Rum")), "hus:rum", (0, 0, 0)) + barn(egen(prel("Fonster")), "hus:fonster", (0, 0, 0))
-    kids += f'  GenericEntity : "{inne}" {{\n   ID "{gid("ent:inne")}"\n   coords 0 0 0\n  }}\n' + kring_huset() + dorrar()
+    kids += f'  GenericEntity : "{inne}" {{\n   ID "{gid("ent:inne")}"\n   coords 0 0 0\n  }}\n' + kring_huset() + dorrar() + utan_spelets_trappor()
     t = f'''SCR_DestructibleBuildingEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et")}" {{
  ID "F0DBA538AC2A0552"
  components {{
+{DEKALSKRIPT("hus")}
   MeshObject "{{506EDA9D46FC6C06}}" {{
 {assigns([(k, k) for k in ("EXT_Walls", "EXT_Roof", "EXT_Details", "INT_Walls", "MLOD")], "hus:", {"EXT_Walls": "64F48555C6277A45", "MLOD": "64F48555C6277A3A"})}  }}
   SCR_DestructibleBuildingComponent "{{5D7E937B62062DE5}}" {{
@@ -426,8 +451,15 @@ def hus():
 
 
 # ---------------------------------------------------------------- Game Master: huset och gården som en komposition där varje del får sin egen markhöjd
-KOMP = {"E_SO_Forskola_01_Gard": ("Förskolan Älgkalven med gård (preschool with yard)", True), "E_SO_Forskolegard_01": ("Förskolegård med staket (preschool yard, no house)", False)}
+KOMP = {"E_SO_Forskola_01_Gard": ("Förskolan Älgkalven med gård (preschool with yard)", True), "E_SO_Forskolegard_01": ("Förskolegård med staket (preschool yard, no house)", False),
+        "E_SO_Forskola_01_Backe": ("Förskolan Älgkalven, för backe (preschool, for slopes)", True), "E_SO_Forskola_01_Gard_Backe": ("Förskolan Älgkalven med gård, för backe (preschool with yard, for slopes)", True)}
+HOJD = 2.7                                                                          # backe: huset höjt så att dörren uppför är i markhöjd vid 8 grader, trapporna når ner på andra sidan
 EK = "PrefabsEditable/SkandinaviskaObjekt"
+
+
+BANK = "PrefabsEditable/Auto/Props/Civilian/BenchStreet/StreetBench_01/E_BenchStreet_01_green.et"
+LEK = (("SO_Lek_Gungor", -3.6, -1.2, 0), ("SO_Lek_Torn", 2, -2.8, 0), ("SO_Lek_Sandlada", 2.9, 3.2, 0), ("SO_Lek_Alg", -.6, 2.4, 25), ("SO_Lek_Alg", -2.1, 3, 340),
+       ("SO_Lek_Skylt", -5.6, 3.6, 20), (BANK, 5.6, 3.2, 270))                     # samma lägen som i SO_Lekplats_01, men var sak för sig: då följer varje redskap marken där det står
 
 
 def kompositioner(eref, bild):
@@ -436,10 +468,17 @@ def kompositioner(eref, bild):
     for namn, (titel, medhus) in KOMP.items():
         rader_, n = "", 0
         G_ = ([("HUS", 0, 0, 0)] if medhus else []) + [g for g in plan.GARD if medhus or g[2] < -15]
+        backe = namn.endswith("_Backe")
+        if namn == "E_SO_Forskola_01_Backe":
+            G_ = G_[:1]
+        if backe:                                                                   # lekplatsen flyttas undan för altanens trappa
+            G_ = [(g, x + .6, z - 2.5, w) if g in ("LEKPLATS", "Sandleksaker") or g == "Barmark" and z < -23 else (g, x, z, w) for g, x, z, w in G_]
+        G_ = [d for g in G_ for d in ([(n_, g[1] + x, g[2] + z, w) for n_, x, z, w in LEK] if g[0] == "LEKPLATS" else [g])]
         dz = 0 if medhus else 25.5                                                 # gården ensam: origo mitt i
         for g, x, z, yaw in G_:
-            e = {"HUS": "SO_Forskola_01", "LEKPLATS": "SO_Lekplats_01", "BREVLADA": "SO_Brevlada_01_Gron", "VIMPEL": "SO_Flaggstang_Vimpel"}.get(g, "SO_Fsk_" + g)
-            rader_ += f'    SCR_EditorLinkEntry "{{{gid(f"link:{namn}:{n}")}}}" {{\n     m_Prefab "{eref(e)}"\n     m_vPosition {f3((x, 0, z + dz))}\n     m_vAngles 0 {yaw:g} 0\n     m_fScale 1\n    }}\n'
+            e = {"HUS": "SO_Forskola_01", "BREVLADA": "SO_Brevlada_01_Gron", "VIMPEL": "SO_Flaggstang_Vimpel"}.get(g, g if g.startswith("SO_") or g == BANK else "SO_Fsk_" + g)
+            e = ref(BANK) if e == BANK else eref(e)
+            rader_ += f'    SCR_EditorLinkEntry "{{{gid(f"link:{namn}:{n}")}}}" {{\n     m_Prefab "{e}"\n     m_vPosition {f3((x, HOJD if backe and g == 'HUS' else 0, z + dz))}\n     m_vAngles 0 {yaw:g} 0\n     m_fScale 1\n    }}\n'
             n += 1
         b = bild(namn)
         t = f'''GenericEntity {{

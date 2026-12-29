@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "9982B0C2683E16C2"
+ components {
+  MeshObject "{A5E81C5FE31722F0}" {
+   Object "{157B41AA12A2D5ED}Assets/Props/Nordic/Forskola/SO_Fsk_Tagbana.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{44F86C6D46C1E3EF}" {
+  }
+ }
+}

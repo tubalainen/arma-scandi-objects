@@ -1,0 +1,32 @@
+GenericEntity : "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et" {
+ ID "677639AEFB51B5F1"
+ components {
+  SCR_EditableEntityComponent "{2CCC99D39DF53DC5}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, gunghäst (preschool, rocking horse)"
+    m_Image "{B6C39B7ABC9889C5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Gunghast.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8B8C3196D08008BF}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{ECB0F45D83169F49}" {
+     m_iParentID -1
+     m_Mesh "{9B05943C2B1625B0}Assets/Props/Nordic/Forskola/SO_Fsk_Gunghast.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

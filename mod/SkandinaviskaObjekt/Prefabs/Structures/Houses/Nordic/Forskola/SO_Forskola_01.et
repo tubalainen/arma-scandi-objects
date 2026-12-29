@@ -1,0 +1,413 @@
+SCR_DestructibleBuildingEntity : "{2CB4D91249389DFD}Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SO_GroundDecalsComponent "{C1B950C96E1993CE}" {
+  }
+
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{64F48555C6277A45}" {
+     SourceMaterial "Barracks_01_EXT_Walls"
+     AssignedMaterial "{F9D7E2D98B2840C0}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Walls.emat"
+    }
+    MaterialAssignClass "{CF5B1B54256E273D}" {
+     SourceMaterial "Barracks_01_EXT_Roof"
+     AssignedMaterial "{5D3F1C2B20D26A11}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Roof.emat"
+    }
+    MaterialAssignClass "{E35672A5F48D5D4B}" {
+     SourceMaterial "Barracks_01_EXT_Details"
+     AssignedMaterial "{C7884FA970A5DD2F}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Details.emat"
+    }
+    MaterialAssignClass "{976440ED16B694B4}" {
+     SourceMaterial "Barracks_01_INT_Walls"
+     AssignedMaterial "{86D268F6BF2D7FA2}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_INT_Walls.emat"
+    }
+    MaterialAssignClass "{64F48555C6277A3A}" {
+     SourceMaterial "Barracks_01_MLOD"
+     AssignedMaterial "{2E5CCB3685151CD7}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_MLOD.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5D7E937B62062DE5}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{A71D26D9B760E0F1}Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{E6891A2A0ACA53EC}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Fasad.et" {
+   ID "5675C7D4BC81859F"
+   coords 0 0 0
+  }
+  GenericEntity : "{A2F8F442B91F59A2}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Entre.et" {
+   ID "042FFAAD370AF221"
+   coords 0 0 13.8
+  }
+  GenericEntity : "{38DB524727B03003}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Altan.et" {
+   ID "DAA6E7C4B83F2415"
+   coords 0 0 -16.225
+   angles 0 180 0
+  }
+  GenericEntity : "{76946CFC5C37B305}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Fram.et" {
+   ID "0AD89E42AC1B4434"
+   coords 0 0 18
+  }
+  GenericEntity : "{4259C8728FC031E5}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Bak.et" {
+   ID "7442322614BFFFCD"
+   coords 0 0 -19.405
+   angles 0 180 0
+  }
+  GenericEntity : "{D05B224CC446A617}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Rum.et" {
+   ID "7B6BAA0AEBD84B13"
+   coords 0 0 0
+  }
+  GenericEntity : "{D25B52E36D0A1129}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Fonster.et" {
+   ID "95867C20FB2E9F1F"
+   coords 0 0 0
+  }
+  GenericEntity : "{F5985C2A7D0AA571}Prefabs/Structures/Houses/Nordic/Forskola/Delar/SO_Forskola_01_Inredning.et" {
+   ID "2F341991005DF04D"
+   coords 0 0 0
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "CF54AFF374B6A9AF"
+   coords -6.35 3 -14.9
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "4FA70084AF95741E"
+   coords -6.35 3 -10.97
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "10ECF7708F6F37CA"
+   coords -6.35 3 -7.04
+   angles -90 180 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "BCADA003441B0E15"
+   coords -6.35 3 -3.11
+   angles -90 270 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "7B60815AEDA71D92"
+   coords -6.35 3 0.82
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "C08DD625C6FD06A4"
+   coords -6.35 3 4.75
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "8A75F70C5E09EA39"
+   coords -6.35 3 8.68
+   angles -90 180 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "B2C0BCAE1DA1B25C"
+   coords -6.35 3 12.61
+   angles -90 270 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "BA7CC5FD633E4AF4"
+   coords -3.6 3 -15.05
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "560B8C44AAC4530A"
+   coords 0 3 -15.05
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "FFD96E9A849D7D0F"
+   coords 3.6 3 -15.05
+   angles -90 180 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "8385ADB8B21A0AA6"
+   coords 6.35 3 -14.9
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "C84D1ED587377332"
+   coords 6.35 3 -10.97
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "19D7AFD2FF6B7B58"
+   coords 6.35 3 -7.04
+   angles -90 180 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "3D3CEB844B233A4B"
+   coords 6.35 3 -3.11
+   angles -90 270 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "E6AB93446F428C65"
+   coords 6.35 3 0.82
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "F3E47673C8FFD3F3"
+   coords 6.35 3 4.75
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "97749ECECE996122"
+   coords 6.35 3 8.68
+   angles -90 180 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "440B64205B2FB4BD"
+   coords 6.35 3 12.61
+   angles -90 270 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "23EB77FE56784979"
+   coords -3.6 3 12.65
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "07DD1816A1897782"
+   coords 0 3 12.65
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "7603846B5C442B41"
+   coords 3.6 3 12.65
+   angles -90 180 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "DD067CA97BB6EB02"
+   coords 0 3 17.3
+   angles -90 0 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "1960137D9F8C9C20"
+   coords 0 3 20.6
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{5FA7CB4D61E2FC59}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_matta_10.et" {
+   ID "69914E160F2F0575"
+   coords 0 3 -19.4
+   angles -90 90 0
+   scale 5.4
+  }
+  DecalEntity : "{A03FA9F02EEAEF27}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_10.et" {
+   ID "0A527D51870299D0"
+   coords 0.15 3.02 18.9
+   angles -90 10 0
+   scale 2.6
+  }
+  DecalEntity : "{A03FA9F02EEAEF27}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_10.et" {
+   ID "2DC983EB8F7530B1"
+   coords -0.2 3.02 20.7
+   angles -90 100 0
+   scale 2.4
+  }
+  DecalEntity : "{A03FA9F02EEAEF27}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_10.et" {
+   ID "701FFA339BAECF86"
+   coords 0.1 3.02 22.4
+   angles -90 200 0
+   scale 2.2
+  }
+  DecalEntity : "{A03FA9F02EEAEF27}Prefabs/Props/Nordic/Forskola/Delar/SO_Fsk_Dekal_barmark_10.et" {
+   ID "5EDB152F278AB151"
+   coords 0 3.02 -20.2
+   angles -90 60 0
+   scale 2.4
+  }
+  GenericEntity {
+   ID "64F4855215743A73"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{6628992655B65BD4}" {
+       SourceMaterial "Barracks_01_Door"
+       AssignedMaterial "{F34E3A0834D547B6}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_ut.emat"
+      }
+      MaterialAssignClass "{2B9E45A35B2F9301}" {
+       SourceMaterial "Barracks_01_Door_INT"
+       AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+      }
+     }
+    }
+   }
+   {
+    GenericEntity {
+     ID "58689E19F6D84399"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{58689E18FD140018}" {
+         SourceMaterial "Barracks_01_Door"
+         AssignedMaterial "{F34E3A0834D547B6}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_ut.emat"
+        }
+        MaterialAssignClass "{B9AF731C350E0283}" {
+         SourceMaterial "Barracks_01_Door_INT"
+         AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "58689E19F6D843D7"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{58689E18F1BDA6F8}" {
+         SourceMaterial "Barracks_01_Door"
+         AssignedMaterial "{F34E3A0834D547B6}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_ut.emat"
+        }
+        MaterialAssignClass "{30D0C9E5726921ED}" {
+         SourceMaterial "Barracks_01_Door_INT"
+         AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "64F4855215743A9C"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{6628992655B65BD4}" {
+       SourceMaterial "Barracks_01_Door"
+       AssignedMaterial "{F34E3A0834D547B6}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_ut.emat"
+      }
+      MaterialAssignClass "{5F4EE67737AAFD5A}" {
+       SourceMaterial "Barracks_01_Door_INT"
+       AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+      }
+     }
+    }
+   }
+   {
+    GenericEntity {
+     ID "58689E19F6D84399"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{58689E18FD140018}" {
+         SourceMaterial "Barracks_01_Door"
+         AssignedMaterial "{F34E3A0834D547B6}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_ut.emat"
+        }
+        MaterialAssignClass "{318D0E7A3454E9B2}" {
+         SourceMaterial "Barracks_01_Door_INT"
+         AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "58689E19F6D843D7"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{58689E18F1BDA6F8}" {
+         SourceMaterial "Barracks_01_Door"
+         AssignedMaterial "{F34E3A0834D547B6}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_ut.emat"
+        }
+        MaterialAssignClass "{6855FF9E3E00FBFC}" {
+         SourceMaterial "Barracks_01_Door_INT"
+         AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  GenericEntity {
+   ID "64F4855215743A5F"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{515C8827DA812D92}" {
+       SourceMaterial "Barracks_01_Door"
+       AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+      }
+     }
+    }
+   }
+   {
+    GenericEntity {
+     ID "58689E19F6D84399"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{5868C2D4C32CF230}" {
+         SourceMaterial "Barracks_01_Door"
+         AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+        }
+       }
+      }
+     }
+    }
+    GenericEntity {
+     ID "58689E19F6D843D7"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{58689E18E2DA29D4}" {
+         SourceMaterial "Barracks_01_Door"
+         AssignedMaterial "{9731CD322A613E8C}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_Dorr_inne.emat"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  StaticModelEntity {
+   ID "64F4855215743A27"
+   components {
+    MeshObject "{547A8804AA50F719}" {
+     Object ""
+    }
+   }
+  }
+  StaticModelEntity {
+   ID "64F4855215743A2A"
+   components {
+    MeshObject "{547A8804AA50F719}" {
+     Object ""
+    }
+   }
+  }
+ }
+}

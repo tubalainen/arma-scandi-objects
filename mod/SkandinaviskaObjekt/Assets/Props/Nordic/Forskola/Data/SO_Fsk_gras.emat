@@ -1,0 +1,16 @@
+MatPBRTreeCrown {
+ Color .80 .80 .76 1
+ Cull none
+ RoughnessScale 1
+ MetalnessScale 0
+ BCRMap "{18F487C28D87FA03}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Gras_BCR.edds"
+ OpacityMap "{1ABF80ABAF74CB74}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Gras_A.edds"
+ NTCMap "{6AE4BB3B6B42E6EC}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Gras_NTC.edds"
+ WindStiffness 0
+ WindLocalBranchSpeed 0
+ WindLocalBranchLength 0
+ GeometryAOIntensity 0
+ ThicknessScale 0.5
+ SSSColor .30 .38 .16 1
+ SSSColorMultiply 1
+}

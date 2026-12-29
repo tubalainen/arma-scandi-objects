@@ -47,7 +47,7 @@ def lekruta(mat):
         return None
     f = "ljusgra" if mat[5:] == "nalle" else mat[5:]
     return next(((s + f, n) for s, n in ((LEK[-1][0], {"tra": 2, "tyg": 0}.get(LEK[-1][0], 1)), ("plast", 1)) if f"lek_{s}{f}{n}" in R), None)
-STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "plysch": (.25, .25), "stick": (.08, .08), "lek": (.30, .30)}       # meter per ruta eller upprepning
+STORLEK = {"farg": (1., 1.), "tyg": (.6, .6), "bjork": (1., 1.), "malat": (1.2, .6), "tra": (1.2, .6), "bilmatta": (2.4, 1.8), "slit": (.5, .5), "slit2": (.5, .5), "plysch": (.25, .25), "stick": (.08, .08), "lek": (.30, .30)}       # meter per ruta eller upprepning
 KANTVINKEL = 50
 
 
@@ -167,8 +167,14 @@ def ruta(P, U, mat, n):
 
 def slitruta(namn, P, n, u0=0., u1=1., v0=0., v1=1.):
     """Dekal ur slitageatlasen; P = nere vänster, nere höger, uppe höger, uppe vänster."""
-    a, b, c, d = R["slit_" + namn]
-    ruta(P, [(a + u * (c - a), b + v * (d - b)) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))], "slit", n)
+    yta(namn, P, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], n)
+
+
+def yta(namn, P, U, n):
+    """Dekal med egna lägen (0-1) i rutan, ur slit- eller slit2-atlasen."""
+    at_ = "slit2" if "slit2_" + namn in R else "slit"
+    a, b, c, d = R[f"{at_}_{namn}"]
+    ruta(P, [(a + u * (c - a), b + v * (d - b)) for u, v in U], at_, n)
 
 
 def slitkant(lo, hi, f, sort):

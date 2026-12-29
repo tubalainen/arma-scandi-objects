@@ -4,7 +4,7 @@ r"""Förskolan: prov i ett eget litet addon (könamn nordic-forskola). mod\ rör
     python tools\forskola\run_forskola.py slot import,spel1,...   väntar på turen och kör stegen under ett lås
 Steg: ljus = lampornas styrka; import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server och två klienter
 Allt sätts ut som Game Master gör det. Bygger på fontänens provkit i tools\miljo."""
-import hashlib, json, re, shutil, sys, time
+import hashlib, json, re, shutil, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -37,6 +37,9 @@ def eref(n):
 def emeta(res):
     k = "".join(f"  EntityTemplateResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     return f'MetaFileClass {{\n Name "{res}"\n Configurations {{\n{k} }}\n}}'
+
+
+SKRIPT = [f"Scripts/Game/SkandinaviskaObjekt/{n}.c" for n in ("SO_LampComponent", "SO_GroundDecalsComponent")]
 
 
 def e_filer(mal, titel=lambda n: n, bild=lambda n: "", tema=lambda n: "105"):
@@ -95,8 +98,20 @@ def gmvy(n):
 
 PL = {"gard": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "spel1": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"], "ljus": ["h0 hus 0.5 205 24"],
       "spel2": ["h8 hus 8 120 18", "h15 hus 15 200 18", "g8 gard 8 60 24", "g15 gard 15 60 24"] + [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360} 3" for k, o in (("s", "Staket_2m"), ("i", "Grind"), ("p", "Picknickbord"), ("f", "Forrad"), ("v", "Vagntak")) for g in (0, 8, 15)] + ["h1 hus 0.5 20 20", "b0 Bord 0.5 0 3", "k0 Kapprad_01 0.5 0 3"],
+      "meny": [],
+      "gm": ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24", "bu8 backe 8 120 18", "gu8 gardbacke 8 60 24"], "mark": ["bu8 backe 8 120 18", "gu8 gardbacke 8 60 24", "gn8 gardbacke 8 240 24", "g0 gard 0.5 30 30"], "ljus6": ["h0 hus 0.5 205 24", "h1 hus 0.5 30 30", "bu8 backe 8 120 18", "gu8 gardbacke 8 60 24"], "ljus5": ["h0 hus 0.5 205 24", "bu8 backe 8 120 18", "gu8 gardbacke 8 60 24"], "ljus4": ["h0 hus 0.5 205 24", "gu8 gardbacke 8 60 24"], "ljus3": ["h0 hus 0.5 205 24", "h15 hus 15 200 18", "bu8 backe 8 120 18", "bn8 backe 8 300 18", "gu8 gardbacke 8 60 24", "gn8 gardbacke 8 240 24"],
       "ljus2": ["h0 hus 0.5 205 24", "b9 v_barack 0.5 205 24", "h8 hus 8 120 18", "h15 hus 15 200 18"],
       "spel3": [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(SAKER)] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30", "u0 yta 0.5 30 24"]}
+
+
+VAGG = [n for n in SAKER if b_(n)[1] < -.06 and not re.search(r"Staket|Grind|Forrad|Vagntak|Forskola_01", n)]                                              # väggsaker: nollpunkten mitt i, lyfts för bilden
+PL["racke"] = ["g0 gard 0.5 30 30", "bu8 backe 8 120 18", "bn8 backe 8 300 18", "h8 hus 8 120 18"]
+PL["meny"] = [f"m{i} {kort(n)} 0.5 205 3" + (f" {.02 - b_(n)[1]:.3f}" if n in VAGG else "") for i, n in enumerate(VAGG + [x for x in SAKER[88:] if kort(x) != "hus" and x not in VAGG])] + ["h0 hus 0.5 205 24"]      # samma två planer som de 60 första: på de andra två står nu högt gräs och hus
+KVAR_ = [n for n in SAKER if kort(n) not in {p.split()[1] for p in PL["meny"]} and kort(n) != "hus"]                             # resten: slitna möbler före nallar, växter och staket
+PL["meny2"] = [f"m{i} {kort(n)} 0.5 205 3" for i, n in enumerate(sorted(KVAR_, key=lambda n: bool(re.search("Vaxt|Pelargon|Ampel|Saint|Solros|Krasse|Nalle|Staket|Trehjul|Matta|Tagbana|Klossar|Sandlek", n)))[:60])] + ["h0 hus 0.5 205 24"]
+PL["slit2"] = [f"m{i} {o} 0.5 205 3" for i, o in enumerate(["Barnstol_Rod", "Barnstol_Gul", "Barnstol_Bla", "Barnstol_Gron", "Tvattstall", "Toalett", "Barncykel_Rod", "Barncykel_Turkos"] + [o for o in map(kort, KVAR_) if o not in {p.split()[1] for p in PL["meny2"]}])] + ["h0 hus 0.5 205 24", "g0 gard 0.5 30 30"]
+PL["slit3"] = PL["slit2"][:8] + PL["slit2"][-2:]                                    # bara de åtta slitna
+PL["slit4"] = [f"m{i} {o} 0.5 205 3" for i, o in enumerate(["Tvattstall"])] + PL["slit2"][-2:]      # dämpad smuts, ljus i båsen
 
 
 FPS = (("tomt", "g0 -60 4 40 -160 1 90"), ("200m", "g0 -140 14 -160 0 1 -10"), ("90m", "g0 -62 8 -72 0 1 -10"), ("gard", "g0 -9 2 -40 0 1 -16"), ("fram", "h0 5 1.8 32 0 1.5 13"), ("blabaret", "h0 " + " ".join(RUM["in_blabaret2"])),
@@ -126,6 +141,86 @@ def plan(steg):
         L += ["2500 tid 14.5"]
         for g in ("h8", "h15"):
             L += vy(g, {f"tr_{g}_a": ("9 1 30", "0 -1.5 18"), f"tr_{g}_b": ("-9 4 -28", "0 0 -19")}) + [f"300 yta {g} entre 0 31 0 13"]
+    elif steg == "ljus3":                                                         # lampans egen styrka över dygnet, skuggornas kostnad, sedan entrén, altanen och huset för backe
+        rum = ("lingonet", "blabaret2", "korridor", "matrum")
+        for tid, n in ((14.5, "dag"), (23, "natt"), (6, "gry")):
+            L += [f"13000 tid {tid}", "300 ljus h0 -1 0"] + vy("h0", {f"lk_{n}_{r}": RUM["in_" + r] for r in (rum if n == "dag" else rum[::2])} | ({"lk_natt_ute": RUM["hus_sida"], "lk_natt_fram": RUM["hus_fram2"]} if n == "natt" else {}), 3000)
+        L += ["2500 tid 23"]
+        for lv in (4, 5, 7):
+            L += [f"600 ljus h0 {lv} 7 1"] + vy("h0", {f"lkn{lv}_{r}": RUM["in_" + r] for r in rum[:2]}, 3000)
+        L += ["2500 tid 14.5"]
+        for k, v in {"skugga": "9.5 7 1", "utan": "9.5 7 0", "tio": "10.2 7 1"}.items():
+            L += [f"600 ljus h0 {v}"] + vy("h0", {f"lk{k}_{r}": RUM["in_" + r] for r in rum[:2]}, 3000)
+            if k != "tio":
+                for n, p in FPS:
+                    if p.startswith("h0"):
+                        L += [f"3500 kam {p}", f"3400 mat {k}_{n}"]
+        L += vy("h0", {"p4_entre": RUM["hus_entre"], "p4_fram2": RUM["hus_fram2"], "p4_bak2": RUM["hus_bak2"]}, 3000)
+        A, B, C = ("9 1 30", "0 -1.5 18"), ("-9 1.5 26", "0 -1 15"), ("-7 3 -27", "0 0 -18")
+        L += vy("h15", {"tr4_h15_a": A, "tr4_h15_b": B}, 3000)
+        for g in ("bn8", "bu8"):                                                    # baksidan nedför och uppför, höjt hus; kompositionens origo ligger på marken
+            L += [f"300 komp {g}"] + vy(g, {f"tr4_{g}_fram": ("12 4 32", "0 1 14"), f"tr4_{g}_bak": ("-11 5 -33", "0 1 -16"), f"tr4_{g}_sida": ("38 7 -2", "0 1 -2"), f"tr4_{g}_dorr": ("3.5 4.6 -23", "0 3.6 -16.2")}, 3000) + [f"300 yta {g} fram 0 31 0 13 5", f"300 yta {g} bak 0 -15 0 -33 5"]
+        for g in ("gn8", "gu8"):
+            L += [f"300 komp {g}"] + vy(g, {f"tr4_{g}_ovan": ("24 17 -48", "-1 0 -20"), f"tr4_{g}_trapp": ("-8 5 -33", "1 1 -22"), f"tr4_{g}_grind": ("-13 4 -8", "-8 1 -17")}, 3500)
+    elif steg == "ljus4":                                                         # övergången vid gryning och skymning, dagsstyrkan, och lekplatsen vid trappan i backe
+        L += vy("h0", {"varm1": RUM["in_lingonet"], "varm2": RUM["in_blabaret2"], "varm3": RUM["in_korridor"]}, 6000)      # texturerna laddas
+        for tid in (14.5, 6, 6.75, 7.5, 19, 23):
+            t = str(tid).replace(".", "_")
+            L += [f"13000 tid {tid}", "300 ljus h0 -1 0"] + vy("h0", {f"ld{t}_{r}": RUM["in_" + r] for r in ("lingonet", "korridor", *(("blabaret2", "matrum") if tid == 14.5 else ()))}, 3000)
+        L += ["2500 tid 14.5"]
+        for n, p in FPS:
+            if p.startswith("h0"):
+                L += [f"3500 kam {p}", f"3400 mat skugga4_{n}"]
+        L += vy("gu8", {"tr5_ovan": ("24 17 -48", "-1 0 -20"), "tr5_trapp": ("-8 5 -33", "1 1 -22"), "tr5_fot": ("6 2 -35", "0 -2 -28")}, 3500)
+    elif steg in ("slit2", "slit3", "slit4"):                                                         # nya menybilder, sedan slitaget på nära håll inne i rummen
+        for i, p in enumerate(PL[steg][:-2]):
+            n, o = p.split()[:2]
+            k = "kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o))
+            L += ([f"8000 {k}", "500 bild varm1"] if not i else []) + [f"2200 {k}", f"900 bild gm_{o}"]
+        L += vy("h0", {"varm2": RUM["in_skotrum"]}, 7000) + vy("h0", {"nr_tvatt": ("-6.1 1.25 11.35", "-7.0 .62 11.35"), "nr_toalett": ("-5.75 1.05 10.9", "-6.45 .35 9.7"), "nr_skotbord": ("-4.8 1.35 11.9", "-5.75 .7 13.2"),
+                       "nr_torkskap": ("1.6 1.4 8.0", "2.35 .95 5.95"), "nr_kapp": RUM["nara_krokar"], "nr_matrum": ("-3.6 1.15 -5.6", "-5.0 .45 -6.8"), "nr_stol": ("3.6 1.0 -9.9", "4.3 .32 -10.5"), "nr_lingonet": ("3.2 1.25 -9.6", "5.0 .4 -10.6"), "nr_atelje": ("3.2 1.25 -3.4", "5.0 .4 -4.6"), "nr_vilrum": ("-3.6 1.2 -12.2", "-5.2 .1 -13.6")}, 3500)
+        L += vy("h0", {k: RUM[k] for k in ("in_skotrum", "in_skotrum2", "in_kapprum", "in_kapprum2")} | {"nr_bas": ("-5.15 1.35 11.3", "-5.15 .4 9.6"), "nr_vaxt": ("4.7 1.4 8.6", "6.4 .5 6.3")}, 3500) if steg == "slit4" else []
+        L += vy("g0", {"nr_cykel": ("3.4 1.0 -20.0", "4.6 .3 -18.6")}, 5000)
+    elif steg in ("meny", "meny2"):
+        for i, p in enumerate(PL[steg]):
+            n, o = p.split()[:2]
+            if o != "hus":
+                k = "kam %s %s %s" % (n, *gmvy("SO_Fsk_" + o))
+                L += ([f"6000 {k}", "500 bild varm1"] if i in (0, 30) else []) + [f"1700 {k}", f"900 bild gm_{o}"]
+        L += vy("h0", {k: RUM[k] for k in ("in_atelje2", "in_matrum", "in_vilrum2", "in_korridor2")})
+    elif steg == "gm":                                                            # nya menybilder av det som är stort, huset har ändrats sedan spel3
+        L += vy("h0", {"varm1": ("11 3.4 27", "0 1.5 11.5")}, 6000) + vy("h0", {"gm_hus": ("11 3.4 27", "0 1.5 11.5")}, 3000) + vy("g0", {"gm_gard": ("22 15 -47", "-1 0 -20")}, 5000) + vy("u0", {"gm_yta": ("18 9 20", "0 0 -1")}, 5000)
+        L += vy("bu8", {"gm_backe": ("15 3 34", "0 1.6 11")}, 5000) + vy("gu8", {"gm_gardbacke": ("20 12 -46", "-1 0 -18")}, 5000)
+    elif steg == "racke":                                                         # trappräcket: osynligt på plan mark, på plats i backe
+        L += vy("g0", {"varm": GARDEN["gard_lek"]}, 8000) + vy("g0", {"rk_bak": GARDEN["gard_lek"], "rk_bak2": ("3.4 1.6 -23.5", "0 .1 -20.2"), "rk_bak3": ("-2.6 .9 -24", "0 .1 -19.5"), "rk_fram": ("4.6 1.7 22", "0 .2 18.4"), "rk_fram2": ("-3.2 .9 22.5", "0 .1 18.2")}, 3000)
+        L += vy("g0", {f"sl_{n}": RUM[n] for n in ("in_skotrum", "in_skotrum2", "in_kapprum", "in_blabaret", "in_lingonet", "in_matrum", "in_atelje", "nara_krokar", "hus_entre")}, 3500)
+        for g in ("bu8", "bn8", "h8"):
+            L += vy(g, {f"rk_{g}_bak": ("-8 4 -31", "0 0 -20"), f"rk_{g}_fram": ("9 4 30", "0 0 19")}, 5000)
+    elif steg == "mark":                                                          # gräsmattan i backe: satt ut långt bort, sedan skapad på nytt med kameran nära. Lekredskapen var för sig
+        trapp, lek = ("-8 5 -33", "1 1 -22"), ("11 2.4 -34", "5 .3 -28")
+        nar = {"sand": ("9.8 1.7 -24.6", "6.7 .2 -27.9"), "torn": ("2.2 1.6 -26.6", "5.6 .6 -31.5"), "alg": ("-.6 1.5 -24.8", "2.3 .5 -28.5"), "ovan": ("24 17 -48", "-1 0 -20")}
+        for g in ("gu8", "gn8", "g0"):
+            L += [f"300 dekaler {g}"] + vy(g, {f"mk_{g}_a": trapp}, 8000) + [f"600 flytta {g} 0 0 0", f"300 dekaler {g}"]
+            L += vy(g, {f"mk_{g}_b": trapp}, 5000) + vy(g, {f"mk_{g}_{k}": v for k, v in nar.items()}, 3500)
+        L += vy("bu8", {"mk_bu8_ovan": ("38 24 -30", "0 0 -4")}, 5000) + ["2500 flytta bu8 9 -7 35", "300 dekaler bu8"] + vy("bu8", {"mk_bu8_efter": ("38 24 -30", "0 0 -4"), "mk_bu8_bak": ("-11 5 -33", "0 1 -16")}, 5000)
+    elif steg == "ljus6":                                                         # lampans egen kurva över dygnet, sedan flytt som i Game Master: huset, gården och markfläckarna ska följa med
+        L += vy("h0", {"varm1": RUM["in_lingonet"], "varm3": RUM["in_korridor"]}, 6000)
+        for tid in (14.5, 6, 6.5, 7.25, 8.5, 18.5, 19.5, 20.25, 23):
+            L += [f"13000 tid {tid}", "300 ljus h0 -1 0"] + vy("h0", {f"lf{str(tid).replace('.', '_')}_{r}": RUM["in_" + r] for r in ("lingonet", "korridor")}, 2500)
+        L += ["2500 tid 14.5"]
+        for g in ("h1", "bu8", "gu8"):
+            ner, bak = ("38 24 -30", "0 0 -4"), ("-11 5 -33", "0 1 -16")
+            L += vy(g, {f"tr7_{g}_fore": ner}, 4000) + [f"300 dekaler {g}", f"300 komp {g}", f"2500 flytta {g} 9 -7 35", f"300 dekaler {g}", f"300 komp {g}"]
+            L += vy(g, {f"tr7_{g}_efter": ner, f"tr7_{g}_bak": bak}, 4000)
+        L += vy("h1", {"tr7_h1_golv": RUM["in_lingonet"]}, 4000)                      # inget gräs genom golvet på nya platsen
+    elif steg == "ljus5":                                                         # full dagsstyrka vid flera klockslag: när är ögat vant? sedan flytt och vridning av huset för backe
+        L += vy("h0", {"varm1": RUM["in_lingonet"], "varm3": RUM["in_korridor"]}, 6000)
+        for tid, lv in ((14.5, 10.4), (6.5, 10.4), (7.5, 10.4), (8.25, 10.4), (9, 10.4), (10, 10.4), (17.5, 10.4), (19, 10.4), (19.75, 10.4), (20.5, 10.4), (21, 6), (23, 5.5)):
+            L += [f"7000 tid {tid}", f"3000 ljus h0 {lv} 7 1"] + vy("h0", {f"le{str(tid).replace('.', '_')}_{r}": RUM["in_" + r] for r in ("lingonet", "korridor")}, 2500)
+        L += ["2500 tid 14.5"]
+        for g in ("bu8", "gu8"):
+            L += [f"300 komp {g}", f"1500 flytta {g} 6 -5 35", f"300 komp {g}"]
+            L += vy(g, {f"tr6_{g}_sida": ("38 7 -2", "0 1 -2"), f"tr6_{g}_bak": ("-11 5 -33", "0 1 -16")}, 3500)
     elif steg == "spel1":
         L += ["300 dorrar h0 stangd -9", "300 yta h0 entre 0 19 0 13", "300 yta h0 altan 0 -15 0 -21", "300 yta h0 golv 0 12 0 -15"] + vy("h0", RUM)
         L += ["3000 dorrar h0 oppnar 1", "300 dorrar h0 oppen -9"] + [f"200 gang h0 {n} {p}" for n, p in GANG.items()]
@@ -165,6 +260,8 @@ def bygg(steg="spel1"):
             m.write_bytes(b)
     e_filer(SRC)
     obj = [f"{kort(n)} {EREF[n]}" for n in SAKER] + [f"gard {EREF['E_SO_Forskola_01_Gard']}", f"yta {EREF['E_SO_Forskolegard_01']}"]
+    if steg in ("ljus3", "ljus4", "ljus5", "ljus6", "gm", "mark", "racke"):                                                             # hela hus får inte plats i serverprovets rutnät
+        obj += [f"backe {EREF['E_SO_Forskola_01_Backe']}", f"gardbacke {EREF['E_SO_Forskola_01_Gard_Backe']}"]
     if steg == "ljus2":
         obj.append("v_barack " + gen.ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et"))
     if steg == "gras":
@@ -172,6 +269,7 @@ def bygg(steg="spel1"):
         obj += grasprov.filer(SRC, skriv)
         PL["gras"] = grasprov.PLATS
     li = lambda L: ", ".join(f'"{x}"' for x in L)
+    lampskript()
     skriv(SRC / "Scripts/Game/SO_ForskProv.c", (HERE / "SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(PL.get(steg, PL["spel1"]))))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
@@ -185,10 +283,18 @@ def bygg(steg="spel1"):
     return True
 
 
+def lampskript():
+    """Skripten följer med modden sedan; tills dess ligger de i provaddonet."""
+    for r in SKRIPT:
+        if not (MOD / r).exists():
+            skriv(SRC / r, (HERE / Path(r).name).read_text(encoding="utf-8"))
+
+
 def importera():
     """Bara det som ändrats sedan förra lyckade importen."""
     bygg()
     shutil.rmtree(SRC / "Scripts", ignore_errors=True)                              # importen ska inte falla på provskriptet
+    lampskript()
     minne = TMP / "importerat.json"
     old = json.loads(minne.read_text()) if minne.exists() else {}
     d = SRC / gen.A
@@ -206,7 +312,7 @@ def importera():
     print("saknas", saknas, flush=True)
     if ok and not saknas:
         minne.write_text(json.dumps(nu))
-    return not saknas
+    return ok and not saknas                                                       # gamla filer på plats räcker inte
 
 
 def spel(steg):
@@ -218,9 +324,79 @@ def spel(steg):
     return ok and not fel
 
 
-def nat():
-    bygg("spel1")
-    return K.nat()
+def nat(packa_om=True):
+    """Dedikerad server med två klienter samtidigt: klient 2 ansluter sent och river allt medan klient 1 ser på och lamporna lyser."""
+    if packa_om:
+        bygg("spel1")
+    ut = TMP / "packad/SO_MiljoProv"
+    shutil.rmtree(ut, ignore_errors=True)
+    ut.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "pack", str(K.SRC), str(ut), "--session", K.SESSION, "--addons-dir", str(K.PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print((r.stdout + r.stderr)[-900:], flush=True)
+    if r.returncode:
+        return False
+    bas, procs, prof, sett = TMP / "kor" / time.strftime("%m%d_%H%M%S"), {}, {}, {}
+    gem = ["-addonsDir", f"{TMP / 'packad'},{K.PACKAD}", "-addons", K.GUID, "-soMiljoMp"]
+    logg = lambda n: K.wb.console_log(prof[n])
+
+    def start(n, exe, extra):
+        prof[n], sett[n] = bas / n, 0
+        prof[n].mkdir(parents=True)
+        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
+
+    def vanta(n, ok, tid):
+        t0 = time.time()
+        while time.time() - t0 < tid and procs[n].poll() is None:
+            for m in prof:
+                rader = logg(m).splitlines()
+                for l in rader[sett[m]:]:
+                    if x := re.search(r"\[SO\] MI shot (\S+?)'?$", l):
+                        K.grip(procs[m].pid, "Arma", TMP / f"shots/{x[1]}.png")
+                sett[m] = len(rader)
+            if re.search(ok, logg(n)):
+                return True
+            time.sleep(.3)
+        return False
+    fel = []
+    try:
+        start("server", K.M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"])
+        if not vanta("server", "MI SERVER satt objekt", 150):
+            print("servern startade inte\n" + "\n".join(logg("server").splitlines()[-25:])[:3000])
+            return False
+        for n in ("klient1", "klient2"):
+            start(n, K.M.SPEL, ["-client", "-window", "-screenwidth", "960", "-screenheight", "540", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
+            if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n):
+                fel.append(n + " blev inte klar")
+                break
+        time.sleep(30)                                                              # lampans tidtagare hinner gå ett varv efter rivningen
+        fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
+    finally:
+        for p in list(procs.values())[::-1]:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+    for n in prof:
+        t = logg(n)
+        fel += [f"{n}: {x}" for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t]
+        L = [(int(a), float(b), float(c)) for a, b, c in re.findall(r"LAMPOR \S+ antal (\d+) lag (\S+) hog ([-\d.]+)", t)]
+        med = [x for x in L if x[0]]
+        foljd = [x for i, x in enumerate(L) if not i or x != L[i - 1]]
+        print(n, "lampor", foljd)
+        if n == "server":
+            fel += ["servern kör lampskriptet"] if any(x[2] > -99 for x in med) else []
+        else:
+            fel += [f"{n}: inga lampor lästa"] if not med else [f"{n}: lampa utan styrka"] if med[-1][1] < 0 else []
+            fel += [f"{n}: lampor kvar efter rivningen"] if L and L[-1][0] else []
+        for l in t.splitlines():
+            if re.search(K.VISA, l) and "LAMPOR" not in l:
+                print(n, l[-420:])
+    G = {n: re.findall(r"MI \S+ (?:ute|slut|rivet) gardens delar (\d+)", logg(n)) for n in prof}                                        # hus med gård är en komposition av fria delar: lika många hos alla
+    print("gårdens delar", G)
+    if len({x for v in G.values() for x in v}) != 1 or not all(G.values()) or int(G["server"][0]) < 60:
+        fel.append("gårdens delar skiljer")
+    print("NAT", "FEL " + "; ".join(fel) if fel else "OK", flush=True)
+    return not fel
 
 
 def slot(steg):

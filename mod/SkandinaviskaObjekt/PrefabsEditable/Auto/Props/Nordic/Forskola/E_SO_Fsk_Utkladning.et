@@ -1,0 +1,32 @@
+GenericEntity : "{D5BBD8618C886098}Prefabs/Props/Nordic/Forskola/SO_Fsk_Utkladning.et" {
+ ID "511E05824799D95C"
+ components {
+  SCR_EditableEntityComponent "{6DDB187756D2556D}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Förskola, utklädningskläder (preschool, dressing-up rail)"
+    m_Image "{AB3E544C60CC8426}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Utkladning.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{186D5D1790681F3C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{19A483001875CA3D}" {
+     m_iParentID -1
+     m_Mesh "{F3D9EC4F5969C19A}Assets/Props/Nordic/Forskola/SO_Fsk_Utkladning.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

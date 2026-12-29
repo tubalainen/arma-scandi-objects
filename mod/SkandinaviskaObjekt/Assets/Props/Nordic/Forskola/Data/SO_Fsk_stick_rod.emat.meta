@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FCE160A96FEB5512}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stick_rod.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

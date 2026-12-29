@@ -146,6 +146,7 @@ def stomme():
     for d, mat in (([(2.05, BOTTEN), (2.05, .075)], "FontSten"), ([(2.05, .075), (2.0, .115)], "FontSten"), ([(2.0, .115), (2.0, .462)], "FontSten"),
                    ([(1.76, .462), (1.76, .08)], "FontStenVat"), ([(1.76, .08), (.30, .062)], "FontStenVat")):
         m.lathe(d, mat, MUR, lods=ALL, caps=False)
+    m.lathe([(2.29, -.95), (2.052, -.06)], "FontSten", MUR, lods=ALL, caps=False)         # under marken, även i 15 graders slänt: håller borta gräs som rotar sig precis utanför och sticker in genom väggen
     m.lathe([(2.02, .455), (1.74, .455)], "FontSten", MUR, lods=L0, caps=False)           # syns i fogarna
     prof = [(2.105, .462), (2.12, .478), (2.12, .562), (2.112, .582), (2.094, .596), (2.07, KANT), (1.785, KANT - .004), (1.755, KANT - .010), (1.738, KANT - .028), (1.735, .50), (1.75, .462)]
     st = 14

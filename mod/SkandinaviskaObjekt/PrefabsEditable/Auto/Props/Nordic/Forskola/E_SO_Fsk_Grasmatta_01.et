@@ -1,0 +1,34 @@
+GenericEntity : "{6C67F800A0ED7CC2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_01.et" {
+ ID "272C7235E3C88308"
+ components {
+  SCR_EditableEntityComponent "{0EFC6380A9A8BE07}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Klippt gräsmatta 4 m (mown lawn 4 m)"
+    m_Image "{685AA7667B7C9216}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fsk_Grasmatta_01.edds"
+    m_aAuthoredLabels {
+     401100 103
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{BE43289B1D35BDBC}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{07ECAC4A72691DCD}" {
+     m_iParentID -1
+     m_Mesh "{C032753B857CB557}Assets/Props/Nordic/Forskola/SO_Fsk_Grasmatta_01.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{C42874F4B25271F1}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}
