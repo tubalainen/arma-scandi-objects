@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{83971E0BDEA5C58D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenRod_Vatten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

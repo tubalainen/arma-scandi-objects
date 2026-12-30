@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9A450B4ADB2B74EF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Park.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8CE1A429077A8AE3}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TimmerMork.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

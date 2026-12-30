@@ -1,0 +1,17 @@
+MatPBRTreeCrown {
+ Color 0.2222 0.2342 0.1829 1
+ SpecularMul 0.12
+ RoughnessScale 1.4
+ BCRMap "{CC179A99C4F23375}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Syren_BCR.edds"
+ OpacityMap "{1D1EBF7B203A6C85}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Syren_A.edds"
+ ThicknessScale 0.4
+ SSSIndirectionIntensity 0.6
+ SSSColor 0.35 0.35 0.35 1
+ SSSColorMultiply 1
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

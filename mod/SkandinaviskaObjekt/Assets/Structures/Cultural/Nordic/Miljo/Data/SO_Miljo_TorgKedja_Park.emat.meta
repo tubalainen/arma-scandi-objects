@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0040E17208445B6E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgKedja_Park.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
