@@ -282,6 +282,9 @@ def las(kort=False):
         rensat = [l for l in mellan.splitlines() if "'SCR_BaseResupplySupportStationComponent' needs a entity catalog manager!" not in l]
         print("bortsett från rader vid världsbytet:", len(mellan.splitlines()) - len(rensat))
         L["server"] = fore + byt + "\n".join(rensat) + hdr + efter
+        # spelets eget fel när en spelare blir admin och Game Master i samma anrop (UpdateLimited ger en roll inne i OnPlayerRoleChange)
+        L["server"], antal = re.subn(r"SCRIPT +\(E\): Virtual Machine Exception(?=\s+Reason: ScriptInvoker: Recursive call of Invoke!.{0,400}?OnPlayerRoleChange\s+\S+SCR_EditorManagerEntity\.c:\d+ Function UpdateLimited)", "vanilla", L["server"], flags=re.S)
+        print("bortsett från spelets rollfel:", antal)
     for n, t in L.items():
         for l in t.splitlines():
             if "[SO] GP" in l:
