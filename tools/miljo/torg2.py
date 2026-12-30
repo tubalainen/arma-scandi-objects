@@ -502,6 +502,7 @@ def visare():
         m.solid([A[0], A[1]] + [[A[0][i], A[0][(i + 1) % 4], A[1][(i + 1) % 4], A[1][i]] for i in range(4)], "KlockVisare", ALL, None)
     q = [(.022 * sin(2 * pi * i / 12), .022 * cos(2 * pi * i / 12), .156) for i in range(12)]
     m.face(q[::-1], [(p[0], p[1]) for p in q][::-1], (0, 0, 1), "KlockVisare", L01)
+    m.box(-.02, .02, -.02, .02, .09, .13, {"*": None}, col="metal")         # utan kropp säger spelet "Provided entity is not valid for procedural animation" och visarna står still
     m.build()
 
 

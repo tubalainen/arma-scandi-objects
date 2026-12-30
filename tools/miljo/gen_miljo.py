@@ -21,7 +21,7 @@ GF = HERE / "guids.json"
 G = json.loads(GF.read_text()) if GF.exists() else {}
 gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
 egen = lambda r: f"{{{gid(r)}}}{r}"
-TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A", "Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", *(f"Nack{n}_{k}" for n in ("Brons", "Berg") for k in ("BCR", "NMO"))] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
+TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A", "Blom4_BCR", "Blom4_A", "Syren_BCR", "Syren_A", "Grav_BCR", "Grav_NMO", *(f"Nack{n}_{k}" for n in ("Brons", "Berg") for k in ("BCR", "NMO"))] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
 TEXMAT = {"Grav": "Grav", **{n: n for n in ("NackBrons", "NackBerg")}, "LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt", **{n: n for n in BAKAT}}
 SLIT = {f"{t}_{g}": (t, g) for g in slitage.GRUPP for t in [*MAT, "Grav"]}         # samma ytor med gruppens egen väderkarta
 TEX += [f"{g}_{k}" for g in slitage.GRUPP for k in ("MCR", "MASK")]
@@ -29,7 +29,7 @@ mrel = lambda n: f"{A}/Data/SO_Miljo_{n}.emat"
 trel = lambda t: f"{A}/Data/SO_Miljo_{t}.edds"
 ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, LYKTGLAS, *(n + k for n in VAXT for k in STYV), *SLIT]
 PP = "Prefabs/Props/Nordic/Miljo"                                              # soffa och pollare: följer markens lutning i Game Master
-PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt", "Hack_Rak", "Hack_Horn")
+PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt", "Hack_Rak", "Hack_Horn", "Langbord", "Eldstad", "Natstall", "Syrenbersa")
 mapp = lambda n: PP if n.startswith(PROPS) else P
 STORLEK, VARIANT = 1., {"b": 1.8, "c": 2.8}                                    # dropparnas storlek, och de som provas bredvid
 SLOT = {n: f"SO_Miljo_{n}_{gid(mrel(n))}" for n in ALLA}
@@ -73,7 +73,7 @@ def material():
     for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3), ("FontFilm", ".060 .068 .066", .26, .05, .22, 3)):
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
            f' GlobalMapsUVTransform MatUVTransform "{{{gid("uvg:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n}}\n', "EMATResourceClass")
-    ut(mrel("KlockVisare"), "MatPBRBasic {\n Color .030 .030 .029 1\n RoughnessScale .55\n MetalnessScale 0\n}\n", "EMATResourceClass")      # visarna har ben: lagrat material (MatPBRMulti) följer inte med benen
+    ut(mrel("KlockVisare"), "MatPBRBasic {\n Color .030 .030 .029 1\n RoughnessScale .55\n MetalnessScale 0\n}\n", "EMATResourceClass")
     ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .50 .47 .40 1\n Emissive 1 .70 .42 1\n EmissiveLV 6\n CastShadow 0\n ReceiveShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
     roll = next(p for p in R if p.lower().endswith("achillea_millefolium_bcr.edds") and "_aut" not in p.lower())[:-8]
     vag = lambda m: f'"{ref(m[1].replace("ROLL", roll[:-1] if roll.endswith("_") else roll))}"'
@@ -126,9 +126,19 @@ def stad(bas, pr, barn, metall, tra, LATT):
     ut(pr("Kannstall"), bas("Kannstall", 900, stor="MediumDestructible", **TRA), ET)
     for n in ("Grundlaggaren", "Torgtanten"):
         ut(pr(n), bas(n, 6000), ET)
+    # omgång 3: byn, forntiden och vattnet
+    for n in ("Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Brunn"):
+        ut(pr(n), bas(n, 6000), ET)
+    ut(pr("Vindskydd"), bas("Vindskydd", 7000, **{**TRA, "moln": "Wood_Large"}), ET)
+    ut(pr("Badbrygga"), bas("Badbrygga", 6000, **{**TRA, "moln": "Wood_Large"}), ET)
+    ut(pr("Ankare"), bas("Ankare", 5000, **JARN), ET)
+    ut(pp("Eldstad"), bas("Eldstad", 2500, stor="MediumDestructible"), ET)
+    ut(pp("Langbord"), bas("Langbord", 1500, **TRA), ET)
+    ut(pp("Natstall"), bas("Natstall", 900, stor="MediumDestructible", **TRA), ET)
+    ut(pp("Syrenbersa"), bas("Syrenbersa", 2500, **TRA), ET)
     # visarna: ett par på var tavla, vrids efter spelets tid av samma animation som moraklockans
     visare = "".join(f'  GenericEntity {{\n   ID "{gid("id:klockvisare" + k)}"\n   components {{\n    SignalsManagerComponent "{{{gid("sm:klockvisare" + k)}}}" {{\n    }}\n    MeshObject "{{{gid("mo:klockvisare" + k)}}}" {{\n     Object "{egen(f"{A}/SO_Torgklocka_Visare.xob")}"\n    }}\n'
-                     f'    Hierarchy "{{{gid("hi:klockvisare" + k)}}}" {{\n    }}\n    ProcAnimComponent "{{{gid("pa:klockvisare" + k)}}}" {{\n     Parameters {{\n      ProcAnimParams "{{{gid("pp:klockvisare" + k)}}}" {{\n       ResourceName "{ref("anims/proc/Clock_hands.pap")}"\n       BoneNames {{\n        "HourHand" "MinuteHand" ""\n       }}\n       SimulateOnDedicatedServer 0\n      }}\n     }}\n    }}\n   }}\n   coords 0 3.47 0\n{v}  }}\n'
+                     f'    RigidBody "{{{gid("rb:klockvisare" + k)}}}" {{\n     ModelGeometry 1\n     Static 1\n    }}\n    Hierarchy "{{{gid("hi:klockvisare" + k)}}}" {{\n    }}\n    ProcAnimComponent "{{{gid("pa:klockvisare" + k)}}}" {{\n     Parameters {{\n      ProcAnimParams "{{{gid("pp:klockvisare" + k)}}}" {{\n       ResourceName "{ref("anims/proc/Clock_hands.pap")}"\n       BoneNames {{\n        "HourHand" "MinuteHand" ""\n       }}\n       SimulateOnDedicatedServer 0\n      }}\n     }}\n    }}\n   }}\n   coords 0 3.47 0\n{v}  }}\n'
                      for k, v in (("fram", ""), ("bak", "   angles 0 180 0\n")))
     t = med_barn(bas("Torgklocka", 3000, stor="MediumDestructible", **JARN))
     ut(pr("Torgklocka"), t.rstrip()[:-1] + f" {{\n{visare} }}\n}}\n", ET)
@@ -151,17 +161,18 @@ def stad(bas, pr, barn, metall, tra, LATT):
 
 
 STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackros", "Damm"), ("Damm_Nacken", "Damm"), *((f"Hack_{n}",) * 2 for n in ("Rak", "Horn", "Port")), *((f"Gravsten_0{i}",) * 2 for i in range(1, 7)),
-        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt")))
+        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt", "Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")))
 
 
 YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
         **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")},
         "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",), "Torgklocka": ("metal",), "Cykelstall": ("metal",), "Cykelstall_Tomt": ("metal",), "Torgstand": ("metal", "wood"), "Torgstand_Tomt": ("metal", "wood"),
+        **{n: ("concrete",) for n in ("Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten")}, "Langbord": ("wood",), "Brunn": ("concrete", "wood", "metal"), "Vindskydd": ("concrete", "wood"), "Eldstad": ("concrete", "wood"), "Badbrygga": ("wood", "metal"), "Natstall": ("wood", "metal"), "Syrenbersa": ("wood",),
         **{f"Hack_{n}": ("wood",) for n in ("Rak", "Horn", "Port")}, **{n: ("concrete",) for n in (*(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind")}}
 
 
 def modeller():
-    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json", "ut_torg2_visare.json", "ut_torg2_stand.json", "ut_torg2_cykel.json"):
+    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json", "ut_torg2_visare.json", "ut_torg2_stand.json", "ut_torg2_cykel.json", *(f"ut_byn_{x}.json" for x in ("stenar", "milsten", "langbord", "brunn")), *(f"ut_vatten_{x}.json" for x in ("vindskydd", "eldstad", "brygga", "ankare", "nat", "bersa"))):
         INFO.update(json.loads((F / f).read_text()))
     for g in slitage.GRUPP:
         for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
@@ -170,7 +181,7 @@ def modeller():
         rel = f"{A}/SO_{n}.xob"
         shutil.copyfile(F / f"SO_{n}.fbx", IN / A / f"SO_{n}.fbx")
         inv = {s: k for k, s in SLOT.items()}
-        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_")) else "")))}"\n    }}\n' for s in v["mats"])
+        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_", "Vindskydd", "Eldstad", "Ankare", "Milsten", "Langbord", "Brunn", "Syrenbersa", "Bautasten", "Domarsten")) else "")))}"\n    }}\n' for s in v["mats"])
         ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
         geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n not in ("Gardesgard_Grindblad", "Kyrkogrind_Blad") else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"

@@ -50,6 +50,14 @@ SCENER.update({"stand": ([("Torgstand", 0)], (2.1, 5.0, 1.75), (0, 0, 1.2), 36, 
                "standlod": ([("Torgstand", 1.7), ("Torgstand", -1.7)], (.8, 9, 1.7), (0, 0, 1.2), 45, 2),
                "klocka": ([("Torgklocka", 0)], (1.6, 6.2, 1.7), (0, 0, 2.05), 40, 0), "klocknara": ([("Torgklocka", 0)], (.7, 2.3, 2.9), (0, 0, 3.35), 42, 0), "klockfot": ([("Torgklocka", 0)], (.7, 1.9, 1.1), (0, 0, .45), 42, 0),
                "cykel": ([("Cykelstall", 0)], (2.4, 4.0, 1.7), (0, .35, .5), 38, 0), "cykelnara": ([("Cykelstall", 0)], (2.5, 1.7, 1.2), (.9, .6, .6), 40, 0), "cykeltom": ([("Cykelstall_Tomt", 0)], (1.6, 2.8, 1.5), (0, 0, .25), 40, 0)})
+DS = [(f"Domarsten_0{1 + i % 3}", 3.2 * math.sin(2 * math.pi * i / 9), 3.2 * math.cos(2 * math.pi * i / 9), 40 * i) for i in range(9)]
+SCENER.update({"baut": ([("Bautasten_01", .9), ("Bautasten_02", -.9)], (.8, 6, 1.7), (0, 0, 1.1), 40, 0), "dom": (DS, (2.5, 9.5, 2.0), (0, 0, .4), 36, 0), "domnara": ([("Domarsten_01", 1.3), ("Domarsten_02", 0), ("Domarsten_03", -1.3)], (.2, 3.6, 1.5), (0, 0, .5), 38, 0),
+               "mil": ([("Milsten", 0)], (.9, 3.4, 1.5), (0, 0, .65), 42, 0), "milnara": ([("Milsten", 0)], (.2, 1.4, 1.2), (0, 0, .95), 42, 0),
+               "bord": ([("Langbord", 0)], (2.6, 5.0, 1.9), (0, 0, .55), 36, 0), "bordnara": ([("Langbord", 0)], (-1.0, 1.7, 1.45), (-.9, 0, .8), 36, 0), "bordlod": ([("Langbord", 0)], (2.6, 9.0, 1.9), (0, 0, .55), 60, 1),
+               "brunn": ([("Brunn", 0)], (1.6, 3.9, 1.7), (0, .1, .75), 42, 0), "brunnara": ([("Brunn", 0)], (1.0, 1.9, 1.6), (0, 0, .95), 38, 0)})
+SCENER.update({"skydd": ([("Vindskydd", 0), ("Eldstad", 0, 3.4, 0)], (3.2, 9.0, 1.9), (0, .8, 1.0), 38, 0), "skyddsida": ([("Vindskydd", 0)], (5.6, 2.6, 2.6), (0, 0, 1.1), 38, 0), "eld": ([("Eldstad", 0)], (.9, 2.6, 1.5), (0, 0, .15), 40, 0),
+               "brygga": ([("Badbrygga", 0)], (3.6, 9.0, 1.9), (0, 0, .3), 38, 0), "stege": ([("Badbrygga", 0)], (1.6, 6.4, 1.7), (0, 3.6, .6), 38, 0), "ankare": ([("Ankare", 0)], (1.5, 4.0, 1.5), (0, 0, .95), 42, 0),
+               "natst": ([("Natstall", 0)], (2.2, 5.4, 1.6), (0, 0, .95), 38, 0), "natnara": ([("Natstall", 0)], (-.6, 1.9, 1.4), (-1.0, 0, 1.1), 38, 0), "bersa": ([("Syrenbersa", 0)], (2.6, 9.0, 1.8), (0, 0, 1.1), 38, 0), "bersain": ([("Syrenbersa", 0)], (.25, 4.0, 1.65), (0, 0, .75), 28, 0)})
 ALLT = {"stang": [("Midsommarstang", 0)], "som": RB("Rund", "Sommar", 0), "var": RB("Rund", "Var", 0), "hos": RB("Rund", "Host", 0), "granit": [("Fontan_Granit", 0), ("Fontan_Granit_Vatten", 0)], "lykta": [("Gatlykta_02", 0), ("Gatlykta_Glas", 0)],
         "soffa": [("Parksoffa", 0)], "urna": [("Blomurna", 0), ("Blomurna_Pelargon", 0)], "kedja": [("Pollare_Kedja", -1), ("Pollare", 1)], "gard": [("Gardesgard_Rak", -2), ("Gardesgard_Rak", 0), ("Gardesgard_Rak", 2)], "dala": [("Dalahast", 0)], "run": [("Runsten_02", 0)], "alg": [("Alg_Brons", 0)]}
 HOJD = {"stang": (1.6, 4.0, 4.4), "lykta": (1.7, 1.8, 1.8), "dala": (1.6, 1.4, 1.5), "alg": (1.6, 1.3, 1.4), "run": (1.0, .9, 1), "som": (.25, .2, 1), "var": (.25, .2, 1), "hos": (.25, .2, 1), "granit": (.45, .4, 1)}
@@ -86,7 +94,7 @@ def tex(n, bcr, a):
     return m
 
 
-VX = {"VxAvenTorr": ("avenbok", (1.25, .80, .42)), "VxGras": ("gras", (1.4, 1.5, 1.1)), "VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
+VX = {"Syren": ("BlomSyren", 1.), "VxSyren": ("lind", (1.0, 1.12, .92)), "VxNat": ("nat", (.50, .47, .37)), "VxAvenTorr": ("avenbok", (1.25, .80, .42)), "VxGras": ("gras", (1.4, 1.5, 1.1)), "VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
 
 
 def vaxt(k):

@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import run_miljo as K  # noqa: E402
 from PIL import Image  # noqa: E402
-import gm_objekt, gor_e  # noqa: E402,E401
+import gm_objekt, gor_e, torgplats  # noqa: E402,E401
 MOD, SRC, TMP, wb = K.MOD, K.SRC, K.TMP, K.wb
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
@@ -20,6 +20,7 @@ NAMN = ["SO_" + n for o, n in K.OBJ.items() if "SO_" + n in SKOTT or o in K.FARD
 if DEL == "stad":                                                               # etapp 2, omgång 1: bara de nya objekten
     SKOTT = {"SO_" + n: "gm_" + o for o, n in K.STAD.items()}
     NAMN = [*SKOTT, "SO_Midsommarstang"]
+    SKOTT.update({n: f"{v[2]}_0.5_0" for n, v in torgplats.PLATSER.items()})                                        # torget som färdig plats har ingen egen prefab, bara en Game Master-fil
 else:
     SKOTT = {n: b for n, b in SKOTT.items() if n[3:] not in K.STAD.values()}
     NAMN = [n for n in NAMN if n[3:] not in K.STAD.values()]
@@ -109,6 +110,17 @@ def installera():
         if res not in c:
             nya += f'  "{res}"\n'
         K.EGNA[namn] = res
+    for plats, (_, delar, _) in torgplats.PLATSER.items() if DEL == "stad" else ():
+        e, ny = torgplats.rel(plats), lambda k: gor_e.guid(plats, k)
+        epost = lambda n: (lambda rel: f'{{{gor_e.guid(rel, "META")}}}PrefabsEditable/Auto/{rel[8:].rsplit("/", 1)[0]}/E_SO_{n}.et')(K.prel(n))
+        for n in {d[0] for d in delar}:
+            assert f'"{epost(n)}"' in c + nya and (MOD / epost(n).split("}")[1]).exists(), epost(n)
+        res = f'{{{ny("META")}}}{e}'
+        K.skriv(MOD / e, torgplats.text(plats, gor_e, lambda n: K.gref(K.prel(n), MOD), epost, ny, f'{{{K.gid("BILD" + plats)}}}{BILD}/{plats}.edds'))
+        K.skriv(MOD / (e + ".meta"), f'MetaFileClass {{\n Name "{res}"\n Configurations {{\n{k} }}\n}}')
+        if res not in c:
+            nya += f'  "{res}"\n'
+        K.EGNA[plats] = res
     i = c.rindex(" }\n}")
     CONF.write_text(c[:i] + nya + c[i:], encoding="utf-8", newline="\n")
     print("rader i registret", c.count("PrefabsEditable"), "+", nya.count("\n"))

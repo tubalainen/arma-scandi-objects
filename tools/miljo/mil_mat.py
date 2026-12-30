@@ -90,6 +90,37 @@ MAT.update({                                                                 # t
     "KritVit": (SD + "Metal/ST_Metal_Hammer_01", (.36, .36, .34), 9, 1.8, 0),
     "Papper": (SD + "Wood/ST_WoodPlain_Clean_01", (.42, .30, .185), 2, 1.5, 0),
 })
+MAT.update({                                                                 # byn.py (etapp 2, omgång 3)
+    "RestSten": (SD + "Stone/Granite_01", (.43, .415, .385), 2, 1.15, 0),
+    "RestStenRod": (SD + "Stone/Granite_01", (.45, .365, .315), 2, 1.15, 0),
+    "RestStenLjus": (SD + "Stone/Granite_01", (.54, .52, .47), 2, 1.15, 0),
+    "MilSten": (SD + "Stone/Granite_01", (.50, .48, .44), 3, 1.1, 0),
+    "MilText": (SD + "Stone/Granite_01", (.060, .057, .052), 3, 1.2, 0),                    # inmålad text, blekt svart
+    "Porslin": (SD + "Metal/ST_Metal_Hammer_01", (.42, .41, .37), 9, .7, 0),
+    "MuggBla": (SD + "Metal/ST_Metal_Hammer_01", (.055, .095, .185), 9, .8, 0),               # blå emalj
+    "MuggVit": (SD + "Metal/ST_Metal_Hammer_01", (.37, .355, .30), 9, .85, 0),
+    "BestickMatt": (SD + "Metal/ST_Metal_Hammer_01", (.24, .235, .22), 9, 1.0, .6),
+    "HinkZink": (SD + "Metal/ST_Metal_Hammer_01", (.20, .205, .20), 1, 1.2, .4),             # hinken på brunnslocket
+    "Linne": (SD + "Fabric/ST_Fabric_Rough01_1m", (.60, .57, .49), 3, 1.4, 0),                # oblekt linne
+})
+MAT.update({                                                                 # vatten.py (etapp 2, omgång 3)
+    "Timmer": (SD + "Wood/ST_WoodPlain_Rough_01", (.36, .30, .235), 1, 1.1, 0),               # grånat rundtimmer
+    "TimmerMork": (SD + "Wood/ST_WoodPlain_Rough_01", (.26, .215, .165), 1, 1.15, 0),
+    "TimmerAnde": (SD + "Wood/ST_WoodPlain_Rough_01", (.40, .32, .225), 1, 1.2, 0),
+    "Torv": (SD + "Soil/ST_Soil_01_1m", (.235, .250, .110), 2, 1.3, 0),
+    "SotSten": (SD + "Stone/Granite_01", (.19, .18, .17), 2, 1.25, 0),
+    "SotJarn": (SD + "Metal/ST_Metal_Hammer_01", (.030, .029, .028), 9, 1.5, .1),
+    "Aska": (SD + "Soil/ST_Soil_01_1m", (.40, .39, .38), 4, 1.4, 0),
+    "Kol": (SD + "Wood/ST_WoodPlain_Rough_01", (.050, .046, .043), 2, 1.3, 0),
+    "BryggPale": (SD + "Wood/ST_WoodPlain_Rough_01", (.27, .23, .18), 1, 1.1, 0),
+    "AlgPale": (SD + "Wood/ST_WoodPlain_Rough_01", (.075, .100, .045), 1, .8, 0),              # blött och algigt vid vattnet
+    "BojVit": (SD + "Metal/ST_Metal_Hammer_01", (.42, .41, .36), 9, 1.4, 0),
+    "BojRod": (SD + "Metal/ST_Metal_Hammer_01", (.29, .050, .026), 9, 1.4, 0),
+    "BojGlas": (SD + "Metal/ST_Metal_Hammer_01", (.055, .125, .085), 9, .35, 0),
+    "AnkarJarn": (SD + "Metal/ST_Metal_Hammer_01", (.050, .050, .049), 4, 1.5, .1),
+    "Rep": (SD + "Wood/ST_WoodPlain_Rough_01", (.33, .27, .175), 3, 1.3, 0),
+    "Kork": (SD + "Wood/ST_WoodPlain_Rough_01", (.34, .235, .135), 3, 1.3, 0),
+})
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
@@ -105,6 +136,24 @@ VAXT = {
  SSSIndirectionIntensity 0.8
  SSSColor 0.471 0.471 0.471 1
  SSSColorMultiply 1
+"""),
+    "VxSyren": (None, """ Color 1.0 1.12 0.92 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "@Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_BCR.edds"
+ OpacityMap "@Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_A.edds"
+ NTCMap "@Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_NTC.edds"
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.392 0.392 0.392 1
+ SSSColorMultiply 1
+"""),
+    "VxNat": (None, """ Color 0.50 0.47 0.37 1
+ SpecularMul 0.3
+ RoughnessScale 1.2
+ BCRMap "@Assets/Props/Naval/FishingGear_01/Data/FishingNet_01_BCR.edds"
+ OpacityMap "@Assets/Props/Naval/FishingGear_01/Data/FishingNet_01_A.edds"
 """),
     "VxBegonia": ("Assets/Props/Decorations/FlowerpotFlowers/Data/FlowerpotFlowers_01_begonia.emat", " RoughnessScale 0.95\n"),
     "VxTagetes": ("Assets/Props/Decorations/FlowerpotFlowers/Data/FlowerpotFlowers_01_Tagetes.emat", ""),
@@ -158,15 +207,15 @@ VAXT = {
 """),
     "VxGras": ("Assets/Clutter/Vegetation/Grass/Arrhenatherum_elatius/Data/c_Arrhenatherum_elatius_polyplane.emat", " Color 1.15 1.2 0.95 1\n CastShadow 1\n"),
     **{b: (None, f""" Color 0.75 0.75 0.75 1
- SpecularMul {.12 if b == "Blom4" else .4}
- RoughnessScale {1.4 if b == "Blom4" else 1}
+ SpecularMul {.12 if b in ("Blom4", "Syren") else .4}
+ RoughnessScale {1.4 if b in ("Blom4", "Syren") else 1}
  BCRMap "#{b}_BCR"
  OpacityMap "#{b}_A"
  ThicknessScale 0.4
  SSSIndirectionIntensity 0.6
  SSSColor 0.35 0.35 0.35 1
  SSSColorMultiply 1
-""") for b in ("Blom", "Blom3", "Blom4")},
+""") for b in ("Blom", "Blom3", "Blom4", "Syren")},
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}

@@ -12,12 +12,14 @@ GRUPP = {                                                                   # gr
     "Park": (2048, ["Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna"]),
     "Gard": (2048, [f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")]),
     "KyrkMur": (2048, ["Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad"]),
+    "Byn": (2048, ["Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn"]),
+    "Vatten": (2048, ["Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa"]),
     "Torg2": (2048, ["Torgstand", "Torgstand_Tomt", "Torgklocka", "Cykelstall", "Cykelstall_Tomt"]),
 }
-JARN = ("TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
-TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit")
+JARN = ("AnkarJarn", "TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
+TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit", "Timmer", "TimmerMork", "BryggPale", "AlgPale")
 LJUS = lambda t: 1.9 if t in JARN else 1.3                                  # kartan får bara mörka ned (se mala): grundfärgen höjs så mycket i materialet
-UNDAN = ("Vx", "Blom", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "TorgVara", "KlockVisare", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
+UNDAN = ("Torv", "Aska", "Kol", "SotJarn", "BojGlas", "Rep", "TimmerAnde", "MilText", "Linne", "Porslin", "MuggBla", "MuggVit", "BestickMatt", "HinkZink", "Vx", "Blom", "Syren", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "TorgVara", "KlockVisare", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
 GOMT = .012                                                                 # hörnbit i kartan för allt som ligger under marken
 
 

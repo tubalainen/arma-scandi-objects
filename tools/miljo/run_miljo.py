@@ -35,11 +35,14 @@ OBJ.update(PARK)
 STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "Damm_Nackros", "dammnack": "Damm_Nacken", "hack": "Hack_Rak", "hackhorn": "Hack_Horn", "hackport": "Hack_Port", **{f"grav{i}": f"Gravsten_0{i}" for i in range(1, 7)},
         "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall",
         "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka", "stand": "Torgstand", "standtom": "Torgstand_Tomt", "cykel": "Cykelstall", "cykeltom": "Cykelstall_Tomt"}      # etapp 2, omgång 1 (stad_prov.py)
+BY = {"baut1": "Bautasten_01", "baut2": "Bautasten_02", **{f"dom{i}": f"Domarsten_0{i}" for i in (1, 2, 3)}, "milst": "Milsten", "bord": "Langbord", "brunn": "Brunn",
+      "skydd": "Vindskydd", "eld": "Eldstad", "brygga": "Badbrygga", "ankare": "Ankare", "natst": "Natstall", "bersa": "Syrenbersa"}      # omgång 3 (stad_prov.py by)
+STAD.update(BY)
 OBJ.update(STAD)
 SKRIPT = "Scripts/Game/SkandinaviskaObjekt/SO_SoundFollowComponent.c"      # moddens eget skript till etapp 2
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
-prel = lambda n: f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt', 'Hack_Rak', 'Hack_Horn')) else P}/SO_{n}.et"
+prel = lambda n: f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt', 'Hack_Rak', 'Hack_Horn', 'Langbord', 'Eldstad', 'Natstall', 'Syrenbersa')) else P}/SO_{n}.et"
 erel = lambda n: "PrefabsEditable/Auto/" + prel(n)[8:].rsplit("/", 1)[0] + f"/E_SO_{n}.et"
 PLATS = ["f0 font 0.5 205", "v0 lov 0.5 20", "l0 lom 0.5 205", "g0 lag 0.5 205", "k0 flagg 0.5 60", "k8 flagg 8 60", "k15 flagg 15 60"]
 PLATS += [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360}" for k, o in (("n", "granit"), ("y", "lykt1"), ("z", "lykt2"), ("p", "soffa"), ("u", "urnpense"), ("q", "poll"), ("j", "kedja")) for g in (0, 8, 15)]
@@ -208,13 +211,14 @@ def bygg(del_="torget"):
     skriv(SRC / fe, gor_e.gor(fr, "Provstång", "401102", "", [-.32, -.5, -.32], [.32, 10.155, .32], 401100))
     skriv(SRC / (fe + ".meta"), ren(MOD / "PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et.meta").replace(gref("PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et", MOD), flagg))
     import torgplats                                                         # torget som färdig plats, med samma delar
-    te = torgplats.REL
-    res["torg"] = f"{{{gid(te)}}}{te}"
     torgbas = lambda n: gref(prel(n), IN)
-    skriv(SRC / te, torgplats.text(gor_e, torgbas, lambda n: f"{{{gid(erel(n))}}}{erel(n)}", lambda k: gid("TORG" + k)))
-    skriv(SRC / (te + ".meta"), re.sub(r'Name "[^"]+"', f'Name "{res["torg"]}"', ren(SRC / (erel("Fontan_02") + ".meta")), count=1))
-    yta = {n: [float(x) for x in " ".join(rader[torgbas(n)][4:6]).split()] for n in {d[0] for d in torgplats.DELAR}}
-    assert not (kr := torgplats.krock(lambda n: (yta[n][0], yta[n][2], yta[n][3], yta[n][5]))), kr
+    for namn, (_, delar, kortn) in torgplats.PLATSER.items():
+        te = torgplats.rel(namn)
+        res[kortn] = f"{{{gid(te)}}}{te}"
+        skriv(SRC / te, torgplats.text(namn, gor_e, torgbas, lambda n: f"{{{gid(erel(n))}}}{erel(n)}", lambda k: gid(kortn.upper() + k)))
+        skriv(SRC / (te + ".meta"), re.sub(r'Name "[^"]+"', f'Name "{res[kortn]}"', ren(SRC / (erel("Fontan_02") + ".meta")), count=1))
+        yta = {n: [float(x) for x in " ".join(rader[torgbas(n)][4:6]).split()] for n in {d[0] for d in delar}}
+        assert not (kr := torgplats.krock(delar, lambda n: (yta[n][0], yta[n][2], yta[n][3], yta[n][5]))), kr
     lista = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (HERE / "SO_MiljoProv.c").read_text(encoding="utf-8").replace("@OBJ@", lista([f"{k} {r}" for k, r in res.items()] + [f"flagg {flagg}"])).replace("@PLATS@", lista(PLATS_PARK if del_ == "park" else PLATS_TORG))
     skriv(SRC / "Scripts/Game/SO_MiljoProv.c", c)
@@ -255,6 +259,8 @@ def imp(modeller=MODELLER, texturer=None):
                     if x.exists() and x.stat().st_mtime < m:
                         os.utime(x)
                         print("omstämplad", x.name, flush=True)
+    las = WBQ / "wb.lock"                                                    # importen startar Workbench: aldrig utan egen tur, inte ens i en torrkörning
+    assert las.exists() and las.read_text(encoding="utf-8").split("|")[0].strip() == SESSION, "importen kräver kölåset, kör den genom slot"
     threading.Thread(target=stampla, daemon=True).start()
     try:
         for varv in (1, 2):
@@ -303,7 +309,7 @@ def prov_mod(del_="torget", kort=False, rensa=True):
         shutil.copyfile(SRC / f, ny / f)
     s = ny / "Scripts/Game/SO_MiljoProv.c"
     c = s.read_text(encoding="utf-8")
-    for k, n in OBJ.items():
+    for k, n in [*OBJ.items(), ("torg", "Torg_01"), ("domring", "Domarring_01")]:
         if "SO_" + n not in EGNA:
             continue
         c, x = re.subn(rf'"{k} [^"]+"', f'"{k} {EGNA["SO_" + n]}"', c, count=1)
@@ -388,7 +394,7 @@ def spel(rensa=True):
     pid, sett, t0, klar = int(m[1]), 0, time.time(), False
     if rensa:
         shutil.rmtree(TMP / "shots", ignore_errors=True)
-    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / "niva.txt"), "1500"])      # slutar själv när Workbench stängs
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / f"niva_{time.strftime('%H%M')}.txt"), "1500"])      # slutar själv när Workbench stängs
     try:
         while not klar and time.time() - t0 < 1500 and wb.pid_alive(pid):
             rader = wb.console_log(TMP / "wb/profile").splitlines()

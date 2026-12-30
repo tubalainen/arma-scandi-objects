@@ -480,11 +480,11 @@ MATTA = (AV(318, 330, 450, 470), AV(290, 440, 445, 610), AV(330, 380, 470, 540),
 HB, HH = .32, 1.28                                                          # halva djupet, höjden
 
 
-def bekla(m, ytor, rng, tat=1.):
+def bekla(m, ytor, rng, tat=1., MATTA=MATTA, SKOTT=SKOTT, vissna=1.):
     """Klär ytor med löv. ytor = [(f(u, v) -> (punkt, normal), area)]. Några vissna löv i klungor, och skotten som hunnit växa sedan klippningen."""
     torr = [(rng.uniform(0, 9), rng.uniform(0, 9)) for _ in range(3)]
     vissen = lambda p: sum(sin(3.1 * p.x + a) * sin(3.7 * p.y + b) * cos(2.9 * p.z + a - b) for a, b in torr) / 3
-    byt = lambda ruta, p: ("VxAvenTorr", *ruta[1:]) if rng.random() < (.30 if vissen(p) > .42 else .025) else ruta
+    byt = lambda ruta, p: ("VxAvenTorr", *ruta[1:]) if rng.random() < (.30 if vissen(p) > .42 else .025) * vissna else ruta
     for f, yt in ytor:
         for l, (n, h0, h1) in ((0, (78, .20, .28)), (1, (34, .32, .43)), (2, (13, .52, .68))):
             b_ = math.dist(f(0, .5)[0], f(.5, .5)[0]) + math.dist(f(.5, .5)[0], f(1, .5)[0])

@@ -14,8 +14,10 @@ TEX = ("TorgVara_BCR", "TorgVara_NMO") + tuple(f"{g}_{k}" for g in I.K.slitgrupp
 VY = {"pav": ("4.5 3.2 11.5", "0 2.7 0"), "bro": ("3.6 2.2 5.4", "0 .4 0"), "nack": ("1.3 1.5 3.4", "0 .75 0"), "damm": ("2.6 2.6 5.6", "0 .4 0"), "dammnack": ("1.8 2.0 4.6", "0 .85 0"), "hack": ("1.4 1.8 3.8", "0 .75 0"), "hackhorn": ("2.8 2.2 3.6", "-.2 .7 .2"),
       "hackport": ("1.6 1.8 5.6", "0 1.4 0"), "grav": (".8 1.4 2.5", "0 .5 .2"), "mur": ("1.4 1.8 4.4", "0 .5 0"), "murhorn": ("2.8 2.2 4.4", "-.4 .5 .4"), "kgrind": ("1.4 1.8 5.4", "0 .9 0"), "minne": ("1.7 2.2 4.6", "0 .3 0"),
       "jarn": (".8 1.5 2.9", "0 .8 0"), "gravstak": ("1.8 2.2 3.6", "0 .6 0"), "vpost": ("1.2 1.5 2.7", "0 .55 .2"), "kannor": ("1.0 1.6 3.4", "0 .85 0"),
-      "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0"), "stand": ("1.9 1.75 4.6", "0 1.2 0"), "standtom": ("-1.9 1.7 4.6", "0 1.2 0"), "cykel": ("2.0 1.7 3.6", "0 .5 .35"), "cykeltom": ("1.4 1.5 3.2", "0 .2 0")}
-vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav") if o.startswith(k))] if o in K.STAD else I_gm(o)
+      "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0"), "stand": ("1.9 1.75 4.6", "0 1.2 0"), "standtom": ("-1.9 1.7 4.6", "0 1.2 0"), "cykel": ("2.0 1.7 3.6", "0 .5 .35"), "cykeltom": ("1.4 1.5 3.2", "0 .2 0"),
+      "baut1": ("1.4 1.7 4.2", "0 1.0 0"), "baut2": ("1.2 1.6 3.6", "0 .8 0"), "dom": (".9 1.3 2.2", "0 .3 0"), "milst": (".8 1.4 2.9", "0 .65 0"), "bord": ("2.0 2.0 4.2", "0 .5 0"), "brunn": ("1.5 1.7 3.6", "0 .7 0"), "skydd": ("2.8 1.9 6.4", "0 1.0 0"), "eld": ("1.4 1.7 3.2", "0 .15 0"),
+      "brygga": ("4.6 2.4 8.0", "0 .2 0"), "ankare": ("1.3 1.6 3.8", "0 .9 0"), "natst": ("2.0 1.7 5.0", "0 .95 0"), "bersa": ("2.0 2.2 7.6", "0 1.0 0")}
+vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav", "dom") if o.startswith(k))] if o in K.STAD else I_gm(o)
 I_gm = K.gmvy
 K.gmvy = vy
 LUTA = {"v": "pav", "b": "bro", "w": "dammros", "h": "hack", "g": "grav1", "k": "mur", "i": "kgrind", "t": "gravstak", "n": "minne", "p": "vpost", "r": "grund", "q": "tant", "y": "torgkl", "z": "stand", "c": "cykel"}
@@ -26,7 +28,7 @@ def plats(kort=False):
     P = [f"{k}{g} {o} {max(g, .5)} 205" for k, o in LUTA.items() for g in ((0,) if kort else (0, 8, 15))]
     P += [f"m{i} {o} 0.5 205" for i, o in enumerate(o for o in K.STAD if o not in LUTA.values())] + ["s0 stang 0.5 205"]
     P += [f"x{i} {o} 0.5 205" for i, o in enumerate(ETAPP1)]
-    P += [] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205", "f5 grund 0.5 205", "f6 tant 0.5 205"]
+    P += ["t0 torg 0.5 205"] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205", "f5 grund 0.5 205", "f6 tant 0.5 205"]
     return P
 
 
@@ -37,10 +39,10 @@ def plan(P, kort):
     flytt = [p.split() for p in P if re.match(r"f\d ", p)]
     for p in P:
         n, o, g, _ = p.split()
-        if float(g) < 1 and n[0] not in "sf":
+        if float(g) < 1 and n[0] not in "sft":
             L += ["2800 kam %s %s %s" % (n, *vy(o)), f"700 bild {bild_}{o}"]
     if kort:
-        return L + [f"2800 kam s0 {K.GM['stang'][0]} {K.GM['stang'][1]}", "700 bild mod_stang"] + [f"300 lista {n} ute" for n in (var["dammnack"], var["kgrind"])] + ["300 kollision"]
+        return L + [f"2800 kam s0 {K.GM['stang'][0]} {K.GM['stang'][1]}", "700 bild mod_stang", "300 delar t0", "4000 kam t0 1.5 4.5 17 0 1 0", "700 bild mod_torg"] + [f"300 lista {n} ute" for n in (var["dammnack"], var["kgrind"])] + ["300 kollision"]
     m = var
     for namn, o, a, b in (("pav_inne", "pav", "0 2.4 2.6", "0 1.9 -2"), ("pav_tak", "pav", "3.4 4.4 5.2", "0 4.4 0"), ("bro_ga", "bro", "4.6 1.7 .3", "0 .7 0"), ("nack_liggande", "dammnack", "-.2 .65 3.1", "0 .95 -.3"), ("nack_liggv", "dammnack", "1.3 .65 2.6", "0 .95 -.3"), ("nack_liggh", "dammnack", "-1.4 .65 2.5", "0 .95 -.3"), ("nack_sida", "dammnack", "-2.4 1.0 .6", "0 .85 -.35"), ("nack_ansikte", "dammnack", "-.5 1.75 1.15", "0 1.40 -.2"), ("nack_fiol", "dammnack", ".9 1.3 1.3", "0 1.1 -.2"),
                           ("nack_bak", "dammnack", "-1.4 1.9 -3.4", "0 .9 -.3"), ("nack_sten", "dammnack", ".8 .9 1.5", "0 .4 -.1"), ("damm_ros", "dammros", ".9 1.1 1.9", ".3 .33 .4"), ("damm_kant", "dammros", "2.4 1.1 3.4", "1.3 .3 1.5"),
@@ -168,7 +170,7 @@ def klocka():
     bas = 'GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {\n'
     t = K.ren(K.IN / K.prel("Torgklocka"))
     assert t.count("  GenericEntity {\n") == 2
-    V = {"A": "GenericEntity {\n" + egen + "}\n", "B": "GenericEntity {\n" + egen + " Flags 0x403 0\n}\n", "C": bas + comp % ("5872F0EB7FA40561", xob) + "}\n",
+    V = {"A": "GenericEntity {\n" + egen + "}\n", "B": "GenericEntity {\n" + egen.replace("  ProcAnimC", "  RigidBody \"{5A07E57A11D1DEA5}\" {\n   ModelGeometry 1\n   Static 1\n  }\n  ProcAnimC", 1) + "}\n", "C": bas + comp % ("5872F0EB7FA40561", xob) + "}\n",
          "D": t.replace("   coords 0 3.47 0\n", "   coords 0 3.47 0\n   Flags 0x403 0\n")}
     L, x = ["12000 ut", "1500 tid 14.5"], -9
     namn = []
@@ -200,12 +202,58 @@ def torg():
     for p in P:
         n, g = p.split()[0], p.split()[2]
         L += [f"300 delar {n}"]
-        for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("2.5 1.7 4.5", "8 1.2 0"), ("0 16 13", "0 0 0"), ("-1.5 1.7 1.8", "-6 1.6 4"))):
+        for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("2.5 1.7 4.5", "8 1.2 0"), ("0 16 13", "0 0 0"), ("-1.5 1.7 1.8", "-6 1.6 4"), ("1.5 2.2 5.5", "0 .8 0"))):
             L += [f"{4000 if i == 0 else 2500} kam {n} {a} {b}", f"600 bild torg_{g}_{i}"]
     L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 1.5 4.5 17 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam f5 1.5 4.5 17 0 1 0", "600 bild torg_natt"]
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")
     return K.spel(rensa=False)
+
+
+BYMOD = ("Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")
+BYTEX = tuple(f"{g}_{k}" for g in ("Byn", "Vatten") for k in ("MCR", "MASK")) + ("Syren_BCR", "Syren_A")
+
+
+def by():
+    """Omgång 3: byn, forntiden och vattnet. Plant, 8 och 15 grader; bryggan vid stranden; domarringen som färdig plats."""
+    NARA = {"baut1": (".5 1.5 1.7", "0 1.1 0"), "milst": (".3 1.0 1.3", "0 .75 0"), "bord": (".9 1.45 1.5", "0 .75 0"), "brunn": (".9 1.5 1.5", "0 .8 0"), "skydd": ("1.0 1.5 2.6", "0 .7 -.6"), "eld": (".4 1.0 1.2", "0 .2 0"),
+            "ankare": (".5 1.3 1.6", "0 .9 0"), "natst": ("-.6 1.4 1.8", "-1 1.1 0"), "bersa": (".2 1.65 3.4", "0 .75 0"), "brygga": ("1.5 1.7 6.4", "0 .6 3.6")}
+    lut = ("baut1", "dom1", "milst", "bord", "brunn", "skydd", "eld", "ankare", "natst", "bersa")
+    P = [f"{'abcdegijkl'[i]}{g} {o} {max(g, .5)} 205" for i, o in enumerate(lut) for g in (0, 8, 15)] + [f"m{i} {o} 0.5 205" for i, o in enumerate(("baut2", "dom2", "dom3"))] + ["v0 brygga -1 0"] + [f"w{g} domring {max(g, .5)} 205" for g in (0, 5, 10)] + ["f1 bersa 0.5 205", "f2 skydd 0.5 205"]
+    m = {p.split()[1]: p.split()[0] for p in reversed(P)}
+    m.update({p.split()[1]: p.split()[0] for p in P if p.endswith("0.5 205") and p[0] not in "fw"})
+    L = ["12000 ut", "1500 tid 14.5"]
+    for o in K.BY:
+        L += ["3000 kam %s %s %s" % (m[o], *vy(o)), f"700 bild gm_{o}"]
+    for o, (a, b) in NARA.items():
+        L += [f"2500 kam {m[o]} {a} {b}", f"600 bild by_{o}_nara"]
+    for namn, o, a, b in (("skydd_tak", "skydd", "3.4 3.8 3.2", "0 2.0 0"), ("skydd_bak", "skydd", "-3.0 1.8 -4.2", "0 1.1 0"), ("bersa_ut", "bersa", "-4.5 1.8 -4.5", "0 1.2 0"), ("natst_bak", "natst", "2.0 1.6 -3.4", "0 1 0"), ("brygga_sida", "brygga", "7 1.8 2", "0 .2 0"), ("brygga_land", "brygga", "0 2.2 -7", "0 .5 0")):
+        L += [f"2500 kam {m[o]} {a} {b}", f"600 bild by_{namn}"]
+    for i, o in enumerate(lut):
+        k = "abcdegijkl"[i]
+        a, h, y = {"skydd": (8, 1.8, 1.1), "bersa": (9, 1.8, 1.1), "natst": (7, 1.7, .9), "bord": (5.5, 1.6, .5)}.get(o, (4.5, 1.5, .6))
+        for g in (8, 15):
+            L += [f"2800 ned {k}{g} {a} 25 {h} {y}", f"600 bild by_lut_{o}{g}", f"1500 ned {k}{g} {a} 115 {h} {y}", f"600 bild by_sida_{o}{g}"]
+        L += [x for d in (15, 40) for x in (f"2500 kam {k}0 {d * .3:g} 1.9 {d * .954:g} 0 {y} 0", f"600 bild by_av_{o}_{d}")]
+    for g in (0, 5, 10):
+        L += [f"300 delar w{g}", f"3500 kam w{g} 2.5 3.2 10.5 0 .3 0", f"600 bild domring_{'0.5' if not g else g}_0", f"2500 kam w{g} -6.5 1.7 3 0 .5 0", f"600 bild domring_{'0.5' if not g else g}_1"]
+    L += [f"300 gang {m['bersa']} in 0 1 5 0 1 1.2", f"300 gang {m['skydd']} in 0 1.2 4 0 1.2 0", f"300 gang {m['brygga']} ut 0 1.6 -3.6 0 1.6 3.6"]
+    for f in (2, 12):
+        L += [f"2500 vind {f}"] + [x for o in ("bersa", "natst") for x in ("2500 kam %s %s %s" % (m[o], *NARA[o]), f"700 bild by_vind_{o}_{f}_0", f"700 bild by_vind_{o}_{f}_1")]
+    L += ["200 flytta f1 8 3 70", "200 flytta f2 8 3 70", "3000 kam f1 %s %s" % vy("bersa"), "600 bild by_fl_bersa", "3000 kam f2 %s %s" % vy("skydd"), "600 bild by_fl_skydd"]
+    alla = [m[o] for o in K.BY]
+    L += [f"300 lista {n} ute" for n in alla] + ["300 kollision"] + [f"300 riv {n}" for n in alla] + ["6000 bild by_riven"] + [f"300 kvar {n} rivet" for n in alla]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    K.bygg("park")
+    return True
+
+
+def byimp():
+    return by() and K.imp(BYMOD, [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in BYTEX])
+
+
+def byprov():
+    return by() and K.spel(rensa=False)
 
 
 def nat():
@@ -255,7 +303,7 @@ def slot(steg):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "klocka": klocka, "torg": torg}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1

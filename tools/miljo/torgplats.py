@@ -1,13 +1,10 @@
-r"""Torget som färdig plats i Game Master, byggd som spelets egna platser (SCR_EditorLinkComponent).
+r"""Färdiga platser i Game Master (torget och domarringen), byggda som spelets egna platser (SCR_EditorLinkComponent).
 
 Varje del är ett eget föremål: den ställer sig efter marken där den står, går att flytta och går att riva.
 Ingen egen stenläggning. Fram är +Z, och +X är åt vänster sett framifrån."""
 import math
 
-NAMN, TITEL = "SO_Torg_01", "Torg med fontän och torgstånd"
-REL = f"PrefabsEditable/Auto/Compositions/Nordic/Miljo/E_{NAMN}.et"
-# prefab, x, z, vridning (0 = framsidan mot +Z)
-DELAR = [("Fontan_02", 0, 0, 0),
+TORG = [("Fontan_02", 0, 0, 0),                                              # prefab, x, z, vridning (0 = framsidan mot +Z)
          ("Parksoffa_01", 0, 3.6, 180), ("Parksoffa_01", 3.6, 0, 270), ("Parksoffa_01", -3.6, 0, 90),
          ("Blomurna_Pelargon", 2.7, 2.7, 0), ("Blomurna_Pelargon", -2.7, 2.7, 0), ("Blomurna_Pelargon", 2.7, -2.7, 0), ("Blomurna_Pelargon", -2.7, -2.7, 0),
          ("Grundlaggaren", 0, -7.2, 0),
@@ -16,16 +13,20 @@ DELAR = [("Fontan_02", 0, 0, 0),
          ("Torgklocka", -5.6, 5.4, 0),
          ("Cykelstall", -8.0, -.8, 90),
          ("Gatlykta_01", 5.0, -6.0, 320), ("Gatlykta_01", -5.6, -6.0, 40), ("Gatlykta_01", -7.6, 3.4, 90)]
+RING = [(f"Domarsten_0{1 + i * 2 % 3}", round(4.6 * math.sin(2 * math.pi * i / 9), 2), round(4.6 * math.cos(2 * math.pi * i / 9), 2), (40 * i + (0, 23, -17, 31, 9, -28, 14, -8, 37)[i]) % 360) for i in range(9)]      # nio stenar, udda antal som i de riktiga
+PLATSER = {"SO_Torg_01": ("Torg med fontän och torgstånd", TORG, "torg"), "SO_Domarring_01": ("Domarring, nio stenar (stone circle)", RING, "domring")}      # titel, delar, provets kortnamn
+rel = lambda namn: f"PrefabsEditable/Auto/Compositions/Nordic/Miljo/E_{namn}.et"
 
 
-def text(gor_e, bas, epost, guid, bild=""):
+def text(namn, gor_e, bas, epost, guid, bild=""):
     """bas(namn) = prefabens "{GUID}sökväg", epost(namn) = Game Master-filens, guid(nyckel) = 16 hextecken."""
+    TITEL, DELAR, _ = PLATSER[namn]
     tal = lambda v: f"{v:g}"
     t = f'GenericEntity {{\n ID "{guid("ID")}"\n components {{\n'
     t += f'  SCR_EditableEntityComponent "{{{guid("E")}}}" : "{{996046FE206C699A}}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {{\n'
     t += f'   m_UIInfo SCR_EditableEntityUIInfo "{{5298E609432D192D}}" {{\n    Name "{TITEL}"\n    m_Image "{bild}"\n'
     t += "    m_aAuthoredLabels {\n     401100 401102\n    }\n    m_aAutoLabels {\n     THEME_CULTURAL ENTITYTYPE_COMPOSITION SIZE_L\n    }\n"
-    t += f'    m_EntityChildrenBudgetCost {{\n     SCR_EntityBudgetValue "{{{guid("B")}}}" {{\n      m_BudgetType PROPS\n      m_Value {len(DELAR)}\n     }}\n    }}\n   }}\n  }}\n'
+    t += f'    m_EntityChildrenBudgetCost {{\n     SCR_EntityBudgetValue "{{{guid("B")}}}" {{\n      m_BudgetType PROPS\n      m_Value {len(DELAR)}\n     }}\n    }}\n   }}\n   m_Flags 1793\n  }}\n'      # 769 som allt annat + ORIENT_CHILDREN (1024): utan den läggs delarna i ett plant plan och svävar i ojämn mark
     t += f'  SCR_EditorLinkComponent "{{{guid("L")}}}" {{\n   m_aEntries {{\n'
     for i, (n, x, z, v) in enumerate(DELAR):
         t += f'    SCR_EditorLinkEntry "{{{guid(f"L{i}")}}}" {{\n     m_Prefab "{epost(n)}"\n     m_vPosition {tal(x)} 0 {tal(z)}\n     m_vAngles 0 {tal(v)} 0\n     m_fScale 1\n    }}\n'
@@ -34,8 +35,8 @@ def text(gor_e, bas, epost, guid, bild=""):
     for n, x, z, v in DELAR:
         i0 = len(P)
         r = bas(n)
-        rel = r.split("}", 1)[1]
-        for k, m in enumerate(gor_e.modeller(gor_e.las(rel), 257 if rel.startswith("Prefabs/Structures/") else 256)):
+        fil = r.split("}", 1)[1]
+        for k, m in enumerate(gor_e.modeller(gor_e.las(fil), 257 if fil.startswith("Prefabs/Structures/") else 256)):
             P.append(dict(m, far=0, pos=f"{tal(x)} 0 {tal(z)}", vink=f"0 {tal(v)} 0") if k == 0 else dict(m, far=m["far"] + i0))
     t += f'  SCR_PreviewEntityComponent "{{{guid("P")}}}" : "{{6CADA7A88A6265FD}}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {{\n   m_bRuntime 0\n   m_aEntries {{\n'
     for i, m in enumerate(P):
@@ -47,7 +48,7 @@ def text(gor_e, bas, epost, guid, bild=""):
     return t
 
 
-def krock(matt):
+def krock(DELAR, matt):
     """Delar som står i varandra. matt(namn) = (minx, minz, maxx, maxz)."""
     def horn(d):
         n, x, z, v = d

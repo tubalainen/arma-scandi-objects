@@ -42,6 +42,8 @@ class SO_MiljoProv
 	{
 		BaseWorld w = GetGame().GetWorld();
 		float hav = w.GetOceanBaseHeight();
+		if (vill < 0)
+			return LetaVatten(hav, pos, ned, grad);
 		for (int i = 0; i < 26000; i++)
 		{
 			int rad = i / 125;
@@ -84,6 +86,37 @@ class SO_MiljoProv
 				ned = "0 0 1";
 			ned = ned.Normalized();
 			grad = g;
+			return true;
+		}
+		return false;
+	}
+
+	// Bryggan: strandkant där det blir 1,2-2,6 m djupt 8 m ut. pos = 4 m ut i vattenytan, ned = rakt ut från land
+	static bool LetaVatten(float hav, out vector pos, out vector ned, out float grad)
+	{
+		BaseWorld w = GetGame().GetWorld();
+		for (int i = 0; i < 40000; i++)
+		{
+			int rad = i / 200;
+			float x = 700 + 13 * (i - rad * 200);
+			float z = 700 + 13 * rad;
+			float y = Y(x, z);
+			if (y < hav + 0.15 || y > hav + 0.6)
+				continue;
+			vector g = Vector(-(Y(x + 3, z) - Y(x - 3, z)), 0, -(Y(x, z + 3) - Y(x, z - 3)));
+			if (g.LengthSq() < 0.0001)
+				continue;
+			g = g.Normalized();
+			float d = hav - Y(x + g[0] * 8, z + g[2] * 8);
+			if (d < 1.2 || d > 2.6 || Y(x - g[0] * 4, z - g[2] * 4) > hav + 1.5)
+				continue;
+			pos = Vector(x + g[0] * 4, hav, z + g[2] * 4);
+			s_aFunna.Clear();
+			w.QueryEntitiesBySphere(pos, 8, Samla);
+			if (s_aFunna.Count() > 0)
+				continue;
+			ned = g;
+			grad = -1;
 			return true;
 		}
 		return false;
@@ -153,6 +186,8 @@ class SO_MiljoProv
 				Say("FEL ingen plats " + s);
 				continue;
 			}
+			if (v[2].ToFloat() < 0)
+				v[3] = (Math.Atan2(ned[0], ned[2]) * Math.RAD2DEG).ToString();
 			IEntity e = SomGameMaster(Res(v[1]), p, v[3].ToFloat());
 			s_aEnt.Insert(e);
 			if (!e)
