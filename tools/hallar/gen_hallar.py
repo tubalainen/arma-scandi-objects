@@ -549,7 +549,7 @@ if (HERE / "fabrik_dorr.json").exists():      # [typ, nr] för dörrar som slår
         FA_KIDS += (f'  GenericEntity {{\n   ID "{ids[nr]}"\n   {{\n' + "".join(
             f'    GenericEntity {{\n     ID "{b}"\n     components {{\n{dorr(-a, "      ")}     }}\n    }}\n' for b, a in blad) + "   }\n  }\n")
 import sys as _sd; _sd.path.insert(0, str(HERE.parent / "dorrar")); import utat  # noqa: E401,E402,E702
-assert utat.FABRIK_TAK in FA_KIDS; FA_KIDS = FA_KIDS.replace(utat.FABRIK_TAK, utat.FABRIK_TAK_VARV) + utat.FABRIK_VARV          # avsatsen vid trappan, spärrade gången. Aldrig olika AngleRange på samma blad i ett hus (issue #1)
+assert utat.FABRIK_TAK in FA_KIDS; FA_KIDS += utat.FABRIK_VARV          # avsatsen vid trappan, spärrade gången. Aldrig olika AngleRange på samma blad i ett hus (issue #1)
 # Hissdörrarna: spelet slår på dörrkomponenten per dörrsats (nere på, uppe av), och då räknar server och klient olika: klienten kastas ut
 # (RplCreationError) när fabriken sätts ut. Alla fyra bladen måste ha SAMMA läge (nere 1, uppe 0 faller också). Av, för uppe är schaktet tomt.
 # Provat med tools\mpprov.
