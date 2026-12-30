@@ -96,11 +96,11 @@ def installera():
     n = 0
     for d in ("Assets", "Prefabs", "Particles", "Sounds", "UI"):
         for f in sorted((SRC / d).rglob("*")):
-            if f.is_file() and med(f):
+            if f.is_file() and med(f) and (d != "UI" or f.name.split(".")[0] in {*SKOTT, "SO_Midsommarstang"}):      # bara turens egna bilder: provaddonet har kvar gamla
                 m = MOD / f.relative_to(SRC)
                 if f.suffix == ".emat":                                      # dampa.py ska minnas ursprungsfärgen: se dampa_koll
                     continue
-                assert not m.exists() or "Miljo" in m.as_posix() or m.stem.split(".")[0] in (*NAMN, "SO_Fontan", "SO_Fontan_Granit") or m.parent.name == "Data" and m.stem.startswith("SO_Fontan_"), m
+                assert not m.exists() or "Miljo" in m.as_posix() or m.stem.split(".")[0] in (*NAMN, *SKOTT, "SO_Midsommarstang", "SO_Fontan", "SO_Fontan_Granit") or m.parent.name == "Data" and m.stem.startswith("SO_Fontan_"), m
                 if not m.exists() or m.read_bytes() != f.read_bytes():
                     m.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, m)
