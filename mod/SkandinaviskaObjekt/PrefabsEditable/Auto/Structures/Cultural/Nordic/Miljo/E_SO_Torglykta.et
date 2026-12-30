@@ -1,0 +1,43 @@
+StaticModelEntity : "{A29826CC0A7AB3C4}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torglykta.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{82103BFC2B34303D}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torglykta (square lamp)"
+    m_Image "{7EC2F4A12D1FB93C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torglykta.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{BEB1B4BDA7B0C1A9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{189AF7235CA7178E}" {
+     m_iParentID -1
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1D35E0303F2B7302}" {
+     m_iParentID 0
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

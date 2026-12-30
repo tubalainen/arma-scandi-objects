@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9F2A26C8158AEC76}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten_Park.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,10 @@
+MatPBRTreeCrown : "{DB4DB8E1D296BFC1}Assets/Clutter/Vegetation/Grass/Arrhenatherum_elatius/Data/c_Arrhenatherum_elatius_polyplane.emat" {
+ Color 0.5121 0.5344 0.423 1
+ CastShadow 1
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

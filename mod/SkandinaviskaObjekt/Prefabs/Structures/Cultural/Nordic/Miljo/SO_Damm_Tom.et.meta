@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{37EA0EA5B44AE6E4}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Damm_Tom.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

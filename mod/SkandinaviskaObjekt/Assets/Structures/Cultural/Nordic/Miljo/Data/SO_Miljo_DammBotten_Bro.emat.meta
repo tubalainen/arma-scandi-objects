@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D43C0A1C5E45CBA8}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammBotten_Bro.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

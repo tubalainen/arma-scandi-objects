@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{D0DD227463C3B555}Assets/Structures/Cultural/Nordic/Miljo/SO_Residens_Golv.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E44A7CA4CAFCB674}" {
+     SourceMaterial "SO_Miljo_ResBage_A36C29834EB422F8"
+     AssignedMaterial "{A36C29834EB422F8}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResBage.emat"
+    }
+    MaterialAssignClass "{EB2EB817F4AA1556}" {
+     SourceMaterial "SO_Miljo_ResGranit_3766DF7A4BA307A6"
+     AssignedMaterial "{3766DF7A4BA307A6}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranit.emat"
+    }
+    MaterialAssignClass "{8BB894D4AA66DB9A}" {
+     SourceMaterial "SO_Miljo_ResMork_382CEC3762162C35"
+     AssignedMaterial "{382CEC3762162C35}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResMork.emat"
+    }
+    MaterialAssignClass "{08D35B467A336293}" {
+     SourceMaterial "SO_Miljo_ResRod_70FB72CFB5603D0D"
+     AssignedMaterial "{70FB72CFB5603D0D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResRod.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Residens_Golv {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Residens_Golv {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Residens_Golv_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

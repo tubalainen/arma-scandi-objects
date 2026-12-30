@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1B902842A41CB3D3}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Stralkastare_Glas.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

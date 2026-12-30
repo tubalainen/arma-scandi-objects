@@ -1,0 +1,33 @@
+StaticModelEntity : "{50034301BB2F8255}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Bautasten_01.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1D73F0189716E229}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Bautasten, hög (standing stone, tall)"
+    m_Image "{FE1B970737868F13}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bautasten_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{3664E86ED75623C1}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{49FC3D43274BA604}" {
+     m_iParentID -1
+     m_Mesh "{CEA9A5204851DB72}Assets/Structures/Cultural/Nordic/Miljo/SO_Bautasten_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

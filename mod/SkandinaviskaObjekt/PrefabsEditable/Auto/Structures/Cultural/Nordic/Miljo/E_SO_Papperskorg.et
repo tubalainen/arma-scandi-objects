@@ -1,0 +1,33 @@
+StaticModelEntity : "{AF6E0CEE0B4E7D4D}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{9EF758B5BA7F5660}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Papperskorg, grön (litter bin, green)"
+    m_Image "{5675574E9DA19F6E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Papperskorg.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{2D39C8F72F1F1E2E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AC274D6852067EBF}" {
+     m_iParentID -1
+     m_Mesh "{8A64139DA33BFEAD}Assets/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

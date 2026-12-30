@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AF6E0CEE0B4E7D4D}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

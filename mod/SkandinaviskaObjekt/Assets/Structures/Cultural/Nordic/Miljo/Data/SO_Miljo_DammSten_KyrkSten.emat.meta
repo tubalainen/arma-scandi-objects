@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4641B74375B9DF9B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammSten_KyrkSten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

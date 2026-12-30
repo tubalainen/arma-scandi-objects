@@ -1,0 +1,76 @@
+MetaFileClass {
+ Name "{6B75A065399C2215}Assets/Structures/Cultural/Nordic/Miljo/SO_Langbord.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{637BDA92A814E193}" {
+     SourceMaterial "SO_Miljo_BestickMatt_008B043C14CA981E"
+     AssignedMaterial "{008B043C14CA981E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BestickMatt.emat"
+    }
+    MaterialAssignClass "{7A75F406E3100CCD}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{E5F5688C12AE26F7}" {
+     SourceMaterial "SO_Miljo_BroTra_Byn_1ED77F995C745812"
+     AssignedMaterial "{1ED77F995C745812}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_Byn.emat"
+    }
+    MaterialAssignClass "{D91CA58C3629F7B5}" {
+     SourceMaterial "SO_Miljo_ByVara_5CB3272A7671D77A"
+     AssignedMaterial "{5CB3272A7671D77A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ByVara.emat"
+    }
+    MaterialAssignClass "{04BBD88E9A84D3F9}" {
+     SourceMaterial "SO_Miljo_Linne_AFCBABB89B81103E"
+     AssignedMaterial "{AFCBABB89B81103E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Linne.emat"
+    }
+    MaterialAssignClass "{DCADBBE202C71D38}" {
+     SourceMaterial "SO_Miljo_VxBegonia_83D7C6DDD16F21F9"
+     AssignedMaterial "{B28BE855CDCBCDAF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxBegoniaMark.emat"
+    }
+    MaterialAssignClass "{5EAE3944564D5CAC}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+    MaterialAssignClass "{DA0212D282820118}" {
+     SourceMaterial "SO_Miljo_VxSyren_DF75C6DF1BBA94E6"
+     AssignedMaterial "{741F187260B7B35D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxSyrenMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Langbord {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Langbord {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Langbord_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

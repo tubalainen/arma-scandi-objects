@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{CA3ECF7D2D1E36DC}Assets/Structures/Cultural/Nordic/Miljo/SO_Nacken.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DC1C1BCDD37107E0}" {
+     SourceMaterial "SO_Miljo_NackBerg_5EE4AF8A47483484"
+     AssignedMaterial "{5EE4AF8A47483484}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_NackBerg.emat"
+    }
+    MaterialAssignClass "{BA5882507BAB1BEF}" {
+     SourceMaterial "SO_Miljo_NackBrons_46D149C28299CDE9"
+     AssignedMaterial "{46D149C28299CDE9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_NackBrons.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Nacken {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Nacken {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Nacken_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

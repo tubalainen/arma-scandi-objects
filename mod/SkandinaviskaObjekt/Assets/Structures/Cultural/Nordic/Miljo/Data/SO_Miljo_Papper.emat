@@ -1,0 +1,11 @@
+MatPBRMulti {
+ Color_1 0.1771 0.1265 0.078 1
+ BCR_1 "{BC9A8DF1F2EDD684}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_BCR.edds"
+ NMO_1 "{844236632B9A841A}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{D4A0081584A350B7}" {
+  TilingU 2
+  TilingV 2
+ }
+ Roughness_1 1.5
+ Metalness_1 0
+}

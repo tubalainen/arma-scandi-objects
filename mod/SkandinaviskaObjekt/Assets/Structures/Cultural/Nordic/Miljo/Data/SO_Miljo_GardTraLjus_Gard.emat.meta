@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{26EB7FC002E35E00}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus_Gard.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

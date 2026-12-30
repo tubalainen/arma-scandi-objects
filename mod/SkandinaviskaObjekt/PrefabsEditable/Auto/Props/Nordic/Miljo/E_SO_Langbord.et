@@ -1,0 +1,33 @@
+StaticModelEntity : "{C0D2A98B6D32794F}Prefabs/Props/Nordic/Miljo/SO_Langbord.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{4CBFA422155ECCA1}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Långbord, dukat (long table, laid)"
+    m_Image "{96249CEB65047478}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Langbord.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B176BBF32AD8BAF4}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{70A11472574B39E2}" {
+     m_iParentID -1
+     m_Mesh "{6B75A065399C2215}Assets/Structures/Cultural/Nordic/Miljo/SO_Langbord.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

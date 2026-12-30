@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{F70300EE5BFAB340}Assets/Structures/Cultural/Nordic/Miljo/SO_Ankare.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{BB55005B01F78DCE}" {
+     SourceMaterial "SO_Miljo_AnkarJarn_Vatten_4D5946A09677389F"
+     AssignedMaterial "{4D5946A09677389F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_AnkarJarn_Vatten.emat"
+    }
+    MaterialAssignClass "{91D3021300F8496F}" {
+     SourceMaterial "SO_Miljo_RestSten_Vatten_C0EAAF4B3108384A"
+     AssignedMaterial "{C0EAAF4B3108384A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestSten_Vatten.emat"
+    }
+    MaterialAssignClass "{9D70D8F33A5AD886}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Ankare {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Ankare {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Ankare_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

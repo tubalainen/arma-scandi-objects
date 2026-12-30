@@ -1,0 +1,51 @@
+GenericEntity : "{86834A0D5920F32F}Prefabs/Structures/Core/DestructibleGlass_Base.et" {
+ ID "51C4DA20FAD8904E"
+ components {
+  ParametricMaterialInstanceComponent "{FCDBC6B619ADA037}" {
+  }
+  MeshObject "{51C4DA208DB0E200}" {
+   Object "{0BD53532D5ED9048}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare_Glas.xob"
+  }
+  RigidBody "{51C4DA2091875CD5}" {
+   ResponseIndex "SmallDestructible"
+  }
+  SCR_DestructionMultiPhaseComponent "{51C4DA20F6C21A24}" {
+   m_bPassDamageToChildren 1
+   m_bDeleteAfterFinalPhase 1
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{52B6E4A66D596523}" {
+     m_fPhaseHealth 0.01
+    }
+   }
+   m_eMaterialSoundType BREAK_GLASS
+  }
+ }
+ {
+  LightEntity : "{C274EE54AB618B04}Prefabs/Structures/Core/Lamp_LightEntity_base.et" {
+   ID "67BE983BB67A7961"
+   components {
+    SCR_DestructionMultiPhaseComponent "{55AAFED3CA70E245}" {
+     Enabled 1
+     m_bDeleteAfterFinalPhase 0
+    }
+    StreetLampComponent "{55A0954A909C9109}" {
+     "Emissive Color" 1 0.70 0.42 1
+    }
+    RplComponent "{585699AC653DD54C}" {
+     Enabled 1
+    }
+   }
+   coords 0 0.186 0.079
+   angles 51 0 0
+   Color 1 0.72 0.45 1
+   LV 6.6
+   CastShadow 0
+   ClipEV -10
+   Type Spot
+   Radius 9
+   SpotAngle 32
+   NearPlane 0.05
+   LensFlareType Disabled
+  }
+ }
+}

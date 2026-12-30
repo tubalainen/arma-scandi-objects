@@ -1,0 +1,20 @@
+MatPBRTreeCrown {
+ Color 0.564 0.462 0.648 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.12
+ RoughnessScale 1.4
+ BCRMap "{BAC96972BFC9B361}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LindLov_BCR.edds"
+ OpacityMap "{436FE08777EF6414}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LindLov_A.edds"
+ NTCMap "{B1C9CF0CBE5224F1}Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_NTC.edds"
+ NormalPower 1
+ ThicknessScale 0.35
+ SSSIndirectionIntensity 0.9
+ SSSColor 1 1 1 1
+ SSSColorMultiply 1
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

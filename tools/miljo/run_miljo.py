@@ -16,6 +16,9 @@ wb, KIT, PY, WBQ, MOD, skriv = M.wb, M.KIT, M.PY, M.WBQ, M.MOD, M.skriv
 SESSION = M.SESSION = "nordic-miljo"
 TMP, PACKAD = ROOT / ".tmp/miljo", ROOT / ".tmp/publik_packad"
 IN, SRC = TMP / "in", TMP / "addons/SO_MiljoProv"
+sys.path.append(str(HERE))
+import slitage  # noqa: E402
+slitgrupper = tuple(slitage.GRUPP)
 GUID, VARLD = "5A07E57A11D1DE00", "5A07E57A11D1DE01"
 A, P = "Assets/Structures/Cultural/Nordic/Miljo", "Prefabs/Structures/Cultural/Nordic/Miljo"
 MODELLER = ("Fontan_Granit", "Fontan_Granit_Vatten", "Gatlykta_01", "Gatlykta_02", "Gatlykta_Glas", "Parksoffa", "Blomurna", "Blomurna_Pense", "Blomurna_Pelargon", "Blomurna_Ljung", "Pollare", "Pollare_Kedja")
@@ -29,9 +32,22 @@ OBJ = {"font": "Fontan_01", "lov": "Fontan_01_Lov", "lom": "Lommannen", "lag": "
 PARK = {"alg": "Alg_Brons", "dala": "Dalahast", "run1": "Runsten_01", "run2": "Runsten_02", "run3": "Runsten_03", "stang": "Midsommarstang", "stangkal": "Midsommarstang_Kal", "gard": "Gardesgard_Rak", "gardhorn": "Gardesgard_Horn", "grind": "Gardesgard_Grind", "gardv": "Gardesgard_Ande_V", "gardh": "Gardesgard_Ande_H", "gardkort": "Gardesgard_Kort",
         **{f"rab{f}{t}": f"Rabatt_{n}_{m}" for f, n in FORMER.items() for t, m in TIDER.items()}}
 OBJ.update(PARK)
+STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "Damm_Nackros", "dammnack": "Damm_Nacken", "hack": "Hack_Rak", "hackhorn": "Hack_Horn", "hackport": "Hack_Port", **{f"grav{i}": f"Gravsten_0{i}" for i in range(1, 7)},
+        "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall",
+        "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka", "stand": "Torgstand", "standtom": "Torgstand_Tomt", "standrod": "Torgstand_Rod", "standbla": "Torgstand_Bla", "cykel": "Cykelstall", "cykeltom": "Cykelstall_Tomt"}      # etapp 2, omgång 1 (stad_prov.py)
+BY = {"baut1": "Bautasten_01", "baut2": "Bautasten_02", **{f"dom{i}": f"Domarsten_0{i}" for i in (1, 2, 3)}, "milst": "Milsten", "bord": "Langbord", "brunn": "Brunn",
+      "skydd": "Vindskydd", "eld": "Eldstad", "brygga": "Badbrygga", "ankare": "Ankare", "natst": "Natstall", "bersa": "Syrenbersa"}      # omgång 3 (stad_prov.py by)
+STAD.update(BY)
+RESID = {**{f"lind{i}": f"Lind_Klippt_0{i}" for i in (1, 2, 3)}, "stenb": "Stenbank", "vagb": "Vagbank", "kiosk": "Torgkiosk", "pkorg": "Papperskorg", "blomt": "Blomtrad", "tlykt": "Torglykta", "tfont": "Torgfontan"}      # Residensstadens torg (stad_prov.py residens)
+if (TMP / "fbx/ut_staty_svh.json").exists():
+    RESID.update(svard="Svardsbryterskan", svardhog="Svardsbryterskan_Hog", svardtorg="Svardsbryterskan_Torg", golv="Residens_Golv")
+STAD.update(RESID)
+OBJ.update(STAD)
+SKRIPT = "Scripts/Game/SkandinaviskaObjekt/SO_SoundFollowComponent.c"      # moddens eget skript till etapp 2
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
-prel = lambda n: f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt')) else P}/SO_{n}.et"
+import torgplats as _tp  # noqa: E402
+prel = lambda n: _tp.ANNAN[n] if n in _tp.ANNAN else f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt', 'Hack_Rak', 'Hack_Horn', 'Langbord', 'Eldstad', 'Natstall', 'Syrenbersa')) else P}/SO_{n}.et"
 erel = lambda n: "PrefabsEditable/Auto/" + prel(n)[8:].rsplit("/", 1)[0] + f"/E_SO_{n}.et"
 PLATS = ["f0 font 0.5 205", "v0 lov 0.5 20", "l0 lom 0.5 205", "g0 lag 0.5 205", "k0 flagg 0.5 60", "k8 flagg 8 60", "k15 flagg 15 60"]
 PLATS += [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360}" for k, o in (("n", "granit"), ("y", "lykt1"), ("z", "lykt2"), ("p", "soffa"), ("u", "urnpense"), ("q", "poll"), ("j", "kedja")) for g in (0, 8, 15)]
@@ -124,6 +140,21 @@ def plan_park():
     return L
 
 
+def ratt_id(m, mall):
+    namn = lambda t: re.search(r'Name "([^"]+)"', t)[1]
+    t = m.read_bytes().decode("utf-8-sig")
+    if namn(t) != namn(mall):
+        m.write_bytes(t.replace(namn(t), namn(mall), 1).encode("utf-8"))
+        print("rättat id:", m.name, flush=True)
+
+
+def ratta_id():
+    """Importen kan ge en textur ett nytt id: då skrivs vårt eget tillbaka."""
+    for f in (IN / A / "Data").glob("*.edds.meta"):
+        if (SRC / A / "Data" / f.name).exists():
+            ratt_id(SRC / A / "Data" / f.name, f.read_text(encoding="utf-8-sig"))
+
+
 def bygg(del_="torget"):
     """Provaddonet: exakt de filer som ska in i mod\\, plus Game Master-varianterna och provskriptet."""
     for d in ("Prefabs", "PrefabsEditable", "Scripts", "Worlds", "Particles", "Sounds"):
@@ -142,13 +173,15 @@ def bygg(del_="torget"):
             if f.suffix == ".emat":                                          # samma ljushet som dampa.py ger när filen ligger i mod\
                 r = dampa.rakna(f.relative_to(IN).as_posix(), b.decode("utf-8"))
                 b = (r or b.decode("utf-8")).encode("utf-8")
+            if f.name.endswith(".edds.meta") and m.exists():                 # ett gammalt id från en tidigare import: materialen hittar då inte texturen på id ("Wrong GUID")
+                ratt_id(m, b.decode("utf-8-sig"))
             if m.exists() and (m.read_bytes() == b or f.name.endswith((".xob.meta", ".edds.meta"))):
                 continue
             m.parent.mkdir(parents=True, exist_ok=True)
             m.write_bytes(b)
     for f in (MOD / A).rglob("*"):                                           # det som redan ligger i mod\ (gjutjärnsfontänen, Lommannen): utan modellerna syns de inte i provet. mod\ läses bara
         m = SRC / f.relative_to(MOD)
-        if f.is_file() and not m.exists():
+        if f.is_file() and not m.exists() and not (f.suffix in (".xob", ".txo") and (IN / f.relative_to(MOD)).with_suffix(".fbx").exists()):   # gamla byggda modeller ur mod\ skulle hindra importen
             m.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, m)
     urdata = gor_e.G.data
@@ -177,14 +210,49 @@ def bygg(del_="torget"):
                 x = x.replace(a, c)
             skriv(till, x)
         res["font" + k] = byt[res["font"]]
+    # fontänerna precis som de är utgivna (den delade mod-mappen), under egna namn (ärende 50). Variant B: samma, men ett litet skript startar om spelets ljudkomponent efter en flytt
+    for bas0, ny, nyckel in (("Fontan_02", "FontanUtgiven", "utgiven"), ("Fontan_01", "FontanUtgivenA", "utgiven1"), ("Fontan_02", "FontanVarB", "varb"), ("Fontan_02", "FontanNy", "ny2"), ("Fontan_01", "FontanNyA", "ny1")):
+        if not nyckel.startswith("ny") and "SO_SoundFollowComponent" in ren(MOD / prel(bas0)):
+            continue                                                         # den gamla versionen finns inte kvar i modden, jämförelsen är gjord 2026-12-30
+        KALLA = IN if nyckel.startswith("ny") else MOD                       # ny1 och ny2: den nya versionen under eget namn. Med samma namn som i modden slås de två ihop och båda ljuden spelas
+        r0, e0 = prel(bas0), erel(bas0)
+        r1, e1 = r0.replace(bas0, ny), e0.replace(bas0, ny)
+        byt = {gref(r0, KALLA): f"{{{gid(r1)}}}{r1}", gref(e0, MOD): f"{{{gid(e1)}}}{e1}"}
+        for fran, till in ((r0, r1), (e0, e1), (r0 + ".meta", r1 + ".meta"), (e0 + ".meta", e1 + ".meta")):
+            x = ren((KALLA if fran.startswith(r0) else MOD) / fran)
+            for a, c in byt.items():
+                x = x.replace(a, c)
+            if nyckel == "varb" and till == r1:
+                assert x.count("    StaticSoundComponent ") == 1
+                x = x.replace("    StaticSoundComponent ", f'    SO_SoundMoveProvComponent "{{{gid("sf:varb")}}}" {{\n    }}\n    StaticSoundComponent ')
+            skriv(SRC / till, x)
+        assert ("SO_SoundFollowComponent" if nyckel.startswith("ny") else "StaticSoundComponent") in ren(SRC / r1)
+        res[nyckel] = byt[gref(e0, MOD)]
+    skriv(SRC / "Scripts/Game/SO_SoundMoveProv.c", (HERE / "SO_SoundMoveProv.c").read_text(encoding="utf-8"))
+    res["mora"] = gref("PrefabsEditable/Auto/Props/Nordic/Moraklocka/E_SO_Moraklocka_Bla.et", MOD)      # bara ljudprovet: stannar tickandet kvar när klockan flyttas?
     fr = gref("Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et", MOD)        # en kopia av Game Master-filen med samma regler som gor_e.py ger den i modden
     fe = "PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_ProvStang.et"
     flagg = f"{{{gid(fe)}}}{fe}"
     skriv(SRC / fe, gor_e.gor(fr, "Provstång", "401102", "", [-.32, -.5, -.32], [.32, 10.155, .32], 401100))
     skriv(SRC / (fe + ".meta"), ren(MOD / "PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et.meta").replace(gref("PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et", MOD), flagg))
+    import torgplats                                                         # torget som färdig plats, med samma delar
+    torgbas = lambda n: gref(prel(n), MOD if n in torgplats.ANNAN else IN)
+    epost = lambda n: gref(erel(n), MOD) if n in torgplats.ANNAN else f"{{{gid(erel(n))}}}{erel(n)}"
+    rader.update({r.split("|")[1]: r.split("|") for r in (ROOT / "tools/gm/matt.txt").read_text(encoding="utf-8").splitlines() if any(x + "|" in r for x in torgplats.ANNAN.values())})
+    for namn, (_, delar, kortn) in torgplats.PLATSER.items():
+        delar = [d for d in delar if d[0] != "Residens_Golv"]                 # golvet ligger under alla
+        te = torgplats.rel(namn)
+        res[kortn] = f"{{{gid(te)}}}{te}"
+        skriv(SRC / te, torgplats.text(namn, gor_e, torgbas, epost, lambda k: gid(kortn.upper() + k)))
+        skriv(SRC / (te + ".meta"), re.sub(r'Name "[^"]+"', f'Name "{res[kortn]}"', ren(SRC / (erel("Fontan_02") + ".meta")), count=1))
+        yta = {n: [float(x) for x in " ".join(rader[torgbas(n)][4:6]).split()] for n in {d[0] for d in delar}}
+        assert not (kr := torgplats.krock(delar, lambda n: (yta[n][0], yta[n][2], yta[n][3], yta[n][5]))), kr
     lista = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (HERE / "SO_MiljoProv.c").read_text(encoding="utf-8").replace("@OBJ@", lista([f"{k} {r}" for k, r in res.items()] + [f"flagg {flagg}"])).replace("@PLATS@", lista(PLATS_PARK if del_ == "park" else PLATS_TORG))
     skriv(SRC / "Scripts/Game/SO_MiljoProv.c", c)
+    if not (MOD / SKRIPT).exists() or (MOD / SKRIPT).read_bytes() != (HERE / "skript" / Path(SKRIPT).name).read_bytes():       # finns det redan i mod\ skulle klassen bli dubbel
+        assert not (MOD / SKRIPT).exists(), "mod har en annan version av " + SKRIPT
+        skriv(SRC / SKRIPT, (HERE / "skript" / Path(SKRIPT).name).read_text(encoding="utf-8"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     gm = re.search(r'Parent "([^"]+)"', ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n')
@@ -219,11 +287,19 @@ def imp(modeller=MODELLER, texturer=None):
                     if x.exists() and x.stat().st_mtime < m:
                         os.utime(x)
                         print("omstämplad", x.name, flush=True)
+    las = WBQ / "wb.lock"                                                    # importen startar Workbench: aldrig utan egen tur, inte ens i en torrkörning
+    assert las.exists() and las.read_text(encoding="utf-8").split("|")[0].strip() == SESSION, "importen kräver kölåset, kör den genom slot"
     threading.Thread(target=stampla, daemon=True).start()
     try:
-        r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", SESSION, "--timeout", "1200"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        for varv in (1, 2):
+            r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", SESSION, "--timeout", "1200"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            fel = [x.strip() for x in r.stdout.partition("PROBLEMS:")[2].splitlines() if x.strip()]
+            if not (varv == 1 and r.returncode == 3 and fel and all(x.startswith("log:") and "Wrong GUID" in x for x in fel)):
+                break
+            print("importen körs om: texturerna registrerades i samma körning,", len(fel), "varningar", flush=True)    # känt, se harness docs/project-files.md
     finally:
         stopp.set()
+        ratta_id()
         gproj(True)
     print(r.stdout[-3500:], r.stderr[-1500:], "import exit", r.returncode, flush=True)
     return r.returncode == 0
@@ -252,15 +328,17 @@ def prov_mod(del_="torget", kort=False, rensa=True):
     r"""Samma utsättning, men med filerna som ligger i mod\ och Game Master-listans egna objekt."""
     global SRC, PACKAD
     bygg(del_)
+    import torgplats
     ny = TMP / "addons2/SO_MiljoProv"
     shutil.rmtree(ny, ignore_errors=True)
     for d in ("Scripts", "Worlds"):
         shutil.copytree(SRC / d, ny / d)
+    (ny / SKRIPT).unlink(missing_ok=True)
     for f in ("addon.gproj",):
         shutil.copyfile(SRC / f, ny / f)
     s = ny / "Scripts/Game/SO_MiljoProv.c"
     c = s.read_text(encoding="utf-8")
-    for k, n in OBJ.items():
+    for k, n in [*OBJ.items(), *((v[2], n[3:]) for n, v in torgplats.PLATSER.items())]:
         if "SO_" + n not in EGNA:
             continue
         c, x = re.subn(rf'"{k} [^"]+"', f'"{k} {EGNA["SO_" + n]}"', c, count=1)
@@ -345,9 +423,9 @@ def spel(rensa=True):
     pid, sett, t0, klar = int(m[1]), 0, time.time(), False
     if rensa:
         shutil.rmtree(TMP / "shots", ignore_errors=True)
-    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / "niva.txt"), "500"])      # slutar själv när Workbench stängs
+    subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid), str(TMP / f"niva_{time.strftime('%H%M')}.txt"), "1500"])      # slutar själv när Workbench stängs
     try:
-        while not klar and time.time() - t0 < 1000 and wb.pid_alive(pid):
+        while not klar and time.time() - t0 < 1500 and wb.pid_alive(pid):
             rader = wb.console_log(TMP / "wb/profile").splitlines()
             for l in rader[sett:]:
                 if s := re.search(r"\[SO\] MI shot (\S+?)'?$", l):
@@ -381,43 +459,75 @@ def nat():
         print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True)
         return p
 
-    def vanta(p, n, ok, tid):
-        t0, sett = time.time(), 0
-        while time.time() - t0 < tid and p.poll() is None:
-            rader = wb.console_log(prof[n]).splitlines()
-            for l in rader[sett:]:
-                if s := re.search(r"\[SO\] MI shot (\S+?)'?$", l):
-                    grip(p.pid, "Arma", TMP / f"shots/{s[1]}.png")
-            sett = len(rader)
-            if re.search(ok, "\n".join(rader)):
+    sett = {}
+
+    def vanta(villkor, tid):
+        """Tar bilder åt alla klienter som är inne. villkor: {namn: mönster}; klart när alla har kommit, avbryter om någon stängs eller kastas ut."""
+        t0 = time.time()
+        while time.time() - t0 < tid:
+            loggar = {n: wb.console_log(prof[n]) for n in prof}
+            for n, t in loggar.items():
+                rader = t.splitlines()
+                for l in rader[sett.get(n, 0):]:
+                    if (s := re.search(r"\[SO\] MI shot (\S+?)'?$", l)) and n != "server":
+                        grip(pid[n], "Arma", TMP / f"shots/mp_{s[1]}.png")
+                    if "MI LJUD" in l:
+                        print(time.strftime("%H:%M:%S"), n, l[-60:], flush=True)
+                sett[n] = len(rader)
+            if all(re.search(m, loggar[n]) for n, m in villkor.items()):
                 return True
+            ute = [n for n in prof if not wb.pid_alive(pid[n]) or n != "server" and re.search(UTKAST, loggar[n])]
+            if ute:
+                print("AVBRUTET:", ute, flush=True)
+                return False
             time.sleep(.3)
+        print("TIDEN GICK UT", villkor, flush=True)
         return False
-    bra = True
+    UTKAST = r"RplCreationError|Client event Disconnected|Client L2 connection destroyed"
+    pid, bra = {}, False
     try:
-        s = start("server", M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"])
-        if not vanta(s, "server", r"MI SERVER satt objekt", 150):
+        pid["server"] = start("server", M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"]).pid
+        if not vanta({"server": r"MI start server true"}, 150):
             print("servern startade inte\n" + "\n".join(wb.console_log(prof["server"]).splitlines()[-25:])[:3000])
             return False
-        for n in ("klient1", "klient2"):                                     # klient 2 ansluter efteråt och river allt
-            c = start(n, M.SPEL, ["-client", "-window", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
-            k = vanta(c, n, r"MI KLIENT klar|Client event Disconnected|RplCreationError", 260)
-            bra = bra and k and not re.search("RplCreationError|Disconnected", wb.console_log(prof[n]))
-            print(n, "klar", k, time.strftime("%H:%M:%S"), flush=True)
-            if c.poll() is None:
-                c.kill()
-                c.wait()
-            time.sleep(4)
+        time.sleep(5)
+        # spelare 1 är inne när allt sätts ut; spelare 2 ansluter sent, river till sist. Båda är inne samtidigt.
+        pid["klient1"] = start("klient1", M.SPEL, ["-client", "-window", "-username", "SO_klient1"]).pid
+        subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(pid["klient1"]), str(TMP / "niva_mp.txt"), "900"])      # ljudnivån hos spelare 1, slutar själv
+        if vanta({"klient1": r"KLIENT1 stangd GM"}, 300):
+            pid["klient2"] = start("klient2", M.SPEL, ["-client", "-window", "-username", "SO_klient2", "-soRiv"]).pid
+            bra = vanta({"klient1": r"MI KLIENT klar", "klient2": r"MI KLIENT klar"}, 400)
     finally:
         for p in procs[::-1]:
             if p.poll() is None:
                 p.kill()
                 p.wait()
+    return jamfor(prof) and bra
+
+
+def jamfor(prof):
+    """Servern och spelarna ska ha samma objekt med lika många delar efter varje steg, och ingen får ha kastats ut."""
+    L, fel = {}, []
     for n in prof:
-        for l in wb.console_log(prof[n]).splitlines():
-            if re.search(VISA, l):
-                print(n, l[-420:])
-    return bra
+        t = wb.console_log(prof[n])
+        for l in t.splitlines():
+            if m := re.search(r"\[SO\] MI (SERVER|KLIENT\d) (ute|gmigen|stangt|flyttat|rivet) (\S+) (saknas|delar (\d+))(.*)", l):
+                L.setdefault((m[2], m[3]), {})[m[1]] = int(m[5] or 0)
+            elif re.search(r"MI (EXTRA|FPS|GRIND|PLATS|KLIENT|FEL|SERVER (?!ute|flyttat|rivet))|SCRIPT +\(E\)|RplCreationError|Disconnected|connection destroyed", l):
+                print(n, l[-260:])
+        fel += [f"{n}: {x}" for x in sorted(set(re.findall(r"RplCreationError.*|Client event Disconnected.*", t)))] if n != "server" else []
+    for (nar, k), v in L.items():
+        s = v.get("SERVER", L.get(("ute", k), {}).get("SERVER"))
+        for sida, d in v.items():
+            if nar == "rivet":
+                if "SERVER" in v and d != v["SERVER"]:
+                    fel.append(f"{nar} {k}: {v}")
+                    break
+            elif d == 0 or d != s:
+                fel.append(f"{nar} {k}: {sida} {d}, servern {s}")
+    print("OBJEKT", len({k for _, k in L}), "STEG", sorted({x for x, _ in L}), "SIDOR", sorted({x for v in L.values() for x in v}))
+    print("JÄMFÖRELSE", "OK" if not fel else "FEL\n  " + "\n  ".join(fel), flush=True)
+    return not fel
 
 
 def vanta_tur(vad, minuter):
@@ -425,9 +535,11 @@ def vanta_tur(vad, minuter):
     from datetime import datetime
     q = WBQ / "queue.txt"
     d = q.read_bytes()
-    assert not any(r.split(b"|")[0].strip() == SESSION.encode() for r in d.splitlines()), "det står redan en rad för nordic-miljo i kön"
+    har = any(r.split(b"|")[0].strip() == SESSION.encode() for r in d.splitlines())
+    assert not har or os.environ.get("MIN_RAD"), "det står redan en rad för nordic-miljo i kön"
     t0 = datetime.now().replace(microsecond=0)
-    with q.open("ab") as f:
+    if not har:                                                              # MIN_RAD=1: jag startade om min egen väntan och behåller platsen
+      with q.open("ab") as f:
         f.write((b"" if d.endswith(b"\n") else b"\n") + f"{SESSION} | {vad} | {minuter}\n".encode())
     print("KÖRAD", t0, flush=True)
     while True:

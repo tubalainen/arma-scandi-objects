@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{36D0F62686D274AC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavGolv.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{7885FDDD42474C4D}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7CCAFEFB0B202A58}" {
+     SourceMaterial "SO_Miljo_GravSockel_KyrkMur_FDD34E90794F6D4A"
+     AssignedMaterial "{FDD34E90794F6D4A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GravSockel_KyrkMur.emat"
+    }
+    MaterialAssignClass "{479F4AC467AE455D}" {
+     SourceMaterial "SO_Miljo_TorgJarn_KyrkMur_436515FBBD179E5F"
+     AssignedMaterial "{436515FBBD179E5F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_KyrkMur.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kyrkogrind {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kyrkogrind {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kyrkogrind_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

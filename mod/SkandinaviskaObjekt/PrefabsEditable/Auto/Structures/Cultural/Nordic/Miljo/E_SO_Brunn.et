@@ -1,0 +1,33 @@
+StaticModelEntity : "{7641A052A7EE70AD}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Brunn.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{0AA25BB1EF536F30}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Brunn med vev (well with winch)"
+    m_Image "{D0419537614B3B2C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Brunn.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{9DABE040C5477BA4}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D4F6DBF715376350}" {
+     m_iParentID -1
+     m_Mesh "{BFECA22D4DBD3362}Assets/Structures/Cultural/Nordic/Miljo/SO_Brunn.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,106 @@
+StaticModelEntity : "{A55C7547AB0C3607}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Svardsbryterskan_Torg.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{43E74C4EFD018116}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Svärdsbryterskan, hög sockel med trappsteg (statue, the sword breaker, on steps)"
+    m_Image "{2F48E47F3811D844}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Svardsbryterskan_Torg.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B0DDA12D96E60B20}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E6C8B35F3701C651}" {
+     m_iParentID -1
+     m_Mesh "{F6AF1217F82116BD}Assets/Structures/Cultural/Nordic/Miljo/SO_Residens_Steg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8672C47787110B21}" {
+     m_iParentID 0
+     m_Mesh "{99990CCAFFF99C73}Assets/Structures/Cultural/Nordic/Miljo/SO_Svardsbryterskan_Hog.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.335 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AC38483C1277590B}" {
+     m_iParentID 0
+     m_Mesh "{7F8301DA431CA647}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.7 0 2.62
+     m_vAngles 0 147 0
+    }
+    SCR_BasePreviewEntry "{8E2EA2F59881658A}" {
+     m_iParentID 2
+     m_Mesh "{0BD53532D5ED9048}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E447F6FAA76B5B61}" {
+     m_iParentID 0
+     m_Mesh "{7F8301DA431CA647}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.7 0 2.62
+     m_vAngles 0 213 0
+    }
+    SCR_BasePreviewEntry "{36880A631543E01C}" {
+     m_iParentID 4
+     m_Mesh "{0BD53532D5ED9048}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GenericEntity {
+   ID "C6C71694E77E301C"
+   components {
+    Hierarchy "{1CDCC54973A32038}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "412217D2EB661871"
+   components {
+    Hierarchy "{B60C9F43733ADC49}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "269F5BC40B21BF3B"
+   components {
+    Hierarchy "{6AE638EF05FC05AE}" {
+    }
+   }
+  }
+ }
+}

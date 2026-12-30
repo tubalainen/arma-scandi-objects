@@ -1,0 +1,33 @@
+StaticModelEntity : "{B365BA4046D7FA20}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgstand.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{00588D80DFEDB266}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torgstånd med frukt och grönt (market stall, fruit and vegetables)"
+    m_Image "{37071C3B662AF917}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgstand.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C9BD2100995E30D4}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D3DA13FCFE93C229}" {
+     m_iParentID -1
+     m_Mesh "{1883E04F068D02E4}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

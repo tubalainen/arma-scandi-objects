@@ -1,0 +1,33 @@
+StaticModelEntity : "{6240DCFADD258DD1}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{9BE0816A700933A0}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Klippt lind 3 (pollarded lime tree 3)"
+    m_Image "{1D69E3CCDF18E1D1}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Lind_Klippt_03.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7A9833B4B805DF4F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{4384E2CF856C284A}" {
+     m_iParentID -1
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

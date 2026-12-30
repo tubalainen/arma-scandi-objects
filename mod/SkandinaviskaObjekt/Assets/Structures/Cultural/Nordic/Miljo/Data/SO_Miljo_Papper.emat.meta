@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3B6A7250CCCF6DE9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Papper.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

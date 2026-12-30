@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{20B2A5651057A51C}" {
+     SourceMaterial "SO_Miljo_TorgJarnKant_Residens_81D1B2C774D556CC"
+     AssignedMaterial "{81D1B2C774D556CC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant_Residens.emat"
+    }
+    MaterialAssignClass "{89106B755007BC2B}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Residens_CBC122F029855B73"
+     AssignedMaterial "{CBC122F029855B73}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Residens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torglykta {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torglykta {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torglykta_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

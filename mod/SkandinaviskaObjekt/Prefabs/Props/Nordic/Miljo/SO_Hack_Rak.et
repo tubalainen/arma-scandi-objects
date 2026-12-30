@@ -1,0 +1,43 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{F658ACF090E48C6A}Assets/Structures/Cultural/Nordic/Miljo/SO_Hack_Rak.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     DamageReduction 10
+     DamageThreshold 10
+    }
+   }
+   m_fBaseHealth 900
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{A9B12A6AE0F37195}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{7DE34BCFD465357E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_01.xob" "{E4FDF256C98204EE}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_02.xob" "{93F79ADE3D20EB9E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_03.xob" "{760154FF8371D233}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_04.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{3705001134D621FC}" {
+     m_Particle "{63D673751320F318}Particles/Props/Dest_Prop_Wood_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+ }
+}

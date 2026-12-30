@@ -1,0 +1,43 @@
+StaticModelEntity : "{00CCC479FD2EA02E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{E1C77DC6C0FCD43B}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Blomträd med korgar (flower tree, baskets)"
+    m_Image "{01553C649FF92E22}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Blomtrad.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{17CD7D23B25D2413}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{EE3D69BA06899DF3}" {
+     m_iParentID -1
+     m_Mesh "{474274F665463FB2}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{11E0A3CD8CCFF20E}" {
+     m_iParentID 0
+     m_Mesh "{20C7C50650FAC129}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad_Blom.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

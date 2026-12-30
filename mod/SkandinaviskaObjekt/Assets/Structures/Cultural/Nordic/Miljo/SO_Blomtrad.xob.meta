@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{474274F665463FB2}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{34C3264E4F9D8AE0}" {
+     SourceMaterial "SO_Miljo_KorgVidja_22F70B6D4D49025D"
+     AssignedMaterial "{22F70B6D4D49025D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KorgVidja.emat"
+    }
+    MaterialAssignClass "{E7F1317B966B6299}" {
+     SourceMaterial "SO_Miljo_RabattJord_Residens_99B7D72E88BF9329"
+     AssignedMaterial "{99B7D72E88BF9329}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord_Residens.emat"
+    }
+    MaterialAssignClass "{79C1FE20F397FF55}" {
+     SourceMaterial "SO_Miljo_TorgJarnKant_Residens_81D1B2C774D556CC"
+     AssignedMaterial "{81D1B2C774D556CC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant_Residens.emat"
+    }
+    MaterialAssignClass "{6171628E4120670B}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Residens_CBC122F029855B73"
+     AssignedMaterial "{CBC122F029855B73}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Residens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Blomtrad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Blomtrad {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Blomtrad_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

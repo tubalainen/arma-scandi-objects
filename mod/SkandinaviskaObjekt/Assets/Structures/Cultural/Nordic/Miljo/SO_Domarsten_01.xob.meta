@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{BEF7915F1E6C2723}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{656833558D5FC5DE}" {
+     SourceMaterial "SO_Miljo_RestSten_Byn_BBD03323D99BCD22"
+     AssignedMaterial "{BBD03323D99BCD22}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestSten_Byn.emat"
+    }
+    MaterialAssignClass "{455938D7C91E1FDF}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Domarsten_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Domarsten_01 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Domarsten_01_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

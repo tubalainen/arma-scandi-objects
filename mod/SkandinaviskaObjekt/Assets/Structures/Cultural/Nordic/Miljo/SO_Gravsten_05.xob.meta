@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{B41143A78D5E323C}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_05.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{761A0EF2BDAE75C6}" {
+     SourceMaterial "SO_Miljo_DammSten_KyrkSten_4641B74375B9DF9B"
+     AssignedMaterial "{4641B74375B9DF9B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammSten_KyrkSten.emat"
+    }
+    MaterialAssignClass "{FD14DD8DC19E4C4F}" {
+     SourceMaterial "SO_Miljo_GravSockel_KyrkSten_51B0976CE837F556"
+     AssignedMaterial "{51B0976CE837F556}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GravSockel_KyrkSten.emat"
+    }
+    MaterialAssignClass "{531AFDB794CF23D7}" {
+     SourceMaterial "SO_Miljo_Grav_KyrkSten_6F8458B16F03DD87"
+     AssignedMaterial "{6F8458B16F03DD87}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_KyrkSten.emat"
+    }
+    MaterialAssignClass "{2FB2A00F0CDDFC2D}" {
+     SourceMaterial "SO_Miljo_RabattJord_KyrkSten_25C5E60B253B025B"
+     AssignedMaterial "{25C5E60B253B025B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord_KyrkSten.emat"
+    }
+    MaterialAssignClass "{F5CEE46AF152ECB5}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+    MaterialAssignClass "{EF5EA8D2B91F5A74}" {
+     SourceMaterial "SO_Miljo_VxLjung_65C931AE8EC50E11"
+     AssignedMaterial "{195E9D36BE6840BA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxLjungMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gravsten_05 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gravsten_05 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Gravsten_05_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{7AB8B0E2758C2114}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgtanten.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6D282E6315E41278}" {
+     SourceMaterial "SO_Miljo_TantBerg_D50D62F12CF44C0A"
+     AssignedMaterial "{D50D62F12CF44C0A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TantBerg.emat"
+    }
+    MaterialAssignClass "{3084B167AED20F03}" {
+     SourceMaterial "SO_Miljo_TantBrons_E8FB2EDD91F0054E"
+     AssignedMaterial "{E8FB2EDD91F0054E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TantBrons.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgtanten {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torgtanten {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torgtanten_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

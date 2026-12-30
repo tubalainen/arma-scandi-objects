@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CCC03A142879E976}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_AlgPale.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

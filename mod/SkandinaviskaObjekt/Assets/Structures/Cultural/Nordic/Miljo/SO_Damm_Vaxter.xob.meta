@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{76C06AEF72DAB358}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vaxter.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8EEB20ABB1F3020A}" {
+     SourceMaterial "SO_Miljo_Blom4_B8E89A10FD6089F1"
+     AssignedMaterial "{51683D92C62D9961}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom4Mark.emat"
+    }
+    MaterialAssignClass "{C408E8684001D043}" {
+     SourceMaterial "SO_Miljo_VxVass_D75D727FB453E582"
+     AssignedMaterial "{6FB6A3990DAC0426}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxVassMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Damm_Vaxter {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

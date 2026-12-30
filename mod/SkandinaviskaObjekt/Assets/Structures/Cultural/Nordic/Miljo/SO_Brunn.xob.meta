@@ -1,0 +1,84 @@
+MetaFileClass {
+ Name "{BFECA22D4DBD3362}Assets/Structures/Cultural/Nordic/Miljo/SO_Brunn.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{FE5F2BE25FCF8B7E}" {
+     SourceMaterial "SO_Miljo_BroTra_Byn_1ED77F995C745812"
+     AssignedMaterial "{1ED77F995C745812}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_Byn.emat"
+    }
+    MaterialAssignClass "{5B38775B7F91125D}" {
+     SourceMaterial "SO_Miljo_HinkZink_68C2776738FD1E8D"
+     AssignedMaterial "{68C2776738FD1E8D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_HinkZink.emat"
+    }
+    MaterialAssignClass "{9A42A0A6A745A2E7}" {
+     SourceMaterial "SO_Miljo_KannGronJarn_Byn_B449BA4C6D3B44E2"
+     AssignedMaterial "{B449BA4C6D3B44E2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KannGronJarn_Byn.emat"
+    }
+    MaterialAssignClass "{CB30ABF86CCD8323}" {
+     SourceMaterial "SO_Miljo_RabattJord_Byn_A0906A0DAC7D5B6C"
+     AssignedMaterial "{A0906A0DAC7D5B6C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord_Byn.emat"
+    }
+    MaterialAssignClass "{AA102E70E977B16D}" {
+     SourceMaterial "SO_Miljo_RestStenLjus_Byn_476B7872CDB0231F"
+     AssignedMaterial "{476B7872CDB0231F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenLjus_Byn.emat"
+    }
+    MaterialAssignClass "{7FC00BC5E6763730}" {
+     SourceMaterial "SO_Miljo_RestStenRod_Byn_9707E703AFEAD29C"
+     AssignedMaterial "{9707E703AFEAD29C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenRod_Byn.emat"
+    }
+    MaterialAssignClass "{24F3161BEC9FD3DC}" {
+     SourceMaterial "SO_Miljo_RestSten_Byn_BBD03323D99BCD22"
+     AssignedMaterial "{BBD03323D99BCD22}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestSten_Byn.emat"
+    }
+    MaterialAssignClass "{EB9BF8E1C6EA06CF}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Byn_54F0BF8B84BD255A"
+     AssignedMaterial "{54F0BF8B84BD255A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Byn.emat"
+    }
+    MaterialAssignClass "{37B582564E4B2792}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Brunn {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Brunn {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Brunn_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

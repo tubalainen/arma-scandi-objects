@@ -1,0 +1,33 @@
+StaticModelEntity : "{D302095A4B896C38}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Tomt.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{18AA165A707C8EC5}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torgstånd, tomt (market stall, empty)"
+    m_Image "{CE10B5213CFBB17B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgstand_Tomt.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{828BA4D73CF2E7B7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{4FD54B3B475EEC32}" {
+     m_iParentID -1
+     m_Mesh "{25BE7D6B4262367F}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Tomt.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

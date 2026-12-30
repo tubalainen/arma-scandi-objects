@@ -1,0 +1,33 @@
+StaticModelEntity : "{C89A8B89FDF87EE8}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Rod.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{E96BA54267D03D61}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torgstånd med rött tak (market stall, red)"
+    m_Image "{F44D9FA441018A08}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgstand_Rod.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{9EE16DCE24CD4D88}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D27BCEF22A59DD81}" {
+     m_iParentID -1
+     m_Mesh "{B236F46E57A3B9C2}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Rod.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

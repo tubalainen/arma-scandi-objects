@@ -1,0 +1,192 @@
+GenericEntity {
+ ID "6612DD180FCFFBB3"
+ components {
+  SCR_EditableEntityComponent "{3A4B9BA32A199D59}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Domarring, nio stenar (stone circle)"
+    m_Image "{678921ED95F45391}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Domarring_01.edds"
+    m_aAuthoredLabels {
+     401100 401102
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_COMPOSITION SIZE_L
+    }
+    m_EntityChildrenBudgetCost {
+     SCR_EntityBudgetValue "{A9D8CE4058B38E44}" {
+      m_BudgetType PROPS
+      m_Value 9
+     }
+    }
+   }
+   m_Flags 1793
+  }
+  SCR_EditorLinkComponent "{D553444605A69532}" {
+   m_aEntries {
+    SCR_EditorLinkEntry "{85DA83445FE3C278}" {
+     m_Prefab "{A6AD85994ECDB031}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_01.et"
+     m_vPosition 0 0 4.6
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4789537084B2E450}" {
+     m_Prefab "{AE236FE756C68624}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_03.et"
+     m_vPosition 2.96 0 3.52
+     m_vAngles 0 63 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{BDFF2C488E5BFAD4}" {
+     m_Prefab "{874340EE043F4DA3}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_02.et"
+     m_vPosition 4.53 0 0.8
+     m_vAngles 0 63 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{92942891B6F9E51A}" {
+     m_Prefab "{A6AD85994ECDB031}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_01.et"
+     m_vPosition 3.98 0 -2.3
+     m_vAngles 0 151 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{23CD3414D754DF28}" {
+     m_Prefab "{AE236FE756C68624}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_03.et"
+     m_vPosition 1.57 0 -4.32
+     m_vAngles 0 169 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{835CE8C102DC3537}" {
+     m_Prefab "{874340EE043F4DA3}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_02.et"
+     m_vPosition -1.57 0 -4.32
+     m_vAngles 0 172 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{172147AE8295221B}" {
+     m_Prefab "{A6AD85994ECDB031}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_01.et"
+     m_vPosition -3.98 0 -2.3
+     m_vAngles 0 254 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{DEE3EEC88E0E2571}" {
+     m_Prefab "{AE236FE756C68624}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_03.et"
+     m_vPosition -4.53 0 0.8
+     m_vAngles 0 272 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{72DBD1C5C1C0FA3B}" {
+     m_Prefab "{874340EE043F4DA3}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Domarsten_02.et"
+     m_vPosition -2.96 0 3.52
+     m_vAngles 0 357 0
+     m_fScale 1
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{EBE8315801DFE1FE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{ECA81D85BE21C1B3}" {
+     m_iParentID -1
+     m_Mesh ""
+     m_Flags 258
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C39EE8BC72E65229}" {
+     m_iParentID 0
+     m_Mesh "{BEF7915F1E6C2723}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 4.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A0B2A2F12E4B35C9}" {
+     m_iParentID 0
+     m_Mesh "{EA14FCF5C57AF7C5}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.96 0 3.52
+     m_vAngles 0 63 0
+    }
+    SCR_BasePreviewEntry "{1FF2CB83BB607174}" {
+     m_iParentID 0
+     m_Mesh "{A94C5FF74E05F259}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.53 0 0.8
+     m_vAngles 0 63 0
+    }
+    SCR_BasePreviewEntry "{0B24FB36A2E3CABB}" {
+     m_iParentID 0
+     m_Mesh "{BEF7915F1E6C2723}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.98 0 -2.3
+     m_vAngles 0 151 0
+    }
+    SCR_BasePreviewEntry "{B667EB8B60221C7E}" {
+     m_iParentID 0
+     m_Mesh "{EA14FCF5C57AF7C5}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.57 0 -4.32
+     m_vAngles 0 169 0
+    }
+    SCR_BasePreviewEntry "{F084720590E1C79E}" {
+     m_iParentID 0
+     m_Mesh "{A94C5FF74E05F259}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.57 0 -4.32
+     m_vAngles 0 172 0
+    }
+    SCR_BasePreviewEntry "{9A9C932F233F3635}" {
+     m_iParentID 0
+     m_Mesh "{BEF7915F1E6C2723}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.98 0 -2.3
+     m_vAngles 0 254 0
+    }
+    SCR_BasePreviewEntry "{58FDE40753580516}" {
+     m_iParentID 0
+     m_Mesh "{EA14FCF5C57AF7C5}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.53 0 0.8
+     m_vAngles 0 272 0
+    }
+    SCR_BasePreviewEntry "{9B55CE726280877F}" {
+     m_iParentID 0
+     m_Mesh "{A94C5FF74E05F259}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.96 0 3.52
+     m_vAngles 0 357 0
+    }
+   }
+  }
+  Hierarchy "{FC44326740E62B80}" {
+  }
+  RplComponent "{E2EC4BA02F04434F}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+ Flags 0x403 0
+}

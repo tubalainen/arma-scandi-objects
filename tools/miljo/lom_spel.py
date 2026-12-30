@@ -9,10 +9,13 @@ from pathlib import Path
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grafik  # noqa: E402
 ARG = sys.argv[sys.argv.index("--") + 1:]
 OUT, BLEND, STEG = Path(ARG[0]), *(ARG[3:5] + ["", ""])[:2]
 NAT, PRE = str(OUT / "lom_nat.blend"), "lom"
 PX, SNO = 2048, 1
+BUR = (.03, .08)                                                            # hur långt bakningen letar efter den täta ytan
 
 
 def ny(namn, me, mats=()):
@@ -244,8 +247,15 @@ def kanaler(brons):
         flack = N.brus(3.1, 6, P)
         farg = N.mix(N.ma("MULTIPLY", N.ramp(flack, .45, .75), .35), ljus, (.17, .165, .15))
         lav = N.ma("MULTIPLY", N.ramp(N.brus(16, 6, P), .60, .68), N.ramp(N.brus(2.3, 2, P), .50, .62))
+        if PRE == "grund":                                                 # hållen sten i staden: ingen lav, svaga rinnmärken under listerna, grönt bara i fogar och mot marken
+            li, ho = (N("Attribute", 2, _attr={"attribute_name": n}) for n in ("rinn", "hojd"))
+            strimma = N.ma("MULTIPLY", N.ramp(N.brus(1., 5, N("Mapping", 0, Vector=P, Scale=(30., 30., 1.6))), .46, .66), N.ma("MULTIPLY", li, li))
+            lav = N.ma("MULTIPLY", lav, 0.)
+            farg = N.mix(N.ma("MULTIPLY", strimma, .55), farg, (.105, .105, .095))
         farg = N.mix(N.ma("MULTIPLY", lav, .7), farg, (.30, .31, .21))
         mossa = N.ma("MULTIPLY", N.ramp(z, .32, -.02), N.ramp(N.brus(12, 6, P), .42, .62))
+        if PRE == "grund":
+            mossa = N.ma("MULTIPLY", N.ma("ADD", N.ramp(ho, .16, 0.), N.ma("MULTIPLY", N.ma("SUBTRACT", 1., ao), .9), klamp=True), N.ramp(N.brus(12, 6, P), .38, .62))
         farg = N.mix(N.ma("MULTIPLY", mossa, .65), farg, (.075, .090, .038))
         farg = N.mix(N.ma("MULTIPLY", N.ma("SUBTRACT", 1., ao), .75), farg, (.045, .045, .038))
         farg = N.mix(1., (0., 0., 0.), N("VectorMath", 0, _attr={"operation": "MULTIPLY"}, i0=farg, i1=(.40, .40, .41)))
@@ -264,12 +274,8 @@ def baka(namn):
     bpy.ops.wm.open_mainfile(filepath=NAT)
     S = bpy.context.scene
     S.render.engine = "CYCLES"
-    p = bpy.context.preferences.addons["cycles"].preferences
-    p.compute_device_type = "OPTIX"
-    p.get_devices()
-    for d in p.devices:
-        d.use = d.type == "OPTIX"
-    S.cycles.device, S.cycles.samples, S.cycles.use_denoising = "GPU", 8, False
+    grafik.grafikkort(S)
+    S.cycles.samples, S.cycles.use_denoising = 8, False
     o = bpy.data.objects[namn + "0"]
     for x in list(bpy.data.objects):                                        # bara det som skuggar varandra i verkligheten
         x.hide_render = x.name not in {"brons": ("brons0", "brons_tat", "berg_tat") if "brons_tat" in bpy.data.objects else ("brons0", "berg_tat"), "berg": ("brons0", "berg_tat", "berg0")}[namn]
@@ -291,7 +297,7 @@ def baka(namn):
     tat = bpy.data.objects.get(namn + "_tat")
     if tat:
         # ytan bakas från det täta berget till det glesa
-        b.use_selected_to_active, b.cage_extrusion, b.max_ray_distance = True, .03, .08
+        b.use_selected_to_active, b.cage_extrusion, b.max_ray_distance = True, *BUR
         o.data.materials.clear()
         m2 = bpy.data.materials.new("mal")
         N2 = Nod(m2)

@@ -1,0 +1,33 @@
+StaticModelEntity : "{02E9F76851922C62}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Musikpaviljong.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{0CB2D114F27C9994}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Musikpaviljong (bandstand)"
+    m_Image "{77B42E10E47F8F3D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Musikpaviljong.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{25D3BFC6A03B1AB5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{CF44D926C867ABCE}" {
+     m_iParentID -1
+     m_Mesh "{670BB1E01516CA2F}Assets/Structures/Cultural/Nordic/Miljo/SO_Musikpaviljong.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

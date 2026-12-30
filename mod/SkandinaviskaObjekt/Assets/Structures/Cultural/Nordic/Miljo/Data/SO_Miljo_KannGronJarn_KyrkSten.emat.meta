@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C2107C136D2AD6FE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KannGronJarn_KyrkSten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

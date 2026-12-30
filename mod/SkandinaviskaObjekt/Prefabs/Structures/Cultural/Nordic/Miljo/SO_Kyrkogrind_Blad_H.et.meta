@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1F84953528BBB8D7}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind_Blad_H.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{405A48E4E2F8F2D8}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Hack_Port.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,36 @@
+StaticModelEntity : "{4D8381B674D2FB4C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Residens_Golv.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{17A3D0FA19A44C11}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Stenläggning till Residensstadens torg, 128 x 52 m (paving, 128 x 52 m)"
+    m_Image "{0B9CDE9752FD70A7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Residens_Golv.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_XL
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{95B7058E6AF6B345}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{CEC96FB933CDA11B}" {
+     m_iParentID -1
+     m_Mesh "{D0DD227463C3B555}Assets/Structures/Cultural/Nordic/Miljo/SO_Residens_Golv.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{166A46939CC69658}" {
+   Enabled 1
+  }
+ }
+ placement none
+}

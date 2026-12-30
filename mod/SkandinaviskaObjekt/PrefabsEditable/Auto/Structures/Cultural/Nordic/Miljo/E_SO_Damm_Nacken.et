@@ -1,0 +1,72 @@
+StaticModelEntity : "{0F4B855CC7695278}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Damm_Nacken.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{3300370754B293D4}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Damm med Näcken (pond with the Neck statue)"
+    m_Image "{700350B8533209B6}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Damm_Nacken.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{1D4A6373B063528E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{8BA4D946D2373C2D}" {
+     m_iParentID -1
+     m_Mesh "{DD528D596D12B4DC}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BB3B96A9014B7789}" {
+     m_iParentID 0
+     m_Mesh "{C7EC370C98163231}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vatten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{09E3A13F627889D4}" {
+     m_iParentID 0
+     m_Mesh "{76C06AEF72DAB358}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vaxter.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CA7A4C45974610D5}" {
+     m_iParentID 0
+     m_Mesh "{CA3ECF7D2D1E36DC}Assets/Structures/Cultural/Nordic/Miljo/SO_Nacken.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 .33 -.35
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  StaticModelEntity {
+   ID "43A84749D27409E0"
+   components {
+    Hierarchy "{1A3BA8EF037AF1E0}" {
+    }
+   }
+  }
+ }
+}

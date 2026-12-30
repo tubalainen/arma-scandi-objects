@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C69B48CA83831D0E}PrefabsEditable/Auto/Compositions/Nordic/Miljo/E_SO_Torg_Torgdagen.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

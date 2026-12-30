@@ -1,9 +1,8 @@
 MatPBRBasic {
- Color .50 .47 .40 1
+ Color .20 .19 .165 1
  Emissive 1 .70 .42 1
- EmissiveLV 6
+ EmissiveLV 2
  CastShadow 0
- ReceiveShadow 0
  SurfaceProperties "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
  RoughnessScale .35
  MetalnessScale 0

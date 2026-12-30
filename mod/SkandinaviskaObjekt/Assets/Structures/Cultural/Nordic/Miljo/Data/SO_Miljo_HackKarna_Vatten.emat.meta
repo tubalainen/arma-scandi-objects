@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{74EC2D100AD0EF8F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_HackKarna_Vatten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

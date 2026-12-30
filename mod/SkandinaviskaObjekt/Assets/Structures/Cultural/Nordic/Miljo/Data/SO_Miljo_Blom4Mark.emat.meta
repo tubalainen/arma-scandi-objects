@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{51683D92C62D9961}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom4Mark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

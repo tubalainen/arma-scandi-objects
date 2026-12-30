@@ -3,13 +3,13 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{80398C1F7F1FAFF3}" {
-     SourceMaterial "SO_Miljo_GardTra_E3E72093A6A4BCEC"
-     AssignedMaterial "{E3E72093A6A4BCEC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra.emat"
+    MaterialAssignClass "{CC0A6C666FDDF534}" {
+     SourceMaterial "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC"
+     AssignedMaterial "{2C456ADB0CBA21BC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra_Gard.emat"
     }
-    MaterialAssignClass "{1AA24B11576B49D0}" {
-     SourceMaterial "SO_Miljo_GardVidja_90C08187F1FDCC67"
-     AssignedMaterial "{90C08187F1FDCC67}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardVidja.emat"
+    MaterialAssignClass "{8C3CB7D502AF7A19}" {
+     SourceMaterial "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
+     AssignedMaterial "{A89124DAF25A7F85}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardVidja_Gard.emat"
     }
    }
    MeshParams {

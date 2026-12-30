@@ -3,17 +3,17 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{889AB997E4A1C5C6}" {
-     SourceMaterial "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F"
-     AssignedMaterial "{EE11CF1EAE7A128F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus.emat"
+    MaterialAssignClass "{15C7CB118FC0D24C}" {
+     SourceMaterial "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00"
+     AssignedMaterial "{26EB7FC002E35E00}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus_Gard.emat"
     }
-    MaterialAssignClass "{73293294E5A7FBF5}" {
-     SourceMaterial "SO_Miljo_GardTraMork_FCE06BCBC280CD56"
-     AssignedMaterial "{FCE06BCBC280CD56}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraMork.emat"
+    MaterialAssignClass "{1FAE2ECFFD0F52A7}" {
+     SourceMaterial "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9"
+     AssignedMaterial "{BBB986FDE9B29BF9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraMork_Gard.emat"
     }
-    MaterialAssignClass "{DC6F6195E95DBDDE}" {
-     SourceMaterial "SO_Miljo_GardTra_E3E72093A6A4BCEC"
-     AssignedMaterial "{E3E72093A6A4BCEC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra.emat"
+    MaterialAssignClass "{1353E553A17BF699}" {
+     SourceMaterial "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC"
+     AssignedMaterial "{2C456ADB0CBA21BC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra_Gard.emat"
     }
    }
    MeshParams {

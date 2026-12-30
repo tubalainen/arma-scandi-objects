@@ -1,0 +1,78 @@
+MetaFileClass {
+ Name "{1AE318C2D8389C78}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Bla.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D3076580BDBF48EF}" {
+     SourceMaterial "SO_Miljo_CykelKrom_1C3004E2AD65622C"
+     AssignedMaterial "{1C3004E2AD65622C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelKrom.emat"
+    }
+    MaterialAssignClass "{E7998978C5E65F97}" {
+     SourceMaterial "SO_Miljo_GriffelSvart_A1C1EA40A004A4C1"
+     AssignedMaterial "{A1C1EA40A004A4C1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GriffelSvart.emat"
+    }
+    MaterialAssignClass "{2F17D3D3B695335D}" {
+     SourceMaterial "SO_Miljo_KritVit_6DAA0E37C6F136BD"
+     AssignedMaterial "{6DAA0E37C6F136BD}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KritVit.emat"
+    }
+    MaterialAssignClass "{4503A3C98ED598A0}" {
+     SourceMaterial "SO_Miljo_LadTra_Torg3_0C41B348D1CE4500"
+     AssignedMaterial "{0C41B348D1CE4500}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LadTra_Torg3.emat"
+    }
+    MaterialAssignClass "{8EC7DA99103EAFD8}" {
+     SourceMaterial "SO_Miljo_Papper_3B6A7250CCCF6DE9"
+     AssignedMaterial "{3B6A7250CCCF6DE9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Papper.emat"
+    }
+    MaterialAssignClass "{B6D382552E452F4A}" {
+     SourceMaterial "SO_Miljo_TorgTra_Torg3_C3764236584BBBBC"
+     AssignedMaterial "{C3764236584BBBBC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgTra_Torg3.emat"
+    }
+    MaterialAssignClass "{B83029D55E3AD845}" {
+     SourceMaterial "SO_Miljo_TorgVara_88378126F90E153F"
+     AssignedMaterial "{88378126F90E153F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgVara.emat"
+    }
+    MaterialAssignClass "{E6111D1E1241F8FC}" {
+     SourceMaterial "SO_Miljo_TorgZink_Torg3_D94A8AA1C463CD5A"
+     AssignedMaterial "{D94A8AA1C463CD5A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgZink_Torg3.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgstand_Bla {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torgstand_Bla {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torgstand_Bla_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

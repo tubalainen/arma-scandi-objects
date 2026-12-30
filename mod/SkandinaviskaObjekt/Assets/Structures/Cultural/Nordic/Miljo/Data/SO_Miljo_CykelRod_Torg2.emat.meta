@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{526BD0C8FAA4F2D2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelRod_Torg2.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

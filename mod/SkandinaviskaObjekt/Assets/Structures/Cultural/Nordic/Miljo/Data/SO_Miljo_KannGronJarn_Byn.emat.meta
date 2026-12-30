@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B449BA4C6D3B44E2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KannGronJarn_Byn.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
