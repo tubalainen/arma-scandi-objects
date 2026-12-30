@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{681533BE557E3A3A}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_b.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

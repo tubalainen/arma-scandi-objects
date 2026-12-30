@@ -1,0 +1,587 @@
+SCR_DestructibleBuildingEntity : "{994C40D2DC80C489}Prefabs/Structures/Houses/Town/House_Town_E_2I01/House_Town_E_2I01_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{7755C15341F70501}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Front"
+     AssignedMaterial "{AB3492D38B4E4DF8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ext_Front.emat"
+    }
+    MaterialAssignClass "{01B240F7B8BEF841}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Back"
+     AssignedMaterial "{74A7FCB7D320E469}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ext_Back.emat"
+    }
+    MaterialAssignClass "{8B94847BD9752217}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Sides"
+     AssignedMaterial "{A1D1BB972D0F8E31}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ext_Sides.emat"
+    }
+    MaterialAssignClass "{9E6302200210EB1A}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Foundation"
+     AssignedMaterial "{B1CE15C163115B0C}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ext_Foundation.emat"
+    }
+    MaterialAssignClass "{3E34F1AF63ACDD86}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Details"
+     AssignedMaterial "{30AB66BDB98612A6}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ext_Details.emat"
+    }
+    MaterialAssignClass "{9475C756596B746B}" {
+     SourceMaterial "House_Town_E_2I01_Int_Details"
+     AssignedMaterial "{2600431C55EACCD2}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Int_Details.emat"
+    }
+    MaterialAssignClass "{C0C6A3FB387157D3}" {
+     SourceMaterial "House_Town_E_2I01_Ext_MLOD"
+     AssignedMaterial "{FF3917ADDE56716A}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_MLOD.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5D7AD09C0C0D488C}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{B88BCA93B807CB06}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  Building : "{2B6E1AA636D25D5C}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_90x142_1_B.et" {
+   ID "5584C63F9FD52340"
+   components {
+    Hierarchy "{5584C63F9FD38066}" {
+     Enabled 1
+     PivotID "socket_win_90x142_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{2B6E1AA636D25D5C}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_90x142_1_B.et" {
+   ID "5584C63F9FD52379"
+   components {
+    Hierarchy "{5584C63F9FD3540A}" {
+     Enabled 1
+     PivotID "socket_win_90x142_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et" {
+   ID "5584C63F9FD52319"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{FF884CCB98C7C70E}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{6743C355E23F7FEE}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_right_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et" {
+   ID "5584C63F9FD523FF"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{09A6593D85EC4746}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{AF17987EA200F8D3}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_right_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD52398"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{D13C89CCD3FDB4B4}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{DD201F9A7705221E}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_04"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD523A4"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{B3B24C9A57D30949}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{222F932EDFB3E7A7}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_06"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD523B2"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{F6B0CEEFBD4D40DB}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{42AC6DEC281BE332}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_05"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD523DE"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{A58415B4338F0D00}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{A4E20816027CD493}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_07"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD52C48"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{2EA6EE7CF923C5AD}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{0FEAFDEF30A70F49}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD52C50"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{C857A3B71789F74B}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{FDAA6D9EE2655F76}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et" {
+   ID "5584C63F9FD52C60"
+   components {
+    MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{ADE4879447093396}" {
+     SourceMaterial "Doors_Village_E_A2D32876C291A8BE"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+    MaterialAssignClass "{662D2BB4B4D61F9B}" {
+     SourceMaterial "Color_palette_6E0C629D056F2F0C"
+     AssignedMaterial "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+    }
+   }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_int_left_03"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  StaticModelEntity : "{69A8FFE5527CB776}Prefabs/Structures/BuildingParts/Entry/Entry_Direct_01.et" {
+   ID "5584C63F9FD52C36"
+   components {
+    Hierarchy "{5488F0388A297CDE}" {
+     Enabled 1
+     PivotID "socket_entry_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  StaticModelEntity : "{69A8FFE5527CB776}Prefabs/Structures/BuildingParts/Entry/Entry_Direct_01.et" {
+   ID "5584C63F9FD52CED"
+   components {
+    Hierarchy "{5488F0388A297CDE}" {
+     Enabled 1
+     PivotID "socket_entry_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{A155DFCE3B9DD335}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_130x72_2_M1.et" {
+   ID "5584C63F9FD52286"
+   components {
+    Hierarchy "{5584C63F9FD2DD07}" {
+     Enabled 1
+     PivotID "socket_win_130x72_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{A155DFCE3B9DD335}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_130x72_2_M1.et" {
+   ID "5584C63F9FD52293"
+   components {
+    Hierarchy "{5584C63F9FD2FC06}" {
+     Enabled 1
+     PivotID "socket_win_130x72_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{B0AE21F6C99146AA}Prefabs/Structures/BuildingParts/Windows/win_roof_70x70_1_B.et" {
+   ID "5584C63F9FD5224A"
+   components {
+    Hierarchy "{5584C63F9FD547DF}" {
+     Enabled 1
+     PivotID "socket_win_attic_70x70_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{B0AE21F6C99146AA}Prefabs/Structures/BuildingParts/Windows/win_roof_70x70_1_B.et" {
+   ID "5584C63F9FD5227D"
+   components {
+    Hierarchy "{5584C63F9FD557EA}" {
+     Enabled 1
+     PivotID "socket_win_attic_70x70_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{B218FCEF3B2E3474}Prefabs/Structures/BuildingParts/Doors/DoorSet_House_Town_E_2l01_E_A_EXT_B.et" {
+   ID "5584C63F9FD5232A"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{584B0081550F2835}" {
+       SourceMaterial "Door_E_2I02_01_Brown"
+       AssignedMaterial "{DB66EB434A3446D8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port.emat"
+      }
+      MaterialAssignClass "{584B0081550F2851}" {
+       SourceMaterial "Door_E_2I02_01_Brown_INT"
+       AssignedMaterial "{5955CFAE6D97EEBB}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port_Inne.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_EXT_left_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity : "{A781A6E6B0E5DD2E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.et" {
+     ID "1C53A383C7C19ACE"
+     coords 0 0 0
+    }
+    GenericEntity {
+     ID "568273EAAB6BAC99"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{584AD97BA251F027}" {
+         SourceMaterial "Door_E_2I02_01_Brown"
+         AssignedMaterial "{DB66EB434A3446D8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port.emat"
+        }
+        MaterialAssignClass "{584AD97BA251F043}" {
+         SourceMaterial "Door_E_2I02_01_Brown_INT"
+         AssignedMaterial "{5955CFAE6D97EEBB}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port_Inne.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{8FE7BFC751BFECD4}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Left_EXT_COV_B.et" {
+       ID "67C22C3DDF645D85"
+       coords 0 0 0
+      }
+     }
+    }
+    GenericEntity {
+     ID "568273EAAB6BAD78"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{584AD97C586F80B2}" {
+         SourceMaterial "Door_E_2I02_01_Brown"
+         AssignedMaterial "{DB66EB434A3446D8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port.emat"
+        }
+        MaterialAssignClass "{584AD97C586F80CD}" {
+         SourceMaterial "Door_E_2I02_01_Brown_INT"
+         AssignedMaterial "{5955CFAE6D97EEBB}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port_Inne.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{BFC41C68FA9A0ABE}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Right_EXT_COV_B.et" {
+       ID "BA67F3C93DAF77BF"
+       coords 0 0 0
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{B218FCEF3B2E3474}Prefabs/Structures/BuildingParts/Doors/DoorSet_House_Town_E_2l01_E_A_EXT_B.et" {
+   ID "5584C63F9FD52330"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{584B0081550F2835}" {
+       SourceMaterial "Door_E_2I02_01_Brown"
+       AssignedMaterial "{DB66EB434A3446D8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port.emat"
+      }
+      MaterialAssignClass "{584B0081550F2851}" {
+       SourceMaterial "Door_E_2I02_01_Brown_INT"
+       AssignedMaterial "{5955CFAE6D97EEBB}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port_Inne.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_EXT_left_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity : "{A781A6E6B0E5DD2E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.et" {
+     ID "00B980473DD9B06D"
+     coords 0 0 0
+    }
+    GenericEntity {
+     ID "568273EAAB6BAC99"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{584AD97BA251F027}" {
+         SourceMaterial "Door_E_2I02_01_Brown"
+         AssignedMaterial "{DB66EB434A3446D8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port.emat"
+        }
+        MaterialAssignClass "{584AD97BA251F043}" {
+         SourceMaterial "Door_E_2I02_01_Brown_INT"
+         AssignedMaterial "{5955CFAE6D97EEBB}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port_Inne.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{8FE7BFC751BFECD4}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Left_EXT_COV_B.et" {
+       ID "8A2B925C15DE2C45"
+       coords 0 0 0
+      }
+     }
+    }
+    GenericEntity {
+     ID "568273EAAB6BAD78"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{584AD97C586F80B2}" {
+         SourceMaterial "Door_E_2I02_01_Brown"
+         AssignedMaterial "{DB66EB434A3446D8}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port.emat"
+        }
+        MaterialAssignClass "{584AD97C586F80CD}" {
+         SourceMaterial "Door_E_2I02_01_Brown_INT"
+         AssignedMaterial "{5955CFAE6D97EEBB}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Port_Inne.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{BFC41C68FA9A0ABE}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Right_EXT_COV_B.et" {
+       ID "4DC6EF68E535086B"
+       coords 0 0 0
+      }
+     }
+    }
+   }
+  }
+  Building : "{C4BC7E4E19BB7E11}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_170x142_2_B.et" {
+   ID "5584C63F9FD52200"
+   components {
+    Hierarchy "{5584C63F9FD5E27C}" {
+     Enabled 1
+     PivotID "socket_win_170x142_04"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{C4BC7E4E19BB7E11}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_170x142_2_B.et" {
+   ID "5584C63F9FD52239"
+   components {
+    Hierarchy "{5584C63F9FD5CBBB}" {
+     Enabled 1
+     PivotID "socket_win_170x142_05"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{C4BC7E4E19BB7E11}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_170x142_2_B.et" {
+   ID "5584C63F9FD522DD"
+   components {
+    Hierarchy "{5584C63F9FD22C19}" {
+     Enabled 1
+     PivotID "socket_win_170x142_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{C4BC7E4E19BB7E11}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_170x142_2_B.et" {
+   ID "5584C63F9FD522EF"
+   components {
+    Hierarchy "{5584C63F9FD2187B}" {
+     Enabled 1
+     PivotID "socket_win_170x142_03"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{C4BC7E4E19BB7E11}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_170x142_2_B.et" {
+   ID "5584C63F9FD522F0"
+   components {
+    Hierarchy "{5584C63F9FD23583}" {
+     Enabled 1
+     PivotID "socket_win_170x142_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GameEnvironmentProbeEntity : "{401EEBB13754D807}Prefabs/Structures/Houses/Town/House_Town_E_2I01/BuildingAddons/Probe_House_Town_E_2I01.et" {
+   ID "5E6A90E50A452374"
+   components {
+   }
+   coords -3.527 5.975 4.561
+  }
+  Building : "{02B8D6E6B655FA8D}Prefabs/Structures/BuildingParts/Windows/Win_village_e_a_130x182_2_B.et" {
+   ID "5584C63F9FD52253"
+   components {
+    Hierarchy "{5584C63F9FD58015}" {
+     Enabled 1
+     PivotID "socket_win_130x182_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{C719CAF469E11C52}Prefabs/Structures/BuildingParts/Windows/Win_Village_E_A_130x142_2_B.et" {
+   ID "5584C63F9FD522A6"
+   components {
+    Hierarchy "{5584C63F9FD294C5}" {
+     Enabled 1
+     PivotID "socket_win_130x142_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{1FA0DF1050A9A53E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Fasad_B.et" {
+   ID "201C67FAE2AB6E00"
+   coords 0 0 0
+  }
+  GenericEntity : "{E4451930E03AD5FD}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_B.et" {
+   ID "D3F23F58CFD5B9EC"
+   coords 0 0 0
+  }
+  GenericEntity : "{FB3050C27B839DA9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Inredning.et" {
+   ID "7CA3887BC66C32A3"
+   coords 0 0 0
+  }
+ }
+}

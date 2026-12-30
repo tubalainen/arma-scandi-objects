@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{22CFD8D2305E6FEA}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_pljus.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{494793816B10E9EA}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Rummen_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{961CD8BBDB8FB6EC}" {
+     SourceMaterial "SO_Fsk_golv_gra_9FCB50036E93C103"
+     AssignedMaterial "{9FCB50036E93C103}Assets/Props/Nordic/Forskola/Data/SO_Fsk_golv_gra.emat"
+    }
+    MaterialAssignClass "{47764675E061DB12}" {
+     SourceMaterial "SO_Fsk_golv_gul_28EDD44FC940AA38"
+     AssignedMaterial "{28EDD44FC940AA38}Assets/Props/Nordic/Forskola/Data/SO_Fsk_golv_gul.emat"
+    }
+    MaterialAssignClass "{AD51102232B70E5A}" {
+     SourceMaterial "SO_Stad_golv_furu_B001E4428E82FD43"
+     AssignedMaterial "{B001E4428E82FD43}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_golv_furu.emat"
+    }
+    MaterialAssignClass "{5644910EE0BCE592}" {
+     SourceMaterial "SO_Stad_tapet_a_89B67BD7F00F09BF"
+     AssignedMaterial "{89B67BD7F00F09BF}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_a.emat"
+    }
+    MaterialAssignClass "{6018F83069DC94D5}" {
+     SourceMaterial "SO_Stad_tapet_b_681533BE557E3A3A"
+     AssignedMaterial "{681533BE557E3A3A}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_b.emat"
+    }
+    MaterialAssignClass "{E27B4F1F0804AD60}" {
+     SourceMaterial "SO_Stad_tapet_c_28811C62204A8FBC"
+     AssignedMaterial "{28811C62204A8FBC}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_c.emat"
+    }
+    MaterialAssignClass "{ACB8D4443A551A5F}" {
+     SourceMaterial "SO_Stad_tapet_e_A246AC053B9C23D1"
+     AssignedMaterial "{A246AC053B9C23D1}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_e.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Rummen_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}
