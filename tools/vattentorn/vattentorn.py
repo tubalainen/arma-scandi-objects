@@ -472,9 +472,12 @@ else:
     # sockel i granit, skaft i tegel, invändigt putsat
     rwall(RI, 3.5, -BURY, 1.45, base, STONE, INNER, STONE)
     ring([(RW, 1.45), (3.53, 1.45), (3.44, 1.60), (RW, 1.60)], None, None, None, None, None, None)
-    rwall(RI, RO, 1.45, YT - .25, base, BRICK, INNER, BRICK)
+    # väggen i två skikt: tegel i smygen utanför fönstret, puts innanför (ärende 53)
+    RM = 3.05
+    rwall(RM, RO, 1.45, YT - .25, base, BRICK, None, BRICK)
+    rwall(RI, RM, 1.45, YT - .25, base, None, INNER, INNER)
     # hörnlist ovanpå sockeln, bruten vid dörren
-    da = math.degrees(math.asin(.71 / 3.3)) + .3
+    da = math.degrees(math.asin(1.09 / 3.3)) + .3
     aa = regular(180 + da, 540 - da)
     for p, q in zip(aa, aa[1:]):
         sweep([(3.28, 1.45), (3.56, 1.45), (3.50, 1.58), (3.28, 1.62)], p, q, STONE, None, STONE, STONE, STONE if p == aa[0] else None, STONE if q == aa[-1] else None, 2, None)
@@ -485,7 +488,9 @@ else:
             hx([L(r, d, o["y"] + e) for e in (-.12, .012) for r, d in ((3.1, -.48), (3.42, -.48), (3.42, .48), (3.1, .48))], STONE, 2, None)
             hx([L(r, d, o["y"] + 1.30 + e) for e in (.01, .22) for r, d in ((3.1, -.46), (3.345, -.46), (3.345, .46), (3.1, .46))], BRICK, 1, None)
     s, c = cs(180)
-    hx([(d, 2.62 + e, -r) for e in (0, .34) for r, d in ((3.1, -.95), (3.37, -.95), (3.37, .95), (3.1, .95))], BRICK, 2, None)
+    # portal i granit runt dörren: karmen ligger i liv med den i stället för framför teglet (ärende 53)
+    for x0, x1, y0, y1 in ((-1.08, -.815, -BURY, 2.71), (.815, 1.08, -BURY, 2.71), (-1.16, 1.16, 2.71, 3.02)):
+        hx([(x, y, -z) for y in (y0, y1) for z, x in ((3.1, x0), (3.465, x0), (3.465, x1), (3.1, x1))], STONE, 2, "concrete", "portal")
     # ---------------- utkragning, trumma, gesims
     RD, RDI, YW = 4.6, 4.25, 21.0
     for (r0, y0), (r1, y1) in zip([(3.28, 13.7), (3.42, 13.9), (3.42, 14.15), (4.6, 15.75)], [(3.42, 13.9), (3.42, 14.15), (4.6, 15.75), (4.6, YT - .25)]):
@@ -498,7 +503,10 @@ else:
             hx([L(rr, d, y) for y in (y0, y1) for rr, d in ((3.3, -.13), (r, -.13), (r, .13), (3.3, .13))], BRICK, 2, None)
     ring([(4.55, 15.45), (4.70, 15.45), (4.70, 15.72), (4.55, 15.72)], BRICK, None, BRICK, BRICK, 2, None)
     drum = [add("window", "w142", 30 * k + 15, (RD + RDI) / 2, RD - RDI, YT + 1.0, 1.30, 1.42, "trumma") for k in range(12)]
-    rwall(RDI, RD, YT - .25, YW + .2, drum, BRICK, INNER, BRICK, 2, "brick", YW + .5)
+    RDM = RDI + .225
+    YM = YW + .5 - .3 * (RDM - RDI) / (RD - RDI)
+    rwall(RDM, RD, YT - .25, YW + .2, drum, BRICK, None, BRICK, 2, "brick", YM)
+    rwall(RDI, RDM, YT - .25, YM, drum, None, INNER, INNER, 2, "brick", YW + .5)
     for o in drum:
         s, c = cs(o["a"])
         L = lambda r, d, y: (s * r + c * d, y, c * r - s * d)             # noqa: E731

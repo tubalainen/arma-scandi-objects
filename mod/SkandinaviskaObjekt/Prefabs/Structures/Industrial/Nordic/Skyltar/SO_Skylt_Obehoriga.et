@@ -1,0 +1,13 @@
+GenericEntity : "{58195412A5EB24B0}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_NoEntry.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{5AC279355C1509A4}" {
+     SourceMaterial "SignIndustrial_01_Vertical_46BD5E84F69AAB12"
+     AssignedMaterial "{FBCA540D3F6EAE59}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Obehoriga.emat"
+    }
+   }
+  }
+ }
+}

@@ -288,7 +288,7 @@ def pab_mats():
 SI = "Prefabs/Props/Signs/Industrial/SignIndustrial_"
 SK30, SK10, SK02 = "SignIndustrial_01_Vertical_46BD5E84F69AAB12", "SignIndustrial_01_4002D253584655EF", "SignIndustrial_02"
 SVENSKA = {**{"30x20_1_" + a: (SK30, b) for a, b in (("Electricity", "El"), ("ExitLeft", "Utgang"), ("FireHazard", "Brand"), ("Glasses", "Glasogon"), ("Gloves", "Handskar"),
-                                                     ("Helmet", "Hjalm"), ("NoExtinguish", "EjVatten"), ("NoSmoking", "Rokning"), ("Headset", "Horselskydd"), ("Infirmary", "ForstaHjalpen"))},
+                                                     ("Helmet", "Hjalm"), ("NoExtinguish", "EjVatten"), ("NoSmoking", "Rokning"), ("Headset", "Horselskydd"), ("Infirmary", "ForstaHjalpen"), ("NoEntry", "Obehoriga"))},
            "10x30_1_ExitLeft": (SK10, "UtgangLang"), "10x30_1_NoEntry": (SK10, "Tilltrade"),
            **{a: (SK02, "Text") for a in ("20x20_1_WC", "25x40_1_Alcohol", "25x40_1_Cleanliness", "30x100_1_NoParking", "30x100_1_Weight", "50x70_1_Energy", "50x70_1_NoClimbing", "50x70_1_Security")}}
 

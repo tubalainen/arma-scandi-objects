@@ -125,7 +125,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 1.951 2.35 7.425
    angles 0 0 0
   }
-  GenericEntity : "{58195412A5EB24B0}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_NoEntry.et" {
+  GenericEntity : "{2041AA969B6FF354}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et" {
    ID "AF0CDC498FFCCB6D"
    coords -0.1 1.75 7.41
    angles 0 0 0

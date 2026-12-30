@@ -127,8 +127,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
    ID "D357DDBC5A136D3C"
-   coords -0.971 2.55 3.18
-   angles 0 343 0
+   coords -1.508 2.55 2.963
+   angles 0 333 0
   }
   DecalEntity : "{EE58596A0C85394E}Prefabs/Decals/Fluids/Decal_OilStain_01_small.et" {
    ID "703A39B1EF0D39C1"
@@ -428,10 +428,10 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    angles 0 150 6
    scale 0.4
   }
-  GenericEntity : "{58195412A5EB24B0}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_NoEntry.et" {
+  GenericEntity : "{2041AA969B6FF354}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et" {
    ID "3255A882B7F5F381"
-   coords 1.077 1.95 3.127
-   angles 0 19 0
+   coords 1.45 1.95 2.972
+   angles 0 26 0
   }
  }
 }

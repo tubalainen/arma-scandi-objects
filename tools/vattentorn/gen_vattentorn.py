@@ -273,8 +273,8 @@ def tower(kind):
         place("ChairOld_01", x, z, 300, YT)
         for a in (0, 90, 180, 270):
             onwall("LightWall_01", a, YT + (2.27 if a == 90 else 2.05), True, False, rd)
-        x, z = pol(3.3 * math.cos(math.radians(1)), 163)
-        place("LightWall_01", x, z, 163, 2.55, True, True, False)
+        x, z = pol(3.3 * math.cos(math.radians(1)), 153)
+        place("LightWall_01", x, z, 153, 2.55, True, True, False)
 
     def corners(f, g=0.0):
         return [(f[1] + p[0], f[2] + p[1]) for p in (rot(i * (f[3] + g), j * (f[4] + g), f[5]) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)))]
@@ -436,8 +436,8 @@ def tower(kind):
             dekal(DIRT, x, z, YT, g)
         x, z = pol(4.2, 150)
         klotter("William", x, YT + 1.05, z, 330, .4, 6)
-        x, z = pol(math.sqrt(3.3 ** 2 - .14 ** 2), 199)
-        place("SignIndustrial_30x20_1_NoEntry", x, z, 199, 1.95, True, True, False)
+        x, z = pol(math.sqrt(3.3 ** 2 - .14 ** 2), 206)
+        place("SignIndustrial_30x20_1_NoEntry", x, z, 206, 1.95, True, True, False)
 
     # ---------------- tavlor och affischer: bara raka, hela väggar i driftrummet
     def hang(name, x, z, yaw, yc):
