@@ -447,7 +447,7 @@ def kyrk():
 def lagg():
     sk = {**I.SKOTT, "SO_Midsommarstang": "gm_stang"}
     I.bilder(sk)
-    if not K.imp((), [K.SRC / I.BILD / f"{n}.tif" for n in sk]):
+    if not I.bygg_bilder(sk):
         return False
     for f in (K.MOD / K.A / "Data").glob("SO_*.emat.meta"):                      # metafiler från gamla vindprov: deras material finns inte
         if re.fullmatch(r"SO_([GST]\d+|Lag)\.emat\.meta", f.name) and not f.with_suffix("").exists():
