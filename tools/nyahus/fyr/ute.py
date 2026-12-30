@@ -19,9 +19,9 @@ def skylt(n, x, z, b, h, y, ram=SV): lada(x - b / 2 - .012, x + b / 2 + .012, y,
 
 
 def skylt_rund(n, v, z, b, h, R, ram=SV):
-    """Skylt som är böjd efter den runda väggen. R = väggens radie; plattan går in i putsen så att ingen springa syns."""
+    """Skylt som är böjd efter den runda väggen. R = väggens radie; plattan går in i putsen så att ingen springa syns. Den lilla fyrens vägg är bara 2,5 cm tjock, så inte längre in än 12 mm."""
     k = form.nn(8, 4); hv = math.degrees((b / 2 + .012) / R); vk = [v - hv + 2 * hv * i / k for i in range(k + 1)]; q = lambda a, r: (r * sin(math.radians(a)), r * cos(math.radians(a)))
-    P = [q(a, R - .03) for a in vk]; Y = [q(a, R + .016) for a in vk]; platta(P + Y[::-1], z - h / 2 - .012, z + h / 2 + .012, ram, .002)
+    P = [q(a, R - .012) for a in vk]; Y = [q(a, R + .016) for a in vk]; platta(P + Y[::-1], z - h / 2 - .012, z + h / 2 + .012, ram, .002)
     a0, b0, a1, b1 = form.R[n]; hb = math.degrees(b / 2 / R); w = [v - hb + 2 * hb * i / k for i in range(k + 1)]
     for i in range(k):
         A, B = q(w[i], R + .0185), q(w[i + 1], R + .0185); u0, u1 = (a1 + (a0 - a1) * j / k for j in (i, i + 1)); m = math.radians((w[i] + w[i + 1]) / 2)
