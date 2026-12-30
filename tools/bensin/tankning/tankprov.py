@@ -2,7 +2,7 @@ r"""Prov av tankning vid bensinpumparna, med server och två klienter (könamn n
 
     python tools\bensin\tankning\tankprov.py torr        skriver bara provaddonet
     python tools\bensin\tankning\tankprov.py [mapp]      väntar på turen, packar provaddonet och kör. mapp = packad mod (standard .tmp\publik_packad, bara läsning)
-    ... bara=mack_lut,var_pump_lut                       bara de uppställningarna
+    ... bara=mack,var_pump                               bara de uppställningarna
     python tools\bensin\tankning\tankprov.py las         tabell ur senaste körningen
 Spelets egen pump står i samma lägen som kontroll. Modden ändras inte. Rör bara processer som provet startat."""
 import re, shutil, subprocess, sys, time
@@ -22,8 +22,7 @@ SPUMP = "{A4D0B331414901A5}Prefabs/Structures/Commercial/FuelStations/FuelStatio
 SMACK = "{9269BD1B6BF3A441}Prefabs/Structures/Commercial/FuelStations/FuelStation_E_01/FuelStation_E_01_V1.et"
 # namn, läge, resurs, x, z, vridning, pumpar där klienten också tankar
 RIGGAR = [("spel_pump", "S", SPUMP, 700, 2575, 0, "0"), ("var_pump", "S", EPUMP, 750, 2600, 0, "0"), ("var_pump_gm97", "R", EPUMP, 800, 2600, 97, "0"), ("zon_pump", "S", ZON, 850, 2625, 0, "0"),
-          ("mack", "S", EMACK, 900, 2625, 0, "0,1"), ("mack_gm97", "R", EMACK, 960, 2625, 97, "2,3"), ("mack_karta", "K", MACK, 1025, 2675, 180, "0"), ("spel_mack", "S", SMACK, 1075, 2675, 0, "0"), ("var_pump_karta", "K", PUMP, 1125, 2700, 30, "-"),
-          ("spel_pump_lut", "L", SPUMP, 0, 0, 0, "0"), ("var_pump_lut", "L", EPUMP, 0, 0, 0, "0"), ("mack_lut", "L", EMACK, 0, 0, 0, "-")]
+          ("mack", "S", EMACK, 900, 2625, 0, "0,1"), ("mack_gm97", "R", EMACK, 960, 2625, 97, "2,3"), ("mack_karta", "K", MACK, 1025, 2675, 180, "0"), ("spel_mack", "S", SMACK, 1075, 2675, 0, "0"), ("var_pump_karta", "K", PUMP, 1125, 2700, 30, "-")]
 BARA = next((a[5:].split(",") for a in sys.argv if a.startswith("bara=")), None); sys.argv = [a for a in sys.argv if not a.startswith("bara=")]
 RIGGAR = [r for r in RIGGAR if not BARA or r[0] in BARA]
 KLASS = {"et": "EntityPrefab", "ent": "ENT"}
