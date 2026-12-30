@@ -132,12 +132,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{530C3C02C09C6B68}Prefabs/Props/Furniture/CabinetMetal_01_Base.et" {
    ID "FAD7297066DB88F4"
-   coords 12 0.15 1.44
+   coords 11.95 0.15 1.44
    angles 0 0 0
   }
   GenericEntity : "{9A0A7B399D8AEEA0}Prefabs/Props/Civilian/Freezer_01.et" {
    ID "AE76740FDA7FDE83"
-   coords 11.12 0.16 1.551
+   coords 11.07 0.16 1.551
    angles 0 0 0
   }
   GenericEntity : "{BCE07A58672955B9}Prefabs/Props/Civilian/Bucket_01.et" {

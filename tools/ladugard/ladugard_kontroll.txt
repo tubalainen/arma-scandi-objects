@@ -1,5 +1,5 @@
 OK  Tavla_Small_BonadMorgonstund på hel, fri vägg 
-FEL Affisch_Fika på hel, fri vägg ['CabinetMetal_01_Base']
+OK  Affisch_Fika på hel, fri vägg 
 OK  Affisch_Allemansratten på hel, fri vägg 
 OK  Affisch_Loppis på hel, fri vägg 
 OK  Affisch_Dansband på hel, fri vägg 
@@ -13,7 +13,7 @@ OK  MilkCan_01 (-12.5 -4.5) krockar inte
 OK  MilkCan_01 (-12.1 -4.5) krockar inte 
 OK  MilkCan_01 (-12.5 -4.1) krockar inte 
 OK  MilkCan_01 (-12.1 -4.1) krockar inte 
-OK  CabinetMetal_01_Base (-12.0 -1.5) krockar inte 
+OK  CabinetMetal_01_Base (-11.9 -1.5) krockar inte 
 OK  Freezer_01 (-11.1 -1.6) krockar inte 
 OK  Bucket_01 (-10.2 -4.4) krockar inte 
 OK  SackUniversal_01_Pile (-11.9 3.7) krockar inte 

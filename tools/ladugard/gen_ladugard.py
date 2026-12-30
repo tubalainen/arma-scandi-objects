@@ -267,8 +267,8 @@ put("Bucket_02", -4.60, 2.05, 0, F0 + 0.06)
 put("Sink_01", -11.0, -4.7, 0, F0, "wall", raw=True)
 for x, z in ((-12.47, -4.46), (-12.07, -4.46), (-12.47, -4.06), (-12.07, -4.06)):
     put("MilkCan_01", x, z, 0 if x < -12.2 else 90)
-put("CabinetMetal_01_Base", -12.0, -1.18, 180, mode="wall")
-put("Freezer_01", -11.12, -1.18, 180, mode="wall")
+put("CabinetMetal_01_Base", -11.95, -1.18, 180, mode="wall")
+put("Freezer_01", -11.07, -1.18, 180, mode="wall")
 put("Bucket_01", -10.2, -4.4)
 # foderkammare (NV): säckar, våg, lår
 put("SackUniversal_01_Pile", -11.92, 3.68, 90, F0 - 0.09)
