@@ -17,6 +17,8 @@ class SO_GranskProv
 			if (h)
 				n = h.m_sName;
 			Print("[SO] GP SERVER header " + n + " startplatser " + SCR_SpawnPoint.GetSpawnPointsForFaction("CIV").Count().ToString() + " US " + SCR_SpawnPoint.GetSpawnPointsForFaction("US").Count().ToString());
+			if (System.IsCLIParam("soGm"))
+				GetGame().GetCallqueue().CallLater(Admin, 1000, true);
 			return;
 		}
 		FileHandle f = FileIO.OpenFile("$profile:bytt.txt", FileMode.WRITE);
@@ -43,6 +45,11 @@ class SO_GranskProv
 				return;
 			}
 			In(pc);
+			return;
+		}
+		if (System.IsCLIParam("soGm"))
+		{
+			GM();
 			return;
 		}
 		if (System.IsCLIParam("soBaraIn"))
@@ -76,6 +83,52 @@ class SO_GranskProv
 			s_iSumma = 0;
 			s_iMin = 9999;
 			s_iPlats++;
+		}
+	}
+
+	// klienten: samma väg som pausmenyns Game Master-knapp, före och efter att servern gjort spelaren till admin
+	static void GM()
+	{
+		s_iSek++;
+		SCR_EditorManagerEntity m = SCR_EditorManagerEntity.GetInstance();
+		if (s_iSek == 10 || s_iSek == 45)
+		{
+			if (!m)
+				Print("[SO] GP KLIENT fel: ingen editor");
+			else
+				Print("[SO] GP KLIENT gm admin " + SCR_Global.IsAdmin().ToString() + " redigera " + m.HasMode(EEditorMode.EDIT).ToString() + " begransad " + m.IsLimited().ToString() + " kan oppnas " + m.CanOpen().ToString());
+		}
+		if (s_iSek == 47)
+			Print("[SO] GP KLIENT gm oppnar " + SCR_EditorManagerEntity.OpenInstance().ToString());
+		SCR_ContentBrowserEditorComponent cb = SCR_ContentBrowserEditorComponent.Cast(SCR_ContentBrowserEditorComponent.GetInstance(SCR_ContentBrowserEditorComponent, false));
+		if (s_iSek == 60)
+		{
+			Print("[SO] GP KLIENT gm oppen " + SCR_EditorManagerEntity.IsOpenedInstance(false).ToString() + " lista " + (cb != null).ToString());
+			if (cb)
+				Print("[SO] GP KLIENT gm flik nr " + cb.SO_GetTabIndex().ToString() + " oppnas " + SCR_ContentBrowserEditorComponent.OpenBrowserInstance(cb.SO_GetTabIndex()).ToString());
+		}
+		if (s_iSek == 72)
+		{
+			int n = -1;
+			if (cb)
+				n = cb.GetFilteredPrefabCount();
+			Print("[SO] GP KLIENT gm objekt i fliken " + n.ToString());
+			Print("[SO] GP KLIENT klar");
+		}
+	}
+
+	// servern: spelaren blir admin 25 s efter att den fått en figur (samma roll som #login ger)
+	static void Admin()
+	{
+		array<int> ids = {};
+		GetGame().GetPlayerManager().GetPlayers(ids);
+		if (ids.IsEmpty() || !GetGame().GetPlayerManager().GetPlayerControlledEntity(ids[0]))
+			return;
+		s_iSek++;
+		if (s_iSek == 25)
+		{
+			GetGame().GetPlayerManager().GivePlayerRole(ids[0], EPlayerRole.ADMINISTRATOR);
+			Print("[SO] GP SERVER spelaren ar admin " + SCR_Global.IsAdmin(ids[0]).ToString());
 		}
 	}
 

@@ -204,15 +204,30 @@ def provciv():
     return prov((("klient1", "US", "US", "60"), ("klient3", "CIV", "12", "60")))
 
 
-def prov(kort=None):
+def provgm():
+    """En klient går in, servern gör den till admin, Game Master öppnas och fliken "Swedish Objects" räknas. Packar bara om provaddonet."""
+    src = provaddon()
+    shutil.rmtree(PROVPACK, ignore_errors=True)
+    PROVPACK.mkdir(parents=True)
+    if run([PY, KIT / "wb.py", "pack", src, PROVPACK / src.name, "--session", SESSION, "--work", TMP / "packwork2", "--addons-dir", f"{MODS},{PACK}"]).returncode:
+        return False
+    ok = prov((("klient1", "US", "US", "60"),), ["-soGm"])
+    t = wb.console_log(Path((TMP / "senaste.txt").read_text(encoding="utf-8")) / "klient1")
+    n = re.search(r"gm objekt i fliken (-?\d+)", t)
+    ok &= bool(n) and int(n[1]) > 300 and "gm oppen true" in t
+    print("GAME MASTER", "GODKÄNT" if ok else "INTE GODKÄNT", "objekt i fliken", n and n[1], flush=True)
+    return ok
+
+
+def prov(kort=None, extra=()):
     bas = TMP / "kor" / time.strftime("%m%d_%H%M%S")
     procs, prof, tider = [], {}, {}
-    gem = ["-addonsDir", f"{MODS},{PACK},{PROVPACK}", "-addons", PGUID, "-soDorrMp"]
+    gem = ["-addonsDir", f"{MODS},{PACK},{PROVPACK}", "-addons", PGUID, "-soDorrMp", *extra]
 
-    def start(n, exe, extra):
+    def start(n, exe, arg):
         prof[n] = bas / n
         prof[n].mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        p = subprocess.Popen([str(exe), *arg, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         procs.append(p)
         print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True)
         return p
@@ -253,13 +268,13 @@ def prov(kort=None):
                 p.kill()
                 p.wait()
     (bas / "tider.json").write_text(json.dumps(tider), encoding="utf-8")
-    return las(bool(kort))
+    return las(len(kort) if kort else False)
 
 
 def las(kort=False):
     bas = Path((TMP / "senaste.txt").read_text(encoding="utf-8"))
     L = {n: wb.console_log(bas / n) for n in ("server", "klient1", "klient2", "klient3") if (bas / n).exists()}
-    ok, T, A = len(L) == (3 if kort else 4), collections.defaultdict(dict), collections.defaultdict(dict)
+    ok, T, A = len(L) == (kort + 1 if kort else 4), collections.defaultdict(dict), collections.defaultdict(dict)
     ALLVAR = re.compile(r"RplCreationError|Number of items mismatch|Client event Disconnected|SCRIPT +\(E\)|DM KLIENT fel|GP KLIENT fel|JIP error|kicked", re.I)
     if "server" in L:                                         # spelets förrådsstation kan starta just när provet river den första världen; en vanlig server byter aldrig
         fore, byt, resten = L["server"].partition("GP SERVER byter uppdrag")
@@ -316,12 +331,12 @@ def min_tur():
     return q[0].split("|")[0].strip() == SESSION and go.split("|")[0].strip() == SESSION and not (WBQ / "wb.lock").exists()
 
 
-STEG = dict(kolla=kolla, bilder=bilder, murar=murar, strand=strand, provciv=provciv, packa=packa, prov=prov)
+STEG = dict(kolla=kolla, bilder=bilder, murar=murar, strand=strand, provciv=provciv, provgm=provgm, packa=packa, prov=prov, slutprov=lambda: __import__("slutprov").main())
 
 
 def main():
     if sys.argv[1] in ("las", "vyer", "provaddon"):
-        return 0 if globals()[sys.argv[1]](*(["kort"] if sys.argv[2:] == ["kort"] else [])) is not False else 1
+        return 0 if globals()[sys.argv[1]](*([2] if sys.argv[2:] == ["kort"] else [])) is not False else 1
     steg = sys.argv[1].split(",")
     assert all(s in STEG for s in steg)
     while not min_tur():
