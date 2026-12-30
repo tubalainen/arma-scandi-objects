@@ -484,7 +484,7 @@ def foto3():
             L += [f"2500 kam T1 {x} {1.1 + h} {z} 0 {.45 + h} 0", f"500 bild nara_{o}_{i}"]
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")
-    return K.spel(rensa=False)
+    return K.spel(rensa=False) and listbilder()
 
 
 def nat():
@@ -499,10 +499,15 @@ def kyrk():
     return K.spel(rensa=False)
 
 
-def lagg():
+def listbilder():
+    """Bygger .edds i provaddonet av de granskade fotona."""
     sk = {**I.SKOTT, "SO_Midsommarstang": "gm_stang"}
     I.bilder(sk)
-    if not I.bygg_bilder(sk):
+    return I.bygg_bilder(sk)
+
+
+def lagg():
+    if not listbilder():
         return False
     for f in (K.MOD / K.A / "Data").glob("SO_*.emat.meta"):                      # metafiler från gamla vindprov: deras material finns inte
         if re.fullmatch(r"SO_([GST]\d+|Lag)\.emat\.meta", f.name) and not f.with_suffix("").exists():
