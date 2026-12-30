@@ -127,8 +127,26 @@ def murar():
     return bilder(True)
 
 
-def bilder(bara_murar=False):
-    vyer(bara_murar)
+def strand():
+    """Bara sjöbodarna och båthusen: landsidan, och vattensidan (+Z) där porten ska synas."""
+    S = []
+    for t in P()["ting"]:
+        if t["avd"].startswith("Sjö") and "Eka" not in t["namn"]:
+            for sida, plus in (("vatten", 0), ("land", 180)):
+                w = math.radians(t["yaw"] + plus + 25)
+                x, z = t["x"] + 17 * math.sin(w), t["z"] + 17 * math.cos(w)
+                y = max(U.mark(x, z), 0) + 4
+                v = (t["x"] - x, 2 - y, t["z"] - z)
+                n = math.hypot(*v)
+                S.append(f"{sida}{t['nr']}|{x:.2f} {y:.2f} {z:.2f}|" + " ".join(f"{i / n:.3f}" for i in v))
+    return bilder(rader=S)
+
+
+def bilder(bara_murar=False, rader=None):
+    if rader:
+        (TMP / "shots.txt").write_text("\n".join(rader) + "\n", encoding="utf-8")
+    else:
+        vyer(bara_murar)
     shutil.rmtree(TMP / "shots", ignore_errors=True)
     return not run([PY, KIT / "capture.py", "--project", K.ADDON, "--world", VARLD, *DEP, "--shots", TMP / "shots.txt", "--out-dir", TMP / "shots", "--work", TMP / "cap", "--settle", "20", "--settle-next", "2",
                     "--session", SESSION, "--timeout", "900"]).returncode
@@ -278,7 +296,7 @@ def min_tur():
     return q[0].split("|")[0].strip() == SESSION and go.split("|")[0].strip() == SESSION and not (WBQ / "wb.lock").exists()
 
 
-STEG = dict(kolla=kolla, bilder=bilder, murar=murar, packa=packa, prov=prov)
+STEG = dict(kolla=kolla, bilder=bilder, murar=murar, strand=strand, packa=packa, prov=prov)
 
 
 def main():
