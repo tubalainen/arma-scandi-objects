@@ -306,7 +306,7 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 20 if "nat" in steg else 12)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg else 12)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):

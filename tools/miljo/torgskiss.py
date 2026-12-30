@@ -16,7 +16,7 @@ S.render.resolution_x, S.render.resolution_y = 1500, 1000
 mark = bpy.data.objects["mark"]
 mark.data.materials.clear()
 mark.data.materials.append(bild.material("grus", (.085, .080, .072), 0, .95))      # neutral grå mark: torgen har ingen egen stenläggning
-VY = {"SO_Torg_Stortorget": ((4.4, 10.6, 1.7), (-.4, 0, 1.5), 22), "SO_Torg_Torgdagen": ((-3.4, 9.6, 1.7), (1.6, 0, 1.4), 24), "SO_Torg_Lilla": ((-.6, 8.4, 1.7), (.8, 0, 1.2), 28)}
+VY = {"SO_Torg_Stortorget": ((4.4, 10.6, 1.7), (-.4, 0, 1.5), 22), "SO_Torg_Torgdagen": ((-4.6, 10.4, 1.7), (1.6, 0, 1.3), 22), "SO_Torg_Lilla": ((-.6, 8.4, 1.7), (.8, 0, 1.2), 28)}
 for namn, (fran, till, lins) in VY.items():
     if VAL and namn not in VAL:
         continue
