@@ -734,7 +734,7 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
   - Grästuvan (#18) är borta på samma plats där den syntes förut, och i 8 graders slänt. Lösningen är en dold kjol under marken utanför muren (`fontan.py`).
   - Stången: blommorna syns tydligt på 30 m. På 15 m syns de i kransarna men svagt på stammen. Över 60 m finns ingen fri bild, sikten skyms på alla provade håll.
   - `Blom` och `Blom3` blev ljusare (0.20 till 0.33-0.35). `dampa.py` läser texturen ur `mod\`, och vid första installationen fanns den inte där, så reservvärdet användes. Kör `dampa` en gång till när nya texturer har kommit in i `mod\`.
-  - Tolv lösa `SO_G*/S*/T*/Lag.emat.meta` ligger kvar i `mod\` på datorn (inte på GitHub): `installera()` kopierade tillbaka dem från provaddonet. De är borta ur provaddonet nu. Ta bort dem ur `mod\` i nästa köslot.
+  - Tolv lösa `SO_G*/S*/T*/Lag.emat.meta` ligger kvar i `mod\` på datorn (inte på GitHub): `installera()` kopierade tillbaka dem från provaddonet. De är borta ur provaddonet nu. Ta bort dem ur `mod\` i nästa köslot. Borttagna 2026-12-30.
 - **LOD:** midsommarstången 45 000 / 27 000 / 12 000 / 1 900 trianglar.
 - **Kön:** `vanta_tur()` skriver raden i `queue.txt` och godtar bara ett GO som är nyare än raden. Lägg ingen rad för hand.
 - **In i `mod\`:** `in_i_mod.py bada bilder`, sedan `in_i_mod.py bada slot[,nat]` (hela etappen i en köplats). Efteråt `gen_objektlista.py`.
@@ -799,6 +799,7 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - Pusha inte till main. Egen gren i egen worktree, bara egna ändringar, ärendets nummer i varje commit. Merga inget utan ägarens ja.
 
 ### Miljöobjekt etapp 2: arbetssätt (ärende 16, 2026-12-29)
+- **Installerad i `mod\` 2026-12-30 18:21 och provad ur modden** (`stad_prov.py slot in,mod` och `mod2` för torgen, som inte får plats i samma prov). 65 nya registerrader. Fontänens ljud (#50) mätt: 0,096 före flytten, 0,015 på gamla platsen, 0,106 på nya. PR 31, väntar på ägarens ja.
 
 - **Städa efter varje omgång.** Disken Q: tog slut 2026-12-29 och då kunde texturer inte sparas. Ta bort `shots*`, `packad`, `imp`, `kor`, bakade `.npy`, `.blend1` och bildark i `.tmp\miljo` när omgången är provad, och resten när etappen är klar. Behåll `fbx`, `in`, `addons` och `hbm` tills dess.
 - En egen worktree är 4,3 GB. Med `git sparse-checkout set --cone` och bara miljömapparna blir den under 1 GB. Ta bort den med `git worktree remove` när grenen är pushad och klar.
