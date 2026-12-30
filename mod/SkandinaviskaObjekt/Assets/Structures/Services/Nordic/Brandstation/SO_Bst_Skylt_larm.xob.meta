@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{2A52B46DE38C0F57}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Skylt_larm.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{12B56C98E52FF51C}" {
+     SourceMaterial "SO_Bst_grafik_FAA78E1F13842998"
+     AssignedMaterial "{FAA78E1F13842998}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_grafik.emat"
+    }
+    MaterialAssignClass "{DA83F8B5F4CB5355}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Skylt_larm {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

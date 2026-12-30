@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A8D9DAC940933B63}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_lyse.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

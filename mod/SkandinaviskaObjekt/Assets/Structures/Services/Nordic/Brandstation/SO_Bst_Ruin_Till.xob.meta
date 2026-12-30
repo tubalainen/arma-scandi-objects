@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{C90DE0E2D0F3C2F3}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Ruin_Till.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B8BDC7863F41ECBA}" {
+     SourceMaterial "SO_Bst_btrapp_3E37D466099F7CBB"
+     AssignedMaterial "{919176351BD282B1}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_btrapp.emat"
+    }
+    MaterialAssignClass "{0CDD9CCBDDF1FF85}" {
+     SourceMaterial "SO_Bst_tegel_E5EBF6F474832CF8"
+     AssignedMaterial "{3C0EA9D7D5866790}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_tegel.emat"
+    }
+    MaterialAssignClass "{EB98BBCCEC9E4A20}" {
+     SourceMaterial "SO_Fsk_betong_ED873E20C9A3EE5C"
+     AssignedMaterial "{8524E82DB1D8F69C}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Fsk_betong.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Ruin_Till {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bst_Ruin_Till {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bst_Ruin_Till_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "D39DD4803E3A1101"
+ components {
+  MeshObject "{1BDDC50358665C40}" {
+   Object "{130FE0E4F2564605}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Trasmatta.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{173A83B4801D4724}" {
+  }
+ }
+}

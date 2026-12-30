@@ -1,0 +1,98 @@
+MetaFileClass {
+ Name "{55033F128B9824CA}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Tillbygge.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B2581DF6BE504000}" {
+     SourceMaterial "SO_Bst_btrapp_3E37D466099F7CBB"
+     AssignedMaterial "{919176351BD282B1}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_btrapp.emat"
+    }
+    MaterialAssignClass "{903A7E7EB248E0D4}" {
+     SourceMaterial "SO_Bst_glas_DABB2869BFDD519B"
+     AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"
+    }
+    MaterialAssignClass "{C36163ED0D74010C}" {
+     SourceMaterial "SO_Bst_grafik_FAA78E1F13842998"
+     AssignedMaterial "{B74DA4691C71D84A}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_grafik.emat"
+    }
+    MaterialAssignClass "{AB0735860F24B948}" {
+     SourceMaterial "SO_Bst_platrod_34F871B001882C44"
+     AssignedMaterial "{C6F1C641B4862E44}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_platrod.emat"
+    }
+    MaterialAssignClass "{676C5862D1C09048}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{437F7475A8A4D1F9}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{63F67BD8F2C0F716}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{B9133602C78F2D78}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{4431AEDB82783930}" {
+     SourceMaterial "SO_Bst_tband_7E827AAEBB259551"
+     AssignedMaterial "{7E827AAEBB259551}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_tband.emat"
+    }
+    MaterialAssignClass "{566E7C520D8E2C77}" {
+     SourceMaterial "SO_Bst_tegel_E5EBF6F474832CF8"
+     AssignedMaterial "{3C0EA9D7D5866790}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_tegel.emat"
+    }
+    MaterialAssignClass "{51F10F598DD698AB}" {
+     SourceMaterial "SO_Bst_tputs_9E92FCA852184B5F"
+     AssignedMaterial "{9E92FCA852184B5F}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_tputs.emat"
+    }
+    MaterialAssignClass "{B3924F1D8AAC17FD}" {
+     SourceMaterial "SO_Fsk_betong_ED873E20C9A3EE5C"
+     AssignedMaterial "{8524E82DB1D8F69C}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Fsk_betong.emat"
+    }
+    MaterialAssignClass "{44B22B6A2141A42E}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{D296593BB708CE38}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{8C8CAF7B3161E7B2}" {
+     SourceMaterial "SO_Fsk_malat_gra_FACDE011F027A674"
+     AssignedMaterial "{FACDE011F027A674}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gra.emat"
+    }
+    MaterialAssignClass "{100B3C37D032D384}" {
+     SourceMaterial "SO_Fsk_malat_ljus_601C272FAA78CE16"
+     AssignedMaterial "{601C272FAA78CE16}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_ljus.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Tillbygge {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bst_Tillbygge {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bst_Tillbygge_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

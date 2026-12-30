@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{919176351BD282B1}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_btrapp.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

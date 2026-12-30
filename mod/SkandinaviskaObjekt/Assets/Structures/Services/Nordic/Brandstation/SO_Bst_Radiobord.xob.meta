@@ -1,0 +1,82 @@
+MetaFileClass {
+ Name "{4A517B8291C7FED1}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Radiobord.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{259D305EDD00C2A5}" {
+     SourceMaterial "SO_Bst_grafik_FAA78E1F13842998"
+     AssignedMaterial "{FAA78E1F13842998}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_grafik.emat"
+    }
+    MaterialAssignClass "{A271CC83E72F3C0D}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{4BB65186FB2C5CAD}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{6734E9B6D216B669}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{C62C2B42B2474D42}" {
+     SourceMaterial "SO_Bst_rostfri_DF88FEAF394180D0"
+     AssignedMaterial "{DF88FEAF394180D0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_rostfri.emat"
+    }
+    MaterialAssignClass "{9AAB7247A24C1FD7}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{A757DEC0F132B9B5}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{A24CCA4D165B3D49}" {
+     SourceMaterial "SO_Fsk_malat_gra_FACDE011F027A674"
+     AssignedMaterial "{FACDE011F027A674}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gra.emat"
+    }
+    MaterialAssignClass "{49762A3636F38190}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Radiobord {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bst_Radiobord {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bst_Radiobord_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

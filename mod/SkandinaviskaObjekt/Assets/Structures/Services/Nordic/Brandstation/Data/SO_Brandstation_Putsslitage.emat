@@ -1,0 +1,4 @@
+MatPBRDecal : "{A1DF3F6767BA64A2}Assets/_SharedData/Decals/ST_Decal_Structures_Interior.emat" {
+ Color .60 .52 .40 1
+ AlphaMul 0.4
+}

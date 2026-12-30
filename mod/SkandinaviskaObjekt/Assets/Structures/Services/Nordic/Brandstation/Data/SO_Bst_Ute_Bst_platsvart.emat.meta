@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{437F7475A8A4D1F9}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_platsvart.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

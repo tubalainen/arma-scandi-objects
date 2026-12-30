@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "BE9AB7161DEB8761"
+ components {
+  MeshObject "{84C8A6840CF5FBB4}" {
+   Object "{D40CC5EC1CF96EC1}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Port_V.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{93A704F341B051EB}" {
+  }
+ }
+}

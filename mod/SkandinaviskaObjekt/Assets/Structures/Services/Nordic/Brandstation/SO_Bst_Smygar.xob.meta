@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{C289A06C30B2D9B6}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Smygar.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{501142273E797742}" {
+     SourceMaterial "SO_Fsk_malat_gra_FACDE011F027A674"
+     AssignedMaterial "{FACDE011F027A674}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gra.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Smygar {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

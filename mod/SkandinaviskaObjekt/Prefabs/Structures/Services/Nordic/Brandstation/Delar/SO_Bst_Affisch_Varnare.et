@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "BBC1F0D3F5433285"
+ components {
+  MeshObject "{DF603ABD708B8916}" {
+   Object "{6FA1963B9EB85298}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Affisch_Varnare.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{5C62A079DCA3CCA3}" {
+  }
+ }
+}

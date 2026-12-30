@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{ED366E187724E30C}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Gavel.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{11A93177E83C5C56}" {
+     SourceMaterial "SO_Bst_platrod_34F871B001882C44"
+     AssignedMaterial "{C6F1C641B4862E44}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_platrod.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Gavel {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

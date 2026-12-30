@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1B3D0C9F367812F0}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Lysror.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

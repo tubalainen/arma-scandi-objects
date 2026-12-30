@@ -1,0 +1,53 @@
+GenericEntity : "{0BB684BD42CCD7E1}Prefabs/Structures/BuildingParts/Doors/DoorSet_Garage_E_03_EXT.et" {
+ ID "51DEB810936D4A06"
+ components {
+  MeshObject "{61B367470698533A}" {
+   Materials {
+    MaterialAssignClass "{4527E0521F57BF98}" {
+     SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle"
+     AssignedMaterial "{3FC0C90B06EB9702}Assets/Structures/BuildingsParts/Doors/Data/door_garage_e_02_EXT_COV_Metal_06.emat"
+    }
+    MaterialAssignClass "{E02071EA10DBE6C3}" {
+     SourceMaterial "door_garage_e_02_EXT_COV_Metal_04_handle_INT"
+     AssignedMaterial "{676DFD6FC608B88F}Assets/Structures/BuildingsParts/Doors/Data/door_garage_e_02_EXT_COV_Metal_06_INT.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity {
+   ID "5864884E712012FA"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     TestCollider "UTM_Bst_Port_H"
+    }
+    MeshObject "{309366462BDAFB24}" {
+     Object "{4D5EEA22CB45F670}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Port_H.xob"
+    }
+   }
+   {
+    GenericEntity : "{A6A066FDB58FF6EB}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Port_H.et" {
+     ID "CC555B8EE63E985B"
+     coords 0 0 0
+    }
+   }
+  }
+  GenericEntity {
+   ID "5864884E7120121A"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     TestCollider "UTM_Bst_Port_V"
+    }
+    MeshObject "{309366462BDAFB24}" {
+     Object "{2E3DBEC4DC248908}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Port_V.xob"
+    }
+   }
+   {
+    GenericEntity : "{C87F2A966CC9B2CA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Port_V.et" {
+     ID "493457BC0F32F767"
+     coords 0 0 0
+    }
+   }
+  }
+ }
+}

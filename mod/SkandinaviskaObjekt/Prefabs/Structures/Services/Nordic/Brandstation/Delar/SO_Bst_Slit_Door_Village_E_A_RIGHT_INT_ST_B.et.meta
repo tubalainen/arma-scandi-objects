@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7F82804AE421619A}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_ST_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}
