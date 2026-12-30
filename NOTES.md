@@ -890,3 +890,16 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - Låset har inget med Workbench-kön (`Q:\Claude\wb`) att göra: lägg inga renderingsrader där. Rendera inte medan ett eget prov går i Workbench.
 - `tools\miljo\grafik.py` väljer OptiX, stänger av processorn som räkneenhet och tar bort brus på kortet. Mätt i ett tungt prov: kortet oftast 90-100 %, cirka 95 W, 4-5,5 GB, en processortråd av tolv.
 - Modellbygget (numpy, voxel-remesh, Python) går på processorn. Gör småsten med grövre nät (`saga_delar.sten(..., fin=.38)`) och återanvänd ett fyrtiotal olika stenar i stället för hundratals: gravljusen gick från 43 till 4 s.
+
+## Miljöobjekt etapp 3 (#17): läget vid pausen 2026-12-30
+
+- **Klart:** alla åtta objekten i Blender, med rättningarna på vårdkasen, glasskiosken, lyktorna utan stolpar och sjöjungfruns sten. Bilderna ligger på bildsidan. Inget av etapp 3 är importerat i Workbench eller ligger i `mod\`.
+- **Halvfärdigt:** `tools\miljo\saga_spel.py` gör om `.tmp\miljo\e3\*.blend` till spelmodeller (gles modell, UV, bakning av objektens egna material, tre avståndsnivåer, kollision). Första körningen, `Gravljus`, stannade i `hamta()`: i `vaxlys` skickas `("ljus", "plast")` till `np.char.startswith`, som inte tar en tupel så. Gör två anrop och slå ihop dem med `|`. Ingen modell är gjord än, och resten av skriptet är oprovat.
+- **Oprovat:** `glasskiosk.py` har fått `BADE=1` (öppen och stängd lucka i samma fil, `glasskiosk_spel.blend`). Den nya koden är inte körd. Kör om bilden `lucka` och jämför innan den används.
+- **Körs så:** `python tools\miljo\rendera.py bash tools/miljo/saga_spel.sh <karta> nat,baka,export`. Kartorna står i `KARTA`. Allt hamnar i `.tmp\miljo\e3spel`.
+- **Nästa steg:**
+  1. Rätta `vaxlys` och få ett tänt gravljus hela vägen till ett provaddon.
+  2. Skriv `saga_tex.py` (.npy till .tif, luckorna fyllda från grannarna) och `gen_e3.py` (bara etapp 3). `gen_miljo.py in` går inte att köra, för texturerna från etapp 1 och 2 är städade.
+  3. Skriv ett litet skript som släcker ljuset på avstånd (`LightEntity.SetEnabled`). `LightEntity` har ingen egen avståndsgräns. `run_miljo.bygg()` och `in_i_mod.installera()` tar i dag bara ett skript var.
+  4. Gör de andra sju, och prova sedan i Workbench genom kön: 30 tända ljus i samma bild, vårdkasens eld med rök och ljud, lyktorna som vajar.
+  5. Server med två spelare (en sen), listbilder, in i modden på grenen, städning.
