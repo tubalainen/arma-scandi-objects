@@ -395,6 +395,9 @@ def vag(m, vx, vz):
                     for sx in (1, -1):
                         G = [[(vx + sx * (H(y) - min(i_, H(y) * .5)), y0 + y - (.012 * i_ / .012 if y > .54 else 0), vz + .055 + sg * d) for y in Y] for d, i_ in ((d0, i0), (d1, i1))]
                         nat(m, G, "Lack", l, 0, (vx, y0 + .3, vz + .055), T=lambda j, i, Y=Y: (.2 + .3 * j, (Y[i] - .08) / .5))
+            y = Y[-1]                                                       # hjässan: utan den syns ett hål upptill
+            G = [[(vx + sx * (H(y) - min(i_, H(y) * .5)), y0 + y - i_, vz + .055 + sg * d) for sx in (-1, 1)] for d, i_ in ((.046, .012), (.040, .003), (0, 0))]
+            nat(m, G, "Lack", l, 0, (vx, y0 + .3, vz + .055), T=lambda j, i: (.2 + .3 * j, .9 + .05 * i))
         # kroppen: mjukt rundad låda, varv för varv
         n = (32, 16, 8)[l]
         ring = lambda y, k: [(vx + (.165 - k) * math.copysign(abs(cos(a)) ** .38, cos(a)), y0 + y, vz + (.130 - k) * math.copysign(abs(sin(a)) ** .38, sin(a))) for a in (2 * pi * i / n for i in range(n + 1))]
@@ -462,10 +465,13 @@ def torgstand():
 
 
 # ---------------------------------------------------------------- torgklockan
+TK = .068                                                                   # halva urhusets djup; visarna ligger strax framför tavlan
+
+
 class Visare(M):
     """Visarna på en tavla, med egna ben som vanillas anims/proc/Clock_hands.pap vrider efter spelets tid (samma sätt som moraklockan). Origo mitt i klockhuset; pekar mot tolv."""
     types = {"MESH", "EMPTY", "ARMATURE"}
-    PLAN = (("HourHand", .147), ("MinuteHand", .153))
+    PLAN = (("HourHand", TK + .012), ("MinuteHand", TK + .018))
 
     def mesh(s, name, faces, mats):
         N = "Torgklocka_Visare"
@@ -496,13 +502,13 @@ class Visare(M):
 
 def visare():
     m = Visare("Torgklocka_Visare")
-    for r0, r1, b0, b1, z in ((-.06, .235, .017, .011, .145), (-.075, .345, .012, .006, .151)):
+    for r0, r1, b0, b1, z in ((-.06, .235, .017, .011, TK + .010), (-.075, .345, .012, .006, TK + .016)):
         Q = [(-b0, r0), (b0, r0), (b1, r1), (-b1, r1)]
         A = [[(x, y, z + d) for x, y in Q] for d in (0, .004)]
         m.solid([A[0], A[1]] + [[A[0][i], A[0][(i + 1) % 4], A[1][(i + 1) % 4], A[1][i]] for i in range(4)], "KlockVisare", ALL, None)
-    q = [(.022 * sin(2 * pi * i / 12), .022 * cos(2 * pi * i / 12), .156) for i in range(12)]
+    q = [(.022 * sin(2 * pi * i / 12), .022 * cos(2 * pi * i / 12), TK + .021) for i in range(12)]
     m.face(q[::-1], [(p[0], p[1]) for p in q][::-1], (0, 0, 1), "KlockVisare", L01)
-    m.box(-.02, .02, -.02, .02, .09, .13, {"*": None}, col="metal")         # utan kropp säger spelet "Provided entity is not valid for procedural animation" och visarna står still
+    m.box(-.02, .02, -.02, .02, TK - .045, TK - .005, {"*": None}, col="metal")         # utan kropp säger spelet "Provided entity is not valid for procedural animation" och visarna står still
     m.build()
 
 
@@ -525,7 +531,7 @@ def klocka():
     svarv(m, [rund_ring(.068, 2.665, .034, .026)], K)
     svarv(m, [kurva([(.066, 2.70), (.080, 2.76), (.070, 2.84), (.050, 2.90), (.048, 2.97), (.085, 3.02), (.110, 3.045)], 3)], J)
     cylkol(m, .26, .24, -.95, .08, 8, "metal"), cylkol(m, .20, .17, .08, .72, 8, "metal"), cylkol(m, .10, .075, .72, 3.03, 8, "metal")
-    YC, R, T = 3.47, .43, .135
+    YC, R, T = 3.47, .43, TK
     for sg in (-1, 1):                                                      # två tavlor
         for l in ALL:
             n = (48, 28, 14)[l]
@@ -547,7 +553,7 @@ def klocka():
             flytta(m, n0, (0, 0, 0), 0, pi)
     m.solid([[(x, y, z) for x, y in [(R * sin(2 * pi * i / 12), YC + R * cos(2 * pi * i / 12)) for i in range(12)]] for z in (-T, T)]
             + [[(R * sin(2 * pi * a / 12), YC + R * cos(2 * pi * a / 12), z) for a, z in ((i, -T), (i + 1, -T), (i + 1, T), (i, T))] for i in range(12)], {"*": None}, col="metal")
-    m.box(-.11, .11, 3.035, 3.065, -.10, .10, J, col=None)
+    m.box(-.11, .11, 3.035, 3.065, -.075, .075, J, col=None)
     svarv(m, [kurva([(.075, YC + R + .012), (.070, YC + R + .045), (.035, YC + R + .075), (.030, YC + R + .10), (.046, YC + R + .125), (.046, YC + R + .15), (.020, YC + R + .19), (.008, YC + R + .27), (1e-5, YC + R + .30)], 3)], J)
     for sx in (-1, 1):                                                      # snirklar under klockhuset
         for cx, cy, r0, s0, varv, sg in ((.165, 2.965, .070, 1.0, 1.35, -1),):

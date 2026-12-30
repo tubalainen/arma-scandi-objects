@@ -104,18 +104,18 @@ if __name__ == "__main__":
     sp = np.sqrt(np.clip(1 - (((a + .5) % 1 - .5) / .20) ** 2, 0, 1)) * .55
     fram = hv > sp
     ton = rn.random((nr + 1,))[np.clip(rad, 0, nr)] * .7 + .3 * n(h, w, 1, 40)
-    f = mix(np.broadcast_to(lin(148, 108, 62), (h, w, 3)), lin(200, 162, 106), ton)
-    f = np.where(fram[..., None], f, lin(150, 112, 68) * (.8 + .4 * n(h, w, 30, 1))[..., None])
+    f = mix(np.broadcast_to(lin(104, 92, 74), (h, w, 3)), lin(150, 136, 112), ton)
+    f = np.where(fram[..., None], f, lin(112, 99, 80) * (.8 + .4 * n(h, w, 30, 1))[..., None])
     hh = np.maximum(hv, sp)
     f = f * (.20 + .80 * sm(-.05, .75, hh))[..., None] * (.86 + .28 * n(h, w, 40, 40))[..., None]
-    satt("Flat", f, .72, hh * 9)
+    satt("Flat", f, .92, hh * 9)
     # vågens tavla: gräddvit emalj, siffror i en båge, röd visare. x -.20-.20 m, y .08-.56 m, vridpunkt y .20
     ss, (h, w, u, v) = 2, ruta("Tavla")
-    im = Image.new("RGB", (w * ss, h * ss), (222, 214, 190))
+    im = Image.new("RGB", (w * ss, h * ss), (58, 80, 68))
     D = ImageDraw.Draw(im)
     Q = lambda r, g: ((.5 + r * math.sin(g) / .40) * w * ss, (1 - (.12 + r * math.cos(g)) / .48) * h * ss)
     bage = lambda r0, r1: [Q(r0, -.50 + k / 20) for k in range(21)] + [Q(r1, .50 - k / 20) for k in range(21)]
-    D.polygon(bage(.205, .318), fill=(236, 231, 214))
+    D.polygon(bage(.205, .318), fill=(214, 206, 180))
     D.line(bage(.205, .318) + [bage(.205, .318)[0]], fill=(46, 42, 38), width=3)
     ty = ImageFont.truetype("arialbd.ttf", 34)
     for k in range(101):
@@ -124,7 +124,7 @@ if __name__ == "__main__":
         if k % 10 == 0:
             D.text(Q(.262, g), str(k // 10), fill=(30, 28, 27), font=ty, anchor="mm")
     D.line([Q(.03, -.44), Q(.300, -.445)], fill=(168, 32, 24), width=6)
-    D.text(Q(.165, 0), "10 kg", fill=(40, 60, 48), font=ImageFont.truetype("arialbd.ttf", 40), anchor="mm")
+    D.text(Q(.165, 0), "10 kg", fill=(196, 186, 156), font=ImageFont.truetype("arialbd.ttf", 40), anchor="mm")
     D.ellipse((*[x - 16 for x in Q(.02, 0)], *[x + 16 for x in Q(.02, 0)]), fill=(110, 108, 104))
     T = np.asarray(im.resize((w, h), Image.LANCZOS), float) / 255
     T = np.where(T <= .04045, T / 12.92, ((T + .055) / 1.055) ** 2.4)
@@ -132,9 +132,9 @@ if __name__ == "__main__":
     satt("Tavla", T * (1 - sl[..., None] * (1 - lin(190, 172, 130))), .34 + .2 * sl, 1.5 * n(h, w, 20, 20))
     h, w, u, v = ruta("Lack")
     sl = sm(.40, .95, n(h, w, 40, 24))
-    f = mix(np.broadcast_to(lin(220, 211, 186), (h, w, 3)), lin(176, 160, 122), .55 * sl + .35 * np.clip(1 - v / .3, 0, 1) * n(h, w, 12, 12) * 1.6)
+    f = mix(np.broadcast_to(lin(58, 80, 68), (h, w, 3)), lin(44, 56, 46), .55 * sl + .35 * np.clip(1 - v / .3, 0, 1) * n(h, w, 12, 12) * 1.6)
     flag = sm(.935, .95, n(h, w, 4, 4))
-    satt("Lack", mix(f, lin(62, 54, 46), flag), .38 + .3 * sl + .2 * flag, 2 * n(h, w, 12, 12) - 2 * flag)
+    satt("Lack", mix(f, lin(122, 116, 104), flag), .38 + .3 * sl + .2 * flag, 2 * n(h, w, 12, 12) - 2 * flag)
     # runda varor: u runt om, v = 0 vid roten eller blomfästet, 1 vid skaftet
     for r, c, d in (("Lok1", (208, 146, 76), (176, 104, 46)), ("Lok2", (196, 126, 62), (158, 88, 40))):      # torra skal: streck från hals till rot, blanka fläckar, flagor
         h, w, u, v = ruta(r)
@@ -155,7 +155,7 @@ if __name__ == "__main__":
         satt(r, f, .24 + .08 * n(h, w, 30, 30), 1.2 * n(h, w, 30, 30))
     h, w, u, v = ruta("Morot")                                               # tvärgående ringar, jord i fårorna. v = 1 vid blasten
     ri = n(h, w, .9, 26)
-    f = mix(np.broadcast_to(lin(224, 116, 38), (h, w, 3)), lin(236, 146, 66), n(h, w, 60, 20))
+    f = mix(np.broadcast_to(lin(203, 84, 20), (h, w, 3)), lin(214, 106, 36), n(h, w, 60, 20))
     fa = sm(.60, .74, ri)
     f = mix(f, lin(158, 78, 34), .65 * fa)
     f = mix(f, lin(140, 104, 64), .40 * sm(.45, .95, n(h, w, 12, 20)))
@@ -197,6 +197,10 @@ if __name__ == "__main__":
     raff = .5 + .5 * np.cos(u * 2 * math.pi * 11)
     f = mix(np.broadcast_to(lin(150, 156, 152), (h, w, 3)), lin(206, 206, 192), raff * .6 + .4 * np.exp(-(rr / .35) ** 2))
     satt("Lins", f * (1 - .55 * sm(.80, 1., rr))[..., None], .10, 7 * raff)
+    for r in ("Blad", "Kal", "Lok1", "Lok2", "Morot", "Potatis", "Apple", "Paron", "Tomat1", "Tomat2", "Gurka", "ApplG", "Gron"):      # i spelets dagsljus blev varorna ljusa och lysande
+        x, y, w, h = REG[r]
+        F[y:y + h, x:x + w] *= .74
+        RU[y:y + h, x:x + w] = np.clip(RU[y:y + h, x:x + w] + .12, 0, .95)
     dx, dy = np.gradient(H, axis=1), np.gradient(H, axis=0)
     g = np.clip(np.sqrt(dx * dx + dy * dy), 0, None)
     k = np.where(g > 1.5, 1.5 / np.maximum(g, 1e-6), 1)                      # rutornas gränser ger annars en brant kant
