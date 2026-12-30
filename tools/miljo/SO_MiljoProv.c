@@ -567,6 +567,30 @@ class SO_MiljoProv
 		Say("MODELL " + FilePath.StripPath(res) + " " + (e && e.GetVObject() != null).ToString());
 	}
 
+	// Till listbilderna: tar bort det som står på plats i och ställer ett annat objekt där, vridet så att framsidan får sol
+	static void Stall(int i, float yaw, ResourceName res)
+	{
+		if (s_aEnt[i])
+			SCR_EntityHelper.DeleteEntityAndChildren(s_aEnt[i]);
+		EntitySpawnParams ep = new EntitySpawnParams();
+		ep.TransformMode = ETransformMode.WORLD;
+		Math3D.AnglesToMatrix(Vector(yaw, 0, 0), ep.Transform);
+		vector p = s_aPos[i];
+		p[1] = Y(p[0], p[2]);
+		ep.Transform[3] = p;
+		s_aEnt[i] = GetGame().SpawnEntityPrefab(Resource.Load(res), GetGame().GetWorld(), ep);
+		Say("STALL " + FilePath.StripPath(res) + " " + (s_aEnt[i] != null).ToString());
+	}
+
+	static void Vader(string namn)
+	{
+		ChimeraWorld cw = ChimeraWorld.CastFrom(GetGame().GetWorld());
+		if (!cw || !cw.GetTimeAndWeatherManager())
+			return;
+		cw.GetTimeAndWeatherManager().ForceWeatherTo(true, namn);
+		Say("VADER " + namn);
+	}
+
 	static void Alla(IEntity e, notnull array<IEntity> ut)
 	{
 		ut.Insert(e);
@@ -909,6 +933,10 @@ class SO_MiljoProv
 			Say("FPS WB " + v[2] + " " + System.GetFPS().ToString());
 		else if (v[1] == "vind")
 			Vind(v[2].ToFloat());
+		else if (v[1] == "vader")
+			Vader(v[2]);
+		else if (v[1] == "stall" && i >= 0)
+			Stall(i, v[3].ToFloat(), v[4]);
 		else if (v[1] == "modell")
 			{
 			if (v.Count() > 7)

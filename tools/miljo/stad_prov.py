@@ -28,7 +28,7 @@ RADER = {"h": ("hack 2 0 0", "hack -2 0 0"), "k": ("mur 3 0 0", "mur -3 0 0"), "
 
 def plats(kort=False):
     P = [f"{k}{g} {o} {max(g, .5)} 205" for k, o in LUTA.items() for g in ((0,) if kort else (0, 3))]
-    P += [f"m{i} {o} 0.5 205" for i, o in enumerate(o for o in K.STAD if o not in LUTA.values())] + ["s0 stang 0.5 205"]
+    P += [f"m{i} {o} {'-1 0' if o == 'brygga' else '300 0' if o == 'golv' else '0.5 205'}" for i, o in enumerate(o for o in K.STAD if o not in LUTA.values())] + ["s0 stang 0.5 205"]
     P += [f"x{i} {o} 0.5 205" for i, o in enumerate(ETAPP1)]
     P += ["t0 torg 0.5 205", "t1 restorgsten 300 0", "f0 font 0.5 205"] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205", "f5 grund 0.5 205", "f6 tant 0.5 205"]
     return P
@@ -452,6 +452,24 @@ def foto():
     return K.spel(rensa=False)
 
 
+OMTAG = ("nack", "dammros", "grav3", "grav4", "grav5", "grav6", "mur", "murhorn", "cykeltom", "baut2", "dom1", "dom3", "milst", "eld", "ankare", "natst", "vpost", "minne", "vagb", "tlykt", "tfont", "svard", "svardhog", "svardtorg")
+
+
+def foto2():
+    """Listbilder som gömdes av gräs, stod i molnskugga eller saknade objekt: ett objekt i taget på hårt underlag i klart väder."""
+    torr()
+    PL = {"restorgsten": ("300 0", "22 17 -74", "0 0 -14"), "golv": ("300 0", "24 22 -84", "0 0 -14"), "restorg": ("400 0", "22 17 -74", "0 0 -14"), "torglilla": ("0.6 205", ".9 2.8 10.5", "0 .8 0"), "torg": ("0.6 205", "1.5 4.5 17", "0 1 0"), "torgstor": ("0.6 205", "2 6 23", "0 1 0"), "domring": ("0.5 205", "2.5 3.2 10.5", "0 .3 0")}
+    P = [f"T{i} {o} {v[0]}" for i, (o, v) in enumerate(PL.items())]
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear"]
+    for i, (o, (_, a, b)) in enumerate(PL.items()):
+        L += [f"4500 kam T{i} {a} {b}", f"700 bild {'gm_golv' if o == 'golv' else o + '_0.5_0'}"]
+    for o in OMTAG:
+        L += [f"300 stall T1 205 {K.gref(K.prel(K.OBJ[o]), K.SRC)}", "2800 kam T1 %s %s" % vy(o), f"700 bild gm_{o}"]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    K.bygg("park")
+    return K.spel(rensa=False)
+
+
 def nat():
     """Server och två spelare, den ena ansluter sent."""
     torr()
@@ -492,14 +510,14 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 6 if steg == ["foto"] else 10)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 4 if steg[0].startswith("foto") else 10)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "foto2": foto2, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1
