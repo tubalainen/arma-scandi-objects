@@ -164,7 +164,8 @@ class SO_MiljoProv
 			int hard = 0;
 			for (int k2 = 0; k2 < 25; k2++)
 			{
-				string m = Mark(x + (k2 % 5 - 2) * 3, z + (k2 / 5 - 2) * 3);
+				int led = k2 / 5;
+				string m = Mark(x + (k2 - led * 5 - 2) * 3, z + (led - 2) * 3);
 				if (m.Contains("asphalt") || m.Contains("cobble") || m.Contains("concrete") || m.Contains("pav") || m.Contains("gravel") || m.Contains("tile") || m.Contains("stone"))
 					hard++;
 			}
