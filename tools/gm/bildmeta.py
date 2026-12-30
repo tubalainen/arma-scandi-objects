@@ -2,6 +2,7 @@ r"""Rätt importklass för bilderna i Game Master-listan: spelets egen TextureEn
 
 Utan .edds.meta väljer Workbench TextureUnspecified (ingen färgrymd): bilden blir urtvättad i listan. Namn som
 slutar på _A eller _H får TextureOneChannel och blir gråa. Skriv därför .edds.meta med rätt klass FÖRE importen (#48).
+Bygg sedan med jobbet rebuild (som run_gm.py import), inte import_asset.py --texture: det väljer klass efter namnet och skriver över filen.
 
     python tools\gm\bildmeta.py kolla  [mapp]     räknar format i .edds och klass i .edds.meta, exit 1 vid fel
     python tools\gm\bildmeta.py ratta  [mapp]     rättar .edds.meta; .edds måste sedan byggas om i Workbench

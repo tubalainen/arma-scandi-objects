@@ -285,12 +285,22 @@ def imp():
         edds.unlink(missing_ok=True)                        # byggs om; .meta (GUID) är kvar
         ny.append(f)
     for i in range(0, len(ny), 100):                        # fler ryms inte på Windows kommandorad
-        for f in ny[i:i + 100]:
+        del_ = ny[i:i + 100]
+        for f in del_:
             os.utime(f)
-        run([PY, KIT / "import_asset.py", "--project", KOPIA, *[a for f in ny[i:i + 100] for a in ("--texture", f)],
-             "--work", TMP / "imp", "--session", SESSION, "--timeout", "600"])
-    if fel := bildmeta.fel(KOPIA / BILD):                   # annars urtvättade eller gråa i listan
-        raise RuntimeError("; ".join(fel[:10]))
+        # "rebuild", inte import_asset.py --texture: det jobbet väljer importklass efter filnamnet och skriver över vår .meta (#48)
+        write(TMP / "import.txt", "".join(f"rebuild|{f}\n" for f in del_))
+        run([PY, KIT / "wb.py", "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", KOPIA,
+             "--input", TMP / "import.txt", "--work", TMP / "imp", "--session", SESSION, "--timeout", "600", "--close-when-built",
+             *[a for f in del_ for a in ("--expect-file", f.with_suffix(".edds"))], "--", "-wbbStay", "1"])
+        kolla({f.stem for f in del_})
+    kolla({f.stem for f in (KOPIA / BILD).glob("*.tif")})
+
+
+def kolla(namn):
+    """Stoppar om bilderna inte blev sRGB: annars urtvättade eller gråa i listan."""
+    if fel := [x for x in bildmeta.fel(KOPIA / BILD) if x.split(".edds")[0] in namn]:
+        raise RuntimeError(f"{len(fel)} fel: " + "; ".join(fel[:6]))
 
 
 def spel():
