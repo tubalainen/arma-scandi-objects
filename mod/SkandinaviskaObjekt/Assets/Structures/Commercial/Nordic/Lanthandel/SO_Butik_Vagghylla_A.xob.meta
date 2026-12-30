@@ -11,10 +11,6 @@ MetaFileClass {
      SourceMaterial "SO_Butik_Mork"
      AssignedMaterial "{CED301213E7CD806}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat"
     }
-    MaterialAssignClass "{6B2C9455647E5756}" {
-     SourceMaterial "SO_Butik_Skylt"
-     AssignedMaterial "{3A8FAE3805EF8FD2}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt.emat"
-    }
     MaterialAssignClass "{6B2C9455647E5752}" {
      SourceMaterial "SO_Butik_Varor"
      AssignedMaterial "{6F00C4329460DA33}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Varor.emat"
