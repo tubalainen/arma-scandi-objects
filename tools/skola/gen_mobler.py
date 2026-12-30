@@ -1,0 +1,67 @@
+r"""Spelfiler för skolans möbler: material, .xob.meta, prefabs. Körs efter grafik.py och mobler.py.
+
+    python tools\skola\gen_mobler.py mats <mats.json>       materialnamnen till mobler.py
+    python tools\skola\gen_mobler.py <ut.json>              kopierar .fbx och skriver filerna i mod\
+Materialen är förskolans (redan i modden) och ett eget för skolgrafik. GUID i guids_skola.json."""
+import json, re, secrets, shutil, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+MOD = HERE.parents[1] / "mod/SkandinaviskaObjekt"
+FA, FP = "Assets/Props/Nordic/Forskola", "Prefabs/Props/Nordic/Forskola"
+A, P = "Assets/Structures/Houses/Nordic/Skola/Inredning", "Prefabs/Props/Nordic/Skola"
+GF = HERE / "guids_skola.json"
+G = json.loads(GF.read_text())
+gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
+egen = lambda r: f"{{{gid(r)}}}{r}"
+PLAT = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")
+MATERIAL, TEX = f"{A}/Data/SO_Skola_Grafik.emat", f"{A}/Data/SO_Skola_Grafik_BCR.edds"
+
+
+def ut(rel, text, klass):
+    f = MOD / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, encoding="utf-8", newline="\n")
+    rader = "".join(f"  {klass} {p}{' : PC' if i else ''} {{\n  }}\n" for i, p in enumerate(PLAT))
+    (MOD / (rel + ".meta")).write_text(f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n{rader} }}\n}}\n', encoding="utf-8", newline="\n")
+    return egen(rel)
+
+
+def fsk():
+    """Förskolans material: slot -> resurs, ur metafilerna."""
+    ut_ = {}
+    for f in (MOD / FA).glob("*.xob.meta"):
+        ut_.update(re.findall(r'SourceMaterial "([^"]+)"\s+AssignedMaterial "([^"]+)"', f.read_text(encoding="utf-8-sig")))
+    return ut_
+
+
+if sys.argv[1] == "mats":
+    M = {re.match(r"SO_Fsk_(.+)_[0-9A-F]{16}$", s)[1]: s for s in fsk() if s.startswith("SO_Fsk_")}
+    M["skolgrafik"] = "SO_Skola_Grafik_" + gid(MATERIAL)
+    Path(sys.argv[2]).write_text(json.dumps(M)); print(len(M), "material"); GF.write_text(json.dumps(G, indent=1, sort_keys=True)); sys.exit()
+
+INFO, F = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[1]).parent
+SLOT = {**fsk(), "SO_Skola_Grafik_" + gid(MATERIAL): egen(MATERIAL)}
+ut(MATERIAL, f'MatPBRBasic {{\n Color .62 .62 .61 1\n BCRMap "{egen(TEX)}"\n RoughnessScale 1\n MetalnessScale 0\n}}\n', "EMATResourceClass")
+m = (MOD / FA / "Data/SO_Fsk_Grafik_BCR.edds.meta").read_text(encoding="utf-8")
+(MOD / (TEX + ".meta")).write_text(re.sub(r'Name "[^"]+"', f'Name "{egen(TEX)}"', m, count=1), encoding="utf-8", newline="\n")
+LADA = (MOD / FP / "SO_Fsk_Bord.et").read_text(encoding="utf-8")
+GM = {y: re.search(r'"(\{\w+\}Common/Materials/Game/%s\.gamemat)"' % y, (MOD / FA / "SO_Fsk_Bord.xob.meta").read_text(encoding="utf-8"))[1] for y in ("wood",)}
+for n, v in INFO.items():
+    rel, k = f"{A}/SO_{n}.xob", n[6:]
+    shutil.copyfile(F / f"SO_{n}.fbx", MOD / A / f"SO_{n}.fbx")
+    rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{s}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{SLOT[s]}"\n    }}\n' for s in v["mats"])
+    ytor = "".join(f'      "{GM[y]}"\n' for y in v["yta"])
+    geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
+    (MOD / (rel + ".meta")).write_text(f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n'
+        + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in PLAT[1:]) + " }\n}\n", encoding="utf-8", newline="\n")
+    if v["col"]:                                                                    # går sönder som spelets möbler, samma mall som förskolans bord
+        t = re.sub(r'Object "[^"]+"', f'Object "{egen(rel)}"', LADA, count=1)
+        t = re.sub(r'^ ID "\w+"', f' ID "{gid("root:" + n)}"', t, count=1, flags=re.M)
+        for kl in ("SCR_DebrisSpawnable", "SCR_ParticleSpawnable"):
+            t = re.sub(kl + r' "\{\w+\}"', f'{kl} "{{{gid(kl + n)}}}"', t, count=1)
+        t = t.replace("m_fBaseHealth 600", f"m_fBaseHealth {1500 if v['bounds'][4] > 1.3 or k in ('Hyvelbank', 'Serveringsdisk') else 600}")
+        t = t.replace(f'   Object "{egen(rel)}"\n', f'   Object "{egen(rel)}"\n   LODFactors {{\n    20 8 3 1 1\n   }}\n')
+    else:                                                                           # skyltar och anslag: följer huset, bara att se på
+        t = f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{egen(rel)}"\n   LODFactors {{\n    30 12 4 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n'
+    ut(f"{P}/SO_{n}.et", t, "EntityPrefabResourceClass")
+(HERE / "mobler.json").write_text(json.dumps({"SO_" + n: v["bounds"] for n, v in sorted(INFO.items())}, indent=1))
+GF.write_text(json.dumps(G, indent=1, sort_keys=True))
+print(len(INFO), "prefabs", sum(v["tris"][0] for v in INFO.values()), "trianglar i LOD0")
