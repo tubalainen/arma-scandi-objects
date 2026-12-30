@@ -101,6 +101,7 @@ class Hus:
             tx, c, ti, ro, me, yta = YTOR[k]; rel = next(r for r in GUIDS if r.endswith(f"/SO_{k}.emat")); s.G.setdefault(rel, GUIDS[rel]) if rel.startswith(s.A) else GEM.setdefault(rel, GUIDS[rel])
             fr = lambda c, m=1: " ".join(f"{x * m:.4g}" for x in c) + " 1"
             if k.endswith("_lyse"): t = f"MatPBRBasic {{\n Color {fr(c)}\n Emissive 1 .93 .80 1\n EmissiveLV 4\n RoughnessScale .6\n MetalnessScale 0\n}}\n"
+            elif k.endswith("_frost"): t = f'MatPBRBasic {{\n Cull none\n Color .80 .82 .80 1\n BCRMap "{s.texref(tx, "BCR")}"\n RoughnessScale 1\n MetalnessScale 0\n}}\n'          # frostad dörruta: spelets räfflade glas blir svart när rummet bakom är mörkt
             elif tx is None: t = f"MatPBRBasic {{\n Color {fr(c)}\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n}}\n"
             elif tx.startswith("Assets/"):
                 c = c if k in INOMHUS or c is None else dov(c, tx); t = f'MatPBRMulti {{\n Color_1 {fr(c or (1, 1, 1))}\n BCR_1 "{ref(tx + "_BCR.edds")}"\n NMO_1 "{ref(tx + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{s.gid("uvt:" + k)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n}}\n'
@@ -211,9 +212,9 @@ class Hus:
 }}
 '''
 
-    def ljus(s, namn, radie, lv=(10.4, 5.7)):
+    def ljus(s, namn, radie, lv=(10.4, 5.7), farg="1 .953 .87", skugga=1):
         """Bara ljuset, utan armatur. SO_LampComponent följer dygnet: samma styrka som är lagom på dagen bländar på natten."""
-        return s.ut(s.prel(namn), f'LightEntity : "{ref("Prefabs/Structures/Core/Lamp_LightEntity_base.et")}" {{\n ID "{s.gid("root:" + namn)}"\n components {{\n{s.lampkomp(namn, lv)} }}\n Color 1 .953 .87 1\n LV {lv[1]}\n CastShadow 1\n ClipEV -10\n Type Point\n Radius {radie:g}\n NearPlane .1\n LensFlareType Disabled\n}}\n')
+        return s.ut(s.prel(namn), f'LightEntity : "{ref("Prefabs/Structures/Core/Lamp_LightEntity_base.et")}" {{\n ID "{s.gid("root:" + namn)}"\n components {{\n{s.lampkomp(namn, lv)} }}\n Color {farg} 1\n LV {lv[1]}\n CastShadow {skugga}\n ClipEV -10\n Type Point\n Radius {radie:g}\n NearPlane .1\n LensFlareType Disabled\n}}\n')
 
     def lampkomp(s, k, lv, tab="  "):
         t = f'StreetLampComponent "{{55A0954A909C9109}}" {{\n Enabled 0\n}}\nSO_LampComponent "{{{s.gid("lamp:" + k)}}}" {{\n m_fDay {lv[0]}\n m_fNight {lv[1]}\n}}\n'
@@ -260,6 +261,9 @@ class Hus:
             eget = over(n, piv, i)
             if eget is not None: ut += eget; continue
             k = "".join(f'    GenericEntity {{\n     ID "{bi}"\n     {{\n' + s.barn(s.egen(s.prel(sn)), f"slit:{i}:{bi}", tab="      ") + "     }\n    }\n" for bi, bn in s.dorrblad(r).items() if (sn := "Slit_" + sort(n, piv) + bn.replace("_red", "").replace("_brown", "")) in s.INFO) if "DoorSet" in n else ""
+            for bi, bn in s.dorrblad(r).items() if "DoorSet_Village" in n else ():
+                gl = next((m for m in re.finditer(r'  GenericEntity : "[^"]*/Glass_[^"]+" \{\n   ID "(\w+)"\n   components \{\n    MeshObject "(\{\w+\})" \{\n     Materials \{\n      MaterialAssignClass "(\{\w+\})" \{\n       SourceMaterial "([^"]+)"', van(next(q for q in R if q.endswith(f"/Doors/{bn}.et"))))), None)
+                if gl and "_INT_" in n: k += f'    GenericEntity {{\n     ID "{bi}"\n     {{\n      GenericEntity {{\n       ID "{gl[1]}"\n       components {{\n        MeshObject "{gl[2]}" {{\n         Materials {{\n          MaterialAssignClass "{gl[3]}" {{\n           SourceMaterial "{gl[4]}"\n           AssignedMaterial "{s.matref("SO_Stad_frost_x")}"\n          }}\n         }}\n        }}\n       }}\n      }}\n     }}\n    }}\n'
             k = rest[1] + k; karm = f'    MeshObject "{{61B367470698533A}}" {{\n{s.assigns({q: s.matref("SO_Bst_fonster_x") for q in KARM}, f"karm:{i}:")}    }}\n' if n.startswith("DoorSet_Village_E_01_") and "_INT_" in n and "MeshObject" not in rest[2] else ""          # innerkarmar i brutet vitt i stället för svart
             ut += f'  {kl} : "{r}" {{\n   ID "{i}"\n   components {{\n' + karm + rest[2] + (f'    Hierarchy "{h[1]}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if h else "") + f"   }}\n   coords {c[1] if c else '0 0 0'}\n{rest[0]}" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
         return ut
@@ -400,7 +404,7 @@ class Hus:
         s.anv, s.tex, s.lan, s.bladid = set(), set(), {}, {i for d in R if "/Doors/DoorSet_" in d and d.endswith(".et") for i in ()}
         for d in ("Assets", "Prefabs"): shutil.rmtree(s.IN / d, ignore_errors=True)
         s.modeller(), s.prefabar(), s.c.bygg(s); s.material(), s.texturer()
-        s.bladid = {i for f in s.IN.rglob("*.et") for i in re.findall(r'^    GenericEntity \{\n     ID "(\w+)"', f.read_text(encoding="utf-8"), re.M)}                      # spelets egna blad-ID, samma i varje karm
+        s.bladid = {i for f in s.IN.rglob("*.et") for i in re.findall(r'^(?:    |      )GenericEntity \{\n +ID "(\w+)"', f.read_text(encoding="utf-8"), re.M)}                      # spelets egna blad-ID, samma i varje karm
         (T / f"spel/{s.namn}/matt_rader.txt").write_text("".join(f'M|{s.egen(f"{s.P}/{n}.et")}|SCR_DestructibleBuildingEntity|1|{f3(a)}|{f3(b)}\n' for n, (a, b) in s.MATT.items()), encoding="utf-8"); fel = s.kontroll()
         s.GF.write_text(json.dumps(s.G, indent=1, sort_keys=True), encoding="utf-8"); GEMF.write_text(json.dumps(GEM, indent=1, sort_keys=True), encoding="utf-8"); return fel
 

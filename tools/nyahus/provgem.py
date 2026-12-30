@@ -45,7 +45,7 @@ def gor(hus, HUS, radie, extra={}, vanilj={}, avst=None):
                 L += [f"200 gang {q} {n} {p}" for n, p in dorrar(HUS[k][1]) + extra.get(k, [])] + vy(q, {f"o_{k}_fram": fram[k], f"o_{k}_bak": bak[k]})
             for i, (n, k) in enumerate(vanilj.items()): L += vy(f"w{i}", {f"v_{n}": fram[k[1]]}, 5000)
             L += ["13000 tid 23"]
-            for k in HUS: L += vy(f"{k}0", {f"n_{k}_fram": fram[k], **{"n_" + n: v for n, v in list(av(inne, k).items())[:3]}}, 3500)
+            for k in HUS: L += vy(f"{k}0", {f"n_{k}_fram": fram[k], **{"n_" + n: v for n, v in list(av(inne, k).items())[:3]}, **{"n_" + n: v for n, v in av(ute, k).items() if n.endswith("_skylt")}}, 3500)
             return L
         if steg == "flytt":
             k = next(iter(HUS)); return [f"4000 flytta {k}0 9 -7 35"] + vy(f"{k}0", {"l_flytt": fram[k], **{f"l_flytt_in{i}": v for i, v in enumerate(list(av(inne, k).values())[:2])}}, 5000)
