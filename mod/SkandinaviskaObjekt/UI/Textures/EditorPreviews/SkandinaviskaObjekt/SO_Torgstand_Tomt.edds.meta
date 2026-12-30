@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CE10B5213CFBB17B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgstand_Tomt.edds"
+ Configurations {
+  TIFFResourceClass PC : "{865CD89AB649BDB4}Configs/System/ResourceTypes/PC/TextureEntityPreview.conf" {
+  }
+  TIFFResourceClass XBOX_ONE : "{695C2F012C2F4577}Configs/System/ResourceTypes/XBOX_ONE/TextureEntityPreview.conf" {
+  }
+  TIFFResourceClass XBOX_SERIES : "{95AF36FCAEB55435}Configs/System/ResourceTypes/XBOX_SERIES/TextureEntityPreview.conf" {
+  }
+  TIFFResourceClass PS4 : "{6A6C8AB20CB27BA5}Configs/System/ResourceTypes/PS4/TextureEntityPreview.conf" {
+  }
+  TIFFResourceClass PS5 : "{59E8F4BEF772ED8F}Configs/System/ResourceTypes/PS5/TextureEntityPreview.conf" {
+  }
+  TIFFResourceClass HEADLESS : "{EFB15B79EE1CA4D1}Configs/System/ResourceTypes/HEADLESS/TextureEntityPreview.conf" {
+  }
+ }
+}
