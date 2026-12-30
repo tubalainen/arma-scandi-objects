@@ -1,7 +1,5 @@
-== SO_Vattentorn_Svamp: 114/114 OK
+== SO_Vattentorn_Svamp: 108/108 OK
 OK  Affisch_Norrland på hel, fri vägg 
-OK  Affisch_Dansband på hel, fri vägg 
-OK  Tavla_Small_AffischLoppis på hel, fri vägg 
 OK  Tavla_Big_AffischMidsommar på hel, fri vägg 
 OK  Affisch_Kraftskiva på hel, fri vägg 
 OK  Tavla_Big_Tuvstarr på hel, fri vägg 
@@ -11,12 +9,11 @@ OK  Tavla_Small_Midsommardans på hel, fri vägg
 OK  Tavla_Big_BonadVantar på hel, fri vägg 
 OK  Affisch_Nationaldag på hel, fri vägg 
 OK  Tavla_Small_AlgSkogsbryn på hel, fri vägg 
-OK  Affisch_Socialmoderaterna på hel, fri vägg 
+OK  Tavla_Small_BonadMorgonstund på hel, fri vägg 
 OK  Tavla_Small_BonadSvenskTiger på hel, fri vägg 
 OK  Tavla_Small_BonadEgenHard på hel, fri vägg 
 OK  Tavla_Small_Dalahast på hel, fri vägg 
 OK  Affisch_Allemansratten på hel, fri vägg 
-OK  Affisch_Loppis på hel, fri vägg 
 OK  Affisch_Fika på hel, fri vägg 
 OK  Tavla_Small_BonadMorgonstund på hel, fri vägg 
 OK  ElectricityBox_01 (2.1 0.4 -1.3) krockar inte 
@@ -78,8 +75,6 @@ OK  SO_Foto_Fyren (-2.5 27.1 -0.1) fri
 OK  ElectricityBox_medium_01 (2.4 27.9 -1.0) fri 
 OK  LightSwitch_02 (1.0 27.8 -2.5) fri 
 OK  Affisch_Norrland (-2.5 27.8 -0.8) fri 
-OK  Affisch_Dansband (-2.6 27.8 0.3) fri 
-OK  Tavla_Small_AffischLoppis (-2.4 27.8 1.2) fri 
 OK  Tavla_Big_AffischMidsommar (2.1 27.9 -1.6) fri 
 OK  Affisch_Kraftskiva (2.6 1.7 0.6) fri 
 OK  Tavla_Big_Tuvstarr (0.9 1.5 2.5) fri 
@@ -89,14 +84,13 @@ OK  Tavla_Small_Midsommardans (-1.1 8.3 -2.4) fri
 OK  Tavla_Big_BonadVantar (-2.6 10.1 0.7) fri 
 OK  Affisch_Nationaldag (2.5 14.1 -0.7) fri 
 OK  Tavla_Small_AlgSkogsbryn (-2.5 17.4 0.7) fri 
-OK  Affisch_Socialmoderaterna (0.7 19.2 2.5) fri 
+OK  Tavla_Small_BonadMorgonstund (0.7 19.4 2.5) fri 
 OK  Tavla_Small_BonadSvenskTiger (2.6 21.4 -0.7) fri 
 OK  Tavla_Small_BonadEgenHard (-2.5 24.5 0.7) fri 
 OK  BeerBottle_01_empty_brown (-1.9 26.1 -9.8) fri 
 OK  BeerBottle_01_empty_brown (-1.7 26.1 -9.8) fri 
 OK  Tavla_Small_Dalahast (-2.2 1.4 -3.6) fri 
 OK  Affisch_Allemansratten (-2.2 1.5 -3.2) fri 
-OK  Affisch_Loppis (-2.2 1.5 -2.8) fri 
 OK  Affisch_Fika (2.2 1.5 -3.5) fri 
 OK  Tavla_Small_BonadMorgonstund (2.2 1.3 -2.9) fri 
 OK  slagyta metal 180 fri 
@@ -113,9 +107,7 @@ OK  trappans topp -> takdörren (90 cm)
 OK  trappans topp -> taket (90 cm)
 OK  trappan fri hela vägen, 90 cm bred och 2,0 m hög 
 OK  trappans ramp stiger högst 0.085 m per halvsteg, topp 26.65 = golv 26.65
-== SO_Vattentorn_Tegel: 96/96 OK
-OK  Affisch_Loppis på hel, fri vägg 
-OK  Tavla_Big_AffischSocialmoderaterna på hel, fri vägg 
+== SO_Vattentorn_Tegel: 88/88 OK
 OK  Tavla_Small_Dalahast på hel, fri vägg 
 OK  Affisch_Nationaldag på hel, fri vägg 
 OK  Tavla_Small_BonadEgenHard på hel, fri vägg 
@@ -123,13 +115,11 @@ OK  Tavla_Big_Tuvstarr på hel, fri vägg
 OK  Affisch_Allemansratten på hel, fri vägg 
 OK  Tavla_Small_RottHus på hel, fri vägg 
 OK  Affisch_Midsommar på hel, fri vägg 
-OK  Affisch_Arvikafestivalen2004 på hel, fri vägg 
 OK  Affisch_Norrland på hel, fri vägg 
 OK  Tavla_Big_BonadVantar på hel, fri vägg 
 OK  Tavla_Small_Midsommardans på hel, fri vägg 
 OK  Tavla_Small_AlgSkogsbryn på hel, fri vägg 
 OK  Tavla_Small_AffischKraftskiva på hel, fri vägg 
-OK  Tavla_Big_AffischDansband på hel, fri vägg 
 OK  ElectricityBox_01 (2.1 0.4 -1.3) krockar inte 
 OK  FireExtinguisher_01 (2.6 0.1 -0.2) krockar inte 
 OK  Bucket_02 (2.2 0.1 1.2) krockar inte 
@@ -164,8 +154,6 @@ OK  ElectricityBox_small_01 (1.5 1.5 -2.2) fri
 OK  LightSwitch_02 (1.0 1.3 -2.5) fri 
 OK  Shelf_01 (2.4 1.6 0.7) fri 
 OK  PhoneWall_01_grey (1.8 1.3 -1.9) fri 
-OK  Affisch_Loppis (2.5 2.0 -0.9) fri 
-OK  Tavla_Big_AffischSocialmoderaterna (1.1 1.5 2.4) fri 
 OK  Tavla_Small_Dalahast (-2.6 2.7 -0.0) fri 
 OK  Affisch_Nationaldag (1.3 5.3 2.3) fri 
 OK  Tavla_Small_BonadEgenHard (1.3 8.2 -2.3) fri 
@@ -181,13 +169,11 @@ OK  Ashtray_01_Full_clear (2.0 16.9 2.3) fri
 OK  LitterInterior_USSR_01_cigarettes_V1 (1.8 16.9 2.4) fri 
 OK  LitterInterior_USSR_01_newspaper_V1 (2.5 16.9 2.3) fri 
 OK  Affisch_Midsommar (3.6 17.3 2.1) fri 
-OK  Affisch_Arvikafestivalen2004 (2.1 17.3 3.6) fri 
 OK  Affisch_Norrland (-2.1 17.3 3.6) fri 
 OK  Tavla_Big_BonadVantar (3.6 17.3 -2.1) fri 
 OK  Tavla_Small_Midsommardans (0.0 17.2 4.2) fri 
 OK  Tavla_Small_AlgSkogsbryn (0.0 17.3 -4.2) fri 
 OK  Tavla_Small_AffischKraftskiva (2.1 17.4 -3.6) fri 
-OK  Tavla_Big_AffischDansband (-2.1 17.3 -3.6) fri 
 OK  SO_Foto_Sommarstugan (2.1 16.9 2.0) fri 
 OK  SO_Foto_Skargarden (0.6 16.5 4.0) fri 
 OK  SO_Foto_Eka (-0.7 16.5 4.0) fri 

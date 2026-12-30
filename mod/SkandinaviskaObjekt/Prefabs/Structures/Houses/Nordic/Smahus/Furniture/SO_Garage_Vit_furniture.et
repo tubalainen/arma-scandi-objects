@@ -1,18 +1,9 @@
 GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {
  ID "AC67A85B527FCD7C"
  {
-  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
-   ID "E324613453F3067B"
-   coords -0.898 1.559 -3.943
-  }
   GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
    ID "CECEF36A550C3365"
    coords 0.902 1.559 -3.943
-  }
-  GenericEntity : "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et" {
-   ID "9449A72E78E09B3D"
-   coords 2.17 1.609 0.489
-   angles 0 270 0
   }
   GenericEntity : "{CEA239D9E1899899}Prefabs/Props/Garbage/Tires/TirePile_01_small.et" {
    ID "9E0B7C0B27361648"

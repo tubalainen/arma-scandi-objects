@@ -679,9 +679,7 @@ def furnish() -> list[str]:
         dw = door_wall(room)
         back = opposite(dw)
         s1, s2 = side_walls(dw)
-        hang_poster(room, "Affisch_Dansband", back, mid(room, back) - 0.9, 1.55, "gar:p1")
         hang_poster(room, "Affisch_Norrland", back, mid(room, back) + 0.9, 1.55, "gar:p2")
-        hang_tavla(room, "Small_AffischKraftskiva", s2, mid(room, s2) + 1.0, 1.6, "gar:t1")
         lively(room, "garage")
         for key in ("garage_vit", "garage_gul"):
             furniture_prefab(key, room.items, inner)

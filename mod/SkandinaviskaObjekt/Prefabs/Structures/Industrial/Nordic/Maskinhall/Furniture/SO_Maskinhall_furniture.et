@@ -652,19 +652,9 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 16.391 1.72 5.644
    angles 0 270 0
   }
-  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
-   ID "A4BEB74347091A44"
-   coords 16.391 1.72 -5.689
-   angles 0 270 0
-  }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "0BA5BE65F1EA6238"
    coords 14.574 1.77 6.606
-   angles 0 180 0
-  }
-  GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
-   ID "54450A2C736E3BA9"
-   coords 13.4 1.77 6.606
    angles 0 180 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
@@ -673,13 +663,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{748354733678270C}" {
     }
    }
-   coords 11.013 1.81 6.606
+   coords 13.553 1.81 6.606
    angles 0 180 0
-  }
-  GenericEntity : "{D9A091E4539AAA16}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et" {
-   ID "59D6225912B07A64"
-   coords -19.969 1.72 -6.31
-   angles 0 90 0
   }
   GenericEntity : "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et" {
    ID "FB5B4333AD9BBBAC"
@@ -688,14 +673,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     }
    }
    coords 15.016 1.77 -6.808
-  }
-  GenericEntity : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {
-   ID "B0866A2F216820F4"
-   coords 14.041 1.77 -6.808
-  }
-  GenericEntity : "{B7E85F66BE9FFFFF}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et" {
-   ID "3C1C7B0A34CD1466"
-   coords 13.4 1.77 -6.808
   }
   GenericEntity : "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et" {
    ID "421D876C68DA9D4C"
@@ -713,7 +690,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "0D06313404F16E23"
-   coords 13.9 2.37 6.606
+   coords 11.814 2.37 6.47
    angles 0 180 0
   }
  }

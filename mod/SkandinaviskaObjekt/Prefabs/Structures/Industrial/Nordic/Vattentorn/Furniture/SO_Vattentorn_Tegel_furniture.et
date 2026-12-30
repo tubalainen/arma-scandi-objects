@@ -178,20 +178,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -1.836 1.5 1.951
    angles 0 136 0
   }
-  GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
-   ID "949399A16830F3D0"
-   coords -2.54 2.3 0.875
-   angles 0 109 0
-  }
-  GenericEntity : "{52DCC00575E3C89D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et" {
-   ID "AD287B3EAADB681C"
-   components {
-    Hierarchy "{C5AA8816F1E35E4F}" {
-    }
-   }
-   coords -1.07 1.9 -2.404
-   angles 0 24 0
-  }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
    ID "182D4898686C99E7"
    components {
@@ -239,60 +225,60 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    angles 0 90 0
   }
   DecalEntity : "{FC56FA6166DEE7B7}Prefabs/Decals/Dirt/Decal_Dirt_Footprints_01.et" {
-   ID "9447F90D6937EA95"
+   ID "53CEA0E09D786141"
    components {
-    Hierarchy "{69376D23365A9345}" {
+    Hierarchy "{B30BA0B8E4E170FF}" {
     }
    }
    coords -0.1 0.17 2.2
    angles 0 180 0
   }
   DecalEntity : "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et" {
-   ID "8BEA63899F4618FD"
+   ID "306B805CC45FF07A"
    components {
-    Hierarchy "{04B879E9E2B6EA3E}" {
+    Hierarchy "{41A2CDA3AB5D5427}" {
     }
    }
    coords -0.2 0.17 1.4
    angles 0 250 0
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
-   ID "F74E58A743E2B645"
+   ID "A9255E545EA6C18B"
    coords 1.169 0.15 -1.983
    angles 0 180 0
   }
   GenericEntity : "{9F2AA7588FBE77A6}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_mug.et" {
-   ID "3D70CAF0E859DE54"
+   ID "CD4BB6BA6B3ECA0D"
    coords -2.361 16.915 -1.89
    angles 0 20 0
   }
   GenericEntity : "{36DE0ED6901438B2}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_cup.et" {
-   ID "7C3FB7B8437A10E6"
+   ID "B4A0E735069C0377"
    coords -2.595 16.915 -1.888
    angles 0 180 0
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
-   ID "412E73FFBCF92A00"
+   ID "0D22D819AE91C95B"
    coords -2.95 16.915 -2.194
    angles 0 210 0
   }
   GenericEntity : "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et" {
-   ID "46EA207D60DF9E32"
+   ID "FE7DEF11402B5FC1"
    coords -2.454 16.917 -2.88
    angles 0 180 0
   }
   GenericEntity : "{34C2F623958FCACE}Prefabs/Props/Civilian/Ashtray_01_Full_clear.et" {
-   ID "CFF13963207FBDC2"
+   ID "D78457AD09A34ECC"
    coords -2.001 16.915 -2.312
    angles 0 248 0
   }
   GenericEntity : "{AA97525310A49056}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_cigarettes_V1.et" {
-   ID "3356B45B1359B83D"
+   ID "DB3B229B46B01822"
    coords -1.796 16.915 -2.432
    angles 0 210 0
   }
   GenericEntity : "{6CD0F0A7E8010BCD}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_newspaper_V1.et" {
-   ID "92D17351763D36C9"
+   ID "367CCD789385BCBE"
    coords -2.523 16.915 -2.274
    angles 0 70 0
   }
@@ -300,11 +286,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "76B2D0D325171A4F"
    coords -3.66 17.75 -2.113
    angles 0 60 0
-  }
-  GenericEntity : "{D820B133CD2D8382}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Arvikafestivalen2004.et" {
-   ID "B01EA3A2084117EA"
-   coords -2.113 17.75 -3.66
-   angles 0 30 0
   }
   GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
    ID "6262A3DB2CA1AC04"
@@ -347,104 +328,95 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -2.116 17.7 3.665
    angles 0 150 0
   }
-  GenericEntity : "{B49199D9ABDAC311}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et" {
-   ID "B3190EC9665C3B69"
-   components {
-    Hierarchy "{8A6E4938E02A2A18}" {
-    }
-   }
-   coords 2.091 17.7 3.623
-   angles 0 210 0
-  }
   GenericEntity : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
-   ID "4AD09AA6C39F4732"
+   ID "B1F84A91AD2C9013"
    components {
-    Hierarchy "{52ADF13A532B15B2}" {
+    Hierarchy "{E29BDFF48C8EE599}" {
     }
    }
    coords -2.108 16.915 -2.041
    angles 0 225 0
   }
   GenericEntity : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {
-   ID "3F33AA9159831F96"
+   ID "8183B783500A7CB6"
    components {
-    Hierarchy "{273DCED6FD500190}" {
+    Hierarchy "{C7AFAAB3B5E25A94}" {
     }
    }
    coords -0.631 16.5 -3.966
    angles 0 9 0
   }
   GenericEntity : "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et" {
-   ID "C9455E36E3B188FB"
+   ID "9B3E384CBF9003EE"
    components {
-    Hierarchy "{E063A909AEE49924}" {
+    Hierarchy "{6AB46871B5A14F83}" {
     }
    }
    coords 0.695 16.5 -3.955
    angles 0 350 0
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
-   ID "D261C62C86601D91"
+   ID "D71A69EBEBCB5589"
    coords 3.661 18.1 -2.11
    angles 0 300 0
   }
   GenericEntity : "{01E3612B337477CC}Prefabs/Props/Civilian/CoatHook_01.et" {
-   ID "DF916D85988A731D"
+   ID "913FE94C567A66BA"
    coords 3.648 17.6 2.106
    angles 0 240 0
   }
   GenericEntity : "{9C231B6AC1BD0A26}Prefabs/Props/Civilian/Broom_01.et" {
-   ID "B050ECC9343EF396"
+   ID "613DF62DD7CA2643"
    coords 4.166 16 -0.217
    angles 0 273 0
   }
   GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
-   ID "70995BAB28E8F43C"
+   ID "D1EEAD24D0AADB30"
    coords 4.01 16.001 0.28
    angles 0 266 0
   }
   GenericEntity : "{1284F9C5D25E263E}Prefabs/Props/Crates/CardboardBox/CardboardBox_01.et" {
-   ID "50250E18364DBD45"
+   ID "7C13B0FAD7B4D567"
    coords 3.72 16 -0.929
    angles 0 284 0
   }
   GenericEntity : "{85FC23A6E1F49BBE}Prefabs/Structures/BuildingParts/Eletrical/LightSwitch_02.et" {
-   ID "3E964FD02F109765"
+   ID "D735AD8B91315BD4"
    coords 3.864 17.2 1.72
    angles 0 246 0
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
-   ID "98959BB0C54F2DF9"
+   ID "5248376EE85EA62E"
    coords 3.71 16.001 -1.351
    angles 0 180 0
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
-   ID "1D7379A992DDCFCB"
+   ID "E8DF19E0827B6CA5"
    coords 3.616 16.001 -1.459
    angles 0 270 0
   }
   DecalEntity : "{EE58596A0C85394E}Prefabs/Decals/Fluids/Decal_OilStain_01_small.et" {
-   ID "94CD7432C5279E2A"
+   ID "2B3BBC3D00549229"
    components {
-    Hierarchy "{833E513024477BA1}" {
+    Hierarchy "{EF7235A3F4063AB2}" {
     }
    }
    coords 3.289 16.02 -1.464
    angles 0 180 0
   }
   DecalEntity : "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et" {
-   ID "5FB451FEAF8DFB0D"
+   ID "7A034A4178BDA1FB"
    components {
-    Hierarchy "{A34BDDFEC41507F2}" {
+    Hierarchy "{E5D5CE340982D0AE}" {
     }
    }
    coords 1.129 16.02 3.101
    angles 0 20 0
   }
   DecalEntity : "{4932978A48FA10B0}Prefabs/Decals/Dirt/Decal_Dirt_Patch_05.et" {
-   ID "9C5D1C821B2AFDD0"
+   ID "F33261EF881F6E55"
    components {
-    Hierarchy "{CDFDE45AEC0E6B6A}" {
+    Hierarchy "{C48D72EAFD0B6CCB}" {
     }
    }
    coords 2.528 16.02 -2.121
@@ -457,7 +429,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    scale 0.4
   }
   GenericEntity : "{58195412A5EB24B0}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_NoEntry.et" {
-   ID "E6D74ABE480B4D7B"
+   ID "3255A882B7F5F381"
    coords 1.077 1.95 3.127
    angles 0 19 0
   }

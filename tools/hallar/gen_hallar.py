@@ -489,6 +489,8 @@ def inred_maskinhall(roots, rays) -> str:
             ("Rokforbud", (svensk_skylt("30x20_1_NoSmoking"), "SKYLT"), "-z", steg(x0 + 5, x1 - .5), 2.0),
             ("Skyddsglasogon", (svensk_skylt("30x20_1_Glasses"), "SKYLT"), "+z", steg(x1 - 6, x0 + .5), 1.9),
             ("Klocka", (inred.MATT["ClockWall_01"]["ref"], "KLOCKA"), "+z", steg(x1 - 2.5, x0 + .5), 2.35)):
+        if n in ("Dansband", "Loppis", "Midsommar", "Fika", "Nationaldag"):      # för många affischer (ärende 53)
+            continue
         any(r.hang(ref, fr, w, us, h, "mhf:bild:" + n, n, flat=0.07) for h in (yc, yc + .15, yc - .15, yc + .3))      # väggarna är korrugerad plåt med reglar
     KONTROLL.extend(r.log)
     KONTROLL.extend(f"  {f[4]:26} x {f[0]:6.2f}..{f[1]:6.2f} z {f[2]:6.2f}..{f[3]:6.2f}" for f in r.foot)
@@ -522,7 +524,16 @@ if PROBED:
 FURN = inred_maskinhall(ROOTS, RAYS) if PROBED else ""
 FA_KIDS = ""
 if (HERE / "fabrik_plac.json").exists():      # [namn, x, y, z, yaw] ur mätningen
+    # borttaget 2026-12-30 (ärende 53): för många affischer, och det som stängde trapphuset och två kontor. [namn, x, z]; GUID:erna följer numret i listan
+    FA_BORT = [("Affisch_Dansband", 13.5, 9.172), ("Affisch_Midsommar", -5.5, 9.403), ("Affisch_Fika", 15, -6.496), ("Affisch_Loppis", 12.995, 15), ("Affisch_Kraftskiva", 12.996, 14.25),
+               ("WoodenPalletBox_01", 12, 8.462), ("WoodenPalletBox_01", 11.999, 8.465), ("TableWorkshop_01", 6, 7.89), ("CarrierFood_01", 5.55, 7.79), ("SodaBottle_01", 6.15, 7.99),
+               ("Ashtray_01_Full_clear", 5.9, 8.09), ("GlassBeer_01", 6.35, 8.09), ("Foto_Norrsken", 6.1, 7.64), ("Stool_02", 6.1, 8.69), ("Pallet_01", -7.5, 2.328), ("CardboardBoxStack_01", -7.492, 2.316),
+               ("Pallet_01", 1.5, 10.831), ("CardboardBoxStack_01", 1.508, 10.819)]
+    FA_FLYTT = {("PalletJack_01", 10.266): (-5.5, .1, 10.9)}      # skaftet stod inne i lastkajen
     for n, (nm, x, y, z, yaw, *sk) in enumerate(json.loads((HERE / "fabrik_plac.json").read_text(encoding="utf-8"))):
+        if any(nm == a and abs(x - bx) < .01 and abs(z - bz) < .01 for a, bx, bz in FA_BORT):
+            continue
+        x, y, z = FA_FLYTT.get((nm, z), (x, y, z))
         ref = pab(nm) if nm.startswith("SO_Fabrik_") else inred.MATT[nm]["ref"] if nm in inred.MATT else own("Tavlor" if nm.startswith("Tavla_") else "Rekvisita", nm)
         if ref:
             FA_KIDS += child(ref, f"fa:kid{n}:{nm}", (x, y, z), yaw, skala=sk[0] if sk else 1)
@@ -548,6 +559,8 @@ for sats, lage in HISS:
         f'    GenericEntity {{\n     ID "{b}"\n     components {{\n      DoorComponent "{{221C667A9F7D4B69}}" {{\n       Enabled {lage}\n      }}\n     }}\n    }}\n'
         for b in ("568C838F54E32476", "568C838F54E3245F")) + "   }\n  }\n"
 FA_KIDS += fabriksskyltar()
+_m = '   ID "57132DCB5DE81741"\n   {\n'; assert FA_KIDS.count(_m) == 1      # spelets askkopp på taket flyttas till entrén i väster
+FA_KIDS = FA_KIDS.replace(_m, _m + '    GenericEntity {\n     ID "55547DC596BFE49A"\n     coords -19.2 0 2.35\n     angles 0 0 0\n    }\n')
 WD = "Maskinhall/Data/SO_Maskinhall_"
 PREFABS: dict[str, str] = {}
 for col in W_COL:

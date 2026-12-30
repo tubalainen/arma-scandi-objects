@@ -377,13 +377,11 @@ def tower(kind):
         onwall("ElectricityBox_medium_01", 112, YT + 1.5, True, False)
         onwall("LightSwitch_02", 158, YT + 1.2, True, False)
         rund("Affisch_Norrland", 252, YT + 1.55)
-        rund("Affisch_Dansband", 277, YT + 1.55)
-        rund("Tavla_Small_AffischLoppis", 297, YT + 1.45)
         rund("Tavla_Big_AffischMidsommar", 128, YT + 1.6)
         rund("Affisch_Kraftskiva", 76, F0 + 1.75)
         rund("Tavla_Big_Tuvstarr", 20, F0 + 1.75)
         galleri(["Tavla_Small_RottHus", "Affisch_Arvikafestivalen2004", "Tavla_Small_Midsommardans", "Tavla_Big_BonadVantar", "Affisch_Nationaldag",
-                 "Tavla_Small_AlgSkogsbryn", "Affisch_Socialmoderaterna", "Tavla_Small_BonadSvenskTiger", "Tavla_Small_BonadEgenHard"], (15, 105, 205, 285))
+                 "Tavla_Small_AlgSkogsbryn", "Tavla_Small_BonadMorgonstund", "Tavla_Small_BonadSvenskTiger", "Tavla_Small_BonadEgenHard"], (15, 105, 205, 285))
         dekal(PUDDLE_M, .1, -1.75, YT, 0)
         for n, g, y, sc in (("Anton", 328, 1.75, .35), ("Lukas", 143, 1.8, .35)):
             x, z = pol(2.655, g)
@@ -397,8 +395,6 @@ def tower(kind):
         x, z = pol(2.56, 75)
         onwall("CardboardBox_01", 351, F0 + .835)
         onwall("PhoneWall_01_grey", 136, F0 + 1.35, True, False)
-        rund("Affisch_Loppis", 109, F0 + 2.05)
-        rund("Tavla_Big_AffischSocialmoderaterna", 24, F0 + 1.75)
         galleri(["Tavla_Small_Dalahast", "Affisch_Nationaldag", "Tavla_Small_BonadEgenHard", "Tavla_Big_Tuvstarr", "Affisch_Allemansratten",
                  "Tavla_Small_RottHus"], (30, 90, 150, 210, 270, 330))
         dekal(STEPS, .1, -2.2, F0, 0)
@@ -417,13 +413,11 @@ def tower(kind):
         los(L + "cigarettes_V1", *at(.45, .36), 30, T0)
         los(L + "newspaper_V1", *at(-.18, -.05), 250, T0)
         rund("Affisch_Midsommar", 60, YT + 1.75, r=rd)
-        rund("Affisch_Arvikafestivalen2004", 30, YT + 1.75, r=rd)
         rund("Affisch_Norrland", 330, YT + 1.75, r=rd)
         rund("Tavla_Big_BonadVantar", 120, YT + 1.7, r=rd)
         rund("Tavla_Small_Midsommardans", 0, YT + 1.5, r=rd)
         rund("Tavla_Small_AlgSkogsbryn", 180, YT + 1.55, r=rd)
         rund("Tavla_Small_AffischKraftskiva", 150, YT + 1.7, r=rd)
-        rund("Tavla_Big_AffischDansband", 210, YT + 1.7, r=rd)
         place("SO_Foto_Sommarstugan", *at(-.05, .42), 45, T0, block=False)
         los("SO_Foto_Skargarden", *pol(4.02, 9), 189, YT + .5)
         los("SO_Foto_Eka", *pol(4.02, 350), 170, YT + .5)
@@ -466,7 +460,6 @@ def tower(kind):
     if SV:
         hang("Tavla_Small_Dalahast", -2.2, -3.62, 90, 1.7)
         hang("Affisch_Allemansratten", -2.2, -3.2, 90, 1.72)
-        hang("Affisch_Loppis", -2.2, -2.8, 90, 1.68)
         hang("Affisch_Fika", 2.2, -3.46, 270, 1.7)
         hang("Tavla_Small_BonadMorgonstund", 2.2, -2.88, 270, 1.55)
 
