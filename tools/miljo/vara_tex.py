@@ -95,19 +95,23 @@ if __name__ == "__main__":
     satt("Kal", mix(np.broadcast_to(lin(168, 192, 120), (h, w, 3)), lin(205, 217, 160), n(h, w, 40, 12)), .55, 3 * n(h, w, 8, 8))
     # flätad korg: stående spröt, liggande vidjor varannan över och under
     h, w, u, v = ruta("Flat")
-    ns, nr = 14, 32
+    ns, nr = 14, 40
     a, b = u * ns, v * nr
     rad = np.floor(b).astype(int)
     over = np.cos(math.pi * (a + rad))
-    vi = np.sqrt(np.clip(1 - ((b % 1 - .5) * 2) ** 2, 0, 1))
+    tj = .66 + .34 * np.clip(over + .55, 0, 1)                             # vidjan smalnar där den går bakom sprötet: ögonform, inte tegel
+    vi = np.sqrt(np.clip(1 - ((b % 1 - .5) * 2 / tj) ** 2, 0, 1))
     hv = vi * .55 + .45 * over * vi
+    band = np.isin(rad % 10, (4, 5))                                        # två rader tvinnade vidjor, som i en riktig korg
+    tv = (a * 1.5 + (b % 1 - .5) * np.where(rad % 10 == 4, 1.1, -1.1)) % 1
+    hv = np.where(band, .95 * np.sqrt(np.clip(1 - ((tv - .5) * 2.15) ** 2, 0, 1)) * vi ** .5, hv)
     sp = np.sqrt(np.clip(1 - (((a + .5) % 1 - .5) / .20) ** 2, 0, 1)) * .55
     fram = hv > sp
-    ton = rn.random((nr + 1,))[np.clip(rad, 0, nr)] * .7 + .3 * n(h, w, 1, 40)
+    ton = rn.random((nr + 1,))[np.clip(rad, 0, nr)] * .45 + .35 * n(h, w, 26, 40) + .20 * n(h, w, 3, 160)      # fibrerna löper längs vidjan
     f = mix(np.broadcast_to(lin(104, 92, 74), (h, w, 3)), lin(150, 136, 112), ton)
     f = np.where(fram[..., None], f, lin(112, 99, 80) * (.8 + .4 * n(h, w, 30, 1))[..., None])
     hh = np.maximum(hv, sp)
-    f = f * (.20 + .80 * sm(-.05, .75, hh))[..., None] * (.86 + .28 * n(h, w, 40, 40))[..., None]
+    f = f * (.34 + .66 * sm(-.10, .70, hh))[..., None] * (.86 + .28 * n(h, w, 40, 40))[..., None]
     satt("Flat", f, .92, hh * 9)
     # vågens tavla: gräddvit emalj, siffror i en båge, röd visare. x -.20-.20 m, y .08-.56 m, vridpunkt y .20
     ss, (h, w, u, v) = 2, ruta("Tavla")

@@ -10,12 +10,13 @@ import fontan as F  # noqa: E402
 from fontan import ALL, L0, L01, TILE, GM, sin, cos, pi, Vector, mid, kurva, ror, yta, cylkol, mo  # noqa: E402
 from torget import kula, svarv_vid, lada, rund_ring  # noqa: E402
 from vaxter import knol  # noqa: E402
-from vaxtbas import gras, r, kort  # noqa: E402
+from vaxtbas import bland, gras, r, kort  # noqa: E402
 from stadspark import lodrat, langs, kluven, bekla  # noqa: E402
 from kyrkogard import ny  # noqa: E402
 import by_tex  # noqa: E402
 L1, L2 = (1,), (2,)
-SY = [r("Syren", 256 * k + 4, 4, 256 * k + 252, 511, 512) for k in (0, 1)]
+SYM = [r("Syren", 256 * k, 2, 256 * k + 256, 510, 1024) for k in range(4)]                       # mattor som lindas runt klasen, en per färgton
+SYK = [[r("Syren", 128 * i + 2, 514 + 128 * k, 128 * i + 126, 638 + 128 * k, 1024) for i in range(8)] for k in range(4)]      # små knippen
 TI = lambda *a, fot="ner": r("VxSyren", *a, 512, 256, fot)
 SYREN = (TI(178, 14, 365, 195), TI(374, 0, 512, 150), TI(180, 140, 365, 254), TI(374, 100, 512, 215))
 
@@ -73,22 +74,36 @@ def vindskydd():
     r0 = .092
     tak = lambda z: HB + (HF - HB) * (z + D) / (2 * D)                       # takets underkant
     y, STEG = .24, .160                                                     # stockarna ligger tätt, med mossa i fogarna
-    mossa = lambda x0, x1, y, z0, z1: m.box(x0, x1, y - .046, y + .046, z0, z1, "FogMossa", ALL, None)
+
+    def mossa(a, b, ut):                                                    # smal, ojämn mossa i fogen, hela vägen ut till stockändarna
+        a, b, ut, upp = Vector(a), Vector(b), Vector(ut), Vector((0, 1, 0))
+        for l in ALL:
+            n = max(2, round((b - a).length / .16)) if l == 0 else 1
+            G = []
+            for j in range(n + 1):
+                w = rng.uniform(.050, .063) if l == 0 else .056
+                c = a.lerp(b, j / n) + upp * (rng.uniform(-.006, .006) if l == 0 else 0)
+                G.append([tuple(c + ut * w), tuple(c + upp * .034), tuple(c - ut * w), tuple(c - upp * .034)])
+            yta(m, G, "FogMossa", l, -1 if (b - a).cross(ut).y > 0 else 1)
+            for g, s in ((G[0], -1), (G[-1], 1)):
+                dd = (b - a).normalized() * s
+                P = g if (Vector(g[1]) - Vector(g[0])).cross(Vector(g[2]) - Vector(g[0])).dot(dd) > 0 else g[::-1]
+                m.face(P, [(p[2] / 2 + p[0] / 2, p[1] / 2) for p in P], tuple(dd), "FogMossa", (l,))
     while y < HF - .05:                                                     # sidorna: liggande stockar som blir kortare uppåt mot taket
         zb = max(-D, -D + (y + .10 - HB) / (HF - HB) * 2 * D) if y + .10 > HB else -D
         for sx in (-1, 1):
             R = r0 * rng.uniform(.93, 1.06)
             stock(m, (sx * B, y, zb - (.20 if zb == -D else .02)), (sx * B, y, D + rng.uniform(.10, .20)), R, R * .96, rng.choice((T, T, "TimmerMork")), rng)
             if y + STEG < HF - .05:
-                mossa(sx * B - .070, sx * B + .070, y + STEG / 2, zb + .05, D + .07)
+                mossa((sx * B, y + STEG / 2, zb - (.16 if zb == -D else 0)), (sx * B, y + STEG / 2, D + .10), (1, 0, 0))
         y += STEG
     nb = round((HB + .06 - .155 - (.24 + STEG / 2)) / STEG)                 # bakväggen, en halv stock högre, ända upp mot takåsen
     for i in range(nb + 1):
         yb = .24 + STEG / 2 + (HB + .06 - .155 - .24 - STEG / 2) * i / nb
         R = r0 * rng.uniform(.95, 1.06)
         stock(m, (-B - .20, yb, -D), (B + .20, yb, -D), R, R * .97, rng.choice((T, T, "TimmerMork")), rng)
-        mossa(-B - .10, B + .10, yb + .079, -D - .070, -D + .070)
-    mossa(-B - .10, B + .10, .24, -D - .070, -D + .070)
+        mossa((-B - .185, yb + .079, -D), (B + .185, yb + .079, -D), (0, 0, 1))
+    mossa((-B - .185, .24, -D), (B + .185, .24, -D), (0, 0, 1))
     stock(m, (-B - .20, .20, D), (B + .20, .20, D), .10, .095, T, rng)      # syllen fram
     for sx in (-1, 1):                                                      # stolpar fram bär takåsen
         stock(m, (sx * (B - .19), .10, D - .02), (sx * (B - .19), HF - .05, D - .02), .080, .072, T, rng)
@@ -316,6 +331,36 @@ def natstall():
 
 
 # ---------------------------------------------------------------- syrenbersån
+def klase(m, fot, axel, L, ton, rng, langt):
+    """Syrenklase med volym: kägelformad kropp av små blommor, knippen som bryter kanten, och två blad vid foten. langt = syns även på långt håll."""
+    fot, d = Vector(fot), Vector(axel).normalized()
+    a, R, v0, f0 = d.orthogonal().normalized(), L * rng.uniform(.25, .31), rng.uniform(0, 6), rng.uniform(0, 6)
+    b = d.cross(a)
+    mat, H, _ = SYM[ton]
+    PR = ((0, .45), (.16, 1.), (.50, .80), (.84, .36), (1., .02))
+    rad = lambda t: next(r0 + (r1 - r0) * (t - t0) / (t1 - t0) for (t0, r0), (t1, r1) in zip(PR, PR[1:]) if t <= t1)
+    P = lambda q, t, k=1.: fot + d * (L * t) + (a * cos(q) + b * sin(q)) * (R * rad(t) * k * (1 + .13 * sin(2 * q + f0 + 5 * t) + .10 * sin(9 * t + f0)))
+    for l, (n, T) in enumerate(((5, (0, .16, .50, .84, 1.)), (4, (0, .20, 1.)), (3, (0, .20, 1.)))):
+        if l == 2 and not langt:
+            continue
+        s = 1.25 if l == 2 else 1.
+        for t0, t1 in zip(T, T[1:]):
+            for i in range(n):
+                X = [(i, t0), (i + 1, t0), (i + 1, t1), (i, t1)]
+                Q = [P(v0 + 2 * pi * x / n, t, s) for x, t in X]
+                N = [tuple((a * cos(v0 + 2 * pi * x / n) + b * sin(v0 + 2 * pi * x / n) + d * .35).normalized()) for x, t in X]
+                m.yta([tuple(p) for p in Q], [bland(H, x / n, t) for x, t in X], N, mat, [.25 + .30 * t for _, t in X], (l,), ut=(Q[1] + Q[2] + Q[3] + Q[0]) / 4 - fot - d * (L * (t0 + t1) / 2))
+    for i in range(6):                                                      # knippen i kanten
+        q, t = v0 + 2.4 * i, .08 + .78 * (i + rng.random()) / 6
+        ut = (a * cos(q) + b * sin(q))
+        h = L * rng.uniform(.26, .34) * (1 - .35 * t)
+        la = (d * .8 + ut * rng.uniform(.5, .9)).normalized()
+        kort(m, P(q, t) - la * h * .45, la, ut - d * .3, h, SYK[ton][rng.randrange(8)], (.25 + .3 * t, .30 + .3 * t), L0, h, 0, 1, 0, .5, ut)
+    for s in (-1, 1):                                                       # ett bladpar vid foten
+        la = (a * s + d * .55).normalized()
+        kort(m, fot - d * .02, la, d, rng.uniform(.09, .13), rng.choice(SYREN[2:]), (.2, .4), L0, None, .15, 1, 0, .4, d)
+
+
 def bersa():
     m, rng = ny("Syrenbersa"), random.Random(61)
     RY, RI, H, OPP = 2.62, 1.78, 2.25, .30                                   # yttre och inre radie, höjd, halva öppningens vinkel
@@ -332,18 +377,18 @@ def bersa():
         tx, ty = P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]
         e = math.hypot(tx, ty)
         nd, nny = ty / e, -tx / e
-        slut = min(1, min(u, 1 - u) * 16)                                   # rundas av vid öppningen
+        slut = min(1, min(u, 1 - u) * 8)                                   # rundas av vid öppningen
         d *= .55 + .45 * slut ** .5
         b = buk(a, v * 6)
         rad = RM + d + nd * b
-        return (rad * sin(a), max(.02, y * (.86 + .14 * slut ** .5) * (1 + .05 * sin(4 * a + 2)) + nny * b), rad * cos(a)), Vector((nd * sin(a), nny, nd * cos(a))).normalized()
+        return (rad * sin(a), max(.02, y * (.72 + .28 * slut ** .7) * (1 + .07 * sin(4 * a + 2) + .045 * sin(9 * a + .5) + .035 * sin(17 * a + 4)) + nny * b), rad * cos(a)), Vector((nd * sin(a), nny, nd * cos(a))).normalized()
     yt = RM * (2 * pi - 2 * OPP) * (2 * H + 2 * HB)
     bekla(m, [(f, yt)], rng, .85, SYREN, SYREN, 0.)
     for v0, v1 in ((.0, .26), (.80, 1.)):                                   # tätare nertill, där den mörka kärnan annars syns
         bekla(m, [(lambda u, v, v0=v0, v1=v1: f(u, v0 + (v1 - v0) * v), yt * (v1 - v0))], rng, .9, SYREN, SYREN, 0.)
     for s in (-1, 1):                                                       # gavlarna vid öppningen
         a = s * OPP
-        g = lambda u, v, a=a, s=s: ((( RM + HB * .62 * (2 * u - 1)) * sin(a), .05 + H * .84 * v, (RM + HB * .62 * (2 * u - 1)) * cos(a)), Vector((-s * cos(a), 0, s * sin(a))))
+        g = lambda u, v, a=a, s=s: ((( RM + HB * .62 * (2 * u - 1)) * sin(a), .05 + H * .72 * v, (RM + HB * .62 * (2 * u - 1)) * cos(a)), Vector((-s * cos(a), 0, s * sin(a))))
         bekla(m, [(g, 2 * HB * .6 * H)], rng, .85, SYREN, SYREN, 0.)
     n = 12
     for i in range(n):                                                      # mörk kärna av grenar, och kollisionen
@@ -359,22 +404,22 @@ def bersa():
             v, R = rng.uniform(a, b), RM + rng.uniform(-.24, .24)
             p = Vector((R * sin(v), -.35, R * cos(v)))
             ror(m, [tuple(p), tuple(p + Vector((rng.uniform(-.05, .05), .55, rng.uniform(-.05, .05)))), tuple(p + Vector((rng.uniform(-.14, .14), 1.05, rng.uniform(-.14, .14))))], lambda t: .026 - .008 * t, "GardTraMork", L01, (6, 4, 3))
-    for i in range(420):                                                    # blomklasarna, mest upptill och på solsidan
-        u, v = rng.random(), rng.triangular(.07, .92, .36)
+    for i in range(230):                                                    # blomklasarna: på korta skaft i skottens spetsar, oftast två och två
+        u, v = rng.random(), rng.triangular(.05, .94, .38)
         p, no = f(u, v)
         p, no = Vector(p), Vector(no)
-        d = (no + Vector((rng.uniform(-.25, .25), rng.uniform(.5, 1.3), rng.uniform(-.25, .25)))).normalized()
-        sida = d.cross(Vector((rng.uniform(-1, 1), .3, rng.uniform(-1, 1)))).normalized()
-        for k in range(2 if i % 4 else 1):
-            dd = (d + sida * (.42 if k else -.42) * (i % 4 > 0)).normalized()       # två och två i skottets spets
-            Lk = rng.uniform(.15, .22)
-            c = p + no * .10 + dd * Lk
-            lo = ALL if i % 2 and not k else L01
-            v0 = rng.uniform(0, pi)
-            o = dd.orthogonal().normalized()
-            for q in range(3):                                              # tre korsade kort per klase
-                h = v0 + q * pi / 3
-                kort(m, p + no * .07, dd, o * cos(h) + dd.cross(o) * sin(h), Lk * 1.22, SY[(i + k) % 2], (.12, .34), tuple(l for l in lo if q == 0 or l < 2 and q < 3 - l), Lk * .80, 0, 1, 0, .35, no)
+        d = (Vector((0, 1, 0)) + no * rng.uniform(.25, .75) + Vector((rng.uniform(-.25, .25), 0, rng.uniform(-.25, .25)))).normalized()
+        sida = d.cross(Vector((rng.uniform(-1, 1), .1, rng.uniform(-1, 1)))).normalized()
+        ton = rng.choices(range(4), (5, 3, 3, 2))[0]
+        L = rng.uniform(.125, .205)
+        for k in range(2 if i % 5 else 1):
+            dd = (d + sida * (.36 if k else -.36) * (i % 5 > 0)).normalized()
+            klase(m, p + no * rng.uniform(.045, .085) + dd * .02, dd, L * (rng.uniform(.72, .95) if k else 1), ton, rng, i % 2 == 0 and not k)
+    for i in range(130):                                                    # långa skott som vuxit ut sedan klippningen, mest upptill: ingen klippt låda
+        u, v = rng.random(), rng.triangular(.22, .74, .46)
+        p, no = f(u, v)
+        d = (Vector((0, 1, 0)) + Vector(no) * rng.uniform(.1, .6) + Vector((rng.uniform(-.45, .45), 0, rng.uniform(-.45, .45)))).normalized()
+        kort(m, Vector(p) - d * .06, d, Vector((rng.uniform(-1, 1), .3, rng.uniform(-1, 1))), rng.uniform(.24, .46), rng.choice(SYREN), (.15, .6), L01 if i % 2 else ALL, None, .12, 1, 0, .4, Vector(no))
     V_ = "PavVit"                                                           # trädgårdsbord och tre bänkar, avskavd vit färg
     F.VARV = (22, 14, 8)
     svarv_vid(m, 0, -.10, [[(.46, .690), (.475, .695), (.475, .722), (.462, .728)], [(.462, .728), (.001, .728)], [(.001, .690), (.46, .690)]], V_)

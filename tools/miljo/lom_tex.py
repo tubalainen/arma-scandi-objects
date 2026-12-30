@@ -28,6 +28,10 @@ for d, namn in (("brons", NAMN + "Brons"), ("berg", NAMN + "Berg")) if ALG else 
         k, L0_ = .42 * bar, L
         BL = {"farg": (np.array([.040, .058, .046], np.float32), k), "stravt": (.74, k), "metall": (.12, k * 1.15)}
         L = lambda q: L0_(q) * (1 - BL[q][1]) + BL[q][0] * BL[q][1] if q in BL else L0_(q)
+        if (IN / "tantst_brons_text.npy").exists():                        # bokstäverna på skylten: ljusare, nött metall (text_mask.py)
+            tx, L1 = np.clip(np.load(IN / "tantst_brons_text.npy")[..., :1].astype(np.float32), 0, 1) * .92, L
+            TX = {"farg": np.array([.40, .31, .185], np.float32), "stravt": .46, "metall": .70}
+            L = lambda q: L1(q) * (1 - tx) + TX[q] * tx if q in TX else L1(q)
     for pre, slut, px in (("", "", 2048), ("sno_", "Sno", 1024))[:1 if ALG else 2]:
         spara(f"{namn}{slut}_BCR", sr(L(pre + "farg")), L(pre + "stravt")[..., 0], px)
         nn = np.dstack([n[..., :2], L(pre + "metall")[..., 0]])

@@ -216,7 +216,7 @@ def matr(k):
         m = tex(k, f"{IN}/Data/SO_Miljo_Blom_BCR.tif", f"{IN}/Data/SO_Miljo_Blom_A.tif")
     elif k == "Blom2":
         m = tex(k, f"{IN}/Data/SO_Miljo_Blom2_BCR.tif", f"{IN}/Data/SO_Miljo_Blom2_A.tif")
-    elif k in BAKAT or k == "Grav":
+    elif k in BAKAT or k == "Grav" or k.startswith("Lom"):
         m = tex(k, f"{IN}/Data/SO_Miljo_{k}_BCR.tif", None)
         t, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
         i, se, co, no, inv = (t.nodes.new("ShaderNode" + n) for n in ("TexImage", "SeparateColor", "CombineColor", "NormalMap", "Math"))

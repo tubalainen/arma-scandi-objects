@@ -300,6 +300,7 @@ def prov_mod(del_="torget", kort=False, rensa=True):
     r"""Samma utsättning, men med filerna som ligger i mod\ och Game Master-listans egna objekt."""
     global SRC, PACKAD
     bygg(del_)
+    import torgplats
     ny = TMP / "addons2/SO_MiljoProv"
     shutil.rmtree(ny, ignore_errors=True)
     for d in ("Scripts", "Worlds"):
@@ -309,7 +310,7 @@ def prov_mod(del_="torget", kort=False, rensa=True):
         shutil.copyfile(SRC / f, ny / f)
     s = ny / "Scripts/Game/SO_MiljoProv.c"
     c = s.read_text(encoding="utf-8")
-    for k, n in [*OBJ.items(), ("torg", "Torg_01"), ("domring", "Domarring_01")]:
+    for k, n in [*OBJ.items(), *((v[2], n[3:]) for n, v in torgplats.PLATSER.items())]:
         if "SO_" + n not in EGNA:
             continue
         c, x = re.subn(rf'"{k} [^"]+"', f'"{k} {EGNA["SO_" + n]}"', c, count=1)

@@ -66,9 +66,9 @@ MAT.update({                                                                 # t
     "DukVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.70, .665, .575), 2, 1.5, 0),
     "KlockVit": (SD + "Metal/ST_Metal_Hammer_01", (.40, .39, .34), 9, 1.1, 0),                # emaljerad tavla
     "KlockVisare": (SD + "Metal/ST_Metal_Hammer_01", (.030, .030, .029), 9, 1.4, 0),           # svartmålad plåt, lite blekt
-    "CykelGron": (SD + "Metal/ST_Metal_Hammer_01", (.030, .085, .050), 9, .8, .05),
-    "CykelBla": (SD + "Metal/ST_Metal_Hammer_01", (.030, .060, .125), 9, .8, .05),
-    "CykelRod": (SD + "Metal/ST_Metal_Hammer_01", (.165, .026, .022), 9, .8, .05),
+    "CykelGron": (SD + "Metal/ST_Metal_Hammer_01", (.030, .085, .050), 9, 1.5, .02),
+    "CykelBla": (SD + "Metal/ST_Metal_Hammer_01", (.030, .060, .125), 9, 1.5, .02),
+    "CykelRod": (SD + "Metal/ST_Metal_Hammer_01", (.165, .026, .022), 9, 1.5, .02),
     "CykelKrom": (SD + "Metal/ST_Metal_Hammer_01", (.30, .30, .29), 9, .75, .75),
     "CykelGummi": (SD + "Metal/ST_Metal_Hammer_01", (.050, .048, .044), 9, 1.9, 0),
     "SadelBrun": (SD + "Metal/ST_Metal_Hammer_01", (.090, .048, .026), 9, 1.3, 0),

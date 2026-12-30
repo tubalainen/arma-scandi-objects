@@ -36,7 +36,7 @@ if __name__ == "__main__":
         F[y:y + h, x:x + w], RU[y:y + h, x:x + w], H[y:y + h, x:x + w] = f, ru, hojd
     platt = lambda h, w, *c: np.broadcast_to(lin(*c), (h, w, 3)).copy()
     # sågade ändar: årsringar kring en märg som sitter lite snett, torksprickor och mörkare ytterkant
-    for r, c, d, antal, mx, my in (("Ring1", (176, 146, 104), (118, 86, 54), 17, .04, -.03), ("Ring2", (160, 134, 98), (104, 78, 52), 22, -.05, .04), ("RingGra", (138, 128, 112), (88, 78, 66), 19, .03, .05)):
+    for r, c, d, antal, mx, my in (("Ring1", (141, 132, 117), (92, 82, 69), 17, .04, -.03), ("Ring2", (128, 122, 111), (80, 73, 64), 22, -.05, .04), ("RingGra", (138, 128, 112), (88, 78, 66), 19, .03, .05)):
         h, w, u, v = ruta(r)
         x, y = (u - .5) * 2 - mx, (v - .5) * 2 - my
         a, q = np.arctan2(y, x), np.hypot(x, y)
