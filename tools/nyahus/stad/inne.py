@@ -121,7 +121,7 @@ def byran(duk_=True):
     [ror([(x, y, .09), (x * 1.02, y, 0)], .022, K_ + "creme", 10, r1=.015) for x in (-W / 2 + .05, W / 2 - .05) for y in (.05, D - .06)]
     for i in range(3): z = .11 + i * .23; lada(-W / 2 + .03, W / 2 - .03, D - .021, D - .002, z, z + .215, K_ + "creme", .005, adr=0); [klump(x, D + .010, z + .108, .014, .013, .014, G_, 0, 1) for x in (-.24, .24)]
     if duk_: a, b, c, d = form.R["t_spets"]; duk_yta(lambda u, v: ((u - .5) * .62, D / 2 + (v - .5) * .30 + .006 * sin(u * 30), .8305), lambda u, v: (a + (c - a) * u, b + (d - b) * v), "sgraf", 12, 3)
-    lada(-.30, .30, .001, .022, 1.02, 1.72, BJ, .006); lada(-.262, .262, .021, .0245, 1.058, 1.682, "spegel" , 0)
+    lada(-.30, .30, .001, .022, 1.02, 1.72, BJ, .006); form.R["spegelbild"] = [0, 0, 1, 1]; bild("spegelbild", 0, .0245, 1.37, .524, .624, "spegel")          # suddad bild av rummet: motorn speglar inte rum
     kol(-W / 2, W / 2, 0, D, 0, .828, "wood")
 
 
