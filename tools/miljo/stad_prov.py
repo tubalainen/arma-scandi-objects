@@ -273,8 +273,8 @@ def byprov():
     return by() and K.spel(rensa=False)
 
 
-RESMOD = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torgfontan_Vatten", "Torglykta", "Torglykta_Glas", "Blomtrad", "Blomtrad_Blom", "Papperskorg", "Residens_Golv", "Svardsbryterskan", "Svardsbryterskan_Hog", "Syrenbersa")
-RESTEX = (*(f"Res{n}_{k}" for n in ("Bage", "Rod", "Mork") for k in ("BCR", "NMO")), "ResTorg_MCR", "LindLov_BCR", "LindLov_A", "Residens_MCR", "Residens_MASK", *(f"Svard{n}_{k}" for n in ("Brons", "Berg", "HBerg") for k in ("BCR", "NMO")))
+RESMOD = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torgfontan_Vatten", "Torglykta", "Torglykta_Glas", "Blomtrad", "Blomtrad_Blom", "Papperskorg", "Residens_Golv", "Svardsbryterskan", "Svardsbryterskan_Hog", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")
+RESTEX = (*(f"Res{n}_{k}" for n in ("Bage", "Rod", "Mork") for k in ("BCR", "NMO")), "ResTorg_MCR", "LindLov_BCR", "LindLov_A", "Residens_MCR", "Residens_MASK", "Vatten_MCR", "Vatten_MASK", *(f"Svard{n}_{k}" for n in ("Brons", "Berg", "HBerg") for k in ("BCR", "NMO")))
 
 
 def res():
@@ -295,13 +295,16 @@ def res():
     for t in ("r1", "r0", "r2"):
         L += [f"300 delar {t}"]
         for v, (a, b) in VYER.items():
-            L += [f"{4500 if v == 'oga' else 2800} kam {t} {a} {b}", f"600 bild restorg_{t}_{v}"]
+            L += [f"{4500 if v == 'oga' else 2800} kam {t} {a} {b}", f"600 bild restorg_{t}_{v}"] + [f"400 fps {t}_{v}"] * 3
     for f in (2, 12):
         L += [f"2500 vind {f}"] + [x for i in (0, 1) for x in ("1500 kam %s %s %s" % (m["lind1"], *NARA["lind1"]), f"700 bild res_vind_{f}_{i}")]
     L += ["1500 flytta r0 6 4 25", "1500 delar r0", "3000 kam r0 3 1.7 -46 0 3 -20", "600 bild restorg_flyttat", "5000 tid 22.5", "3000 kam r1 3 1.7 -46 0 3 -20", "600 bild restorg_natt", "3000 kam r1 5 1.7 6 0 1.5 50", "600 bild restorg_natt_skola", "1500 tid 14.5"]
+    MATVY = (("langs", "0 6 -62 0 1 0"), ("tvars", "24 3 0 -10 1 0"), ("hogt", "0 45 -70 0 0 0"))      # samma platser i världen med och utan torget
+    mat = lambda nar: [x for t in ("r1", "r0") for k, w in MATVY for x in [f"3500 mark {t} {w}"] + [f"400 fps {nar}_{t}_{k}"] * 4]
+    L += mat("med")
     alla = [m[o] for o in NARA] + [m["lind2"], m["lind3"]]
     L += [f"300 lista {n} ute" for n in alla] + ["300 kollision"] + [f"300 riv {n}" for n in alla] + ["6000 bild res_riven"] + [f"300 kvar {n} rivet" for n in alla]
-    L += [f"300 riv {t}" for t in ("r0", "r1", "r2")] + ["4000 bild res_torg_rivet"]
+    L += [f"300 riv {t}" for t in ("r0", "r1", "r2")] + ["4000 bild res_torg_rivet"] + mat("utan")
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")
     return True

@@ -31,6 +31,8 @@ RES, STENYTA, _i = [], .10, 0
 for _n, _x, _z, _v in residens.DELAR:
     if _n == "Lind_Klippt":                                                 # tre olika träd, aldrig två lika intill varandra, och vartannat vänt
         _n, _v, _i = f"Lind_Klippt_0{1 + _i % 3}", (_v + (90 if abs(_x) > 20 and _z < 50 else 0) + 180 * (_i // 3 % 2)) % 360, _i + 1
+    if _n in ("Torgfontan", "Vagbank"):                                     # fontänen ligger längs torget mellan sofforna, vågbänken på tvären framför
+        _v = 90 if _n == "Torgfontan" else 0
     RES.append((_S.get(_n, _n), _x, _z, _v))
 STELA = {"SO_Torg_Residensstaden_Sten"}
 FINNS = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.tmp/miljo/fbx/ut_staty_svh.json"))
@@ -91,4 +93,4 @@ def krock(DELAR, matt):
                     return True
         return False
     H = [horn(d) for d in DELAR]
-    return [(DELAR[i][0], DELAR[j][0]) for i in range(len(H)) for j in range(i) if not isar(H[i], H[j]) and not (DELAR[i][0][:6] == DELAR[j][0][:6] in ("Rabatt", "Pollar"))]      # rabattens delar och pollarna med kedja ska sitta ihop
+    return [(DELAR[i][0], DELAR[j][0]) for i in range(len(H)) for j in range(i) if not isar(H[i], H[j]) and not (DELAR[i][0][:6] == DELAR[j][0][:6] in ("Rabatt", "Pollar", "Lind_K"))]      # rabattens delar och pollarna med kedja ska sitta ihop

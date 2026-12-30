@@ -321,8 +321,8 @@ def natstall():
         n0 = len(m.f)
         if z > 0:
             for a, b, c, d in ((-.34, .34, -.20, -.18), (-.34, .34, .18, .20), (-.34, -.32, -.18, .18), (.32, .34, -.18, .18)):
-                m.box(x + a, x + b, .015, h - .06, z + c, z + d, "LadTra", ALL, None)
-            m.box(x - .33, x + .33, .02, .05, z - .19, z + .19, "LadTra", ALL, None)
+                m.box(x + a, x + b, .015, h - .06, z + c, z + d, "GardTra", ALL, None)
+            m.box(x - .33, x + .33, .02, .05, z - .19, z + .19, "GardTra", ALL, None)
             m.box(x - .34, x + .34, -.05, h - .06, z - .20, z + .20, {"*": None}, col="wood")
         else:
             svarv_vid(m, x, z, [[(.20, -.02), (.255, h)], [(.255, h), (.240, h + .004), (.20, .06), (.001, .055)]], "HinkZink", ALL)

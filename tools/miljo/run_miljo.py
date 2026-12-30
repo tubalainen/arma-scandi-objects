@@ -493,7 +493,7 @@ def jamfor(prof):
         for l in t.splitlines():
             if m := re.search(r"\[SO\] MI (SERVER|KLIENT\d) (ute|gmigen|stangt|flyttat|rivet) (\S+) (saknas|delar (\d+))(.*)", l):
                 L.setdefault((m[2], m[3]), {})[m[1]] = int(m[5] or 0)
-            elif re.search(r"MI (EXTRA|GRIND|PLATS|KLIENT|FEL|SERVER (?!ute|flyttat|rivet))|SCRIPT +\(E\)|RplCreationError|Disconnected|connection destroyed", l):
+            elif re.search(r"MI (EXTRA|FPS|GRIND|PLATS|KLIENT|FEL|SERVER (?!ute|flyttat|rivet))|SCRIPT +\(E\)|RplCreationError|Disconnected|connection destroyed", l):
                 print(n, l[-260:])
         fel += [f"{n}: {x}" for x in sorted(set(re.findall(r"RplCreationError.*|Client event Disconnected.*", t)))] if n != "server" else []
     for (nar, k), v in L.items():

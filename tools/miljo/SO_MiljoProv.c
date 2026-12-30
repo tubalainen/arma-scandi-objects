@@ -763,6 +763,8 @@ class SO_MiljoProv
 			ChimeraWorld kw = ChimeraWorld.CastFrom(GetGame().GetWorld());
 			Say("KLOCKA signal " + sm.GetSignalValue(sm.AddOrFindSignal("TimeOfDay")).ToString() + " spelets tid " + kw.GetTimeAndWeatherManager().GetTimeOfTheDay().ToString());
 		}
+		else if (v[1] == "fps")
+			Say("FPS WB " + v[2] + " " + System.GetFPS().ToString());
 		else if (v[1] == "vind")
 			Vind(v[2].ToFloat());
 		else if (v[1] == "modell")
@@ -977,6 +979,7 @@ class SO_MiljoProv
 
 	static void MpLista(string sida, string nar)
 	{
+		Say("FPS " + sida + " " + nar + " " + System.GetFPS().ToString());
 		foreach (int i, string s : OBJ)
 		{
 			string k = s.Substring(0, s.IndexOf(" "));

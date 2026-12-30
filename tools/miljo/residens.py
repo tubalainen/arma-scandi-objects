@@ -8,7 +8,7 @@ LANG, BRED = 128.0, 52.0                                                    # st
 FACK = 16.0                                                                 # en stenlagd platta är 16 m lång: 8 stycken på längden
 p = lambda n, u, v, r=0: (n, round(-v, 2), round(u - MITT, 2), r)           # r = 0 tittar mot skolan, 90 mot söder (+X)
 LINDAR = [p("Lind_Klippt", u, v) for v in (22.45, -22.2) for u in (-18.9, -13.1, -7.0, -.9, 5.6, 11.9, 18.0, 24.4)] + [p("Lind_Klippt", 94.4, v) for v in (21.5, 15.0, 8.8, 2.3, -4.1, -10.1, -16.3)]
-LYKTOR = [p("Torglykta", u, v) for v in (16.5, -17.7) for u in (-27.7, -20.1, -8.0, 3.8, 15.4, 27.8)] + [p("Torglykta", 92.6, v) for v in (19.0, 6.3, -6.8, -18.7)]
+LYKTOR = [p("Torglykta", u, v) for v in (16.5, -17.7) for u in (-27.7, -20.1, -8.0, 3.8, 15.4, 27.8)] + [p("Torglykta", 91.4, v) for v in (19.0, 6.3, -6.8, -18.7)]
 STATY = [p("Svardsbryterskan", 0, 0)] + [p("Stenbank", u, v, r) for u, v, r in ((.5, -5.2, 90), (-.4, 4.9, 90), (6.1, .6, 0), (-6.0, -.3, 0))]
 FLAGG = [p("Torgflagga", u, v) for u in (-9.5, 9.5) for v in (9.5, -9.5)]   # läget uppskattat från foton
 VATTEN = [p("Torgfontan", 64.8, .6)] + [p("Trabank", u, v, r) for u, v, r in ((59.9, -2.6, 90), (64.8, -2.5, 90), (69.4, -2.4, 90), (60.0, 3.9, 270), (64.5, 4.1, 270), (69.2, 4.3, 270))]

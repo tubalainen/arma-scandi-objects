@@ -153,7 +153,7 @@ def nat():
     g = bpy.context.object
     g.name = g.data.name = "berg0"
     LS.uv(g)
-    for bas, tal in ((b, (13500, 7000 if VEM == "grund" else 5000)), (g, (2600, 700) if SV else (400, 400))):
+    for bas, tal in ((b, (13500, 7000 if VEM == "grund" else 5000)), (g, (4200, 2200) if SV else (400, 400))):
         for i, k in enumerate(tal, 1):
             o = LS.ny(bas.name[:-1] + str(i), bas.data.copy())
             if bas is g:
