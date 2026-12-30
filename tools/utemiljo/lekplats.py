@@ -559,22 +559,26 @@ if bygg("Lek_Sandlada"):
 # ================================================================== ÄLG: gungdjur på fjäder, skivor av slagtålig plast
 if bygg("Lek_Alg"):
     m = L("Lek_Alg")
-    vv = 6.5
+    # sitsen 48 cm över marken (ärende 53). Djuret ritas i sina gamla mått och skalas och sänks sist: sidorna går ner på var sin
+    # sida om fjädern, som sitter i en plåt strax under sitsen.
+    S_, NER, FRAM = .80, .190, .030
+    vv, FR = 6.5, .067
     for l, n, sg in ((0, 22, 8), (1, 10, 5), (2, 5, 3)):
         N = int(vv * n)
-        P = [(.088 * cos(2 * pi * i / n), .045 + .375 * min(max((i / n - .6) / (vv - 1.2), 0), 1) + .0, .088 * sin(2 * pi * i / n)) for i in range(N + 1)]
+        P = [(FR * cos(2 * pi * i / n), .045 + .340 * min(max((i / n - .6) / (vv - 1.2), 0), 1) + .0, FR * sin(2 * pi * i / n)) for i in range(N + 1)]
         P = [(x, y + .012 * (min(i / n, .6) / .6 if i / n < .6 else 1) + (.012 * max(i / n - vv + .6, 0) / .6), z) for i, (x, y, z) in enumerate(P)]
         m.ror(P, .0105, ROD, (sg,) * 3, (l,))
-    m.kol(lambda: m.lathe([(.10, .0), (.10, .43)], "Tra", (8, 6, 6), lods=ALL, col="metal"))
+    m.kol(lambda: m.lathe([(.078, .0), (.078, .39)], "Tra", (8, 6, 6), lods=ALL, col="metal"))
     m.skiva((0, .028, 0), (0, 1, 0), .125, .010, STAL, 28, .002, ALL)                 # fot- och toppfläns med klammer
-    m.skiva((0, .4375, 0), (0, 1, 0), .115, .010, STAL, 28, .002, ALL)
+    m.skiva((0, .4005, 0), (0, 1, 0), .076, .010, STAL, 28, .002, ALL)
     for i in range(4):
         v = pi / 4 + i * pi / 2
         m.bult((.108 * cos(v), .038, .108 * sin(v)), (0, 1, 0), .009)
         for y, sg in ((.038, 1),):
-            m.platta(ruta(.034, .030, .006, 2), (.088 * cos(v + .5), y + .012, .088 * sin(v + .5)), (cos(v + .5), 0, sin(v + .5)), (0, 1, 0), .03, STAL, fas=.002, lods=L0)
+            m.platta(ruta(.034, .030, .006, 2), (FR * cos(v + .5), y + .012, FR * sin(v + .5)), (cos(v + .5), 0, sin(v + .5)), (0, 1, 0), .03, STAL, fas=.002, lods=L0)
     m.platta(ruta(.40, .40, .025, 4), (0, -.136, 0), (1, 0, 0), (0, 0, 1), .328, "Betong", fas=.010, lods=ALL)
     m.kol(lambda: m.box(-.20, .20, -.3, .028, -.20, .20, "Tra", ALL, "concrete"))
+    n0, k0 = len(m.f), len(m.col)
     kropp = catmull([(-.405, .62), (-.375, .775), (-.28, .815), (-.13, .800), (.03, .800), (.14, .845), (.24, .835), (.30, .74), (.305, .56), (.315, .42), (.285, .375), (.205, .375), (.18, .43), (.15, .515), (.03, .545),
                      (-.12, .545), (-.225, .50), (-.255, .42), (-.285, .375), (-.365, .378), (-.395, .43), (-.40, .52)], 4)
     huvud = catmull([(.10, .60), (.09, .74), (.13, .90), (.20, 1.04), (.24, 1.10), (.215, 1.175), (.265, 1.185), (.32, 1.150), (.42, 1.145), (.53, 1.090), (.64, 1.020), (.725, .975), (.755, .915), (.735, .855), (.67, .830),
@@ -606,13 +610,17 @@ if bygg("Lek_Alg"):
     for x in (-.0945, .0945):
         for z in (-.24, -.02):
             m.skiva((x, .8278, z), (0, 1, 0), .011, .0025, STAL, 12, .001, L0)
-    m.platta(ruta(.19, .30, .012, 3), (0, .4480, -.01), (1, 0, 0), (0, 0, 1), .009, STAL, fas=.0015, lods=ALL)             # vinkeljärn mellan fjädern och sidorna
+    m.platta(ruta(.163, .22, .012, 3), (0, .7500, -.0375), (1, 0, 0), (0, 0, 1), .009, STAL, fas=.0015, lods=ALL)             # vinkeljärn mellan fjädern och sidorna
     for s_ in (-1, 1):
-        m.platta(ruta(.28, .185, .012, 3, -.02, .5365), (s_ * .0815, 0, 0), (0, 0, 1), (0, 1, 0), .006, STAL, fas=.0015, lods=ALL)
+        m.platta(ruta(.24, .17, .012, 3, -.0375, .670), (s_ * .0815, 0, 0), (0, 0, 1), (0, 1, 0), .006, STAL, fas=.0015, lods=ALL)
     # samma kollision som förut: kropp, hals, huvud, horn (hopslagna) och sits
     for P, b in (([(-.40, .4555), (.30, .4555), (.30, .82), (-.38, .81)], .105), ([(.10, .70), (.32, .60), (.52, .90), (.24, 1.10)], .060), ([(.22, 1.10), (.52, .87), (.74, .84), (.74, .96), (.50, 1.11), (.26, 1.19)], .06)):
         m.kol(lambda: m.prism(P, -b, b, "Tra"))
     m.kol(lambda: m.box(-.15, .15, .806, .83, -.31, .05, "Tra", ALL, "metal"))
+    ner = lambda p: (p[0], p[1] * S_ - NER, p[2] * S_ + FRAM)                               # noqa: E731
+    nn = lambda n: tuple(V3((n[0] * S_, n[1], n[2])).normalized())                           # noqa: E731
+    m.f[n0:] = [([ner(p) for p in P], U, nn(n), mt, l, *([nn(q) for q in r] if r else r for r in R)) for P, U, n, mt, l, *R in m.f[n0:]]
+    m.col[k0:] = [([[ner(p) for p in P] for P in fs], ner(c), g) for fs, c, g in m.col[k0:]]
     m.build()
 
 # ================================================================== SKYLT

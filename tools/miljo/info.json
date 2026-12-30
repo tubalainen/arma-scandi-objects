@@ -1032,14 +1032,32 @@
   ]
  },
  "Gardesgard_Ande_H": {
+  "tris": [
+   13116,
+   6392,
+   702
+  ],
   "bounds": [
    -1.009,
    -0.551,
-   -0.147,
-   1.6,
+   -0.115,
+   1.599,
    1.602,
-   0.147
+   0.115
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardSnitt_587F26C94421D34C",
+   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
+   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
+   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
+   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -1053,69 +1071,56 @@
      0.07
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   13118,
-   6392,
-   702
   ]
  },
  "Gardesgard_Ande_V": {
-  "bounds": [
-   -1.557,
-   -0.551,
-   -0.147,
-   1.009,
-   1.528,
-   0.147
-  ],
-  "col": [
-   [
-    [
-     -1.0,
-     -0.3,
-     -0.07
-    ],
-    [
-     1.0,
-     1.12,
-     0.07
-    ]
-   ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
   "tris": [
    13230,
    6444,
    726
+  ],
+  "bounds": [
+   -1.555,
+   -0.551,
+   -0.115,
+   1.009,
+   1.528,
+   0.115
+  ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardSnitt_587F26C94421D34C",
+   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
+   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
+   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
+   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+  ],
+  "kids": [],
+  "col": [
+   [
+    [
+     -1.0,
+     -0.3,
+     -0.07
+    ],
+    [
+     1.0,
+     1.12,
+     0.07
+    ]
+   ]
   ]
  },
  "Gardesgard_Grind": {
+  "tris": [
+   3816,
+   2152,
+   424
+  ],
   "bounds": [
    -1.392,
    -0.75,
@@ -1124,6 +1129,16 @@
    1.484,
    0.107
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
+   "SO_Miljo_GardVidja_90C08187F1FDCC67"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -1149,24 +1164,14 @@
      0.075
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   3816,
-   2152,
-   424
   ]
  },
  "Gardesgard_Grindblad": {
+  "tris": [
+   3526,
+   2064,
+   100
+  ],
   "bounds": [
    -0.016,
    0.12,
@@ -1175,6 +1180,17 @@
    1.274,
    0.063
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
+   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
+   "SO_Miljo_GardTra_E3E72093A6A4BCEC"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -1188,33 +1204,34 @@
      0.05
     ]
    ]
+  ]
+ },
+ "Gardesgard_Horn": {
+  "tris": [
+   10796,
+   5390,
+   542
+  ],
+  "bounds": [
+   -1.686,
+   -0.6,
+   -0.125,
+   0.116,
+   1.438,
+   1.795
   ],
   "coplanar": [
    0,
    0,
    0
   ],
-  "kids": [],
   "mats": [
    "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
    "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC"
+   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
+   "SO_Miljo_GardVidja_90C08187F1FDCC67"
   ],
-  "tris": [
-   3526,
-   2064,
-   100
-  ]
- },
- "Gardesgard_Horn": {
-  "bounds": [
-   -1.687,
-   -0.6,
-   -0.147,
-   0.147,
-   1.438,
-   1.796
-  ],
+  "kids": [],
   "col": [
    [
     [
@@ -1240,54 +1257,27 @@
      1.0
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   10796,
-   5390,
-   542
   ]
  },
  "Gardesgard_Kort": {
+  "tris": [
+   17246,
+   8468,
+   932
+  ],
   "bounds": [
    -1.009,
    -0.551,
-   -0.147,
+   -0.115,
    1.009,
    1.529,
-   0.147
-  ],
-  "col": [
-   [
-    [
-     -1.0,
-     -0.3,
-     -0.07
-    ],
-    [
-     1.0,
-     1.12,
-     0.07
-    ]
-   ]
+   0.115
   ],
   "coplanar": [
    0,
    0,
    0
   ],
-  "kids": [],
   "mats": [
    "SO_Miljo_GardSnitt_587F26C94421D34C",
    "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
@@ -1295,21 +1285,7 @@
    "SO_Miljo_GardTra_E3E72093A6A4BCEC",
    "SO_Miljo_GardVidja_90C08187F1FDCC67"
   ],
-  "tris": [
-   17260,
-   8476,
-   940
-  ]
- },
- "Gardesgard_Rak": {
-  "bounds": [
-   -1.668,
-   -0.551,
-   -0.147,
-   1.707,
-   1.438,
-   0.147
-  ],
+  "kids": [],
   "col": [
    [
     [
@@ -1323,23 +1299,47 @@
      0.07
     ]
    ]
+  ]
+ },
+ "Gardesgard_Rak": {
+  "tris": [
+   9212,
+   4424,
+   508
+  ],
+  "bounds": [
+   -1.664,
+   -0.551,
+   -0.115,
+   1.705,
+   1.438,
+   0.115
   ],
   "coplanar": [
    0,
    0,
    0
   ],
-  "kids": [],
   "mats": [
    "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
    "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
    "SO_Miljo_GardTra_E3E72093A6A4BCEC",
    "SO_Miljo_GardVidja_90C08187F1FDCC67"
   ],
-  "tris": [
-   9212,
-   4424,
-   508
+  "kids": [],
+  "col": [
+   [
+    [
+     -1.0,
+     -0.3,
+     -0.07
+    ],
+    [
+     1.0,
+     1.12,
+     0.07
+    ]
+   ]
   ]
  },
  "Gatlykta_01": {

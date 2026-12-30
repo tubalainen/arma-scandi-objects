@@ -3335,6 +3335,12 @@
   "yta": []
  },
  "Fsk_Koja": {
+  "tris": [
+   13890,
+   4204,
+   2784,
+   420
+  ],
   "bounds": [
    -0.526,
    -0.005,
@@ -3343,6 +3349,21 @@
    1.625,
    0.506
   ],
+  "coplanar": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Fsk_bjork_110DD59CB7CA44F9",
+   "SO_Fsk_farg_68357447E1E4D162",
+   "SO_Fsk_lek_C3E2E52D1F233115",
+   "SO_Fsk_plysch_ljusgra_104AF5758062BC55",
+   "SO_Fsk_slit_9C9AC131333EAF56",
+   "SO_Fsk_tyg_8A52CD0DEBF743E1"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -3356,27 +3377,6 @@
      0.30000001192092896
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Fsk_bjork_110DD59CB7CA44F9",
-   "SO_Fsk_farg_68357447E1E4D162",
-   "SO_Fsk_lek_C3E2E52D1F233115",
-   "SO_Fsk_plysch_ljusgra_104AF5758062BC55",
-   "SO_Fsk_slit_9C9AC131333EAF56",
-   "SO_Fsk_tyg_8A52CD0DEBF743E1"
-  ],
-  "tris": [
-   13056,
-   3878,
-   2566,
-   420
   ],
   "yta": [
    "wood"

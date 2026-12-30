@@ -1,24 +1,45 @@
 {
  "Lek_Alg": {
+  "tris": [
+   10368,
+   4274,
+   1340
+  ],
   "bounds": [
    -0.236,
    -0.3,
-   -0.406,
+   -0.295,
    0.236,
-   1.457,
-   0.755
+   0.976,
+   0.634
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Smaobjekt_Betong_AB817B447AEDEC1F",
+   "SO_Smaobjekt_Papper_512074F6F0A56A36",
+   "SO_Smaobjekt_Svart_6D2BF14FFC8EF3F6",
+   "SO_Utemiljo_LekBrun_1E67538369CE3DA0",
+   "SO_Utemiljo_LekGul_AFAE072ACD30B02C",
+   "SO_Utemiljo_LekGummi_46025222C0053C2E",
+   "SO_Utemiljo_LekRod_EBD844F675D56C50",
+   "SO_Utemiljo_LekStal_68F519E152F153B0"
+  ],
+  "kids": [],
   "col": [
    [
     [
-     -0.1,
+     -0.078,
      0.0,
-     -0.1
+     -0.078
     ],
     [
-     0.1,
-     0.43,
-     0.1
+     0.078,
+     0.39,
+     0.078
     ]
    ],
    [
@@ -36,72 +57,51 @@
    [
     [
      -0.105,
-     0.4555,
-     -0.4
+     0.17440000000000005,
+     -0.29000000000000004
     ],
     [
      0.105,
-     0.82,
-     0.3
+     0.466,
+     0.27
     ]
    ],
    [
     [
      -0.06,
-     0.6,
-     0.1
+     0.29,
+     0.11000000000000001
     ],
     [
      0.06,
-     1.1,
-     0.52
+     0.6900000000000002,
+     0.44600000000000006
     ]
    ],
    [
     [
      -0.06,
-     0.84,
-     0.22
+     0.48200000000000004,
+     0.20600000000000002
     ],
     [
      0.06,
-     1.19,
-     0.74
+     0.762,
+     0.622
     ]
    ],
    [
     [
      -0.15,
-     0.806,
-     -0.31
+     0.45480000000000004,
+     -0.218
     ],
     [
      0.15,
-     0.83,
-     0.05
+     0.47400000000000003,
+     0.07
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   3
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Smaobjekt_Betong_AB817B447AEDEC1F",
-   "SO_Smaobjekt_Papper_512074F6F0A56A36",
-   "SO_Smaobjekt_Svart_6D2BF14FFC8EF3F6",
-   "SO_Utemiljo_LekBrun_1E67538369CE3DA0",
-   "SO_Utemiljo_LekGul_AFAE072ACD30B02C",
-   "SO_Utemiljo_LekGummi_46025222C0053C2E",
-   "SO_Utemiljo_LekRod_EBD844F675D56C50",
-   "SO_Utemiljo_LekStal_68F519E152F153B0"
-  ],
-  "tris": [
-   10368,
-   4274,
-   1340
   ]
  },
  "Lek_Gungor": {

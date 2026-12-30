@@ -1035,11 +1035,19 @@ def koja():
     kudde(-.16, -.16, .012, .40, .40, .13, "ravar", 24), kudde(.17, -.14, .012, .36, .36, .12, "prick", -18, 10)
     with at(.12, .12, .012, rz=-20, s=.8):
         nalle("ljusgra", "gul")
-    for i in range(9):                                                                 # vimplar runt toppen
-        a = pi / 2 + (i - 4) * .32
-        r = .36
-        with at(r * cos(a), r * sin(a), .93 - .035 * abs(i - 4) % .03, rz=math.degrees(a) - 90):
-            duk(lambda u, v: ((u - .5) * .085 * (1 - .92 * v), .012 * v, -.10 * v), "tyg:" + ("rott", "senap", "blatt", "gront")[i % 4], 3, 2, .0015)
+    def pa_duk(a, z, ut):                                                              # punkt på duken i riktningen a på höjden z, ut meter utanför; öppningen spänns över rakt
+        U = lambda b: (b - pi / 2 - .42) / (2 * pi - .84)                              # noqa: E731
+        da = a - pi / 2; v = (z - .03) / (H_ - .03)
+        if abs(da) < .42:
+            p = Vector(F_(1, v)).lerp(Vector(F_(0, v)), (da + .42) / .84); n = Vector((0, 1, .25))
+        else:
+            u = U(a) % (2 * pi / (2 * pi - .84)); p = Vector(F_(u, v)); n = Vector((cos(a), sin(a), .25))
+        return Vector((p.x, p.y, z)) + n.normalized() * ut
+    lina = lambda a: .93 - .022 * abs(sin((a - pi / 2) / .32 * pi / 2)) ** 1.5         # noqa: E731     knuten i duken vid varje vimpels mitt, svagt häng emellan
+    ror([pa_duk(pi / 2 + k * .08, lina(pi / 2 + k * .08), .010) for k in range(-18, 19)], .0025, K_ + "creme", 5)
+    for i in range(9):                                                                 # vimplarna sitter på snöret och ligger mot duken
+        a0 = pi / 2 + (i - 4) * .32
+        duk(lambda u, v: tuple(pa_duk(a0 + (u - .5) * .30 * (1 - .92 * v), lina(a0 + (u - .5) * .30) - .10 * v, .010 + .004 * sin(v * pi))), "tyg:" + ("rott", "senap", "blatt", "gront")[i % 4], 4, 4, .0015)
     kol(-.42, .42, -.42, .30, 0, .9)
 
 
