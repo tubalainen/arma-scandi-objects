@@ -1,0 +1,7 @@
+MatPBRMulti : "{474BC87C0F19805D}Assets/Structures/BuildingsParts/Doors/Data/Doors_Industial_A_INT.emat" {
+ Color_1 0.055 0.105 0.165 1
+ Color_2 0.05775 0.1103 0.1733 1
+ Color_3 0.05225 0.09975 0.1568 1
+ MudOpacity 0.2
+ DirtOpacity 0.15
+}

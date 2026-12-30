@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{A3F235F23863B96D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Korktavla.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{CA2F323AD290BA14}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{5E460375CC483AFB}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{4B6D1FDD8369AA11}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{8604A4356EF6E4D0}" {
+     SourceMaterial "SO_Verk_vgraf_A07B220F753A2A75"
+     AssignedMaterial "{A07B220F753A2A75}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Korktavla {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

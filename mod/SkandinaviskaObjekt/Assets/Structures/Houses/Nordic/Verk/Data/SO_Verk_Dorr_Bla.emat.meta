@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{26CE650444D27E60}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Dorr_Bla.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

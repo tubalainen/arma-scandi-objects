@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{CB7E89248BE27DFB}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_C.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6AFD8EF9182636D5}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{28346FAA07C9B015}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{C6A0424F3F7CD5D8}" {
+     SourceMaterial "SO_Verk_vgraf_A07B220F753A2A75"
+     AssignedMaterial "{A07B220F753A2A75}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Dacklappar_C {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

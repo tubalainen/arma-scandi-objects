@@ -1,0 +1,11 @@
+MatPBRMulti {
+ Color_1 0.3673 0.2254 0.03757 1
+ BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_1 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{1EA220ECDD8DD6F9}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.2
+ Metalness_1 0
+}

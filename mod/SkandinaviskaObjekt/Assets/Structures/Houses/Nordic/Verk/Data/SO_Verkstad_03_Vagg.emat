@@ -1,0 +1,41 @@
+MatPBRMulti : "{E92943FDFB39F8CB}Assets/Structures/Industrial/Houses/Workshop_02/Data/workshop_02_walls.emat" {
+ Color_1 0.7209 0.7209 0.7209 1
+ BCR_1 "{96F85960DA1E805E}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Betong_BCR.edds"
+ Roughness_1 1
+ Metalness_1 0
+ UVTransform_1 MatUVTransform "{515A6E8255EC594A}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_2 1
+ Color_2 0.7209 0.7209 0.7209 1
+ BCR_2 "{96F85960DA1E805E}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Betong_BCR.edds"
+ Roughness_2 1
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{6714EE1FBA7D5B66}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_3 1
+ Color_3 0.7209 0.7209 0.7209 1
+ BCR_3 "{96F85960DA1E805E}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Betong_BCR.edds"
+ Roughness_3 1
+ Metalness_3 0
+ UVTransform_3 MatUVTransform "{515A6E85F93F067D}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_4 1
+ Color_4 0.7209 0.7209 0.7209 1
+ BCR_4 "{96F85960DA1E805E}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Betong_BCR.edds"
+ Roughness_4 1
+ Metalness_4 0
+ UVTransform_4 MatUVTransform "{515A6E868C32108B}" {
+  TilingU 1
+  TilingV 1
+ }
+ MudOpacity 0.15
+ MudColor 0.2 0.18 0.15 1
+ DirtOpacity 0.3
+ DirtColor 0.16 0.144 0.12 1
+}

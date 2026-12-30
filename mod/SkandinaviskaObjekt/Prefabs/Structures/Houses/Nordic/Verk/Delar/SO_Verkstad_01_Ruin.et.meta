@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0F6C3B90075E7FAD}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

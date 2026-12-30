@@ -1,0 +1,72 @@
+MetaFileClass {
+ Name "{A7B86E002B0DE0E1}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Svetsbord.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D6122EF844FB5191}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{8E87F841D6A9B2C6}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{33127BBC8B8F76CE}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+    MaterialAssignClass "{92449BBCA1E2E7C3}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{80861CF62336CA7C}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{63A6B2F7EB2F009B}" {
+     SourceMaterial "SO_Verk_vgron_16462788280B27D9"
+     AssignedMaterial "{16462788280B27D9}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgron.emat"
+    }
+    MaterialAssignClass "{EF61613860A1D3E2}" {
+     SourceMaterial "SO_Verk_vmotor_23EA9A39FEDF55BF"
+     AssignedMaterial "{23EA9A39FEDF55BF}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vmotor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Svetsbord {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Verk_Svetsbord {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Verk_Svetsbord_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

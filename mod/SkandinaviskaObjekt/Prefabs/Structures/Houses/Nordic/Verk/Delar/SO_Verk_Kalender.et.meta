@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E2A216BFAD538A51}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Kalender.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,367 @@
+GenericEntity {
+ ID "EA7B61D0C746E922"
+ components {
+  Hierarchy "{832AD1DC40441511}" {
+  }
+ }
+ {
+  $grp GenericEntity : "{17F3181D0DAC27FC}Prefabs/Props/Furniture/CabinetMetal_01_grey_V1.et" {
+   {
+    ID "5B18D34F320EE709"
+    coords 0.107 0.497 -4.577
+    angles 0 -89.803 0
+   }
+   {
+    ID "5B18D34F320EE71D"
+    coords 0.114 0.497 -3.839
+    angles 0 -89.583 0
+   }
+   {
+    ID "5B18D34F320EE735"
+    coords 3.34 0.497 -0.111
+    angles 0 -88.414 0
+   }
+   {
+    ID "5B18D34F320EE771"
+    coords 3.334 0.497 0.663
+    angles 0 -88.213 0
+   }
+   {
+    ID "5B18D34F320EE8DA"
+    coords -0.686 0.497 2.952
+    angles 0 1.787 0
+   }
+  }
+  GenericEntity : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
+   ID "5B18D34F320EE7B6"
+   coords -2.579 1.521 -0.812
+   angles 0 90 0
+  }
+  GenericEntity : "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et" {
+   ID "5B18D34F320EE784"
+   coords 0.401 1.805 -2.475
+   angles 0 -90 0
+  }
+  GenericEntity : "{34F74A7DBAD46974}Prefabs/Props/Furniture/LightWall_01.et" {
+   ID "5B18D34F320EE79F"
+   coords 1.763 3.222 -6.017
+   angles 0 180 0
+  }
+  GenericEntity : "{4168CE8C08BC74B1}Prefabs/Structures/BuildingParts/Heating/StoveColumn_01_Base.et" {
+   ID "5B18D34F320EE7EF"
+   coords -2.301 0.497 -5.238
+  }
+  GenericEntity : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
+   ID "5B18D34F320EE7D6"
+   coords 0.404 0.585 -2.452
+   angles 0 -90 0
+  }
+  $grp GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
+   {
+    ID "5B18D34F320EE62B"
+    coords 1.356 0.497 -8.002
+    angles 0 77.135 0
+   }
+   {
+    ID "5B18D34F320EE63A"
+    coords 1.744 0.497 -7.813
+   }
+  }
+  $grp GenericEntity : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {
+   {
+    ID "5B18D34F320EE660"
+    coords -1.731 0.497 -5.176
+    angles 0 0 0
+   }
+   {
+    ID "5B18D34F320EE677"
+    coords -1.766 0.497 -4.68
+    angles 0 -90 0
+   }
+  }
+  $grp GenericEntity : "{85FC23A6E1F49BBE}Prefabs/Structures/BuildingParts/Eletrical/LightSwitch_02.et" {
+   {
+    ID "5B18D34F320EE646"
+    coords 0.417 1.813 -1.432
+    angles 0 -90 0
+   }
+   {
+    ID "5B18D34F320EE658"
+    coords 0.832 1.828 -5.629
+    angles 0 -1.815 0
+   }
+   {
+    ID "5B18D34F320EE68D"
+    coords 0.619 1.797 -1.437
+    angles 0 90 0
+   }
+   {
+    ID "5B18D34F320EE6AF"
+    coords 0.807 1.824 -6.016
+    angles 0 180 0
+   }
+   {
+    ID "5B18D34F320EE6BF"
+    coords -2.818 1.819 -8.191
+    angles 0 90 0
+   }
+   {
+    ID "5B18D34F320EE6E1"
+    coords -0.855 1.851 5.635
+    angles 0 -180 0
+   }
+  }
+  GenericEntity : "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et" {
+   ID "5B18D34F320EE6FA"
+   coords -2.641 0.497 -2.433
+  }
+  GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
+   ID "5B18D34F320EE6CF"
+   coords -3.051 0.497 -1.066
+   angles 0 90 0
+  }
+  $grp GenericEntity : "{B3CF0487BB36323B}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01.et" {
+   {
+    ID "5B18D34F320EE509"
+    coords -1.542 3.797 -2.126
+    angles 0 -90 0
+   }
+   {
+    ID "5B18D34F320EE52F"
+    coords 2.087 3.797 -0.71
+    angles 0 -90 0
+   }
+   {
+    ID "5B18D34F320EE538"
+    coords -0.299 3.797 4.175
+   }
+  }
+  GenericEntity : "{C8C36ADC9DFC5FBB}Prefabs/Props/Crates/Crate_01_red.et" {
+   ID "5B18D34F320EE518"
+   coords 0.541 0.497 -8.233
+  }
+  GenericEntity : "{CFB893B8084ECD2B}Prefabs/Props/Furniture/Armchair_01.et" {
+   ID "5B18D34F320EE56D"
+   coords 3.143 0.497 5.024
+   angles 0 -140.534 0
+  }
+  GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
+   ID "5B18D34F320EE543"
+   coords 0.403 1.665 -2.464
+   angles 0 -90 0
+  }
+  GenericEntity : "{EB66EE2298D16D18}Prefabs/Props/Civilian/SackTruck_01.et" {
+   ID "5B18D34F320EE5B9"
+   coords -0.289 0.497 -8.164
+   angles 0 -3.047 0
+  }
+  $grp GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
+   {
+    ID "5B18D34F320EE58A"
+    coords 2.756 0.497 -8.535
+   }
+  }
+  GenericEntity : "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et" {
+   ID "5B18D34F320EE5FC"
+   coords -3.607 0.497 2.393
+   angles 0 -180 0
+  }
+  GenericEntity : "{02E9D39A529AD441}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_W.et" {
+   ID "6130BE82B1188483"
+   coords 0 0 0
+  }
+  GenericEntity : "{4CE0087BA2D7AAA9}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Svetsbord.et" {
+   ID "749F536E34DBA443"
+   components {
+    Hierarchy "{8BEA0E9245F7D74B}" {
+    }
+   }
+   coords -1.55 0.5 -2.75
+   angles 0 90 0
+  }
+  GenericEntity : "{1D407C1CE2066A43}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Pelarborr.et" {
+   ID "03A7CCE4F95B0FDE"
+   components {
+    Hierarchy "{642082CE09B70E29}" {
+    }
+   }
+   coords 0.05 0.5 1.05
+   angles 0 270 0
+  }
+  GenericEntity : "{90AB6E2E0331976C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Gasvagn.et" {
+   ID "23ACE37E0888B5F2"
+   components {
+    Hierarchy "{E0C8546EC3BB24E6}" {
+    }
+   }
+   coords -1.25 0.5 2.1
+   angles 0 172 0
+  }
+  GenericEntity : "{CCDFE1337A76689A}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Stangstall.et" {
+   ID "8A8015A149691896"
+   components {
+    Hierarchy "{5DD8901D4A59B1EF}" {
+    }
+   }
+   coords 0.625 0.5 -3.4
+   angles 0 90 0
+  }
+  GenericEntity : "{3F46666A088D7CDA}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljehylla.et" {
+   ID "9C7EC78892719496"
+   components {
+    Hierarchy "{4CE7AEC1218D10AA}" {
+    }
+   }
+   coords 3.62 0.5 -4.45
+   angles 0 270 0
+  }
+  GenericEntity : "{6A7552C1585A075D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljefat.et" {
+   ID "47C883F5DD36DD10"
+   components {
+    Hierarchy "{302E2F7A8FC970A6}" {
+    }
+   }
+   coords 3.12 0.5 -1.15
+   angles 0 250 0
+  }
+  GenericEntity : "{969ED033D9A24816}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Motorbock.et" {
+   ID "1D13659C466E1B34"
+   components {
+    Hierarchy "{A2FB026121E5C940}" {
+    }
+   }
+   coords 2.55 0.5 1.55
+   angles 0 100 0
+  }
+  GenericEntity : "{CFB87AA4A889E646}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Dackhog.et" {
+   ID "6B9B92B1F44973BD"
+   components {
+    Hierarchy "{D5FFD5CCBC3AA72C}" {
+    }
+   }
+   coords 1.15 0.5 1.9
+   angles 0 30 0
+  }
+  GenericEntity : "{E8D2CF83E0BCA436}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Bord.et" {
+   ID "9F94AA6661205B2A"
+   components {
+    Hierarchy "{A48B8DE5C3684BD4}" {
+    }
+   }
+   coords 2.15 0.5 4.35
+   angles 0 90 0
+  }
+  GenericEntity : "{AFCB3C4DC97720E3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Bla.et" {
+   ID "82EAB08914A2EA9F"
+   components {
+    Hierarchy "{E2A2FDFBF5EBD450}" {
+    }
+   }
+   coords 1.45 0.5 4.05
+   angles 0 82 0
+  }
+  GenericEntity : "{C549CCDBD9CCD617}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Rod.et" {
+   ID "CB665910F295097B"
+   components {
+    Hierarchy "{28F751B18A0592BB}" {
+    }
+   }
+   coords 1.42 0.5 4.75
+   angles 0 95 0
+  }
+  GenericEntity : "{AFCB3C4DC97720E3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Bla.et" {
+   ID "36694ED29B8CD792"
+   components {
+    Hierarchy "{8B2F82705256F2EF}" {
+    }
+   }
+   coords 2.86 0.5 4.3
+   angles 0 265 0
+  }
+  GenericEntity : "{E46A3F5572E40E12}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Verktygstavla.et" {
+   ID "8FA51A7A10946990"
+   components {
+    Hierarchy "{BA34F0595B0EEC29}" {
+    }
+   }
+   coords 0.405 1.65 -1.95
+   angles 0 270 0
+  }
+  GenericEntity : "{741CA5043031171D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skylt_Glasogon.et" {
+   ID "0EEDC769925C07A1"
+   coords 0.405 2.35 1.05
+   angles 0 270 0
+  }
+  GenericEntity : "{E2A216BFAD538A51}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Kalender.et" {
+   ID "0853E5BADD72D051"
+   coords 3.612 2.1 -1.24
+   angles 0 270 0
+  }
+  GenericEntity : "{0D1B55A03A6EA7DE}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ritning.et" {
+   ID "77F08EDF2AA44502"
+   coords 0.625 2.2 1.35
+   angles 0 90 0
+  }
+  GenericEntity : "{101F328015218FCD}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Oga.et" {
+   ID "2398849FA7E2D752"
+   coords -3.598 2.3 -1.45
+   angles 0 90 0
+  }
+  GenericEntity : "{00AF81A2E597DCBE}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Klocka.et" {
+   ID "70F9AB86BA2DF59C"
+   coords 1.95 3.05 5.63
+   angles 0 180 0
+  }
+  GenericEntity : "{A92950C70D7F0FF3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Brandslackare.et" {
+   ID "1DFE3352704BFB0D"
+   components {
+    Hierarchy "{A7CEB25D181496D8}" {
+    }
+   }
+   coords -1.05 0.8 5.63
+   angles 0 180 0
+  }
+  GenericEntity : "{83BC3F274E5AD37C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Korktavla.et" {
+   ID "129AA0CFF8EAD0C8"
+   coords -2.35 2.15 5.592
+   angles 0 180 0
+  }
+  GenericEntity : "{CFB87AA4A889E646}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Dackhog.et" {
+   ID "768D7197F996A055"
+   components {
+    Hierarchy "{CD792EEFAE2692B0}" {
+    }
+   }
+   coords -1.35 0.5 -8.2
+   angles 0 15 0
+  }
+  GenericEntity : "{B26566E5A85268AB}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Lagersaker.et" {
+   ID "E719129532599DEE"
+   coords 1.55 0.497 -8.55
+  }
+  LightEntity : "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et" {
+   ID "D083B0964697A4E3"
+   coords -1.54 3.25 -2.1
+  }
+  LightEntity : "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et" {
+   ID "C9C83DFE775E9251"
+   coords -1.6 3.25 1.2
+  }
+  LightEntity : "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et" {
+   ID "7E65171515539A10"
+   coords 2.1 3.25 -0.7
+  }
+  LightEntity : "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et" {
+   ID "4F899B8FE59752EC"
+   coords 2.1 3.25 -4.2
+  }
+  LightEntity : "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et" {
+   ID "9E7B236E2ABCB029"
+   coords 0.2 3.25 4.2
+  }
+  LightEntity : "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et" {
+   ID "05CFD72837770178"
+   coords 0 2.4 -7.3
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{037B297C10354E7C}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_03_Vagg.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

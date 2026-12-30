@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{E7251982B464F3CA}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Rum_M.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{9B38D94971B2BA43}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{399BCC8586E58CC2}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{E32E305CA259B26C}" {
+     SourceMaterial "SO_Fsk_golv_gra_9FCB50036E93C103"
+     AssignedMaterial "{9FCB50036E93C103}Assets/Props/Nordic/Forskola/Data/SO_Fsk_golv_gra.emat"
+    }
+    MaterialAssignClass "{BC3AD65B3E09FC46}" {
+     SourceMaterial "SO_Verk_vbrost_90518EEB99006481"
+     AssignedMaterial "{90518EEB99006481}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vbrost.emat"
+    }
+    MaterialAssignClass "{92F1438A99819D40}" {
+     SourceMaterial "SO_Verk_vgolvm_31C603832B8A7B32"
+     AssignedMaterial "{31C603832B8A7B32}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgolvm.emat"
+    }
+    MaterialAssignClass "{A13429253510F467}" {
+     SourceMaterial "SO_Verk_vinne_DF92E1077641703F"
+     AssignedMaterial "{DF92E1077641703F}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vinne.emat"
+    }
+    MaterialAssignClass "{2F46E26101BB4ADE}" {
+     SourceMaterial "SO_Verk_vslat_ECC9B5CBA0551D9B"
+     AssignedMaterial "{ECC9B5CBA0551D9B}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vslat.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Rum_M {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}
