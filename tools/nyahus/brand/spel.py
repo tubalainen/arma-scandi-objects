@@ -48,7 +48,8 @@ def bygg(s):
         if n == "DoorSet_Garage_E_03_EXT_red":
             return f'  GenericEntity : "{port}" {{\n   ID "{i}"\n   components {{\n    Hierarchy "{{612AE78C85563E26}}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n   }}\n   coords 0 0 0\n  }}\n'
         if n == "DoorSet_Industrial_01_EXT_red":
-            inne = "Inne_" if piv.endswith("_02") else ""; ma = lambda g: f'Materials {{\n        MaterialAssignClass "{{{g}}}" {{\n         SourceMaterial "Doors_Industial_A"\n         AssignedMaterial "{dorr}"\n        }}\n       }}'
+            inne = "Inne_";          # samma slitage på båda dörrarna: med olika barn på samma dörrprefab visar klienterna ändå bara det ena
+            ma = lambda g: f'Materials {{\n        MaterialAssignClass "{{{g}}}" {{\n         SourceMaterial "Doors_Industial_A"\n         AssignedMaterial "{dorr}"\n        }}\n       }}'
             bl = "".join(f'    GenericEntity {{\n     ID "{b}"\n     components {{\n      MeshObject "{{309366462BDAFB24}}" {{\n       {ma(g)}\n      }}\n     }}\n     {{\n{s.barn(s.egen(s.prel(f"Slit_{inne}Door_Industrial_A_{sida}_EXT_COV_B")), f"slit:{i}:{sida}", tab="      ")}     }}\n    }}\n' for b, g, sida in (("5868A440C9B6E700", "5868A44018B77E7C", "LEFT"), ("5868A440C9B6E7E2", "5868A4401BA3F54C", "RIGHT")))
             return f'  GenericEntity : "{ref(DP + n + ".et")}" {{\n   ID "{i}"\n   components {{\n    MeshObject "{{61B367470698533A}}" {{\n       {ma("5466D1A85781C333")}\n    }}\n    Hierarchy "{{612AE78C85563E26}}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n   }}\n   coords 0 0 0\n   {{\n{bl}   }}\n  }}\n'
         return None

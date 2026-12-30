@@ -103,6 +103,7 @@ def gor(c):
     c = byt(c, 'vector p = MpPlats(0) + "-7 0 -3";', 'vector p = MpPlats(0) + "-17 0 -8" + Vector(-1.5 * id, 0, 2 * id);          // en plats per spelare')
     c = byt(c, "int delar = Gardsdelar(MpPlats(OBJ.Count() - 2));", "int delar = MpAntal();")
     c = byt(c, '\t\t\tMpExtra("SERVER", true);\n', '\t\t\tMpExtra("SERVER", true);\n\t\t\tGetGame().GetCallqueue().CallLater(MpExtra, 8000, false, "SERVER", false);          // läget när dörrarna har öppnats färdigt\n')
+    c = byt(c, 'CallLater(MpLista, 5000, false, "SERVER", "rivet")', 'CallLater(MpLista, 40000, false, "SERVER", "rivet")')          # stora hus tas bort först efter en stund på servern
     return byt(c, "(delar < 60 || delar != s_iDelar)", "(delar == 0 || delar != s_iDelar)")
 
 
@@ -133,7 +134,8 @@ def kor(K, TMP):
         for n in ("klient1", "klient2"):
             start(n, K.M.SPEL, ["-client", "-window", "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
             if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n): fel.append(n + " blev inte klar"); break
-        time.sleep(5); fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
+        if not fel and not vanta("server", f"MI NARA SERVER rivet {re.findall(r'MI NARA SERVER ute (.+) slut', logg('server'))[-1]} slut", 90): fel.append("servern skrev inte listan efter rivningen")
+        time.sleep(2); fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
     finally:
         for p in list(procs.values())[::-1]:
             if p.poll() is None: p.kill(); p.wait()
@@ -150,7 +152,9 @@ def jamfor(T, fel=()):
             rad = rad.strip("' ").split()
             if rad == ["slut"]: oppen.discard((nar, hus)); continue
             N[n, nar, hus].update(x for x in rad if x.endswith(".xob") and x not in ("Apis.xob",))          # rök och insekter finns bara där det finns en bild
-        for hus, plats, spets, lage, d in re.findall(r"MI DORR \S+ (\S+) (.+?) spets (.+?) lage (\S+) (\S+)", t): D.setdefault((hus, plats), {})[n] = (spets, float(lage), d)          # sista raden gäller
+        for hus, plats, spets, lage, d in re.findall(r"MI DORR \S+ (\S+) (.+?) spets (.+?) lage (\S+) ?([^\s']*)", t):
+            p = [float(x) for x in plats.split()]; k = next((k for k in D if k[0] == hus and all(abs(a - b) < .03 for a, b in zip(k[1], p))), (hus, tuple(p)))          # samma dörr kan skilja en millimeter
+            D.setdefault(k, {})[n] = (spets, float(lage), d)          # sista raden gäller
     for hus in sorted({h for _, _, h in N}):
         rad = []
         for a, na, b, nb in (("server", "ute", "klient1", "ute"), ("server", "ute", "klient2", "ute"), ("server", "rivet", "klient2", "slut")):
