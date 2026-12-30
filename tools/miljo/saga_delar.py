@@ -92,9 +92,9 @@ def stock(a, b, r0, r1, fro, krok=.03, n=26, m=14, kvist=4, brott=.6):
     R = r0 + (r1 - r0) * t
     v = np.linspace(0, 2 * math.pi, m, endpoint=False)
     G = 1 + .07 * np.sin(2 * v[None] + f1 + t[:, None]) + .05 * np.sin(3 * v[None] + f2 - 2 * t[:, None]) + .03 * rn.normal(size=(1, m))
-    knak = rn.normal(size=(3, 2)) * .010 * L * (krok / .03) ** .5              # små knäckar där grenarna satt
+    knak = rn.normal(size=(3, 2)) * .010 * L * (krok / .03) ** .5              # mjuka böjar där grenarna satt
     for tk, (x_, y_) in zip(rn.uniform(.15, .85, 3), knak):
-        g_ = np.maximum(0, 1 - np.abs(t - tk) / .3)
+        g_ = np.exp(-((t - tk) / .16) ** 2)
         C += np.outer(g_ * x_, u) + np.outer(g_ * y_, w)
     for _ in range(kvist):
         tk, vk = rn.uniform(.1, .92), rn.uniform(0, 6.3)

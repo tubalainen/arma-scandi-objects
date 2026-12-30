@@ -2,7 +2,7 @@ r"""En rendering eller bakning på grafikkortet åt gången på hela datorn:  py
 Låsfil: .tmp\render.lock i projektmappen, "namn|process-id|tid", delas med de andra trådarna. Skilt från Workbench-kön (Q:\Claude\wb), som inte rörs.
 Skapas odelbart (O_CREAT|O_EXCL), tas bort i finally och bara om den är vår. Någon annans lås räknas som övergivet bara om dess process inte lever.
 Väntar också på Blender som kör utan lås, och stoppar aldrig någon annans process. NAMN och VANTA (sekunder) i miljön."""
-import os, re, subprocess, sys, time
+import os, re, shutil, subprocess, sys, time
 LAS = r"Q:\Claude\skandinaviska objekt\.tmp\render.lock"
 NAMN, MAX = os.environ.get("NAMN", "nordic-miljo"), int(os.environ.get("VANTA", 3000))
 
@@ -47,7 +47,7 @@ def main():
         if ta():
             try:
                 if "blender.exe" not in lista("IMAGENAME eq blender.exe").lower():
-                    return subprocess.run(sys.argv[1:]).returncode
+                    return subprocess.run([shutil.which(sys.argv[1]) or sys.argv[1], *sys.argv[2:]]).returncode    # which: annars tar Windows WSL:s bash
             finally:
                 slapp()
         else:

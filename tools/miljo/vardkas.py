@@ -24,7 +24,7 @@ def res(n, r0, r1, topp, l0, l1, tj, oppen=.0, fro=0, krok=.03):
         u = (k - fot).normalized()
         L = rng.uniform(l0, l1)
         r_ = rng.uniform(*tj)
-        D.append(d.stock(fot, fot + u * L, r_, r_ * rng.uniform(.42, .62), rng.randrange(10 ** 6), krok * rng.uniform(.3, 1.2), 30, 14, rng.randint(3, 9)))
+        D.append(d.stock(fot, fot + u * L, r_, r_ * rng.uniform(.42, .62), rng.randrange(10 ** 6), krok * rng.uniform(.3, 1.2), 44, 18, rng.randint(3, 9)))
         for _ in range(rng.choice((0, 0, 1, 2))):                            # avbrutna grenstumpar
             tk = rng.uniform(.3, .85)
             v = (u + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-.3, .6))) * 1.1).normalized()
