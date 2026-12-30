@@ -307,9 +307,12 @@ for k in range(1500):
     fram = sx > 0 and bak < .75 and rng.random() < .62 or sx < 0 and bak < .4 and rng.random() < .25
     b1, b2 = rng.uniform(-1, 1), rng.uniform(-1, 1)
     djup = rng.uniform(0, 1)
-    Q = [HU(p - n * .002), HU(p + n * .003 + Vector((sx * .006, .008, 0)))]
-    if p.y < .04:
-        Q.append(HU((sx * (.077 + .010 * djup), .012 + .40 * p.y + .010 * b1, min(p.z - .010, 1.612))))
+    Q = [HU(p - n * .002)]
+    malr = Vector((sx * .95, .28 + .2 * b1, .05 - .15 * djup)).normalized()      # hårets väg längs skallen, bakåt och åt sidan
+    for w_ in (.12, .38, .68):
+        pp, nn, _, _ = grund.ray_cast(Vector((0, -.01, 1.60)) + d.lerp(malr, w_).normalized() * .5, -d.lerp(malr, w_).normalized())
+        if pp is not None:
+            Q.append(HU(pp + nn * (.003 + .012 * w_ + .006 * djup * w_)))
     if fram:                                                                # fram över axeln
         Q += [HU((sx * (.090 + .012 * djup), -.005 + .018 * b1, 1.555)), HU((sx * (.088 + .012 * djup), .0 + .022 * b1, 1.478)),
               BR_((sx * (.098 + .016 * b1), -.050 + .022 * b2, 1.405)), BR_((sx * (.100 + .026 * b1), -.150, 1.300)), BR_((sx * (.105 + .026 * b1), -.180, 1.190 + .035 * b2)), BR_((sx * (.100 + .022 * b1), -.170, 1.100 + .06 * b2))]
@@ -330,11 +333,11 @@ for k in range(1500):
             T_ = (Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]).normalized()
             u = T_.cross(Vector((.2, .9, .3))).normalized()
             w = T_.cross(u)
-            rr = (0 if j == 6 else 1) * (.0095 * (1 - t ** 1.6) + .0004)
+            rr = (0 if j == 6 else 1) * (.0080 * (1 - t ** 1.6) * (.35 + .65 * steg(t, .0, .18)) + .0004)
             vv = v0 + 7 * t
             va_ = .019 * steg(t, .22, .62)
             q2 = q_ + (u * math.cos(vv) + w * math.sin(vv)) * rr + u * math.sin(fas + 17 * t) * va_ + w * math.cos(fas + 17 * t) * va_ * .7
-            ny_.append(utanfor(q2, .0035 + .004 * (j % 3) + .010 * djup))
+            ny_.append(utanfor(q2, .0035 + (.004 * (j % 3) + .010 * djup) * steg(t, .0, .12)))
         for _ in range(2):
             ny_ = [ny_[0]] + [(ny_[i - 1] + ny_[i] * 2 + ny_[i + 1]) / 4 for i in range(1, len(ny_) - 1)] + [ny_[-1]]
         H.append(ny_[:len(ny_) - rng.randint(0, 5)])
