@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "FAC55A4295AAD458"
+ components {
+  MeshObject "{82F0590FCCE58FE4}" {
+   Object "{269AE3373B6320B9}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Blad_Matsal.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{09B82E3B903A56E3}" {
+  }
+ }
+}

@@ -1,0 +1,35 @@
+MetaFileClass {
+ Name "{AB2A67E89055EB8F}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Skylt_Klass5.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{2A58C90C8B442C83}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{36176B994D58FD9C}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{8B37A1C63530C976}" {
+     SourceMaterial "SO_Skola_Grafik_8E06A83092475ADD"
+     AssignedMaterial "{8E06A83092475ADD}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Grafik.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Skylt_Klass5 {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

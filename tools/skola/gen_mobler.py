@@ -58,9 +58,9 @@ for n, v in INFO.items():
         for kl in ("SCR_DebrisSpawnable", "SCR_ParticleSpawnable"):
             t = re.sub(kl + r' "\{\w+\}"', f'{kl} "{{{gid(kl + n)}}}"', t, count=1)
         t = t.replace("m_fBaseHealth 600", f"m_fBaseHealth {1500 if v['bounds'][4] > 1.3 or k in ('Hyvelbank', 'Serveringsdisk') else 600}")
-        t = t.replace(f'   Object "{egen(rel)}"\n', f'   Object "{egen(rel)}"\n   LODFactors {{\n    20 8 3 1 1\n   }}\n')
+        t = t.replace(f'   Object "{egen(rel)}"\n', f'   Object "{egen(rel)}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n')
     else:                                                                           # skyltar och anslag: följer huset, bara att se på
-        t = f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{egen(rel)}"\n   LODFactors {{\n    30 12 4 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n'
+        t = f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{egen(rel)}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n'
     ut(f"{P}/SO_{n}.et", t, "EntityPrefabResourceClass")
 (HERE / "mobler.json").write_text(json.dumps({"SO_" + n: v["bounds"] for n, v in sorted(INFO.items())}, indent=1))
 GF.write_text(json.dumps(G, indent=1, sort_keys=True))

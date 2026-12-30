@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "9013AAC98C8B8038"
+ components {
+  MeshObject "{42839BDB660F38EA}" {
+   Object "{22E2BF8B1472EA44}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Blad_Fargcirkel.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{2BFEB7A235F89A22}" {
+  }
+ }
+}
