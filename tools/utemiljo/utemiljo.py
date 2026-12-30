@@ -39,6 +39,9 @@ m.col.append(([[(x, y, z) for x, y in ((-GW / 2, -GH / 2), (GW / 2, -GH / 2), (G
               + [[(x, -GH / 2, -.004), (x, GH / 2, -.004), (x, GH / 2, .004), (x, -GH / 2, .004)] for x in (-GW / 2, GW / 2)]
               + [[(-GW / 2, y, -.004), (GW / 2, y, -.004), (GW / 2, y, .004), (-GW / 2, y, .004)] for y in (-GH / 2, GH / 2)], (0, 0, 0), GM["glass"]))
 m.build()
+m = M("Busskur_Ruta_Trasig")                                               # krossad ruta: bara skärvor kvar i ramen
+m.skarvor(Plan(0, 0, 0, 0), GW, GH, .012, "Glas", "klarglas", fro=5)
+m.build()
 
 # ================================================================== BUSSKUR I GLAS (öppen framsida +Z, ryggen i z = -0,7)
 m = M("Busskur_Glas")

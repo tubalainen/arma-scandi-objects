@@ -532,6 +532,10 @@ m.col.append(([[(x, y, z) for x, y in ((-FW / 2, -FH / 2), (FW / 2, -FH / 2), (F
               + [[(-FW / 2, y, -.003), (FW / 2, y, -.003), (FW / 2, y, .003), (-FW / 2, y, .003)] for y in (-FH / 2, FH / 2)], (0, 0, 0), GM["glass"]))
 m.build()
 
+m = M("Telefonkiosk_Glas_Trasig")                                     # krossad ruta: bara skärvor kvar i listen, går att skjuta igenom
+m.skarvor(Plan(0, 0, 0, 0), FW - .004, FH - .004, FR - .002, "Glas", "klarglas")
+m.build()
+
 m = M("Telefonkiosk_Ruin")                                            # knäckta stolpar, taket och plåtarna på marken
 golv(m)
 for sx, sz, h in ((-1, -1, .85), (1, -1, .45), (-1, 1, 1.7), (1, 1, 1.15)):

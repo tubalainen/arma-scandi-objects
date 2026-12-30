@@ -2,7 +2,7 @@ r"""Byggsats för småobjekten: plana kroppar, svarvade kroppar, grafik, LOD, ko
 
 Enfusion-koordinater (x öst, y upp, z norr, meter). Workbench speglar z vid import: (x, y, z) -> Blender (x, z, y).
 """
-import collections, json, math, sys
+import collections, json, math, random, sys
 from pathlib import Path
 import bmesh, bpy
 from mathutils import Vector
@@ -230,6 +230,34 @@ class M:
         if t0 is not None:
             s.face([pl(u, v, t0) for u, v in U], uv, tuple(-x for x in pl.W), mat, lods)
             s.kant(pl, U, t0, t1, mat, 1, lods, (cu, cv))
+
+    def skarvor(s, pl, w, h, r, mat, uvr, lods=ALL, fro=3):
+        """Skärvor som sitter kvar i listen när rutan är krossad: taggar längs kanten, sedda från båda håll."""
+        R, a, b, c, d = random.Random(fro), *UVR[uvr]
+        K = rund(w, h, r)
+        L = [math.dist(p, q) for p, q in zip(K, K[1:] + K[:1])]
+        O = sum(L)
+
+        def kant(t):
+            t %= O
+            for p, q, l in zip(K, K[1:] + K[:1], L):
+                if t <= l and l > 0:
+                    return tuple(p[i] + (q[i] - p[i]) * t / l for i in (0, 1))
+                t -= l
+            return K[0]
+
+        t = 0
+        while t < O - .05:
+            bredd = min(R.uniform(.05, .16), O - t)
+            if R.random() < .72:
+                P = [kant(t + bredd * i / 3) for i in range(4)]
+                mu, mv = kant(t + bredd * R.uniform(.25, .75))
+                dj = R.uniform(.25, 1) * min(.19, bredd * 1.5) / max(math.hypot(mu, mv), .05)
+                P.append((mu * (1 - dj), mv * (1 - dj)))
+                uv = [(a + (c - a) * (u / w + .5), b + (d - b) * (v / h + .5)) for u, v in P]
+                for sg in (1, -1):
+                    s.face([pl(u, v, sg * .0015) for u, v in P], uv, tuple(sg * x for x in pl.W), mat, lods)
+            t += bredd
 
     def kant(s, pl, U, t0, t1, mat, sg, lods, c):
         for a, b in zip(U, U[1:] + U[:1]):
