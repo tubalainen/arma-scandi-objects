@@ -62,6 +62,10 @@ Fb = s.vanda(Pb, Fb)
 Nb = fg.normaler(Pb, Fb)
 flat = steg(Pb[:, 2], SIT - .06, SIT - .01)
 Pb = Pb + Nb * ((brus3(Pb, 2.0, 2, 4) * .020 + brus3(Pb, 7, 4, 4) * .011) * (1 - .8 * flat))[:, None]
+u_ = np.clip(-.10 - Pb[:, 2], 0, None)                                       # under vattnet: samma sten fortsätter ned till 1,9 m djup och blir bredare
+Pb[:, :2] = Pb[:, :2] * (1 + .55 * u_)[:, None]
+Pb[:, 2] -= u_ * 4.2
+print("stenens botten", Pb[:, 2].min().round(2))
 STENB = BVHTree.FromPolygons([tuple(p) for p in Pb], [tuple(x) for x in Fb])
 # ---------------------------------------------------------------- ställningen
 R = {"pelvis": (.02, .10, 1), "rygg": (.03, .06, 1), "brost": (.0, -.06, 1), "hals": (.03, -.20, 1), "nyckelV": (.94, .02, .02), "nyckelH": (-.90, -.10, .30), "larV": (.10, -1, -.10), "larH": (-.10, -1, -.10)}

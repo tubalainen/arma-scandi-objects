@@ -5,7 +5,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import saga as s  # noqa: E402
 import saga_delar as d  # noqa: E402
-TAND = bool(os.environ.get("TAND"))
+TAND, VAR = bool(os.environ.get("TAND")), os.environ.get("VARIANT", "")      # VARIANT = lina (bara lina, till hus och träd) eller los (en lykta)
 t0 = time.time()
 S = s.scen()
 rng = random.Random(12)
@@ -135,27 +135,37 @@ L, HO = 2.6, 2.42                                                           # ha
 SAG = .34
 lina = lambda x: HO - SAG * (1 - (x / L) ** 2)
 TR = d.tramat("stolpe", (.20, .185, .165), (.075, .068, .058), (.13, .085, .05), .25)
-D = []
-for sx in (-1, 1):
-    D.append(d.stock((sx * L, 0, -.55), (sx * (L + .045), .01, 2.62), .049, .039, 31 + sx, .008, 40, 20, 7, 0.))
-d.samla("stolpar", D, TR)
-for sx in (-1, 1):
-    x = sx * (L + .040)
-    for k in range(3):                                                      # linan lindad runt stolpen
-        d.trad([(x + .0465 * math.cos(v), .0465 * math.sin(v), HO - .012 + k * .010 + .010 * v / 6.28) for v in np.linspace(0, 2 * math.pi, 25)], .0046, REP, 8)
-    d.trad([(x, -.047, HO), (x + sx * .008, -.055, HO - .06), (x + sx * .002, -.050, HO - .17)], .0044, REP, 8, mjuk=6)
-    d.trad([(x + .04 * sx, .0, 2.30), (x + sx * .28, .05, 1.25), (x + sx * .62, .10, -.02)], .0042, REP, 8, mjuk=10)      # stag ned till en pinne
-    P_, F_, A_ = d.stock((x + sx * .66, .105, -.22), (x + sx * .60, .098, .13), .017, .015, 60 + sx, .01, 10, 12, 1, 0.)
-    s.objekt("pinne", P_, F_, TR, {k: (np.broadcast_to(v, (len(P_),)) if np.ndim(v) == 0 else v) for k, v in A_.items()}, blender=True)
-XS = np.linspace(-L - .012, L + .012, 61)
-d.trad([(x, .0, lina(x)) for x in XS], .0046, REP, 10)
-sl = [(x, .010 * math.sin(x * 4.4), lina(x) - .010 - .012 * abs(math.sin(x * 5.2))) for x in np.linspace(-L - .010, L + .010, 121)]
-d.trad(sl, .0030, SLADD, 8)
-for x in np.arange(-2.2, 2.3, .44):                                         # sladden är surrad vid linan med snöre
-    d.trad([(x + .002 * v, .0095 * math.cos(v * 2.2), lina(x) - .009 + .0165 * math.sin(v * 2.2)) for v in np.linspace(0, 8, 31)], .0011, REP, 5)
-for x, vr, typ, bi, R, fro in ((-1.86, .20, "rand", "rand1", .098, 1), (-1.02, -.16, "rund", "farbror", .172, 2), (-.06, .10, "rund", "blink", .182, 3), (.92, .24, "rund", "gumma", .166, 4), (1.80, -.3, "rand", "rand2", .102, 5)):
-    lykta(x, lina(x), vr, typ, bi, R, fro)
+if not VAR:
+    D = []
+    for sx in (-1, 1):
+        D.append(d.stock((sx * L, 0, -.55), (sx * (L + .045), .01, 2.62), .049, .039, 31 + sx, .008, 40, 20, 7, 0.))
+    d.samla("stolpar", D, TR)
+    for sx in (-1, 1):
+        x = sx * (L + .040)
+        for k in range(3):                                                      # linan lindad runt stolpen
+            d.trad([(x + .0465 * math.cos(v), .0465 * math.sin(v), HO - .012 + k * .010 + .010 * v / 6.28) for v in np.linspace(0, 2 * math.pi, 25)], .0046, REP, 8)
+        d.trad([(x, -.047, HO), (x + sx * .008, -.055, HO - .06), (x + sx * .002, -.050, HO - .17)], .0044, REP, 8, mjuk=6)
+        d.trad([(x + .04 * sx, .0, 2.30), (x + sx * .28, .05, 1.25), (x + sx * .62, .10, -.02)], .0042, REP, 8, mjuk=10)      # stag ned till en pinne
+        P_, F_, A_ = d.stock((x + sx * .66, .105, -.22), (x + sx * .60, .098, .13), .017, .015, 60 + sx, .01, 10, 12, 1, 0.)
+        s.objekt("pinne", P_, F_, TR, {k: (np.broadcast_to(v, (len(P_),)) if np.ndim(v) == 0 else v) for k, v in A_.items()}, blender=True)
+if VAR == "lina":                                                          # öglor i ändarna, att fästa i en vägg eller ett träd
+    for sx in (-1, 1):
+        d.trad([(sx * L, 0, HO), (sx * (L + .05), 0, HO + .022), (sx * (L + .10), 0, HO + .004), (sx * (L + .05), 0, HO - .016), (sx * (L - .01), 0, HO - .004)], .0046, REP, 8, mjuk=6)
+        for k in range(4):
+            d.trad([(sx * (L - .015 - k * .008), .0075 * math.cos(v), HO - .004 + .0085 * math.sin(v)) for v in np.linspace(0, 6.28, 13)], .0024, REP, 6)
+        d.trad([(sx * (L + .085), -.03, HO + .004), (sx * (L + .092), .0, HO + .004), (sx * (L + .092), .06, HO + .004)], .0050, STAL, 8)      # kraftig krok
+if VAR != "los":
+    XS = np.linspace(-L - .012, L + .012, 61)
+    d.trad([(x, .0, lina(x)) for x in XS], .0046, REP, 10)
+    sl = [(x, .010 * math.sin(x * 4.4), lina(x) - .010 - .012 * abs(math.sin(x * 5.2))) for x in np.linspace(-L - .010, L + .010, 121)]
+    d.trad(sl, .0030, SLADD, 8)
+    for x in np.arange(-2.2, 2.3, .44):                                         # sladden är surrad vid linan med snöre
+        d.trad([(x + .002 * v, .0095 * math.cos(v * 2.2), lina(x) - .009 + .0165 * math.sin(v * 2.2)) for v in np.linspace(0, 8, 31)], .0011, REP, 5)
+    for x, vr, typ, bi, R, fro in ((-1.86, .20, "rand", "rand1", .098, 1), (-1.02, -.16, "rund", "farbror", .172, 2), (-.06, .10, "rund", "blink", .182, 3), (.92, .24, "rund", "gumma", .166, 4), (1.80, -.3, "rand", "rand2", .102, 5)):
+        lykta(x, lina(x), vr, typ, bi, R, fro)
+else:
+    lykta(0, 2.10, .0, "rund", "farbror", .172, 2)
 print("bygge", round(time.time() - t0), "s", flush=True)
-B = "_tand" if TAND else ""
-d.kor("kraftlyktor" + B, "kraft" + B, {"fram": ((0, -9.6, 1.55), (0, 0, 1.55), 52), "snett": ((-5.6, -5.6, 1.6), (.0, 0, 1.62), 48), "ansikten": ((-.5, -2.4, 1.74), (-.5, 0, 1.86), 50), "nara": ((.95, -1.1, 1.80), (.93, 0, 1.86), 50)})
+B = ("_" + VAR if VAR else "") + ("_tand" if TAND else "")
+d.kor("kraftlyktor" + B, "kraft" + B, {"fram": ((0, -9.6, 1.55), (0, 0, 1.55), 52), "snett": ((-5.6, -5.6, 1.6), (.0, 0, 1.62), 48), "ansikten": ((-.5, -2.4, 1.74), (-.5, 0, 1.86), 50), "nara": ((.95, -1.1, 1.80), (.93, 0, 1.86), 50), "los": ((-.5, -1.5, 1.95), (0, 0, 1.86), 60)})
 print("KLAR", round(time.time() - t0), "s")

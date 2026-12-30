@@ -38,10 +38,20 @@ def farg(namn, c, slit=.5, smuts=1., slitplats=.12):
     m.l(be.outputs[0], vp.inputs[0]), m.l(m.n("NewGeometry").outputs["Normal"], vp.inputs[1])
     kant = m.ramp(vp.outputs["Value"], .985, .90)
     xx, yy, zz = sep.outputs
+    mf = m.n("Mapping")
+    mf.inputs["Scale"].default_value = (26, 26, 9)                          # flagorna är avlånga längs ådringen
+    m.l(P, mf.inputs[0])
+    fl_ = mf.outputs[0]
     ned = m.ma("MULTIPLY", m.ramp(zz, .95, .22), m.ramp(zz, .10, .24))      # nederst på väggen
     lu = m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(zz, .90, 1.03), m.ramp(zz, 1.30, 1.10)), m.ma("MULTIPLY", m.ramp(xx, .42, .22), m.ramp(yy, -.60, -.70)))      # runt luckan och på disken
-    plats = m.ma("MULTIPLY", m.ma("MAXIMUM", ned, lu), slitplats, k=False)
-    flag = m.ma("MULTIPLY", m.ma("ADD", m.ma("MULTIPLY", kant, .30), m.ramp(m.ma("ADD", m.brus(P, 34, 6, .62), m.ma("MULTIPLY", plats, .55, k=False), k=False), .60, .65)), m.ramp(m.ma("ADD", m.brus(P, 3.1, 4), plats, k=False), .62 - .14 * slit, .72 - .14 * slit))
+    nsep = m.n("SeparateXYZ")
+    m.l(m.n("NewGeometry").outputs["Normal"], nsep.inputs[0])
+    sol = m.ma("MULTIPLY", m.ramp(m.ma("SUBTRACT", 0., nsep.outputs[0], k=False), .5, .9), m.ramp(m.brus(P, 1.6, 3), .42, .60))      # solsidan (vänster), i sjok
+    upp_ = m.ramp(nsep.outputs[2], .5, .9)                                  # vågräta ytor där vattnet blir stående
+    spik = m.ma("MULTIPLY", m.ma("MAXIMUM", *(m.ma("MULTIPLY", m.ramp(m.ma("ABSOLUTE", m.ma("SUBTRACT", zz, q, k=False), k=False), .035, .006), 1.) for q in (.62, 2.08))), m.ramp(m.brus(P, 9., 2), .50, .60))      # två spikrader i panelen
+    vat = m.ma("MAXIMUM", m.ma("MAXIMUM", ned, lu), m.ma("MAXIMUM", m.ma("MULTIPLY", sol, .42), m.ma("MAXIMUM", m.ma("MULTIPLY", upp_, .55), m.ma("MULTIPLY", spik, .75))))
+    plats = m.ma("MULTIPLY", m.ma("MULTIPLY", vat, m.ma("ADD", .55, m.ma("MULTIPLY", m.ramp(m.brus(P, 3.1, 4), .38, .62), .45))), slit)
+    flag = m.ma("MULTIPLY", m.ramp(m.ma("ADD", m.ma("ADD", m.brus(fl_, 1., 7, .60), m.ma("MULTIPLY", plats, .30, k=False), k=False), m.ma("MULTIPLY", kant, m.ma("ADD", .02, m.ma("MULTIPLY", plats, .14)), k=False), k=False), .715, .735), 1.)
     tra = m.mix(m.brus(mp.outputs[0], 4., 5), (.125, .105, .08), (.25, .22, .175))
     ton = m.mix(m.ma("MULTIPLY", flag, .9), ton, tra)
     h = m.ma("SUBTRACT", m.ma("MULTIPLY", m.brus(mp.outputs[0], 3., 4), .35, k=False), m.ma("MULTIPLY", flag, .6, k=False), k=False)

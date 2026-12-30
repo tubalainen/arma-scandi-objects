@@ -24,19 +24,19 @@ def res(n, r0, r1, topp, l0, l1, tj, oppen=.0, fro=0, krok=.03):
         u = (k - fot).normalized()
         L = rng.uniform(l0, l1)
         r_ = rng.uniform(*tj)
-        D.append(d.stock(fot, fot + u * L, r_, r_ * rng.uniform(.42, .62), rng.randrange(10 ** 6), krok * rng.uniform(.3, 1.2), 44, 18, rng.randint(3, 9)))
-        for _ in range(rng.choice((0, 0, 1, 2))):                            # avbrutna grenstumpar
-            tk = rng.uniform(.3, .85)
-            v = (u + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-.3, .6))) * 1.1).normalized()
+        D.append(d.stock(fot, fot + u * L, r_, r_ * rng.uniform(.55, .72), rng.randrange(10 ** 6), krok * rng.uniform(.3, 1.3), 26, 18, rng.randint(4, 9), .10, .45))
+        for _ in range(rng.choice((1, 2, 2, 3, 4))):                        # kapade kvistar: korta, tjocka tappar
+            tk = rng.uniform(.18, .92)
+            v = (u * .55 + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-.2, .5)))).normalized()
             q = fot + u * L * tk
-            D.append(d.stock(q, q + v * rng.uniform(.12, .38), r_ * .32, r_ * .14, rng.randrange(10 ** 6), .05, 8, 8, 0, 1.))
+            D.append(d.stock(q, q + v * (r_ + rng.uniform(.03, .16)), r_ * .26, r_ * .17, rng.randrange(10 ** 6), .02, 6, 8, 0, 0., 1e-6))
 
 
-res(9, 1.15, 1.35, 3.35, 4.3, 4.9, (.085, .13), .28)
-res(30, 1.35, 1.60, 3.25, 3.4, 5.0, (.050, .115), .26, krok=.05)
-res(52, 1.62, 2.00, 3.15, 2.9, 4.8, (.040, .10), .20, krok=.07)
-res(46, 1.85, 2.40, 2.9, 1.8, 4.0, (.030, .085), .24, krok=.09)
-tr = d.tramat("trad", (.235, .222, .20), (.080, .073, .064), (.15, .10, .055), .55)
+res(9, 1.05, 1.25, 3.35, 4.4, 5.0, (.070, .090), .30, krok=.006)
+res(22, 1.35, 1.60, 3.20, 3.9, 4.9, (.060, .088), .28, krok=.007)
+res(38, 1.75, 2.05, 3.05, 3.4, 4.7, (.052, .085), .24, krok=.008)
+res(20, 2.05, 2.35, 2.85, 2.3, 3.9, (.050, .075), .30, krok=.009)
+tr = d.tramat("trad", (.235, .222, .20), (.080, .073, .064), (.15, .10, .055), .80)
 d.samla("stockar", D, tr)
 D = []
 for i in range(170):                                                        # ris och klen ved inuti, syns i öppningen
@@ -62,16 +62,26 @@ for i in range(11):
     F = [(j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k) for j in range(3) for k in range(n)]
     D.append((d.vrid(np.array(V), Matrix.Rotation(rng.uniform(0, 6.3), 4, "Z") @ Matrix.Rotation(rng.uniform(-.4, .4), 4, "X"), (x, y, z)), F, {}))
 d.samla("naver", D, naver)
-D = []
+D, LAG = [], []
 for i in range(120):                                                        # stenarna håller foten på plats
     a = rng.uniform(0, 6.3)
     if abs((a + math.pi / 2 + math.pi) % (2 * math.pi) - math.pi) < .26:
         continue
     w = rng.uniform(.16, .46)
     lag = rng.random() < .28
-    r = rng.uniform(1.95, 2.45) if not lag else rng.uniform(1.95, 2.15)
+    r = rng.uniform(1.95, 2.45) if not lag else rng.uniform(1.95, 2.2)
     P, F = d.sten((w, w * rng.uniform(.65, .95), w * rng.uniform(.5, .8)), rng.randrange(10 ** 6), 24)
-    D.append((d.vrid(P, Matrix.Rotation(rng.uniform(0, 6), 4, "Z") @ Matrix.Rotation(rng.uniform(-.4, .4), 4, "X"), (r * math.cos(a), r * math.sin(a), w * .12 + (.17 if lag else 0))), F, {}))
+    (LAG if lag else D).append((d.vrid(P, Matrix.Rotation(rng.uniform(0, 6), 4, "Z") @ Matrix.Rotation(rng.uniform(-.4, .4), 4, "X"), (r * math.cos(a), r * math.sin(a), w * .12)), F, {}))
+from mathutils.bvhtree import BVHTree  # noqa: E402
+for P, F, A in LAG:                                                         # den övre stenen sänks tills den vilar på de undre, annars står den på marken
+    T = [BVHTree.FromPolygons([tuple(p) for p in q[0]], q[1]) for q in D]
+    h = 0.
+    for p in P[P[:, 2] < P[:, 2].mean()][::9]:
+        for t in T:
+            q = t.ray_cast(Vector((p[0], p[1], 3)), Vector((0, 0, -1)))[0]
+            h = max(h, q.z - p[2]) if q else h
+    if h < .30:
+        D.append((P + np.array((0, 0, max(0, h - .05))), F, A))
 d.samla("stenar", D, s.stenmat("stenar", .10, .95))
 print("klart bygge", round(time.time() - t0), "s", flush=True)
 d.kor("vardkas", "vardkas", {"snett": ((-4.6, -8.6, 1.75), (0, 0, 2.12), 52), "fram": ((0, -9.6, 1.6), (0, 0, 2.12), 52), "nara": ((1.0, -4.6, 1.6), (.1, 0, 1.15), 52), "topp": ((-2.4, -4.4, 2.2), (0, 0, 3.55), 60)})

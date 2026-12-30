@@ -77,7 +77,7 @@ def vrid(P, R, t=(0, 0, 0)):
     return P @ np.array(R.to_3x3()).T + np.array(t)
 
 
-def stock(a, b, r0, r1, fro, krok=.03, n=26, m=14, kvist=4, brott=.6):
+def stock(a, b, r0, r1, fro, krok=.03, n=26, m=14, kvist=4, brott=.6, huggen=0.):
     """Avbarkad stock från a till b: krokig, med kvistknölar, längsgående vågor och bruten eller sågad ände. Attribut adra = (runt, längs, frö), tax = plats längs stocken."""
     rn = np.random.default_rng(fro)
     a, b = np.array(a, float), np.array(b, float)
@@ -88,8 +88,11 @@ def stock(a, b, r0, r1, fro, krok=.03, n=26, m=14, kvist=4, brott=.6):
     w = np.cross(T, u)
     t = np.linspace(0, 1, n)
     f1, f2 = rn.uniform(0, 6.3, 2)
-    C = a + np.outer(t * L, T) + np.outer(np.sin(t * math.pi) * krok * L * math.cos(f1) + np.sin(t * 7 + f2) * .006 * L, u) + np.outer(np.sin(t * math.pi) * krok * L * math.sin(f1) + np.sin(t * 6 + f1) * .006 * L, w)
+    vag = min(1., krok / .02)
+    C = a + np.outer(t * L, T) + np.outer(np.sin(t * math.pi) * krok * L * math.cos(f1) + np.sin(t * 7 + f2) * .006 * L * vag, u) + np.outer(np.sin(t * math.pi) * krok * L * math.sin(f1) + np.sin(t * 6 + f1) * .006 * L * vag, w)
     R = r0 + (r1 - r0) * t
+    if huggen:                                                              # rotben: stammen är tjockare närmast roten
+        R = R * (1 + .16 * np.exp(-t * L / .22))
     v = np.linspace(0, 2 * math.pi, m, endpoint=False)
     G = 1 + .07 * np.sin(2 * v[None] + f1 + t[:, None]) + .05 * np.sin(3 * v[None] + f2 - 2 * t[:, None]) + .03 * rn.normal(size=(1, m))
     knak = rn.normal(size=(3, 2)) * .010 * L * (krok / .03) ** .5              # mjuka böjar där grenarna satt
@@ -100,12 +103,20 @@ def stock(a, b, r0, r1, fro, krok=.03, n=26, m=14, kvist=4, brott=.6):
         tk, vk = rn.uniform(.1, .92), rn.uniform(0, 6.3)
         G += rn.uniform(.25, .6) * np.exp(-((t[:, None] - tk) * L / .05) ** 2 - ((v[None] - vk + math.pi) % (2 * math.pi) - math.pi) ** 2 / .16)
     P = C[:, None] + (np.cos(v)[None, :, None] * u + np.sin(v)[None, :, None] * w) * (R[:, None] * G)[..., None]
-    if rn.random() < brott:                                                 # avbruten topp: ojämna flisor
+    bruten = rn.random() < brott
+    if huggen:                                                              # sågad rakt eller huggen snett med yxa i två fall
+        for e_, tecken in ((-1, 1), (0, -1)):
+            o_ = P[e_] - C[e_]
+            v_ = rn.uniform(0, 6.3)
+            q_ = o_ @ (u * math.cos(v_) + w * math.sin(v_))
+            hugg = rn.random() < huggen
+            P[e_] += np.outer((-abs(q_) * rn.uniform(.9, 1.5) if hugg else q_ * rn.uniform(-.12, .12)) * tecken, T)
+    if bruten:                                                              # avbruten topp: ojämna flisor
         P[-1] += np.outer(rn.uniform(-.02, .16, m), T)
         P[-1] = C[-1] + (P[-1] - C[-1]) * np.where(rn.random(m) < .5, .8, .45)[:, None]
     P = P.reshape(-1, 3)
     F = [(i * m + k, i * m + (k + 1) % m, (i + 1) * m + (k + 1) % m, (i + 1) * m + k) for i in range(n - 1) for k in range(m)]
-    P = np.vstack([P, C[0] - T * .004, C[-1] - T * (.03 if brott else 0)])
+    P = np.vstack([P, C[0] - T * .004, C[-1] - T * (.03 if (bruten if huggen else brott) else 0)])
     F += [(n * m, (k + 1) % m, k) for k in range(m)] + [(n * m + 1, (n - 1) * m + k, (n - 1) * m + (k + 1) % m) for k in range(m)]
     vv = np.concatenate([np.tile(np.arange(m), n), [0, 0]])
     ll = np.concatenate([np.repeat(t * L, m), [0, L]])
