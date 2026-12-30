@@ -117,7 +117,7 @@ class SO_GranskProv
 		}
 	}
 
-	// servern: spelaren blir admin 25 s efter att den fått en figur (samma roll som #login ger)
+	// servern: spelaren blir admin 25 s efter att den fått en figur (den roll en framröstad admin får; Game Master frågar bara om någon av adminrollerna finns)
 	static void Admin()
 	{
 		array<int> ids = {};
@@ -127,7 +127,7 @@ class SO_GranskProv
 		s_iSek++;
 		if (s_iSek == 25)
 		{
-			GetGame().GetPlayerManager().GivePlayerRole(ids[0], EPlayerRole.ADMINISTRATOR);
+			GetGame().GetPlayerManager().GivePlayerRole(ids[0], EPlayerRole.SESSION_ADMINISTRATOR);
 			Print("[SO] GP SERVER spelaren ar admin " + SCR_Global.IsAdmin(ids[0]).ToString());
 		}
 	}
