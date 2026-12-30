@@ -81,7 +81,20 @@ class SO_GranskProv
 
 	static void In(SCR_PlayerController pc)
 	{
-		if (s_iTick < 6 || s_iTick % 4 != 0)
+		if (s_iTick == 8)
+		{
+			array<Faction> alla = {};
+			GetGame().GetFactionManager().GetFactionsList(alla);
+			string syns;
+			foreach (Faction af : alla)
+			{
+				SCR_Faction sf = SCR_Faction.Cast(af);                // samma villkor som startmenyns knappar (SCR_FactionRequestUIComponent)
+				if (sf && sf.IsPlayable() && sf.IsAvailableForPlayer() && sf.ShowInWelcomeScreenOverride() != EOverrideWelcomeScreenFactionDisplay.NEVERSHOW)
+					syns += " " + sf.GetFactionKey();
+			}
+			Print("[SO] GP KLIENT meny visar:" + syns);
+		}
+		if (s_iTick < 16 || s_iTick % 4 != 0)
 			return;
 		string nyckel;
 		System.GetCLIParam("soFrakt", nyckel);

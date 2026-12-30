@@ -233,6 +233,8 @@ def prov(kort=None):
             t0 = time.time()
             c = start(n, SPEL, ["-client", "-window", "-noSound", "-username", "SO_" + n, "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", tak, "-forceupdate", "-soFrakt", frakt, "-soPlats", plats, *(["-soBaraIn"] if kort or n == "klient3" else [])])
             slut = r"Client event Disconnected|SCRIPT +\(E\)"
+            if vanta(c, n, r"GP KLIENT meny visar|" + slut, 240):
+                fonster(c.pid, bas / f"{n}_meny.png")
             inne = vanta(c, n, r"GP KLIENT fick figur|" + slut, 240)
             tider[n] = round(time.time() - t0)
             print(n, "inne", inne, tider[n], "s från start av spelet", flush=True)
@@ -259,6 +261,12 @@ def las(kort=False):
     L = {n: wb.console_log(bas / n) for n in ("server", "klient1", "klient2", "klient3") if (bas / n).exists()}
     ok, T, A = len(L) == (3 if kort else 4), collections.defaultdict(dict), collections.defaultdict(dict)
     ALLVAR = re.compile(r"RplCreationError|Number of items mismatch|Client event Disconnected|SCRIPT +\(E\)|DM KLIENT fel|GP KLIENT fel|JIP error|kicked", re.I)
+    if "server" in L:                                         # spelets förrådsstation kan starta just när provet river den första världen; en vanlig server byter aldrig
+        fore, byt, resten = L["server"].partition("GP SERVER byter uppdrag")
+        mellan, hdr, efter = resten.partition("GP SERVER header")
+        rensat = [l for l in mellan.splitlines() if "'SCR_BaseResupplySupportStationComponent' needs a entity catalog manager!" not in l]
+        print("bortsett från rader vid världsbytet:", len(mellan.splitlines()) - len(rensat))
+        L["server"] = fore + byt + "\n".join(rensat) + hdr + efter
     for n, t in L.items():
         for l in t.splitlines():
             if "[SO] GP" in l:
@@ -270,7 +278,10 @@ def las(kort=False):
             m = re.search(r"GP KLIENT fick figur .* fraktion (\S+), (\S+) m fran startplatsen", t)
             inne = bool(m) and m[1] == ("CIV" if n == "klient3" else "US") and float(m[2]) < 12
             print(f"{n}: {'kom in rätt' if inne else 'KOM INTE IN RÄTT'}")
-            ok &= inne and "GP KLIENT klar" in t
+            meny = re.search(r"GP KLIENT meny visar:(.*)", t)
+            valbar = bool(meny) and {"US", "CIV"} <= set(meny[1].split())
+            print(f"{n}: startmenyn visar {meny[1].strip() if meny else 'okänt'}, {'rätt' if valbar else 'FEL'}")
+            ok &= inne and valbar and "GP KLIENT klar" in t
         for m in re.finditer(r"\[SO\] DA (?:SERVER|KLIENT fore) (\d+) (\S+) (\S+) (\S+) (\S+)", t):
             A[n][(int(m[1]), *(float(m[i]) for i in (2, 3, 4)))] = float(m[5])
         for m in re.finditer(r"\[SO\] DM (SERVER|KLIENT) (\d+) (\d+) (\d+) \S (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)", t):
@@ -310,7 +321,7 @@ STEG = dict(kolla=kolla, bilder=bilder, murar=murar, strand=strand, provciv=prov
 
 def main():
     if sys.argv[1] in ("las", "vyer", "provaddon"):
-        return 0 if globals()[sys.argv[1]]() is not False else 1
+        return 0 if globals()[sys.argv[1]](*(["kort"] if sys.argv[2:] == ["kort"] else [])) is not False else 1
     steg = sys.argv[1].split(",")
     assert all(s in STEG for s in steg)
     while not min_tur():
