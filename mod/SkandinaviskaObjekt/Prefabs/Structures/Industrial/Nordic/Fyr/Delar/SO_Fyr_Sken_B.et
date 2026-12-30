@@ -1,0 +1,12 @@
+GenericEntity : "{9E34EB64F298D7D9}Prefabs/Structures/Core/LightSourceVisualization_base.et" {
+ ID "6DE50E47E2EF47EF"
+ components {
+  LightSourceVisualizationObject "{5A02839A0D5BE210}" {
+   Size 0.5
+   Color 1 .80 .52 1
+   LV 10
+  }
+  Hierarchy "{452FABB9E39F1807}" {
+  }
+ }
+}

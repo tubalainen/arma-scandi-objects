@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "9A38D2475330068A"
+ components {
+  MeshObject "{9A912E0E5859984D}" {
+   Object "{8294A007CE990083}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Fasad_M.xob"
+   LODFactors {
+    160 30 6 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{BC78595187757936}" {
+  }
+ }
+}

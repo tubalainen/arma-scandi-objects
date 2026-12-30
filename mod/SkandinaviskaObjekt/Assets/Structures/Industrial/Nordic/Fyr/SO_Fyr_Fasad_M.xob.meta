@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{8294A007CE990083}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Fasad_M.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F329C56CF0F5F041}" {
+     SourceMaterial "SO_Bst_lyse_A8D9DAC940933B63"
+     AssignedMaterial "{A8D9DAC940933B63}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_lyse.emat"
+    }
+    MaterialAssignClass "{B4D6E9B3FC9B39B9}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{16714D485BBCF2C1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{07EE17E57803EE23}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{00B5F57A8C0575A1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{F5EF4B8C035AF181}" {
+     SourceMaterial "SO_Fyr_fgraf_A392FC3E4C312A70"
+     AssignedMaterial "{8CD468A4318976B4}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fgraf.emat"
+    }
+    MaterialAssignClass "{A33FE42F67872412}" {
+     SourceMaterial "SO_Fyr_fsten_387D5CF74E34FD9B"
+     AssignedMaterial "{D89B134B0A864384}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fsten.emat"
+    }
+    MaterialAssignClass "{8CDE16C6CFF47014}" {
+     SourceMaterial "SO_Fyr_fsvart_B814865B6421BBA6"
+     AssignedMaterial "{4413C1200863C977}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fsvart.emat"
+    }
+    MaterialAssignClass "{BFF29E72FA884FEB}" {
+     SourceMaterial "SO_Fyr_fsvartm_7AB10BA2001A3CB5"
+     AssignedMaterial "{7825A54DB6EFE99E}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fsvartm.emat"
+    }
+    MaterialAssignClass "{A2F78724FDD52374}" {
+     SourceMaterial "SO_Fyr_fvitm_DABA6E0837255C89"
+     AssignedMaterial "{42683EC78D900C4D}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fvitm.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Fasad_M {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

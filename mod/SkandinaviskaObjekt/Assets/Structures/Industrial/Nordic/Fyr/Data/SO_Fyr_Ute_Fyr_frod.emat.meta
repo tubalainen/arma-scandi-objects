@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C0A02F10C98BB679}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_frod.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

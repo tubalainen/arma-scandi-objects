@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B1AF2D0E2D7134B9}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

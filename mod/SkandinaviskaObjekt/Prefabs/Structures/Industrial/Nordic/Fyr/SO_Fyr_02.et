@@ -1,0 +1,714 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{DA7A431E8A4DBD1C}Assets/Structures/Infrastructure/Naval/Lighthouse/LighthouseSmall_01.xob"
+   Materials {
+    MaterialAssignClass "{D0DEE440EB3885F7}" {
+     SourceMaterial "Lighthouse_Small_01_mat0"
+     AssignedMaterial "{8FB886BC5D8891B1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Puts.emat"
+    }
+    MaterialAssignClass "{943A14F463FC5F86}" {
+     SourceMaterial "Lighthouse_Small_01_mat2"
+     AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+    }
+    MaterialAssignClass "{332E6D06F9ACE233}" {
+     SourceMaterial "Lighthouse_Small_01_MLOD"
+     AssignedMaterial "{FF476990C35E28BD}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Fjarr_S.emat"
+    }
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{5D7AD094B200541C}" : "{7CE3E1FDD2E6AFB5}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Brick_Medium.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{0AB35AE55C6F4F03}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_02_Ruin.et"
+    }
+   }
+   m_aInteriorQueryBoundingBoxes {
+    SCR_InteriorBoundingBox "{62B29C16E88A7556}" {
+     m_vCenter PointInfo "{62B29C16DC3B955F}" {
+      Offset 0 0.1717 0
+     }
+     m_vScale 9 4 9
+    }
+    SCR_InteriorBoundingBox "{62B29C16DBB5A9E3}" {
+     m_vCenter PointInfo "{62B29C16DBB5A9D7}" {
+      Offset 0 10.6311 0
+     }
+     m_vScale 6 17 6
+    }
+    SCR_InteriorBoundingBox "{62B29C14493E8435}" {
+     m_vCenter PointInfo "{62B29C14493E85EB}" {
+      Offset 0 21.1319 0
+     }
+     m_vScale 7.5 4 7.5
+    }
+    SCR_InteriorBoundingBox "{62B29C126EDEF62D}" {
+     m_vCenter PointInfo "{62B29C126EDEF7E2}" {
+      Offset 0 25.0181 0
+     }
+     m_vScale 4 4 4
+    }
+   }
+  }
+  SCR_MapDescriptorComponent "{5528D5A580DD6B6F}" {
+   MainType Lighthouse
+  }
+ }
+ {
+  GenericEntity : "{33859940F55DC398}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_S.et" {
+   ID "7CD8711B03A8271C"
+   coords 0 0 0
+  }
+  GenericEntity : "{83135F71B05BE0C7}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_S.et" {
+   ID "B6A695F3FB7504E1"
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2809"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BE002}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2811"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A73038167B}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2820"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BF28F}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_03"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A284E"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BD87E}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_05"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A285A"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BCD02}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_04"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2862"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BAA54}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_06"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2F1D"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303B7DAA}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_12"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2FA9"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BB700}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_08"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2FB6"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303BA48A}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_07"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2FC3"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303B810C}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_09"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2FEA"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303B6D08}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_11"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{5B1733EFE45062B8}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x54_1_B.et" {
+   ID "55BCE8A7303A2FF6"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{518B2B496A31B3AF}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303B9300}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x54_10"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A2887"
+   components {
+    Hierarchy "{55BCE8A7303883EF}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_04"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A28B8"
+   components {
+    Hierarchy "{55BCE8A730389C73}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_05"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A28CB"
+   components {
+    Hierarchy "{55BCE8A7303875AF}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_07"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A28D1"
+   components {
+    Hierarchy "{55BCE8A730386D4E}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_06"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A28FD"
+   components {
+    Hierarchy "{55BCE8A730384421}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_08"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A2949"
+   components {
+    Hierarchy "{55BCE8A73038A1E5}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A2950"
+   components {
+    Hierarchy "{55BCE8A73038D01B}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E6C714EA7AE35ED7}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/win_lighthouse_50x50_1_B.et" {
+   ID "55BCE8A7303A296A"
+   components {
+    Hierarchy "{55BCE8A73038B20E}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_50x50_03"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A2902"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730390C6C}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_09"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A293A"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730391E45}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_10"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A298B"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730395896}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_05"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A29AB"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730395474}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_06"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A29C4"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730392743}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_07"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A29EB"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A7303931A0}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_08"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A2A34"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730396B85}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A2A5F"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730396698}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A2A6C"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730394D89}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_04"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  Building : "{E7BCB6073873BE11}Prefabs/Structures/BuildingParts/Windows/Win_Lighthouse/Win_lighthouse_95x160_1_B.et" {
+   ID "55BCE8A7303A2A75"
+   components {
+    MeshObject "{5104B6C51D848E87}" {
+     Materials {
+      MaterialAssignClass "{8D6A3F2F63F48DFC}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{55BCE8A730397219}" {
+     Enabled 1
+     PivotID "socket_win_lighthouse_95x160_03"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{0DF551E4DA4E711F}Prefabs/Structures/BuildingParts/Eletrical/BoxElectrical_Lighthouse_01.et" {
+   ID "55BCE8A7303A2F7E"
+   components {
+    Hierarchy "{612AE78C95E98EEB}" {
+     Enabled 1
+     PivotID "socket_box_electrical"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{4745874C8174372D}Prefabs/Structures/BuildingParts/Doors/DoorSet_Lighthouse_main_right.et" {
+   ID "55BCE8A7303A2F3F"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{1D0A83D3045D9651}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+      MaterialAssignClass "{0E432C37438244D3}" {
+       SourceMaterial "Lighthouse_Small_01_mat2_INT"
+       AssignedMaterial "{69378B235985AA90}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat_Inne.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_ext_metal"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity {
+     ID "568AF714C5A34E88"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{92C9AD84255C9659}" {
+         SourceMaterial "Lighthouse_Small_01_mat2"
+         AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+        }
+        MaterialAssignClass "{4C1E24E8DFF57CDB}" {
+         SourceMaterial "Lighthouse_Small_01_mat2_INT"
+         AssignedMaterial "{69378B235985AA90}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat_Inne.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{A07AD6BC82C9AA66}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B.et" {
+       ID "EB1142C98B02D006"
+       coords 0 0 0
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{55146BDDF52BD399}Prefabs/Structures/BuildingParts/Doors/Door_Lighthouse_top_LEFT_EXT_ST_B.et" {
+   ID "55BCE8A7303A2E8C"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange 180
+    }
+    MeshObject "{309366462BDAFB24}" {
+     Materials {
+      MaterialAssignClass "{278171F494139E77}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{7642683606C70747}" {
+     Enabled 1
+     PivotID "socket_door_ext_lighthouse_top_02"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "521A820B2E4B1517"
+   components {
+   }
+   coords -1.298 16.797 0.499
+  }
+  GenericEntity : "{7AAEDE872BD0AECC}Prefabs/Structures/BuildingParts/Lights/Lighthouse_Signal_Light_01.et" {
+   ID "55BCE8A7303A2F57"
+   components {
+    Hierarchy "{612AE78C95E98EEB}" {
+     Enabled 1
+     PivotID "socket_light_signal"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{8163B9AD83B929C3}Prefabs/Structures/BuildingParts/Doors/Door_Lighthouse_top_RIGHT_EXT_ST_B.et" {
+   ID "55BCE8A7303A2E94"
+   components {
+    DoorComponent "{221C667A9F7D4B69}" {
+     AngleRange -180
+    }
+    MeshObject "{309366462BDAFB24}" {
+     Materials {
+      MaterialAssignClass "{2E34CF4133FC74B3}" {
+       SourceMaterial "Lighthouse_Small_01_mat2"
+       AssignedMaterial "{CB60994DF4440A29}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_02_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{7642683606C70747}" {
+     Enabled 1
+     PivotID "socket_door_ext_lighthouse_top_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{CC5B3F9DDE62B874}Prefabs/Structures/BuildingParts/Lights/Lighthouse_Light_Main_01.et" {
+   ID "55BCE8A7303A2F4A"
+   components {
+    Hierarchy "{612AE78C95E98EEB}" {
+     Enabled 1
+     PivotID "socket_light_main"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{BFCC37F9594C5698}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_02_Inredning.et" {
+   ID "B29BC42A9FDBE2F0"
+   coords 0 0 0
+  }
+ }
+}

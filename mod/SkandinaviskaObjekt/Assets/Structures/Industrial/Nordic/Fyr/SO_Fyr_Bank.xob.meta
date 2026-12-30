@@ -1,0 +1,60 @@
+MetaFileClass {
+ Name "{1B7F32C875CBB6E0}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Bank.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{434F194D5B5B4D81}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{A716223DCA73B2EB}" {
+     SourceMaterial "SO_Fsk_malat_gra_FACDE011F027A674"
+     AssignedMaterial "{FACDE011F027A674}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_gra.emat"
+    }
+    MaterialAssignClass "{1157C1B67B89E034}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{D16E538C9EA57631}" {
+     SourceMaterial "SO_Fyr_fsten_387D5CF74E34FD9B"
+     AssignedMaterial "{387D5CF74E34FD9B}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_fsten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Bank {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fyr_Bank {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fyr_Bank_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

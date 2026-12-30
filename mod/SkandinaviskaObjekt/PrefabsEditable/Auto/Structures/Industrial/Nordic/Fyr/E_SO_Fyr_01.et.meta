@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{503BD102C8883F0C}PrefabsEditable/Auto/Structures/Industrial/Nordic/Fyr/E_SO_Fyr_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

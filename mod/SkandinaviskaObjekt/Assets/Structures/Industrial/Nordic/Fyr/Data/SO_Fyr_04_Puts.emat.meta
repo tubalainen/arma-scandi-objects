@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9549FAC3E7E7066E}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_04_Puts.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
