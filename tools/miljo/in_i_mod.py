@@ -60,7 +60,7 @@ def bygg_bilder(namn):
     for f in tif:
         f.with_suffix(".edds").unlink(missing_ok=True)
         os.utime(f)
-    lista = TMP / "bilder.txt"
+    lista = TMP / "import.txt"                                              # insticket läser bara en fil med just det namnet
     lista.write_text("".join(f"rebuild|{f}\n" for f in tif), encoding="utf-8", newline="\n")
     r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", str(SRC), "--input", str(lista), "--work", str(TMP / "imp"),
                         "--session", K.SESSION, "--timeout", "300", "--close-when-built", *[a for f in tif for a in ("--expect-file", str(f.with_suffix(".edds")))], "--", "-wbbStay", "1"],
