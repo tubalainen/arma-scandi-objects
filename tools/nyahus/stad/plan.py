@@ -46,7 +46,7 @@ VAXT = {
 }
 D_, S_ = "Prefabs/Props/Decorations/", "Prefabs/Props/Nordic/"
 PYNT = {
-    "b": [(S_ + "Moraklocka/SO_Moraklocka_Bla.et", 5.50, .2, 3.62, 270), (D_ + "Tavlor/SO_Tavla_Big_Tuvstarr.et", 5.74, 1.95, 5.55, 270), (D_ + "Tavlor/SO_Tavla_Small_BonadEgenHard.et", -1.52, 1.95, 6.35, 90), (D_ + "Tavlor/SO_Tavla_Small_Dalahast.et", 5.74, 1.75, -.55, 270), (D_ + "Tavlor/SO_Tavla_Big_BonadBortaBra.et", .3, 1.95, 2.78, 180),
+    "b": [(S_ + "Moraklocka/SO_Moraklocka_Bla.et", 5.50, .2, 3.62, 270), (D_ + "Tavlor/SO_Tavla_Big_Tuvstarr.et", 5.715, 1.95, 5.55, 270), (D_ + "Tavlor/SO_Tavla_Small_BonadEgenHard.et", -1.52, 1.95, 6.35, 90), (D_ + "Tavlor/SO_Tavla_Small_Dalahast.et", 5.74, 1.75, -.55, 270), (D_ + "Tavlor/SO_Tavla_Big_BonadBortaBra.et", .3, 1.95, 2.78, 180),
           (D_ + "Tavlor/SO_Tavla_Big_AlgarVinter.et", 5.74, 6.05, -.45, 270), (D_ + "Rekvisita/SO_Foto_Sommarstugan.et", 2.81, 4.83, -2.18, 80), (D_ + "Tavlor/SO_Tavla_Small_Midsommardans.et", -1.6, 6.0, 2.90, 180), (D_ + "Rekvisita/SO_Affisch_Loppis.et", -5.68, 1.7, 5.2, 90),
           (D_ + "Tavlor/SO_Tavla_Small_BonadMorgonstund.et", 5.74, 1.95, 4.30, 270), (D_ + "Tavlor/SO_Tavla_Small_AlgSkogsbryn.et", 5.74, 1.72, 6.72, 270), (D_ + "Tavlor/SO_Tavla_Small_RottHus.et", 5.74, 1.98, -1.60, 270), (D_ + "Tavlor/SO_Tavla_Big_BonadHallTruten.et", 2.33, 2.05, .55, 90) if False else (D_ + "Rekvisita/SO_Foto_Fyren.et", 5.55, 1.03, 1.42, 265), (D_ + "Rekvisita/SO_Foto_Skargarden.et", 5.57, 1.03, 1.05, 280),
           (D_ + "Tavlor/SO_Tavla_Big_BonadHjarterum.et", 5.74, 6.02, 6.10, 270), (D_ + "Tavlor/SO_Tavla_Small_Dalahast.et", 5.74, 6.22, .62, 270), (D_ + "Rekvisita/SO_Affisch_Midsommar.et", 5.735, 6.02, -2.05, 270)],

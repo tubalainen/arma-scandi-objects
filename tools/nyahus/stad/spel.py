@@ -21,7 +21,7 @@ def bygg(s):
         mat = {**{f"House_Town_E_2I01_{n}": m(n, d(n), puts(c)) for n in ("Ext_Front", "Ext_Back", "Ext_Sides")}, "House_Town_E_2I01_Ext_Foundation": m("Ext_Foundation", d("Ext_Foundation"), puts(so, .25)), "House_Town_E_2I01_Ext_Details": m("Ext_Details", DT + "Ext_Details.emat", TAK),
                "House_Town_E_2I01_Int_Details": m("Int_Details", DT + "Int_Details.emat", {"Color_4": ".62 .58 .50 1", "BCR_4": bc}), "House_Town_E_2I01_Ext_MLOD": m("MLOD", d("Ext_MLOD"), {"Color": fr((1.0, .82, .52) if h == "b" else (.78, .92, .80))})}
         rd = (lambda n: DT + n + "_Ruin.emat") if h == "b" else (lambda n: DS + f"t_Ruin_{n}.emat")
-        rmat = {("House_Town_E_2I01_" if h == "b" else "ShopHouse_E_2I01t_") + n + ("_Ruin" if h == "b" else ""): m("Ruin_" + n, rd(n), puts(c, .5)) for n in (("Ext_Front", "Ext_Back", "Ext_Sides") if h == "b" else ("Ext_Back", "Ext_Sides"))}
+        rmat = {(f"House_Town_E_2I01_{n}_Ruin" if h == "b" else f"ShopHouse_E_2I01t_Ruin_{n}"): m("Ruin_" + n, rd(n), puts(c, .5)) for n in (("Ext_Front", "Ext_Back", "Ext_Sides") if h == "b" else ("Ext_Back", "Ext_Sides"))}
         p = {f"Color_{i}": fr(PORT[h], q) for i, q in ((1, 1), (2, 1.6), (3, 1.1))}; vit = {**p, **{f"Color_{i}": fr((.62, .58, .50), q) for i, q in ((1, .6), (2, .75), (3, 1))}}
         port = m("Port", "Assets/Structures/BuildingsParts/Doors/Data/House_Town_E_2I02_Brown_B.emat", p); pin = m("Port_Inne", "Assets/Structures/BuildingsParts/Doors/Data/House_Town_E_2I02_Brown_B_INT.emat", {f"Color_{i}": fr(PORT[h], q) for i, q in ((1, 1.6), (2, 2.4), (3, 3))})
 
