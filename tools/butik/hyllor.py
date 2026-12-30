@@ -734,7 +734,7 @@ for namn, fn in MOD.items():
         fel += 1
     print("DEL", namn, "tris", [tri(g) for g in gs], "utanför måtten" if max(ut) > .0125 else "ok", ut if max(ut) > .0125 else "")
     obs = [mesh(f"{namn}_LOD{i}", g) for i, g in enumerate(gs)]
-    u = mesh("UTM_" + namn, lada(namn), True); u["usage"] = "Building"
+    u = mesh("UTM_" + namn, lada(namn), True); u["usage"] = "BuildingFireView"
     if RENDER:                                                             # osviktad kopia till förhandsbilderna: exporten vrider kassorna
         k = obs[0].copy(); k.data = obs[0].data.copy(); k.name = "VISA_" + namn; bpy.context.scene.collection.objects.link(k); k.hide_render = True
     export(namn + ".fbx", obs + [u])

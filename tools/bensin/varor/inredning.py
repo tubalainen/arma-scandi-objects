@@ -120,6 +120,7 @@ class Mobel(Former):
     def bygg(s):
         for o in list(bpy.context.scene.objects):
             bpy.data.objects.remove(o)
+        s.isar()
         tri = []
         for l in range(3):
             v, f, u, no, mi, namn = [], [], [], [], [], sorted(s.g[l])
@@ -147,7 +148,7 @@ class Mobel(Former):
             ob = bpy.data.objects.new(me.name, me)
             bpy.context.scene.collection.objects.link(ob)
             tri.append(sum(len(p.vertices) - 2 for p in me.polygons))
-        for nm, us in ((f"UTM_{s.namn}", "Building"),):
+        for nm, us in ((f"UTM_{s.namn}", "BuildingFireView"),):
             v, f, mi = [], [], []
             namn = sorted({c[6] for c in s.col})
             for x0, y0, z0, x1, y1, z1, g in s.col:

@@ -35,7 +35,7 @@ def flagg():
 matt, fel = {}, 0
 for namn, fn in (("SO_Polis_Vaggskylt_SE", vagg), ("SO_Polis_Flaggskylt_SE", flagg)):
     g = fn(); lo = [min(p[k] for f in g.f for p in f[0]) for k in range(3)]; hi = [max(p[k] for f in g.f for p in f[0]) for k in range(3)]
-    ob = [mesh(f"{namn}_LOD{i}", g) for i in (0, 1)]; c = Geo(); c.box(lo, hi, "metal_CE9253778DD8FBDE"); u = mesh("UTM_" + namn, c); u["usage"] = "Building"
+    ob = [mesh(f"{namn}_LOD{i}", g) for i in (0, 1)]; c = Geo(); c.box(lo, hi, "metal_CE9253778DD8FBDE"); u = mesh("UTM_" + namn, c); u["usage"] = "BuildingFireView"
     h = coplanar(ob[0]); fel += len(h); print("COPLANAR", namn, h[:3], "tris", sum(len(p.vertices) - 2 for p in ob[0].data.polygons))
     export(namn + ".fbx", ob + [u]); matt[namn] = [round(v, 3) for v in lo + hi]
 json.dump(matt, open(os.path.join(HERE, "modell.json"), "w"), indent=1); print("MATT", matt, "FEL", fel)

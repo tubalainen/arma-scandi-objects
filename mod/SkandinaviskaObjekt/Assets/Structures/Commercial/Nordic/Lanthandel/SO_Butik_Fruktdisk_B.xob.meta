@@ -26,7 +26,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Butik_Fruktdisk_B {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
      }

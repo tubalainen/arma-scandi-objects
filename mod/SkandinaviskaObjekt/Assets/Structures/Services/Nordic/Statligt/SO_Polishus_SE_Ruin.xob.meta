@@ -38,7 +38,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Polishus_SE_Ruin {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
       "{B393F062AAE9EB74}Common/Materials/Game/brick.gamemat"

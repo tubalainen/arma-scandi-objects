@@ -19,6 +19,21 @@ class Former:
         s.g = ({}, {}, {})                       # per LOD: material -> [punkter, ytor, uv, normaler]
         s.col, s.lods, s.t, s.lut = [], (0, 1, 2), (0, 0, 0), None
 
+    def isar(s):
+        """Ytor av olika material i samma plan dras isär 3 mm (tools/feedback/isar.py). Körs en gång, när allt är tillagt."""
+        import sys; sys.path.append(str(HERE.parents[1] / "feedback")); import isar, numpy as np
+        for l, g in enumerate(s.g):
+            V_, F, M, start = [], [], [], {}
+            for m in sorted(g):
+                n = start[m] = len(V_); V_ += g[m][0]; F += [tuple(n + i for i in q) for q in g[m][1]]; M += [m] * len(g[m][1])
+            if not F:
+                continue
+            V_ = np.array(V_, float); k, kvar = isar.isar(V_, F, M, ("Varor", "Grafik"))
+            for m, n in start.items():
+                g[m][0][:] = [tuple(map(float, p)) for p in V_[n:n + len(g[m][0])]]
+            if k:
+                print(f"  ISÄR LOD{l}: {k} ytor flyttade" + "".join(f", KVAR {y * 1e4:.0f} cm2 {f[1]}/{b[1]}" for y, _, f, b in kvar))
+
     # ---- grund
     def P(s, p, nor=False):
         """Sidans läge och vändning (för gondolens baksida och gavlar). lut = (x, y, z, pitch, yaw): en lutad grupp ovanpå. nor: bara riktning."""

@@ -18,7 +18,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Bolag_Gondol_Ol {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }

@@ -46,7 +46,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_Pynt {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }

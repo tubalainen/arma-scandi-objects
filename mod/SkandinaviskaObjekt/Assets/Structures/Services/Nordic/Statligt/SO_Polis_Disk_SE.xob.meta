@@ -26,7 +26,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Polis_Disk_SE {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
      }
