@@ -3,7 +3,7 @@ r"""Lägger en provad hustyp i mod\ i dess egen git-gren. Den delade mappen mod\
     python tools\nyahus\in_i_gren.py <hus> <worktree>          t.ex. fyr .tmp\github\nyahus-fyr
 Bara husets egna filer: det Workbench har byggt i provaddonet, Game Master-filerna och menybilderna (steget meny i run_nyahus.py).
 Raderna i Game Masters register och objektlistan är gemensamma och läggs in sist, för alla husen på en gång."""
-import re, shutil, sys
+import re, shutil, subprocess, sys
 from pathlib import Path
 hus, W = sys.argv[1], Path(sys.argv[2]).resolve(); sys.argv = ["x", hus]
 import run_nyahus as R
@@ -33,7 +33,7 @@ def filer():
 
 
 def main():
-    MOD = W / "mod/SkandinaviskaObjekt"; assert (W / ".git").exists() and MOD.exists(), W; L = filer(); saknas = sorted(str(r) for r in L if not L[r].exists() and r.suffix != ".txo"); n = byte = 0; assert not saknas, saknas[:10]
+    MOD = W / "mod/SkandinaviskaObjekt"; assert (W / ".git").exists(), W; MOD.mkdir(parents=True, exist_ok=True); INNE = {q[len("mod/SkandinaviskaObjekt/"):] for q in subprocess.run(["git", "-C", str(W), "ls-tree", "-rz", "--name-only", "origin/main", "mod/SkandinaviskaObjekt"], capture_output=True, check=True).stdout.decode("utf-8").split("\0")}; L = filer(); assert not (d_ := [str(r) for r in L if r.as_posix() in INNE]), ("finns redan i main", d_[:5]); saknas = sorted(str(r) for r in L if not L[r].exists() and r.suffix != ".txo"); n = byte = 0; assert not saknas, saknas[:10]
     for r in sorted(L):
         k, m = L[r], MOD / r
         if not k.exists(): continue
@@ -44,7 +44,7 @@ def main():
     for r in L:                                                     # allt som pekas ut ska finnas i spelet, i modden eller bland husets egna filer
         if r.suffix in (".et", ".emat") or r.name.endswith(".xob.meta"):
             for m in re.findall(r'"\{\w+\}([^"]+)"', L[r].read_text(encoding="utf-8", errors="replace")):
-                if m not in egna and m not in R.gen.R and not (MOD / m).exists() and not (MOD / (m + ".meta")).exists(): andra.add((agare(m) or "SAKNAS", m))
+                if m not in egna and m not in R.gen.R and m not in INNE and m + ".meta" not in INNE: andra.add((agare(m) or "SAKNAS", m))
     print(hus, "filer", len(L), "nya eller ändrade", n, f"{byte / 1e6:.0f} MB", "Game Master", len(E), "utan bild", [x for x in E if not bild(x)]); [print("  behöver", h, len(q), q[:4]) for h in sorted({a for a, _ in andra}) for q in [sorted(m for a, m in andra if a == h)]]
 
 
