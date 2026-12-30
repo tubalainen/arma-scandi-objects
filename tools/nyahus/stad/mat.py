@@ -9,5 +9,5 @@ MAT = {
     "tapet_a": ("Stad_TapetA", None, 1, 1, 0, "plaster"), "tapet_b": ("Stad_TapetB", None, 1, 1, 0, "plaster"), "tapet_c": ("Stad_TapetC", None, 1, 1, 0, "plaster"), "golv_furu": ("Stad_GolvFuru", None, 1, 1, 0, "wood"), "golv_schack": ("Stad_GolvSchack", None, 1, 1, 0, "wood"),
     "jgron": ("Bst_Larm", (.075, .098, .062), 1, 1, 0, "fabric"), "jbla": ("Bst_Larm", (.055, .078, .125), 1, 1, 0, "fabric"), "jrod": ("Bst_Larm", (.20, .042, .032), 1, 1, 0, "fabric"), "jgul": ("Bst_Larm", (.34, .22, .055), 1, 1, 0, "fabric"), "jgra": ("Bst_Larm", (.095, .095, .092), 1, 1, 0, "fabric"), "jbrun": ("Bst_Larm", (.135, .082, .048), 1, 1, 0, "fabric"), "jsvart": ("Bst_Larm", (.034, .035, .038), 1, 1, 0, "fabric"), "jrosa": ("Bst_Larm", (.27, .135, .125), 1, 1, 0, "fabric"),
     "tapet_e": ("Stad_TapetE", None, 1, 1, 0, "plaster"), "tapet_d": ("Stad_TapetD", None, 1, 1, 0, "plaster"), "hgraf": ("Stad_Hem", None, 1, 1, 0, "fabric"), "fasadsmuts": ("Stad_Smuts", None, 1, 1, 0, "plaster"), "fonstervit": (PL, (.43, .405, .33), 1, 1.3, 0, "wood"),
-    "spegel": ("Stad_Spegel", None, 1, 1, 0, "glass"),
+    "frost": ("Stad_Frost", None, 1, 1, 0, "glass"), "spegel": ("Stad_Spegel", None, 1, 1, 0, "glass"),
 }

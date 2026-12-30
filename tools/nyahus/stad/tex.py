@@ -99,3 +99,6 @@ p = G(q.normal(size=(S, S)), 24); A *= (.97 + .02 * p / p.std())[..., None]; gr 
 for n in ("t_brod", "t_rag", "t_fralla", "t_bulle", "t_ros"): gr[slice(*sorted(int(round(v * S)) for v in (1 - R[n][1], 1 - R[n][3]))), int(R[n][0] * S):int(R[n][2] * S)] = .93 * 255      # bröd och tyg är matta
 Image.fromarray(np.dstack([A, gr]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Stad_Grafik_BCR.tif")
 (HERE / "rutor.json").write_text(json.dumps(R, indent=0)); Image.fromarray(A.clip(0, 255).astype("uint8")).resize((1400, 1400)).save(ROOT / ".tmp/nyahus/a_stadgraf.jpg"); print(len(R), "rutor, fyllt till", hh)
+# frostat glas till innerdörrarna: ljust, svagt molnigt, fint korn
+z = np.random.default_rng(77); n = 512; m = sum(G(z.normal(size=(n, n)), s_, mode="wrap") / G(z.normal(size=(n, n)), s_, mode="wrap").std() * w_ for s_, w_ in ((60, 5), (22, 3), (1.1, 2.2)))
+Image.fromarray(np.dstack([np.array((172, 179, 174.)) + m[..., None], np.full((n, n), .42 * 255)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Stad_Frost_BCR.tif")
