@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6326D58DF4724D16}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ApplRod.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

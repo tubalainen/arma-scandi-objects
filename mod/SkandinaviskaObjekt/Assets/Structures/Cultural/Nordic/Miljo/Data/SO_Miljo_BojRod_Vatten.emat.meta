@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CD2A08E105370803}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BojRod_Vatten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

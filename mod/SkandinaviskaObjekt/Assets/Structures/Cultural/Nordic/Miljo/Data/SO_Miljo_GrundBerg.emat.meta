@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C378D43AE88CEA73}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GrundBerg.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

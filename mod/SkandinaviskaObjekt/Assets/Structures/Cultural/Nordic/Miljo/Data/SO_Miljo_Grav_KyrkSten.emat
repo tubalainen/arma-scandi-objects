@@ -1,0 +1,31 @@
+MatPBRMulti {
+ Color_1 .50 .53 .57 1
+ BCR_1 "{03B66E18839F7106}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_BCR.edds"
+ NMO_1 "{4C1954186E0357F6}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_NMO.edds"
+ Metalness_1 1
+ UVSrcGlobalMaps "UV set 2"
+ GlobalMCRMap "{082E711F77D34E1F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KyrkSten_MCR.edds"
+ OverlayBlackPower 1
+ OverlayWhitePower 0
+ MaskMap "{A128B340167E5065}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KyrkSten_MASK.edds"
+ Enabled_2 1
+ Color_2 1.2558 1.2285 0.9555 1
+ BCR_2 "{422CAC780D03A3A4}Assets/Rocks/Granite/Data/Granite_Lichen_DT_01_BCR.edds"
+ NMO_2 "{7AF417EAD474F13A}Assets/Rocks/Granite/Data/Granite_Lichen_DT_01_NMO.edds"
+ UVTransform_2 MatUVTransform "{8F35132B26F4852D}" {
+  TilingU 3
+  TilingV 3
+ }
+ MaskSharpness_2 2
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.22932 0.273 0.1638 1
+ BCR_3 "{EF0F038286F1C5A2}Assets/_SharedData/Moss/ST_Moss_Green_01_BCR.edds"
+ NMO_3 "{D7D7B8105F86973C}Assets/_SharedData/Moss/ST_Moss_Green_01_NMO.edds"
+ UVTransform_3 MatUVTransform "{9373699603DCBAFF}" {
+  TilingU 3
+  TilingV 3
+ }
+ MaskSharpness_3 2
+ Metalness_3 0
+}
