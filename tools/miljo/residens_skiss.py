@@ -120,10 +120,9 @@ def lind(fro):
     for i in range(7):
         a = 2 * math.pi * i / 7 + g.uniform(-.2, .2)
         b.ror([(0, 0, 2.3 + .12 * i), (math.cos(a) * .7, math.sin(a) * .7, 3.2), (math.cos(a) * 1.3, math.sin(a) * 1.6, 4.3)], .05, .02, BARK, 6)
-    b.lada((0, 0, 4.35), (2.2, 6.0, 2.6), M('inne', (.012, .020, .006), 0, 1))      # mörk kärna: man ska inte se rakt igenom kronan
     v, f = [], []
     HX, HY, Z0, Z1 = 1.75, 3.12, 2.45, 6.1                                  # halva djupet, halva längden i raden, underkant, överkant
-    for i in range(16000):
+    for i in range(24000):
         q = [g.uniform(-1, 1) for _ in range(3)]
         k = g.random()
         s = g.choice((-1, 1))
@@ -145,6 +144,14 @@ def lind(fro):
         v += [p - a * r, p + c * r * .8, p + a * r * 1.2, p - c * r * .8]
         f.append((n_, n_ + 1, n_ + 2, n_ + 3))
     b.lagg(v, f, LOV)
+    v, f = [], []                                                           # stora mörka blad inuti: man ska inte se rakt igenom kronan
+    for i in range(5000):
+        p = Vector((g.uniform(-.80, .80) * HX, g.uniform(-.97, .97) * HY, (Z0 + Z1) / 2 + g.uniform(-.86, .86) * (Z1 - Z0) / 2))
+        a, c = (Vector((g.gauss(0, 1), g.gauss(0, 1), g.gauss(0, 1))).normalized() * .15 for _ in range(2))
+        n_ = len(v)
+        v += [p - a, p + c, p + a, p - c]
+        f.append((n_, n_ + 1, n_ + 2, n_ + 3))
+    b.lagg(v, f, M("inne", (.012, .022, .006), 0, 1))
     return b.klar(f"lind{fro}")
 
 
@@ -231,9 +238,9 @@ def fontanen():
     b.lada((0, 0, .27), (L_ - .85, B_ - .85, .06), VATT)
     for x, h in ((-3.6, .85), (.3, 1.25), (3.9, .65)):
         b.svarv([(.42, .1), (.40, h * .7), (.36, h), (.30, h + .02), (.0, h - .02)], ROSTGR, 9, (x, .1 * h))
-        for i in range(26):
-            a = 2 * math.pi * i / 26
-            b.ror([(x + math.cos(a) * r, .1 * h + math.sin(a) * r, z) for r, z in ((.30, h + .02), (.40, h + .0), (.46, h * .7), (.50, .30))], .012, .02, M("strale", (.75, .82, .84), 0, .1), 4)
+        for i in range(17):
+            a = 2 * math.pi * i / 17 + .3 * math.sin(i * 5)
+            b.ror([(x + math.cos(a) * r, .1 * h + math.sin(a) * r, z) for r, z in ((.30, h + .02), (.40, h + .0), (.46, h * .7), (.50, .30))], .005, .010, M("strale", (.45, .52, .54), 0, .1), 4)
     return b.klar("fontan")
 
 
@@ -343,7 +350,7 @@ yta("mark", ram(-300, -300, 300, 300), M("asfalt", (.062, .062, .060), 0, .92), 
 print("delar", rakna)
 k = S.camera.data
 k.clip_end = 900
-VY = {"uppe": ((62, -8 + 78, 74), (-1, 1, 0), 40), "plan": ((0, .01, 200), (0, 0, 0), 50), "oga": ((3.0, -1.5, 1.7), (-.6, -40, 2.6), 27), "staty": ((5.6, -20.5, 1.65), (-.2, -32.5, 1.9), 30), "skola": ((-2.8, 11.5, 1.7), (.8, 44, 1.6), 27),
+VY = {"uppe": ((70, 84, 88), (1, 9, 0), 36), "plan": ((0, .01, 200), (0, 0, 0), 50), "oga": ((3.0, -1.5, 1.7), (-.6, -40, 2.6), 27), "staty": ((5.6, -20.5, 1.65), (-.2, -32.5, 1.9), 30), "skola": ((-2.8, 11.5, 1.7), (.8, 44, 1.6), 27),
       "rad": ((13.8, -48, 1.7), (17.5, -8, 2.3), 28)}
 for n, (fr, ti, li) in VY.items():
     if VAL and n not in VAL:

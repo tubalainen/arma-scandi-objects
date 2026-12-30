@@ -54,7 +54,7 @@ for q, mal, d, sg in (("V", HV, DV, 1), ("H", HH, DH, -1)):                 # ha
     a = Vector((0, -1, -.28))
     a = (a - d * a.dot(d)).normalized()
     b = -d
-    vila = (.366, -.070, .775) if q == "V" else (.368, -.068, .772)
+    vila = (.360, -.070, .797) if q == "V" else (.363, -.069, .797)       # tätt in i handflatan, vid fingrarnas rot
     h, R["hand" + q] = f.grepp_vid("hand" + q, a, b, vila, mal)
     R["over" + q], R["under" + q] = f.na("over" + q, "under" + q, h, (sg * .9, .45, -.10))
     f.pose(R, G)
@@ -62,7 +62,7 @@ for q, mal, d, sg in (("V", HV, DV, 1), ("H", HH, DH, -1)):                 # ha
     r = .021 if q == "V" else .017
     for g_ in "abcd":
         kn = f.led(g_ + "0" + q)
-        f.tryck(g_ + q, mal + b * (kn - mal).dot(b) + n * (r + .008) - a * .004, grans=((20, 90), (25, 105), (8, 70), (-4, 4)))
+        f.tryck(g_ + q, mal + b * (kn - mal).dot(b) + n * (r + .004) - a * (r * .85), grans=((20, 90), (25, 105), (8, 70), (-3, 3)))
     f.tryck("t" + q, mal + b * ((f.led("a0" + q) - mal).dot(b) + .010) + n * (r + .002) + a * .012, grans=((-20, 70), (0, 80), (-30, 62), (0, 0)))
 f.pose(R, G)
 KV = f.stall(V, W)
@@ -110,7 +110,7 @@ ingen = np.zeros(len(V), bool)
 ingen[[i for q in F[:2] for i in q]] = True
 
 
-def kjol(z1=.27, n=30, N_=120, vidga=.0062):
+def kjol(z1=.17, n=33, N_=120, vidga=.0062):
     def extra(*_):
         v, w, r = [], [], np.zeros(N_)
         pw = np.zeros(len(f.NAMN))
@@ -127,33 +127,6 @@ def kjol(z1=.27, n=30, N_=120, vidga=.0062):
     return extra
 
 
-SJ_N, SJ_M = 84, 26
-
-
-def sjal_(*_):
-    """Trekantig sjal i viloläget: spets på ryggen, över axlarna, möts i en knut framför bröstet."""
-    C, v, w = Vector((0, .01, 1.27)), [], []
-    for j in range(SJ_M + 1):
-        t = j / SJ_M
-        for i in range(SJ_N + 1):
-            u = 2 * i / SJ_N - 1                                            # -1 höger ände fram, 0 mitt bak, 1 vänster ände fram
-            a = u * math.radians(172)
-            au = abs(u)
-            topp = np.interp(au, [0, .40, .58, .80, 1], [57, 60, 56, 26, -6])
-            bott = np.interp(au, [0, .25, .45, .62, .80, 1], [-52, -20, 2, -2, -14, -18])
-            e = math.radians(topp + (bott - topp) * t)
-            d = Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)))
-            p, no, _, _ = HEL.ray_cast(C + d * .6, -d)
-            p, no = (p, no) if p else (C + d * .15, d)
-            v.append(tuple(p + d * .024)), w.append(W[HELA.find(p)[1]])
-    v, n = np.array(v), SJ_N + 1
-    G_ = v.reshape(SJ_M + 1, n, 3)
-    for _ in range(6):                                                      # jämn yta: inga hack där strålen hoppar mellan arm och bål
-        P_ = np.pad(G_, ((1, 1), (1, 1), (0, 0)), mode="edge")
-        G_ = (P_[:-2, 1:-1] + P_[2:, 1:-1] + P_[1:-1, :-2] + P_[1:-1, 2:]) / 4
-    return G_.reshape(-1, 3), np.array(w), rutnat(SJ_M + 1, n)
-
-
 def platta(z, r=.95, n=26):
     v = [(-r + 2 * r * i / n, -r + 2 * r * j / n, z) for j in range(n + 1) for i in range(n + 1)]
     return objekt("platta", v, rutnat(n + 1, n + 1))
@@ -163,10 +136,10 @@ PLAGG = {
     "blus": dict(valj=((V[:, 2] > .985) & (V[:, 2] < 1.415) & (ARM < .5)) | ((ARM >= .3) & (V[:, 2] > 1.135) & (V[:, 2] < 1.42)), ut=.013, krymp=-.07, styv=.5, massa=.2, bilder=60,
                  pinna=lambda p, w: 1. if (abs(p[0]) < .20 and p[2] < MIDJA - .02) or (abs(p[0]) < .085 and p[2] > 1.385) or (abs(p[0]) > .20 and p[2] < 1.165) else .02),
     "kjol": dict(valj=ingen, ut=0, krymp=-.02, styv=.9, massa=.35, bilder=92, extra=kjol(), pinna=lambda p, w: 1. if p[2] > MIDJA - .03 else 0., sten=True),
-    "sjal": dict(valj=ingen, ut=0, krymp=.0, styv=1.4, massa=.35, bilder=60, extra=sjal_, kropp=V + N * (.012 * (V[:, 2] > 1.0) * (V[:, 2] < 1.41) * ((ARM < .3) | (V[:, 2] > 1.13)))[:, None], pinna=lambda p, w: 1. if (p[1] < -.06 and abs(p[0]) < .040) else .06 if p[2] > 1.36 else .0),
 }
 TY = {}
-for namn, k in ({} if UTANTYG else PLAGG).items():
+BARA = os.environ.get('BARA')                                                # räkna bara ett plagg och sluta: flera kan gå samtidigt
+for namn, k in ({} if UTANTYG else PLAGG if not BARA else {BARA: PLAGG[BARA]}).items():
     FIL = f"{BLEND[:-6]}_{namn}.npz"
     if os.path.exists(FIL) and namn not in os.environ.get("NYTT", "").split(","):
         z_ = np.load(FIL)
@@ -178,6 +151,48 @@ for namn, k in ({} if UTANTYG else PLAGG).items():
         bpy.data.objects.remove(st)
     np.savez(FIL, v=TY[namn][0], f=np.array([(*q, -1)[:4] for q in TY[namn][1]]))
     print("plagg", namn, len(TY[namn][0]), round(time.time() - t0), "s")
+if BARA:
+    sys.exit(0)
+SJ_N, SJ_M = 120, 44
+
+
+def sjal():
+    """Trekantig sjal på den färdigklädda figuren: spets på ryggen, över axlarna, möts i en knut på bröstet. Vecken löper runt halsen mot knuten."""
+    BR_, BT_ = f.R["brost"], f.T["brost"]
+    C = BR_ @ Vector((0, .01, 1.27)) + BT_
+    kropp_ = [q for q in F if ARM[list(q)].max() < .3 and V[list(q), 2].min() > 1.05 and V[list(q), 2].max() < 1.53]
+    tr = [BVHTree.FromPolygons([tuple(p) for p in a], b) for a, b in (TY["blus"], (KV, kropp_))]
+    L_, D_ = np.zeros((SJ_M + 1, SJ_N + 1)), np.zeros((SJ_M + 1, SJ_N + 1, 3))
+    for j in range(SJ_M + 1):
+        for i in range(SJ_N + 1):
+            t, u = j / SJ_M, 2 * i / SJ_N - 1
+            a, au = u * math.radians(174), abs(u)
+            topp = np.interp(au, [0, .20, .40, .58, .75, .90, 1], [33, 29, 25, 33, 32, 8, -4])
+            bott = np.interp(au, [0, .10, .25, .42, .60, .80, .92, 1], [-60, -50, -28, -6, -4, -12, -16, -14])
+            e = math.radians(topp + (bott - topp) * t)
+            d = BR_ @ Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)))
+            r = [(p - C).length for b in tr for p in [b.ray_cast(C + d * .6, -d)[0]] if p]
+            L_[j, i], D_[j, i] = min(max(r), .30, np.interp(au, [0, .17, .25, .33, .42, .50, .58, .67], [.085, .095, .105, .120, .150, .20, .25, .30])) if r else np.nan, d
+    for j in range(SJ_M + 1):
+        m = np.isnan(L_[j])
+        L_[j, m] = np.interp(np.flatnonzero(m), np.flatnonzero(~m), L_[j, ~m])
+    if os.environ.get('MAT'):
+        for j in range(0, SJ_M + 1, 6):
+            print('SJ', j, *(int(1000 * x) for x in L_[j, ::5]))
+    L0 = L_.copy()
+    for varv in range(60):                                                  # spänt tyg: slätt över gropar, aldrig innanför blusen
+        P = np.pad(L_, 1, mode="edge")
+        L_ = np.maximum((P[:-2, 1:-1] + P[2:, 1:-1] + P[1:-1, :-2] + P[1:-1, 2:]) / 4, L0 if varv < 45 else L0 - .004)
+    T_, U_ = np.mgrid[0:SJ_M + 1, 0:SJ_N + 1]
+    T_, U_ = T_ / SJ_M, 2 * U_ / SJ_N - 1
+    vag = np.sin(2 * math.pi * (3.4 * T_ + .22 * np.sin(4 * U_ + 1)) + .8 * np.sin(9 * U_)) + .5 * np.sin(2 * math.pi * 6.3 * T_ + 5 * U_)
+    L_ += .016 + .0065 * vag * (.45 + .55 * steg(abs(U_), .15, .6)) + .010 * steg(T_, .75, 1) * (.5 + .5 * np.sin(17 * U_)) * steg(-abs(U_), -.55, -.2)
+    G_ = np.array(C) + D_ * L_[..., None]
+    return G_.reshape(-1, 3), rutnat(SJ_M + 1, SJ_N + 1)
+
+
+if TY:
+    TY["sjal"] = sjal()
 for namn, (v, q) in TY.items():
     o = objekt(namn, v, q, BRONS)
     o.data.attributes.new("tyg", "FLOAT", "POINT").data.foreach_set("value", np.ones(len(v), np.float32))
@@ -189,7 +204,7 @@ BV = {n: BVHTree.FromPolygons([tuple(p) for p in v], q) for n, (v, q) in TV.item
 
 # ------------------------------------------------------------------ kroppen: händer, underarmar, hals och huvud syns
 FING = f.vikt("hand") + W[:, [i for n, i in ix.items() if n[0] in "tabcd" and n[1:2].isdigit()]].sum(1)
-syns = np.ones(len(V), bool) if UTANTYG else (FING > .15) | (f.vikt("under") > .3) | (ARM > .5) & (V[:, 2] < 1.17) | (V[:, 2] > 1.33) & (ARM < .4)
+syns = np.ones(len(V), bool) if UTANTYG else (FING > .15) | (f.vikt("under") > .3) | (ARM > .5) & (V[:, 2] < 1.17) | (V[:, 2] > 1.33) & (ARM < .4) | (V[:, 2] < .50) & (ARM < .3)
 kropp = objekt("kropp", KV, [q for q in F if syns[list(q)].any()], BRONS)
 mod(kropp, "SUBSURF", levels=2, render_levels=2)
 vila_ = objekt("vila", V, [tuple(p.vertices) for p in kropp.data.polygons])
@@ -284,35 +299,13 @@ if TY:
             a = 2 * math.pi * i / 56
             kr.append(tuple(hc_ + hr @ Vector((math.sin(a) * r, -math.cos(a) * r * 1.02 + .004, z - .008 * math.cos(a)))))
     objekt("krage", kr, rutnat(5, 56, True), BRONS)
-    v, q = TV["sjal"]
-    G_ = TY["sjal"][0]
-    # sjalens kanter ur tygets randhörn, i ordning
-    kn_antal = {}
-    for x in TY["sjal"][1]:
-        for a, b in zip(x, x[1:] + x[:1]):
-            kn_antal[frozenset((a, b))] = kn_antal.get(frozenset((a, b)), 0) + 1
-    gr = {}
-    for e, n in kn_antal.items():
-        if n == 1:
-            a, b = e
-            gr.setdefault(a, []).append(b), gr.setdefault(b, []).append(a)
-    start = next(iter(gr))
-    rand, forr = [start], None
-    while True:
-        nx = [x for x in gr[rand[-1]] if x != forr]
-        if not nx or nx[0] == start:
-            break
-        forr = rand[-1]
-        rand.append(nx[0])
-    RP = [Vector(G_[i]) for i in rand]
-    BC, BZ = f.R["brost"] @ Vector((0, 0, 1)), f.led("brost", True)
-    fram_ = min(RP, key=lambda p: p.y)
-    ytt = [i for i, p in enumerate(RP) if (p - BZ).dot(BC) < -.035]         # nederkanten, inte halsen
+    G_ = TY["sjal"][0].reshape(SJ_M + 1, SJ_N + 1, 3)
+    RP = [Vector(p) for p in G_[-1]]
     fr = []
     blusb = [BV[n] for n in ("blus", "kjol")]
-    for i in ytt:
+    for i in range(4, SJ_N - 4):
         for h in (0, .5):
-            p = RP[i].lerp(RP[(i + 1) % len(RP)], h)
+            p = RP[i].lerp(RP[i + 1], h)
             P, rk = [p], Vector((rng.uniform(-.15, .15), rng.uniform(-.15, .15), -1))
             for m_ in range(6):
                 x = P[-1] + rk.normalized() * .0085
@@ -323,7 +316,7 @@ if TY:
                 P.append(x)
             fr.append(P)
     slinga("frans", fr, lambda t, k: .0030 * (1 + .25 * math.sin(k)) * (1 - .3 * t), 5, BRONS)
-    KNUT_ = Vector((sum(p.x for p in RP if p.y < fram_.y + .03) / max(1, len([1 for p in RP if p.y < fram_.y + .03])), fram_.y - .004, fram_.z))
+    KNUT_ = (Vector(G_[SJ_M // 2, 0]) + Vector(G_[SJ_M // 2, -1])) / 2 + Vector((0, -.012, 0))
     print("sjalens knut", [round(x, 3) for x in KNUT_])
     ho = f.R["brost"] @ Vector((0, 0, 1))
     fo = f.R["brost"] @ Vector((0, -1, 0))
@@ -337,13 +330,13 @@ if TY:
             t = j / (NJ - 1)
             for i in range(NI):
                 s_ = 2 * i / (NI - 1) - 1
-                b_ = .012 + .040 * t ** .8
-                p = KNUT_ + fo * .012 + Vector((sg * (.012 + .055 * t) + s_ * b_, 0, -.150 * t * (1 - .18 * s_ * sg)))
-                p.y += -.010 * math.sin(s_ * 5 + k) * t - .012 * t
+                b_ = (.013 + .020 * t ** .7) * (1 - .55 * max(0, t - .75) / .25)
+                p = KNUT_ + fo * .012 + Vector((sg * (.010 + (.030, .016)[k] * t) + s_ * b_ + .006 * math.sin(t * 6 + k * 2), 0, -(.205, .150)[k] * t * (1 - .06 * s_ * sg)))
+                p.y += -.007 * math.sin(s_ * 5 + k + 2 * t)
                 for bb in blusb + [BV["sjal"]]:
                     h = bb.ray_cast(Vector((p.x, -1.2, p.z)), Vector((0, 1, 0)))[0]
                     if h:
-                        p.y = min(p.y, h.y - .006 - .004 * math.sin(s_ * 5 + k) * t)
+                        p.y = min(p.y, h.y - .009 - .006 * math.sin(s_ * 5 + k + 2 * t))
                 v_.append(tuple(p))
         o = objekt(f"flik{k}", v_, rutnat(NJ, NI), BRONS)
         mod(o, "SMOOTH", factor=.4, iterations=2), mod(o, "SOLIDIFY", thickness=.008, offset=0)
@@ -352,7 +345,7 @@ if TY:
 HR, HT = f.R["huvud"], f.T["huvud"]
 hv = lambda p: HR @ Vector(p) + HT
 grund = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(q) for q in F])
-KNUT = Vector((0, .062, 1.612))
+KNUT = Vector((0, .078, 1.578))
 stra = []
 for i in range(3000):
     a, hj = rng.uniform(-math.pi, math.pi), rng.uniform(-.35, 1)
