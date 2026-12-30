@@ -212,6 +212,8 @@ def bygg(del_="torget"):
         res["font" + k] = byt[res["font"]]
     # fontänerna precis som de är utgivna (den delade mod-mappen), under egna namn (ärende 50). Variant B: samma, men ett litet skript startar om spelets ljudkomponent efter en flytt
     for bas0, ny, nyckel in (("Fontan_02", "FontanUtgiven", "utgiven"), ("Fontan_01", "FontanUtgivenA", "utgiven1"), ("Fontan_02", "FontanVarB", "varb"), ("Fontan_02", "FontanNy", "ny2"), ("Fontan_01", "FontanNyA", "ny1")):
+        if not nyckel.startswith("ny") and "SO_SoundFollowComponent" in ren(MOD / prel(bas0)):
+            continue                                                         # den gamla versionen finns inte kvar i modden, jämförelsen är gjord 2026-12-30
         KALLA = IN if nyckel.startswith("ny") else MOD                       # ny1 och ny2: den nya versionen under eget namn. Med samma namn som i modden slås de två ihop och båda ljuden spelas
         r0, e0 = prel(bas0), erel(bas0)
         r1, e1 = r0.replace(bas0, ny), e0.replace(bas0, ny)
