@@ -61,7 +61,7 @@ def bygg(steg):
         if not (IN / K.A / f.name).exists(): [f.with_name(f.name.replace(".fbx", e)).unlink(missing_ok=True) for e in (".fbx", ".xob", ".xob.meta")]                      # delar som inte längre finns
     for f in (SRC / K.A / "Data").glob("*.emat*"):
         if not (IN / K.A / "Data" / f.name).exists(): f.unlink()                          # material som inte längre används, och vita reservmaterial från importen
-    lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {egen(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
+    lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {egen(r)}" for k, r in ({} if steg == "mp" else getattr(prov, "VANILJ", {})).items()]
     li = lambda L: ", ".join(f'"{x}"' for x in L); c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(prov.PLATS[steg if steg in prov.PLATS else "ute"]))
     assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; g = "\t\tstring tr;\n\t\tfor (int k = 4; k + 3 < v.Count(); k += 2)"; c = c.replace("\r", ""); assert c.count(g) == 1
     kam = "Kam(s_aEnt[i].CoordToParent(Vec(v, 3)), s_aEnt[i].CoordToParent(Vec(v, 6)));"; fr = 'v[1] == "kam" && i >= 0 && s_aEnt[i])'; ut = '\t\tif (v[1] == "ut")\n'; assert c.count(kam) == c.count(fr) == c.count(ut) == 1          # kameran ska stå kvar när huset är rivet
@@ -209,15 +209,17 @@ def kor_mp():
 
 
 FRAM = {"brand": ["u_fram"], "stad": ["u_b_fram", "u_k_fram"], "nat": [f"u_{x}_fram" for x in "trsn"], "fyr": [f"u_{x}_fram" for x in "msob"], "verkstad": [f"u_{x}_fram" for x in "mgw"], "jakt": ["u_a_fram", "u_d_fram"]}
+UTSNITT = {"brand": [(.49, .44, .60)], "stad": [(.49, .42, .70), (.50, .42, .70)], "nat": [(.50, .50, .62), (.51, .50, .62), (.545, .46, .78), (.53, .48, .64)], "fyr": [(.50, .47, .62), (.50, .50, .58), (.50, .50, .62), (.50, .49, .58)],
+           "verkstad": [(.50, .48, .60), (.47, .45, .56), (.465, .48, .56)], "jakt": [(.50, .50, .56)] * 2}            # menybildens mitt och höjd som andelar av 4:3-bilden
 
 
 def meny():
     """Game Masters menybilder ur steget ute: samma beskärning som för de andra objekten."""
     from PIL import Image
     d = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"; mall, L = (MOD / d / "SO_Lek_Alg.edds.meta").read_text(encoding="utf-8"), []
-    for v, s in zip(RADER, FRAM[NAMN], strict=True):
+    for v, s, u in zip(RADER, FRAM[NAMN], UTSNITT[NAMN], strict=True):
         n = Path(v[1].split("}")[1]).stem; im = Image.open(TMP / f"shots/{s}.png").convert("RGB"); x0, y0, x1, y1 = K.VY; assert im.size == K.FONSTER, im.size
-        br, m = (y1 - y0) * 4 // 3, (x0 + x1) // 2; p = SRC / d / f"{n}.tif"; p.parent.mkdir(parents=True, exist_ok=True); im.crop((m - br // 2, y0, m + br // 2, y1)).resize((400, 300), Image.LANCZOS).save(p); L.append(p)
+        h = y1 - y0; br, m = h * 4 // 3, (x0 + x1) // 2; p = SRC / d / f"{n}.tif"; p.parent.mkdir(parents=True, exist_ok=True); im.crop((X := round(m - br / 2 + br * (u[0] - u[2] / 2)), Y := round(y0 + h * (u[1] - u[2] / 2)), X + round(br * u[2]), Y + round(h * u[2]))).resize((400, 300), Image.LANCZOS).save(p); L.append(p)
         skriv(p.with_name(f"{n}.edds.meta"), re.sub(r'Name "[^"]+"', lambda _: f'Name "{{{K.gid("BILD" + n)}}}{d}/{n}.edds"', mall, count=1))
     shutil.rmtree(SRC / "Scripts", ignore_errors=True); ok = K.imp((), L); print("menybilder", len(L), [p.name for p in L if not p.with_suffix(".edds").exists()], flush=True); return ok
 

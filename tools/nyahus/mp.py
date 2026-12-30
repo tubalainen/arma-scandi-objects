@@ -100,7 +100,7 @@ def gor(c):
         a = c.index("\t" + namn); c = c[:a] + c[c.index("\n\t}\n", a) + 3:]
     c = byt(c, "\tstatic void MpUt()", KOD + "\tstatic void MpUt()")
     c = byt(c, 'if (!e || (k != "Grind" && k != "hus" && k != "gard"))', "if (!e)")
-    c = byt(c, 'vector p = MpPlats(0) + "-7 0 -3";', 'vector p = MpPlats(0) + "-17 0 -8";')
+    c = byt(c, 'vector p = MpPlats(0) + "-7 0 -3";', 'vector p = MpPlats(0) + "-17 0 -8" + Vector(-1.5 * id, 0, 2 * id);          // en plats per spelare')
     c = byt(c, "int delar = Gardsdelar(MpPlats(OBJ.Count() - 2));", "int delar = MpAntal();")
     c = byt(c, '\t\t\tMpExtra("SERVER", true);\n', '\t\t\tMpExtra("SERVER", true);\n\t\t\tGetGame().GetCallqueue().CallLater(MpExtra, 8000, false, "SERVER", false);          // läget när dörrarna har öppnats färdigt\n')
     return byt(c, "(delar < 60 || delar != s_iDelar)", "(delar == 0 || delar != s_iDelar)")
@@ -144,7 +144,12 @@ def kor(K, TMP):
 def jamfor(T, fel=()):
     fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t]; N, D = collections.defaultdict(collections.Counter), {}
     for n, t in T.items():
-        for nar, hus, rad in re.findall(r"MI NARA \S+ (\S+) (\S+) (.*)", t): N[n, nar, hus].update(x for x in rad.strip("' ").split() if x != "slut")
+        oppen = set()
+        for nar, hus, rad in re.findall(r"MI NARA \S+ (\S+) (\S+) (.*)", t):          # servern skriver listan en gång per spelare: den sista gäller
+            if (nar, hus) not in oppen: N[n, nar, hus].clear(); oppen.add((nar, hus))
+            rad = rad.strip("' ").split()
+            if rad == ["slut"]: oppen.discard((nar, hus)); continue
+            N[n, nar, hus].update(x for x in rad if x.endswith(".xob") and x not in ("Apis.xob",))          # rök och insekter finns bara där det finns en bild
         for hus, plats, spets, lage, d in re.findall(r"MI DORR \S+ (\S+) (.+?) spets (.+?) lage (\S+) (\S+)", t): D.setdefault((hus, plats), {})[n] = (spets, float(lage), d)          # sista raden gäller
     for hus in sorted({h for _, _, h in N}):
         rad = []
@@ -153,7 +158,12 @@ def jamfor(T, fel=()):
             if A - B or B - A: rad.append(f"   saknas {dict(A - B)}  extra {dict(B - A)}"); 
         print(hus, *rad, sep="\n  ", flush=True); kvar = N["klient2", "slut", hus]; print("   kvar efter rivning hos klienten:", dict(kvar.most_common(14)), flush=True)
         if not N["klient2", "ute", hus]: fel.append(f"{hus}: inget hos klient 2")
-        if sum(kvar.values()) >= sum(N["klient2", "ute", hus].values()): fel.append(f"{hus}: revs inte hos klienten")
+        for n, nar in (("server", "rivet"), ("klient2", "slut")):
+            egna = {x: v for x, v in N[n, nar, hus].items() if x.startswith("SO_") and "Ruin" not in x}
+            if egna: fel.append(f"{hus}: våra delar kvar efter rivning hos {n}: {egna}")
+            if N[n, nar, hus] == N[n, "ute", hus]: fel.append(f"{hus}: revs inte hos {n}")
+        for a, na, b, nb in (("server", "ute", "klient1", "ute"), ("server", "ute", "klient2", "ute"), ("server", "rivet", "klient2", "slut")):
+            if N[a, na, hus] != N[b, nb, hus]: fel.append(f"{hus}: {b} {nb} skiljer sig från servern")
     tal = lambda s: [float(x) for x in re.findall(r"-?\d+\.?\d*", s)]; ok = 0
     for (hus, plats), v in sorted(D.items()):
         s = v.get("server"); k = [v.get(x) for x in ("klient1", "klient2") if x in T]

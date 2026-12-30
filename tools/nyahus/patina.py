@@ -135,12 +135,13 @@ def malat(namn, slots, mat, z0, z1, e=.012, bara=None, skala=2., tri=None):
     """Målat fält på ett runt torn: spelets egna ytor mellan z0 och z1, e meter utanför, med fönsterhålen kvar."""
     T, N, A, S, _ = tri or las(namn); e += (0, .030, .060, .060)[form.LOD]          # spelets torn byter nivå på andra avstånd än vår modell: annars buktar dess yta ut genom färgen
     for t, n, s in zip(T, N, S):
-        if s not in slots or n[0] * (t[:, 0].mean() - MITT[0]) + n[2] * (t[:, 2].mean() - MITT[1]) <= .3 or t[:, 1].max() < z0 or t[:, 1].min() > z1 or bara and not bara(t.mean(0), n): continue
+        if s not in slots or n[0] * (t[:, 0].mean() - MITT[0]) + n[2] * (t[:, 2].mean() - MITT[1]) <= max(.3, .35 * math.hypot(t[:, 0].mean() - MITT[0], t[:, 2].mean() - MITT[1])) or t[:, 1].max() < z0 or t[:, 1].min() > z1 or bara and not bara(t.mean(0), n): continue
         Q = _band(t, z0, z1)
         if len(Q) < 3: continue
         c = math.atan2(*(t.mean(0)[[0, 2]] - MITT)); R = math.hypot(*(t.mean(0)[[0, 2]] - MITT)); k = max(1, round(2 * math.pi * R / skala)); i = len(form.MOD.fardiga)
         def uv(p): d = math.atan2(p[0] - MITT[0], p[2] - MITT[1]) - c; d = (d + math.pi) % (2 * math.pi) - math.pi; return ((c + d) / (2 * math.pi) * k, p[1] / skala)
-        lagg(Q, uv, mat, n, e); V = form.MOD.fardiga[i:]; del form.MOD.fardiga[i:]
+        def ut(p): a = np.array((p[0] - MITT[0], p[2] - MITT[1])); a *= e * 1.08 / max(np.linalg.norm(a), 1e-6); return (p[0] + a[0], p[1], p[2] + a[1])                  # hörnen flyttas rakt ut från mittaxeln, lika för båda ytorna: annars blir det springor mellan fälten
+        lagg([ut(p) for p in Q], uv, mat, n, 0); V = form.MOD.fardiga[i:]; del form.MOD.fardiga[i:]
         for f in V: form.MOD.fardiga.append(f); _rund(n)
 
 
