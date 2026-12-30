@@ -1,0 +1,76 @@
+MetaFileClass {
+ Name "{E77FF9B23F0BC8C3}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Fasad_T.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D5E5B8198EA9D07B}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{D88505337B6A4DF9}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{E3EB32B1390FDF0F}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{7AF125B7255DB7B3}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{2DA035D3F0BAA286}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{9C94759F753A2A6B}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{5F87EDEC18A7E3E4}" {
+     SourceMaterial "SO_Nat_nbetong_DF20DBF0CEA7B3AC"
+     AssignedMaterial "{42CB3A761C089FD2}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Nat_nbetong.emat"
+    }
+    MaterialAssignClass "{EE1449DCDD03B382}" {
+     SourceMaterial "SO_Nat_ngraf_AAE08783BF1E5C8A"
+     AssignedMaterial "{6DA06DE106A64F7C}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Nat_ngraf.emat"
+    }
+    MaterialAssignClass "{24D68990DAACC71E}" {
+     SourceMaterial "SO_Nat_ngron_F580163794651B1C"
+     AssignedMaterial "{C737589925E626E1}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Nat_ngron.emat"
+    }
+    MaterialAssignClass "{12379EF1CD6B5272}" {
+     SourceMaterial "SO_Nat_nljus_9EA5F26C78D4A8A8"
+     AssignedMaterial "{2EB4B36E05667508}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Nat_nljus.emat"
+    }
+    MaterialAssignClass "{7D12F028C67AC5FB}" {
+     SourceMaterial "SO_Nat_ntakrod_1479401F27DF9395"
+     AssignedMaterial "{A557F4F76C28D520}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Nat_ntakrod.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Nat_Fasad_T {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Nat_Fasad_T {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Nat_Fasad_T_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

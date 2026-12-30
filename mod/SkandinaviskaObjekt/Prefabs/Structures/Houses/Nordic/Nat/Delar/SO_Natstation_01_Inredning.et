@@ -1,0 +1,43 @@
+GenericEntity {
+ ID "343766F167F26E84"
+ components {
+  Hierarchy "{CFEE83D3485CBD86}" {
+  }
+ }
+ {
+  GenericEntity : "{7D4DFF0CC57FF971}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_T.et" {
+   ID "E98651F87C170A75"
+   coords 0 0 0
+  }
+  GenericEntity : "{5A1EDC12AC92D3A2}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_T.et" {
+   ID "6B0559AECE214559"
+   coords 0 0 0
+  }
+  GenericEntity : "{A7DF05DCC83B73FF}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Manoverstanger.et" {
+   ID "BD291E4BD7EF85DE"
+   components {
+    Hierarchy "{9E5AB7BD0FB38D8C}" {
+    }
+   }
+   coords -0.62 0.01 -1.487
+  }
+  GenericEntity : "{603D7C1D1FE4F779}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta_Kort.et" {
+   ID "D85A8BBDC0FF8EB4"
+   coords 0.42 0.012 -0.15
+   angles 0 90 0
+  }
+  GenericEntity : "{A92950C70D7F0FF3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Brandslackare.et" {
+   ID "A4BD0B5B36CBD7D5"
+   components {
+    Hierarchy "{509C02350905816F}" {
+    }
+   }
+   coords -1.3 0.01 1.12
+   angles 0 90 0
+  }
+  LightEntity : "{6B90D8BA27F7E24A}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Ljus_Rum.et" {
+   ID "C7118EC109063432"
+   coords 0 2.85 0
+  }
+ }
+}

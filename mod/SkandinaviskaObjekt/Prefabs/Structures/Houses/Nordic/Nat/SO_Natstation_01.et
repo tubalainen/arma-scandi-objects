@@ -1,0 +1,114 @@
+SCR_DestructibleBuildingEntity : "{605E8648EB341075}Prefabs/Structures/Infrastructure/Power/TransformerSubstation_01/TransformerSubstation_01_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{A2659DF370405110}" {
+     SourceMaterial "Walls"
+     AssignedMaterial "{4CEC038136C64844}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Vagg.emat"
+    }
+    MaterialAssignClass "{945E09353D34C458}" {
+     SourceMaterial "Concrete"
+     AssignedMaterial "{18F7A1BBB08C50D6}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Betong.emat"
+    }
+    MaterialAssignClass "{B71586DC8BCC3FB5}" {
+     SourceMaterial "Details_exterior"
+     AssignedMaterial "{0DB3A2DF7B25EDCF}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Detaljer.emat"
+    }
+    MaterialAssignClass "{EB84A117646734FA}" {
+     SourceMaterial "Interior"
+     AssignedMaterial "{7097DB2C75A569A6}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Inne.emat"
+    }
+    MaterialAssignClass "{340857D36BE32A34}" {
+     SourceMaterial "Details_interior"
+     AssignedMaterial "{D54ECF19DBC71CDB}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Skap.emat"
+    }
+    MaterialAssignClass "{BDDBA61FC9C81E79}" {
+     SourceMaterial "MLOD"
+     AssignedMaterial "{6CCEB4C795ED5BA1}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_MLOD.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5D7AD08CDAC15A57}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{B7FC17ADDB142441}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_01_Ruin.et"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{F9289029A135EA05}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_T.et" {
+   ID "006B9CBD66F05C6C"
+   coords 0 0 0
+  }
+  GenericEntity : "{99C17860648B6753}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_T.et" {
+   ID "23A043B4F2918E6B"
+   coords 0 0 0
+  }
+  GenericEntity : "{1E01D526381C4B5F}Prefabs/Structures/BuildingParts/Doors/DoorSet_MetalDoor_01_L_EXT.et" {
+   ID "5AD2F01BDBB07CAF"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{8128D532FB3D5B51}" {
+       SourceMaterial "Door"
+       AssignedMaterial "{E1C0EAAB3752E7F8}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Dorr_Plat_Inne.emat"
+      }
+      MaterialAssignClass "{35B217537A8BB584}" {
+       SourceMaterial "Door_INT"
+       AssignedMaterial "{97E0A21AD9A8E747}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Dorr_Plat.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_door_ext_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity {
+     ID "568AF712D1ABDA6B"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{5F584EDAC46F9B7F}" {
+         SourceMaterial "Door"
+         AssignedMaterial "{E1C0EAAB3752E7F8}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Dorr_Plat_Inne.emat"
+        }
+        MaterialAssignClass "{169BACB658FF4298}" {
+         SourceMaterial "Door_INT"
+         AssignedMaterial "{97E0A21AD9A8E747}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Dorr_Plat.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{669EC825AAFA7E85}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Metal_A_LEFT_EXT_COV_B.et" {
+       ID "27E662C1C6CDA059"
+       coords 0 0 0
+      }
+     }
+    }
+   }
+  }
+  StaticModelEntity : "{FA188839C5E6DAD3}Prefabs/Structures/BuildingParts/Entry/Entry_Direct_01_narrow.et" {
+   ID "5AD2F01BDBB07CC7"
+   components {
+    Hierarchy "{5488F0388A297CDE}" {
+     Enabled 1
+     PivotID "socket_entry_01"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity : "{EBA1E769E8CAC190}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_01_Inredning.et" {
+   ID "A8B0A45FFB3F703B"
+   coords 0 0 0
+  }
+ }
+}

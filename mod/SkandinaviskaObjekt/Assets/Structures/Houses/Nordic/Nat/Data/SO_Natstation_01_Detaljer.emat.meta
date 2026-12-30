@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0DB3A2DF7B25EDCF}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Detaljer.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

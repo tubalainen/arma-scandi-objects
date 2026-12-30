@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D54ECF19DBC71CDB}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_01_Skap.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

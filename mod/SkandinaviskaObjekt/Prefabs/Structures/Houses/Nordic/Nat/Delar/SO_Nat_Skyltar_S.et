@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "E877AFFC8595C15C"
+ components {
+  MeshObject "{3E6258995ECD5436}" {
+   Object "{61C1006AA85E5911}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Skyltar_S.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{400906B6C11CDC6B}" {
+  }
+ }
+}

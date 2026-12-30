@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DFE56ACFF7273A4D}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_R.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

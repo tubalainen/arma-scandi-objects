@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "8C7379B1546DE494"
+ components {
+  MeshObject "{653CBA4ACE63FDAF}" {
+   Object "{C969BC718EF1A84B}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Fikagrejer_N.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{8A4779004FECE7D0}" {
+  }
+ }
+}
