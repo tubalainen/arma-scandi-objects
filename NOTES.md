@@ -802,3 +802,14 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - **Bygg om katalogen vid varje ny modversion:** `python3 tools/katalog/bygg_katalog.py --version <x.y.z> --datum <åååå-mm-dd>`. Den läser Game Master-registret och stannar om ett objekt saknar text i `tools/katalog/texter.txt`.
 - Nya objekt: skriv en rad i `texter.txt`, kör `tools/katalog/rendera.py` för bild 2 och 3 (eller lägg foton i `tools/katalog/bilder/`), och uppdatera `tools/gm/matt.txt`. Bild 1 är Game Master-bilden.
 - `tools/gm/matt.txt` har för stora mått på hus med trädfria zoner (villorna 24,6 m djupa i stället för 11,1). Därför går `objektlista/objekt.json` före.
+
+## Granskningskartan (2026-12-30, issue #47)
+
+Egen kartmodd i `granskning/SwedishObjectsGranskning` (GUID `7E51D0C49A3B6F28`, scenario `{5D83A6F01C9E472B}Missions/SO_Granskning.conf`): alla publika hus och objekt ur släppta Swedish Objects 1.0.11 på Arlands flygplats, 379 st i 12 avdelningar. Bara för prov och granskning. Swedish Objects är beroende och ändras inte härifrån. De två `_Backe`-varianterna av förskolan ställs inte ut.
+
+- **Bygg om:** `python tools/granskning/granskning.py` (`torr` räknar bara). Skriver världens lager, listan och kartan. Kör sedan `run_granskning.py` med stegen `kolla,murar,packa,prov` (kö `nordic-granskning`). `version.py` visar vilket paket av Swedish Objects varje steg läste.
+- **Ägarens regler för murar:** inget på betongmurens pelare, inget staket på muren. `VAGGSAK` i skriptet räknar upp vad som får sitta på en mur, och `kontroll_murar` ger fel annars.
+- **Mått på `ConcreteWall_01_3m_white`:** pelare var tredje meter, 0,20 m bred, 7 cm utanför fältet. Fältet är 2,80 m, ytan ligger på z 0,047 och buktar till 0,061. Kollisionen är inte den synliga ytan: saker som hängs efter kollisionen sjunker in. Bredare saker kan stå på `SilageWall_01_5m_M1`, som är slät.
+- **US på Arland:** US är inte spelbart i `GM_Arland`. Moddens enda skript slår på US på servern med `SetFactionPlayableServer(true)`, samma sak som en Game Master gör. Gäller även den som ansluter sent.
+- **Prov med `-server <värld>`** läser inte uppdragets header. Provskriptet byter därför till uppdraget med `RequestScenarioChangeTransition`. Statiska skriptvariabler överlever bytet, men köade anrop (`GetCallqueue`) gör det inte: nollställ de statiska själv.
+- **Sjöbodar och båthus:** modellerna har vattensidan mot +Z sedan 2026-12-27, men `tools/sjobod/tomt.py` räknar fortfarande med -Z. Granskningskartan vänder dem 180°. Felet är inte rättat i `tomt.py`, så provkartan i `tools/utstallning` kan ha dem åt fel håll.
