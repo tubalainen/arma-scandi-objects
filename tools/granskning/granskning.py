@@ -48,7 +48,7 @@ AVD = [
 # rader tvärs över banan: (q-kant mot gatan, djup, riktning framsidan pekar mot: +1 = norr)
 RADER = {"hus2": [(33.5, 34, 1), (46.5, 34, -1)], "hus3": [(20, 20, 1), (31, 20, -1), (60.5, 20, -1)],
          "mellan": [(9, 9, 1), (13.5, 9, -1), (36, 9, 1), (40.5, 9, -1), (63, 9, 1), (67.5, 9, -1)],
-         "sma": [(q, 4.5, -1) for q in np.arange(1.0, 76, 7.8)]}
+         "sma": [(q, 4.5, -1) for q in np.arange(8.8, 66, 7.8)]}
 LUCKA = {"hus2": 6.0, "hus3": 5.0, "mellan": 2.2, "sma": 1.2}
 
 
@@ -310,13 +310,13 @@ def bygg():
                                  yaw=(yaw + la) % 360, ruta=[float(v) for v in ruta], hus=typ.startswith("hus")))
         s = slut
     assert s < SLUT, f"slutar vid {s:.0f}, banan räcker till {SLUT}"
-    # stranden: samma platser som utställningen räknar ut
+    # stranden: samma platser som utställningen räknar ut. Platsväljaren (tomt.py) utgår från -Z mot vattnet, men modellerna har +Z som vattensida sedan 2026-12-27.
     g = type("G", (), dict(platser=[], varning=[]))()
     U.vatten(g, [dict(namn=p["namn"], prefab=p["res"].split("}")[1], resurs=p["res"], svenskt_namn=p["titel"]) for p in vatten])
     assert len(g.platser) == len(vatten), g.varning
     for q in sorted(g.platser, key=lambda q: q.namn):
         nr += 1
-        ting.append(dict(nr=nr, namn=q.namn, titel=q.titel, avd="Sjöbodar och båthus vid stranden", res=q.resurs, x=q.x, z=q.z, y=q.y, yaw=q.yaw, ruta=[float(v) for v in q.ruta], hus="Eka" not in q.namn))
+        ting.append(dict(nr=nr, namn=q.namn, titel=q.titel, avd="Sjöbodar och båthus vid stranden", res=q.resurs, x=q.x, z=q.z, y=q.y, yaw=q.yaw if "Eka" in q.namn else (q.yaw + 180) % 360, ruta=[float(v) for v in q.ruta], hus="Eka" not in q.namn))
     return ting, spawn, avdel, bort, len(ps)
 
 

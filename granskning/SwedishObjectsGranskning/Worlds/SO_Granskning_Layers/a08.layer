@@ -1,109 +1,109 @@
 GenericEntity SOG_125 : "{D70A13BA282645E5}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Bla.et" {
- coords 1612.828 38.878 2789.571
+ coords 1610.743 39 2797.088
  angles 0 164.5 0
 }
 GenericEntity SOG_126 : "{7B5D6908920BE8F1}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Gra.et" {
- coords 1614.456 38.869 2790.023
+ coords 1612.372 39 2797.539
  angles 0 164.5 0
 }
 GenericEntity SOG_127 : "{E5F1286E11480AF0}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Rod.et" {
- coords 1616.085 38.871 2790.475
+ coords 1614 39 2797.991
  angles 0 164.5 0
 }
 GenericEntity SOG_128 : "{C9CDFC5960D1A908}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rak_Blommig.et" {
- coords 1617.708 38.939 2791.954
+ coords 1615.624 39 2799.471
  angles 0 164.5 0
 }
 GenericEntity SOG_129 : "{307C3DEF1C8FCAEC}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rak_Vit.et" {
- coords 1619.857 38.913 2792.55
+ coords 1617.773 39 2800.067
  angles 0 164.5 0
 }
 GenericEntity SOG_130 : "{86F4DA179885DA2D}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Gron.et" {
- coords 1621.877 38.931 2793.37
+ coords 1619.792 39 2800.886
  angles 0 164.5 0
 }
 GenericEntity SOG_131 : "{7629C335FF4D8CDE}Prefabs/Structures/BuildingParts/Nordic/Kakelugnar/SO_Kakelugn_Rund_Vit.et" {
- coords 1610.609 39 2798.339
+ coords 1621.816 39 2801.447
  angles 0 164.5 0
 }
 GenericEntity SOG_132 : "{01A1D3F2E32FD0C0}Prefabs/Props/Decorations/Rekvisita/SO_Matta_BlaVit.et" {
- coords 1613.729 39 2799.006
+ coords 1624.936 39 2802.114
  angles 0 344.5 0
 }
 GenericEntity SOG_133 : "{628F12C872C483B6}Prefabs/Props/Decorations/Rekvisita/SO_Matta_RodGra.et" {
- coords 1617.96 39 2800.18
+ coords 1609.621 39 2805.961
  angles 0 344.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_1 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1619.963 0 2807.829
+ coords 1624.193 0 2809.002
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_2 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1617.072 0 2807.027
+ coords 1621.303 0 2808.201
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_3 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1614.181 0 2806.226
+ coords 1618.412 0 2807.399
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_4 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1611.29 0 2805.424
+ coords 1615.521 0 2806.597
  angles 0 164.5 0
 }
 GenericEntity SOG_134 : "{776B5B80F8C2AF48}Prefabs/Props/Nordic/Redskap/SO_Grep_01.et" {
- coords 1608.724 39 2804.671
+ coords 1612.954 39 2805.845
  angles 0 164.5 0
 }
 GenericEntity SOG_135 : "{628D80D56B48249F}Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et" {
- coords 1609.135 39 2804.783
+ coords 1613.365 39 2805.956
  angles 0 164.5 0
 }
 GenericEntity SOG_136 : "{5B6BA55BB05CA15E}Prefabs/Props/Nordic/Redskap/SO_Skyffel_01.et" {
- coords 1609.615 39 2804.906
+ coords 1613.845 39 2806.079
  angles 0 164.5 0
 }
 GenericEntity SOG_137 : "{3573526D3B2E394F}Prefabs/Props/Nordic/Redskap/SO_Spade_01.et" {
- coords 1610.084 39 2805.042
+ coords 1614.315 39 2806.215
  angles 0 164.5 0
 }
 GenericEntity SOG_138 : "{F01F4C2EE9B6EBB6}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Altartavla.et" {
- coords 1610.658 40.55 2805.138
+ coords 1614.889 40.55 2806.311
  angles 0 164.5 0
 }
 GenericEntity SOG_139 : "{616E0E8A123F21DD}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Barnen.et" {
- coords 1611.848 40.55 2805.519
+ coords 1616.078 40.55 2806.693
  angles 0 164.5 0
 }
 GenericEntity SOG_140 : "{D26D5737C87ADED3}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Frid.et" {
- coords 1612.669 40.55 2805.691
+ coords 1616.899 40.55 2806.865
  angles 0 164.5 0
 }
 GenericEntity SOG_141 : "{7824D56ACC70BBA8}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_GudKarlek.et" {
- coords 1613.463 40.55 2805.962
+ coords 1617.694 40.55 2807.135
  angles 0 164.5 0
 }
 GenericEntity SOG_142 : "{125B037DF225CACB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Herde.et" {
- coords 1614.936 40.59 2806.373
+ coords 1619.166 40.59 2807.546
  angles 0 164.5 0
 }
 GenericEntity SOG_143 : "{60F64DBA6103E8F2}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Kommen.et" {
- coords 1616.158 40.59 2806.706
+ coords 1620.388 40.59 2807.88
  angles 0 164.5 0
 }
 GenericEntity SOG_144 : "{E2B3640DEE74B0CB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Valkommen.et" {
- coords 1617.598 40.55 2807.114
+ coords 1621.828 40.55 2808.287
  angles 0 164.5 0
 }
 GenericEntity SOG_145 : "{94809EF8D1EE96C4}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Psalmtavla.et" {
- coords 1618.388 40.55 2807.277
+ coords 1622.618 40.55 2808.45
  angles 0 164.5 0
 }
 GenericEntity SOG_146 : "{766F7CA9D709E706}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Glasogon.et" {
- coords 1618.976 40.55 2807.49
+ coords 1623.207 40.55 2808.663
  angles 0 164.5 0
 }
 GenericEntity SOG_147 : "{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et" {
- coords 1619.45 40.55 2807.627
+ coords 1623.68 40.55 2808.8
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_5 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
@@ -427,42 +427,42 @@ GenericEntity SOG_207 : "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/S
  angles 0 164.5 0
 }
 GenericEntity SOG_X_a08_25 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1596.54 39 2850.362
+ coords 1610.934 39 2846.259
  angles 0 164.5 0
 }
 GenericEntity SOG_208 : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
- coords 1596.058 39.898 2850.228
+ coords 1610.452 39.898 2846.125
  angles 0 164.5 0
 }
 GenericEntity SOG_209 : "{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et" {
- coords 1596.54 39.898 2850.362
+ coords 1610.934 39.898 2846.259
  angles 0 164.5 0
 }
 GenericEntity SOG_210 : "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et" {
- coords 1597.022 39.898 2850.495
+ coords 1611.416 39.898 2846.393
  angles 0 164.5 0
 }
 GenericEntity SOG_X_a08_26 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1599.226 39 2851.106
+ coords 1596.54 39 2850.362
  angles 0 164.5 0
 }
 GenericEntity SOG_211 : "{D9326F2F56DA0C86}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Midsommar.et" {
- coords 1598.744 39.898 2850.973
+ coords 1596.058 39.898 2850.228
  angles 0 164.5 0
 }
 GenericEntity SOG_212 : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {
- coords 1599.226 39.898 2851.106
+ coords 1596.54 39.898 2850.362
  angles 0 164.5 0
 }
 GenericEntity SOG_213 : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {
- coords 1599.707 39.898 2851.24
+ coords 1597.022 39.898 2850.495
  angles 0 164.5 0
 }
 GenericEntity SOG_X_a08_27 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1601.911 39 2851.851
+ coords 1599.226 39 2851.106
  angles 0 164.5 0
 }
 GenericEntity SOG_214 : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
- coords 1601.429 39.898 2851.717
+ coords 1598.744 39.898 2850.973
  angles 0 164.5 0
 }

@@ -55,21 +55,21 @@ SCR_SpawnPoint SOG_Spawn_08 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_
  }
 }
 SCR_SpawnPoint SOG_Spawn_09 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
- coords 1616.372 39.05 2832.004
+ coords 1621.113 39.05 2833.319
  angles 0 74.5 0
  m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
   Name "09 Lanthandelns och Systembolagets inredning"
  }
 }
 SCR_SpawnPoint SOG_Spawn_10 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
- coords 1631.79 39.05 2836.28
+ coords 1639.361 39.05 2838.379
  angles 0 74.5 0
  m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
   Name "10 Polisens inredning"
  }
 }
 SCR_SpawnPoint SOG_Spawn_11 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
- coords 1650.099 39.05 2841.357
+ coords 1657.669 39.05 2843.457
  angles 0 74.5 0
  m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
   Name "11 Förskolans saker"
