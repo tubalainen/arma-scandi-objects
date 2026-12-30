@@ -31,10 +31,12 @@ def dorrar(stam):
 
 def gor(hus, HUS, radie, extra={}, vanilj={}, avst=None):
     """HUS: {bokstav: (objekt, spelets scen)} -> (PLATS, plan)"""
-    ute, inne = kameror(hus); vin = [205, 120, 300, 30]
+    globals()["HUS"] = HUS; ute, inne = kameror(hus); vin = [205, 120, 300, 30]
     PL = {"ute": [f"{k}0 {o} 0.5 {vin[i % 4]} {radie}" for i, (k, (o, _)) in enumerate(HUS.items())] + [f"w{i} v_{n} 0.5 205 {radie}" for i, n in enumerate(vanilj)], "lut": [f"{k}{g} {o} {g} {vin[(i + g) % 4]} {radie}" for i, (k, (o, _)) in enumerate(HUS.items()) for g in (8, 15)], "riv": [f"{k}0 {o} 0.5 205 {radie}" for k, (o, _) in HUS.items()] + [f"{k}8 {o} 8 120 {radie}" for k, (o, _) in HUS.items()]}
     av = lambda D, k: {n: v for n, v in D.items() if n[0] == k}; fram = {k: next(v for n, v in ute.items() if n == f"{k}_fram") for k in HUS}; bak = {k: ute.get(f"{k}_bak", fram[k]) for k in HUS}
     lyft = lambda v, d: (" ".join(str(round(float(x) + (d if i == 1 else 0), 2)) for i, x in enumerate(v[0].split())), v[1])
+
+    nara = lambda v: ((lambda a, b: (" ".join(f"{x:.2f}" for x in (b[0] + (a[0] - b[0]) * .5, 2.2, b[2] + (a[2] - b[2]) * .5)), f"{b[0]:.2f} .6 {b[2]:.2f}"))(*[[float(x) for x in q.split()] for q in v]))          # ruinen på nära håll
 
     def plan(steg):
         L = []
@@ -48,8 +50,8 @@ def gor(hus, HUS, radie, extra={}, vanilj={}, avst=None):
             return L
         if steg == "lut":
             for k in HUS:
-                for g in (8, 15): L += vy(f"{k}{g}", {f"l_{k}{g}_fram": lyft(fram[k], 2), f"l_{k}{g}_bak": lyft(bak[k], 2)}, 3500)
-            k = next(iter(HUS)); return L + [f"2500 flytta {k}8 9 -7 35"] + vy(f"{k}8", {"l_flytt": lyft(fram[k], 2)}, 5000)
-        for k in HUS: L += vy(f"{k}0", {f"r_{k}_fore": fram[k]}, 5000) + [f"300 kvar {k}{g} fore" for g in (0, 8)] + [f"300 riv {k}{g}" for g in (0, 8)] + [f"6000 bild r_{k}_strax", f"14000 bild r_{k}_efter"] + [f"300 kvar {k}{g} rivet" for g in (0, 8)] + vy(f"{k}0", {f"r_{k}_bak": bak[k]}) + vy(f"{k}8", {f"r_{k}_8": lyft(fram[k], 2)}, 4000)
+                for g in (8, 15): L += vy(f"{k}{g}", {f"l_{k}{g}_fram": lyft(fram[k], 2), f"l_{k}{g}_bak": lyft(bak[k], 2), **{f"l_{k}{g}_in": v for v in list(av(inne, k).values())[:1]}}, 3500)
+            k = next(iter(HUS)); return L + [f"2500 flytta {k}8 9 -7 35"] + vy(f"{k}8", {"l_flytt": lyft(fram[k], 2), **{f"l_flytt_in{i}": v for i, v in enumerate(list(av(inne, k).values())[:2])}}, 5000)
+        for k in HUS: L += vy(f"{k}0", {f"r_{k}_fore": fram[k]}, 5000) + [f"300 kvar {k}{g} fore" for g in (0, 8)] + [f"300 riv {k}{g}" for g in (0, 8)] + [f"6000 bild r_{k}_strax", f"14000 bild r_{k}_efter"] + [f"300 kvar {k}{g} rivet" for g in (0, 8)] + vy(f"{k}0", {f"r_{k}_bak": bak[k], f"r_{k}_nara": nara(fram[k])}) + vy(f"{k}8", {f"r_{k}_8": lyft(fram[k], 2)}, 4000)
         return L
     return PL, plan, {n: v[0] for n, v in vanilj.items()}

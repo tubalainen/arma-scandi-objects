@@ -46,6 +46,7 @@ def lana():
 
 
 def bygg(steg):
+    if steg == "ga" and "ga" not in prov.PLATS: import ga; ga.forbered(prov, RADER, gen.R)
     for d in ("Prefabs", "PrefabsEditable", "Scripts", "Worlds"): shutil.rmtree(SRC / d, ignore_errors=True)
     for f in IN.rglob("*"):
         if f.is_file():
@@ -90,6 +91,7 @@ def bygg(steg):
 \tstatic void Kam(vector a, vector b)""", 1); assert "s_aLage.Insert" in c
     c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); 
     shutil.rmtree(SRC / "Assets/ProbProv", ignore_errors=True)
+    if steg == "ga": import ga; c = ga.kod(c)
     if steg == "prob": import prob; c = prob.gor(c, SRC, IN, MOD, skriv, *prov.PROB)
     skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
@@ -128,7 +130,9 @@ def importera():
 
 
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); fel = re.findall(r"\[SO\] MI (FEL .*)", (TMP / f"{steg}.log").read_text(encoding="utf-8", errors="replace")); print(steg, len(fel), "fel", fel[:5], flush=True); return ok and not fel
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); fel = re.findall(r"\[SO\] MI (FEL .*)", (TMP / f"{steg}.log").read_text(encoding="utf-8", errors="replace")); print(steg, len(fel), "fel", fel[:5], flush=True)
+    if steg == "ga" and ok: import ga; ga.jamfor(prov, TMP / "wb/profile/profile")
+    return ok and not fel
 
 
 def inne(steg):
