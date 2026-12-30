@@ -157,9 +157,9 @@ KATALOG = {
         ("01", "bostäder", "Building_Apartments", ["building=apartments (två våningar, gammal stadskärna)"], ["Bostad;Flerfamiljshus"]),
         ("02", "konditori i bottenvåningen", "Building_Commercial", ["shop=bakery", "shop=pastry", "amenity=cafe (gammal stadskärna)"], ["Verksamhet"]))},
     **{f"SO_Natstation_{n}": dict(namn="Transformatorstation, " + t, kat="landmark", osm=["building=transformer_tower", "power=substation + substation=minor_distribution"], lm=[], front=0, golv=0.01, golv_kalla=S, trappa=None,
-        anm="Ledningsfästena sitter som på spelets TransformerStation_E_01 och _02.", **NYH) for n, t in (("01", "tegeltorn"), ("02", "putsat torn"))},
+        anm="Ledningsfästena sitter som på spelets TransformerSubstation_01.", **NYH) for n, t in (("01", "tegeltorn"), ("02", "putsat torn"))},
     **{f"SO_Stallverk_{n}": dict(namn="Ställverk" + t, kat="landmark", osm=["power=substation + substation=distribution"], lm=[], front=0, golv=0.04, golv_kalla=S, trappa=None, **NYH) for n, t in (("01", ", långt"), ("02", " med torn"))},
-    **{f"SO_Fyr_{n}": dict(namn="Fyr, " + t, kat="landmark", osm=["man_made=lighthouse" + o], lm=[], front=0, golv=g, golv_kalla=S, trappa=None, **NYH) for n, t, o, g in (
+    **{f"SO_Fyr_{n}": dict(namn="Fyr, " + t, kat="landmark", osm=["man_made=lighthouse" + o], lm=[], front=0, golv=g, golv_kalla="golvet innanför dörren; mätningen träffar även sockeln och trappan", golv_fast=True, trappa=None, **NYH) for n, t, o, g in (
         ("01", "Tärnholmen", " (hög, över 25 m)", 0.60), ("02", "Kråkskär", " (18 till 25 m)", 0.75), ("03", "Måsklippan", " (smal)", 0.37), ("04", "Lillhällan", " (liten)", 0.33))},
     **{f"SO_Verkstad_{n}": dict(namn=t, kat="Building_Industrial", osm=o, lm=["Industri"], front=0, golv=g, golv_kalla=S, trappa=None, **NYH) for n, t, o, g in (
         ("01", "Bilverkstad", ["shop=car_repair"], 0.19), ("02", "Däckhotell, garage", ["shop=tyres"], 0.19), ("03", "Mekanisk verkstad", ["craft=metal_construction", "building=workshop"], 0.50))},

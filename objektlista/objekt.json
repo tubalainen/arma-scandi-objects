@@ -5998,7 +5998,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Services/Fire/FireStation_E_01/FireStation_E_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -8.135,
     -4.45,
@@ -6018,6 +6018,16 @@
     -0.11
    ],
    "yta_m2": 250,
+   "trad_mins": [
+    -13.79,
+    -5.97,
+    -12.884
+   ],
+   "trad_maxs": [
+    7.781,
+    12.621,
+    12.898
+   ],
    "svenskt_namn": "Brandstation",
    "kategori": "Building_Civic",
    "osm": [
@@ -6029,7 +6039,7 @@
    ],
    "framsida_grader": 0,
    "golv_m": 0.05,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6045,7 +6055,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Houses/Town/House_Town_E_2I01/House_Town_E_2I01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -6.146,
     -5.454,
@@ -6065,6 +6075,16 @@
     -0.32
    ],
    "yta_m2": 207,
+   "trad_mins": [
+    -6.193,
+    -5.454,
+    -11.622
+   ],
+   "trad_maxs": [
+    6.253,
+    15.115,
+    12.736
+   ],
    "svenskt_namn": "Stadskärnehus, bostäder",
    "kategori": "Building_Apartments",
    "osm": [
@@ -6075,7 +6095,7 @@
    ],
    "framsida_grader": 0,
    "golv_m": 0.2,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6091,7 +6111,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Commercial/Shop/ShopHouse_E_2I01/ShopHouse_E_2I01t.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -6.146,
     -5.454,
@@ -6111,6 +6131,16 @@
     -0.32
    ],
    "yta_m2": 207,
+   "trad_mins": [
+    -6.193,
+    -5.454,
+    -13.632
+   ],
+   "trad_maxs": [
+    6.253,
+    15.115,
+    12.736
+   ],
    "svenskt_namn": "Stadskärnehus, konditori i bottenvåningen",
    "kategori": "Building_Commercial",
    "osm": [
@@ -6123,7 +6153,7 @@
    ],
    "framsida_grader": 0,
    "golv_m": 0.2,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6139,7 +6169,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Power/TransformerSubstation_01/TransformerSubstation_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -1.931,
     -3.0,
@@ -6159,6 +6189,16 @@
     0.02
    ],
    "yta_m2": 19,
+   "trad_mins": [
+    -2.276,
+    -3.953,
+    -2.292
+   ],
+   "trad_maxs": [
+    2.276,
+    10.36,
+    7.149
+   ],
    "svenskt_namn": "Transformatorstation, tegeltorn",
    "kategori": "landmark",
    "osm": [
@@ -6168,12 +6208,12 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.01,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
    "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
-   "anm": "Ledningsfästena sitter som på spelets TransformerStation_E_01 och _02.",
+   "anm": "Ledningsfästena sitter som på spelets TransformerSubstation_01.",
    "saknas": []
   },
   {
@@ -6185,7 +6225,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Power/TransformerSubstation_01/TransformerSubstation_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -1.931,
     -3.0,
@@ -6205,6 +6245,16 @@
     0.02
    ],
    "yta_m2": 19,
+   "trad_mins": [
+    -2.276,
+    -3.953,
+    -2.292
+   ],
+   "trad_maxs": [
+    2.276,
+    10.36,
+    7.149
+   ],
    "svenskt_namn": "Transformatorstation, putsat torn",
    "kategori": "landmark",
    "osm": [
@@ -6214,12 +6264,12 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.01,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
    "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
-   "anm": "Ledningsfästena sitter som på spelets TransformerStation_E_01 och _02.",
+   "anm": "Ledningsfästena sitter som på spelets TransformerSubstation_01.",
    "saknas": []
   },
   {
@@ -6231,7 +6281,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Power/TransformerStation_E_01/TransformerStation_E_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -11.194,
     -6.0,
@@ -6251,6 +6301,16 @@
     0.46
    ],
    "yta_m2": 233,
+   "trad_mins": [
+    -11.201,
+    -6.0,
+    -4.536
+   ],
+   "trad_maxs": [
+    12.14,
+    6.096,
+    5.455
+   ],
    "svenskt_namn": "Ställverk, långt",
    "kategori": "landmark",
    "osm": [
@@ -6259,7 +6319,7 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.04,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6275,7 +6335,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -7.078,
     -4.95,
@@ -6295,6 +6355,16 @@
     0.54
    ],
    "yta_m2": 183,
+   "trad_mins": [
+    -7.078,
+    -4.95,
+    -10.2
+   ],
+   "trad_maxs": [
+    11.039,
+    12.32,
+    6.963
+   ],
    "svenskt_namn": "Ställverk med torn",
    "kategori": "landmark",
    "osm": [
@@ -6302,8 +6372,8 @@
    ],
    "lantmateriet": [],
    "framsida_grader": 0,
-   "golv_m": 0.04,
-   "golv_kalla": "byggskriptet",
+   "golv_m": 0.05,
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6319,7 +6389,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/LighthouseMedium_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -5.594,
     -6.0,
@@ -6339,6 +6409,16 @@
     0.0
    ],
    "yta_m2": 125,
+   "trad_mins": [
+    -5.594,
+    -6.0,
+    -5.594
+   ],
+   "trad_maxs": [
+    5.594,
+    35.69,
+    5.594
+   ],
    "svenskt_namn": "Fyr, Tärnholmen",
    "kategori": "landmark",
    "osm": [
@@ -6347,7 +6427,7 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.6,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6363,7 +6443,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/LighthouseSmall_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -5.05,
     -6.013,
@@ -6383,6 +6463,16 @@
     1.42
    ],
    "yta_m2": 132,
+   "trad_mins": [
+    -5.126,
+    -6.013,
+    -5.126
+   ],
+   "trad_maxs": [
+    5.126,
+    26.446,
+    8.578
+   ],
    "svenskt_namn": "Fyr, Kråkskär",
    "kategori": "landmark",
    "osm": [
@@ -6391,7 +6481,7 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.75,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6407,7 +6497,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/Lighthouse_04/Lighthouse_04.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -2.58,
     -5.778,
@@ -6427,6 +6517,16 @@
     0.0
    ],
    "yta_m2": 24,
+   "trad_mins": [
+    -2.58,
+    -5.778,
+    -2.376
+   ],
+   "trad_maxs": [
+    2.568,
+    30.19,
+    2.379
+   ],
    "svenskt_namn": "Fyr, Måsklippan",
    "kategori": "landmark",
    "osm": [
@@ -6435,7 +6535,7 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.37,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6451,7 +6551,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/LightBeacon_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -2.133,
     -3.79,
@@ -6471,6 +6571,16 @@
     -0.06
    ],
    "yta_m2": 22,
+   "trad_mins": [
+    -2.133,
+    -3.79,
+    -3.07
+   ],
+   "trad_maxs": [
+    2.11,
+    10.417,
+    2.506
+   ],
    "svenskt_namn": "Fyr, Lillhällan",
    "kategori": "landmark",
    "osm": [
@@ -6479,7 +6589,7 @@
    "lantmateriet": [],
    "framsida_grader": 0,
    "golv_m": 0.33,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6495,7 +6605,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -6.192,
     -2.36,
@@ -6515,6 +6625,16 @@
     0.12
    ],
    "yta_m2": 92,
+   "trad_mins": [
+    -11.32,
+    -5.813,
+    -8.995
+   ],
+   "trad_maxs": [
+    6.072,
+    4.19,
+    9.027
+   ],
    "svenskt_namn": "Bilverkstad",
    "kategori": "Building_Industrial",
    "osm": [
@@ -6525,7 +6645,7 @@
    ],
    "framsida_grader": 0,
    "golv_m": 0.19,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6541,7 +6661,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Industrial/Houses/Workshop_01/Workshop_01_Garage.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -3.95,
     -2.36,
@@ -6561,6 +6681,16 @@
     -0.0
    ],
    "yta_m2": 48,
+   "trad_mins": [
+    -4.012,
+    -5.816,
+    -2.952
+   ],
+   "trad_maxs": [
+    11.28,
+    4.21,
+    8.046
+   ],
    "svenskt_namn": "Däckhotell, garage",
    "kategori": "Building_Industrial",
    "osm": [
@@ -6571,7 +6701,7 @@
    ],
    "framsida_grader": 0,
    "golv_m": 0.19,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6587,7 +6717,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Industrial/Houses/Workshop_02/workshop_02.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -4.474,
     -3.0,
@@ -6607,6 +6737,16 @@
     -1.54
    ],
    "yta_m2": 138,
+   "trad_mins": [
+    -8.418,
+    -3.511,
+    -9.269
+   ],
+   "trad_maxs": [
+    4.442,
+    6.189,
+    11.418
+   ],
    "svenskt_namn": "Mekanisk verkstad",
    "kategori": "Building_Industrial",
    "osm": [
@@ -6618,7 +6758,7 @@
    ],
    "framsida_grader": 0,
    "golv_m": 0.5,
-   "golv_kalla": "byggskriptet",
+   "golv_kalla": "mätt i Workbench",
    "trappa_ute": null,
    "variantgrupp": null,
    "status": "skript",
@@ -6634,7 +6774,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Forest/DeerStands/DeerStand_01/DeerStand_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -1.401,
     -0.673,
@@ -6654,6 +6794,16 @@
     0.56
    ],
    "yta_m2": 11,
+   "trad_mins": [
+    -4.217,
+    -1.585,
+    -4.152
+   ],
+   "trad_maxs": [
+    3.858,
+    7.934,
+    2.547
+   ],
    "svenskt_namn": "Jakttorn, pass 7",
    "kategori": "objekt",
    "osm": [
@@ -6678,7 +6828,7 @@
    "klass": "SCR_DestructibleBuildingEntity",
    "relative_y": true,
    "modell": "Assets/Structures/Forest/DeerStands/DeerStand_01/DeerStand_01.xob",
-   "matt_kalla": "läst ur modellfilen",
+   "matt_kalla": "mätt i Workbench",
    "mins": [
     -1.401,
     -0.673,
@@ -6698,6 +6848,16 @@
     0.56
    ],
    "yta_m2": 11,
+   "trad_mins": [
+    -4.217,
+    -1.585,
+    -4.152
+   ],
+   "trad_maxs": [
+    3.858,
+    7.923,
+    2.547
+   ],
    "svenskt_namn": "Jakttorn med tak, pass 12",
    "kategori": "objekt",
    "osm": [

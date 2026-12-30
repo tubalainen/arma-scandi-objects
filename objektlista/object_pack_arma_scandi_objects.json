@@ -2553,8 +2553,16 @@
     9.671,
     7.735
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -13.79,
+    -5.97,
+    -12.884
+   ],
+   "tree_maxs": [
+    7.781,
+    12.621,
+    12.898
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_01.et": {
    "guid": "8187175823D6E4C4",
@@ -2570,8 +2578,16 @@
     15.115,
     8.053
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -6.193,
+    -5.454,
+    -11.622
+   ],
+   "tree_maxs": [
+    6.253,
+    15.115,
+    12.736
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_02.et": {
    "guid": "9F6DB609327F309E",
@@ -2587,8 +2603,16 @@
     15.115,
     8.053
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -6.193,
+    -5.454,
+    -13.632
+   ],
+   "tree_maxs": [
+    6.253,
+    15.115,
+    12.736
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_01.et": {
    "guid": "25BB7E92202878BD",
@@ -2604,8 +2628,16 @@
     8.211,
     2.328
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -2.276,
+    -3.953,
+    -2.292
+   ],
+   "tree_maxs": [
+    2.276,
+    10.36,
+    7.149
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_02.et": {
    "guid": "6D34B7D202B45097",
@@ -2621,8 +2653,16 @@
     8.211,
     2.328
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -2.276,
+    -3.953,
+    -2.292
+   ],
+   "tree_maxs": [
+    2.276,
+    10.36,
+    7.149
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_01.et": {
    "guid": "A00C7565A4D2C81D",
@@ -2638,8 +2678,16 @@
     6.093,
     5.452
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -11.201,
+    -6.0,
+    -4.536
+   ],
+   "tree_maxs": [
+    12.14,
+    6.096,
+    5.455
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_02.et": {
    "guid": "60CBBC3A2C639B73",
@@ -2655,8 +2703,16 @@
     12.32,
     6.963
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -7.078,
+    -4.95,
+    -10.2
+   ],
+   "tree_maxs": [
+    11.039,
+    12.32,
+    6.963
+   ]
   },
   "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_01.et": {
    "guid": "D92B23E2CB988840",
@@ -2672,8 +2728,16 @@
     35.69,
     5.594
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -5.594,
+    -6.0,
+    -5.594
+   ],
+   "tree_maxs": [
+    5.594,
+    35.69,
+    5.594
+   ]
   },
   "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_02.et": {
    "guid": "B454C02FBB52B315",
@@ -2689,8 +2753,16 @@
     26.446,
     7.94
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -5.126,
+    -6.013,
+    -5.126
+   ],
+   "tree_maxs": [
+    5.126,
+    26.446,
+    8.578
+   ]
   },
   "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_03.et": {
    "guid": "DAF0D891901DCADF",
@@ -2706,8 +2778,16 @@
     30.189,
     2.379
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -2.58,
+    -5.778,
+    -2.376
+   ],
+   "tree_maxs": [
+    2.568,
+    30.19,
+    2.379
+   ]
   },
   "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_04.et": {
    "guid": "044E540112F331EF",
@@ -2723,8 +2803,16 @@
     10.123,
     2.506
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -2.133,
+    -3.79,
+    -3.07
+   ],
+   "tree_maxs": [
+    2.11,
+    10.417,
+    2.506
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_01.et": {
    "guid": "4A8130018EB8000C",
@@ -2740,8 +2828,16 @@
     4.136,
     3.912
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -11.32,
+    -5.813,
+    -8.995
+   ],
+   "tree_maxs": [
+    6.072,
+    4.19,
+    9.027
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_02.et": {
    "guid": "9ADAB35CF5DC7EA8",
@@ -2757,8 +2853,16 @@
     4.129,
     2.909
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -4.012,
+    -5.816,
+    -2.952
+   ],
+   "tree_maxs": [
+    11.28,
+    4.21,
+    8.046
+   ]
   },
   "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_03.et": {
    "guid": "DA523AC5B35E822C",
@@ -2774,8 +2878,16 @@
     6.185,
     6.197
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -8.418,
+    -3.511,
+    -9.269
+   ],
+   "tree_maxs": [
+    4.442,
+    6.189,
+    11.418
+   ]
   },
   "Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_01.et": {
    "guid": "82F282DC65A02F1F",
@@ -2791,8 +2903,16 @@
     7.87,
     2.547
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -4.217,
+    -1.585,
+    -4.152
+   ],
+   "tree_maxs": [
+    3.858,
+    7.934,
+    2.547
+   ]
   },
   "Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_02.et": {
    "guid": "3BBE413C459798D5",
@@ -2808,8 +2928,16 @@
     7.87,
     2.547
    ],
-   "tree_mins": null,
-   "tree_maxs": null
+   "tree_mins": [
+    -4.217,
+    -1.585,
+    -4.152
+   ],
+   "tree_maxs": [
+    3.858,
+    7.923,
+    2.547
+   ]
   }
  }
 }

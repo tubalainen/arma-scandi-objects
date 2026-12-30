@@ -74,7 +74,7 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Transformatorstation, tegeltorn | `SO_Natstation_01` | 4.1 × 4.6, 8.2 | 3.0 | 0.01 | +Z | landmark | `building=transformer_tower`<br>`power=substation + substation=minor_distribution` | Provkörd av skript i spelet |
 | Transformatorstation, putsat torn | `SO_Natstation_02` | 4.1 × 4.6, 8.2 | 3.0 | 0.01 | +Z | landmark | `building=transformer_tower`<br>`power=substation + substation=minor_distribution` | Provkörd av skript i spelet |
 | Ställverk, långt | `SO_Stallverk_01` | 23.3 × 10.0, 6.1 | 6.0 | 0.04 | +Z | landmark | `power=substation + substation=distribution` | Provkörd av skript i spelet |
-| Ställverk med torn | `SO_Stallverk_02` | 14.2 × 12.8, 12.3 | 4.95 | 0.04 | +Z | landmark | `power=substation + substation=distribution` | Provkörd av skript i spelet |
+| Ställverk med torn | `SO_Stallverk_02` | 14.2 × 12.8, 12.3 | 4.95 | 0.05 | +Z | landmark | `power=substation + substation=distribution` | Provkörd av skript i spelet |
 | Fyr, Tärnholmen | `SO_Fyr_01` | 11.2 × 11.2, 35.7 | 6.0 | 0.6 | +Z | landmark | `man_made=lighthouse (hög, över 25 m)` | Provkörd av skript i spelet |
 | Fyr, Kråkskär | `SO_Fyr_02` | 10.1 × 13.0, 26.4 | 6.01 | 0.75 | +Z | landmark | `man_made=lighthouse (18 till 25 m)` | Provkörd av skript i spelet |
 | Fyr, Måsklippan | `SO_Fyr_03` | 5.1 × 4.8, 30.2 | 5.78 | 0.37 | +Z | landmark | `man_made=lighthouse (smal)` | Provkörd av skript i spelet |
