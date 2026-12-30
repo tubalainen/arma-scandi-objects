@@ -821,7 +821,10 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - Inget av etapp 2 ligger i den delade mod-mappen. Nästa steg: `stad_prov.py slot klocka,torg,byimport,by`, sedan `nat` med de nya objekten.
 
 - **Inget görs särskilt för sluttning (ägaren 2026-12-30).** Ordagrant: "Sluta att göra prefabs, hus och annat som är speciellt anpassade för att stå i sluttning/backe." och "Ta bort alla sådana som du redan gjort och sluta bygg sådana." Regeln ersätter det gamla kravet på 15 graders lutning. Vanlig grund en bit ner i marken är kvar. Etapp 2 genomsökt samma dag: inga prefabs, modeller, varianter eller katalograder för sluttning fanns. `stad_prov.py` provar nu på plan mark (0), vanlig lite ojämn mark (3 grader, `LetaOjamn` för torget) och i en by (`LetaBy`).
-- Torgets delar står rätt på ojämn mark genom `m_Flags 1793` i den enda torgprefaben. Det behövs ingen egen variant.
+- Torgens delar står rätt på ojämn mark genom `m_Flags 1793` i varje torgprefab. Det behövs ingen egen variant.
+- **Tre torg (ägaren 2026-12-30).** Ordagrant: "Torgen, jag vill ha minst tre. Gärna i olika storlekar och med olika pynt." `torgplats.py`: `SO_Torg_Stortorget` (30 x 24 m, 32 delar), `SO_Torg_Torgdagen` (20 x 16 m, 15 delar, det tidigare torget, samma id i provet) och `SO_Torg_Lilla` (12 x 10 m, 8 delar). Ingen egen stenläggning. Skiss: `torgskiss.py`.
+- Torgståndet finns med grönt, rött och blått tak och med olika varor (`SO_Torgstand`, `_Rod`, `_Bla`). De två nya har egen väderkarta, gruppen `Torg3`.
+- Enforce Script saknar operatorn `%`: "Unknown operator '%'" stoppar kompileringen, och importen slutar då med kod 125.
 - Klart i Blender efter bildgranskningen, oprovat i Workbench: Torgtantens brons, torgståndets varor och våg, cykelkorgen, torgklockan hälften så djup, ådring och årsringar (`langs`, `stock`, `by_tex.py`), vindskyddet, eldstaden, brunnslocket, syrenbersån och långbordet.
 - **Blender visar baksidor, spelet gör det inte.** Rendera med Workbench-motorn och `show_backface_culling` för att hitta ytor som är ut och in. Så hittades sillen och handtagen på långbordet. NORMALFEL i byggloggen gäller bara mjuka kantnormaler.
 - Musikpaviljongen och vindskyddet har ingen egen inomhuszon, så ärende 41 rör dem inte.
