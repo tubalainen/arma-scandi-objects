@@ -198,7 +198,13 @@ def fonster(pid, fil):
         print("bild misslyckades", repr(ex))
 
 
-def prov():
+def provciv():
+    """Kort: US ansluter, sedan en civil till plats 12 medan den första är kvar. Ingen klient stängs före, annars får nästa
+    klient (samma konto) den stängda klientens figur tillbaka."""
+    return prov((("klient1", "US", "US", "60"), ("klient3", "CIV", "12", "60")))
+
+
+def prov(kort=None):
     bas = TMP / "kor" / time.strftime("%m%d_%H%M%S")
     procs, prof, tider = [], {}, {}
     gem = ["-addonsDir", f"{MODS},{PACK},{PROVPACK}", "-addons", PGUID, "-soDorrMp"]
@@ -223,9 +229,9 @@ def prov():
             print("servern kom inte igång med uppdraget\n" + "\n".join(l[-200:] for l in wb.console_log(prof["server"]).splitlines()[-25:]))
             return False
         time.sleep(6)
-        for n, frakt, plats, tak in (("klient1", "US", "US", "120"), ("klient2", "US", "US", "30"), ("klient3", "CIV", "12", "30")):   # 2 och 3 ansluter sent
+        for n, frakt, plats, tak in kort or (("klient1", "US", "US", "120"), ("klient3", "CIV", "12", "30"), ("klient2", "US", "US", "30")):   # 2 och 3 ansluter sent
             t0 = time.time()
-            c = start(n, SPEL, ["-client", "-window", "-noSound", "-username", "SO_" + n, "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", tak, "-forceupdate", "-soFrakt", frakt, "-soPlats", plats, *(["-soBaraIn"] if n == "klient3" else [])])
+            c = start(n, SPEL, ["-client", "-window", "-noSound", "-username", "SO_" + n, "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", tak, "-forceupdate", "-soFrakt", frakt, "-soPlats", plats, *(["-soBaraIn"] if kort or n == "klient3" else [])])
             slut = r"Client event Disconnected|SCRIPT +\(E\)"
             inne = vanta(c, n, r"GP KLIENT fick figur|" + slut, 240)
             tider[n] = round(time.time() - t0)
@@ -245,13 +251,13 @@ def prov():
                 p.kill()
                 p.wait()
     (bas / "tider.json").write_text(json.dumps(tider), encoding="utf-8")
-    return las()
+    return las(bool(kort))
 
 
-def las():
+def las(kort=False):
     bas = Path((TMP / "senaste.txt").read_text(encoding="utf-8"))
     L = {n: wb.console_log(bas / n) for n in ("server", "klient1", "klient2", "klient3") if (bas / n).exists()}
-    ok, T, A = len(L) == 4, collections.defaultdict(dict), collections.defaultdict(dict)
+    ok, T, A = len(L) == (3 if kort else 4), collections.defaultdict(dict), collections.defaultdict(dict)
     ALLVAR = re.compile(r"RplCreationError|Number of items mismatch|Client event Disconnected|SCRIPT +\(E\)|DM KLIENT fel|GP KLIENT fel|JIP error|kicked", re.I)
     for n, t in L.items():
         for l in t.splitlines():
@@ -269,6 +275,9 @@ def las():
             A[n][(int(m[1]), *(float(m[i]) for i in (2, 3, 4)))] = float(m[5])
         for m in re.finditer(r"\[SO\] DM (SERVER|KLIENT) (\d+) (\d+) (\d+) \S (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)", t):
             T[(int(m[2]), int(m[3]), round(float(m[5]), 1), round(float(m[6]), 1), round(float(m[7]), 1))][(int(m[4]), m[1][0])] = float(m[9])
+    if kort:
+        print("PROVET GODKÄNT" if ok else "PROVET INTE GODKÄNT")
+        return ok
     for n in ("klient1", "klient2"):
         lika = [k for k, v in A[n].items() if any(q[0] == k[0] and math.dist(q[1:], k[1:]) < .12 and abs(w - v) < .1 for q, w in A["server"].items())]
         print(f"{n}: {len(lika)} av {len(A[n])} dörrar lika på servern ({len(A['server'])} där), hus med dörrar {len({k[0] for k in A[n]})}")
@@ -296,7 +305,7 @@ def min_tur():
     return q[0].split("|")[0].strip() == SESSION and go.split("|")[0].strip() == SESSION and not (WBQ / "wb.lock").exists()
 
 
-STEG = dict(kolla=kolla, bilder=bilder, murar=murar, strand=strand, packa=packa, prov=prov)
+STEG = dict(kolla=kolla, bilder=bilder, murar=murar, strand=strand, provciv=provciv, packa=packa, prov=prov)
 
 
 def main():

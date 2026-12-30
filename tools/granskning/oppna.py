@@ -7,6 +7,11 @@ while not R.min_tur():
     time.sleep(3)
 i = wb.Install()
 with wb.WorkbenchLock(R.WBQ / "wb.lock", R.SESSION) as lock:
+    for s in ("provciv", "strand"):                       # fönstret öppnas bara om det sista provet går igenom
+        ok = R.STEG[s]()
+        print("==", s, "OK" if ok else "INTE GODKÄNT", flush=True)
+        if not ok:
+            sys.exit(1)
     p = wb.launch(i, ["-gproj", str(R.K.ADDON / "addon.gproj"), "-addonsDir", f"{i.game_addons},{R.MODS}", "-wbModule=ResourceManager"])
     lock.hand_over(p.pid)
 t = []
