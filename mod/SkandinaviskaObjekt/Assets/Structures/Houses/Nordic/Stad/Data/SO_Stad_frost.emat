@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Cull none
+ Color .80 .82 .80 1
+ BCRMap "{C541E4E09AC62D39}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_Frost_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

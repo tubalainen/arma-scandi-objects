@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0BDDED738DB5A152}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_psock.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.62 0.62 0.62 1
+ BCRMap "{0877AD987B272968}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_TapetB_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

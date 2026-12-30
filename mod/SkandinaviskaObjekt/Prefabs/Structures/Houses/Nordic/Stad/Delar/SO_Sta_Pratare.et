@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "2AE55DEC37B28744"
+ components {
+  MeshObject "{391B7464FAE3AD37}" {
+   Object "{A2573474E0F986EE}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Pratare.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{FE8119E96F204AE4}" {
+  }
+ }
+}

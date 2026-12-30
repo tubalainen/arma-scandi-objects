@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1B32DC2D17E31B9D}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jrosa.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

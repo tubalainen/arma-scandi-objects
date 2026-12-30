@@ -1,0 +1,80 @@
+MetaFileClass {
+ Name "{109D2ED9DE469839}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Fasad_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1D9E05D21DED3971}" {
+     SourceMaterial "SO_Bst_glas_DABB2869BFDD519B"
+     AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"
+    }
+    MaterialAssignClass "{871E73DE404A96F5}" {
+     SourceMaterial "SO_Bst_lyse_A8D9DAC940933B63"
+     AssignedMaterial "{A8D9DAC940933B63}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_lyse.emat"
+    }
+    MaterialAssignClass "{E261D62693ADEFB0}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{D635C910813BD1D7}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{2245D1032ACFD720}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{2DB188A1CD9825E5}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{E1104C9935D61E44}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{D2DCE4E1EF3D7283}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{34405FA354AB6D5C}" {
+     SourceMaterial "SO_Stad_fasadsmuts_49D3C515288738CB"
+     AssignedMaterial "{2F433EBB0639317E}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Stad_fasadsmuts.emat"
+    }
+    MaterialAssignClass "{48EA2A48F68D4088}" {
+     SourceMaterial "SO_Stad_pljus_22CFD8D2305E6FEA"
+     AssignedMaterial "{1606C9F76D2F1850}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Stad_pljus.emat"
+    }
+    MaterialAssignClass "{3BA83F3CFE713417}" {
+     SourceMaterial "SO_Stad_psock_0BDDED738DB5A152"
+     AssignedMaterial "{8585AB86253285B6}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Stad_psock.emat"
+    }
+    MaterialAssignClass "{E9B491268EDC9DAB}" {
+     SourceMaterial "SO_Stad_sgraf_E18AC75BF39F15B5"
+     AssignedMaterial "{CDCC866CBA094E19}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Stad_sgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Fasad_B {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Fasad_B {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Fasad_B_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

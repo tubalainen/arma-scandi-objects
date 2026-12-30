@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.7456 0.7456 0.7456 1
+ BCRMap "{486D94A123B1C376}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_GolvFuru_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

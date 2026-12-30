@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.6908 0.6908 0.6908 1
+ BCRMap "{521B24F5DB05F380}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_GolvSchack_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

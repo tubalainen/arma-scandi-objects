@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{51EAFE70BB888A4A}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_02_Int_Details.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

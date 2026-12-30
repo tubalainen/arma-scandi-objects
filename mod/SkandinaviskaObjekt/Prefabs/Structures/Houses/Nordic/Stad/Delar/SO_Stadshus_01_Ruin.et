@@ -1,0 +1,21 @@
+StaticModelEntity : "{5BB8BEE485D9CFF5}Prefabs/Structures/Houses/Town/House_Town_E_2I01/Dst/House_Town_E_2I01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{0FC865746423652F}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Front_Ruin"
+     AssignedMaterial "{7B1D9817447C7BCF}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ruin_Ext_Front.emat"
+    }
+    MaterialAssignClass "{DF7F01302ADACFF1}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Back_Ruin"
+     AssignedMaterial "{85344776625D4B16}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ruin_Ext_Back.emat"
+    }
+    MaterialAssignClass "{32F9AEB22A25233D}" {
+     SourceMaterial "House_Town_E_2I01_Ext_Sides_Ruin"
+     AssignedMaterial "{B26736C0D8E16D6B}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ruin_Ext_Sides.emat"
+    }
+   }
+  }
+ }
+}

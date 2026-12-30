@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{05DDC918F6BC4761}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

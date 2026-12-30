@@ -1,0 +1,17 @@
+StaticModelEntity : "{267989BFDBA860CA}Prefabs/Structures/Commercial/Shops/ShopHouse_E_2l01/Dst/Ruins/ShopHouse_E_2I01t_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{5CA83359EE664DF2}" {
+     SourceMaterial "ShopHouse_E_2I01t_Ruin_Ext_Back"
+     AssignedMaterial "{ADD85AF6D9D5AC04}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_02_Ruin_Ext_Back.emat"
+    }
+    MaterialAssignClass "{8B178AC7B09A64AE}" {
+     SourceMaterial "ShopHouse_E_2I01t_Ruin_Ext_Sides"
+     AssignedMaterial "{4294024EDD362E13}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_02_Ruin_Ext_Sides.emat"
+    }
+   }
+  }
+ }
+}

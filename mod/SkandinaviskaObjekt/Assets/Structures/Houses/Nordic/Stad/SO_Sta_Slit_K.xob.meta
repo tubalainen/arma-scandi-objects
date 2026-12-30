@@ -1,0 +1,66 @@
+MetaFileClass {
+ Name "{66100DDEAD6D9751}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Slit_K.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0FC26AB0CB095049}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{BB3CD80AB63EFFC4}" {
+     SourceMaterial "SO_Bst_pgolv_6E556AC35B8519CB"
+     AssignedMaterial "{6E556AC35B8519CB}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolv.emat"
+    }
+    MaterialAssignClass "{5B0A17591CE69AB7}" {
+     SourceMaterial "SO_Bst_pgolvl_7A94BCD0B263E6F9"
+     AssignedMaterial "{7A94BCD0B263E6F9}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolvl.emat"
+    }
+    MaterialAssignClass "{4344779778929F9E}" {
+     SourceMaterial "SO_Bst_pinne_EB543EE07BC04BF0"
+     AssignedMaterial "{EB543EE07BC04BF0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pinne.emat"
+    }
+    MaterialAssignClass "{9EA4CF2E9590D2BE}" {
+     SourceMaterial "SO_Bst_pinnel_86DB2BEB611EC811"
+     AssignedMaterial "{86DB2BEB611EC811}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pinnel.emat"
+    }
+    MaterialAssignClass "{479CBC4F2C4C0776}" {
+     SourceMaterial "SO_Bst_pmur_F8321E9007C76CD2"
+     AssignedMaterial "{377917C47D7FAD46}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pmur.emat"
+    }
+    MaterialAssignClass "{D803928993AE6472}" {
+     SourceMaterial "SO_Bst_pputs_C061E9E4B514F4C3"
+     AssignedMaterial "{4700C34E6F8E0725}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pputs.emat"
+    }
+    MaterialAssignClass "{40ACA86C89FF04D2}" {
+     SourceMaterial "SO_Bst_pputsl_82DB6CF159A714E7"
+     AssignedMaterial "{E4232164C1F5E3F1}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pputsl.emat"
+    }
+    MaterialAssignClass "{16FA0FA7D22D13CF}" {
+     SourceMaterial "SO_Bst_pstig_650CC9910932D044"
+     AssignedMaterial "{650CC9910932D044}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pstig.emat"
+    }
+    MaterialAssignClass "{0BD353C4DA4F8479}" {
+     SourceMaterial "SO_Bst_pute_B1E4FD186C9AC9E3"
+     AssignedMaterial "{48FA7FF4A47F881A}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pute.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Slit_K {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "0E6FE91941DEDCA2"
+ components {
+  MeshObject "{D3FE58B733CED82B}" {
+   Object "{CD2BC7DCDC6F5709}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Trasmatta_Rod.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{82037EBA9037AEB3}" {
+  }
+ }
+}
