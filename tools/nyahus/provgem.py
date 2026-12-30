@@ -33,6 +33,7 @@ def gor(hus, HUS, radie, extra={}, vanilj={}, avst=None):
     """HUS: {bokstav: (objekt, spelets scen)} -> (PLATS, plan)"""
     globals()["HUS"] = HUS; ute, inne = kameror(hus); vin = [205, 120, 300, 30]
     PL = {"ute": [f"{k}0 {o} 0.5 {vin[i % 4]} {radie}" for i, (k, (o, _)) in enumerate(HUS.items())] + [f"w{i} v_{n} 0.5 205 {radie}" for i, n in enumerate(vanilj)], "flytt": [f"{k}0 {o} 0.5 120 {radie}" for k, (o, _) in list(HUS.items())[:1]], "riv": [f"{k}0 {o} 0.5 205 {radie}" for k, (o, _) in HUS.items()]}
+    PL["hall"] = [r for r in PL["ute"] if r[1] == "0"]                                                       # samma platser, kameran på flera avstånd
     av = lambda D, k: {n: v for n, v in D.items() if n[0] == k}; fram = {k: next(v for n, v in ute.items() if n == f"{k}_fram") for k in HUS}; bak = {k: ute.get(f"{k}_bak", fram[k]) for k in HUS}
 
     nara = lambda v: ((lambda a, b: (" ".join(f"{x:.2f}" for x in (b[0] + (a[0] - b[0]) * .5, 2.2, b[2] + (a[2] - b[2]) * .5)), f"{b[0]:.2f} .6 {b[2]:.2f}"))(*[[float(x) for x in q.split()] for q in v]))          # ruinen på nära håll
@@ -46,6 +47,11 @@ def gor(hus, HUS, radie, extra={}, vanilj={}, avst=None):
             for i, (n, k) in enumerate(vanilj.items()): L += vy(f"w{i}", {f"v_{n}": fram[k[1]]}, 5000)
             L += ["13000 tid 23"]
             for k in HUS: L += vy(f"{k}0", {f"n_{k}_fram": fram[k], **{"n_" + n: v for n, v in list(av(inne, k).items())[:3]}, **{"n_" + n: v for n, v in av(ute, k).items() if n.endswith("_skylt")}}, 3500)
+            return L
+        if steg == "hall":
+            for k in HUS:
+                a, b = ([float(x) for x in q.split()] for q in fram[k]); l = ((a[0] - b[0]) ** 2 + (a[2] - b[2]) ** 2) ** .5
+                for d in (12, 30, 60, 110, 200, 350): L += vy(f"{k}0", {f"h_{k}_{d}": (f"{b[0] + (a[0] - b[0]) / l * d:.2f} {2 + d * .06:.2f} {b[2] + (a[2] - b[2]) / l * d:.2f}", f"{b[0]:.2f} {b[1]:.2f} {b[2]:.2f}")}, 2500)
             return L
         if steg == "flytt":
             k = next(iter(HUS)); return [f"4000 flytta {k}0 9 -7 35"] + vy(f"{k}0", {"l_flytt": fram[k], **{f"l_flytt_in{i}": v for i, v in enumerate(list(av(inne, k).values())[:2])}}, 5000)
