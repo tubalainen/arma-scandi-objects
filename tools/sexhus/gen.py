@@ -303,7 +303,7 @@ for namn, (h, O, ops) in HUSEN.items():
         elif o["kind"] == "window":
             r, up = WIN[o["name"]]; kids.append(child("Building", r, key, (p[0], p[1] + up, p[2]), o["yaw"], True))
         else:
-            kids.append(child("GenericEntity", DORR["cell"] if o["name"].startswith("cell_") else DORR.get(o["name"], INRE_V if s < 0 and h["typ"] == "polis" and o["name"] in ("kontor", "personal") else INRE), key, p, o["yaw"]))
+            kids.append(child("GenericEntity", DORR["cell"] if o["name"].startswith("cell_") else DORR.get(o["name"], INRE_V if h["typ"] == "polis" and o["name"] in (("kontor", "personal") if s < 0 else ("arkiv",)) else INRE), key, p, o["yaw"]))
     kids += [child("GenericEntity", fref, k_ + "furnchild", (0, 0, 0), 0), child("GameEnvironmentProbeEntity", "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et", k_ + "probe", (0, F0 + 1.8, -1.9), 0)]
     rref = write(f"{PD}/Dst/{namn}_Ruin.et", f'StaticModelEntity : "{{A7C1BCA45681EB56}}Prefabs/Structures/Core/BuildingRuin_base.et" {{\n ID "{gid(k_ + "ruin")}"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n   Object "{xref(namn + "_Ruin")}"\n  }}\n }}\n}}\n', EP)
     HREF[namn] = write(f"{PD}/{namn}.et", f'''SCR_DestructibleBuildingEntity : "{{A43A100E3C377DB2}}Prefabs/Structures/Core/Building_Base.et" {{

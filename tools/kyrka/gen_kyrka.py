@@ -554,8 +554,8 @@ if CHR and alt and ray("ap_-9"):
         ok = abs(px) + 0.3 < min(ray("ap_-9"), ray("ap_-10") or 9)
         if ok:
             extra.append(child("{47F1001F1E64E923}Prefabs/Props/Furniture/ChairDecorative_01/ChairDecorative_01.et",
-                               f"korstol:{k}", (px, FLOOR - CHR[1], pz), 0))
-            PLACED.append(("Korstol", px, FLOOR, pz, 0))
+                               f"korstol:{k}", (px, FLOOR - CHR[1], pz), 224 if s > 0 else 0))      # båda vända in mot altaret
+            PLACED.append(("Korstol", px, FLOOR, pz, 224 if s > 0 else 0))
         CHECKS.append((f"korstol x {px:+.2f} z {pz:+.2f} inom absiden", ok, "riktning: kontrollera på bild"))
 # --- dörrarnas slagytor och vägen dörr -> altare ------------------------------------------------
 for kind, ox, oy, oz, hw, hh, ax in OPEN:

@@ -193,7 +193,7 @@ def plan(h):
             add("kontor", "FileOffice_01_Stack", -4.65, z, 270, "free", 1.0)
         add("kontor", "PlantRoom_03", -4.65, -1.85, 0, "free", 1.0)
         # förhör
-        add("forhor", S + "Forhorsbord", 5.9, -3.9); add("forhor", "Chair_01_blue", 5.9, -4.75, 180); add("forhor", "Chair_01_blue", 5.9, -3.05, 0)
+        add("forhor", S + "Forhorsbord", 5.9, -3.9); add("forhor", "Chair_01_blue", 5.9, -4.75, 0); add("forhor", "Chair_01_blue", 5.9, -3.05, 180)
         add("forhor", "Chair_01_red", 7.1, -5.7, 270); add("forhor", "ClockWall_01", 7.54, -3.9, 270, "wall", ("c", 2.1))
         add("forhor", "CabinetMetal_01_grey_V1", 7.54, -.52, 270, "wall"); add("forhor", "aff:" + a[1], 4.26, -2.6, 90, "wall", ("c", 1.65)); add("forhor", "PlantRoom_04", 4.55, -5.85)
         add("forhor", "RadiatorCastIron_01_130_v2", 5.9, -Z, 0, "wall", ("c", .47))
@@ -215,7 +215,7 @@ def plan(h):
         add("arkiv", "CoatRack_04", -4.66, 4.12); add("arkiv", "aff:" + a[2], -X, 2.95, 90, "wall", ("c", 1.65))
         # personalrum
         add("personal", "Kitchen_02", 2.28, 4.95, 270, "wall"); add("personal", "Fridge_01", 2.28, 3.35, 270, "fridge")
-        add("personal", "Sofa_01", -4.2, 4.5, 90, "wall"); add("personal", "TableKitchen_01", -.4, 5.15); add("personal", "ChairOld_01", -.4, 4.4, 0); add("personal", "ChairOld_01", -.4, 5.88, 180)
+        add("personal", "Sofa_01", -4.2, 4.5, 90, "wall"); add("personal", "TableKitchen_01", -.4, 4.72); add("personal", "ChairOld_01", -.4, 3.97, 0); add("personal", "ChairOld_01", -.4, 5.45, 180)
         add("personal", "CoatRack_01", .1, 2.4); add("personal", "aff:" + a[2], -4.2, 2.65, 90, "wall", ("c", 1.65))
         add("personal", "RadiatorCastIron_01_130_v2", -2.9, Z, 180, "wall", ("c", .47)); add("personal", "SO_Matta_RodGra", -1.35, 3.95, 90)
         add("personal", "TableSmall_01_LightWood", -1.72, 5.82); add("personal", "RadioSmall_01_black", -1.75, 5.9, 175, "free", .701); add("personal", "PlantRoom_03", -1.5, 5.62, 0, "free", .701)

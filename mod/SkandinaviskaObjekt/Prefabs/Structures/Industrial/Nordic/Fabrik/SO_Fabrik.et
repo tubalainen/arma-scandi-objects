@@ -74,7 +74,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{512810E3691ED132}" {
     }
    }
-   coords -9.1048 2.85 1.95
+   coords -9.1048 2.68 1.95
    angles 0 90.000 0
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
@@ -83,12 +83,12 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{53E047E652911557}" {
     }
    }
-   coords -9.105 2.85 3.75
+   coords -9.105 2.68 3.75
    angles 0 90 0
   }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "FD5E6039E900F3E6"
-   coords -9.1038 2.85 5.2
+   coords -9.1038 2.68 5.2
    angles 0 90.000 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
@@ -106,7 +106,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{6A3FF9609B956B8F}" {
     }
    }
-   coords -9.082 2.85 8.95
+   coords -9.082 2.68 8.95
    angles 0 90 0
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
