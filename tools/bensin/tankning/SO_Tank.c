@@ -128,12 +128,12 @@ class SO_Tank
 	}
 
 	// ------------------------------------------------------------ servern
-	static vector Sluttning(int nr)
+	// första lediga sluttningen, 7 till 16 procent, utan fasta föremål inom fritt meter
+	static vector Sluttning(float fritt)
 	{
-		int hittade;
-		for (int x = 600; x < 2600; x += 40)
+		for (int x = 600; x < 2600; x += 25)
 		{
-			for (int z = 1200; z < 3000; z += 40)
+			for (int z = 1200; z < 3000; z += 25)
 			{
 				float y = Mark(x, z);
 				if (y < 8)
@@ -141,11 +141,11 @@ class SO_Tank
 				float gx = (Mark(x + 12, z) - Mark(x - 12, z)) / 24;
 				float gz = (Mark(x, z + 12) - Mark(x, z - 12)) / 24;
 				float g = Math.Sqrt(gx * gx + gz * gz);
-				if (g < 0.1 || g > 0.16 || Math.AbsFloat((Mark(x + 12, z) + Mark(x - 12, z)) * 0.5 - y) > 0.3 || Math.AbsFloat((Mark(x, z + 12) + Mark(x, z - 12)) * 0.5 - y) > 0.3)
+				if (g < 0.07 || g > 0.16 || Math.AbsFloat((Mark(x + 12, z) + Mark(x - 12, z)) * 0.5 - y) > 0.3 || Math.AbsFloat((Mark(x, z + 12) + Mark(x, z - 12)) * 0.5 - y) > 0.3)
 					continue;
 				s_aFunna.Clear();
-				GetGame().GetWorld().QueryEntitiesBySphere(Vector(x, y, z), 28, Samla);
-				int fasta;
+				GetGame().GetWorld().QueryEntitiesBySphere(Vector(x, y, z), fritt, Samla);
+				int fasta = 0;
 				foreach (IEntity e : s_aFunna)
 				{
 					if (e.GetPhysics() && !GenericTerrainEntity.Cast(e))
@@ -153,13 +153,8 @@ class SO_Tank
 				}
 				if (fasta > 0)
 					continue;
-				if (hittade == nr)
-				{
-					Print("[SO] TK sluttning " + nr.ToString() + " " + (g * 100).ToString(-1, 1) + " procent " + V(Vector(x, y, z)));
-					return Vector(x, y, z);
-				}
-				hittade++;
-				z += 80;
+				Print("[SO] TK sluttning " + (g * 100).ToString(-1, 1) + " procent " + V(Vector(x, y, z)));
+				return Vector(x, y, z);
 			}
 		}
 		return vector.Zero;
@@ -167,7 +162,6 @@ class SO_Tank
 
 	static void SattUt()
 	{
-		int lut;
 		foreach (string t : RIGGAR)
 		{
 			array<string> v = {};
@@ -182,8 +176,10 @@ class SO_Tank
 			r.p[1] = Mark(r.p[0], r.p[2]);
 			if (r.lage == "L")
 			{
-				r.p = Sluttning(lut);
-				lut++;
+				float fritt = 12;
+				if (r.namn.Contains("mack"))
+					fritt = 26;
+				r.p = Sluttning(fritt);
 			}
 			if (r.lage == "K")
 				r.rot = GetGame().GetWorld().FindEntityByName("SO_K_" + r.namn);
