@@ -211,19 +211,20 @@ def bygg(del_="torget"):
             skriv(till, x)
         res["font" + k] = byt[res["font"]]
     # fontänerna precis som de är utgivna (den delade mod-mappen), under egna namn (ärende 50). Variant B: samma, men ett litet skript startar om spelets ljudkomponent efter en flytt
-    for bas0, ny, nyckel in (("Fontan_02", "FontanUtgiven", "utgiven"), ("Fontan_01", "FontanUtgivenA", "utgiven1"), ("Fontan_02", "FontanVarB", "varb")):
+    for bas0, ny, nyckel in (("Fontan_02", "FontanUtgiven", "utgiven"), ("Fontan_01", "FontanUtgivenA", "utgiven1"), ("Fontan_02", "FontanVarB", "varb"), ("Fontan_02", "FontanNy", "ny2"), ("Fontan_01", "FontanNyA", "ny1")):
+        KALLA = IN if nyckel.startswith("ny") else MOD                       # ny1 och ny2: den nya versionen under eget namn. Med samma namn som i modden slås de två ihop och båda ljuden spelas
         r0, e0 = prel(bas0), erel(bas0)
         r1, e1 = r0.replace(bas0, ny), e0.replace(bas0, ny)
-        byt = {gref(r0, MOD): f"{{{gid(r1)}}}{r1}", gref(e0, MOD): f"{{{gid(e1)}}}{e1}"}
+        byt = {gref(r0, KALLA): f"{{{gid(r1)}}}{r1}", gref(e0, MOD): f"{{{gid(e1)}}}{e1}"}
         for fran, till in ((r0, r1), (e0, e1), (r0 + ".meta", r1 + ".meta"), (e0 + ".meta", e1 + ".meta")):
-            x = ren(MOD / fran)
+            x = ren((KALLA if fran.startswith(r0) else MOD) / fran)
             for a, c in byt.items():
                 x = x.replace(a, c)
             if nyckel == "varb" and till == r1:
                 assert x.count("    StaticSoundComponent ") == 1
                 x = x.replace("    StaticSoundComponent ", f'    SO_SoundMoveProvComponent "{{{gid("sf:varb")}}}" {{\n    }}\n    StaticSoundComponent ')
             skriv(SRC / till, x)
-        assert "StaticSoundComponent" in ren(SRC / r1)
+        assert ("SO_SoundFollowComponent" if nyckel.startswith("ny") else "StaticSoundComponent") in ren(SRC / r1)
         res[nyckel] = byt[gref(e0, MOD)]
     skriv(SRC / "Scripts/Game/SO_SoundMoveProv.c", (HERE / "SO_SoundMoveProv.c").read_text(encoding="utf-8"))
     res["mora"] = gref("PrefabsEditable/Auto/Props/Nordic/Moraklocka/E_SO_Moraklocka_Bla.et", MOD)      # bara ljudprovet: stannar tickandet kvar när klockan flyttas?

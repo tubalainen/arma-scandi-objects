@@ -382,8 +382,10 @@ def ljus2():
     farg = lambda k: lambda t: re.sub(r"^ Color ([\d.]+) ([\d.]+) ([\d.]+) 1$", lambda m: " Color " + " ".join(f"{float(x) * k:.3g}" for x in m.groups()) + " 1", t, count=1, flags=re.M)
     himmel = lambda t: t.replace(" SpecularIBL 0.25 0.27 0.2 1\n SpecularMul 0.4\n", " SpecularIBL 0.433 0.456 0.346 1\n")
     lampa = lambda rad: lambda t: re.sub(r" Emissive [^\n]+\n EmissiveLV 6\n", rad, t)
-    V = {"C": ("LindLov", lambda t: himmel(farg(1.8)(t))), "D": ("LindLov", lambda t: himmel(farg(2.6)(t))), "E": ("LindLov", farg(2.8)), "F": ("LindLov", himmel),
-         "G": ("TorgGlas", lampa("")), "H": ("TorgGlas", lampa(" Emissive 1 .70 .42 1\n EmissiveLV 0\n"))}
+    matt = lambda t: t.replace(" SpecularMul 0.4\n RoughnessScale 1.1\n", " SpecularMul 0.12\n RoughnessScale 1.4\n")
+    # första omgången 2026-12-30: spelets himmelsglans (C, D, F) gav grå blad, färg gånger 2,8 (E) var bäst på dagen men vit på natten, glas utan eget ljus (G, H) var mörkt på natten
+    V = {"C": ("LindLov", lambda t: matt(farg(2.0)(t))), "D": ("LindLov", lambda t: matt(farg(3.0)(t))), "E": ("LindLov", lambda t: matt(farg(2.4)(t)).replace("SSSColor 0.667 0.667 0.667", "SSSColor 1 1 1").replace("ThicknessScale 0.7", "ThicknessScale 0.35")), "F": ("LindLov", farg(2.0)),
+         "G": ("TorgGlas", lampa(" Emissive 1 .70 .42 1\n EmissiveLV 2\n")), "H": ("TorgGlas", lampa(" Emissive 1 .70 .42 1\n EmissiveLV 3.5\n"))}
     filer, plats = [], {}
     def kopia_av(mall, rel, f):
         t0 = K.ren(K.SRC / mall)
@@ -403,12 +405,13 @@ def ljus2():
             gl = kopia_av(P0 + "Torglykta_Glas.et", f"Prefabs/MiljoProv/Glas{k}.et", byt(G, em))
             R[k] = kopia_av(P0 + "Torglykta.et", f"Prefabs/MiljoProv/Lykta{k}.et", lambda t: t.replace(K.gref(P0 + "Torglykta_Glas.et", K.IN), gl))
     R["A"] = K.gref(P0 + "Torglykta.et", K.IN)
-    K.PLATS_PARK = ["a0 lind1 0.5 205", "f1 granit 0.5 205", "b1 svardhog 0.5 205", "r1 restorgsten 300 0"]
+    K.PLATS_PARK = ["a0 lind1 0.5 205", "f1 ny2 0.5 205", "f2 ny1 0.5 205", "f3 tfont 0.5 205", "b1 svardhog 0.5 205", "r1 restorgsten 300 0"]
     L = ["12000 ut", "1500 tid 14.5", "6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild l2ljud_fore", "200 flytta f1 40 0 0"]
     L += [x for k, u in (("gamla", -40), ("nya", 1.2), ("gamla2", -40), ("nya2", 1.2)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild l2ljud_{k}")] + ["200 riv f1", "4000 mark f1 1.2 1.3 1.6 1.2 .3 0", "300 bild l2ljud_riven"]
-    L += [f"300 modell r1 9 -80 {LIND}"] + [f"300 modell r1 {-6 - 6 * i} -80 {R[k]}" for i, k in enumerate("CDEF")]
+    L += [x.replace(" f1", f" {n}").replace("l2ljud", f"l2ljud{n}") for n in ("f2", "f3") for x in L[2:] if "gamla2" not in x and "nya2" not in x]
+    L += [f"300 modell r1 9 -80 {LIND}"] + [f"300 modell r1 {-6 - 6 * i} -80 {R[k]}" for i, k in enumerate("CDEF")] + ["300 modell r1 -31 -80 {B9003EF716A534D4}Prefabs/Structures/Infrastructure/Lamps/LampStreet_E_02/LampStreet_E_02_single.et"]
     L += [f"300 modell r1 {x} -76 {R[k]}" for x, k in ((3, "A"), (-3, "G"), (-9, "H"), (-15, "A"), (-21, "G"))]
-    VY = (("alla", "-9 1.7 -50 -9 3.6 -80"), ("bak", "-9 1.7 -106 -9 3.6 -80"), ("tva", "-9 1.7 -70 -9 3.6 -80"), ("tva2", "-21 1.7 -70 -21 3.6 -80"), ("spel", "4 1.7 -70 6 3.8 -80"))
+    VY = (("alla", "-9 1.7 -50 -9 3.6 -80"), ("bak", "-9 1.7 -106 -9 3.6 -80"), ("tva", "-9 1.7 -70 -9 3.6 -80"), ("tva2", "-21 1.7 -70 -21 3.6 -80"), ("spel", "4 1.7 -70 6 3.8 -80"), ("spelslykta", "-31 1.7 -70 -31 5 -80"))
     for tid, n in (("14.5", "dag"), ("22.5", "natt")):
         L += [f"5000 tid {tid}", f"300 lampor {n}"] + [x for v, a in VY for x in (f"3000 mark r1 {a}", f"700 bild l2_{v}_{n}")]
         L += ["2500 mark r1 -3 2.6 -73.5 -3 4 -76", f"700 bild l2_glasG_{n}", "2500 mark r1 -9 2.6 -73.5 -9 4 -76", f"700 bild l2_glasH_{n}", "2500 mark r1 3 2.6 -73.5 3 4 -76", f"700 bild l2_glasA_{n}"]
@@ -469,7 +472,7 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg else 12)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 10)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
