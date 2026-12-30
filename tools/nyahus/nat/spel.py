@@ -40,7 +40,7 @@ def bygg(s):
             band = [(1, vagg, 1), (2, vagg, .93), (3, vagg if tegel else "nljus", .97), (4, vagg, .95)]
             mat = {"Walls": m("Vagg", U + "Walls.emat", vaggar(U + "Walls.emat", band, 1, tegel)), "Concrete": m("Betong", U + "Concrete.emat", {**lager(1, "nsock"), **lager(2, tak), **lager(3, "platsvart"), **lager(4, "nsock", .9), **sm(.12, .3)}),
                    "Details_exterior": m("Detaljer", U + "Details_Exterior.emat", {**lager(1, "platsvart", 1.3), **lager(2, "platsvart"), **lager(3, "ngron"), "MudOpacity": .15, "DirtOpacity": .25}),
-                   "Interior": m("Inne", U + "Interior.emat", {**lager(2, "ninne"), **lager(4, "ninne", .8), "MudOpacity": .2}), "Details_interior": m("Skap", U + "Details_Interior.emat", {**lager(1, "nskap", .9), **lager(2, "nskap"), **lager(3, "nskap", .95), "MudOpacity": .15}),
+                   "Interior": m("Inne", U + "Interior.emat", {**lager(2, "ninne"), **lager(4, "ninne", .8), "MudOpacity": .2}), "Details_interior": m("Skap", U + "Details_Interior.emat", {**lager(1, "nskap", .9), **lager(2, "nskap"), **lager(3, "nskap", .95), "MudOpacity": .15, "GlobalMCRMap": f'"{s.texref("Nat_Skap", "MCR")}"'}),
                    "MLOD": m("MLOD", U + "MLOD.emat", {"Color": fr((.80, .74, .56) if not tegel else (.62, .36, .28))})}
             rmat = {"Walls": m("Ruin_Vagg", U + "Walls_Ruin.emat", {**vaggar(U + "Walls_Ruin.emat", band[:3], 1, tegel), "MudOpacity": .4, "DirtOpacity": .6}), "Concrete": mat["Concrete"], "Details_exterior": mat["Details_exterior"]}
         elif k == "s":

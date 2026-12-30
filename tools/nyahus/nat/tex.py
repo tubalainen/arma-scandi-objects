@@ -84,3 +84,9 @@ A = np.minimum(A, 226); Image.fromarray(np.dstack([A, np.full((S // 2, S), .62 *
 n = 512; y, x = np.mgrid[:n, :n]; st = n / 10; d = lambda v: np.abs((v + st / 2) % st - st / 2); vag = lambda v: 1.2 * np.sin(2 * np.pi * v / (2 * st)); dx, dy = d(x + vag(y)), d(y + vag(x)); m = np.minimum(dx, dy); r = 2.6
 ljus = np.sqrt(np.clip(1 - (m / r) ** 2, 0, 1)); c = (np.array([112, 118, 112]) * (.55 + .5 * ljus)[..., None]) * (1 + .05 * G(q.normal(size=(n, n)), 9, mode="wrap")[..., None] * 9)
 Image.fromarray(np.dstack([c, np.full((n, n), .5 * 255)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Nat_Nat_BCR.tif"); Image.fromarray(((np.clip(r + .5 - m, 0, 1)) * 255).astype("uint8")).save(UT / "SO_Nat_Nat_A.tif")
+
+# Skåpen i tornen: spelets färgkarta har en klargrön färg inbakad. Skuggor, svarta reglage och den röda knappen behålls, det gröna och blå blir grått.
+import sys; sys.path.insert(0, str(HERE.parent)); import spelmat  # noqa: E401,E402
+M = np.asarray(Image.open(spelmat.edds("Assets/Structures/Infrastructure/Power/TransformerSubstation_01/Data/TransformerSubstation_01_Interior_MCR.edds"))).astype(float); F = M[..., :3]; L = F @ (.299, .587, .114)
+gron = np.clip((np.maximum(F[..., 1], F[..., 2]) - F[..., 0] - 4) / 14, 0, 1)[..., None]; g = np.minimum(L, 130)[..., None]; C = F * np.minimum(1, 140 / np.maximum(L, 1))[..., None]
+Image.fromarray(np.dstack([C * (1 - gron) + g * gron, M[..., 3]]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Nat_Skap_MCR.tif")
