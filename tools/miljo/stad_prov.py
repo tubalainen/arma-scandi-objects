@@ -470,6 +470,23 @@ def foto2():
     return K.spel(rensa=False)
 
 
+def foto3():
+    """Näcken efter att stenen vänts rätt: båda listbilderna och närbilder från fyra håll."""
+    torr()
+    if not K.imp(("Nacken",), [K.SRC / K.A / f"Data/SO_Miljo_Nack{t}.tif" for t in ("Brons_BCR", "Brons_NMO", "Berg_BCR", "Berg_NMO")]):
+        return False
+    P = ["T1 restorgsten 300 0"]
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear"]
+    for o in ("nack", "dammnack"):
+        L += [f"300 stall T1 205 {K.gref(K.prel(K.OBJ[o]), K.SRC)}", "4500 kam T1 %s %s" % vy(o), f"700 bild gm_{o}"]
+        h = 0 if o == "nack" else .33
+        for i, (x, z) in enumerate(((1.3, 1.6), (-1.6, 1.0), (-1.0, -1.8), (1.8, -.6))):
+            L += [f"2500 kam T1 {x} {1.1 + h} {z} 0 {.45 + h} 0", f"500 bild nara_{o}_{i}"]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    K.bygg("park")
+    return K.spel(rensa=False)
+
+
 def nat():
     """Server och två spelare, den ena ansluter sent."""
     torr()
@@ -517,7 +534,7 @@ def slot(steg):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "foto2": foto2, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "foto2": foto2, "foto3": foto3, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1

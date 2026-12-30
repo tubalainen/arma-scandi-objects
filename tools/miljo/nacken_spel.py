@@ -13,6 +13,44 @@ LS.NAT, LS.PRE, LS.SNO = str(LS.OUT / "nack_nat.blend"), "nack", 0
 TRI = {"kropp": 14000, "tyg": 11000, "valk": 2600, "forklade": 3200, "sittyg": 900, "har": 13000, "skagg": 3000, "mustasch": 900, "krans": 5200, "vattenblad": 2400, "vattenrosor": 4600}
 
 
+def ratt(namn, me):
+    """Vänder slutna delar som ligger ut och in: spelet ritar bara utsidor, så stenen syntes inte alls."""
+    import bmesh
+    b = bmesh.new()
+    b.from_mesh(me)
+    if namn in ("sten", "fotsten", "fiol", "tagel"):                                           # manteln är öppen vid topp och botten
+        bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+    b.faces.ensure_lookup_table()
+    sett, vand = set(), []
+    for s in b.faces:
+        if s.index in sett:
+            continue
+        ko, L, sluten = [s], [], True
+        sett.add(s.index)
+        while ko:
+            p = ko.pop()
+            L.append(p)
+            for e in p.edges:
+                sluten &= len(e.link_faces) == 2
+                for q in e.link_faces:
+                    if q.index not in sett:
+                        sett.add(q.index)
+                        ko.append(q)
+        c, v = L[0].verts[0].co.copy(), 0.
+        for p in L:
+            w = [x.co - c for x in p.verts]
+            v += sum(w[0].dot(w[i].cross(w[i + 1])) for i in range(1, len(w) - 1))
+        if v < -1e-5:
+            print("INAT", namn, len(L), "sluten", sluten, round(v / 6, 5))
+        if (sluten or namn in ("sten", "fotsten", "fiol", "tagel")) and v < 0:
+            vand += L
+    if vand:
+        print("VAND", namn, len(vand), "av", len(b.faces))
+        bmesh.ops.reverse_faces(b, faces=vand)
+        b.to_mesh(me)
+    b.free()
+
+
 def nat():
     bpy.ops.wm.open_mainfile(filepath=LS.ARG[3])
     dg = bpy.context.evaluated_depsgraph_get()
@@ -22,6 +60,7 @@ def nat():
             me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
             me.transform(o.matrix_world)
             me.materials.clear()
+            ratt(o.name, me)
             if "tyg" in me.attributes:
                 me.attributes.remove(me.attributes["tyg"])
             delar.append((o.name, me))
