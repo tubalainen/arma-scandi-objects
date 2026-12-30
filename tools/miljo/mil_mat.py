@@ -137,7 +137,7 @@ GOLV = ("ResBage", "ResRod", "ResMork")                                    # res
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
-LINDFARG = "1.00 0.82 1.15"                                                 # samma ljushet som bladen på spelets egen lind; ljuset ska gå genom bladen (NTC-kartan), inte komma från en ljus färg: den blev vitgrå i lyktljuset
+LINDFARG = "0.564 0.462 0.648"                                                 # samma ljushet som bladen på spelets egen lind; ljuset ska gå genom bladen (NTC-kartan), inte komma från en ljus färg: den blev vitgrå i lyktljuset
 VAXT = {
     "VxBjork": (None, """ Color 0.92 1.0 0.62 1
  SpecularIBL 0.25 0.27 0.18 1
@@ -220,7 +220,7 @@ VAXT = {
  SSSColorMultiply 1
 """),
     "VxGras": ("Assets/Clutter/Vegetation/Grass/Arrhenatherum_elatius/Data/c_Arrhenatherum_elatius_polyplane.emat", " Color 1.15 1.2 0.95 1\n CastShadow 1\n"),
-    **{b: (None, f""" Color {"1.12 1.24 1.10" if b == "Syren" else "0.75 0.75 0.75"} 1
+    **{b: (None, f""" Color { {"Syren": "0.2222 0.2342 0.1829", "Blom4": "0.2039 0.1942 0.1709"}.get(b, "0.75 0.75 0.75")} 1
  SpecularMul {.12 if b in ("Blom4", "Syren") else .4}
  RoughnessScale {1.4 if b in ("Blom4", "Syren") else 1}
  BCRMap "#{b}_BCR"
@@ -232,17 +232,17 @@ VAXT = {
 """) for b in ("Blom", "Blom3", "Blom4", "Syren")},
     **{b: (None, f""" Color {f} 1
  SpecularIBL 0.25 0.27 0.2 1
- SpecularMul 0.4
- RoughnessScale 1.1
+ SpecularMul {.12 if b == "LindLov" else .4}
+ RoughnessScale {1.4 if b == "LindLov" else 1.1}
  BCRMap "#LindLov_BCR"
  OpacityMap "#LindLov_A"
  NTCMap "@Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_NTC.edds"
  NormalPower 1
- ThicknessScale 0.7
+ ThicknessScale {.35 if b == "LindLov" else .7}
  SSSIndirectionIntensity {.9 if b == "LindLov" else .3}
- SSSColor 0.667 0.667 0.667 1
+ SSSColor {"1 1 1" if b == "LindLov" else "0.667 0.667 0.667"} 1
  SSSColorMultiply 1
-""") for b, f in (("LindLov", LINDFARG), ("LindInne", "0.55 0.45 0.60"))},
+""") for b, f in (("LindLov", LINDFARG), ("LindInne", "0.1853 0.1444 0.1694"))},
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}

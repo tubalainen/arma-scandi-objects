@@ -54,8 +54,8 @@ def material():
            + (f" Roughness_1 {ro:g}\n" if ro != 1 else "") + f" Metalness_1 {me:g}\n}}\n", "EMATResourceClass")
     for n in TEXMAT:
         ut(mrel(n), f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n}}\n', "EMATResourceClass")
-    for n in GOLV:
-        ut(mrel(n), f'MatPBRMulti {{\n Color_1 1 1 1 1\n BCR_1 "{egen(trel(n + "_BCR"))}"\n NMO_1 "{egen(trel(n + "_NMO"))}"\n Roughness_1 1\n Metalness_1 0\n UVSrcGlobalMaps "UV set 2"\n GlobalMCRMap "{egen(trel("ResTorg_MCR"))}"\n OverlayBlackPower 1\n OverlayWhitePower 0\n}}\n', "EMATResourceClass")
+    for n in GOLV:                                                           # färdiga färger, provade 2026-12-30: undantagna i dampa.py, som annars räknar en textur som inte ligger i mod\ som vit
+        ut(mrel(n), f'MatPBRMulti {{\n Color_1 0.227 0.2162 0.1902 1\n BCR_1 "{egen(trel(n + "_BCR"))}"\n NMO_1 "{egen(trel(n + "_NMO"))}"\n Roughness_1 1\n Metalness_1 0\n UVSrcGlobalMaps "UV set 2"\n GlobalMCRMap "{egen(trel("ResTorg_MCR"))}"\n OverlayBlackPower 1\n OverlayWhitePower 0\n}}\n', "EMATResourceClass")
     anv = {m for g in slitage.GRUPP for f in [F / f"ut_slit_{g}.json"] if f.exists() for v in json.loads(f.read_text()).values() for m in v}
     LAG = {"sten": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (1.15, 1.13, 1.0), 2, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.34, .42, .27), 2, 2.)),
            "grav": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (2.3, 2.25, 1.75), 3, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.42, .50, .30), 3, 2.)),
@@ -76,7 +76,7 @@ def material():
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
            f' GlobalMapsUVTransform MatUVTransform "{{{gid("uvg:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n}}\n', "EMATResourceClass")
     ut(mrel("KlockVisare"), "MatPBRBasic {\n Color .030 .030 .029 1\n RoughnessScale .55\n MetalnessScale 0\n}\n", "EMATResourceClass")
-    ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .20 .19 .165 1\n Emissive 1 .70 .42 1\n EmissiveLV 6\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
+    ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .20 .19 .165 1\n Emissive 1 .70 .42 1\n EmissiveLV 2\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
     roll = next(p for p in R if p.lower().endswith("achillea_millefolium_bcr.edds") and "_aut" not in p.lower())[:-8]
     vag = lambda m: f'"{ref(m[1].replace("ROLL", roll[:-1] if roll.endswith("_") else roll))}"'
     for n, (arv, rader) in VAXT.items():

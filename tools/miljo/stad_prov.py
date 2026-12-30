@@ -432,6 +432,25 @@ def resprov():
     return res() and K.spel(rensa=False)
 
 
+def foto():
+    """Bilderna till Game Master-listan: varje nytt objekt på plan mark, varje färdig plats, och installationens kontroll av materialen."""
+    subprocess.run([sys.executable, str(K.HERE / "gen_miljo.py"), "in"], check=True, cwd=K.ROOT, stdout=subprocess.DEVNULL)
+    torr()
+    PL = {"torgstor": ("0.6 205", "2 6 23", "0 1 0"), "torg": ("0.6 205", "1.5 4.5 17", "0 1 0"), "torglilla": ("0.6 205", ".9 2.8 10.5", "0 .8 0"), "domring": ("0.5 205", "2.5 3.2 10.5", "0 .3 0"),
+          "restorg": ("300 0", "22 17 -74", "0 0 -14"), "restorgsten": ("300 0", "22 17 -74", "0 0 -14")}
+    P = [f"{'abcdegijklmnopqrstuvwxyz'[i // 9]}{i % 9} {o} {'-1 0' if o == 'brygga' else '300 0' if o == 'golv' else '0.5 205'}" for i, o in enumerate([*K.STAD, "stang"])] + [f"T{i} {o} {v[0]}" for i, (o, v) in enumerate(PL.items())]
+    L = ["12000 ut", "1500 tid 14.5"]
+    for p in P:
+        n, o = p.split()[:2]
+        if o in PL:
+            L += [f"4500 kam {n} {PL[o][1]} {PL[o][2]}", f"700 bild {o}_0.5_0"]
+        else:
+            L += ["2800 kam %s %s %s" % (n, *vy(o)), f"700 bild gm_{o}"]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    K.bygg("park")
+    return K.spel(rensa=False)
+
+
 def nat():
     """Server och två spelare, den ena ansluter sent."""
     torr()
@@ -472,14 +491,14 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 10)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 6 if steg == ["foto"] else 10)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1
