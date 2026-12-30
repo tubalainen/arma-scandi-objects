@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BBE0A058634C3C98}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakt_jdyna.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

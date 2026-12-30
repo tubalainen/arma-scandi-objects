@@ -1,0 +1,13 @@
+GenericEntity : "{2A7F504675A46B0A}Prefabs/Structures/Forest/DeerStands/DeerStand_01_struts.et" {
+ ID "51D89213AD479A84"
+ components {
+  MeshObject "{5111E74D5E891458}" {
+   Materials {
+    MaterialAssignClass "{13B7CF575FF8DAA0}" {
+     SourceMaterial "DeerStand_01_wood"
+     AssignedMaterial "{B2F98D1AD1C1484F}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakttorn_Virke.emat"
+    }
+   }
+  }
+ }
+}

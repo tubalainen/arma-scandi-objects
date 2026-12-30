@@ -1,0 +1,16 @@
+MatPBRMulti : "{97A6A5F57436B50B}Assets/Structures/Forest/DeerStands/DeerStand_01/Data/DeerStand_01_wood.emat" {
+ Color_1 0.17 0.1487 0.1125 1
+ BCR_1 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_1 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ Color_2 0.1632 0.1428 0.108 1
+ BCR_2 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_2 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ Color_3 0.1428 0.125 0.0945 1
+ BCR_3 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_3 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ Color_4 0.1768 0.1547 0.117 1
+ BCR_4 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_4 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ MudOpacity 0.5
+ DirtOpacity 0.4
+}
