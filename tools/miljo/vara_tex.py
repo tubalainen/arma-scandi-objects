@@ -39,7 +39,7 @@ if __name__ == "__main__":
         F[y:y + h, x:x + w], RU[y:y + h, x:x + w], H[y:y + h, x:x + w] = f, ru, hojd
     mix = lambda a, b, t: a * (1 - t[..., None]) + b * t[..., None]
     # markisväv: tuskaft, veck som löper nedåt, solblekt, smuts och vattenränder mot kanten (v = 0)
-    for r, c, blek in (("DukG1", (46, 98, 68), (92, 128, 98)), ("DukR1", (146, 46, 40), (170, 100, 86)), ("DukV1", (206, 200, 180), (216, 212, 198)), ("DukB1", (48, 78, 122), (100, 124, 150))):
+    for r, c, blek in (("DukG1", (46, 98, 68), (92, 128, 98)), ("DukR1", (116, 46, 40), (146, 94, 82)), ("DukV1", (206, 200, 180), (216, 212, 198)), ("DukB1", (50, 68, 92), (92, 108, 124))):
         h, w, u, v = ruta(r)
         j, i = np.mgrid[0:h, 0:w]
         vav = .5 + .25 * np.cos(i * math.pi / 1.5) * np.where((j // 3) % 2, 1, -1) + .25 * np.cos(j * math.pi / 1.5)
