@@ -1,9 +1,10 @@
 // Prov av granskningskartan med riktig server och klient. Ligger bara i ett tillfälligt provaddon (run_granskning.py), aldrig i kartmodden.
-// Klienten går den vanliga vägen in: fraktion CIV, utrustning, startplats. Sedan dörrprovet (SO_DorrMp) och en rundtur som mäter bildfrekvensen.
+// Klienten går den vanliga vägen in: fraktion (-soFrakt), utrustning, startplats. Sedan dörrprovet (SO_DorrMp) och en rundtur som mäter bildfrekvensen.
 class SO_GranskProv
 {
 	static bool s_bStart, s_bInne;
 	static int s_iTick, s_iPlats, s_iSek, s_iSumma, s_iMin = 9999, s_iT0;
+	static vector s_vStart;
 	static const ref array<vector> PLATSER = {@PLATSER@};
 
 	// servern: byt till uppdraget med kartmoddens egen mission header, en gång
@@ -15,7 +16,7 @@ class SO_GranskProv
 			string n = "ingen";
 			if (h)
 				n = h.m_sName;
-			Print("[SO] GP SERVER header " + n + " startplatser " + SCR_SpawnPoint.GetSpawnPointsForFaction("CIV").Count().ToString());
+			Print("[SO] GP SERVER header " + n + " startplatser " + SCR_SpawnPoint.GetSpawnPointsForFaction("CIV").Count().ToString() + " US " + SCR_SpawnPoint.GetSpawnPointsForFaction("US").Count().ToString());
 			return;
 		}
 		FileHandle f = FileIO.OpenFile("$profile:bytt.txt", FileMode.WRITE);
@@ -37,10 +38,17 @@ class SO_GranskProv
 			if (c)
 			{
 				s_bInne = true;
-				Print("[SO] GP KLIENT fick figur " + c.GetPrefabData().GetPrefabName() + " vid " + c.GetOrigin().ToString() + " efter " + s_iTick.ToString() + " s, fraktion " + c.GetFactionKey());
+				Print("[SO] GP KLIENT fick figur " + c.GetPrefabData().GetPrefabName() + " vid " + c.GetOrigin().ToString() + " efter " + s_iTick.ToString() + " s, fraktion " + c.GetFactionKey() + ", " + vector.DistanceXZ(c.GetOrigin(), s_vStart).ToString(-1, 1) + " m fran startplatsen");
 				return;
 			}
 			In(pc);
+			return;
+		}
+		if (System.IsCLIParam("soBaraIn"))
+		{
+			if (s_iPlats == 0)
+				Print("[SO] GP KLIENT klar");
+			s_iPlats++;
 			return;
 		}
 		if (!SO_DorrMp.Klar() || s_iPlats > PLATSER.Count())
@@ -74,7 +82,9 @@ class SO_GranskProv
 	{
 		if (s_iTick < 6 || s_iTick % 4 != 0)
 			return;
-		Faction f = GetGame().GetFactionManager().GetFactionByKey("CIV");
+		string nyckel;
+		System.GetCLIParam("soFrakt", nyckel);
+		SCR_Faction f = SCR_Faction.Cast(GetGame().GetFactionManager().GetFactionByKey(nyckel));
 		SCR_PlayerFactionAffiliationComponent fc = SCR_PlayerFactionAffiliationComponent.Cast(pc.FindComponent(SCR_PlayerFactionAffiliationComponent));
 		SCR_PlayerLoadoutComponent lc = SCR_PlayerLoadoutComponent.Cast(pc.FindComponent(SCR_PlayerLoadoutComponent));
 		SCR_RespawnComponent rc = SCR_RespawnComponent.Cast(pc.GetRespawnComponent());
@@ -86,14 +96,14 @@ class SO_GranskProv
 		}
 		if (fc.GetAffiliatedFaction() != f)
 		{
-			Print("[SO] GP KLIENT ber om fraktion " + fc.RequestFaction(f).ToString());
+			Print("[SO] GP KLIENT ber om fraktion " + nyckel + " valbar " + f.IsPlayable().ToString() + " skickat " + fc.RequestFaction(f).ToString());
 			return;
 		}
 		array<ref SCR_BasePlayerLoadout> l = {};
 		lm.GetPlayerLoadoutsByFaction(f, l);
 		if (l.IsEmpty())
 		{
-			Print("[SO] GP KLIENT fel: ingen utrustning for CIV");
+			Print("[SO] GP KLIENT fel: ingen utrustning for fraktionen");
 			return;
 		}
 		if (!lc.GetLoadout())
@@ -103,11 +113,12 @@ class SO_GranskProv
 		}
 		string vill;
 		System.GetCLIParam("soPlats", vill);
-		array<SCR_SpawnPoint> sp = SCR_SpawnPoint.GetSpawnPointsForFaction("CIV");
+		array<SCR_SpawnPoint> sp = SCR_SpawnPoint.GetSpawnPointsForFaction(nyckel);
 		foreach (SCR_SpawnPoint p : sp)
 		{
 			if (!p.GetSpawnPointName().StartsWith(vill))
 				continue;
+			s_vStart = p.GetOrigin();
 			SCR_SpawnPointSpawnData d = new SCR_SpawnPointSpawnData(lc.GetLoadout().GetLoadoutResource(), p.GetRplId());
 			Print("[SO] GP KLIENT ber om start vid " + p.GetSpawnPointName() + " " + rc.RequestSpawn(d).ToString() + " av " + sp.Count().ToString());
 			return;

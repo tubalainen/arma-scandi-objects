@@ -1,6 +1,6 @@
 # Granskningskartan: vad som står var
 
-Genererad av `tools/granskning/granskning.py`, ändra inte här. Numren är samma som på `karta.png` och i spelet. x och z är spelets koordinater.
+Genererad av `tools/granskning/granskning.py`, ändra inte här. Numren är samma som på `karta.png`. x och z är spelets koordinater.
 
 ## 1. Bostadshus
 
@@ -442,6 +442,10 @@ Genererad av `tools/granskning/granskning.py`, ändra inte här. Numren är samm
 | 379 | Sjöbod, vit (fishing shed, white) | `SO_Sjobod_01_Vit` | 1152 | 3540 |
 
 ## Startplatser
+
+- US, US - Utställningens början: x 926, z 2640
+
+Civila:
 
 - 01 Bostadshus: x 935, z 2642
 - 02 Garage, bodar och dass: x 1047, z 2658

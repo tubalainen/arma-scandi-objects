@@ -24,6 +24,7 @@ NAMN = "SO_Granskning"
 AGUID, WGUID, MGUID = "7E51D0C49A3B6F28", "6C2F8E17B4D05A93", "5D83A6F01C9E472B"
 TITEL = "Swedish Objects - Granskningskarta (TEST)"
 CIV = "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et"
+US_PUNKT = "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et"            # ägaren 2026-12-30
 UTELAMNAS = {"E_SO_Forskola_01_Backe": "gjord för sluttning, kartan är plan", "E_SO_Forskola_01_Gard_Backe": "gjord för sluttning, kartan är plan"}
 VATTEN = re.compile(r"^SO_(Sjobod|Bathus|Eka)_")
 START, SLUT = -235.0, 640.0
@@ -270,7 +271,7 @@ def skriv(fil, text):
     return U.skriv(fil, text)
 
 
-def skriv_modd(ting, spawn):
+def skriv_modd(ting, spawn, us):
     n = 0
     klasser = "".join(f"  %s {k}{'' if k == 'PC' else ' : PC'} {{\n  }}\n" for k in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     meta = lambda guid, rel, kl: f'MetaFileClass {{\n Name "{{{guid}}}{rel}"\n Configurations {{\n{klasser % ((kl,) * 6)} }}\n}}\n'  # noqa: E731
@@ -293,6 +294,9 @@ def skriv_modd(ting, spawn):
     for i, (a, x, z, yaw) in enumerate(spawn, 1):
         sp += (f'SCR_SpawnPoint SOG_Spawn_{i:02d} : "{CIV}" {{\n coords {U.tal(x)} {U.tal(U.mark(x, z) + .05)} {U.tal(z)}\n angles 0 {U.tal(yaw)} 0\n'
                f' m_Info SCR_UIInfo "{{56B4CC4ECACA2C37}}" {{\n  Name "{i:02d} {a}"\n }}\n}}\n')
+    x, z, yaw = us
+    sp += (f'SCR_SpawnPoint SOG_Spawn_US : "{US_PUNKT}" {{\n coords {U.tal(x)} {U.tal(U.mark(x, z) + .05)} {U.tal(z)}\n angles 0 {U.tal(yaw)} 0\n'
+           ' m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {\n  Name "US - Utställningens början"\n }\n}\n')
     vill["spawn"] = sp
     for f in lag.glob("*.layer"):
         if f.stem not in vill:
@@ -312,10 +316,7 @@ def skriv_modd(ting, spawn):
 }}
 ''')
     n += skriv(ADDON / f"Missions/{NAMN}.conf.meta", meta(MGUID, f"Missions/{NAMN}.conf", "CONFResourceClass"))
-    rader = "".join(f'\t\tL({t["nr"]}, {t["x"]:.1f}, {t["z"]:.1f}, {max(.3, min(t["ruta"][2] - t["ruta"][0], t["ruta"][3] - t["ruta"][1]) / 2 if t["hus"] else .3):.1f}, "{re.sub(chr(34), "", t["titel"])}");\n'
-                    for t in unika(ting))
-    mall = (HERE / "SO_GranskningSkylt.c").read_text(encoding="utf-8")
-    n += skriv(ADDON / "Scripts/Game/SO_GranskningSkylt.c", mall.replace("\t\t//@RADER@\n", rader))
+    n += skriv(ADDON / "Scripts/Game/SO_GranskningUS.c", (HERE / "SO_GranskningUS.c").read_text(encoding="utf-8"))
     return n
 
 
@@ -339,18 +340,20 @@ def main():
     sx, sz = strandplats(ting)
     v = [t for t in ting if t["avd"].startswith("Sjöbodar")]
     spawn.append(("Sjöbodar och båthus", sx, sz, math.degrees(math.atan2(np.mean([t["x"] for t in v]) - sx, np.mean([t["z"] for t in v]) - sz)) % 360))
+    ux, uz = U.varld(START - 6, 40.0)                       # fri plan bana väster om första huset
+    us = (float(ux), float(uz), U.BARING)
     # inget får stå i vägen: ingen ruta överlappar en annan, och spawnplatserna är fria
     fel = []
     rutor = [(a[0], r) for a in avdel for r in a[3]]
     for i, (_, r) in enumerate(rutor):
         fel += [f"krock {r} {o}" for _, o in rutor[i + 1:] if r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3]]
         fel += [f"spawn {a} i ruta" for a, s, q in gator if r[0] - 1.5 < s < r[2] + 1.5 and r[1] - 1.5 < q < r[3] + 1.5]
-    print("ändrade filer i modden:", skriv_modd(ting, spawn))
+    print("ändrade filer i modden:", skriv_modd(ting, spawn, us))
     TMP.mkdir(parents=True, exist_ok=True)
-    (TMP / "platser.json").write_text(json.dumps(dict(ting=ting, spawn=spawn), ensure_ascii=False, indent=0), encoding="utf-8")
+    (TMP / "platser.json").write_text(json.dumps(dict(ting=ting, spawn=spawn, us=us), ensure_ascii=False, indent=0), encoding="utf-8")
     sys.modules["granskning"] = sys.modules["__main__"]
     import blad
-    blad.skriv_allt(ting, u, spawn, avdel, bort)
+    blad.skriv_allt(ting, u, spawn, avdel, bort, us)
     print(f"{len(u)} numrerade objekt, {len(ting)} entiteter, banan s {START:.0f}..{avdel[-1][2]:.0f}")
     for a, s, e, r in avdel:
         print(f"  {a}: s {s:.0f}..{e:.0f}")

@@ -6,7 +6,7 @@ Skriv annars en rad per fel: nummer, vad som är fel, gärna en skärmbild. Hus 
 
 ## 1. Bostadshus
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 1 Trähus, falurött (wooden house, red)
 - [ ] 2 Bondgård, falurött (farmhouse, red)
@@ -18,7 +18,7 @@ Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, i
 
 ## 2. Garage, bodar och dass
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 8 Garage, vitt (garage, white)
 - [ ] 9 Garage, gult (garage, yellow)
@@ -31,7 +31,7 @@ Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, i
 
 ## 3. Lantbruk, industri och vattentorn
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 16 Ladugård (barn)
 - [ ] 17 Maskinhall, röd (machine shed, red)
@@ -42,7 +42,7 @@ Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, i
 
 ## 4. Kyrka, skola, förskola och polis
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 22 Kyrka (church)
 - [ ] 23 Skola (school)
@@ -55,7 +55,7 @@ Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, i
 
 ## 5. Butiker, bensinstation och kiosk
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 30 Livsmedelsbutik CIPCA (grocery store)
 - [ ] 31 Systembolaget (Swedish liquor store)
@@ -68,7 +68,7 @@ Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, i
 
 ## 6. Järnväg
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 38 Järnvägsstation, ljus (railway station)
 - [ ] 39 Järnvägsstation, röd (railway station)
@@ -423,7 +423,7 @@ Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, i
 
 ## 12. Sjöbodar och båthus vid stranden
 
-Titta i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, inget flyter eller sticker igenom.
+Leta efter fel i varje hus: dörrar, klotter, tavlor, skyltar, knappar, lampor, stegar, flyter eller sticker igenom.
 
 - [ ] 373 Båthus, rött (boathouse, red)
 - [ ] 374 Båthus, grått (boathouse, grey)

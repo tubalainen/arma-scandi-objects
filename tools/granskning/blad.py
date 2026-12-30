@@ -5,7 +5,7 @@ import granskning as K
 
 U = K.U
 FARG = ["#d9705f", "#e0a458", "#b98b5e", "#a58bc9", "#5fa8d3", "#7a8f6a", "#7fb8a4", "#e58fb1", "#f2c14e", "#6f8fd0", "#c9a27a", "#4b9fb5"]
-PUNKTER = ["Dörrar", "Klotter, tavlor, skyltar", "Knappar, lampor, stegar", "Inget flyter eller sticker igenom"]
+PUNKTER = ["Dörrar", "Klotter, tavlor, skyltar", "Knappar, lampor, stegar", "Flyter eller sticker igenom"]
 STRAND = "Sjöbodar och båthus vid stranden"
 
 
@@ -13,12 +13,12 @@ def avdnamn(u):
     return list(dict.fromkeys(t["avd"] for t in u))
 
 
-def karta(ting, u, spawn, avdel):
+def karta(ting, u, spawn, avdel, us):
     from PIL import Image, ImageDraw, ImageFont
     F = lambda n, fet=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if fet else "segoeui.ttf"), n)  # noqa: E731
     namn, sk = avdnamn(u), 9
     # rader på papperet: husen i tre, det lilla i en egen med större skala
-    rader = [(avdel[0][1], avdel[2][2], sk), (avdel[3][1], avdel[4][2], sk), (avdel[5][1], avdel[6][2], 14), (avdel[7][1], avdel[-1][2], 27)]
+    rader = [(avdel[0][1] - 11, avdel[2][2], sk), (avdel[3][1], avdel[4][2], sk), (avdel[5][1], avdel[6][2], 14), (avdel[7][1], avdel[-1][2], 27)]
     B = max(int((b - a) * s) for a, b, s in rader) + 90
     hojd = [int(82 * s) + 90 for _, _, s in rader]
     kol, radh = 4, 25
@@ -26,7 +26,7 @@ def karta(ting, u, spawn, avdel):
     im = Image.new("RGB", (B, 130 + sum(hojd) + 620 + lh), "#f7f5ef")
     d = ImageDraw.Draw(im)
     d.text((40, 20), "Swedish Objects: granskningskarta (TEST)", fill="#222", font=F(44, True))
-    d.text((40, 78), "Arlands flygplats, landningsbanan. Väster till vänster, norr uppåt. S = plats där man kan börja. Samma nummer visas överst på skärmen i spelet.", fill="#444", font=F(24))
+    d.text((40, 78), "Arlands flygplats, landningsbanan. Väster till vänster, norr uppåt. S = startplats för civila, US = startplats för US.", fill="#444", font=F(24))
     y0 = 130
     for (a, b, s), h in zip(rader, hojd):
         X, Y = lambda v: 40 + (v - a) * s, lambda q: y0 + 50 + (81 - q) * s                   # noqa: B023,E731
@@ -66,6 +66,10 @@ def karta(ting, u, spawn, avdel):
             if a <= sv < b:
                 d.ellipse([X(sv) - 15, Y(q) - 15, X(sv) + 15, Y(q) + 15], fill="#1d6f42")
                 d.text((X(sv), Y(q)), "S", fill="#fff", font=F(20, True), anchor="mm")
+        sv, q = U.till_sq([us[:2]])[0]
+        if a <= sv < b:
+            d.ellipse([X(sv) - 17, Y(q) - 17, X(sv) + 17, Y(q) + 17], fill="#1f4e9c")
+            d.text((X(sv), Y(q)), "US", fill="#fff", font=F(17, True), anchor="mm")
         y0 += h
     # stranden, i spelets väderstreck
     st = [t for t in u if t["avd"] == STRAND]
@@ -96,11 +100,11 @@ def karta(ting, u, spawn, avdel):
     im.save(K.UT / "karta.png", optimize=True)
 
 
-def lista(u, spawn, bort):
-    L = ["# Granskningskartan: vad som står var", "", "Genererad av `tools/granskning/granskning.py`, ändra inte här. Numren är samma som på `karta.png` och i spelet. x och z är spelets koordinater.", ""]
+def lista(u, spawn, bort, us):
+    L = ["# Granskningskartan: vad som står var", "", "Genererad av `tools/granskning/granskning.py`, ändra inte här. Numren är samma som på `karta.png`. x och z är spelets koordinater.", ""]
     for i, n in enumerate(avdnamn(u), 1):
         L += [f"## {i}. {n}", "", "| Nr | Namn | Prefab | x | z |", "|---|---|---|---|---|"] + [f"| {t['nr']} | {t['titel']} | `{t['namn']}` | {t['x']:.0f} | {t['z']:.0f} |" for t in u if t["avd"] == n] + [""]
-    L += ["## Startplatser", "", *[f"- {i:02d} {a}: x {x:.0f}, z {z:.0f}" for i, (a, x, z, _) in enumerate(spawn, 1)], "", "## Inte uppställda", "", *[f"- `{n}`: {v}" for n, v in bort], ""]
+    L += ["## Startplatser", "", f"- US, US - Utställningens början: x {us[0]:.0f}, z {us[1]:.0f}", "", "Civila:", "", *[f"- {i:02d} {a}: x {x:.0f}, z {z:.0f}" for i, (a, x, z, _) in enumerate(spawn, 1)], "", "## Inte uppställda", "", *[f"- `{n}`: {v}" for n, v in bort], ""]
     U.skriv(K.UT / "lista.md", "\n".join(L))
     f = io.StringIO()
     w = csv.writer(f, delimiter=";", lineterminator="\n")
@@ -118,7 +122,7 @@ def checklista(u):
         ts = [t for t in u if t["avd"] == n]
         stor = any(t["hus"] for t in ts)
         kropp.append(f"<details {'open' if i == 1 else ''}><summary>{i}. {E(n)} ({len(ts)} st)</summary>")
-        M += [f"## {i}. {n}", ""] + (["Titta i varje hus: " + ", ".join(p.lower() for p in PUNKTER) + ".", ""] if stor else [])
+        M += [f"## {i}. {n}", ""] + (["Leta efter fel i varje hus: " + ", ".join(p.lower() for p in PUNKTER) + ".", ""] if stor else [])
         for t in ts:
             data.append([t["nr"], t["titel"]])
             val = "".join(f"<label><input type=checkbox data-p='{E(p)}'>{E(p)}</label>" for p in (PUNKTER if t["hus"] else [])) or ""
@@ -133,7 +137,7 @@ def checklista(u):
 .rad{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0}.val{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0}.ok{font-weight:600;color:#1d6f42}.txt{width:100%;box-sizing:border-box;padding:7px;font:inherit}
 em{color:#a33}.bar{position:sticky;top:0;background:#f7f5ef;padding:10px 0;border-bottom:1px solid #ccc}button{font:inherit;padding:8px 16px;margin-right:8px}textarea{width:100%;height:180px;box-sizing:border-box}</style>
 <h1>Checklista: Swedish Objects granskningskarta</h1>
-<p>Gå runt på kartan. Numret på det du står vid syns överst på skärmen i spelet och på karta.png. Kryssa <b>OK</b> om allt är bra. Är något fel: kryssa vad och skriv en kort rad. Svaren sparas i webbläsaren medan du håller på.</p>
+<p>Gå runt på kartan. Välj US för att börja vid utställningens början, eller civil för att välja bland tolv startplatser. Numren står på karta.png. Kryssa <b>OK</b> om allt är bra. Är något fel: kryssa vad och skriv en kort rad. Svaren sparas i webbläsaren medan du håller på.</p>
 <p><b>I varje hus:</b> öppna och stäng alla dörrar, gå upp på alla våningar. Titta om klotter, tavlor och skyltar sitter rätt på väggen. Prova knappar, lampor och stegar. Se efter om något flyter i luften, sticker igenom en vägg eller spärrar vägen.</p>
 <div class=bar><button id=k>Kopiera svaret</button><span id=s></span></div>@KROPP@<h2>Övrigt</h2><textarea id=o placeholder="Annat du såg, till exempel hack eller låg bildfrekvens"></textarea><h2>Svaret att skicka</h2><textarea id=ut readonly></textarea>
 <script>
@@ -148,8 +152,8 @@ document.addEventListener('input',upp);document.getElementById('k').onclick=()=>
     U.skriv(K.UT / "checklista.html", sida.replace("@KROPP@", "\n".join(kropp)))
 
 
-def skriv_allt(ting, u, spawn, avdel, bort):
+def skriv_allt(ting, u, spawn, avdel, bort, us):
     K.UT.mkdir(exist_ok=True)
-    karta(ting, u, spawn, avdel)
-    lista(u, spawn, bort)
+    karta(ting, u, spawn, avdel, us)
+    lista(u, spawn, bort, us)
     checklista(u)

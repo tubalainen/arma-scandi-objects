@@ -64,10 +64,10 @@ def kolla():
     sp = [e for e in E if e.startswith("SOG_Spawn_")]
     ovr = [e for e in E if e not in sp]
     logg = loggfel(wb.console_log(TMP / "inspect/profile"))
-    text = f"{len(d['ting'])} entiteter väntade, fel {len(fel)}, startplatser {len(sp)} av {len(d['spawn'])}, okända {ovr[:5]}\n" + "\n".join(fel[:60]) + f"\nLOGGFEL om våra filer: {len(logg)}\n" + "\n".join(logg[:60])
+    text = f"{len(d['ting'])} entiteter väntade, fel {len(fel)}, startplatser {len(sp)} av {len(d['spawn']) + 1}, okända {ovr[:5]}\n" + "\n".join(fel[:60]) + f"\nLOGGFEL om våra filer: {len(logg)}\n" + "\n".join(logg[:60])
     (TMP / "kolla.txt").write_text(text, encoding="utf-8")
     print(text, flush=True)
-    return not fel and len(sp) == len(d["spawn"])
+    return not fel and len(sp) == len(d["spawn"]) + 1
 
 
 def vyer():
@@ -188,9 +188,9 @@ def prov():
             print("servern kom inte igång med uppdraget\n" + "\n".join(l[-200:] for l in wb.console_log(prof["server"]).splitlines()[-25:]))
             return False
         time.sleep(6)
-        for n, plats, tak in (("klient1", "01", "120"), ("klient2", "12", "30")):
+        for n, frakt, plats, tak in (("klient1", "US", "US", "120"), ("klient2", "US", "US", "30"), ("klient3", "CIV", "12", "30")):   # 2 och 3 ansluter sent
             t0 = time.time()
-            c = start(n, SPEL, ["-client", "-window", "-noSound", "-username", "SO_" + n, "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", tak, "-forceupdate", "-soPlats", plats])
+            c = start(n, SPEL, ["-client", "-window", "-noSound", "-username", "SO_" + n, "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", tak, "-forceupdate", "-soFrakt", frakt, "-soPlats", plats, *(["-soBaraIn"] if n == "klient3" else [])])
             slut = r"Client event Disconnected|SCRIPT +\(E\)"
             inne = vanta(c, n, r"GP KLIENT fick figur|" + slut, 240)
             tider[n] = round(time.time() - t0)
@@ -199,6 +199,9 @@ def prov():
             fonster(c.pid, bas / f"{n}_inne.png")
             print(n, "klar", vanta(c, n, r"GP KLIENT klar|" + slut, 600), time.strftime("%H:%M:%S"), flush=True)
             fonster(c.pid, bas / f"{n}_slut.png")
+            if n == "klient2" and c.poll() is None:             # klient 1 stannar kvar hela provet
+                c.kill()
+                c.wait()
         kvar = [n for n, p in zip(prof, procs) if p.poll() is None]
         print("lever fortfarande:", kvar)
     finally:
@@ -212,8 +215,8 @@ def prov():
 
 def las():
     bas = Path((TMP / "senaste.txt").read_text(encoding="utf-8"))
-    L = {n: wb.console_log(bas / n) for n in ("server", "klient1", "klient2") if (bas / n).exists()}
-    ok, T, A = len(L) == 3, collections.defaultdict(dict), collections.defaultdict(dict)
+    L = {n: wb.console_log(bas / n) for n in ("server", "klient1", "klient2", "klient3") if (bas / n).exists()}
+    ok, T, A = len(L) == 4, collections.defaultdict(dict), collections.defaultdict(dict)
     ALLVAR = re.compile(r"RplCreationError|Number of items mismatch|Client event Disconnected|SCRIPT +\(E\)|DM KLIENT fel|GP KLIENT fel|JIP error|kicked", re.I)
     for n, t in L.items():
         for l in t.splitlines():
@@ -222,6 +225,11 @@ def las():
         illa, eget = sorted({l[-220:] for l in t.splitlines() if ALLVAR.search(l)}), loggfel(t)
         print(f"{n}: allvarliga {len(illa)}, loggfel om våra filer {len(eget)}", *illa[:15], *eget[:15], sep="\n   ")
         ok &= not illa
+        if n != "server":
+            m = re.search(r"GP KLIENT fick figur .* fraktion (\S+), (\S+) m fran startplatsen", t)
+            inne = bool(m) and m[1] == ("CIV" if n == "klient3" else "US") and float(m[2]) < 12
+            print(f"{n}: {'kom in rätt' if inne else 'KOM INTE IN RÄTT'}")
+            ok &= inne and "GP KLIENT klar" in t
         for m in re.finditer(r"\[SO\] DA (?:SERVER|KLIENT fore) (\d+) (\S+) (\S+) (\S+) (\S+)", t):
             A[n][(int(m[1]), *(float(m[i]) for i in (2, 3, 4)))] = float(m[5])
         for m in re.finditer(r"\[SO\] DM (SERVER|KLIENT) (\d+) (\d+) (\d+) \S (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+) (\S+)", t):

@@ -82,3 +82,10 @@ SCR_SpawnPoint SOG_Spawn_12 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_
   Name "12 Sjöbodar och båthus"
  }
 }
+SCR_SpawnPoint SOG_Spawn_US : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ coords 926.476 39.05 2639.641
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "US - Utställningens början"
+ }
+}
