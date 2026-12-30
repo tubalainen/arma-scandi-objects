@@ -224,8 +224,8 @@ def meny():
         h = y1 - y0; br, m = h * 4 // 3, (x0 + x1) // 2; p = SRC / d / f"{n}.tif"; p.parent.mkdir(parents=True, exist_ok=True); im.crop((X := round(m - br / 2 + br * (u[0] - u[2] / 2)), Y := round(y0 + h * (u[1] - u[2] / 2)), X + round(br * u[2]), Y + round(h * u[2]))).resize((400, 300), Image.LANCZOS).save(p); L.append(p)
         bildmeta.meta(p, guid=K.gid("BILD" + n)); p.with_suffix(".edds").unlink(missing_ok=True)
     shutil.rmtree(SRC / "Scripts", ignore_errors=True); las = K.WBQ / "wb.lock"; assert las.exists() and las.read_text(encoding="utf-8").split("|")[0].strip() == K.SESSION, "importen kräver kölåset"
-    skriv(TMP / "meny.txt", "".join(f"rebuild|{p}\n" for p in L)); K.gproj(False)          # rebuild, inte import_asset.py --texture: det skriver över .meta
-    try: r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", str(SRC), "--input", str(TMP / "meny.txt"), "--work", str(TMP / "imp_meny"), "--session", K.SESSION, "--timeout", "600", "--close-when-built", *[a for p in L for a in ("--expect-file", str(p.with_suffix(".edds")))], "--", "-wbbStay", "1"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    skriv(TMP / "import.txt", "".join(f"rebuild|{p}\n" for p in L)); K.gproj(False)          # rebuild, inte import_asset.py --texture: det skriver över .meta
+    try: r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", str(SRC), "--input", str(TMP / "import.txt"), "--work", str(TMP / "imp_meny"), "--session", K.SESSION, "--timeout", "600", "--close-when-built", *[a for p in L for a in ("--expect-file", str(p.with_suffix(".edds")))], "--", "-wbbStay", "1"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     finally: K.gproj(True)
     fel = bildmeta.fel(L[0].parent); print(r.stdout[-1200:], r.stderr[-800:], "menybilder", len(L), "fel", fel, flush=True); return r.returncode == 0 and not fel
 
