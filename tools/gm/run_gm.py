@@ -24,6 +24,7 @@ sys.path[:0] = [str(HERE), str(KIT)]
 import importlib  # noqa: E402
 import gm_objekt  # noqa: E402
 import gor_e  # noqa: E402
+import bildmeta  # noqa: E402
 import wb  # noqa: E402
 
 SESSION = "nordic-gmmeny"
@@ -276,14 +277,30 @@ def beskar():
 
 
 def imp():
-    args = [PY, KIT / "import_asset.py", "--project", KOPIA]
+    ny = []
     for f in sorted((KOPIA / BILD).glob("*.tif")):
         edds = f.with_suffix(".edds")
-        if edds.exists() and edds.stat().st_mtime > f.stat().st_mtime:
+        if not bildmeta.meta(f, BILD) and edds.exists() and edds.stat().st_mtime > f.stat().st_mtime:
             continue
         edds.unlink(missing_ok=True)                        # byggs om; .meta (GUID) är kvar
-        args += ["--texture", f]
-    run(args + ["--work", TMP / "imp", "--session", SESSION, "--timeout", "600"])
+        ny.append(f)
+    for i in range(0, len(ny), 100):                        # fler ryms inte på Windows kommandorad
+        del_ = ny[i:i + 100]
+        for f in del_:
+            os.utime(f)
+        # "rebuild", inte import_asset.py --texture: det jobbet väljer importklass efter filnamnet och skriver över vår .meta (#48)
+        write(TMP / "import.txt", "".join(f"rebuild|{f}\n" for f in del_))
+        run([PY, KIT / "wb.py", "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", KOPIA,
+             "--input", TMP / "import.txt", "--work", TMP / "imp", "--session", SESSION, "--timeout", "600", "--close-when-built",
+             *[a for f in del_ for a in ("--expect-file", f.with_suffix(".edds"))], "--", "-wbbStay", "1"])
+        kolla({f.stem for f in del_})
+    kolla({f.stem for f in (KOPIA / BILD).glob("*.tif")})
+
+
+def kolla(namn):
+    """Stoppar om bilderna inte blev sRGB: annars urtvättade eller gråa i listan."""
+    if fel := [x for x in bildmeta.fel(KOPIA / BILD) if x.split(".edds")[0] in namn]:
+        raise RuntimeError(f"{len(fel)} fel: " + "; ".join(fel[:6]))
 
 
 def spel():

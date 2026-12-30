@@ -1,0 +1,169 @@
+"""1.0.11: python slapp.py <steg,...> under ko-namnet nordic-publik. torr = bara provaddonet."""
+import hashlib, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+L = Path(__file__).resolve().parents[1]; R = L / "repo"; S = L.parents[1]; KIT = Path("Q:/Claude/workbench-api-baseline/tools"); WBQ = Path("Q:/Claude/wb"); Q = WBQ / "queue.txt"
+os.environ["WBB_LOCK"] = str(WBQ / "wb.lock"); os.environ["PYTHONIOENCODING"] = "utf-8"
+sys.path[:0] = [str(KIT), str(R / "tools/utstallning"), str(R / "tools/publicering"), str(R / "tools/mpprov")]
+sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytecode = True
+import wb, pak
+ME = "nordic-publik"; PY = sys.executable; MOD = R / "mod/SkandinaviskaObjekt"; UT = R / ".tmp/publik/SkandinaviskaObjekt"; PACK = R / ".tmp/publik_packad/SkandinaviskaObjekt"; GAMMAL = S / ".tmp/publik_packad/SkandinaviskaObjekt"
+P = L / "prov"; GUID, VARLD = "5A07E57A11D1DB10", "5A07E57A11D1DB11"
+VER = "1.0.11"; ANT = 381
+ren = lambda p: p.read_text(encoding="utf-8-sig").replace("\r", "")
+def skriv(p, t): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8", newline="\n")
+def sub(*a, env=None):
+    r = subprocess.run([PY, *map(str, a)], cwd=R, text=True, encoding="utf-8", errors="replace", capture_output=True, env={**os.environ, **(env or {})})
+    print((r.stdout + r.stderr)[-5000:], "exit", r.returncode, flush=True); return r
+sha = lambda: hashlib.sha256((PACK / "data.pak").read_bytes()).hexdigest()
+conf = lambda t: re.findall(r'"(\{[0-9A-F]{16}\}[^"]+)"', t)
+CONF = "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
+HUS = ["SO_Polishus_SE", "SO_Korvkiosk_01", "SO_Systembolaget_01", "SO_Bensinstation_Mackapar", "SO_Lanthandel_01", "SO_Station_01", "SO_Lekplats_01", "SO_Fabrik"]
+
+def nya():
+    g = subprocess.run(["git", "-C", str(R), "show", f"ec34165:mod/SkandinaviskaObjekt/{CONF}"], capture_output=True, check=True).stdout.decode("utf-8")
+    return [x for x in conf(ren(MOD / CONF)) if x not in set(conf(g))]
+
+def objekt():
+    alla = conf(ren(MOD / CONF)); nam = lambda r: Path(r.split("}")[1]).stem[2:]; ut = []
+    stora = [r for r in alla if nam(r) in HUS] + [r for r in nya() if re.search(r"SO_Forskol", nam(r))]
+    assert len(stora) >= len(HUS) + 4, stora
+    sma = [r for r in nya() if r not in stora] + [r for r in alla if "Flaggstang" in r and r not in nya()]
+    for i, r in enumerate(stora): ut.append(f"{nam(r)} {r} {1400 + 65 * (i % 5)} {2700 + 65 * (i // 5)} {45 if 'Gard' in r or 'gard' in r else 12} {int('Forskol' in r)}")
+    for i, r in enumerate(sma): ut.append(f"{nam(r)} {r} {1395 + 10 * (i % 28)} {2900 + 10 * (i // 28)} 3 {int(i % 28 == 27 or bool(re.search('Flaggstang|Fontan', r)))}")     # sista kolumnen har plats att flytta sig
+    return ut
+
+def torr():
+    import utstallning as U
+    o = objekt(); src = P / "SO_Slapp"; shutil.rmtree(src, ignore_errors=True)
+    skriv(src / "addon.gproj", f'GameProject {{\n ID "SO_Slapp"\n GUID "{GUID}"\n TITLE "Slapprov"\n Dependencies {{\n  "58D0FB3206B6F859"\n  "4011137F1A614505"\n }}\n}}\n')
+    skriv(src / "Scripts/Game/SO_Slapp.c", ren(L / "kod/SO_Slapp.c").replace("@OBJ@", ",\n".join(f'"{x}"' for x in o)).replace("@GUBBPLATS@", "1530 0 2885"))
+    k = "".join(f"  ENTResourceClass {k}{'' if k == 'PC' else ' : PC'} {{\n  }}\n" for k in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
+    skriv(src / "Worlds/SO_Slapp.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n'); skriv(src / "Worlds/SO_Slapp.ent.meta", f'MetaFileClass {{\n Name "{{{VARLD}}}Worlds/SO_Slapp.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(src / "Worlds/SO_Slapp_Layers/default.layer", "")
+    print(len(o), "objekt i provet,", len(nya()), "nya"); return True
+
+def bild():
+    """Menybild som slutar pa _H blir gra vid import. Importera under annat namn i ett litet eget addon och ta over filen och fargtypen."""
+    n, d = "SO_Gardesgard_Ande_H", "UI/Textures/EditorPreviews/SkandinaviskaObjekt"; a = P / "SO_BildImp"; shutil.rmtree(a, ignore_errors=True)
+    skriv(a / "addon.gproj", 'GameProject {\n ID "SO_BildImp"\n GUID "5A07E57A11D1DB20"\n TITLE "Bildimport"\n Dependencies {\n  "58D0FB3206B6F859"\n }\n}\n')
+    t = a / d / (n + "_Farg.tif"); t.parent.mkdir(parents=True); shutil.copyfile(MOD / d / (n + ".tif"), t)
+    r = sub(KIT / "import_asset.py", "--project", a, "--texture", t, "--work", P / "imp", "--session", ME, "--timeout", "300")
+    b = t.with_suffix(".edds").read_bytes(); ref = (MOD / d / "SO_Gardesgard_Ande_V.edds").read_bytes(); assert len(b) == len(ref) and b[128] == ref[128], (len(b), len(ref), b[128], ref[128])
+    mf = MOD / d / (n + ".edds.meta"); g, ny = ren(mf), ren(Path(str(t.with_suffix(".edds")) + ".meta")); assert "OneChannel" not in ny
+    ny = re.sub(r'Name "[^"]+"', lambda _: re.search(r'Name "[^"]+"', g)[0], ny, count=1); mf.write_text(ny, encoding="utf-8", newline="\n"); (MOD / d / (n + ".edds")).write_bytes(b); return True
+
+def pack():
+    g = sub(R / "tools/publicering/bygg_publik.py"); (L / "bygg.log").write_text(g.stdout + g.stderr, encoding="utf-8")
+    if g.returncode or "ej importerad" in g.stdout: return False
+    return sub(KIT / "wb.py", "pack", UT, PACK, "--session", ME).returncode == 0 and jamfor()
+
+def jamfor():
+    ext = {".et", ".xob", ".edds", ".c", ".conf", ".emat", ".layout", ".ptc", ".acp"}; las = lambda d: pak.entries(str(d / "data.pak")); m, o = las(PACK); m0, o0 = las(GAMMAL); norm = lambda e: e[0].replace("\\", "/").lower()
+    ip, i0 = {norm(e): e for e in o}, {norm(e): e for e in o0}; disk = {p.relative_to(UT).as_posix().lower(): p for p in UT.rglob("*") if p.is_file()}
+    fel = ["ej pa disk " + n for n in ip if n not in disk] + ["ej i pak " + n for n in disk if n not in ip and Path(n).suffix in ext]
+    fel += ["olika " + n for n, e in ip.items() if n in disk and Path(n).suffix in ext and pak.read(m, *e[1:4]) != disk[n].read_bytes()]
+    fel += ["namn " + n for n in ip if re.search(r"so_alko|polishus_(no|dk|fi)|_(no|dk|fi)\.|so_test|debug", n)] + ["FORSVUNNEN " + n for n in i0 if n not in ip]
+    andrad = [n for n, e in i0.items() if n in ip and pak.read(m0, *e[1:4]) != pak.read(m, *ip[n][1:4])]; skriv(L / "andrade.txt", "\n".join(andrad)); skriv(L / "nyfiler.txt", "\n".join(n for n in ip if n not in i0))
+    g = (PACK / "addon.gproj").read_text(encoding="utf-8-sig"); fel += [] if 'TITLE "Swedish Objects"' in g and '"4011137F1A614505"' in g else ["gproj"]
+    n = len(list((UT / "PrefabsEditable").rglob("E_*.et"))); fel += [] if n == ANT else [f"E_ {n}"]
+    print("JAMFOR", len(ip), "filer, forra", len(i0), "andrade", len(andrad), andrad[:25], round((PACK / "data.pak").stat().st_size / 1e6, 1), "MB fel", len(fel), fel[:12], "sha", sha(), flush=True); return not fel
+
+def gmkopia():
+    v = MOD / "Worlds"; v.mkdir(exist_ok=True); f = v / "SO_Test_GM.ent"; shutil.copyfile(S / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent", f)
+    try: r = sub(R / "tools/gm/run_gm.py", "nu", "kopia,gen")
+    finally: f.unlink(); v.rmdir()
+    return r.returncode == 0 and "STEG FEL" not in r.stdout and "inga fel" in r.stdout
+
+def gm():
+    r = sub(R / "tools/gm/run_gm.py", "nu", "spel", env={"GM_SPEL": r"Miljo|Fsk|Forskol|Flaggstang|Lanthandel_01|SO_Fabrik"}); (L / "gm.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+    t = r.stdout; f = R / ".tmp/gmmeny/spel_console.log"; c = f.read_text(encoding="utf-8", errors="replace") if f.exists() else "SCRIPT    (E)"; m = re.search(r"GMT resultat (\d+) av (\d+)", t)
+    ok = bool(m and m[1] == m[2] and "GMT tab count OK" in t and "BEROENDE OK" in t and "SPEL KLART" in t and "SCRIPT    (E)" not in c); print("GM", "GODKANT" if ok else "FOLL", m and m[0]); return ok
+
+def nat():
+    import run_mpprov as M
+    h0 = sha(); ut = P / "packad/SO_Slapp"; shutil.rmtree(ut, ignore_errors=True); ut.parent.mkdir(parents=True, exist_ok=True); torr()
+    if sub(KIT / "wb.py", "pack", P / "SO_Slapp", ut, "--session", ME, "--addons-dir", PACK.parent).returncode: return False
+    bas, procs, prof = P / "kor" / time.strftime("%H%M%S"), {}, {}
+    logg = lambda n: wb.console_log(prof[n])
+    def start(n, exe, extra):
+        prof[n] = bas / n; prof[n].mkdir(parents=True)
+        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), "-addonsDir", f"{P / 'packad'},{PACK.parent}", "-addons", GUID, "-soSlapp"], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
+    def vanta(n, ok, tid):
+        t0 = time.time()
+        while time.time() - t0 < tid and all(p.poll() is None for p in procs.values()):
+            if re.search(ok, logg(n)): return True
+            time.sleep(1)
+        return bool(re.search(ok, logg(n)))
+    fel = []
+    try:
+        start("server", M.SRV, ["-server", "Worlds/SO_Slapp.ent", "-maxFPS", "60"])
+        if not vanta("server", r"\[SO\] SL start server", 180): print("servern startade inte\n", logg("server")[-3000:]); return False
+        time.sleep(10)
+        for n in ("klient1", "klient2"):
+            start(n, M.SPEL, ["-client", "-window", "-screenwidth", "960", "-screenheight", "540", "-noSound", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n])
+            if not vanta(n, "SL KLIENT redo|Client event Disconnected|RplCreationError", 480) or "KLIENT redo" not in logg(n): fel.append(n + " blev inte redo"); break
+        if not fel and not vanta("server", "SL SERVER ALLT KLART", 420): fel.append("faserna blev inte klara")
+        time.sleep(5); fel += [n + " avslutades" for n, p in procs.items() if p.poll() is not None]
+    finally:
+        for p in list(procs.values())[::-1]:
+            if p.poll() is None: p.kill(); p.wait()
+    fel += doma(bas); fel += [] if sha() == h0 else ["paketet andrades"]
+    print("NAT", "FEL " + "; ".join(fel)[:3000] if fel else "GODKANT", "sha256", h0, bas.name, flush=True); return not fel
+
+# Forklarade skillnader (2026-12-29), allt annat ar fortfarande fel:
+# ruinen: spelets ruin av baracken saknar tva av husets materialplatser, spelet hoppar over bytet
+# fontanerna: vattnets partiklar har ingen modell pa en server utan skarm, antalet delar ar lika
+# stationen: en del som bara finns hos klienter, exakt samma 421 mot 420 i de godkanda proven av 1.0.9
+RUIN = re.compile(r"Can't remap '\S+Barracks_01_Ruin\.xob' material from 'Barracks_01_EXT_(Roof|Details)'")
+def kand(o, x):
+    k1, k2, s = (re.findall(r"-?\d+\.?\d*", x[n]) for n in ("KLIENT1", "KLIENT2", "SERVER"))
+    if k1 != k2: return False
+    if o in ("SO_Fontan_01", "SO_Fontan_02"): return int(k1[0]) == int(s[0]) + 1 and k1[1:] == s[1:]
+    return o == "SO_Station_01" and (k1[1], s[1]) == ("421", "420") and k1[2:4] == s[2:4]
+def doma(bas):
+    fel, B = [], {}
+    for n in ("server", "klient1", "klient2"):
+        if not (bas / n).exists(): continue
+        t = wb.console_log(bas / n); fel += [f"{n}: {x}" for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t] + [f"{n}: {x[:160]}" for x in sorted(set(re.findall(r"SL (FEL .*)", t)))]
+        v = sorted({x.split("  ", 1)[-1][:230] for x in t.splitlines() if "(E)" in x and re.search(r"SO_|Nordic|4011137F1A614505", x) and not RUIN.search(x)}); print("LOGG", n, len(v), v[:8]); fel += [f"{n}: {len(v)} loggfel"] if v else []
+        for s, f, o, r in re.findall(r"SL BILD (\S+) (\d) (\S+) (saknas|delar.*)", t): B.setdefault((int(f), o), {})[s] = r
+    sid = sorted({s for x in B.values() for s in x}); print("sidor", sid, "rader", len(B)); fel += [] if len(sid) == 3 else ["inte tre sidor i jamforelsen"]
+    tal = lambda r: None if r == "saknas" else [float(x) for x in re.findall(r"-?\d+\.?\d*", r)]
+    for (f, o), x in sorted(B.items()):
+        a = [tal(x.get(s, "saknas")) for s in sid]
+        if f in (1, 2, 3, 4) and any(y is None for y in a): fel.append(f"fas {f} {o}: saknas hos {[s for s, y in zip(sid, a) if y is None]}"); continue
+        if f == 6 and any(y is not None for y in a): fel.append(f"fas 6 {o} kvar hos {[s for s, y in zip(sid, a) if y is not None]}"); continue
+        if f == 5 or None in a: continue
+        if kand(o, x): continue
+        for y in a[1:]:                                             # delar, (alla), dorrar, lage, mitt
+            if any(abs(y[i] - a[0][i]) > .11 for i in (0, 2, 3, 4, 5, 6)): fel.append(f"fas {f} {o} olika: {x}"); break
+    return fel
+
+def publicera():
+    import run_provpack as RP
+    d = re.findall(r"^NAT GODKANT sha256 (\w+)", "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in L.glob("slot*.log")), re.M)
+    if sha() not in d: print("paketet ar inte det provade"); return False
+    if not jamfor(): return False
+    RP.UT, RP.PACK = UT, PACK; return RP.publicera(VER, str(R / f"publicering_{VER}/andringar.txt")) == 0
+
+def rader(): return [r.lstrip("\ufeff").split("|")[0].strip() for r in Q.read_text(encoding="utf-8-sig", errors="replace").splitlines() if r.strip() and not r.startswith("#")]
+if __name__ == "__main__":
+    if sys.argv[1] in ("torr", "jamfor"): raise SystemExit(not globals()[sys.argv[1]]())
+    if sys.argv[1] == "doma": print(doma(P / "kor" / sys.argv[2])); raise SystemExit
+    steg = sys.argv[1].split(","); assert all(s in globals() for s in steg); t0 = time.time() - 2
+    try:
+        while True:
+            r = rader(); go = (WBQ / "go.txt").read_text(encoding="utf-8-sig", errors="replace").split("|")[0].strip()
+            if ME not in r: raise SystemExit("koraden ar borta")
+            if r[0] == ME and go == ME and (WBQ / "go.txt").stat().st_mtime > t0 and not (WBQ / "wb.lock").exists(): break
+            time.sleep(3)
+        print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
+        if "armareforger" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout.lower(): raise SystemExit("spelet eller Workbench kor redan")
+        with (__import__("contextlib").nullcontext() if steg == ["publicera"] else wb.WorkbenchLock(WBQ / "wb.lock", ME)):
+            for s in steg:
+                t = time.time()
+                try: ok = globals()[s]()
+                except Exception as ex: print("STEG FEL", s, repr(ex)); ok = False
+                print(f"== {s}: {'OK' if ok else 'INTE GODKANT'} {time.time() - t:.0f} s", flush=True)
+                if not ok and s in ("bild", "pack", "gmkopia"): break
+    finally:
+        Q.write_bytes(b"".join(x for x in Q.read_bytes().splitlines(keepends=True) if x.split(b"|")[0].strip() != ME.encode())); print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
