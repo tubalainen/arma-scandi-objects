@@ -147,9 +147,9 @@ for sx in (-1, 1):
     d.trad([(x + .04 * sx, .0, 2.30), (x + sx * .28, .05, 1.25), (x + sx * .62, .10, -.02)], .0042, REP, 8, mjuk=10)      # stag ned till en pinne
     P_, F_, A_ = d.stock((x + sx * .66, .105, -.22), (x + sx * .60, .098, .13), .017, .015, 60 + sx, .01, 10, 12, 1, 0.)
     s.objekt("pinne", P_, F_, TR, {k: (np.broadcast_to(v, (len(P_),)) if np.ndim(v) == 0 else v) for k, v in A_.items()}, blender=True)
-XS = np.linspace(-L + .04, L - .04, 61)
+XS = np.linspace(-L - .012, L + .012, 61)
 d.trad([(x, .0, lina(x)) for x in XS], .0046, REP, 10)
-sl = [(x, .010 * math.sin(x * 4.4), lina(x) - .010 - .012 * abs(math.sin(x * 5.2))) for x in np.linspace(-L + .02, L - .02, 121)]
+sl = [(x, .010 * math.sin(x * 4.4), lina(x) - .010 - .012 * abs(math.sin(x * 5.2))) for x in np.linspace(-L - .010, L + .010, 121)]
 d.trad(sl, .0030, SLADD, 8)
 for x in np.arange(-2.2, 2.3, .44):                                         # sladden är surrad vid linan med snöre
     d.trad([(x + .002 * v, .0095 * math.cos(v * 2.2), lina(x) - .009 + .0165 * math.sin(v * 2.2)) for v in np.linspace(0, 8, 31)], .0011, REP, 5)
@@ -157,5 +157,5 @@ for x, vr, typ, bi, R, fro in ((-1.86, .20, "rand", "rand1", .098, 1), (-1.02, -
     lykta(x, lina(x), vr, typ, bi, R, fro)
 print("bygge", round(time.time() - t0), "s", flush=True)
 B = "_tand" if TAND else ""
-d.kor("kraftlyktor" + B, "kraft" + B, {"fram": ((0, -9.6, 1.55), (0, 0, 1.30), 52), "snett": ((-5.6, -5.6, 1.6), (.12, 0, 1.40), 50), "ansikten": ((-.5, -2.4, 1.74), (-.5, 0, 1.86), 50), "nara": ((.95, -1.1, 1.80), (.93, 0, 1.86), 50)})
+d.kor("kraftlyktor" + B, "kraft" + B, {"fram": ((0, -9.6, 1.55), (0, 0, 1.55), 52), "snett": ((-5.6, -5.6, 1.6), (.0, 0, 1.62), 48), "ansikten": ((-.5, -2.4, 1.74), (-.5, 0, 1.86), 50), "nara": ((.95, -1.1, 1.80), (.93, 0, 1.86), 50)})
 print("KLAR", round(time.time() - t0), "s")

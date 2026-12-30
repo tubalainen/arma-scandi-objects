@@ -881,3 +881,12 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - `SO_LampComponent` skriver över ljusets färg när spelet körs. Svaga skyltlampor med egen färg ska vara utan den.
 - Ett stort hus ligger kvar i serverns lista en stund efter rivningen. Vänta 40 s innan servern jämförs med klienten.
 - Lillbergas ruin har ingen blå sockel: den skulle kräva en egen ruinmodell (#25).
+
+## Rendering: en åt gången på hela datorn (2026-12-30)
+
+- Kör varje rendering och varje bakning på grafikkortet genom `python tools\miljo\rendera.py <kommando ...>`. Ett objekt per omgång, så att andra trådar kommer emellan.
+- Låsfil: `.tmp\render.lock` i projektmappen, `namn|process-id|tid`. Skapas odelbart (`O_CREAT|O_EXCL`), tas bort i `finally` och bara om den är vår. Någon annans lås är övergivet bara om dess process inte lever.
+- Verktyget väntar också på Blender som kör utan lås. Stoppa aldrig någon annans process.
+- Låset har inget med Workbench-kön (`Q:\Claude\wb`) att göra: lägg inga renderingsrader där. Rendera inte medan ett eget prov går i Workbench.
+- `tools\miljo\grafik.py` väljer OptiX, stänger av processorn som räkneenhet och tar bort brus på kortet. Mätt i ett tungt prov: kortet oftast 90-100 %, cirka 95 W, 4-5,5 GB, en processortråd av tolv.
+- Modellbygget (numpy, voxel-remesh, Python) går på processorn. Gör småsten med grövre nät (`saga_delar.sten(..., fin=.38)`) och återanvänd ett fyrtiotal olika stenar i stället för hundratals: gravljusen gick från 43 till 4 s.

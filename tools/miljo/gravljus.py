@@ -174,7 +174,7 @@ s.objekt("haell", d.vrid(P_, Matrix.Identity(4), (0, .30, .28)), F_, STEN, blend
 D = []
 for i in range(1500):
     w = rng.uniform(.006, .015)
-    P_, F_ = d.sten((w, w * .8, w * .65), i, 10, .3, .1) if i < 24 else D[i % 24][3]
+    P_, F_ = d.sten((w, w * .8, w * .65), i, 10, .3, .1, .38) if i < 24 else D[i % 24][3]
     if i < 24:
         D.append((None, None, None, (P_, F_)))
 bas = [x[3] for x in D]

@@ -30,8 +30,8 @@ def zled(m, P):
     return q.outputs[2]
 
 
-def sten(dim, fro, tal=26, brus=1., kant=.10):
-    """En sten: konvext skal av slumpade punkter i en rundad låda, avfasad och med ojämn yta. Ger punkter och ytor kring origo."""
+def sten(dim, fro, tal=26, brus=1., kant=.10, fin=1.):
+    """fin < 1 = grövre nät, för småsten. En sten: konvext skal av slumpade punkter i en rundad låda, avfasad och med ojämn yta. Ger punkter och ytor kring origo."""
     rn = np.random.default_rng(fro)
     q = rn.normal(size=(tal, 3))
     q = np.sign(q) * np.abs(q / np.linalg.norm(q, axis=1, keepdims=True)) ** .55
@@ -48,7 +48,7 @@ def sten(dim, fro, tal=26, brus=1., kant=.10):
     o = bpy.data.objects.new("t", me)
     bpy.context.scene.collection.objects.link(o)
     r = o.modifiers.new("r", "REMESH")
-    r.mode, r.voxel_size = "VOXEL", max(min(dim) / 16, max(dim) / 44)
+    r.mode, r.voxel_size = "VOXEL", max(min(dim) / 16, max(dim) / 44) / fin
     w = o.modifiers.new("s", "SMOOTH")
     w.iterations = 2
     e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()

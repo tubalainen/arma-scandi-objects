@@ -84,7 +84,7 @@ def ax(P, R, k=.010, platt=None):
 
 ax([(0, 0, .02), (0, 0, .75), (0, 0, 1.40)], [.052, .040, .034])
 BA = [(math.sin(v) * .60, 0, .60 - math.cos(v) * .60) for v in np.linspace(-1.12, 1.12, 21)]
-ax(BA, [.017 + .035 * (1 - abs(i - 10) / 10) ** .7 for i in range(21)], .02)
+ax(BA, [.017 + .035 * (1 - abs(i - 10) / 10) ** .7 for i in range(21)], .0015)
 A.boll((0, 0, .0), (.075, .055, .065), .03)
 for sx in (-1, 1):                                                          # flyn: skovelformade plåtar inåt mot läggen
     v = 1.02
@@ -126,6 +126,7 @@ for i in range(40):
     P, F = d.sten((w, w * rng.uniform(.8, .95), w * rng.uniform(.75, .95)), rng.randrange(10 ** 6), 60, .5, .16)
     D.append((d.vrid(P, Matrix.Rotation(rng.uniform(0, 6), 4, "Z"), (RX * math.cos(a), CY + RY * math.sin(a), .035)), F, {"fro": rng.random()}))
 lagda = []
+MALL = [d.sten((.115, .1 * rng.uniform(.75, 1.0), .1 * rng.uniform(.5, .75)), rng.randrange(10 ** 6), 40, .35, .18, .75) for _ in range(48)]      # 48 olika stenar räcker: vrids och skalas
 for i in range(9000):
     a, r = rng.uniform(0, 6.3), math.sqrt(rng.random())
     x, y = (RX - .10) * r * math.cos(a), CY + (RY - .10) * r * math.sin(a)
@@ -133,7 +134,8 @@ for i in range(9000):
     if any((x - p) ** 2 + (y - q) ** 2 < ((w + u) * .40) ** 2 for p, q, u in lagda) or (abs(x) < .60 and -.10 < y < .16):
         continue
     lagda.append((x, y, w))
-    P, F = d.sten((w * 1.15, w * rng.uniform(.75, 1.0), w * rng.uniform(.5, .75)), rng.randrange(10 ** 6), 40, .35, .18)
+    P, F = rng.choice(MALL)
+    P = P * (w / .1)
     D.append((d.vrid(P, Matrix.Rotation(rng.uniform(0, 6), 4, "Z") @ Matrix.Rotation(rng.uniform(-.3, .3), 4, "X"), (x, y, .035 + rng.uniform(-.012, .014))), F, {"fro": rng.random()}))
 m = s.Nod("strandsten")
 Pn, f = m.pos(), m.attr("fro")
@@ -151,5 +153,5 @@ bpy.ops.mesh.primitive_circle_add(vertices=64, radius=1, fill_type="NGON", locat
 bpy.context.object.scale = (RX, RY, 1)
 bpy.context.object.data.materials.append(m.ut(m.mix(m.brus(Pn, 30, 6), (.030, .024, .016), (.085, .070, .048)), .95, m.brus(Pn, 60, 5), .01))
 print("stenar", len(D), round(time.time() - t0), "s", flush=True)
-d.kor("sjomansminne", "minne", {"snett": ((-2.6, -5.0, 1.6), (.05, -.2, .95), 54), "fram": ((0, -5.4, 1.5), (0, 0, .98), 54), "text": ((-.25, -2.6, 1.5), (-.02, 0, 1.22), 58), "ankare": ((1.5, -3.6, 1.35), (-.02, -.55, .42), 50)})
+d.kor("sjomansminne", "minne", {"snett": ((2.5, -5.0, 1.6), (-.02, -.2, .95), 54), "fram": ((0, -5.4, 1.5), (0, 0, .98), 54), "text": ((-.25, -2.6, 1.5), (-.02, 0, 1.22), 58), "ankare": ((1.5, -3.6, 1.35), (-.02, -.55, .42), 50)})
 print("KLAR", round(time.time() - t0), "s")
