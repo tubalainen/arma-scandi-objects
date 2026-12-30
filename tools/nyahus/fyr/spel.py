@@ -19,7 +19,7 @@ def bygg(s):
         return {**ut, **sm, **mer}
     rod = s.arv(f"{A}/Data/SO_Fyr_02_Plat.emat", D + "Lighthouse_Small_01_mat2.emat", {**lag(D + "Lighthouse_Small_01_mat2.emat", 1, (2, "frodm", 1), (3, "frodm", 1.05), (4, "fsten", 1)), **s.smuts(.15, .3)})
     rodi = s.arv(f"{A}/Data/SO_Fyr_02_Plat_Inne.emat", D + "Lighthouse_Small_01_mat2_INT.emat", {**lag(D + "Lighthouse_Small_01_mat2_INT.emat", 1, (2, "frodm", 1), (3, "frodm", 1.05)), **s.smuts(.15, .3)})
-    batt = lambda f, n, y: {"lightbeacon": s.dorrfarg(n, f + ".emat", y), "lightbeacon_INT": s.dorrfarg(n + "_Inne", f + "_INT.emat", y)}
+    batt = lambda f, n, y: {**dict.fromkeys(("lightbeacon", "color_pallete"), s.dorrfarg(n, f + ".emat", y)), "lightbeacon_INT": s.dorrfarg(n + "_Inne", f + "_INT.emat", y)}
     sma = {"Lighthouse_Small_01_mat2": rod, "Lighthouse_Small_01_mat2_INT": rodi}
     dorr = {"m": {}, "s": sma, "o": batt(D + "LightBeacon_01", "Dorr_Gron", "Fyr_fgronm"), "b": batt(D + "LightBeacon_01", "Dorr_Rod", "Fyr_frodm")}
     lucka = {"lightbeacon_01": s.dorrfarg("Lucka", next(p for p in s.spelfiler("HatchDoor_LightBeacon_01.emat")), "Fyr_frodm"), "lightbeacon_01_INT": s.dorrfarg("Lucka_Inne", next(p for p in s.spelfiler("HatchDoor_LightBeacon_01_INT.emat")), "Fyr_frodm")}
