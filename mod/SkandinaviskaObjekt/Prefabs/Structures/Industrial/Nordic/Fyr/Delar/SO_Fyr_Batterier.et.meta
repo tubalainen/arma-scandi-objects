@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{455FBA55A3739DAF}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Batterier.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

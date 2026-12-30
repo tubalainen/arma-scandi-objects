@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5840001010DC6C1D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Elskap.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

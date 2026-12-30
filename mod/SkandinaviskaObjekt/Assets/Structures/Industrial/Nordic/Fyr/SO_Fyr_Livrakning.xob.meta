@@ -1,0 +1,50 @@
+MetaFileClass {
+ Name "{CCC9AF2AD9ABCFEE}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Livrakning.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{3604C23D454CDC07}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{0390D9619E86357E}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+    MaterialAssignClass "{82666239C09F4294}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{D2D82CB2694A29BC}" {
+     SourceMaterial "SO_Fsk_malat_ljus_601C272FAA78CE16"
+     AssignedMaterial "{601C272FAA78CE16}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_ljus.emat"
+    }
+    MaterialAssignClass "{DB33CF02E84D8D38}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{47D9C51F6CC67F15}" {
+     SourceMaterial "SO_Fyr_fvitm_DABA6E0837255C89"
+     AssignedMaterial "{DABA6E0837255C89}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_fvitm.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Livrakning {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

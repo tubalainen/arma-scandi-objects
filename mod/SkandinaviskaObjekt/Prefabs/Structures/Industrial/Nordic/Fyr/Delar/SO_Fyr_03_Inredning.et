@@ -1,0 +1,44 @@
+GenericEntity {
+ ID "7208AD40997493F7"
+ components {
+  Hierarchy "{3FA2993F8990C02D}" {
+  }
+ }
+ {
+  GenericEntity : "{5840001010DC6C1D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Elskap.et" {
+   ID "39DFA19D04AB781B"
+   components {
+    Hierarchy "{82D52646636B4A00}" {
+    }
+   }
+   coords -0.891 1.65 -0.125
+   angles 0 82 0
+  }
+  GenericEntity : "{455FBA55A3739DAF}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Batterier.et" {
+   ID "11F01DD55976E522"
+   components {
+    Hierarchy "{1465AE96BD9F294A}" {
+    }
+   }
+   coords -0.899 0.37 -0.031
+   angles 0 88 0
+  }
+  GenericEntity : "{F2A40DE8C40CDF09}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_O.et" {
+   ID "8B679513E5EB3E16"
+   coords 0.919 1.75 0.032
+   angles 0 268 0
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "1760D3B04C695F2F"
+   coords 0 3.25 0
+  }
+  GenericEntity : "{9161B08F8BD05D82}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_O.et" {
+   ID "0CE830A07B8F0E64"
+   coords 0 27.9 0
+  }
+  LightEntity : "{C8096ED95082547B}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Lykta.et" {
+   ID "19405F62A0A81222"
+   coords 0.55 28.2 0.55
+  }
+ }
+}

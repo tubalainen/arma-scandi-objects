@@ -1,0 +1,152 @@
+SCR_DestructibleBuildingEntity : "{044E540112F331EF}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_04.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{FA9E58D9B76FE9B0}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fyr, Lillhällan (light beacon)"
+    m_Image "{32A4AEB8CE76DC32}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fyr_04.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{EA28ED3DDF074311}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1797D7328727C9F7}" {
+     m_iParentID -1
+     m_Mesh "{BCE12FC0F255131F}Assets/Structures/Infrastructure/Naval/Lighthouse/LightBeacon_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F5FEA778BB171BF1}" {
+     m_iParentID 0
+     m_Mesh "{AF56A6310D2AF78F}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Fasad_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F40997EE8AAD7529}" {
+     m_iParentID 0
+     m_Mesh "{D912EBADF36E85BF}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{96DCE7F293EBC5BA}" {
+     m_iParentID 0
+     m_Mesh "{022542A176104902}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/HatchFrame_Lightbeacon_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_hatchframe"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{31CA5C597A032072}" {
+     m_iParentID 3
+     m_Mesh "{80B5FA7255921D09}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/HatchDoor_Lightbeacon_L_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_hatchdoor"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{11E824613076C3E0}" {
+     m_iParentID 0
+     m_Mesh "{60FFE0746DEB6D53}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/DoorFrame_Lightbeacon_Ext_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_doorframe"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5005D47466B46E58}" {
+     m_iParentID 5
+     m_Mesh "{FAFE1DDDC791AC58}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/Door_Lightbeacon_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{441CAE64FE1CE2EE}" {
+     m_iParentID 6
+     m_Mesh "{E618008E40E3BCBD}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{952609D196F2E5D0}" {
+     m_iParentID 0
+     m_Mesh ""
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{067FEABFB1B69BDC}" {
+     m_iParentID 8
+     m_Mesh "{E33D8C10A4EC253A}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Elskap.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.911 1.65 -0.748
+     m_vAngles 0 82 0
+    }
+    SCR_BasePreviewEntry "{D905DE488D0E427A}" {
+     m_iParentID 8
+     m_Mesh "{8F3EBFB60CF95910}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Tross.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.486 0.33 -0.878
+     m_vAngles 0 338 0
+    }
+    SCR_BasePreviewEntry "{F188DB530FEDE247}" {
+     m_iParentID 8
+     m_Mesh "{E9E416738BFBF0FA}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Karaktar_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.95 1.75 -0.62
+     m_vAngles 0 270 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "521A820ADF74DB63"
+   components {
+    Hierarchy "{FEA67F078BF6D9B8}" {
+    }
+   }
+  }
+ }
+}

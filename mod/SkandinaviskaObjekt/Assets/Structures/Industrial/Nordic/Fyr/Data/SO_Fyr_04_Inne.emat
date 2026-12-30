@@ -1,0 +1,25 @@
+MatPBRMulti : "{605201A3C2574775}Assets/Structures/Infrastructure/Naval/Lighthouse/Data/lightbeacon_interior.emat" {
+ Color_1 0.49 0.475 0.41 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_1 1
+ Metalness_1 0
+ UVTransform_1 MatUVTransform "{521688C5FE9BDCF4}" {
+  TilingU 0.25
+  TilingV 0.25
+ }
+ Enabled_2 1
+ Color_2 0.4655 0.4512 0.3895 1
+ BCR_2 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_2 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_2 1
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{521688C5EE1DE3F7}" {
+  TilingU 0.25
+  TilingV 0.25
+ }
+ MudOpacity 0.15
+ MudColor 0.22 0.2 0.16 1
+ DirtOpacity 0.35
+ DirtColor 0.176 0.16 0.128 1
+}

@@ -1,0 +1,842 @@
+SCR_DestructibleBuildingEntity : "{B454C02FBB52B315}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_02.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{377701EEBA1EE074}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fyr, Kråkskär (lighthouse, medium)"
+    m_Image "{81C1A8C563109955}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fyr_02.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_L
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{AE5296DEC4665786}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{28A72C5E1AC592B5}" {
+     m_iParentID -1
+     m_Mesh "{DA7A431E8A4DBD1C}Assets/Structures/Infrastructure/Naval/Lighthouse/LighthouseSmall_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{51CDA83A5877C239}" {
+     m_iParentID 0
+     m_Mesh "{CB9288A24EE130D8}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Fasad_S.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CE1AA7CE516F93E3}" {
+     m_iParentID 0
+     m_Mesh "{C7E7F063601E100C}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_S.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6AA4734CB00FE496}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DBFD0FB67F9E9F3C}" {
+     m_iParentID 3
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0548D2911FA09608}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F561933B73FCCCA9}" {
+     m_iParentID 5
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{865D7B4EAAECE56C}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{35A3E84C98C1BD52}" {
+     m_iParentID 7
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{75F32935463E91AC}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_05"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5F2ACF9487829A5B}" {
+     m_iParentID 9
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{830D111294DD7011}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_04"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EAD4A19D38EAF0D2}" {
+     m_iParentID 11
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8E8E09D6642208DA}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_06"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{21A059F0EB47F7BA}" {
+     m_iParentID 13
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{69A1166B1F45BEA3}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_12"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2FACE3063ED088A3}" {
+     m_iParentID 15
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F78D95CEAB97FDEE}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_08"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{25E890FAEC7B163A}" {
+     m_iParentID 17
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{88C3149551FDBF87}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_07"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{058D53C8B04CA62B}" {
+     m_iParentID 19
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{203D85F8B2B3BD2A}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_09"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{316AAFAB7B9E7F73}" {
+     m_iParentID 21
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4A897DEDB0DBAF32}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_11"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{411B2ECA4A893B1D}" {
+     m_iParentID 23
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E1A54A8CFABB4BDB}" {
+     m_iParentID 0
+     m_Mesh "{A6A13FD6F69CFD42}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x54_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x54_10"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EE124A115F29DAE3}" {
+     m_iParentID 25
+     m_Mesh "{8419695EC130E0D6}Assets/Structures/BuildingsParts/Windows/Glass_88x47/Glass_01_88x47.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x47"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{55821EBFC01CDB02}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_04"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D33200530F88EAF6}" {
+     m_iParentID 27
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FB82741250726DD6}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_05"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9CD8A42B24DE2934}" {
+     m_iParentID 29
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1143799AB78912DC}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_07"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0948549106E76878}" {
+     m_iParentID 31
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{70AD59BFC609FC26}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_06"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{14A3F3E2539C7322}" {
+     m_iParentID 33
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7E9058AF026A5DB4}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_08"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5FA8576E0AEF7C73}" {
+     m_iParentID 35
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{41E8F41AD47F1ED7}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DA94D95FB016BB63}" {
+     m_iParentID 37
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{103681AA3CE2457E}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2823A82F6FA00AA8}" {
+     m_iParentID 39
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C83FADAAACD0D97F}" {
+     m_iParentID 0
+     m_Mesh "{B39E1DAC329D6B4C}Assets/Structures/BuildingsParts/Windows/win_lighthouse_50x50_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_50x50_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8106C6F8EA0F2BA9}" {
+     m_iParentID 41
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A23FC07AB0775C00}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_09"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{455778D3EA63EC37}" {
+     m_iParentID 43
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{20FF7CDAB960658E}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_10"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{470CAC7A89249EF7}" {
+     m_iParentID 45
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AF9410C54CF35E4E}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_05"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D6A9A062DE2D2ABC}" {
+     m_iParentID 47
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1401FFC896C8D076}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_06"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3284AF5721BC3C04}" {
+     m_iParentID 49
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DAD72F72EC68AB3C}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_07"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AB09917DB9319705}" {
+     m_iParentID 51
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{91F9B8C0D76F9032}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_08"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{336B241DCA2AFE45}" {
+     m_iParentID 53
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CEF37AA0EC76A83F}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{98765F6E3C8EA10A}" {
+     m_iParentID 55
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A093F8551DD78E5F}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E66AF586F8478204}" {
+     m_iParentID 57
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{94A0C5F0869BC0A4}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_04"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3F9A137CAF62E47B}" {
+     m_iParentID 59
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B2AD5E2432867F6F}" {
+     m_iParentID 0
+     m_Mesh "{25E225C9B3B85BD6}Assets/Structures/BuildingsParts/Windows/Win_lighthouse_95x160_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_lighthouse_95x160_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EE181E2EB0E54B72}" {
+     m_iParentID 61
+     m_Mesh "{657790A889BEA27D}Assets/Structures/BuildingsParts/Windows/Glass_88x154/Glass_01_88x154.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_88x154_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9CCB64D2D135B9E2}" {
+     m_iParentID 0
+     m_Mesh "{AC8916F0563E6B78}Assets/Structures/Infrastructure/Naval/Lighthouse/Lighthouse_Box_Electrical.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_box_electrical"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{22A76D884442F321}" {
+     m_iParentID 0
+     m_Mesh "{3ED1C9573C509534}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/DoorFrame_Lighthouse_main_right.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_ext_metal"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CE4917BA9C6470E2}" {
+     m_iParentID 64
+     m_Mesh "{0331B3CB356BC605}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/Door_Lighthouse_main_right.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F53029A6A987C383}" {
+     m_iParentID 65
+     m_Mesh "{0FCC68EB97F5D0AC}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{168A545EFE7FB5BD}" {
+     m_iParentID 0
+     m_Mesh "{9D43B66B6B455044}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/Door_Lighthouse_top_left.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_ext_lighthouse_top_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B76A0914A7CA66EF}" {
+     m_iParentID 0
+     m_Mesh "{BEA38EC164BAA6C2}Assets/Structures/Infrastructure/Naval/Lighthouse/Lighthouse_Signal_Light.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_light_signal"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{472B21850C0DDC22}" {
+     m_iParentID 0
+     m_Mesh "{9BAC3F2E6E7BEA44}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/Door_Lighthouse_top_right.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_ext_lighthouse_top_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C6902FA36A5ADA92}" {
+     m_iParentID 0
+     m_Mesh "{C635F3F5C76659FF}Assets/Structures/Infrastructure/Naval/Lighthouse/Lighthouse_Light_Main.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_light_main"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6229AF0EC41DA037}" {
+     m_iParentID 0
+     m_Mesh ""
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{31F4FD173F399B7E}" {
+     m_iParentID 71
+     m_Mesh "{9CAD7ACD764E5524}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Gastbord.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.031 0.75 1.08
+     m_vAngles 0 242 0
+    }
+    SCR_BasePreviewEntry "{508ADF0A07019EF8}" {
+     m_iParentID 71
+     m_Mesh "{745C0A0DCE4480C5}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Historia.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.084 2.1 1.108
+     m_vAngles 0 242 0
+    }
+    SCR_BasePreviewEntry "{A3E70A7B9EA41E66}" {
+     m_iParentID 71
+     m_Mesh "{84DE946B240C95BE}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Foto_1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.359 2.15 -0.082
+     m_vAngles 0 272 0
+    }
+    SCR_BasePreviewEntry "{021BEF6E904C6302}" {
+     m_iParentID 71
+     m_Mesh "{EFB08529A62644EF}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Bank.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.921 0.75 -0.624
+     m_vAngles 0 288 0
+    }
+    SCR_BasePreviewEntry "{2F5BA3AD77A4CBA8}" {
+     m_iParentID 71
+     m_Mesh "{FB23644C7235CC1E}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Foto_3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.084 1.98 -1.108
+     m_vAngles 0 298 0
+    }
+    SCR_BasePreviewEntry "{C8F2292C0A092FB6}" {
+     m_iParentID 71
+     m_Mesh "{E8DFC87B40AE4E50}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Brandslackare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.17 0.75 2.026
+     m_vAngles 0 210 0
+    }
+    SCR_BasePreviewEntry "{37BA4E8BDF0F7291}" {
+     m_iParentID 71
+     m_Mesh "{15DEA4FB24A0E758}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Foto_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.579 2.35 1.754
+     m_vAngles 0 138 0
+    }
+    SCR_BasePreviewEntry "{01F7C1FA80070875}" {
+     m_iParentID 71
+     m_Mesh "{CCC9AF2AD9ABCFEE}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Livrakning.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.852 16.25 -1.447
+     m_vAngles 0 308 0
+    }
+    SCR_BasePreviewEntry "{1B1588BE745991E8}" {
+     m_iParentID 71
+     m_Mesh "{3F0CAE042FC3C1AE}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Karaktar_S.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.28 17.75 -0.611
+     m_vAngles 0 285 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "521A820B2E4B1517"
+   components {
+    Hierarchy "{4391BBAC165A04FE}" {
+    }
+   }
+  }
+ }
+}

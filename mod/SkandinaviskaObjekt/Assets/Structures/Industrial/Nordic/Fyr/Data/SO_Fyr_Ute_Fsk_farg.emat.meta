@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{00B5F57A8C0575A1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fsk_farg.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
