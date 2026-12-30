@@ -129,7 +129,9 @@ if not DRY:
     materials(refof(f"{A}/Data/SO_Bensin_Grafik_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Reklam_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Varor_BCR.edds"))
 INFO = json.loads((TMP / "bensin.json").read_text())
 MATT = json.loads((HERE / "matt.json").read_text(encoding="utf-8"))
-OWN = {}
+sys.path.append(str(HERE.parent / "butik"))
+import kundkorg  # noqa: E402
+OWN = {n: kundkorg.ref(n) for n in kundkorg.MATT}
 for d in ("Tavlor", "Rekvisita"):
     for f in (MOD / "Prefabs/Props/Decorations" / d).glob("SO_*.et.meta"):
         OWN[f.name[:-8]] = refof(f"Prefabs/Props/Decorations/{d}/{f.name[:-5]}")
@@ -248,7 +250,7 @@ MOB = [
     ("TableCoffee_01", -2.30, -4.88, 0, "free", 0), ("FlowerpotPelargonia_01_red", -2.30, -4.88, 0, "free", .60),               # blommor till salu under fönstret
     ("FlowerpotFlowers_01_begonia_red", -3.28, -4.92, 0, "free", 0), ("FlowerpotFlowers_01_tagetes_yellow", -3.68, -4.90, 50, "free", 0), ("BasketWicker_01", -4.26, -4.87, 0, "free", 0),
     ("BinInterior_01_red", 6.95, -4.92, 270, "wall?", 0),
-    ("ShoppingBasket_01_pile", -.75, -4.75, 0, "free", 0),
+    ("SO_Kundkorg_Stall_Teal", -.60, -5.188, 0, "wall", 0),                  # korgställ mot väggen intill entrén (ärende 53)
     ("PlantRoom_01", 6.88, 1.09, 0, "free", 0),
     ("FireExtinguisher_01", 6.9, 1.84, 180, "wall", .5),
     ("SO_Affisch_Arvikafestivalen2004", -2.70, 1.84, 180, "wall", ("c", 1.55)),
@@ -337,6 +339,8 @@ placed = []
 
 
 def bounds(n):
+    if n in kundkorg.MATT:
+        return kundkorg.MATT[n]
     if n.startswith("SO_Foto"):
         return MATT["TablePhotoFrame_01_V2"]["b"]
     if n.startswith("SO_"):

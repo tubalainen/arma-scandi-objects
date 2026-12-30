@@ -124,8 +124,8 @@ def plan(h):
         add("butik", S + ("Kassa_V" if h["sida"] > 0 else "Kassa_H"), 3.2, -3.9); add("butik", S + ("Kassa_H" if h["sida"] > 0 else "Kassa_V"), .4, -3.9)
         add("butik", "ChairOffice_01", 4.0, -3.95, 270); add("butik", "ChairOffice_01", -.4, -3.95, 90)
         add("butik", S + "Broschyrstall", X, 1.45, 270, "wall")
-        for k in range(3):
-            add("butik", "ShoppingBasket_01_red", 8.3, -5.3, 0, "free", .06 * k)
+        add("butik", "SO_Kundkorg_Stall_Gron", 8.12, -Z + .012, 0, "wall")       # korgställ mot väggen intill entrén (ärende 53)
+        add("butik", "-", 0, 0); add("butik", "-", 0, 0)                          # två borttagna korgar: möblernas ID följer ordningen
         add("butik", "PlantRoom_02", 8.3, -4.4); add("butik", "PlantRoom_01", 2.0, -5.35)
         add("butik", "FireExtinguisher_01", 4.35, -5.55, 0); add("butik", "BinInterior_01_white", 4.35, -4.95)
         a = AFFISCH[l]

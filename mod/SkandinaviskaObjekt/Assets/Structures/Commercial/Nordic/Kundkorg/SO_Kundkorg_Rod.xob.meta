@@ -1,0 +1,49 @@
+MetaFileClass {
+ Name "{1D953E253ECAAE7E}Assets/Structures/Commercial/Nordic/Kundkorg/SO_Kundkorg_Rod.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{9112F32EE3FA13EC}" {
+     SourceMaterial "SO_Butik_Rod"
+     AssignedMaterial "{5481F6CFBBD9972D}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Rod.emat"
+    }
+    MaterialAssignClass "{E45ECCD4D2394A48}" {
+     SourceMaterial "SO_Butik_Mork"
+     AssignedMaterial "{CED301213E7CD806}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kundkorg_Rod {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kundkorg_Rod {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{C17486F3DA1510F6}Common/Materials/Game/Plastic/plastic_3mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kundkorg_Rod_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C17486F3DA1510F6}Common/Materials/Game/Plastic/plastic_3mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

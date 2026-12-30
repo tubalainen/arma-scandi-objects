@@ -213,9 +213,9 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords -6.952 0.159 4.922
    angles 0 90 0
   }
-  GenericEntity : "{10D896F6F525B210}Prefabs/Props/Commercial/ShoppingBasket_01_pile.et" {
-   ID "47641DD5B0101C09"
-   coords 0.75 0.151 4.748
+  GenericEntity : "{3DDB48FB17BD5129}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Kundkorg_Stall_Teal.et" {
+   ID "549DB675C2611170"
+   coords 0.6 0.15 5.008
    angles 0 180 0
   }
   GenericEntity : "{4549BE7A1D414EDA}Prefabs/Props/Furniture/PlantRoom_01.et" {
