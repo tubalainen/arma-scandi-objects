@@ -1,0 +1,173 @@
+r"""Workbench-provet för ärende 53 (könamn nordic-feedback). Importen skriver i den här grenens egen mod\, provet ligger i ett tillfälligt addon.
+
+    python tools\feedback\run_wb.py torr <steg>            bygger provaddonet och planen (ingen Workbench)
+    python tools\feedback\run_wb.py slot import,ute,...     väntar på turen och kör stegen under ett lås
+Stegens objekt och kameror ligger i prov.py. import tar .tmp/fb/imp.json = [fbx, tif] relativt grenen."""
+import json, os, re, shutil, subprocess, sys, threading, time
+from pathlib import Path
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
+sys.path[:0] = [str(HERE), str(ROOT / "tools/miljo")]
+import run_miljo as K  # noqa: E402
+import prov  # noqa: E402
+MOD, skriv, TMP = K.MOD, K.skriv, ROOT / ".tmp/fb/spel"
+K.TMP, K.SRC = TMP, TMP / "addons/SO_MiljoProv"; K.SESSION = K.M.SESSION = "nordic-feedback"
+K.GUID, K.VARLD, K.PACKAD = "5A07E57A11D1F530", "5A07E57A11D1F531", MOD.parent
+K.VISA = r"\[SO\] MI (?!shot)|SCRIPT +\(E\)|Hierarchy cannot|RplCreationError|\(E\).*SO_"
+DELAD = next(p for p in ROOT.parents if (p / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent").exists()) / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent"
+KULA = r"""
+	// allt en kula möter på vägen, med ytans material
+	static void Kula(IEntity hus, vector sa, vector sb, string vad)
+	{
+		vector sd = (sb - sa).Normalized();
+		string sr = "SKOTT " + vad;
+		for (int sn = 0; sn < 8; sn++)
+		{
+			TraceParam st = new TraceParam();
+			st.Start = sa;
+			st.End = sb;
+			st.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
+			st.LayerMask = EPhysicsLayerPresets.Projectile;
+			float sf = GetGame().GetWorld().TraceMove(st, null);
+			if (sf >= 1)
+				break;
+			sa = sa + (sb - sa) * sf + sd * 0.012;
+			string sx = "-";
+			if (st.TraceEnt && st.TraceEnt.GetVObject())
+				sx = FilePath.StripPath(st.TraceEnt.GetVObject().GetResourceName());
+			string sm = "-";
+			if (st.SurfaceProps)
+				sm = FilePath.StripPath(st.SurfaceProps.GetResourceName());
+			sr += " | " + V(hus.CoordToLocal(sa)) + " " + sx + " " + sm + " " + st.ColliderName;
+		}
+		Say(sr);
+	}
+
+"""
+EXTRA = r"""
+		else if (v[1] == "krossa" && i >= 0 && s_aEnt[i])		// krossa <namn> <del av modellnamnet> <hur många>
+		{
+			array<IEntity> kl = {};
+			Alla(s_aEnt[i], kl);
+			int kn;
+			foreach (IEntity kx : kl)
+			{
+				if (kn >= v[4].ToInt() || !kx.GetVObject() || !kx.GetVObject().GetResourceName().Contains(v[3]))
+					continue;
+				kn++;
+				Riv(kx, v[3]);
+			}
+			Say("KROSSA " + v[2] + " " + v[3] + " traffade " + kn.ToString());
+		}
+		else if (v[1] == "kamdel" && i >= 0 && s_aEnt[i])		// kamdel <namn> <del av modellnamnet> x y z x y z, i delens egna koordinater
+		{
+			array<IEntity> dl = {};
+			Alla(s_aEnt[i], dl);
+			bool df;
+			foreach (IEntity dx : dl)
+			{
+				if (df || !dx.GetVObject() || !dx.GetVObject().GetResourceName().Contains(v[3]))
+					continue;
+				df = true;
+				Kam(dx.CoordToParent(Vec(v, 4)), dx.CoordToParent(Vec(v, 7)));
+			}
+			if (!df)
+				Say("FEL ingen del " + v[3]);
+		}
+		else if (v[1] == "skottalla" && i >= 0 && s_aEnt[i])		// skottalla <namn> <del eller DORR>: en kula rakt genom mitten av varje sådan del, längs dess tunnaste led
+		{
+			array<IEntity> al = {};
+			Alla(s_aEnt[i], al);
+			foreach (IEntity ax : al)
+			{
+				if (!ax.GetVObject())
+					continue;
+				string an = ax.GetVObject().GetResourceName();
+				if (v[3] == "DORR" && !DoorComponent.Cast(ax.FindComponent(DoorComponent)))
+					continue;
+				if (v[3] != "DORR" && !an.Contains(v[3]))
+					continue;
+				vector lo, hi;
+				ax.GetBounds(lo, hi);
+				vector st = hi - lo;
+				int led = 0;
+				if (st[1] < st[led])
+					led = 1;
+				if (st[2] < st[led])
+					led = 2;
+				vector am = (lo + hi) * 0.5;
+				if (v.Count() > 4)
+					led = v[4].ToInt();
+				vector ad = "0 0 0";
+				ad[led] = st[led] * 0.5 + 0.5;
+				Kula(s_aEnt[i], ax.CoordToParent(am + ad), ax.CoordToParent(am - ad), v[2] + " " + FilePath.StripPath(an));
+			}
+		}
+		else if (v[1] == "skott" && i >= 0 && s_aEnt[i])		// skott <namn> <vad> x y z x y z
+			Kula(s_aEnt[i], s_aEnt[i].CoordToParent(Vec(v, 4)), s_aEnt[i].CoordToParent(Vec(v, 7)), v[2] + " " + v[3]);
+"""
+
+
+def bygg(steg):
+    shutil.rmtree(K.SRC, ignore_errors=True); K.gproj(True)
+    ref = lambda r: re.search(r'Name "([^"]+)"', K.ren(MOD / (r + ".meta")))[1]
+    E = {f.stem[2:]: f for f in (MOD / "PrefabsEditable").rglob("E_*.et")}; H = prov.STEG[steg]; obj = {}
+    for r in H["plats"]:
+        n = r.split()[1]
+        if n in prov.SPELET: obj[n] = prov.SPELET[n]
+        elif n in prov.VARIANT: obj[n] = variant(n)
+        elif n.startswith("d_"): f = next((MOD / "Prefabs").rglob(n[2:] + ".et")); obj[n] = ref(f.relative_to(MOD).as_posix())
+        else: obj[n] = ref(E["SO_" + n].relative_to(MOD).as_posix())
+    li = lambda L: ", ".join(f'"{x}"' for x in L)
+    c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
+    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", c)
+    gm = re.search(r'Parent "([^"]+)"', K.ren(DELAD))[1]
+    k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
+    skriv(K.SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo_Layers/default.layer", "")
+    L = ["14000 ut", "1500 tid 14.5"] + H["plan"]; skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True)
+
+
+def variant(n):
+    """En kopia av ett objekt med andra LODFactors: d_<namn>_<värden med _>"""
+    import hashlib
+    bas, lod = prov.VARIANT[n]; f = next((MOD / "Prefabs").rglob(bas + ".et")); r = re.search(r'Name "([^"]+)"', K.ren(MOD / (f.relative_to(MOD).as_posix() + ".meta")))[1]; t = K.ren(f)
+    mo = re.search(r'MeshObject "(\{\w+\})"', t)[1]; g = hashlib.sha256(n.encode()).hexdigest()[:16].upper(); rel = f"Prefabs/Prov/{n}.et"
+    skriv(K.SRC / rel, f'{t.split(" ")[0]} : "{r}" {{\n ID "{re.search(chr(34) + "([0-9A-F]{16})" + chr(34), t)[1]}"\n components {{\n  MeshObject "{mo}" {{\n   LODFactors {{\n    {lod}\n   }}\n  }}\n }}\n}}\n')
+    k = "".join(f"  EntityPrefabResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); skriv(K.SRC / (rel + ".meta"), f'MetaFileClass {{\n Name "{{{g}}}{rel}"\n Configurations {{\n{k} }}\n}}\n')
+    return f"{{{g}}}{rel}"
+
+
+def importera():
+    fbx, tif = json.loads((ROOT / ".tmp/fb/imp.json").read_text()); klar = lambda f: (ROOT / f).with_suffix(".xob" if f.endswith("fbx") else ".edds")
+    nu = time.time()
+    for f in fbx + tif: os.utime(ROOT / f, (nu + 20, nu + 20))                    # se HOW.txt: .xob får källans tid och ska ändå räknas som nybyggd
+    a = [K.PY, str(K.KIT / "import_asset.py"), "--project", str(MOD)]
+    for t in tif: a += ["--texture", str(ROOT / t)]
+    for m in fbx: a += ["--model", str(ROOT / m)]
+    r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", K.SESSION, "--timeout", "1500"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    skriv(TMP / "import.txt", r.stdout + "\n" + r.stderr); saknas = [f for f in fbx + tif if not klar(f).exists() or klar(f).stat().st_mtime < nu - 5]
+    print(r.stdout.partition("PROBLEMS:")[2][-3000:] or r.stdout[-800:], r.stderr[-1200:], "import exit", r.returncode, "inte nybyggda", len(saknas), saknas[:12], flush=True)
+    return not saknas
+
+
+def spel(steg):
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return ok
+
+
+def slot(steg, minuter):
+    K.vanta_tur("arende 53: import i egen kopia av modden + bilder och prov, skriver inte i delade mod", minuter); print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
+    try:
+        if "armareforger" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout.lower():
+            print("spelet eller Workbench kör redan, avbryter"); return 3
+        with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
+            for s in steg:
+                ok = importera() if s == "import" else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+                if not ok and s == "import": return 1
+        return 0
+    finally:
+        q = K.WBQ / "queue.txt"; q.write_bytes(b"".join(r for r in q.read_bytes().splitlines(keepends=True) if r.split(b"|")[0].strip() != K.SESSION.encode())); print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.argv[1] == "torr": [bygg(s) for s in sys.argv[2].split(",")]
+    else: raise SystemExit(slot(sys.argv[2].split(","), int(sys.argv[3]) if len(sys.argv) > 3 else 30))

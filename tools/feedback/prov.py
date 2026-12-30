@@ -1,0 +1,35 @@
+"""Vad provet för ärende 53 sätter ut och fotograferar. Husens egna koordinater, framsidan mot +z. Se run_wb.py och SO_ForskProv.c."""
+SPELET = {}
+VARIANT = {"d_g1": ("SO_Butik_Gondol_A", "5 2 1.5 1 1 1"), "d_g2": ("SO_Butik_Gondol_A", "20 8 4 1 1 1"), "d_g3": ("SO_Butik_Gondol_A", "80 15 10 1 1"), "d_g4": ("SO_Butik_Gondol_A", "160 30 6 1 1"), "d_g5": ("SO_Butik_Gondol_A", "500 75 3")}
+HUS = ["Station_01", "Kyrka_Landsort", "Villa60_TegelRod", "Radhus_4", "Bensinstation_Butik", "Lanthandel_01", "Korvkiosk_01", "Systembolaget_01"]
+SMA = ["Telefonkiosk_01", "Busskur_Glas_01", "Gardesgard_Rak", "Lekplats_01"]
+
+
+def kam(n, namn, a, b, t=2600, bild=600): return [f"{t} kam {n} {a} {b}", f"{bild} bild {namn}"]
+
+
+def avstand(n, namn, mal, avst=(15, 30, 60, 100)):
+    """Rakt framifrån på flera avstånd; siktlinjen hamnar i ögonhöjd."""
+    x, y, z = mal; ut = []
+    for d in avst: ut += kam(n, f"{namn}_{d}m", f"{x + d * .2:g} 1.9 {z + d:g}", f"{x} {y} {z}", 3200)
+    return ut
+
+
+n = {h: f"h{i}" for i, h in enumerate(HUS)} | {h: f"s{i}" for i, h in enumerate(SMA)}
+P_UTE = [f"{n[h]} {h} 0.5 205 {24 if h in ('Station_01',) else 18}" for h in HUS] + [f"{n[h]} {h} 0.5 205 {9 if h == 'Lekplats_01' else 5}" for h in SMA]
+B, C, K, S, Y, V, R, O = (n[h] for h in ("Bensinstation_Butik", "Lanthandel_01", "Korvkiosk_01", "Station_01", "Kyrka_Landsort", "Villa60_TegelRod", "Radhus_4", "Systembolaget_01"))
+KL = "SO_Kyrka_Korglas_V1"
+UTE = (
+    kam(B, "varm", "0 2 18", "0 2 0", 9000) + avstand(B, "mack", (0, 1.6, 6)) + kam(B, "mack_korg", "2.2 1.75 2.6", "0.5 .5 5") + kam(B, "mack_fika", "-2.2 1.8 2.2", "-5 .7 4.3") + kam(B, "mack_varor", "3.5 1.7 4.6", "4.2 .9 1.2")
+    + avstand(C, "cipca", (0, 1.6, 6)) + kam(C, "cipca_korg", "-5.2 1.75 4", "-7.4 .6 6.5") + kam(C, "cipca_hyllor", "9.6 1.7 3.5", "5 .9 3.9") + kam(C, "cipca_prislapp", "4.4 1.2 3.4", "4.4 .9 4.4")
+    + avstand(K, "kiosk", (0, 1.5, 1)) + avstand(O, "bolag", (0, 1.6, 6), (15, 60)) + kam(O, "bolag_korg", "-6 1.75 3.4", "-8.1 .6 5.5") + kam(O, "bolag_vin", "4.5 1.7 1", "4.5 .9 0")
+    + kam(S, "klocka_a", "-6 2.6 -6.3", "-3 3.18 -6") + kam(S, "klocka_b", "0 2.6 -6.3", "-3 3.18 -6") + kam(S, "station_fram", "16 4 22", "4 2 4") + kam(S, "station_perrong", "14 3 -20", "0 2 -5")
+    + kam(Y, "kyrka_fram", "14 5 24", "0 5 0") + [x for a, z in (("inne", 2.6), ("ute", -2.6)) for x in (f"2600 kamdel {Y} {KL} 0 0 {z} 0 0 0", f"600 bild korglas_{a}", f"1200 kamdel {Y} {KL} 0 0 {-z / 2.6 * .9:g} 0 0 0", f"600 bild korglas_{a}_nara")]
+    + [f"300 krossa {Y} Korglas_V2 1", f"300 krossa {Y} Korglas_H4 1", f"2500 kamdel {Y} {KL} 0 0 1.6 0 0 0", "600 bild korglas_trasig", f"600 kamdel {Y} {KL} 0 0 -1.6 0 0 0", "600 bild korglas_trasig_b"]
+    + kam(V, "villa_fram", "10 4 18", "3 1.5 0") + kam(V, "villa_garage", "6.5 1.7 11", "6.5 .4 0") + [f"300 yta {V} garage 6.5 9 6.5 -9", f"300 gang {V} garage 6.5 -9 6.5 9"] + kam(R, "radhus_fram", "14 5 20", "3 2 0") + kam(R, "radhus_bak", "10 3 -16", "4 2 -4")
+    + kam("s0", "telefon", "2 1.7 3", "0 1.2 0") + ["300 krossa s0 las 2", "300 krossa s0 lass 1"] + kam("s0", "telefon_trasig", "2 1.7 3", "0 1.2 0") + kam("s1", "busskur", "2.5 1.7 4.5", "0 1.2 0") + ["300 krossa s1 las 2"] + kam("s1", "busskur_trasig", "2.5 1.7 4.5", "0 1.2 0")
+    + kam("s2", "gard", "3 1.6 3", "0 .6 0") + kam("s3", "gungor", "-3.6 1.6 4", "-3.6 1 -1.2") + kam("s3", "lekplats", "9 3.5 10", "0 1 0")
+    + [f"300 skottalla {h} DORR" for h in (R, V, S, B)] + [f"300 skottalla {h} Table 1" for h in (R, V)] + [f"300 dorrar {V} stangd -9", f"3500 dorrar {V} oppnar 1"] + kam(V, "villa_garage_oppen", "9 2.2 11", "6.5 .4 3") + kam(V, "villa_garage_nara", "3 1.2 7.5", "6.5 .05 4.7")
+    + ["14000 tid 23"] + kam(B, "natt_mack", "3 1.9 20", "0 1.6 6") + kam(Y, "natt_kyrka", "14 5 24", "0 5 0"))
+LOD = kam("g1", "varm", "0 1.6 4", "0 .8 0", 6000) + [x for g in range(1, 6) for d in (5, 10, 15, 30, 60, 100) for x in kam(f"g{g}", f"g{g}_{d}m", f"0 1.6 {d}", "0 .8 0", 1500, 500)]
+STEG = {"ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}
