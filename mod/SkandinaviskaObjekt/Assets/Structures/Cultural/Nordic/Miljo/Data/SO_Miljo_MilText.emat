@@ -1,0 +1,11 @@
+MatPBRMulti {
+ Color_1 0.06 0.057 0.052 1
+ BCR_1 "{B8D3162933C86379}Assets/_SharedData/Stone/Granite_01_BCR.edds"
+ NMO_1 "{800BADBBEABF31E7}Assets/_SharedData/Stone/Granite_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{C524765FB204E46D}" {
+  TilingU 3
+  TilingV 3
+ }
+ Roughness_1 1.2
+ Metalness_1 0
+}

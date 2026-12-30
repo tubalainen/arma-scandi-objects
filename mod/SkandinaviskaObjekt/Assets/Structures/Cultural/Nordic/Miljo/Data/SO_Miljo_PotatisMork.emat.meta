@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BF28C9C65D94AB36}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PotatisMork.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

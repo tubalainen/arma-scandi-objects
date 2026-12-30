@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0FE677909C9492C1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranitRod_Residens.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

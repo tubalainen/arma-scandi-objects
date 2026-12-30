@@ -1,0 +1,10 @@
+MatPBRMulti {
+ Color_1 0.3929 0.3742 0.3742 1
+ BCR_1 "{401FBBBCAA638213}Assets/Vegetation/_Barks/bark_tilia_cordata_BCR.edds"
+ NMO_1 "{78C7002E7314D08D}Assets/Vegetation/_Barks/bark_tilia_cordata_NMO.edds"
+ UVTransform_1 MatUVTransform "{3ABCBEDEC80155E1}" {
+  TilingU 2
+  TilingV 2
+ }
+ Metalness_1 0
+}
