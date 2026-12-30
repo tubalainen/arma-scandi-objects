@@ -134,10 +134,14 @@ def prov():
     return K.spel(rensa=False)
 
 
+TORGMOD = ("Torgklocka", "Torgklocka_Visare", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt", "Torgtanten")      # allt som ritats om sedan förra provet
+TORGTEX = ("TorgVara_BCR", "TorgVara_NMO", "Torg2_MCR", "Torg2_MASK", "TantBrons_BCR", "TantBrons_NMO", "TantBerg_BCR", "TantBerg_NMO")
+
+
 def klocka():
     """Går visarna? Spelets klocka och moraklockan bredvid varianter av våra visare, vid tre tider."""
     torr()
-    if not K.imp(("Torgklocka_Visare",), [K.SRC / K.A / f"Data/SO_Miljo_TorgVara_{x}.tif" for x in ("BCR", "NMO")]):
+    if not K.imp(TORGMOD, [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in TORGTEX]):
         return False
     rad = next(p for p in plats() if p.split()[1] == "torgkl" and float(p.split()[2]) < 1)
     n = rad.split()[0]
@@ -197,7 +201,7 @@ def klocka():
 def torg():
     """Torget som färdig plats: på plan mark, i 5, 8 och 15 graders slänt och på kuperad mark, flyttat, och en del i taget rivet."""
     torr()
-    P = ["f0 torg 0.5 205", "f5 torg 5 205", "f8 torg 8 205", "f15 torg 15 205", "fk torg 100 205"]
+    P = ["f0 torg 0.5 205", "f5 torg 5 205", "f8 torg 8 205", "f15 torg 15 205", "fk torg 100 205", "fb torg 200 205"]
     L = ["12000 ut", "1500 tid 14.5"]
     for p in P:
         n, g = p.split()[0], p.split()[2]
@@ -205,6 +209,9 @@ def torg():
         for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("2.5 1.7 4.5", "8 1.2 0"), ("0 16 13", "0 0 0"), ("-1.5 1.7 1.8", "-6 1.6 4"), ("1.5 2.2 5.5", "0 .8 0"))):
             L += [f"{4000 if i == 0 else 2500} kam {n} {a} {b}", f"600 bild torg_{g}_{i}"]
     L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 1.5 4.5 17 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam f5 1.5 4.5 17 0 1 0", "600 bild torg_natt"]
+    for i in range(6):                                                         # torget i byn: varvet runt och uppifrån
+        L += [f"2500 kam fb {15 * math.sin(i * math.pi / 3):.1f} 2.4 {15 * math.cos(i * math.pi / 3):.1f} 0 1 0", f"600 bild torg_by_{i}"]
+    L += ["3000 kam fb 0 30 24 0 0 0", "600 bild torg_by_upp"]
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")
     return K.spel(rensa=False)

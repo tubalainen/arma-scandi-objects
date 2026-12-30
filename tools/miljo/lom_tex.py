@@ -23,6 +23,11 @@ def spara(namn, rgb, a, px=None):
 for d, namn in (("brons", NAMN + "Brons"), ("berg", NAMN + "Berg")) if ALG else (("brons", "LomBrons"), ("berg", "LomBerg")):
     L = lambda k: np.load(IN / f"{PRE if ALG else 'lom'}_{d}_{k}.npy").astype(np.float32)
     ao, n = L("ao")[..., 0], L("normal")
+    if namn == "TantBrons":                                                  # Torgtanten har mer bar metall än Lommannen och såg orange ut i Workbench: dämpa den bara ytan mot patinan
+        bar = np.clip((L("metall")[..., :1] - .05) / .70, 0, 1)
+        k, L0_ = .42 * bar, L
+        BL = {"farg": (np.array([.040, .058, .046], np.float32), k), "stravt": (.74, k), "metall": (.12, k * 1.15)}
+        L = lambda q: L0_(q) * (1 - BL[q][1]) + BL[q][0] * BL[q][1] if q in BL else L0_(q)
     for pre, slut, px in (("", "", 2048), ("sno_", "Sno", 1024))[:1 if ALG else 2]:
         spara(f"{namn}{slut}_BCR", sr(L(pre + "farg")), L(pre + "stravt")[..., 0], px)
         nn = np.dstack([n[..., :2], L(pre + "metall")[..., 0]])

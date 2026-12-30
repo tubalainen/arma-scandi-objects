@@ -44,6 +44,8 @@ class SO_MiljoProv
 		float hav = w.GetOceanBaseHeight();
 		if (vill < 0)
 			return LetaVatten(hav, pos, ned, grad);
+		if (vill >= 200)
+			return LetaBy(hav, pos, ned, grad);
 		if (vill >= 100)
 			return LetaKuperat(hav, pos, ned, grad);
 		for (int i = 0; i < 26000; i++)
@@ -93,7 +95,91 @@ class SO_MiljoProv
 		return false;
 	}
 
-	// Bryggan: strandkant där det blir 1,2-2,6 m djupt 8 m ut. pos = 4 m ut i vattenytan, ned = rakt ut från land
+	static int s_iHus, s_iHinder;
+
+	static bool RaknaHus(IEntity e)
+	{
+		if (SCR_DestructibleBuildingEntity.Cast(e))
+			s_iHus++;
+		return true;
+	}
+
+	// Allt som sticker upp mer än en halv meter är i vägen. Vägar och beläggning är platta.
+	static bool RaknaHinder(IEntity e)
+	{
+		if (!e.GetVObject() || GenericTerrainEntity.Cast(e))
+			return true;
+		vector mi, ma;
+		e.GetBounds(mi, ma);
+		if (ma[1] - mi[1] > 0.5)
+			s_iHinder++;
+		return true;
+	}
+
+	static string Mark(float x, float z)
+	{
+		TraceParam t = new TraceParam();
+		t.Start = Vector(x, Y(x, z) + 2.5, z);
+		t.End = Vector(x, Y(x, z) - 1, z);
+		t.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		if (GetGame().GetWorld().TraceMove(t, null) >= 1)
+			return "";
+		string m = t.TraceMaterial;
+		m.ToLower();
+		return m;
+	}
+
+	// Torget i en by: plan mark med minst fyra hus inom 45 m, inget i vägen inom 8 m, och så mycket hårdgjord yta som möjligt.
+	static bool LetaBy(float hav, out vector pos, out vector ned, out float grad)
+	{
+		BaseWorld w = GetGame().GetWorld();
+		int bast = -1;
+		string material;
+		int hus;
+		for (int i = 0; i < 90000; i++)
+		{
+			int rad = i / 300;
+			float x = 600 + 10 * (i - rad * 300);
+			float z = 600 + 10 * rad;
+			float y = Y(x, z);
+			if (y < hav + 2)
+				continue;
+			float varst = 0;
+			for (int k = 0; k < 8; k++)
+				varst = Math.Max(varst, Math.AbsFloat(Y(x + Math.Cos(k * Math.PI / 4) * 7, z + Math.Sin(k * Math.PI / 4) * 7) - y));
+			if (varst > 0.55)
+				continue;
+			vector p = Vector(x, y, z);
+			s_iHus = 0;
+			w.QueryEntitiesBySphere(p, 45, RaknaHus);
+			if (s_iHus < 4)
+				continue;
+			s_iHinder = 0;
+			w.QueryEntitiesBySphere(p, 8, RaknaHinder);
+			if (s_iHinder > 0)
+				continue;
+			int hard = 0;
+			for (int k2 = 0; k2 < 25; k2++)
+			{
+				string m = Mark(x + (k2 % 5 - 2) * 3, z + (k2 / 5 - 2) * 3);
+				if (m.Contains("asphalt") || m.Contains("cobble") || m.Contains("concrete") || m.Contains("pav") || m.Contains("gravel") || m.Contains("tile") || m.Contains("stone"))
+					hard++;
+			}
+			if (hard <= bast)
+				continue;
+			bast = hard;
+			pos = p;
+			hus = s_iHus;
+			material = Mark(x, z);
+		}
+		if (bast < 0)
+			return false;
+		ned = "0 0 1";
+		grad = 200;
+		Say("BY hard yta " + bast.ToString() + " av 25 punkter, " + hus.ToString() + " hus inom 45 m, mark " + material + " plats " + V(pos));
+		return true;
+	}
+
 	// Kuperad mark för färdiga platser: marken går upp och ned 0.7 till 1.6 m kring planet inom 9 m.
 	static bool LetaKuperat(float hav, out vector pos, out vector ned, out float grad)
 	{
@@ -148,6 +234,7 @@ class SO_MiljoProv
 		return false;
 	}
 
+	// Bryggan: strandkant där det blir 1,2-2,6 m djupt 8 m ut. pos = 4 m ut i vattenytan, ned = rakt ut från land
 	static bool LetaVatten(float hav, out vector pos, out vector ned, out float grad)
 	{
 		BaseWorld w = GetGame().GetWorld();
