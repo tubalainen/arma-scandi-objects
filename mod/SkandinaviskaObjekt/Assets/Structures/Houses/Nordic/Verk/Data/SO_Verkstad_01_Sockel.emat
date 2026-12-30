@@ -1,0 +1,25 @@
+MatPBRMulti : "{FF7674F56371DC02}Assets/Structures/Industrial/Houses/Workshop_01/Data/Workshop_01_base.emat" {
+ Color_1 0.225 0.22 0.205 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_1 1
+ Metalness_1 0
+ UVTransform_1 MatUVTransform "{51B456A8300D6D8D}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_2 1
+ Color_2 0.2025 0.198 0.1845 1
+ BCR_2 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_2 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_2 1
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{E57AEF8B1AEF3CCF}" {
+  TilingU 1
+  TilingV 1
+ }
+ MudOpacity 0.15
+ MudColor 0.2 0.18 0.15 1
+ DirtOpacity 0.3
+ DirtColor 0.16 0.144 0.12 1
+}

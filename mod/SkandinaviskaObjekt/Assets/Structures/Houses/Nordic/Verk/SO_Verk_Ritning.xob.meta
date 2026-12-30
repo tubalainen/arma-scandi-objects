@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{472F22EBDCF0D59E}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Ritning.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E0CC7AA150B03D39}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{129920B2190549A1}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{F23F2787D8E8D619}" {
+     SourceMaterial "SO_Verk_vgraf_A07B220F753A2A75"
+     AssignedMaterial "{A07B220F753A2A75}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Ritning {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

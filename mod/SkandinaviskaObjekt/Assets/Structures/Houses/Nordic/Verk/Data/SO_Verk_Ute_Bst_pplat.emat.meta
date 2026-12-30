@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F7D90F392B41EB35}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pplat.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{10E42D9D4A571432}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_RIGHT_INT_COV_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

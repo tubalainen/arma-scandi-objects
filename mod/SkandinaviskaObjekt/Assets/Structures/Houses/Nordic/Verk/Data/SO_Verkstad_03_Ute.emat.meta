@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{540D3F712C7B4626}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_03_Ute.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

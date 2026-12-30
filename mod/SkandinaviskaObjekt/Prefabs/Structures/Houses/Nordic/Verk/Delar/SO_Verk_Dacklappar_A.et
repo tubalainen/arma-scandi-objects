@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "A6DE134D4B7D9C1C"
+ components {
+  MeshObject "{8F5467484A7D5B89}" {
+   Object "{912675519C77CB93}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_A.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{6F0553A93A65A995}" {
+  }
+ }
+}

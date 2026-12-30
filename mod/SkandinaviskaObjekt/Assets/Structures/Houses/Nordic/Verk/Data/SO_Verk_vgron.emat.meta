@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{16462788280B27D9}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgron.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
