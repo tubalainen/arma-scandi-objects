@@ -34,7 +34,7 @@ def papptak():
         d = .062 - .006 * i; P = [(-1.45, y0), (1.47, y0), (1.47, y1), (-1.45, y1)]; h = lambda p, k=0: (*p, tak(0) - .215 * p[1] + d + k); ruta([h(p) for p in P], P, "jpapp", (0, .215, 1)); ruta([h(p, -.004) for p in P], P, "jpapp", (0, -.215, -1))
         for a, b in zip(P, P[1:] + P[:1]): n = (b[1] - a[1], a[0] - b[0], 0); ruta([h(a, -.05), h(b, -.05), h(b), h(a)], [(0, 0), (1, 0), (1, .05), (0, .05)], "jpapp", n)
     for x in (-1.40, -.47, .48, 1.42):
-        with at(x, 0, tak(0) + .066, rx=-math.degrees(math.atan(.215))): lada(-.022, .022, -1.54, 1.56, 0, .022, "jgron", .003, adr=1)
+        with at(x, 0, tak(0) + .066, rx=-math.degrees(math.atan(.215))): lada(-.022, .022, -1.54, 1.56, 0, .022, "jlakt", .003, adr=1)
 
 
 def rack():
@@ -91,10 +91,21 @@ def panel(r, plan, a, b, z0, z1, hal=()):
                 x = a + (i + .5) * st; o = i * .41 + fas; u = z0 - .012 * (i % 3) + .004; lada(x - .023, x + .023, .001, .021, u, z1 - .004, "jpan", .003, adr=2, uv=lambda V, o=o: (V[0] / 1.2 + V[1] / 1.2 + o, hojd(V[2])))
 
 
+def gavel(r, plan, a, b, sy):
+    """Panelen i gaveln följer takets lutning ända upp under takstolen. sy = hur väggens x går längs tornets y."""
+    hojd = lambda z: .03 + .90 * (z - 4.5) / 1.7 - .9; fas = abs(plan) * .7 % 1; n = max(1, round((b - a) / .19)); st = (b - a) / n; topp = lambda x: 7.512 - .215 * sy * x - .135
+    with vid(r, plan):
+        P = [(a, 0, 7.06), (b, 0, 7.06), (b, 0, topp(b)), (a, 0, topp(a))]; uv = [(p[0] / 1.2 + fas, hojd(p[2])) for p in P]; ruta(P, uv, "jpan" if form.LOD < 2 else "jpanf", (0, 1, 0)); B = [(p[0], -.030, p[2]) for p in P]; ruta(B, uv, "jgron", (0, -1, 0))
+        for i in range(4): p, q = i, (i + 1) % 4; N = ((0, 0, -1), (1, 0, 0), (0, 0, 1), (-1, 0, 0))[i]; ruta([P[p], P[q], B[q], B[p]], [(0, 0), (1, 0), (1, .02), (0, .02)], "jgron", N)
+        if form.LOD < 2:
+            for i in range(n):
+                x = a + (i + .5) * st; o = i * .41 + fas; lada(x - .023, x + .023, .001, .021, 7.052 - .008 * (i % 3), topp(x) - .006, "jpan", .003, adr=2, uv=lambda V, o=o: (V[0] / 1.2 + V[1] / 1.2 + o, hojd(V[2])))
+
+
 def torn_b():
     papptak(); rack(); inrede_12()
     for r, pl, a, b in (("o", 1.150, -1.10, 1.17), ("v", -1.112, -1.17, 1.10), ("s", -1.168, -1.10, 1.07)): panel(r, pl, a, b, 4.62, 5.86)
-    for r, pl, a, b in (("o", 1.150, -1.10, 1.17), ("v", -1.112, -1.17, 1.10), ("s", -1.168, -1.10, 1.07)): panel(r, pl, a, b, 7.06, 7.24 if r != "s" else 7.66)
+    panel("s", -1.168, -1.10, 1.07, 7.06, 7.62); gavel("o", 1.150, -1.10, 1.17, -1); gavel("v", -1.112, -1.17, 1.10, 1)
     for a, b in ((-1.10, -.72), (.75, 1.17)): panel("n", 1.090, a, b, 4.62, 5.86)
     for x, y, sx, sy in ((1.150, -1.168, 1, -1), (-1.112, -1.168, -1, -1), (1.150, 1.090, 1, 1), (-1.112, 1.090, -1, 1)): c = sorted((x - sx * .09, x + sx * .030)); d = sorted((y + sy * .002, y + sy * .030)); lada(*c, *d, 4.60, 5.88, "jknut", .003, adr=2); c = sorted((x + sx * .002, x + sx * .0295)); d = sorted((y - sy * .09, y + sy * .001)); lada(*c, *d, 4.60, 5.879, "jknut", .003, adr=2)
     with vid("s", -1.168): skylt("s_12", .42, 5.40, .30, .0235, lut=-1)
