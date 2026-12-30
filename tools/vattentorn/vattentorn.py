@@ -15,6 +15,7 @@ import sys
 import bmesh
 import bpy
 from mathutils import Vector
+sys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[1] / "riktning")); import virke  # noqa: E401,E402,E702
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 KIND, OUT_FBX, OUT_JSON = argv[0], argv[1], argv[2]
@@ -81,7 +82,7 @@ def hx(P, mats, lod=2, col="concrete", tag="", normals=None, uv=None):
                 continue
             d = sum((Vector(p) for p in pts), Vector()) / len(pts) - cen
             faces.append((pts, m[i], [normals[i][j] for j in idx] if normals and normals[i] else None, d, lod,
-                          [uv[i][j] for j in idx] if uv and uv[i] else None))
+                          [uv[i][j] for j in idx] if uv and uv[i] else virke.uv(P, pts, newell(pts), 2) if m[i] == WOOD else None))
         solids.append((P, lod, tag))
     if col:
         cols.append((P, GM[col], tag))

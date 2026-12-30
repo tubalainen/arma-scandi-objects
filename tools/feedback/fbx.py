@@ -1,6 +1,6 @@
 r"""Kontroll av en byggd FBX före importen, utan Workbench (ärende 53).
     python tools\feedback\fbx.py plan <fil.fbx> [...]                                       ytor av olika material i samma plan (< 3 mm), per LOD, med normal
-    python tools\feedback\fbx.py bild <ut.png> <fil.fbx> kamera=x,y,z mot=x,y,z [lod=0] [fov=50] [bild=1000x667] [dolj=del,av,materialnamn] [tra=<träbild.png>]
+    python tools\feedback\fbx.py bild <ut.png> <fil.fbx> kamera=x,y,z mot=x,y,z [lod=0] [fov=50] [bild=1000x667] [dolj=del,av,materialnamn] [tra=<träbild.png>] [inne=1]
 Koordinaterna är spelets (x öst, y upp, z norr). Bilden är inte spegelvänd."""
 import math, subprocess, sys
 from pathlib import Path
@@ -38,6 +38,8 @@ def i_blender():
     c = bpy.data.objects.new("K", bpy.data.cameras.new("K")); bpy.context.collection.objects.link(c); c.location = P; c.rotation_euler = (T - P).to_track_quat("-Z", "Y").to_euler(); c.data.angle = math.radians(float(o.get("fov", 50))); c.data.clip_start = .01
     s = bpy.data.objects.new("S", bpy.data.lights.new("S", "SUN")); bpy.context.collection.objects.link(s); s.data.energy = 3; s.rotation_euler = (math.radians(50), math.radians(12), c.rotation_euler.z + math.radians(35))
     S = bpy.context.scene; S.camera = c; w = bpy.data.worlds.new("W"); S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.6, .7, .8, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .7
+    if "inne" in o:                                                                                      # inne=1: lampa vid kameran, för bilder inomhus
+        l = bpy.data.objects.new("L", bpy.data.lights.new("L", "POINT")); bpy.context.collection.objects.link(l); l.location = P + Vector((.3, .2, .5)); l.data.energy = 60; l.data.shadow_soft_size = .1; w.node_tree.nodes["Background"].inputs[1].default_value = .15
     S.render.engine = "BLENDER_EEVEE_NEXT"; S.view_settings.view_transform = "Standard"; S.render.resolution_x, S.render.resolution_y = map(int, o.get("bild", "1000x667").split("x")); S.render.filepath = o["ut"]; bpy.ops.render.render(write_still=True)
 
 

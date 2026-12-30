@@ -17,6 +17,7 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Euler, Vector
+sys.path.append(str(Path(__file__).resolve().parents[1] / "riktning")); import virke  # noqa: E401,E402,E702
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plan as P  # noqa: E402
@@ -192,6 +193,13 @@ for i in range(N):
     prism(ux(i, ru - 0.015), ux(i, ru + 0.015), [(vz(i, ST_V0), zz(ST_V0) - 0.1), (vz(i, e1), zz(e1) - 0.1),
                                                  (vz(i, e1), zz(e1) + 0.93), (vz(i, ST_V0), zz(ST_V0) + 0.93)],
           "Trim", lods="", col="wood", tag="rail")
+    # vangstycke: täcker stegens ändar mot hallen, från golvet upp till bjälklagets undersida (ärende 53)
+    lut, topp = RISE / TREAD, F1 - SLAB - 0.002
+    vid = lambda y, d: ST_V0 + (y - d - zz(ST_V0)) / lut                                  # läget där linjen d över nosarna når höjden y
+    prism(ux(i, ST_U + 0.001), ux(i, ST_U + 0.031),
+          [(vz(i, v), y) for v, y in ((ST_V0 - 0.025, F0 + 0.001), (ST_V0 - 0.025, zz(ST_V0) + 0.045), (vid(topp, 0.045), topp),
+                                      (min(vid(topp, -0.27), e1), topp), (vid(F0 + 0.001, -0.27), F0 + 0.001))],
+          "Trim", lods="012", col=None, tag="stair")
     for k in range(int((ST_V1 - ST_V0 - 0.1) / 0.12) + 1):
         v = ST_V0 + 0.087 + k * 0.12
         step = min(int((v - ST_V0) / TREAD), RISERS - 2)
@@ -333,6 +341,9 @@ def B(p):
     return (p[0], p[2], p[1])
 
 
+TRA = {M + k for k in ("Deck", "PanelA", "PanelB", "PanelC", "PanelD")}
+
+
 def uvs(pts, n, mat):
     """n = Enfusion-normal. Lodräta ytor: (vågrätt, höjd); lutande och plana: (x, längs fallet)."""
     s = UVM[mat]
@@ -366,7 +377,8 @@ def build(name, items, mats, gm=False):
             face.material_index = mats.index(GM[s.col] if gm else m)
             n = face.normal
             loops = list(face.loops)
-            for l, uv in zip(loops, uvs([(l.vert.co.x, l.vert.co.z, l.vert.co.y) for l in loops], (n.x, n.z, n.y), m)):
+            P, N = [(l.vert.co.x, l.vert.co.z, l.vert.co.y) for l in loops], (n.x, n.z, n.y)
+            for l, uv in zip(loops, (virke.uv(s.pts, P, N, UVM[m]) if m in TRA else None) or uvs(P, N, m)):
                 l[uvl].uv = uv
     bm.to_mesh(me)
     bm.free()

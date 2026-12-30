@@ -9,6 +9,7 @@ import collections, json, math, random, sys
 from pathlib import Path
 import bmesh, bpy
 from mathutils import Euler, Vector
+sys.path.append(str(Path(__file__).resolve().parents[1] / "riktning")); import virke  # noqa: E401,E402,E702
 
 HERE = Path(__file__).resolve().parent
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -539,6 +540,9 @@ def B(p):
     return (p[0], p[2], p[1])
 
 
+TRA = {M + k for k in ("Wood", "Panel")}
+
+
 def uvs(pts, n, mat, cell):
     if cell:                                                       # ruta i atlasen: u åt betraktarens höger
         x, y, w, h = ATLAS["cells"][cell]
@@ -575,7 +579,8 @@ def build(name, items, mats, gm=False):
             face.normal_update()
             face.material_index = mats.index(GM[s.col] if gm else m)
             n, loops = face.normal, list(face.loops)
-            for l, uv in zip(loops, uvs([(l.vert.co.x, l.vert.co.z, l.vert.co.y) for l in loops], (n.x, n.z, n.y), m, None if gm else c)):
+            P, N = [(l.vert.co.x, l.vert.co.z, l.vert.co.y) for l in loops], (n.x, n.z, n.y)
+            for l, uv in zip(loops, (virke.uv(s.pts, P, N, UVM[m]) if m in TRA and not c else None) or uvs(P, N, m, None if gm else c)):
                 l[uvl].uv = uv
     bm.to_mesh(me)
     bm.free()
