@@ -22,7 +22,7 @@ SRGB = {72, 99}                                             # BC1 och BC7 sRGB: 
 
 def text(namn):
     """namn = {GUID}sökväg.edds"""
-    rader = "".join(f'  TIFFResourceClass {p} : "{{{g}}}configs/ResourceTypes/{p}/TextureEntityPreview.conf" {{\n  }}\n' for p, g in KLASS.items())
+    rader = "".join(f'  TIFFResourceClass {p} : "{{{g}}}Configs/System/ResourceTypes/{p}/TextureEntityPreview.conf" {{\n  }}\n' for p, g in KLASS.items())
     return f'MetaFileClass {{\n Name "{namn}"\n Configurations {{\n{rader} }}\n}}\n'
 
 
