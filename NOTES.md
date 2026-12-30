@@ -744,9 +744,9 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 
 **Kör:** `gen.py` skriver allt till provaddonet, `koll.py` och `vagg.py` kontrollerar utan Workbench, `run_forskola.py slot <steg>` provar, `in_i_mod.py slot,nat` lägger in i `mod\` och provar därifrån. Egen rad i Workbench-kön först.
 
-**Fyra färdiga varianter i Game Master**
+**Färdiga varianter i Game Master**
 - `E_SO_Forskola_01_Gard` (hus och gård) och `E_SO_Forskolegard_01` (bara gården) för plan mark.
-- `E_SO_Forskola_01_Backe` och `E_SO_Forskola_01_Gard_Backe`: samma hus höjt 2,7 m, för cirka 8 graders lutning åt båda hållen. I 15 grader räcker inte grunden (5,9 m) till höjt hus. Det vanliga huset klarar 15 grader bara när framsidan vetter nedför (#22).
+- **Inget görs särskilt för backe** (ägaren 2026-12-30, #45). De två höjda husen `E_SO_Forskola_01_Backe` och `E_SO_Forskola_01_Gard_Backe` och de dolda trapporna `SO_Fsk_Trappa_Fram` och `_Bak` (46 steg, syntes bara i backe) är borttagna efter 1.0.11. Bygg inga nya sådana varianter, varken för förskolan eller andra objekt.
 - Huset står alltid lodrätt. Med baksidan uppför hamnar bakdörren under mark redan vid några graders lutning.
 
 **Provat i Workbench 2026-12-29**
@@ -756,7 +756,7 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - Bildfrekvens före lampornas skuggor: tomt fält 104-109, 200 m 81, gården 75, framsidan 94, rummen 91-99. Med skuggor: korridoren 77, Blåbäret 87, framsidan 89, Lingonet 108. Olika körningar, så ungefärligt. `SetCastShadow(false)` under körning hade ingen effekt, därför finns ingen ren jämförelse.
 - Dedikerad server och två klienter, laddat ur `mod\` (kl. 15:34): huset, gårdens 81 delar och 15 dörrar och grindar ligger lika hos alla. Klient 2 anslöt sent, och huset och de lösa sakerna revs medan lamporna lyste. Inga lampor blev kvar, inget avbrott, inga skriptfel. Servern kör inte lampskriptet. Två tidigare körningar föll på provet självt, se Lärdomar.
 
-**Inte provat:** backehusen med separat server och klient, trappräcken har ingen kollision (man kan gå igenom dem), flytt av huset på en server med flera spelare.
+**Inte provat:** flytt av huset på en server med flera spelare.
 
 **Vikt** (`vikt.py`): huset 365 delar och cirka 1 002 000 trianglar nära, 33 000 på sista LOD, 21 lampor. Hus och gård 520 delar, 1 227 000 nära, 56 000 på sista LOD. Skolan som jämförelse: 1 711 delar, 2 240 000 nära.
 
@@ -768,7 +768,6 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - **Lätt slitage på möbler, vitvaror, papper och skyltar** (2026-12-29): `bruk.py` lägger smuts, repor och nötta kanter på texturerna Bjork, Farg, Tyg och Grafik när `tex.py` körs. `smuts()` i `inne.py` lägger märken på enskilda ytor. Leksakernas material `lek` rörs inte. Dekalen `stank` är färgstänk och hör bara hemma i ateljén, inte på speglar eller serveringsvagn. Starkt solljus bleker slitaget, så det syns tydligast inomhus och på nära håll.
 - **Samma filer i både `mod\` och ett provaddon slås ihop av motorn.** Prefabben får dubbla komponenter ("cannot be combined with component") och ställs inte ut. Prova därför ur `mod\` utan egna kopior: `in_i_mod.py slot,racke`.
 - **Slitage nr 2** (2026-12-29): atlasen `Slit2` (kalk, tvål, avloppsring, nött lack, damm, lera; `tex.py slit2`) för tvättställ, toalett, stolar och cyklar. Motorn visar dekalerna ungefär hälften så starkt som Blender, så ställ in `STYRKA` efter bilder ur Workbench. Tvättställets underplåt låg 1,5 cm över hons botten och dolde avloppet, rättat. Inomhus syns smuts på ljusa ytor starkare än i sol: granska där. Den uppvikta golvkanten har golvets eller väggens normal, annars blänker lampan som en vit strimma. Speglar är matt grå utan metall (metall blir svart inomhus). Skötrummet har två lampor så att båda båsen är ljusa. Spelets `PlantRoom_02` har grova blad på nära håll: använd `PlantRoom_01`.
-- Trappräcket under marken ska ligga minst 30 cm ner där trappan är grund. Med 1,4 cm marginal stack det upp ur gräset på plan mark.
 - Väggsaker har nollpunkten i mitten, som spelets affischer, och ska lyftas upp på väggen efter utsättning. Barnteckningarna hade den i snöret och försvann helt under marken. Nu centrerade.
 - **`DecalEntity` följer inte med när ett objekt flyttas i Game Master** (#32). `SO_GroundDecalsComponent.c` skapar dekalerna på nytt lokalt hos varje spelare. Varje dekal måste vara en egen prefab. Arvet från spelets `Decal_Dirt_Patch_01` har `scale 2.5`, som multipliceras med den nya skalan om prefaben inte själv sätter `scale 1`.
 - `DecalEntity.FarPlane` är i meter och skalas inte. Når den inte marken syns varken dekalen eller `ClutterOccluder`.

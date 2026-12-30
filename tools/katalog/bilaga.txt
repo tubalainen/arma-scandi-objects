@@ -12,5 +12,5 @@
 - *Dorr*, *Door*, *Innerdorr*, *dorr, SO_Bathus_Port, *Grindblad | Dörrar, portar och grindblad som redan sitter i husen och grindarna. | Doors, gates and gate leaves already fitted in the buildings and gates.
 - SO_Bensin_I_* | Bensinmackens inredning, i delar. | The petrol station's interior, in parts.
 - SO_Fabrik_* | Fabrikens tak över entré och lastkaj, skylt och ventilation. | The factory's entrance and loading canopies, sign and ventilation.
-- SO_Fsk_Altan, SO_Fsk_Entre, SO_Fsk_Fasad, SO_Fsk_Fonster, SO_Fsk_Rum, SO_Fsk_Trappa_*, SO_Fsk_Dekal_*, SO_Forskola_01_Inredning | Förskolans byggdelar. | Building parts of the preschool.
+- SO_Fsk_Altan, SO_Fsk_Entre, SO_Fsk_Fasad, SO_Fsk_Fonster, SO_Fsk_Rum, SO_Fsk_Dekal_*, SO_Forskola_01_Inredning | Förskolans byggdelar. | Building parts of the preschool.
 - SO_*_Sv, SO_Flagga, SO_Vimpel, SO_Busskur_Ruta, SO_Telefonkiosk_Glas, SO_Gatlykta_Glas | Grundprefabar och smådelar som andra objekt bygger på. | Base prefabs and small parts used by other objects.

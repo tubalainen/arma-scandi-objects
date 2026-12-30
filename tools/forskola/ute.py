@@ -169,29 +169,10 @@ def racke(P, x, mat="stal", steg=1.3, mitt=.45):
         ror([M[0], M[-1]] if len(P) == 2 else M, .014, mat, 8)
 
 
-def trappracke(w, n):
-    """Räcket ligger minst 30 cm under rampens nederkant där trappan är grund, så att det inte syns på plan mark. Längre ner är det 90 cm över stegen."""
-    L, G, y1 = .25 * n, -.30, (.90 + .30 - .05) / .72                                 # i husen för backe sticker det upp ur trappan efter ett par steg
-    for s in (-1, 1):
-        racke([(.02, -.05, G), (y1, -.05 - .72 * y1, G), (L, -.05 - .72 * L, -.05 - .72 * L + .9)], s * (w / 2 - .07))
-
-
-def trappa(w, n=46):
-    """Trappa under marken utanför rampen: på plan mark syns den inte, i en nedförsbacke på högst 15 grader når den ner till marken. Origo = första steget."""
-    H, D = .18, .25                                                                   # 36 grader: marken faller 15, så trappan möter den efter ungefär 11 meter
-    for i in range(n):
-        z = -.05 - H * i
-        lada(-w / 2, w / 2, D * i + .001 * i, D * i + D + .04, z - .5, z, "betong", .008, adr=0)
-    trappracke(w, n)
-    if form.LOD == 0:
-        q = [E(T[-1] @ Vector((x, p, z))) for x in (-w / 2, w / 2) for p, z in ((0, -.53), (D * n, -.53 - H * n), (D * n, -.03 - H * n), (0, -.03))]
-        form.MOD.col.append(([[q[i] for i in f] for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))], [sum(p[i] for p in q) / 8 for i in range(3)], GM["concrete"]))
-
-
 def entre():
     """Entrétak 5,2 x 2,5 m med skylten i framkant, platta och ramp. Origo = marken vid husets vägg."""
     W, D = 5.2, 2.5
-    platta_ramp(3.4, 2.7, .115, 1.5, 8.6)                                             # ner till trappans botten: i en brant backe syns sidan
+    platta_ramp(3.4, 2.7, .115, 1.5, 8.6)                                             # grund
     for s in (-1, 1):
         racke([(1.0, .115, 1.015), (2.7, .115, 1.015), (4.14, .008, .908)], s * 1.62)
         kol(s * 1.62 - .03, s * 1.62 + .03, 1.0, 4.14, 0, .98, "metal")
@@ -249,7 +230,7 @@ def altan():
     for i in range(16):
         y = .035 + i * (D - .0) / 16
         lada(-W / 2 - .03, W / 2 + .03, y, y + .112, .085, .113, TR, .004, adr=0)
-    lada(-W / 2 + .06, W / 2 - .06, .0, D - .05, -8.6, -.03, "betong", .012, adr=0, k="concrete")      # grund som bara syns i brant backe
+    lada(-W / 2 + .06, W / 2 - .06, .0, D - .05, -8.6, -.03, "betong", .012, adr=0, k="concrete")      # grund
     lada(-.80, .80, D - .049, D + 1.24, -8.6, -.03, "betong", .012, adr=0, k="concrete")
     kol(-W / 2, W / 2, 0, D + .03, -.9, .113)
     for s in (-1, 1):                                                                # träräcke runt trallen, öppet mot rampen
@@ -591,7 +572,7 @@ def vagntak():
 
 BLAP, GUP, ROP, GRP = "malat_bla", GU, RO, "malat_gron"
 UTE = {
-    "Fasad": (fasad,), "Entre": (entre,), "Altan": (altan,), "Trappa_Fram": (trappa, 3.4), "Trappa_Bak": (trappa, 1.7),
+    "Fasad": (fasad,), "Entre": (entre,), "Altan": (altan,),
     "Staket_2m": (staket, 2., {4: BLAP, 13: GUP}), "Staket_2m_B": (staket, 2., {6: ROP, 11: GRP}), "Staket_1m": (staket, 1., {4: GUP}), "Staket_Stolpe": (stolpe, 0.),
     "Grind_Stolpar": (grindstolpar,), "Grind_Blad": (grindblad,),
     "Barnvagn_Bla": (barnvagn, "blatt"), "Barnvagn_Gron": (barnvagn, "gront"), "Trehjuling_Rod": (trehjuling, "rod"), "Trehjuling_Gul": (trehjuling, "gul"), "Sandleksaker": (sandleksaker,),

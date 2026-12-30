@@ -146,7 +146,7 @@ def dorrar():
 
 
 def utan_spelets_trappor():
-    """Spelets egna entrétrappor ligger under marken på plan mark men syntes under vår platta i brant backe. Samma delar, utan modell."""
+    """Spelets egna entrétrappor ligger under vår platta och ramp och behövs inte. Samma delar, utan modell."""
     return "".join(f'''  StaticModelEntity {{
    ID "{i}"
    components {{
@@ -234,7 +234,7 @@ def modeller():
 
 TITEL = {}                                                                          # prefab -> modellens namn, för mått och Game Master
 UTE_ = ("Staket", "Grind", "Barnvagn", "Trehjuling", "Barncykel", "Sandleksaker", "Picknickbord", "Cykelstall", "Forrad", "Vagntak")
-HUSDEL = ("Fasad", "Entre", "Altan", "Rum", "Fonster", "Trappa_Fram", "Trappa_Bak")
+HUSDEL = ("Fasad", "Entre", "Altan", "Rum", "Fonster")
 prel = lambda n: f"{H if n in HUSDEL + ('Forrad', 'Vagntak') else P}/SO_Fsk_{n}.et"
 skrap = lambda k: " ".join(f'"{ref(x)}"' for x in k)
 PLANK = f"Assets/Props/Furniture/Table_01/dst/Table_01_dst_0"
@@ -426,7 +426,7 @@ def hus():
     inne = ut(f"{H}/Delar/SO_Forskola_01_Inredning.et", f'GenericEntity {{\n ID "{gid("root:inne")}"\n components {{\n  Hierarchy "{{{gid("hi:inne")}}}" {{\n  }}\n }}\n {{\n{L} }}\n}}\n', EP)
     ruin = ut(f"{H}/Delar/SO_Forskola_01_Ruin.et", f'StaticModelEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_01_Ruin.et")}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n'
               + assigns([("EXT_Walls", "EXT_Walls_Ruin"), ("EXT_Details", "EXT_Details"), ("EXT_Roof", "EXT_Roof"), ("INT_Walls", "INT_Walls_Ruin"), ("Ruin_MLOD", "Ruin_MLOD")], "ruin:") + "  }\n }\n}\n", EP)
-    kids = barn(egen(prel("Fasad")), "hus:fasad", (0, 0, 0)) + barn(egen(prel("Entre")), "hus:entre", (0, 0, 13.80)) + barn(egen(prel("Altan")), "hus:altan", (0, 0, -16.225), 180) + barn(egen(prel("Trappa_Fram")), "hus:trappa_fram", (0, 0, 18.0)) + barn(egen(prel("Trappa_Bak")), "hus:trappa_bak", (0, 0, -19.405), 180) + barn(egen(prel("Rum")), "hus:rum", (0, 0, 0)) + barn(egen(prel("Fonster")), "hus:fonster", (0, 0, 0))
+    kids = barn(egen(prel("Fasad")), "hus:fasad", (0, 0, 0)) + barn(egen(prel("Entre")), "hus:entre", (0, 0, 13.80)) + barn(egen(prel("Altan")), "hus:altan", (0, 0, -16.225), 180) + barn(egen(prel("Rum")), "hus:rum", (0, 0, 0)) + barn(egen(prel("Fonster")), "hus:fonster", (0, 0, 0))
     kids += f'  GenericEntity : "{inne}" {{\n   ID "{gid("ent:inne")}"\n   coords 0 0 0\n  }}\n' + kring_huset() + dorrar() + utan_spelets_trappor()
     t = f'''SCR_DestructibleBuildingEntity : "{ref("Prefabs/Structures/Military/Houses/Barracks_01/Barracks_USSR_01_military_base.et")}" {{
  ID "F0DBA538AC2A0552"
@@ -451,9 +451,7 @@ def hus():
 
 
 # ---------------------------------------------------------------- Game Master: huset och gården som en komposition där varje del får sin egen markhöjd
-KOMP = {"E_SO_Forskola_01_Gard": ("Förskolan Älgkalven med gård (preschool with yard)", True), "E_SO_Forskolegard_01": ("Förskolegård med staket (preschool yard, no house)", False),
-        "E_SO_Forskola_01_Backe": ("Förskolan Älgkalven, för backe (preschool, for slopes)", True), "E_SO_Forskola_01_Gard_Backe": ("Förskolan Älgkalven med gård, för backe (preschool with yard, for slopes)", True)}
-HOJD = 2.7                                                                          # backe: huset höjt så att dörren uppför är i markhöjd vid 8 grader, trapporna når ner på andra sidan
+KOMP = {"E_SO_Forskola_01_Gard": ("Förskolan Älgkalven med gård (preschool with yard)", True), "E_SO_Forskolegard_01": ("Förskolegård med staket (preschool yard, no house)", False)}
 EK = "PrefabsEditable/SkandinaviskaObjekt"
 
 
@@ -468,17 +466,12 @@ def kompositioner(eref, bild):
     for namn, (titel, medhus) in KOMP.items():
         rader_, n = "", 0
         G_ = ([("HUS", 0, 0, 0)] if medhus else []) + [g for g in plan.GARD if medhus or g[2] < -15]
-        backe = namn.endswith("_Backe")
-        if namn == "E_SO_Forskola_01_Backe":
-            G_ = G_[:1]
-        if backe:                                                                   # lekplatsen flyttas undan för altanens trappa
-            G_ = [(g, x + .6, z - 2.5, w) if g in ("LEKPLATS", "Sandleksaker") or g == "Barmark" and z < -23 else (g, x, z, w) for g, x, z, w in G_]
         G_ = [d for g in G_ for d in ([(n_, g[1] + x, g[2] + z, w) for n_, x, z, w in LEK] if g[0] == "LEKPLATS" else [g])]
         dz = 0 if medhus else 25.5                                                 # gården ensam: origo mitt i
         for g, x, z, yaw in G_:
             e = {"HUS": "SO_Forskola_01", "BREVLADA": "SO_Brevlada_01_Gron", "VIMPEL": "SO_Flaggstang_Vimpel"}.get(g, g if g.startswith("SO_") or g == BANK else "SO_Fsk_" + g)
             e = ref(BANK) if e == BANK else eref(e)
-            rader_ += f'    SCR_EditorLinkEntry "{{{gid(f"link:{namn}:{n}")}}}" {{\n     m_Prefab "{e}"\n     m_vPosition {f3((x, HOJD if backe and g == 'HUS' else 0, z + dz))}\n     m_vAngles 0 {yaw:g} 0\n     m_fScale 1\n    }}\n'
+            rader_ += f'    SCR_EditorLinkEntry "{{{gid(f"link:{namn}:{n}")}}}" {{\n     m_Prefab "{e}"\n     m_vPosition {f3((x, 0, z + dz))}\n     m_vAngles 0 {yaw:g} 0\n     m_fScale 1\n    }}\n'
             n += 1
         b = bild(namn)
         t = f'''GenericEntity {{

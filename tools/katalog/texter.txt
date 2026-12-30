@@ -40,8 +40,6 @@ Skola_Tegel_UtanKlotter | Samma skola utan klotter. Välj den för en välskött
 Forskola_01 | Bara huset: förskola i ett plan med kapprum, två avdelningar (Blåbäret och Lingonet), ateljé, kök, matrum, vilrum och skötrum. Fullt inredd. Behöver nästan plan mark. | The building only: single-storey preschool with cloakroom, two sections (Blåbäret and Lingonet), studio, kitchen, dining room, rest room and changing room. Fully furnished. Needs nearly flat ground.
 Forskola_01_Gard | Färdig förskola: huset tillsammans med inhägnad gård, lekplats, förråd, cyklar och leksaker. För plan mark. | Complete preschool: the building together with a fenced yard, playground, shed, bikes and toys. For flat ground.
 Forskolegard_01 | Bara den inhägnade gården med lekplats och lösa saker. Använd den vid ett annat hus. | Only the fenced yard with playground and loose items. Use it next to another building.
-Forskola_01_Backe | Huset höjt 2,7 m för mark som lutar upp till cirka 8 grader. | The building raised 2.7 m for ground sloping up to about 8 degrees.
-Forskola_01_Gard_Backe | Hus och gård för mark som lutar upp till cirka 8 grader. | Building and yard for ground sloping up to about 8 degrees.
 Polishus_SE | Modern polisstation i tegel i ett plan. Reception, kontor, utrustningsrum och arrest med celler som går att låsa. Låset kan dyrkas upp inifrån. | Modern single-storey brick police station. Reception, offices, equipment room and custody cells that can be locked. The lock can be picked from inside.
 Polishus_SE_Villa | Äldre gulputsad polisstation i flera plan, med kontor, kök, vapenrum och cell med låsbar dörr. | Older yellow-rendered police station on several floors, with offices, kitchen, weapons room and a cell with a lockable door.
 == Järnväg | Railway
