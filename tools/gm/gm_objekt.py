@@ -186,7 +186,7 @@ DELAR = {
    "Algkaffe": "Älgkaffe", "Bavertand": "Bävertand", "Bergvall": "Bergvall", "Krasch": "Krasch", "Lingona": "Lingona", "Myggfritt": "Myggfritt",
    "Plaskens": "Plaskens", "Polarglass": "Polarglass", "Skogsnet": "Skogsnet", "Tallfon": "Tallfon", "TimmerTage": "Timmer-Tage", "Tuffsing": "Tuffsing"}.items()}),
 }
-INTE = {"SO_Dass_Dorr", "SO_Fsk_Fasad", "SO_Fsk_Entre", "SO_Fsk_Altan", "SO_Fsk_Trappa_Fram", "SO_Fsk_Trappa_Bak", "SO_Fsk_Rum", "SO_Fsk_Fonster", "SO_Fsk_Lysror", "SO_Fsk_Vimplar", "SO_Fsk_Mobil", "SO_Fontan_01_Torr", "SO_Gatlykta_Glas", "SO_Blomurna_Tom", "SO_Gardesgard_Grindblad", "SO_Rabatt_Rund_Tom", "SO_Rabatt_Rak_Tom", "SO_Rabatt_Horn_Tom", "SO_Rabatt_Ande_Tom"}                                                 # lös dörr, hör till dasset
+INTE = {"SO_Dass_Dorr", "SO_Fsk_Fasad", "SO_Fsk_Entre", "SO_Fsk_Altan", "SO_Fsk_Rum", "SO_Fsk_Fonster", "SO_Fsk_Lysror", "SO_Fsk_Vimplar", "SO_Fsk_Mobil", "SO_Fontan_01_Torr", "SO_Gatlykta_Glas", "SO_Blomurna_Tom", "SO_Gardesgard_Grindblad", "SO_Rabatt_Rund_Tom", "SO_Rabatt_Rak_Tom", "SO_Rabatt_Horn_Tom", "SO_Rabatt_Ande_Tom"}                                                 # lös dörr, hör till dasset
 SMA = re.compile(r"SO_(Brevlada|Postlada|Mjolkpall|Bensinpump|Telefonkiosk|Stoppbock|Eka)_")   # fotas tätt i en gemensam värld
 TEMA = {"Building_House": 105, "Building_Farmhouse": 105, "Building_Apartments": 105, "Building_Garage": 105,
         "Building_Shed": 105, "Building_Barn": 100, "Building_Industrial": 106, "Building_Church": 103,
@@ -218,6 +218,8 @@ def lista(mod=MOD):
     bort, ut, saknas = undantagna(), [], []
 
     def add(p, titel, tema, yaw, typ):
+        if p.stem in INTE:                                  # delar som bara sitter i hus
+            return
         rel = p.relative_to(mod).as_posix()
         if any(fnmatch.fnmatchcase(rel, "*" + f.lstrip("*")) for f in bort):
             return

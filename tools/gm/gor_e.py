@@ -13,6 +13,7 @@ sys.path[:0] = [str(HERE.parent / "objektlista"), str(HERE.parents[2] / "workben
 import gen_objektlista as G  # noqa: E402
 
 STRUKT = '"{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct"'
+LODRATT = re.compile(r"/(SO_Flaggstang_\w+|SO_Polis_Flagga_SE)\.et$")     # står lodrätt fast marken lutar. Spelet läser m_Flags på SCR_EditableEntityComponent (64 = HORIZONTAL); hus har den i sin mall
 ANNAT = '"{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct"'
 PREVIEW = '"{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct"'
 RPL = '"{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct"'
@@ -210,9 +211,9 @@ def gor(res, titel, tema, bild, mins, maxs, etikett):
     t = f'{n["klass"]} : "{res}" {{\n ID "{n["id"]}"\n components {{\n'
     t += f'  SCR_EditableEntityComponent "{{{guid(rel, "E")}}}" : {STRUKT if hus else ANNAT} {{\n   m_UIInfo SCR_EditableEntityUIInfo "{{5298E609432D192D}}" {{\n'
     t += f'    Name "{titel}"\n' + (f'    m_Image "{bild}"\n' if bild else "")
-    t += f"    m_aAuthoredLabels {{\n     {etikett} {tema}\n    }}\n    m_aAutoLabels {{\n     {auto}\n    }}\n   }}\n  }}\n"
+    t += f"    m_aAuthoredLabels {{\n     {etikett} {tema}\n    }}\n    m_aAutoLabels {{\n     {auto}\n    }}\n   }}\n" + ("   m_Flags 833\n" if LODRATT.search(rel) and not hus else "") + "  }\n"
     t += f'  SCR_PreviewEntityComponent "{{{guid(rel, "P")}}}" : {PREVIEW} {{\n   m_bRuntime 1\n   m_aEntries {{\n'
-    for i, x in enumerate(modeller(n, 257 if hus else 256)):
+    for i, x in enumerate(modeller(n, 257 if hus or LODRATT.search(rel) else 256)):
         s = x["skala"]
         t += (f'    SCR_BasePreviewEntry "{{{guid(rel, "P", str(i))}}}" {{\n     m_iParentID {x["far"]}\n     m_Mesh "{x["mesh"]}"\n     m_Flags {x["flagga"]}\n'
               f'     m_Shape MESH\n     m_iPivotID "{x["pivot"]}"\n     m_vScale {s} {s} {s}\n     m_vPosition {x["pos"]}\n     m_vAngles {x["vink"]}\n    }}\n')
