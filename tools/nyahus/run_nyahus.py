@@ -92,11 +92,53 @@ def bygg(steg):
     c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); 
     shutil.rmtree(SRC / "Assets/ProbProv", ignore_errors=True)
     if steg == "ga": import ga; c = ga.kod(c)
+    if steg == "flytt": c = plan_yta(c)
     if steg == "prob": import prob; c = prob.gor(c, SRC, IN, MOD, skriv, *prov.PROB)
     skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)
     L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
+
+
+def plan_yta(c):
+    """Flyttprovet på plan mark: husen flyttas till den planaste ytan inom 24 m, och marken under huset skrivs mot dess golvnivå."""
+    a = "\t\tp[1] = Y(p[0], p[2]);\n\t\tvector t[4];\n"; b = '\t\tSay("flyttad till " + V(e.GetOrigin()));\n'; f = "\tstatic void Flytta(IEntity e"; assert c.count(a) == c.count(b) == c.count(f) == 1
+    c = c.replace(f, """\tstatic void Mark(vector p, out float lag, out float hog)
+\t{
+\t\tlag = 9999;
+\t\thog = -9999;
+\t\tfor (int x = -12; x <= 12; x += 3)
+\t\t{
+\t\t\tfor (int z = -12; z <= 12; z += 3)
+\t\t\t{
+\t\t\t\tfloat y = Y(p[0] + x, p[2] + z);
+\t\t\t\tlag = Math.Min(lag, y);
+\t\t\t\thog = Math.Max(hog, y);
+\t\t\t}
+\t\t}
+\t}
+
+""" + f)
+    c = c.replace(a, """\t\tfloat lag, hog, bast = 9999;
+\t\tvector mitt = p;
+\t\tfor (int fx = -24; fx <= 24; fx += 4)
+\t\t{
+\t\t\tfor (int fz = -24; fz <= 24; fz += 4)
+\t\t\t{
+\t\t\t\tvector q = mitt + Vector(fx, 0, fz);
+\t\t\t\tMark(q, lag, hog);
+\t\t\t\tif (hog - lag < bast)
+\t\t\t\t{
+\t\t\t\t\tbast = hog - lag;
+\t\t\t\t\tp = q;
+\t\t\t\t}
+\t\t\t}
+\t\t}
+""" + a)
+    return c.replace(b, b + """\t\tvector o = e.GetOrigin();
+\t\tMark(o, lag, hog);
+\t\tSay("mark mot golvniva " + (lag - o[1]).ToString(-1, 2) + " till " + (hog - o[1]).ToString(-1, 2));
+""")
 
 
 def fel_material():
