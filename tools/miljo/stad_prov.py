@@ -147,7 +147,7 @@ def klocka():
         return False
     rad = next(p for p in plats() if p.split()[1] == "torgkl" and float(p.split()[2]) < 1)
     n = rad.split()[0]
-    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205"], lambda: ["12000 ut"]
+    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205", "f2 utgiven 0.5 205"], lambda: ["12000 ut"]
     K.bygg("park")
     f = K.SRC / K.SKRIPT                                                       # bara i provet: skriv när ljudet sätts ut och tas bort
     t = f.read_text(encoding="utf-8")
@@ -201,6 +201,8 @@ def klocka():
             L += [f"1500 mark {n} {-9 + 3 * i} {y} 7.6 {-9 + 3 * i} {y} 6", f"500 bild kl_{k}_{int(tid)}"]
     # ljudet ska följa fontänen: nära, sedan flytta den 40 m och lyssna på gamla och nya platsen
     L += ["6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore", "6000 mark f1 40 1.3 1.6 40 .3 0", "300 bild ljud_fore40", "6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore2", "200 flytta f1 40 0 0"] + [x for k, u in (("gamla", -40), ("mitt", -20), ("nya", 1.2), ("bortom", 40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")] + ["200 riv f1"] + [x for k, u in (("riven", 1.2), ("riven_gamla", -40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")]
+    i = next(i for i, x in enumerate(L) if "ljud_fore" in x) - 1
+    L += [x.replace(" f1 ", " f2 ").replace(" ljud_", " utgljud_") if not x.endswith(" f1") else x.replace(" f1", " f2") for x in L[i:]]                 # samma prov med fontänen som är utgiven i 1.0.11
     K.skriv(K.TMP / "plan.txt", "\n".join(L) + "\n")
     return K.spel(rensa=False)
 
@@ -282,7 +284,7 @@ def res():
     torr()
     NARA = {"lind1": ("1.5 1.7 4", "0 3.6 0"), "stenb": (".8 1.2 1.6", "0 .3 0"), "vagb": ("1.4 1.5 2.4", "0 .35 0"), "kiosk": ("1.6 1.7 3.4", "0 1.6 0"), "pkorg": (".5 1.4 1.1", "0 .7 0"), "blomt": ("1.0 1.7 2.2", "0 1.7 0"), "tlykt": (".8 3.6 1.6", "0 4.2 0"),
             "tfont": ("1.6 1.6 3.2", ".2 .5 0"), "svard": (".9 1.9 2.2", "0 1.3 0"), "svardhog": ("1.0 2.4 2.6", "0 2.7 0"), "svardtorg": ("2.4 1.8 5.4", "0 2.0 0")}
-    P = [f"{'abcdegijklm'[i]}0 {o} 0.5 205" for i, o in enumerate(NARA)] + ["h0 lind2 0.5 205", "h1 lind3 0.5 205"] + ["r1 restorgsten 300 0", "r0 restorg 300 0", "r2 restorg 400 0", "f1 tfont 0.5 205", "f2 bersa 0.5 205"]
+    P = [f"{'abcdegijklm'[i]}0 {o} 0.5 205" for i, o in enumerate(NARA)] + ["h0 lind2 0.5 205", "h1 lind3 0.5 205"] + ["r1 restorgsten 300 0", "r0 restorg 300 0", "r2 restorg 400 0", "b1 pkorg 200 205", "f1 tfont 0.5 205", "f2 bersa 0.5 205"]
     m = {p.split()[1]: p.split()[0] for p in reversed(P)}
     L = ["12000 ut", "1500 tid 14.5"]
     for o in NARA:
@@ -300,11 +302,21 @@ def res():
         L += [f"2500 vind {f}"] + [x for i in (0, 1) for x in ("1500 kam %s %s %s" % (m["lind1"], *NARA["lind1"]), f"700 bild res_vind_{f}_{i}")]
     L += ["1500 flytta r0 6 4 25", "1500 delar r0", "3000 kam r0 3 1.7 -46 0 3 -20", "600 bild restorg_flyttat", "5000 tid 22.5", "3000 kam r1 3 1.7 -46 0 3 -20", "600 bild restorg_natt", "3000 kam r1 5 1.7 6 0 1.5 50", "600 bild restorg_natt_skola", "1500 tid 14.5"]
     MATVY = (("langs", "0 6 -62 0 1 0"), ("tvars", "24 3 0 -10 1 0"), ("hogt", "0 45 -70 0 0 0"))      # samma platser i världen med och utan torget
-    mat = lambda nar: [x for t in ("r1", "r0") for k, w in MATVY for x in [f"3500 mark {t} {w}"] + [f"400 fps {nar}_{t}_{k}"] * 4]
-    L += mat("med")
+    def mat(nar, T=("r1", "r0")):
+        ut = []
+        for tid in ("14.5", "22.5"):
+            ut += [f"4000 tid {tid}"] + [x for t in T for k, w in MATVY for x in [f"3500 mark {t} {w}"] + [f"400 fps {nar}_{t}_{k}_{'dag' if tid == '14.5' else 'natt'}"] * 4]
+        return ut + ["2500 tid 14.5"]
+    L += mat("med") + mat("by", ("b1",))
+    # gatstenen: kanten, gå och köra, mönstret på avstånd (tre bilder tätt intill varandra visar flimmer)
+    L += ["300 kant r1", "300 gang r1 kant 3 0.55 -70 3 0.55 -58", "300 gang r1 sten 3 0.5 -10 3 0.5 18", "500 bil r1", "3000 kam r1 16 2.2 -66 9 .5 -64", "600 bild res_bil_kant", "9000 kam r1 14 2 -46 9 .5 -50", "600 bild res_bil_sten"]
+    for k, (x, y, z), mal in (("lag", (6, 1.7, -40), "6 0 60"), ("mitt", (0, 12, -62), "0 0 30"), ("hog", (4, 40, -80), "0 0 10"), ("kantnara", (25, 1.2, -60), "26.3 0 -50")):
+        for i in range(3):
+            L += [f"{2500 if not i else 900} kam r1 {x + .04 * i:g} {y} {z} {mal}", f"600 bild res_flimmer_{k}_{i}"]
     alla = [m[o] for o in NARA] + [m["lind2"], m["lind3"]]
     L += [f"300 lista {n} ute" for n in alla] + ["300 kollision"] + [f"300 riv {n}" for n in alla] + ["6000 bild res_riven"] + [f"300 kvar {n} rivet" for n in alla]
-    L += [f"300 riv {t}" for t in ("r0", "r1", "r2")] + ["4000 bild res_torg_rivet"] + mat("utan")
+    L += ["300 antal r0 fore", "300 rivalla r0", "9000 antal r0 rivet", "3000 kam r0 3 1.7 -46 0 3 -20", "600 bild res_torg_rivet", "300 delar r0"]
+    L += ["300 antal r1 fore", "300 flytta r1 5 5 15", "4000 antal r1 flyttat", "300 delar r1", "3000 kam r1 0 70 -80 0 0 0", "600 bild res_sten_flyttat", "300 tabort r1", "3000 antal r1 borttaget", "300 antal r2 fore", "300 tabort r2", "3000 antal r2 borttaget", "300 tabort r0", "3000 antal r0 borttaget"] + mat("utan")
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")
     return True

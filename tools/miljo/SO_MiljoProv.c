@@ -663,6 +663,128 @@ class SO_MiljoProv
 		Say("RIV " + namn);
 	}
 
+	// ---------------------------------------------------------------- det stora torget
+	static int s_iAntal;
+
+	static bool RaknaVara(IEntity e)
+	{
+		if (e.GetVObject() && FilePath.StripPath(e.GetVObject().GetResourceName()).StartsWith("SO_"))
+			s_iAntal++;
+		return true;
+	}
+
+	static void Antal(string sida, string namn, vector p)
+	{
+		s_iAntal = 0;
+		GetGame().GetWorld().QueryEntitiesBySphere(p, 75, RaknaVara);
+		Say("ANTAL " + sida + " " + namn + " " + s_iAntal.ToString());
+	}
+
+	// Riv torget del för del, som när spelare skjuter sönder det
+	static void RivDelar(IEntity e, string namn)
+	{
+		SCR_EditorLinkComponent lk;
+		if (e)
+			lk = SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent));
+		if (!lk || !lk.GetLinkedChildren())
+		{
+			Say("FEL inga delar att riva " + namn);
+			return;
+		}
+		foreach (int i, IEntity d : lk.GetLinkedChildren())
+		{
+			if (d)
+				GetGame().GetCallqueue().CallLater(Riv, 30 * i, false, d, namn + "_" + i.ToString());
+		}
+	}
+
+	static void TaBort(IEntity e, string namn)
+	{
+		SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+		if (ed)
+			Say("TABORT " + namn + " " + ed.Delete(true).ToString());
+		else
+			Say("FEL gar inte att ta bort " + namn);
+	}
+
+	// Golvets kant runt om: hur högt över marken är ovansidan? Undersidan ligger 0,6 m under origo, så kanten svävar om marken är lägre än så.
+	static void Kant(IEntity e)
+	{
+		float lagst = 1000;
+		float hogst = -1000;
+		float under = -1000;
+		for (int k = 0; k < 180; k++)
+		{
+			float s = k * 2;
+			vector q = Vector(26.2, 0, s - 64);
+			if (s >= 128)
+				q = Vector(s - 128 - 26, 0, 64.2);
+			if (s >= 180)
+				q = Vector(-26.2, 0, s - 180 - 64);
+			if (s >= 308)
+				q = Vector(s - 308 - 26, 0, -64.2);
+			vector w = e.CoordToParent(q);
+			float mark = Y(w[0], w[2]);
+			lagst = Math.Min(lagst, w[1] + 0.106 - mark);
+			hogst = Math.Max(hogst, w[1] + 0.106 - mark);
+			under = Math.Max(under, w[1] - 0.6 - mark);
+		}
+		Say("KANT ovansidan over marken " + lagst.ToString(-1, 3) + " till " + hogst.ToString(-1, 3) + " m, undersidan som hogst " + under.ToString(-1, 3) + " m");
+	}
+
+	static IEntity s_Bil, s_Gubbe;
+	static int s_iKor;
+	static vector s_vFram;
+
+	static IEntity SattVid(ResourceName r, vector p, vector vinkel)
+	{
+		EntitySpawnParams ep = new EntitySpawnParams();
+		ep.TransformMode = ETransformMode.WORLD;
+		Math3D.AnglesToMatrix(vinkel, ep.Transform);
+		ep.Transform[3] = p;
+		return GetGame().SpawnEntityPrefab(Resource.Load(r), GetGame().GetWorld(), ep);
+	}
+
+	// En bil rullar från marken utanför, över kanten och in på stenen. En gubbe släpps ner på stenen.
+	static void Bil(IEntity e)
+	{
+		vector a = e.CoordToParent("9 0 -72");
+		a[1] = Y(a[0], a[2]) + 0.4;
+		vector g = e.CoordToParent("-6 0.6 10");
+		s_vFram = e.VectorToParent("0 0 1");
+		s_Bil = SattVid("{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et", a, Vector(e.GetYawPitchRoll()[0], 0, 0));
+		s_Gubbe = SattVid(GUBBE, g, Vector(e.GetYawPitchRoll()[0], 0, 0));
+		s_iKor = 0;
+		Say("BIL ute " + (s_Bil != null).ToString() + " gubbe " + (s_Gubbe != null).ToString());
+		GetGame().GetCallqueue().CallLater(Kor, 50, true, e);
+	}
+
+	static void Kor(IEntity e)
+	{
+		s_iKor++;
+		if (!s_Bil || !e || s_iKor > 200)
+		{
+			GetGame().GetCallqueue().Remove(Kor);
+			return;
+		}
+		Physics ph = s_Bil.GetPhysics();
+		if (ph && s_iKor > 60 && s_iKor < 160)
+		{
+			ph.SetActive(ActiveState.ACTIVE);
+			vector v = s_vFram * 6;
+			v[1] = ph.GetVelocity()[1];
+			ph.SetVelocity(v);
+		}
+		int rest = s_iKor - (s_iKor / 10) * 10;
+		if (rest != 0)
+			return;
+		vector b = e.CoordToLocal(s_Bil.GetOrigin());
+		string r = "BIL " + s_iKor.ToString() + " z " + b[2].ToString(-1, 2) + " hojd over torgets origo " + b[1].ToString(-1, 3) + " lutning " + s_Bil.GetYawPitchRoll()[1].ToString(-1, 1) + " " + s_Bil.GetYawPitchRoll()[2].ToString(-1, 1);
+		if (s_Gubbe)
+			r += " | gubben " + e.CoordToLocal(s_Gubbe.GetOrigin())[1].ToString(-1, 3);
+		Say(r);
+	}
+
 	static void Flytta(int i, float dx, float dz, float vrid)
 	{
 		IEntity e = s_aEnt[i];
@@ -829,6 +951,16 @@ class SO_MiljoProv
 			if (lk && lk.GetLinkedChildren())
 				Riv(lk.GetLinkedChildren()[v[3].ToInt()], v[2]);
 		}
+		else if (v[1] == "rivalla" && i >= 0)
+			RivDelar(s_aEnt[i], v[2]);
+		else if (v[1] == "tabort" && i >= 0)
+			TaBort(s_aEnt[i], v[2]);
+		else if (v[1] == "antal" && i >= 0)
+			Antal("WB", v[2] + " " + v[3], s_aPos[i]);
+		else if (v[1] == "kant" && i >= 0 && s_aEnt[i])
+			Kant(s_aEnt[i]);
+		else if (v[1] == "bil" && i >= 0 && s_aEnt[i])
+			Bil(s_aEnt[i]);
 		else if (v[1] == "flytta" && i >= 0 && s_aEnt[i])		// plats, dx, dz, vridning: som när en Game Master flyttar och vrider
 			Flytta(i, v[3].ToFloat(), v[4].ToFloat(), v[5].ToFloat());
 		else if (v[1] == "gang" && i >= 0 && s_aEnt[i])		// plats, namn, sex tal: hur långt en gubbes kapsel kommer
@@ -935,7 +1067,7 @@ class SO_MiljoProv
 	}
 
 	static const vector MPFLYTT = "0 0 5";		// dit servern flyttar några objekt medan båda spelarna är inne
-	static const ref array<string> MPFLYTTAS = {"font", "dammros", "torgkl", "kgrind", "lykt1", "stand"};
+	static const ref array<string> MPFLYTTAS = {"font", "dammros", "torgkl", "kgrind", "lykt1", "stand", "restorg", "restorgsten"};
 
 	static IEntity HittaMp(int i)
 	{
@@ -973,6 +1105,12 @@ class SO_MiljoProv
 			e.GetWorldTransform(t);
 			t[3] = t[3] + MPFLYTT;
 			t[3][1] = Y(t[3][0], t[3][2]);
+			if (SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent)))
+			{
+				ed.SetTransformWithChildren(t);
+				Say("SERVER flyttar " + k + " med delar");
+				continue;
+			}
 			Say("SERVER flyttar " + k + " " + ed.SetTransform(t, true).ToString());
 		}
 	}
@@ -1183,7 +1321,15 @@ class SO_MiljoProv
 	static void MpRiv()
 	{
 		foreach (int i, string s : OBJ)
-			Riv(HittaMp(i), s.Substring(0, s.IndexOf(" ")));
+		{
+			string k = s.Substring(0, s.IndexOf(" "));
+			if (k == "restorgsten")		// tas bort som i Game Master, de andra torgen rivs del för del
+				TaBort(HittaMp(i), k);
+			else if (TorgRadie(k) > 0)
+				RivDelar(HittaMp(i), k);
+			else
+				Riv(HittaMp(i), k);
+		}
 		GetGame().GetCallqueue().CallLater(MpLista, 5000, false, "SERVER", "rivet");
 	}
 
