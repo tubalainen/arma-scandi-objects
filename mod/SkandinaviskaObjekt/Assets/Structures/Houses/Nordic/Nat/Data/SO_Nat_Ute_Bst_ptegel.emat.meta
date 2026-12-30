@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{286AE4CB07288A60}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Bst_ptegel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

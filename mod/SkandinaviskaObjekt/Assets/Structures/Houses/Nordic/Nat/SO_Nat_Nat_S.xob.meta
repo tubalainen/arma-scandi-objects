@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{C7DB796DA75A41FF}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Nat_S.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{735BCE36983A06B9}" {
+     SourceMaterial "SO_Nat_nnat_A4CA0C3B3FB83566"
+     AssignedMaterial "{A4CA0C3B3FB83566}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_nnat.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Nat_Nat_S {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

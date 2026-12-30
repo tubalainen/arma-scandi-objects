@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E678DEB1127E3C68}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Verktygslada.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

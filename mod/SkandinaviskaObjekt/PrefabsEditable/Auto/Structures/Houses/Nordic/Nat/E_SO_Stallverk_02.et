@@ -1,0 +1,1140 @@
+SCR_DestructibleBuildingEntity : "{60CBBC3A2C639B73}Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_02.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{0FE062A2748CD4F5}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Ställverk med torn (switchgear building, tower)"
+    m_Image "{A045EF61BB5532EB}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Stallverk_02.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_L
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{6F0F00667DB1F7AD}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AEEDF63647B06F4C}" {
+     m_iParentID -1
+     m_Mesh "{AAAC5E992EED89AF}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3F96EF6287D2118A}" {
+     m_iParentID 0
+     m_Mesh "{CEEAE78A7BE5EA31}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Fasad_N.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E6DC0161598B3754}" {
+     m_iParentID 0
+     m_Mesh "{128B0C6303457F85}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Slit_N.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{05C1EB6A7981ED65}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_05"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BC7C9A0F12691941}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_04"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E5C6782F3A2F27F1}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_06"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5FC8A2EF4052E04F}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_08"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{789D2A36DC2E9C54}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_07"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{67EDCF6A9949F666}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6160BF3FF336B881}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{353C544111AFBDE3}" {
+     m_iParentID 0
+     m_Mesh "{BDF1D14F57839EB1}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Vent.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_vent_130x72_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{43FA3803E675CADE}" {
+     m_iParentID 0
+     m_Mesh "{C52FB126BD98FC9A}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Transformer_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BC086C15CB7F7D9F}" {
+     m_iParentID 11
+     m_Mesh "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{972069C475F4D3C7}" {
+     m_iParentID 0
+     m_Mesh "{C52FB126BD98FC9A}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Transformer_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B03FD51ED768BF16}" {
+     m_iParentID 13
+     m_Mesh "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D46DA95059E8EB09}" {
+     m_iParentID 0
+     m_Mesh "{C52FB126BD98FC9A}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Transformer_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B30167C903CA8543}" {
+     m_iParentID 15
+     m_Mesh "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D27783D1D7396134}" {
+     m_iParentID 0
+     m_Mesh "{C52FB126BD98FC9A}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Transformer_05"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{797462D5DE3DFAEE}" {
+     m_iParentID 17
+     m_Mesh "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4507C9559972C0D9}" {
+     m_iParentID 0
+     m_Mesh "{C52FB126BD98FC9A}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Transformer_04"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{38904CC4FC7C0DB1}" {
+     m_iParentID 19
+     m_Mesh "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1826EBEC89C780C1}" {
+     m_iParentID 0
+     m_Mesh "{C52FB126BD98FC9A}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Transformer_06"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{390D906881DF9760}" {
+     m_iParentID 21
+     m_Mesh "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0558717FA39F5423}" {
+     m_iParentID 0
+     m_Mesh "{A9838C1F30CF84A1}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_150x175.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_150x175_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{94ACF45BF2D8C5AF}" {
+     m_iParentID 0
+     m_Mesh "{A9838C1F30CF84A1}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_150x175.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_150x175_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{929A51173CE3C324}" {
+     m_iParentID 0
+     m_Mesh "{F23A1D8C1DCD2A81}Assets/Structures/BuildingsParts/Doors/Door_Industrial/DoorFrame_Industrial_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_DoorSet_Industrial_01_EXT_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3A42A6A6478C4854}" {
+     m_iParentID 25
+     m_Mesh "{6DAA0FBDF97D0841}Assets/Structures/BuildingsParts/Doors/Door_Industrial/Door_Industrial_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7DD8EA8E51FE36B1}" {
+     m_iParentID 26
+     m_Mesh "{AA61640993BFD504}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Industrial_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C3C091A29463F272}" {
+     m_iParentID 25
+     m_Mesh "{FF4F97CF18CFFEC9}Assets/Structures/BuildingsParts/Doors/Door_Industrial/Door_Industrial_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0E99F599F14E3756}" {
+     m_iParentID 28
+     m_Mesh "{577942520A923B64}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Industrial_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{02F028B185062889}" {
+     m_iParentID 0
+     m_Mesh "{F23A1D8C1DCD2A81}Assets/Structures/BuildingsParts/Doors/Door_Industrial/DoorFrame_Industrial_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_DoorSet_Industrial_01_EXT_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{26A3BD2DB7F6DB87}" {
+     m_iParentID 30
+     m_Mesh "{6DAA0FBDF97D0841}Assets/Structures/BuildingsParts/Doors/Door_Industrial/Door_Industrial_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F84834C5A62D1D3D}" {
+     m_iParentID 31
+     m_Mesh "{AA61640993BFD504}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Industrial_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4B101F14DADDF727}" {
+     m_iParentID 30
+     m_Mesh "{FF4F97CF18CFFEC9}Assets/Structures/BuildingsParts/Doors/Door_Industrial/Door_Industrial_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2EB4CE8DE9DA2D99}" {
+     m_iParentID 33
+     m_Mesh "{577942520A923B64}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Industrial_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{665030EAF8314CAF}" {
+     m_iParentID 0
+     m_Mesh "{7E9849E609F6A3C0}Assets/Structures/Infrastructure/Power/TransformerStation110kV_E_01/Transformer110kV_E_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Transformer110kV_E_01_01"
+     m_vScale 0.5 0.5 0.5
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{472EE114597B6A9D}" {
+     m_iParentID 35
+     m_Mesh "{C7C82992D03DCB15}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Transformer110kV_E_01_scaled50.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1D0A21CCB69B198C}" {
+     m_iParentID 0
+     m_Mesh "{7E9849E609F6A3C0}Assets/Structures/Infrastructure/Power/TransformerStation110kV_E_01/Transformer110kV_E_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Transformer110kV_E_01_02"
+     m_vScale 0.5 0.5 0.5
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{39B78EDBC8B1DE41}" {
+     m_iParentID 37
+     m_Mesh "{C7C82992D03DCB15}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Transformer110kV_E_01_scaled50.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{32732AC83E76A4F0}" {
+     m_iParentID 0
+     m_Mesh "{0988B240CDCA94E8}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_150x100.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_150x100_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{739699243C8C4F6E}" {
+     m_iParentID 0
+     m_Mesh "{0988B240CDCA94E8}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_150x100.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_150x100_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{838257E535A85733}" {
+     m_iParentID 0
+     m_Mesh "{0988B240CDCA94E8}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_150x100.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_150x100_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3E8C48330B0C81F3}" {
+     m_iParentID 0
+     m_Mesh "{328E720844B11C7A}Assets/Structures/BuildingsParts/Doors/Door_Garage_E_02/Door_Garage_E_02_A_SMALL_Right_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Garage_E_02_A_SMALL_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C149476243AF9E7F}" {
+     m_iParentID 42
+     m_Mesh "{890B6A0AC5705F6B}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_EXT_COV_B_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C25ED89D0F4ED2AC}" {
+     m_iParentID 0
+     m_Mesh "{328E720844B11C7A}Assets/Structures/BuildingsParts/Doors/Door_Garage_E_02/Door_Garage_E_02_A_SMALL_Right_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Garage_E_02_A_SMALL_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D5A181FD36F6047C}" {
+     m_iParentID 44
+     m_Mesh "{890B6A0AC5705F6B}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_EXT_COV_B_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5485E0055E31C7A6}" {
+     m_iParentID 0
+     m_Mesh "{23AC95E33B24F2C7}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_250x100.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_250x100_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{25A29875F993C5D3}" {
+     m_iParentID 0
+     m_Mesh "{23AC95E33B24F2C7}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_250x100.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_250x100_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FC359CD9629814EC}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_entry_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{92D9F925655C69C2}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_entry_01"
+     m_vScale 1 1 1
+     m_vPosition 0.734 -0.121 1.058
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{625869B4F22BCA7A}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_entry_01"
+     m_vScale 1 1 1
+     m_vPosition -0.454 -0.123 1.057
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{CC6793FD16113628}" {
+     m_iParentID 0
+     m_Mesh "{A326DC5286DF7726}Assets/Structures/BuildingsParts/Windows/Win_GlassBlock_01/Win_GlassBlock_01_150x275.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_150x275_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5DB468CB5293FA68}" {
+     m_iParentID 0
+     m_Mesh "{EE7B73FD3DBD1DE6}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Ladder.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Ladder"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C5C7F301528F8F6D}" {
+     m_iParentID 0
+     m_Mesh "{ED3105160BBCAB8B}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02_Stairs.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_TransformerStation_E_02_Stairs"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4E41DBB7A5BFF0B0}" {
+     m_iParentID 0
+     m_Mesh "{80B5FA7255921D09}Assets/Structures/BuildingsParts/Doors/Door_Lighthouse/HatchDoor_Lightbeacon_L_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_hatch_roof"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6F1A447907B4E761}" {
+     m_iParentID 0
+     m_Mesh ""
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1F101D739B342803}" {
+     m_iParentID 55
+     m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.157 0.05 4.327
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{0621B7A69FE86788}" {
+     m_iParentID 55
+     m_Mesh "{3781539ED6FAF453}Assets/Props/Furniture/ChairOld_01/ChairOld_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.669 0.05 -2.034
+     m_vAngles 0 -6 0
+    }
+    SCR_BasePreviewEntry "{136B13988D29D90D}" {
+     m_iParentID 55
+     m_Mesh "{3AD9663D7E918C86}Assets/Props/Industrial/Workbench_01/Workbench_Vice_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.05 1.05 -0.97
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{23E3BFB08D0DF188}" {
+     m_iParentID 55
+     m_Mesh "{16B8DF2B48A440A2}Assets/Props/Civilian/RadioSmall_01/RadioSmall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.364 1.053 -1.88
+     m_vAngles 0 82 0
+    }
+    SCR_BasePreviewEntry "{512798E64E4B1792}" {
+     m_iParentID 55
+     m_Mesh "{A08CB2C9011CFE05}Assets/Props/Services/Fire/HydrantBox_01/HydrantBox_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.171 1.566 -3.207
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{4E50290CE246DB9B}" {
+     m_iParentID 55
+     m_Mesh "{C7373FCEC47A1085}Assets/Structures/BuildingsParts/Lights/LampIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.963 3.914 5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F2ABB8D7383063E9}" {
+     m_iParentID 55
+     m_Mesh "{916B10FC162E505B}Assets/Props/Civilian/StepladderWooden_01/StepladderWooden_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.409 0.05 -3.285
+     m_vAngles -4.668 90.715 0
+    }
+    SCR_BasePreviewEntry "{26FFA8A3256498DE}" {
+     m_iParentID 55
+     m_Mesh "{9374FFE7DE10E9E5}Assets/Structures/BuildingsParts/Lights/LightIndustrial_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.621 3.188 -2.604
+     m_vAngles 0 -90 0
+    }
+    SCR_BasePreviewEntry "{23F88257E498D6E2}" {
+     m_iParentID 55
+     m_Mesh "{9374FFE7DE10E9E5}Assets/Structures/BuildingsParts/Lights/LightIndustrial_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.621 3.188 2.744
+     m_vAngles 0 -90 0
+    }
+    SCR_BasePreviewEntry "{CCABC1E6E3BE1C39}" {
+     m_iParentID 55
+     m_Mesh "{9374FFE7DE10E9E5}Assets/Structures/BuildingsParts/Lights/LightIndustrial_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.621 3.188 0.036
+     m_vAngles 0 -90 0
+    }
+    SCR_BasePreviewEntry "{84067F52C5A42331}" {
+     m_iParentID 55
+     m_Mesh "{3C7169F6D7968307}Assets/Structures/BuildingsParts/Electrical/ElectricCabinet/ElectricCabinetInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.883 0.05 -4.182
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CE785B8C19D1B261}" {
+     m_iParentID 55
+     m_Mesh "{3C7169F6D7968307}Assets/Structures/BuildingsParts/Electrical/ElectricCabinet/ElectricCabinetInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.068 0.018 0.161
+     m_vAngles 0 -92 0
+    }
+    SCR_BasePreviewEntry "{4CFB3B53B3E7CB9E}" {
+     m_iParentID 55
+     m_Mesh "{3C7169F6D7968307}Assets/Structures/BuildingsParts/Electrical/ElectricCabinet/ElectricCabinetInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.071 0.018 1.612
+     m_vAngles 0 -86 0
+    }
+    SCR_BasePreviewEntry "{9979D9032CA99622}" {
+     m_iParentID 55
+     m_Mesh "{E478689E643AC3CA}Assets/Props/Civilian/Heater_01/Heater_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.4 0.05 -2.62
+     m_vAngles 0 95 0
+    }
+    SCR_BasePreviewEntry "{D1FC4C347DB5ACE0}" {
+     m_iParentID 55
+     m_Mesh "{DE25324ABB45848E}Assets/Props/Furniture/TableWorkshop_01/TableWorkshop_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.701 0.05 -1.463
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{72CDAA510A06D750}" {
+     m_iParentID 55
+     m_Mesh "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.177 0.05 -2.234
+     m_vAngles 0 176 0
+    }
+    SCR_BasePreviewEntry "{5A50218294F46FAD}" {
+     m_iParentID 71
+     m_Mesh "{00417CEBAFDB12F3}Assets/Props/Industrial/GasTank_01/GasTank_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.187 0.132 0.442
+     m_vAngles 0 4 0
+    }
+    SCR_BasePreviewEntry "{E7C5334E503A1CC5}" {
+     m_iParentID 71
+     m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.134 0.137 0.456
+     m_vAngles 0 -4 0
+    }
+    SCR_BasePreviewEntry "{D16AC70A3E08671C}" {
+     m_iParentID 71
+     m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 0.946 0.946 0.946
+     m_vPosition -0.223 0.132 -0.418
+     m_vAngles 0 161.492 0
+    }
+    SCR_BasePreviewEntry "{BA2FAF7F0ADDB1F6}" {
+     m_iParentID 71
+     m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.192 0.132 -0.093
+     m_vAngles 0 21 0
+    }
+    SCR_BasePreviewEntry "{A4B415312947A565}" {
+     m_iParentID 55
+     m_Mesh "{0A6A467EC3F7D875}Assets/Structures/BuildingsParts/Lights/LightIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.955 4.95 2.733
+     m_vAngles -90 -180 0
+    }
+    SCR_BasePreviewEntry "{5EF0354F2935ADEA}" {
+     m_iParentID 55
+     m_Mesh "{0A6A467EC3F7D875}Assets/Structures/BuildingsParts/Lights/LightIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.642 4.95 2.733
+     m_vAngles -90 -180 0
+    }
+    SCR_BasePreviewEntry "{7C014ECF486E0632}" {
+     m_iParentID 55
+     m_Mesh "{0A6A467EC3F7D875}Assets/Structures/BuildingsParts/Lights/LightIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.584 4.95 -2.501
+     m_vAngles -90 -165 75
+    }
+    SCR_BasePreviewEntry "{FC30A153C1C5BA09}" {
+     m_iParentID 55
+     m_Mesh "{0A6A467EC3F7D875}Assets/Structures/BuildingsParts/Lights/LightIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.086 4.95 -2.468
+     m_vAngles -90 -165 75
+    }
+    SCR_BasePreviewEntry "{2CA448217CCA6B4C}" {
+     m_iParentID 55
+     m_Mesh "{0A6A467EC3F7D875}Assets/Structures/BuildingsParts/Lights/LightIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.342 9.355 -2.5
+     m_vAngles -90 90 -180
+    }
+    SCR_BasePreviewEntry "{2A59E7AE8EA37C73}" {
+     m_iParentID 55
+     m_Mesh "{0A6A467EC3F7D875}Assets/Structures/BuildingsParts/Lights/LightIndustrial_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.914 9.355 -2.506
+     m_vAngles -90 -90 -180
+    }
+    SCR_BasePreviewEntry "{FAC250B988D907B9}" {
+     m_iParentID 55
+     m_Mesh "{35BDC8378FD21874}Assets/Structures/BuildingsParts/UtilityBoxes/UtilityBoxExt_01_S.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.606 1.709 4.601
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{2D02E2B336DE292A}" {
+     m_iParentID 55
+     m_Mesh "{71EDAAED185AAB16}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Malning_N.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F0CB858A8A7FD0BF}" {
+     m_iParentID 55
+     m_Mesh "{53AEEAE99D370BE3}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Nat_N.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{43A2B125DA6CCD25}" {
+     m_iParentID 55
+     m_Mesh "{4FFE3FC6F8D1156B}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Skyltar_N.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{341EB32F55BEE3A2}" {
+     m_iParentID 55
+     m_Mesh "{9EE257EF22065E77}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Gummimatta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.35 0.055 -2.55
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1B44E618671FE4A4}" {
+     m_iParentID 55
+     m_Mesh "{9EE257EF22065E77}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Gummimatta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 0.055 -2.57
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{08E5BA4E6CDD3024}" {
+     m_iParentID 55
+     m_Mesh "{E945312B10831850}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Manoverstanger.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.45 0.05 -4.585
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4C17F4811A739049}" {
+     m_iParentID 55
+     m_Mesh "{A349464D73B7ABC7}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Jordlinor.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.785 0.05 -3.05
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{D07F5786EBE17703}" {
+     m_iParentID 55
+     m_Mesh "{B3CB38ACDAB37457}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Brandslackare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.62 0.05 -4.42
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{248F048C24B9DB78}" {
+     m_iParentID 55
+     m_Mesh "{2983814183DC2BA4}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Verktygslada.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.6 0.05 -4.3
+     m_vAngles 0 95 0
+    }
+    SCR_BasePreviewEntry "{7D7DA17F6C7E6B77}" {
+     m_iParentID 55
+     m_Mesh "{9EE257EF22065E77}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Gummimatta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.7 5.255 -2.57
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AAC543B80B8A8B3A}" {
+     m_iParentID 55
+     m_Mesh "{F8DB03A3FF849712}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Instrumenttavla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.215 0.05 2.45
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{8EAE4F5654FC4EA2}" {
+     m_iParentID 55
+     m_Mesh "{6AAF0DB2513F0AB4}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Gummimatta_Kort.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.15 0.055 2.45
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{A2B1CD605E1253DF}" {
+     m_iParentID 55
+     m_Mesh "{A4751FADB41F43A7}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Pulpet.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.215 0.05 0.35
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{AD770C04B3E3AD22}" {
+     m_iParentID 55
+     m_Mesh "{7F18AD433A2C4F2A}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Sakringstavla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.585 0.05 3.35
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{7F18CA4BB77F12C3}" {
+     m_iParentID 55
+     m_Mesh "{7269BF4F29944DC5}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Klocka.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.215 2.75 -0.55
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C3DEBB90A8E9DDDF}" {
+     m_iParentID 55
+     m_Mesh "{0BED3AA9CF63DA51}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Hjalmkrok.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.585 0.05 -2.05
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{CA7C3628A720FEE8}" {
+     m_iParentID 55
+     m_Mesh "{C969BC718EF1A84B}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Fikagrejer_N.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.62 1.05 -1.72
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{1722DB208F470BA8}" {
+     m_iParentID 55
+     m_Mesh "{27C1B95AD92DCC2D}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Vaggskap.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.215 1.66 -3.11
+     m_vAngles 0 90 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "5E74CC062BE7F6D4"
+   components {
+    Hierarchy "{573AE6AFCECACFF8}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "C96E47E94A947BC9"
+   {
+    GenericEntity {
+     ID "56A8D0688F6F767E"
+     components {
+      Hierarchy "{BBC9CCC2F6D671D0}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F75AC"
+     components {
+      Hierarchy "{2FF91630F3703449}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F75DC"
+     components {
+      Hierarchy "{5E3764DF1FCF3D0A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F75CE"
+     components {
+      Hierarchy "{D60B8B31943BE166}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F75F9"
+     components {
+      Hierarchy "{813CC2DA2FABF21A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F750B"
+     components {
+      Hierarchy "{17A3A896B27999C3}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F74B0"
+     components {
+      Hierarchy "{D2CDFD86AE909848}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6F74A0"
+     components {
+      Hierarchy "{A2CB7840EB12E350}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "56A8D0688F6C9499"
+     components {
+      Hierarchy "{1B739E7757319065}" {
+      }
+     }
+     {
+      GenericEntity {
+       ID "56A8D0688F6F74CA"
+       components {
+        Hierarchy "{012DBAEF0F547828}" {
+        }
+       }
+      }
+      GenericEntity {
+       ID "56A8D0688F6F74C9"
+       components {
+        Hierarchy "{74A8CE4FB11D793F}" {
+        }
+       }
+      }
+      GenericEntity {
+       ID "56A8D0688F6F74C8"
+       components {
+        Hierarchy "{7B8016458A1B9466}" {
+        }
+       }
+      }
+      GenericEntity {
+       ID "56A8D0688F6F74CF"
+       components {
+        Hierarchy "{47E21418C43972C2}" {
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

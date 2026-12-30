@@ -1,0 +1,3 @@
+MatPBRDecal : "{A438C030330BDF59}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pplat.emat" {
+ DisableInteriorProbes 1
+}

@@ -1,0 +1,21 @@
+StaticModelEntity : "{735496DA6313B528}Prefabs/Structures/Infrastructure/Power/TransformerSubstation_01/Dst/TransformerSubstation_01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{0B045042F545DD13}" {
+     SourceMaterial "Walls"
+     AssignedMaterial "{E2D0C36B7AD32C7A}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_02_Ruin_Vagg.emat"
+    }
+    MaterialAssignClass "{925D9B7032308B96}" {
+     SourceMaterial "Concrete"
+     AssignedMaterial "{862B28AF374001E4}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_02_Betong.emat"
+    }
+    MaterialAssignClass "{37DD3035F9B1B98F}" {
+     SourceMaterial "Details_exterior"
+     AssignedMaterial "{D83D22834129F2AD}Assets/Structures/Houses/Nordic/Nat/Data/SO_Natstation_02_Detaljer.emat"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "CBBCCFF3B771876C"
+ components {
+  MeshObject "{6B1335C549B83DF1}" {
+   Object "{7F18AD433A2C4F2A}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Sakringstavla.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{80353BAF55EAC6FB}" {
+  }
+ }
+}
