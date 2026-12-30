@@ -31,6 +31,13 @@ def mid(P):
     return [sum(p[i] for p in P) / len(P) for i in range(3)]
 
 
+def fiber(P):
+    """Virkets längdriktning: längsta måttet, men en väggskiva har stående bräder. Trätexturernas fibrer går längs U."""
+    d = [max(p[i] for p in P) - min(p[i] for p in P) for i in range(3)]
+    k = 1 if d[1] > .6 and max(d[0], d[2]) > .4 else d.index(max(d))
+    return Vector([float(i == k) for i in range(3)])
+
+
 def tile(m):
     return KAK if m.startswith("Kakel") else TILE
 
@@ -69,9 +76,10 @@ class M:
     def face(s, P, uv, n, mat, lods=ALL, smooth=None):
         s.f.append((P, uv, n, mat, lods, smooth))
 
-    def solid(s, faces, mat, lods=ALL, col="metal"):
+    def solid(s, faces, mat, lods=ALL, col="metal", langs=None):
         """Konvex kropp av plana ytor; normal bort från mitten, UV i meter längs ytans huvudaxlar."""
         c = mid([p for f in faces for p in f])
+        langs = Vector(langs) if langs else fiber([p for f in faces for p in f])
         for i, P in enumerate(faces):
             m = mat if isinstance(mat, str) else mat.get(i, mat["*"])
             if m is None:                      # ytan kommer färdigbakad (fardiga), här behövs bara kollisionen
@@ -85,7 +93,13 @@ class M:
             ax = max(range(3), key=lambda k: abs(n[k]))
             u, v = ((2, 1), (0, 2), (0, 1))[ax]
             t = tile(m)
-            s.face(P, [(p[u] / t, p[v] / t) for p in P], tuple(n.normalized()), m, lods)
+            n = n.normalized()
+            if m.startswith("Tra") and abs(n.dot(langs)) < .9:           # trä: fibrerna längs virket
+                a = (langs - n * n.dot(langs)).normalized()
+                b = n.cross(a)
+                s.face(P, [(a.dot(Vector(p)) / t, b.dot(Vector(p)) / t) for p in P], tuple(n), m, lods)
+                continue
+            s.face(P, [(p[u] / t, p[v] / t) for p in P], tuple(n), m, lods)
         if col:
             s.col.append((faces, c, GM[col]))
 
@@ -115,7 +129,7 @@ class M:
         r = Vector((1, 0, 0)) if r.length < 1e-3 else r.normalized()
         u = r.cross(d).normalized()
         P = [[tuple(o + r * (i * w / 2) + u * (j * h / 2)) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for o in (a, b)]
-        s.solid([P[0], P[1]] + [[P[0][i], P[0][(i + 1) % 4], P[1][(i + 1) % 4], P[1][i]] for i in range(4)], mat, lods, col)
+        s.solid([P[0], P[1]] + [[P[0][i], P[0][(i + 1) % 4], P[1][(i + 1) % 4], P[1][i]] for i in range(4)], mat, lods, col, d)
 
     def lathe(s, prof, mat, seg=(28, 16, 10), axis="y", at=(0, 0, 0), lods=ALL, col=None, uv=None, caps=True):
         """Svarvad kropp, prof = [(r, h)...] med stigande h: mjukt runt om, skarpt mellan profilbitarna.

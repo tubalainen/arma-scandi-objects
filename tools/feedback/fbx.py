@@ -1,6 +1,6 @@
 r"""Kontroll av en byggd FBX före importen, utan Workbench (ärende 53).
     python tools\feedback\fbx.py plan <fil.fbx> [...]                                       ytor av olika material i samma plan (< 3 mm), per LOD, med normal
-    python tools\feedback\fbx.py bild <ut.png> <fil.fbx> kamera=x,y,z mot=x,y,z [lod=0] [fov=50] [bild=1000x667] [dolj=del,av,materialnamn]
+    python tools\feedback\fbx.py bild <ut.png> <fil.fbx> kamera=x,y,z mot=x,y,z [lod=0] [fov=50] [bild=1000x667] [dolj=del,av,materialnamn] [tra=<träbild.png>]
 Koordinaterna är spelets (x öst, y upp, z norr). Bilden är inte spegelvänd."""
 import math, subprocess, sys
 from pathlib import Path
@@ -31,6 +31,8 @@ def i_blender():
         if b:
             b.inputs["Base Color"].default_value = (*c, 1); b.inputs["Roughness"].default_value = .7; b.inputs["Metallic"].default_value = 0
             for l in list(b.inputs["Base Color"].links): m.node_tree.links.remove(l)
+            if "tra" in o and any(q in m.name for q in ("Tra", "Wood", "Deck", "Raw", "Panel", "Beam")):      # tra=<bild>: visa fibrernas riktning
+                i = m.node_tree.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(o["tra"]); m.node_tree.links.new(i.outputs[0], b.inputs["Base Color"])
             if any(d in m.name for d in dolj): b.inputs["Alpha"].default_value = 0
     p = [float(q) for q in o["kamera"].split(",")]; t = [float(q) for q in o["mot"].split(",")]; P, T = Vector((-p[0], -p[2], p[1])), Vector((-t[0], -t[2], t[1]))      # FBX:en ligger ett halvt varv vriden
     c = bpy.data.objects.new("K", bpy.data.cameras.new("K")); bpy.context.collection.objects.link(c); c.location = P; c.rotation_euler = (T - P).to_track_quat("-Z", "Y").to_euler(); c.data.angle = math.radians(float(o.get("fov", 50))); c.data.clip_start = .01

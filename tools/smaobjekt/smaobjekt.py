@@ -39,9 +39,6 @@ m.box(-.055, .055, 1.221, 1.24, -.135, -.025, "Metall", L01, None)
 m.box(-.17, .17, .915, .945, -.034, .20, "Tra", col="wood")
 m.beam((0, .70, -.033), (0, .905, .15), .045, .045, "Tra", L01, None)
 lada(m, 0, .946, -.03, "Lada", "namn0", tack=True)
-m.lathe([(.055, -.01), (.055, .22)], "Lada", (14, 10, 6), "z", (.255, 1.01, 0), L01)                          # tidningsrör
-m.lathe([(.047, .2202), (.047, .2230)], "Mork", (14, 10, 6), "z", (.255, 1.01, 0), L0)
-m.box(.184, .202, .99, 1.03, .05, .15, "Metall", L0, None)
 m.build()
 
 
@@ -380,7 +377,7 @@ A0, A1, C0, C1, W = -1.580, -.7005, .775, 2.005, .046                  # affisch
 tavelbild("skap", A0 + W, A1 - W, C0 + W, C1 - W, .046)
 for a, b, c, d, z in ((A0, A1, C0, C0 + W, .070), (A0, A1, C1 - W, C1, .070), (A0, A0 + W, C0 + W + .0005, C1 - W - .0005, .068), (A1 - W, A1, C0 + W + .0005, C1 - W - .0005, .068)):
     m.box(-b, -a, c, d, .0295, z, "Metall", col=None)
-for ruta, a, b, c, d, z, z2 in (("ficka0", -1.795, -1.5905, 1.63, 1.96, .050, .034), ("ficka1", -1.745, -1.440, 1.045, 1.395, .092, .076)):   # plastfickor utanför kanten
+for ruta, a, b, c, d, z, z2 in (("ficka0", .419, .624, .633, .963, .0345, .0325), ("ficka1", -1.690, -1.385, 1.045, 1.395, .092, .076)):   # plastfickor, inom tavlans kanter
     tavelbild(ruta, a, b, c, d, z, z2)
     P = [pl(a, c, z - .002), pl(b, c, z2 - .002), pl(b, d, z2 - .002), pl(a, d, z - .002)]
     m.face(P, [(0, 0), (.1, 0), (.1, .15), (0, .15)], (z - z2, 0, -(b - a)), "Papper")
