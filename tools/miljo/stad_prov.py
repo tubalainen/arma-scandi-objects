@@ -521,6 +521,23 @@ def mod():
     return K.prov_mod("park", False, False)
 
 
+def mod2():
+    """Ur modden: det som inte fick plats i mod, alltså platserna, stenläggningen och fontänens ljud."""
+    for r in I.CONF.read_text(encoding="utf-8").splitlines():
+        if (m := re.search(r'"(\{\w+\}\S+/E_(SO_\w+)\.et)"', r)):
+            K.EGNA[m[2]] = m[1]
+    torr()
+    PL = {"restorgsten": ("300 0", "22 17 -74", "0 0 -14"), "golv": ("300 0", "24 22 -84", "0 0 -14"), "restorg": ("400 0", "22 17 -74", "0 0 -14"), "torglilla": ("0.6 205", ".9 2.8 10.5", "0 .8 0"), "torg": ("0.6 205", "1.5 4.5 17", "0 1 0"), "torgstor": ("0.6 205", "2 6 23", "0 1 0"), "domring": ("0.5 205", "2.5 3.2 10.5", "0 .3 0")}
+    P = [f"T{i} {o} {v[0]}" for i, (o, v) in enumerate(PL.items())] + ["F0 font 0.5 205"]
+    L = ["12000 ut", "1500 tid 14.5"]
+    for i, (o, (_, a, b)) in enumerate(PL.items()):
+        L += ([] if o in ("golv", "domring") else [f"300 delar T{i}"]) + [f"4500 kam T{i} {a} {b}", f"700 bild mod_{o}"]
+    L += ["6000 kam F0 1.2 1.2 1.6 0 .5 0", "300 bild modljud_fore", "200 flytta F0 40 0 0", "6000 mark F0 -40 1.3 1.6 -40 .3 0", "300 bild modljud_gamla", "5000 mark F0 1.2 1.3 1.6 1.2 .3 0", "300 bild modljud_nya", "300 riv F0",
+          "4500 tid 22.5", "3500 kam T0 3 1.7 -46 0 3 -20", "700 bild mod_restorgsten_natt"]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    return K.prov_mod("park", False, False)
+
+
 KOPIA = []
 
 
@@ -532,14 +549,14 @@ def kopia():
 
 
 def slot(steg):
-    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if {"in", "mod"} & set(steg) else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 4 if steg[0].startswith("foto") else 10)
+    K.vanta_tur("etapp 2: " + ", ".join(steg) + (" (skriver i mod)" if "in" in steg else " (eget provaddon, ror inte mod)"), 30 if "prov" in steg else 35 if "nat" in steg and len(steg) > 2 else 4 if steg[0].startswith("foto") or steg == ["mod2"] else 10)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with I.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "foto2": foto2, "foto3": foto3, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "mod2": mod2, "nat": nat, "ljus": ljus, "ljus2": ljus2, "foto": foto, "foto2": foto2, "foto3": foto3, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1
