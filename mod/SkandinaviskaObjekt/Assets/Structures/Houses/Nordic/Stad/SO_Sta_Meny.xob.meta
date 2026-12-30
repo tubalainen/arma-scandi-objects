@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{665F3AA28357E32B}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Meny.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EF49CFD084F538C1}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{65B395E7714DC366}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{86749ABC60DC8F6B}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{8CE46C28436D4144}" {
+     SourceMaterial "SO_Stad_sgraf_E18AC75BF39F15B5"
+     AssignedMaterial "{E18AC75BF39F15B5}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_sgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Meny {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

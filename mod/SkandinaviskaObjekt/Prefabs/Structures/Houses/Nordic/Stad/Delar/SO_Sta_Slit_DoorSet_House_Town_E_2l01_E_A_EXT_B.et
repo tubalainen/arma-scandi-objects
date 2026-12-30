@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "E713CBE97264C3BE"
+ components {
+  MeshObject "{F5305836916221DC}" {
+   Object "{3EA889CE10E9CDA3}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{FF55DD69E2233AE7}" {
+  }
+ }
+}

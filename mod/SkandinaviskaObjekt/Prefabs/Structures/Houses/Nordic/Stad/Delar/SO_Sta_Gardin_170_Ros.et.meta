@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7F26C83193C10C5D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Ros.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

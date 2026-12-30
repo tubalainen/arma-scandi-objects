@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{377917C47D7FAD46}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pmur.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

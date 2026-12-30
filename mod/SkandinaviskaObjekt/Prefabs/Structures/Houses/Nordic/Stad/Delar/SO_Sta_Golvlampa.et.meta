@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F19362ADEB86C66F}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Golvlampa.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

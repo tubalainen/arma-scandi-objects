@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{27CB8BFAD5B91FF3}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Rummen_K.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{354325E134100049}" {
+     SourceMaterial "SO_Fsk_golv_gra_9FCB50036E93C103"
+     AssignedMaterial "{9FCB50036E93C103}Assets/Props/Nordic/Forskola/Data/SO_Fsk_golv_gra.emat"
+    }
+    MaterialAssignClass "{4F0190B970E369AB}" {
+     SourceMaterial "SO_Fsk_golv_gul_28EDD44FC940AA38"
+     AssignedMaterial "{28EDD44FC940AA38}Assets/Props/Nordic/Forskola/Data/SO_Fsk_golv_gul.emat"
+    }
+    MaterialAssignClass "{2B1210505B8403F4}" {
+     SourceMaterial "SO_Stad_golv_furu_B001E4428E82FD43"
+     AssignedMaterial "{B001E4428E82FD43}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_golv_furu.emat"
+    }
+    MaterialAssignClass "{43C411DF5097D017}" {
+     SourceMaterial "SO_Stad_golv_schack_5F0914A245F37D70"
+     AssignedMaterial "{5F0914A245F37D70}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_golv_schack.emat"
+    }
+    MaterialAssignClass "{9FF72FEF966E5EDB}" {
+     SourceMaterial "SO_Stad_port_gron_D018860C8A4CDC60"
+     AssignedMaterial "{D018860C8A4CDC60}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_port_gron.emat"
+    }
+    MaterialAssignClass "{ACC40B62528315DC}" {
+     SourceMaterial "SO_Stad_ptapet_D9F25B8FE35DB5A1"
+     AssignedMaterial "{D9F25B8FE35DB5A1}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_ptapet.emat"
+    }
+    MaterialAssignClass "{691E3B988AF4A498}" {
+     SourceMaterial "SO_Stad_tapet_b_681533BE557E3A3A"
+     AssignedMaterial "{681533BE557E3A3A}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_b.emat"
+    }
+    MaterialAssignClass "{CBABCEDFD6897082}" {
+     SourceMaterial "SO_Stad_tapet_d_EB3CAA113DBF5196"
+     AssignedMaterial "{EB3CAA113DBF5196}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_tapet_d.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Rummen_K {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

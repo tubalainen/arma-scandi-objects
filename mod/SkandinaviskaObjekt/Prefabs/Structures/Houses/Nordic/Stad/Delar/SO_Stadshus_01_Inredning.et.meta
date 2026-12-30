@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FB3050C27B839DA9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Inredning.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

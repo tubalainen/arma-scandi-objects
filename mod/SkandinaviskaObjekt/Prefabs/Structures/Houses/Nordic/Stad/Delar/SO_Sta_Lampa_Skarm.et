@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "033AD1238C3E1B48"
+ components {
+  MeshObject "{936D0FFE686643F7}" {
+   Object "{425A78FB9B84B449}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Lampa_Skarm.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{CDB25BECC75BC493}" {
+  }
+ }
+}

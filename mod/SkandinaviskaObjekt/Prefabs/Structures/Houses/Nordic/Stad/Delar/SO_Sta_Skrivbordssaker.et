@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F8C0582DB51C002F"
+ components {
+  MeshObject "{912963276744A765}" {
+   Object "{840996D28212D711}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Skrivbordssaker.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{6956775D9EFB7877}" {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A781A6E6B0E5DD2E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{B4F609AC885942BF}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Kakelugn_A.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{626C97927C11F004}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{812B270DCF8638B7}" {
+     SourceMaterial "SO_Stad_guld_139634349764305F"
+     AssignedMaterial "{139634349764305F}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_guld.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Kakelugn_A {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Kakelugn_A {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Kakelugn_A_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

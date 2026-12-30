@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8F86D50EF7E96F2A}PrefabsEditable/Auto/Structures/Houses/Nordic/Stad/E_SO_Stadshus_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

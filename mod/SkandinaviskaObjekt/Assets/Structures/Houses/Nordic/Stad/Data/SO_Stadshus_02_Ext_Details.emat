@@ -1,0 +1,7 @@
+MatPBRMulti : "{05796227F6A5BA2E}Assets/Structures/Houses/Town/House_Town_E_2I01/Data/House_Town_E_2I01_Ext_Details.emat" {
+ Color_3 .86 .52 .36 1
+ MudOpacity 0.55
+ Color_1 0.3382 0.3221 0.2818 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+}

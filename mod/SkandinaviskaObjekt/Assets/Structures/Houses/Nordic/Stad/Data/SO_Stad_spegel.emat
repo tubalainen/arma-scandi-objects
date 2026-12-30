@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.9989 0.9989 0.9989 1
+ BCRMap "{F5743417401E341E}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_Spegel_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

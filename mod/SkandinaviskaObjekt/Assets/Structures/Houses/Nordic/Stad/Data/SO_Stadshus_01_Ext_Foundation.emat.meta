@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B1CE15C163115B0C}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stadshus_01_Ext_Foundation.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
