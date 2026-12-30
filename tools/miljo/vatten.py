@@ -359,22 +359,22 @@ def bersa():
             v, R = rng.uniform(a, b), RM + rng.uniform(-.24, .24)
             p = Vector((R * sin(v), -.35, R * cos(v)))
             ror(m, [tuple(p), tuple(p + Vector((rng.uniform(-.05, .05), .55, rng.uniform(-.05, .05)))), tuple(p + Vector((rng.uniform(-.14, .14), 1.05, rng.uniform(-.14, .14))))], lambda t: .026 - .008 * t, "GardTraMork", L01, (6, 4, 3))
-    for i in range(250):                                                    # blomklasarna, mest upptill och på solsidan
-        u, v = rng.random(), rng.triangular(.12, .88, .46)
+    for i in range(420):                                                    # blomklasarna, mest upptill och på solsidan
+        u, v = rng.random(), rng.triangular(.07, .92, .36)
         p, no = f(u, v)
         p, no = Vector(p), Vector(no)
         d = (no + Vector((rng.uniform(-.25, .25), rng.uniform(.5, 1.3), rng.uniform(-.25, .25)))).normalized()
         sida = d.cross(Vector((rng.uniform(-1, 1), .3, rng.uniform(-1, 1)))).normalized()
         for k in range(2 if i % 4 else 1):
             dd = (d + sida * (.42 if k else -.42) * (i % 4 > 0)).normalized()       # två och två i skottets spets
-            Lk = rng.uniform(.14, .21)
-            c = p + no * .06 + dd * Lk
+            Lk = rng.uniform(.15, .22)
+            c = p + no * .10 + dd * Lk
             lo = ALL if i % 2 and not k else L01
             v0 = rng.uniform(0, pi)
             o = dd.orthogonal().normalized()
             for q in range(3):                                              # tre korsade kort per klase
                 h = v0 + q * pi / 3
-                kort(m, p + no * .02, dd, o * cos(h) + dd.cross(o) * sin(h), Lk * 1.12, SY[(i + k) % 2], (.12, .34), tuple(l for l in lo if q == 0 or l < 2 and q < 3 - l), Lk * .80, 0, 1, 0, .35, no)
+                kort(m, p + no * .07, dd, o * cos(h) + dd.cross(o) * sin(h), Lk * 1.22, SY[(i + k) % 2], (.12, .34), tuple(l for l in lo if q == 0 or l < 2 and q < 3 - l), Lk * .80, 0, 1, 0, .35, no)
     V_ = "PavVit"                                                           # trädgårdsbord och tre bänkar, avskavd vit färg
     F.VARV = (22, 14, 8)
     svarv_vid(m, 0, -.10, [[(.46, .690), (.475, .695), (.475, .722), (.462, .728)], [(.462, .728), (.001, .728)], [(.001, .690), (.46, .690)]], V_)

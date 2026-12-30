@@ -10,7 +10,7 @@ W, H = 512, 512                                                             # tv
 if __name__ == "__main__":
     rng = np.random.default_rng(7)
     C, A = np.zeros((H, W, 3)), np.zeros((H, W))
-    C[:] = (.62, .50, .70)
+    C[:] = (.72, .61, .79)
     Y, X = np.mgrid[0:H, 0:W].astype(float)
     for k in (0, 1):
         mx = 128 + 256 * k
@@ -33,7 +33,7 @@ if __name__ == "__main__":
             form = .60 + .40 * abs(np.cos(2 * a)) ** .6                     # fyra flikar
             m = q < form
             knopp = t > .86 and rng.random() < .8                           # knopparna i spetsen är mörkare
-            bas = np.array((.60, .40, .66) if knopp else (.80, .69, .88)) * rng.uniform(.9, 1.1) + rng.uniform(-.02, .03) * np.array((1, 0, .3))
+            bas = np.array((.72, .52, .78) if knopp else (.90, .80, .95)) * rng.uniform(.9, 1.1) + rng.uniform(-.02, .03) * np.array((1, 0, .3))
             ljus = (.64 + .38 * d) * (1 - .12 * abs(s)) * (.86 + .22 * (1 - q)) * (1 - .10 * abs(np.sin(2 * a)))
             f = bas * ljus[..., None]
             f[q < .14] = (.50, .44, .26)                                    # gul mitt

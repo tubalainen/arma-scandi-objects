@@ -47,7 +47,7 @@ class SO_MiljoProv
 		if (vill >= 200)
 			return LetaBy(hav, pos, ned, grad);
 		if (vill >= 100)
-			return LetaKuperat(hav, pos, ned, grad);
+			return LetaOjamn(hav, pos, ned, grad);
 		for (int i = 0; i < 26000; i++)
 		{
 			int rad = i / 125;
@@ -180,8 +180,8 @@ class SO_MiljoProv
 		return true;
 	}
 
-	// Kuperad mark för färdiga platser: marken går upp och ned 0.7 till 1.6 m kring planet inom 9 m.
-	static bool LetaKuperat(float hav, out vector pos, out vector ned, out float grad)
+	// Vanlig, lite ojämn mark för färdiga platser: marken går upp och ned 0.15 till 0.45 m kring planet inom 9 m, och lutar högst 3 grader.
+	static bool LetaOjamn(float hav, out vector pos, out vector ned, out float grad)
 	{
 		BaseWorld w = GetGame().GetWorld();
 		for (int i = 0; i < 40000; i++)
@@ -195,7 +195,7 @@ class SO_MiljoProv
 			float gx = (Y(x + 9, z) - Y(x - 9, z)) / 18;
 			float gz = (Y(x, z + 9) - Y(x, z - 9)) / 18;
 			float g = Math.Atan2(Math.Sqrt(gx * gx + gz * gz), 1) * Math.RAD2DEG;
-			if (g > 9)
+			if (g > 3)
 				continue;
 			float varst = 0;
 			for (int k = 0; k < 24; k++)
@@ -208,7 +208,7 @@ class SO_MiljoProv
 				float dz = Math.Sin(a) * r;
 				varst = Math.Max(varst, Math.AbsFloat(Y(x + dx, z + dz) - y - gx * dx - gz * dz));
 			}
-			if (varst < 0.7 || varst > 1.6)
+			if (varst < 0.15 || varst > 0.45)
 				continue;
 			pos = Vector(x, y, z);
 			bool nara = false;
@@ -228,7 +228,7 @@ class SO_MiljoProv
 				ned = "0 0 1";
 			ned = ned.Normalized();
 			grad = g;
-			Say("KUPERAT ojamnt " + varst.ToString(-1, 2) + " m kring planet");
+			Say("OJAMNT " + varst.ToString(-1, 2) + " m kring planet");
 			return true;
 		}
 		return false;

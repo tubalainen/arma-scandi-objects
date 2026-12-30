@@ -208,7 +208,7 @@ def mugg(m, x, y, z, rng, mat):
             s = Vector((cos(a), 0, -sin(a)))
             u = d.cross(s)
             G.append([Vector(p) + s * (.0055 * cos(2 * pi * i / n)) + u * (.0022 * sin(2 * pi * i / n)) for i in range(n + 1)])
-        nat(m, G, mat, l, -1, None, lambda j, i: (.3 + .2 * i / n, .3 + .4 * j / len(P)), True)
+        nat(m, G, mat, l, 1, None, lambda j, i: (.3 + .2 * i / n, .3 + .4 * j / len(P)), True)
 
 
 def platt(m, P, y, t, lods=L0):
@@ -270,7 +270,7 @@ def sillfat(m, x, y, z, rng):
                 nx, nz = ((4, 6), (2, 3))[l]
                 hj = lambda u, v: .010 + .013 * (1 - (2 * v - 1) ** 2 * .55) * (1 - .15 * u)
                 G = [[(-.013 + .026 * u, hj(u, v), -.026 + .052 * v) for v in (j / nz for j in range(nz + 1))] for u in (i_ / nx for i_ in range(nx + 1))]
-                nat(m, G, "Sill", l, -1, None, lambda j, i_, nx=nx, nz=nz: (.1 + .3 * j / nx + .5 * (i % 2), i_ / nz))
+                nat(m, G, "Sill", l, 1, None, lambda j, i_, nx=nx, nz=nz: (.1 + .3 * j / nx + .5 * (i % 2), i_ / nz))
                 for s, u in ((-1, 0), (1, 1)):                              # snittytorna
                     G = [[(-.013 + .026 * u, q * hj(u, v) + (1 - q) * .008, -.026 + .052 * v) for v in (j / nz for j in range(nz + 1))] for q in (0, 1)]
                     nat(m, G, "SillKott", l, 0, (-s, .01, 0) if s > 0 else (1, .01, 0), lambda j, i_, nz=nz: (i_ / nz, j))
@@ -391,7 +391,13 @@ def langbord():
         rund(m, x, z, [(.050, y + .215), (.047, y + .2165), (.044, y + .215), (.040, y + .17)], "MuggVit", V=[.97, 1, .97, .6]), rund(m, x, z, [(.040, y + .17), (.0004, y + .168)], "Saft")
         kn = kurva([(x + .046, y + .20, z), (x + .098, y + .185, z), (x + .104, y + .11, z), (x + .070, y + .07, z)], 4)
         for l in L01:
-            nat(m, [[Vector(p) + Vector((0, .0065 * cos(b), .0065 * sin(b))) if 3 < j < len(kn) - 2 else Vector(p) + Vector((.0055 * cos(b), .0055 * cos(b), .0065 * sin(b))) for b in (2 * pi * i / 7 for i in range(8))] for j, p in enumerate(kn)], "MuggVit", l, -1, None, lambda j, i: (.3 + .05 * i, .2 + .03 * j), True)
+            G = []
+            for j, p in enumerate(kn):
+                d = (Vector(kn[min(j + 1, len(kn) - 1)]) - Vector(kn[max(j - 1, 0)])).normalized()
+                s = Vector((0, 0, -1))
+                u = d.cross(s)
+                G.append([Vector(p) + s * (.0085 * cos(2 * pi * i / 9)) + u * (.0060 * sin(2 * pi * i / 9)) for i in range(10)])
+            nat(m, G, "MuggVit", l, 1, None, lambda j, i: (.3 + .05 * i, .2 + .03 * j), True)
     buketten(m, -.40, y, 0, rng), buketten(m, 2.02, y, 0, rng)
     sillfat(m, -.80, y, .01, rng), sillfat(m, 1.62, y, -.02, rng)
     knackebrod(m, -1.55, y, .03, rng), knackebrod(m, .78, y, -.02, rng)

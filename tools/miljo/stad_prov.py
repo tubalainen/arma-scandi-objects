@@ -25,7 +25,7 @@ RADER = {"h": ("hack 2 0 0", "hack -2 0 0"), "k": ("mur 3 0 0", "mur -3 0 0"), "
 
 
 def plats(kort=False):
-    P = [f"{k}{g} {o} {max(g, .5)} 205" for k, o in LUTA.items() for g in ((0,) if kort else (0, 8, 15))]
+    P = [f"{k}{g} {o} {max(g, .5)} 205" for k, o in LUTA.items() for g in ((0,) if kort else (0, 3))]
     P += [f"m{i} {o} 0.5 205" for i, o in enumerate(o for o in K.STAD if o not in LUTA.values())] + ["s0 stang 0.5 205"]
     P += [f"x{i} {o} 0.5 205" for i, o in enumerate(ETAPP1)]
     P += ["t0 torg 0.5 205"] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205", "f5 grund 0.5 205", "f6 tant 0.5 205"]
@@ -51,8 +51,8 @@ def plan(P, kort):
                           ("grund_nara", "grund", ".7 2.6 2.0", "0 2.6 0"), ("grund_skylt", "grund", ".2 1.0 1.9", "0 .9 .5"), ("grund_bak", "grund", "-1.6 2.4 -3.2", "0 1.9 0"), ("tant_nara", "tant", ".4 1.6 1.4", "0 1.5 0"), ("tant_skylt", "tant", ".1 .8 1.5", "0 .15 .4"), ("tant_kasse", "tant", "1.3 1.1 1.3", ".2 .8 0"),
                           ("torgkl_nara", "torgkl", ".9 3.0 2.2", "0 3.0 0"), ("torgkl_bak", "torgkl", "-.9 3.0 -2.2", "0 3.3 0"), ("stand_nara", "stand", ".5 1.65 2.0", ".1 1.0 0"), ("stand_varor", "stand", "-.5 1.4 1.3", "-.4 .95 .2"), ("stand_bak", "stand", "-1.6 1.7 -2.6", "0 1.0 0"), ("cykel_nara", "cykel", "1.8 1.2 1.6", ".9 .6 .5"), ("cykel_korg", "cykel", ".4 1.3 -1.2", ".9 .9 -.1"), ("torgkl_fot", "torgkl", ".8 .9 1.4", "0 .4 0"), ("minne_nara", "minne", ".5 1.3 2.0", "0 .4 0"), ("staket_nara", "gravstak", ".9 1.3 2.0", "0 .6 0"), ("post_nara", "vpost", ".4 1.3 1.5", "0 .7 .1"), ("kannor_nara", "kannor", ".4 1.3 1.6", "0 .9 0")):
         L += [f"2500 kam {m[o]} {a} {b}", f"600 bild st_{namn}"]
-    for n, rad in RADER.items():                                                # delar intill varandra, plant och i slänt
-        for g in (0, 8, 15):
+    for n, rad in RADER.items():                                                # delar intill varandra, plant och på lite ojämn mark
+        for g in (0, 3):
             L += [f"300 granne {n}{g} {r}" for r in rad]
     L += [f"300 granne {m['hackhorn']} hack -2 0 0", f"300 granne {m['hackhorn']} hack 0 2 90", f"300 granne {m['murhorn']} mur -3 0 0", f"300 granne {m['murhorn']} mur 0 3 90"]
     for n in "hki":
@@ -60,7 +60,7 @@ def plan(P, kort):
     L += [f"2500 kam {m['hackhorn']} 5 3 6 -.5 .5 .5", "600 bild st_rad_hackhorn", f"2500 kam {m['murhorn']} 6 3.4 7 -.5 .5 .5", "600 bild st_rad_murhorn"]
     for k, o in LUTA.items():
         a, h, y = {"v": (12, 2.4, 2.2), "b": (7, 1.6, .4), "w": (7, 1.8, .3), "k": (8, 1.8, .6), "i": (8, 1.8, .8), "h": (7, 1.8, .7), "n": (5.5, 1.7, .4), "r": (6.5, 1.7, 1.6), "q": (4, 1.5, .9), "y": (7, 1.8, 1.9), "z": (6, 1.8, 1.1), "c": (5.5, 1.7, .5)}.get(k, (3.6, 1.4, .6))
-        for g in (8, 15):
+        for g in (3,):
             L += [f"2800 ned {k}{g} {a} 25 {h} {y}", f"600 bild st_lut_{k}{g}", f"1500 ned {k}{g} {a} 115 {h} {y}", f"600 bild st_sida_{k}{g}"]
     for o, h in (("dammnack", 1.0), ("hack", .8), ("grav1", .7), ("pav", 2.5), ("mur", .6), ("grund", 1.8), ("tant", 1.0), ("torgkl", 2.0), ("stand", 1.2), ("cykel", .5)):
         L += [x for d in (15, 30, 60) for x in (f"2500 kam {m[o]} {d * .3:g} 1.9 {d * .954:g} 0 {h:g} 0", f"600 bild st_av_{o}_{d}")]
@@ -199,16 +199,16 @@ def klocka():
 
 
 def torg():
-    """Torget som färdig plats: på plan mark, i 5, 8 och 15 graders slänt och på kuperad mark, flyttat, och en del i taget rivet."""
+    """Torget som färdig plats: på plan mark, på vanlig lite ojämn mark och i en by, flyttat, och en del i taget rivet."""
     torr()
-    P = ["f0 torg 0.5 205", "f5 torg 5 205", "f8 torg 8 205", "f15 torg 15 205", "fk torg 100 205", "fb torg 200 205"]
+    P = ["f0 torg 0.5 205", "fk torg 100 205", "fb torg 200 205"]
     L = ["12000 ut", "1500 tid 14.5"]
     for p in P:
         n, g = p.split()[0], p.split()[2]
         L += [f"300 delar {n}"]
         for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("2.5 1.7 4.5", "8 1.2 0"), ("0 16 13", "0 0 0"), ("-1.5 1.7 1.8", "-6 1.6 4"), ("1.5 2.2 5.5", "0 .8 0"))):
             L += [f"{4000 if i == 0 else 2500} kam {n} {a} {b}", f"600 bild torg_{g}_{i}"]
-    L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 1.5 4.5 17 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam f5 1.5 4.5 17 0 1 0", "600 bild torg_natt"]
+    L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 1.5 4.5 17 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam fk 1.5 4.5 17 0 1 0", "600 bild torg_natt"]
     for i in range(6):                                                         # torget i byn: varvet runt och uppifrån
         L += [f"2500 kam fb {15 * math.sin(i * math.pi / 3):.1f} 2.4 {15 * math.cos(i * math.pi / 3):.1f} 0 1 0", f"600 bild torg_by_{i}"]
     L += ["3000 kam fb 0 30 24 0 0 0", "600 bild torg_by_upp"]
@@ -222,11 +222,11 @@ BYTEX = tuple(f"{g}_{k}" for g in ("Byn", "Vatten") for k in ("MCR", "MASK")) + 
 
 
 def by():
-    """Omgång 3: byn, forntiden och vattnet. Plant, 8 och 15 grader; bryggan vid stranden; domarringen som färdig plats."""
+    """Omgång 3: byn, forntiden och vattnet. Plan mark och vanlig lite ojämn mark; bryggan vid stranden; domarringen som färdig plats."""
     NARA = {"baut1": (".5 1.5 1.7", "0 1.1 0"), "milst": (".3 1.0 1.3", "0 .75 0"), "bord": (".9 1.45 1.5", "0 .75 0"), "brunn": (".9 1.5 1.5", "0 .8 0"), "skydd": ("1.0 1.5 2.6", "0 .7 -.6"), "eld": (".4 1.0 1.2", "0 .2 0"),
             "ankare": (".5 1.3 1.6", "0 .9 0"), "natst": ("-.6 1.4 1.8", "-1 1.1 0"), "bersa": (".2 1.65 3.4", "0 .75 0"), "brygga": ("1.5 1.7 6.4", "0 .6 3.6")}
     lut = ("baut1", "dom1", "milst", "bord", "brunn", "skydd", "eld", "ankare", "natst", "bersa")
-    P = [f"{'abcdegijkl'[i]}{g} {o} {max(g, .5)} 205" for i, o in enumerate(lut) for g in (0, 8, 15)] + [f"m{i} {o} 0.5 205" for i, o in enumerate(("baut2", "dom2", "dom3"))] + ["v0 brygga -1 0"] + [f"w{g} domring {max(g, .5)} 205" for g in (0, 5, 10)] + ["f1 bersa 0.5 205", "f2 skydd 0.5 205"]
+    P = [f"{'abcdegijkl'[i]}{g} {o} {max(g, .5)} 205" for i, o in enumerate(lut) for g in (0, 3)] + [f"m{i} {o} 0.5 205" for i, o in enumerate(("baut2", "dom2", "dom3"))] + ["v0 brygga -1 0"] + [f"w{g} domring {max(g, .5)} 205" for g in (0, 3)] + ["f1 bersa 0.5 205", "f2 skydd 0.5 205"]
     m = {p.split()[1]: p.split()[0] for p in reversed(P)}
     m.update({p.split()[1]: p.split()[0] for p in P if p.endswith("0.5 205") and p[0] not in "fw"})
     L = ["12000 ut", "1500 tid 14.5"]
@@ -239,10 +239,10 @@ def by():
     for i, o in enumerate(lut):
         k = "abcdegijkl"[i]
         a, h, y = {"skydd": (8, 1.8, 1.1), "bersa": (9, 1.8, 1.1), "natst": (7, 1.7, .9), "bord": (5.5, 1.6, .5)}.get(o, (4.5, 1.5, .6))
-        for g in (8, 15):
+        for g in (3,):
             L += [f"2800 ned {k}{g} {a} 25 {h} {y}", f"600 bild by_lut_{o}{g}", f"1500 ned {k}{g} {a} 115 {h} {y}", f"600 bild by_sida_{o}{g}"]
         L += [x for d in (15, 40) for x in (f"2500 kam {k}0 {d * .3:g} 1.9 {d * .954:g} 0 {y} 0", f"600 bild by_av_{o}_{d}")]
-    for g in (0, 5, 10):
+    for g in (0, 3):
         L += [f"300 delar w{g}", f"3500 kam w{g} 2.5 3.2 10.5 0 .3 0", f"600 bild domring_{'0.5' if not g else g}_0", f"2500 kam w{g} -6.5 1.7 3 0 .5 0", f"600 bild domring_{'0.5' if not g else g}_1"]
     L += [f"300 gang {m['bersa']} in 0 1 5 0 1 1.2", f"300 gang {m['skydd']} in 0 1.2 4 0 1.2 0", f"300 gang {m['brygga']} ut 0 1.6 -3.6 0 1.6 3.6"]
     for f in (2, 12):

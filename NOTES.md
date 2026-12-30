@@ -820,10 +820,8 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - Oprovat: de 14 objekten i `byn.py` och `vatten.py`, domarringen som plats, och alla dem med två spelare.
 - Inget av etapp 2 ligger i den delade mod-mappen. Nästa steg: `stad_prov.py slot klocka,torg,byimport,by`, sedan `nat` med de nya objekten.
 
-**Stoppat av ägaren 2026-12-30 kl. 09:38, mitt i rättningarna efter bildgranskningen.** Inget är provat i Workbench, allt är bara sett i Blender.
-
-- Klart i Blender: Torgtantens brons, torgståndets varor och våg, cykelkorgen, torgklockan hälften så djup, ådring och årsringar (`langs`, `stock`, `by_tex.py`), vindskyddets täta väggar med mossa, eldstadens sot och kittel.
-- Påbörjat: syrenbersån (ny klasform, bilden visar för mörka och för få klasar). Långbordet (`byn.py`: porslin, bestick, potatis, sill, knäckebröd, jordgubbar, buketter) och brunnslocket är byggda men aldrig sedda på bild. Byggkontrollen gav fler NORMALFEL på bordet, titta efter ytor som är ut och in.
-- **Kör först `slit.sh Byn`:** gruppen avbröts mellan utfällning och målning, så modellernas UV och kartan `Byn_MCR/_MASK` hör inte ihop. Sedan bilder, sedan `gen_miljo.py in`. Mappen `in` har bara de nya torgobjekten.
-- Provet är utökat: `LetaBy` (torget på hårdgjord yta i en by) och import av de ändrade torgmodellerna. Skriptet är inte kompilerat i Workbench. Kö-raden är borttagen: ny väntan startas utan `MIN_RAD`.
-- Musikpaviljongen och vindskyddet har ingen egen inomhuszon (kontrollerat i prefab och modell), så ärende 41 rör dem inte.
+- **Inget görs särskilt för sluttning (ägaren 2026-12-30).** Ordagrant: "Sluta att göra prefabs, hus och annat som är speciellt anpassade för att stå i sluttning/backe." och "Ta bort alla sådana som du redan gjort och sluta bygg sådana." Regeln ersätter det gamla kravet på 15 graders lutning. Vanlig grund en bit ner i marken är kvar. Etapp 2 genomsökt samma dag: inga prefabs, modeller, varianter eller katalograder för sluttning fanns. `stad_prov.py` provar nu på plan mark (0), vanlig lite ojämn mark (3 grader, `LetaOjamn` för torget) och i en by (`LetaBy`).
+- Torgets delar står rätt på ojämn mark genom `m_Flags 1793` i den enda torgprefaben. Det behövs ingen egen variant.
+- Klart i Blender efter bildgranskningen, oprovat i Workbench: Torgtantens brons, torgståndets varor och våg, cykelkorgen, torgklockan hälften så djup, ådring och årsringar (`langs`, `stock`, `by_tex.py`), vindskyddet, eldstaden, brunnslocket, syrenbersån och långbordet.
+- **Blender visar baksidor, spelet gör det inte.** Rendera med Workbench-motorn och `show_backface_culling` för att hitta ytor som är ut och in. Så hittades sillen och handtagen på långbordet. NORMALFEL i byggloggen gäller bara mjuka kantnormaler.
+- Musikpaviljongen och vindskyddet har ingen egen inomhuszon, så ärende 41 rör dem inte.
