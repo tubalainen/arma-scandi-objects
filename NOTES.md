@@ -814,6 +814,12 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - **Importen startar Workbench på riktigt.** `imp()` vägrar nu utan eget kölås, även i en torrkörning.
 
 #### Läge 2026-12-30 (etapp 2)
+- **Provat i Workbench 2026-12-30 (kl 11:29 till 11:46), OK:** torgklockans visare, de tre torgen på plan mark, lite ojämn mark och i by, de 14 nya objekten (kollision och rivning), domarringen. Server med två spelare, den ena sent: ingen utkastad.
+- **Rättat efter provet, inte omprovat:** fontänens ljud vid flytt, syrenbersåns ljushet, provets flytt av torg och provets räkning av Torgdagen på server. Residensstadens torg och Svärdsbryterskan är byggda men inte provade i Workbench. Nästa: `stad_prov.py slot resimport,res,klocka,torg,nat`.
+- **Ljud som sitter på ett objekt som flyttas:** `StaticSoundComponent` låter kvar på gamla platsen, även när objektet är borta. `SO_SoundFollowComponent.c` startar ljudet själv med `AudioSystem.PlayEvent` och flyttar det.
+- **Flytta en sammansatt plats i skript:** `SCR_EditableEntityComponent.SetTransformWithChildren(t)`, så gör Game Master, och då ställs varje del på marken igen. `SetTransform` flyttar bara roten och delarna hamnar fel.
+- **En utställd komposition har inte sina delar som barn i världen.** Delarna blir egna objekt (`SCR_EditorLinkComponent.GetLinkedChildren()`); i provet låg bara parksofforna kvar under roten. Räkna därför modeller på ytan, inte barn, när server och spelare jämförs.
+- **Svärdsbryterskan:** `staty_spel.py` med `sv` (låg sten) och `svh` (hög sockel). Figuren och bronstexturen är gemensamma, bara stenen bakas två gånger. Efter `baka_brons`: `text_mask.py ... sv` och `lom_tex.py ... sv`.
 
 - Provat och godkänt i Workbench: parken, kyrkogården, torgets objekt och torget som plats (18 delar). Server med två spelare: 73 objekt, ingen kastades ut.
 - Föll, rättat men oprovat: klockans visare stod still, torgets delar följde inte ojämn mark, ljudmätningen vid fontänen skrevs över.
