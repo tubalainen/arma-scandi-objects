@@ -1,0 +1,28 @@
+SCR_DestructibleBuildingEntity SOG_001 : "{A18AEA5F5DA4A39C}Prefabs/Structures/Houses/Nordic/SO_House_Wooden_E_1I01_Falu.et" {
+ coords 947.858 0 2633.221
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_002 : "{77A8DF4F6E76EB29}Prefabs/Structures/Houses/Nordic/SO_FarmHouse_E_1L01_Falu.et" {
+ coords 988.007 0 2637.842
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_003 : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_TegelRod.et" {
+ coords 1007.005 0 2649.309
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_004 : "{B7C31F3E19B06706}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelBrun.et" {
+ coords 1033.118 0 2656.551
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_005 : "{68FB207482759D6D}Prefabs/Structures/Houses/Nordic/Villa60/SO_Villa60_PanelGul.et" {
+ coords 945.923 0 2657.699
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_006 : "{F812A0AD63E4A48A}Prefabs/Structures/Houses/Nordic/SO_Lamellhus_3van.et" {
+ coords 973.716 0 2666.129
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_007 : "{1B3F8776164164AA}Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_4.et" {
+ coords 1004.241 0 2676.55
+ angles 0 164.5 0
+}

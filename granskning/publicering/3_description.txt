@@ -1,0 +1,27 @@
+SVENSKA
+Det här är en testkarta. Den är bara till för prov och för att en människa ska kunna granska husen och objekten i modden Swedish Objects. Den är inte gjord för vanligt spel.
+
+På Arlands flygplats står 379 hus och objekt från Swedish Objects 1.0.11 uppställda i 12 avdelningar. Varje objekt har ett nummer på kartan som följer med listan. Sjöbodar, båthus och ekan står vid stranden på norra kusten.
+
+Så gör du:
+- Välj US för att börja vid utställningens början, eller civil för att välja bland 12 startplatser.
+- Gå in i husen, öppna alla dörrar och prova knappar, lampor och stegar.
+- Titta om klotter, tavlor och skyltar sitter rätt, och om något flyter eller sticker igenom.
+- Skriv ner numret och vad som är fel.
+
+Det finns inga fiender, inga uppdrag och ingen tidsgräns. Game Master finns för serverns administratör.
+Kräver Swedish Objects.
+
+ENGLISH
+This is a test map. It exists only for testing and for human review of the buildings and objects in the mod Swedish Objects. It is not made for normal play.
+
+379 buildings and objects from Swedish Objects 1.0.11 stand on display at Arland airport in 12 sections. Every object has a number on the map that comes with the list. The boathouses and the rowing boat stand by the shore on the north coast.
+
+How to use it:
+- Pick US to start where the exhibition begins, or civilian to choose among 12 spawn points.
+- Enter the buildings, open every door and try buttons, lamps and ladders.
+- Check that graffiti, pictures and signs sit right, and that nothing floats or clips.
+- Write down the number and what is wrong.
+
+There are no enemies, no tasks and no time limit. Game Master is available to the server administrator.
+Requires Swedish Objects.

@@ -1,0 +1,84 @@
+GenericEntity SOG_247 : "{A7D8FD67D0B2CE90}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Avsparrning_SE.et" {
+ coords 1652.704 39 2808.975
+ angles 0 164.5 0
+}
+GenericEntity SOG_248 : "{EEF9F05E75D55AFC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Brits.et" {
+ coords 1655.667 39 2810.264
+ angles 0 164.5 0
+}
+GenericEntity SOG_249 : "{9BE19FFD1B76F3CA}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Celltoalett.et" {
+ coords 1658.121 39 2810.768
+ angles 0 164.5 0
+}
+GenericEntity SOG_250 : "{4753ACB4E7C745CF}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Disk_SE.et" {
+ coords 1660.585 39 2811.239
+ angles 0 164.5 0
+}
+GenericEntity SOG_251 : "{D6081809EC29847F}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flagga_SE.et" {
+ coords 1649.958 39 2816.329
+ angles 0 164.5 0
+}
+GenericEntity SOG_252 : "{829ACAF1F0E58614}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Forhorsbord.et" {
+ coords 1652.076 39 2817
+ angles 0 164.5 0
+}
+GenericEntity SOG_253 : "{A3E27119AC3016E3}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Klappskap.et" {
+ coords 1654.31 39 2817.738
+ angles 0 164.5 0
+}
+GenericEntity SOG_254 : "{E1E6337D0E1A1C49}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Kon.et" {
+ coords 1656.163 39 2817.905
+ angles 0 164.5 0
+}
+GenericEntity SOG_255 : "{FEEF930B43D0DFB5}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Radiobord_SE.et" {
+ coords 1658.112 39 2819.037
+ angles 0 164.5 0
+}
+GenericEntity SOG_256 : "{F2654B92B74E6AE2}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Skyltstolpe_SE.et" {
+ coords 1660.577 39 2819.201
+ angles 0 164.5 0
+}
+GenericEntity SOG_257 : "{50B8BF2AF7B11502}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vantbank.et" {
+ coords 1648.428 39 2824.207
+ angles 0 164.5 0
+}
+GenericEntity SOG_258 : "{D07D4C0D4EF9B702}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vapenskap.et" {
+ coords 1650.952 39 2824.834
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a10_1 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1656.914 0 2834.955
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a10_2 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1654.023 0 2834.154
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a10_3 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1651.132 0 2833.352
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a10_4 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1648.241 0 2832.55
+ angles 0 164.5 0
+}
+GenericEntity SOG_259 : "{50B550EE1D1E90CE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Anslagstavla_SE.et" {
+ coords 1646.486 40.02 2831.995
+ angles 0 164.5 0
+}
+GenericEntity SOG_260 : "{40BFDCB2AD179BDC}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Flaggskylt_SE.et" {
+ coords 1647.649 40.74 2832.327
+ angles 0 164.5 0
+}
+GenericEntity SOG_261 : "{99A84863A0C7E819}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Fotovagg_SE.et" {
+ coords 1649.608 39 2832.861
+ angles 0 164.5 0
+}
+GenericEntity SOG_262 : "{BF93563544731CCE}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Vaggskylt_SE.et" {
+ coords 1652.499 40.55 2833.663
+ angles 0 164.5 0
+}
+GenericEntity SOG_263 : "{AB6438024B705CED}Prefabs/Structures/Services/Nordic/Inredning/SO_Polis_Whiteboard_SE.et" {
+ coords 1655.39 40.05 2834.464
+ angles 0 164.5 0
+}

@@ -1,0 +1,9 @@
+GameProject {
+ ID "SwedishObjectsGranskning"
+ GUID "7E51D0C49A3B6F28"
+ TITLE "Swedish Objects - Granskningskarta (TEST)"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "4011137F1A614505"
+ }
+}

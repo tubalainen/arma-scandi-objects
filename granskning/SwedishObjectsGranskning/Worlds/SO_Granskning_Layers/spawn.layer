@@ -1,0 +1,91 @@
+SCR_SpawnPoint SOG_Spawn_01 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 935.148 39.05 2642.046
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "01 Bostadshus"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_02 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1046.804 39.05 2657.964
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "02 Garage, bodar och dass"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_03 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1072.786 39.05 2680.216
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "03 Lantbruk, industri och vattentorn"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_04 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1201.153 39.05 2715.815
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "04 Kyrka, skola, förskola och polis"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_05 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1383.194 39.05 2766.3
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "05 Butiker, bensinstation och kiosk"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_06 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1469.653 39.05 2775.23
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "06 Järnväg"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_07 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1533.328 39.05 2806.068
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "07 Utemiljö"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_08 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1598.063 39.05 2826.926
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "08 Redskap, inredning och tavlor"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_09 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1621.113 39.05 2833.319
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "09 Lanthandelns och Systembolagets inredning"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_10 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1639.361 39.05 2838.379
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "10 Polisens inredning"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_11 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1657.669 39.05 2843.457
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "11 Förskolans saker"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_12 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
+ coords 1103.571 1.392 3542.429
+ angles 0 45 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "12 Sjöbodar och båthus"
+ }
+}
+SCR_SpawnPoint SOG_Spawn_US : "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et" {
+ coords 926.476 39.05 2639.641
+ angles 0 74.5 0
+ m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
+  Name "US - Utställningens början"
+ }
+}

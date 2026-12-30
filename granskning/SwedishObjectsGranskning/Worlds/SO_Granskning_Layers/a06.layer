@@ -1,0 +1,24 @@
+SCR_DestructibleBuildingEntity SOG_038 : "{49B10C32EF765876}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et" {
+ coords 1502.888 0 2771.392
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_039 : "{F3F8D8EBC0E694D8}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01_Rod.et" {
+ coords 1489.418 0 2793.766
+ angles 0 164.5 0
+}
+GenericEntity SOG_040 : "{DC964751664A4830}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_20m.et" {
+ coords 1473.791 39 2812.698
+ angles 0 164.5 0
+}
+GenericEntity SOG_041 : "{3074D2DB47573896}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Perrong_Ramp.et" {
+ coords 1493.085 39 2817.966
+ angles 0 164.5 0
+}
+GenericEntity SOG_042 : "{3AC389F3CE4EBEAA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Spar_20m.et" {
+ coords 1507.023 39 2823.834
+ angles 0 344.5 0
+}
+GenericEntity SOG_043 : "{F21881531F77C206}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Stoppbock.et" {
+ coords 1523.125 39 2826.769
+ angles 0 164.5 0
+}
