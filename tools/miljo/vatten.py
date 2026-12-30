@@ -15,7 +15,7 @@ from stadspark import lodrat, langs, kluven, bekla  # noqa: E402
 from kyrkogard import ny  # noqa: E402
 import by_tex  # noqa: E402
 L1, L2 = (1,), (2,)
-SYM = [r("Syren", 256 * k, 2, 256 * k + 256, 510, 1024) for k in range(4)]                       # mattor som lindas runt klasen, en per färgton
+SYM = [r("Syren", 512 * (k % 2), 256 * (k // 2) + 2, 512 * (k % 2) + 512, 256 * (k // 2) + 254, 1024) for k in range(4)]                       # mattor som lindas runt klasen, en per färgton
 SYK = [[r("Syren", 128 * i + 2, 514 + 128 * k, 128 * i + 126, 638 + 128 * k, 1024) for i in range(8)] for k in range(4)]      # små knippen
 TI = lambda *a, fot="ner": r("VxSyren", *a, 512, 256, fot)
 SYREN = (TI(178, 14, 365, 195), TI(374, 0, 512, 150), TI(180, 140, 365, 254), TI(374, 100, 512, 215))
@@ -334,13 +334,13 @@ def natstall():
 def klase(m, fot, axel, L, ton, rng, langt):
     """Syrenklase med volym: kägelformad kropp av små blommor, knippen som bryter kanten, och två blad vid foten. langt = syns även på långt håll."""
     fot, d = Vector(fot), Vector(axel).normalized()
-    a, R, v0, f0 = d.orthogonal().normalized(), L * rng.uniform(.25, .31), rng.uniform(0, 6), rng.uniform(0, 6)
+    a, R, v0, f0 = d.orthogonal().normalized(), L * rng.uniform(.20, .25), rng.uniform(0, 6), rng.uniform(0, 6)
     b = d.cross(a)
     mat, H, _ = SYM[ton]
-    PR = ((0, .45), (.16, 1.), (.50, .80), (.84, .36), (1., .02))
+    PR = ((0, .40), (.18, 1.), (.62, .66), (1., .05))
     rad = lambda t: next(r0 + (r1 - r0) * (t - t0) / (t1 - t0) for (t0, r0), (t1, r1) in zip(PR, PR[1:]) if t <= t1)
     P = lambda q, t, k=1.: fot + d * (L * t) + (a * cos(q) + b * sin(q)) * (R * rad(t) * k * (1 + .13 * sin(2 * q + f0 + 5 * t) + .10 * sin(9 * t + f0)))
-    for l, (n, T) in enumerate(((5, (0, .16, .50, .84, 1.)), (4, (0, .20, 1.)), (3, (0, .20, 1.)))):
+    for l, (n, T) in enumerate(((6, (0, .18, .62, 1.)), (4, (0, .20, 1.)), (3, (0, .20, 1.)))):
         if l == 2 and not langt:
             continue
         s = 1.25 if l == 2 else 1.
@@ -350,12 +350,13 @@ def klase(m, fot, axel, L, ton, rng, langt):
                 Q = [P(v0 + 2 * pi * x / n, t, s) for x, t in X]
                 N = [tuple((a * cos(v0 + 2 * pi * x / n) + b * sin(v0 + 2 * pi * x / n) + d * .35).normalized()) for x, t in X]
                 m.yta([tuple(p) for p in Q], [bland(H, x / n, t) for x, t in X], N, mat, [.25 + .30 * t for _, t in X], (l,), ut=(Q[1] + Q[2] + Q[3] + Q[0]) / 4 - fot - d * (L * (t0 + t1) / 2))
-    for i in range(6):                                                      # knippen i kanten
-        q, t = v0 + 2.4 * i, .08 + .78 * (i + rng.random()) / 6
-        ut = (a * cos(q) + b * sin(q))
-        h = L * rng.uniform(.26, .34) * (1 - .35 * t)
-        la = (d * .8 + ut * rng.uniform(.5, .9)).normalized()
-        kort(m, P(q, t) - la * h * .45, la, ut - d * .3, h, SYK[ton][rng.randrange(8)], (.25 + .3 * t, .30 + .3 * t), L0, h, 0, 1, 0, .5, ut)
+    for i in range(13):                                                     # knippen: varannat står rakt ut och bryter kanten, varannat ligger som ett fjäll på kroppen
+        q, t = v0 + 2.4 * i, .04 + .90 * (i + rng.random()) / 13
+        ut = a * cos(q) + b * sin(q)
+        tv = d.cross(ut)
+        h = L * rng.uniform(.34, .44) * (1 - .38 * t)
+        la = (ut + d * rng.uniform(.5, .9)).normalized() if i % 2 else (d + ut * rng.uniform(.45, .75)).normalized()
+        kort(m, P(q, t, .9) - la * h * (.40 if i % 2 else .22), la, tv + ut * .35 if i % 2 else ut - d * .5, h, SYK[ton][rng.randrange(8)], (.25 + .3 * t, .30 + .3 * t), L0, h, 0, 1, 0, .5, ut)
     for s in (-1, 1):                                                       # ett bladpar vid foten
         la = (a * s + d * .55).normalized()
         kort(m, fot - d * .02, la, d, rng.uniform(.09, .13), rng.choice(SYREN[2:]), (.2, .4), L0, None, .15, 1, 0, .4, d)
@@ -404,17 +405,17 @@ def bersa():
             v, R = rng.uniform(a, b), RM + rng.uniform(-.24, .24)
             p = Vector((R * sin(v), -.35, R * cos(v)))
             ror(m, [tuple(p), tuple(p + Vector((rng.uniform(-.05, .05), .55, rng.uniform(-.05, .05)))), tuple(p + Vector((rng.uniform(-.14, .14), 1.05, rng.uniform(-.14, .14))))], lambda t: .026 - .008 * t, "GardTraMork", L01, (6, 4, 3))
-    for i in range(230):                                                    # blomklasarna: på korta skaft i skottens spetsar, oftast två och två
+    for i in range(250):                                                    # blomklasarna: på korta skaft i skottens spetsar, oftast två och två
         u, v = rng.random(), rng.triangular(.05, .94, .38)
         p, no = f(u, v)
         p, no = Vector(p), Vector(no)
         d = (Vector((0, 1, 0)) + no * rng.uniform(.25, .75) + Vector((rng.uniform(-.25, .25), 0, rng.uniform(-.25, .25)))).normalized()
         sida = d.cross(Vector((rng.uniform(-1, 1), .1, rng.uniform(-1, 1)))).normalized()
         ton = rng.choices(range(4), (5, 3, 3, 2))[0]
-        L = rng.uniform(.125, .205)
-        for k in range(2 if i % 5 else 1):
-            dd = (d + sida * (.36 if k else -.36) * (i % 5 > 0)).normalized()
-            klase(m, p + no * rng.uniform(.045, .085) + dd * .02, dd, L * (rng.uniform(.72, .95) if k else 1), ton, rng, i % 2 == 0 and not k)
+        L = rng.uniform(.125, .19)
+        for k in range(2 if i % 5 < 2 else 1):                                # paren är olika stora och sitter olika högt, annars liknar de fjärilar
+            dd = (d + sida * (.75 if k else -.08)).normalized()
+            klase(m, p + no * rng.uniform(.045, .085) + dd * .02 - d * (.05 * k), dd, L * (rng.uniform(.55, .75) if k else 1), ton, rng, i % 2 == 0 and not k)
     for i in range(130):                                                    # långa skott som vuxit ut sedan klippningen, mest upptill: ingen klippt låda
         u, v = rng.random(), rng.triangular(.22, .74, .46)
         p, no = f(u, v)

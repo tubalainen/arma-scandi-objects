@@ -48,6 +48,9 @@ class SO_MiljoProv
 			return LetaBy(hav, pos, ned, grad);
 		if (vill >= 100)
 			return LetaOjamn(hav, pos, ned, grad);
+		float fritt = 11;
+		if (vill > 0.55 && vill < 0.65)		// 0.6 = plan mark för ett helt torg
+			fritt = 17;
 		for (int i = 0; i < 26000; i++)
 		{
 			int rad = i / 125;
@@ -82,7 +85,7 @@ class SO_MiljoProv
 			if (nara)
 				continue;
 			s_aFunna.Clear();
-			w.QueryEntitiesBySphere(pos, 11, Samla);
+			w.QueryEntitiesBySphere(pos, fritt, Samla);
 			if (s_aFunna.Count() > 0)
 				continue;
 			ned = Vector(-gx, 0, -gz);
@@ -220,7 +223,7 @@ class SO_MiljoProv
 			if (nara)
 				continue;
 			s_aFunna.Clear();
-			w.QueryEntitiesBySphere(pos, 11, Samla);
+			w.QueryEntitiesBySphere(pos, 17, Samla);
 			if (s_aFunna.Count() > 0)
 				continue;
 			ned = Vector(-gx, 0, -gz);
@@ -785,9 +788,13 @@ class SO_MiljoProv
 	static vector MpPlats(int i)
 	{
 		int rad = i / 14;
-		if (OBJ[i].StartsWith("torg "))		// 20 meter brett: får en egen plats
+		if (OBJ[i].StartsWith("torg ") || OBJ[i].StartsWith("torgstor ") || OBJ[i].StartsWith("torglilla "))		// 12-30 meter breda: får en egen plats
 		{
 			vector q = "1475 0 2850";
+			if (OBJ[i].StartsWith("torgstor "))
+				q = "1435 0 2850";
+			if (OBJ[i].StartsWith("torglilla "))
+				q = "1475 0 2880";
 			q[1] = Y(q[0], q[2]);
 			return q;
 		}

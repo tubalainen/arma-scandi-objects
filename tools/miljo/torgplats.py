@@ -10,18 +10,18 @@ mot = lambda x, z, mx=0, mz=0: round(math.degrees(math.atan2(mx - x, mz - z))) %
 rad = lambda n, *P: [(n, x, z, v) for x, z, v in P]
 STOR = [("Fontan_01", 0, 0, 0), ("Grundlaggaren", 1.2, -8.7, 356),                # cirka 30 x 24 m: högtidligt, runt fontänen
         *rad("Blomurna_Pense", (3.4, -8.0, 0), (-1.2, -8.3, 0)),
-        *rad("Parksoffa_01", *((x, z, mot(x, z)) for x, z in ((3.7, 4.1), (-4.0, 3.9), (5.5, -1.2), (-5.2, -2.1))), (-7.8, -5.9, 0), (9.6, 4.0, 215)),
+        *rad("Parksoffa_01", *((x, z, mot(x, z)) for x, z in ((3.7, 4.1), (-4.0, 3.9), (5.5, -1.2), (-5.7, .2))), (-7.8, -5.9, 0), (9.6, 4.0, 215)),
         ("Rabatt_Rund_Sommar", 8.6, -4.6, 20), ("Rabatt_Rund_Sommar", -9.4, 4.4, 75),
         ("Rabatt_Ande_Sommar", -9.9, -7.6, 180), ("Rabatt_Rak_Sommar", -8.9, -7.6, 0), ("Rabatt_Rak_Sommar", -6.9, -7.6, 0), ("Rabatt_Ande_Sommar", -5.9, -7.6, 0),
         *rad("Gatlykta_02", (5.6, -10.4, 0), (-3.9, -10.6, 0)), *rad("Gatlykta_01", *((x, z, mot(x, z)) for x, z in ((13.2, -7.4), (-13.4, -4.2), (12.6, 7.4), (-12.2, 8.6)))),
         *rad("Pollare_01_Kedja", (5.2, 11.4, 0), (7.2, 11.4, 0), (9.2, 11.4, 0), (-13.0, 11.4, 0), (-11.0, 11.4, 0)), *rad("Pollare_01", (11.2, 11.4, 0), (-9.0, 11.4, 0), (3.0, 11.4, 0), (.8, 11.4, 0), (-6.8, 11.4, 0))]
-DAG = [*rad("Torgstand", (6.6, -5.4, 4), (3.1, -5.2, 357), (8.4, -.9, 266), (8.2, 2.7, 274)), ("Torgstand_Tomt", -.5, -5.7, 2),      # cirka 20 x 16 m: torgdag, stånden i vinkel och handeln i mitten
-       ("Torgtanten", 2.2, .6, 25), ("Torgklocka", -4.3, -3.4, 14), ("Cykelstall", -8.6, -1.6, 90), ("Cykelstall_Tomt", -8.7, 1.6, 90),
+DAG = [("Torgstand", 6.7, -5.5, 4), ("Torgstand_Rod", 2.5, -5.2, 357), ("Torgstand_Bla", 8.5, -1.1, 266), ("Torgstand", 8.3, 3.2, 274), ("Torgstand_Tomt", -1.7, -5.8, 2),      # cirka 20 x 16 m: torgdag, stånden i vinkel och handeln i mitten
+       ("Torgtanten", 2.2, .6, 25), ("Torgklocka", -2.7, 5.5, 14), ("Cykelstall", -8.6, -1.6, 90), ("Cykelstall_Tomt", -8.7, 1.6, 90),
        ("Parksoffa_01", -5.2, 4.6, 118), ("Parksoffa_01", -5.6, -6.2, 8), ("Blomurna_Pelargon", -5.9, 6.0, 0), ("Blomurna_Pelargon", -7.2, -6.0, 0),
        ("Gatlykta_01", 5.6, 6.3, 205), ("Gatlykta_01", -8.6, -6.6, 52)]
 LILLA = [("Fontan_02", 1.5, .9, 0), ("Lommannen", -2.7, -2.9, 28),              # cirka 12 x 10 m: liten vrå med vatten
          ("Parksoffa_01", 1.9, -2.6, 352), ("Parksoffa_01", 4.6, 1.5, 262),
-         ("Blomurna_Ljung", 3.6, -2.5, 0), ("Blomurna_Pense", 4.7, 3.2, 0), ("Blomurna_Pense", -2.6, 3.1, 0), ("Gatlykta_01", 5.1, -3.6, 312)]
+         ("Blomurna_Pelargon", 3.6, -2.5, 0), ("Blomurna_Pelargon", 4.7, 3.2, 0), ("Blomurna_Pelargon", -2.6, 3.1, 0), ("Gatlykta_01", 5.1, -3.6, 312)]
 RING = [(f"Domarsten_0{1 + i * 2 % 3}", round(4.6 * math.sin(2 * math.pi * i / 9), 2), round(4.6 * math.cos(2 * math.pi * i / 9), 2), (40 * i + (0, 23, -17, 31, 9, -28, 14, -8, 37)[i]) % 360) for i in range(9)]      # nio stenar, udda antal som i de riktiga
 PLATSER = {"SO_Torg_Stortorget": ("Stortorget: fontän, staty och blommor (30 x 24 m)", STOR, "torgstor"), "SO_Torg_Torgdagen": ("Torgdagen: torgstånd, klocka och cyklar (20 x 16 m)", DAG, "torg"),
            "SO_Torg_Lilla": ("Lilla torget: liten fontän och Lommannen (12 x 10 m)", LILLA, "torglilla"),
@@ -75,4 +75,4 @@ def krock(DELAR, matt):
                     return True
         return False
     H = [horn(d) for d in DELAR]
-    return [(DELAR[i][0], DELAR[j][0]) for i in range(len(H)) for j in range(i) if not isar(H[i], H[j])]
+    return [(DELAR[i][0], DELAR[j][0]) for i in range(len(H)) for j in range(i) if not isar(H[i], H[j]) and not (DELAR[i][0][:6] == DELAR[j][0][:6] in ("Rabatt", "Pollar"))]      # rabattens delar och pollarna med kedja ska sitta ihop

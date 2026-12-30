@@ -141,7 +141,7 @@ B, D, BORD = 2.60, 1.24, .80                                                # br
 FRAM, BAK = .62, -.62
 
 
-def tak(m):
+def tak(m, duk="DukG1"):
     """Randig väv över ett sadeltak: hänger lite mellan rören, med uddad kappa runt om."""
     rng = random.Random(5)
     XV, YN, ZN, YF, YB, ZF, ZB = B / 2 + .10, 2.62, -.02, 2.16, 2.16, .98, -.86
@@ -164,8 +164,8 @@ def tak(m):
             a, b = -XV + 2 * XV * k / N, -XV + 2 * XV * (k + 1) / N
             X = [a + (b - a) * i / nx for i in range(nx + 1)]
             for sg in (1, -1):
-                ruta = ("DukG" if k % 2 == 0 else "DukV") + str(1 + (k // 2 + (sg < 0)) % 2)
-                spegel = (k // 4 + (sg > 0)) % 2
+                ruta = duk if k % 2 == 0 else "DukV1"
+                spegel = (k // 2 + (sg > 0)) % 2
                 T = lambda va, vb, J, I, sp=spegel: (lambda j, i: (abs(sp - i / (I - 1)), va + (vb - va) * j / (J - 1)))
                 Z = [sg * j / nz for j in range(nz + 1)]
                 G = [[P(x, s) for x in X] for s in Z]
@@ -182,8 +182,8 @@ def tak(m):
                 S = [-1 + (q + i / nu) / 4 for i in range(nu + 1)]
                 G = [[(sx * (XV + .003 + .012 * h * sin(s * 9)), P(sx * XV, s)[1] - h * (.150 + .050 * abs(sin(pi * s * 4))) - (h * .05 if nu == 1 else 0), P(sx * XV, s)[2]) for s in S] for h in (0, .5, 1)]
                 T = lambda j, i, q=q, nu=nu: (abs(q % 2 - i / nu), .172 * (1 - j / 2))
-                nat(m, G, f"DukG{1 + q // 2 % 2}", l, sx, T=T)
-                nat(m, [[(x - sx * .004, y, z) for x, y, z in r] for r in G], f"DukG{1 + q // 2 % 2}", l, -sx, T=T)
+                nat(m, G, duk, l, sx, T=T)
+                nat(m, [[(x - sx * .004, y, z) for x, y, z in r] for r in G], duk, l, -sx, T=T)
     delat(m, n0)
     m.col.append(tak_kol(XV, YN, YF, ZN, ZF, 1))
     m.col.append(tak_kol(XV, YN, YB, ZN, ZB, -1))
@@ -429,10 +429,16 @@ def torgstand():
     m = M("Torgstand_Tomt")
     stand_stomme(m), tak(m)
     m.build()
-    m = M("Torgstand")
-    stand_stomme(m), tak(m)
-    rng = random.Random(31)
-    RAD = [("potatis", "Potatis", "15:-"), ("morot", "Morötter", "20:-"), ("lok", "Gul lök", "18:-"), ("kal", "Vitkål", "25:-")], [("apple", "Äpplen", "30:-"), ("tomat", "Tomater", "35:-"), ("gurka", "Gurka", "15:-"), ("paron", "Päron", "32:-")]
+    P = {"potatis": ("Potatis", "15:-"), "morot": ("Morötter", "20:-"), "lok": ("Gul lök", "18:-"), "kal": ("Vitkål", "25:-"), "apple": ("Äpplen", "30:-"), "tomat": ("Tomater", "35:-"), "gurka": ("Gurka", "15:-"), "paron": ("Päron", "32:-")}
+    for namn, duk, fro, FRAM_, BAK_ in (("Torgstand", "DukG1", 31, "potatis morot lok kal", "apple tomat gurka paron"), ("Torgstand_Rod", "DukR1", 47, "apple paron tomat apple", "gurka kal lok morot"),
+                                        ("Torgstand_Bla", "DukB1", 58, "lok potatis potatis morot", "kal kal gurka tomat")):      # tre handlare: egen väv och egna varor
+        fullt_stand(namn, duk, fro, [[(v, *P[v]) for v in X.split()] for X in (FRAM_, BAK_)])
+
+
+def fullt_stand(namn, duk, fro, RAD):
+    m = M(namn)
+    stand_stomme(m), tak(m, duk)
+    rng = random.Random(fro)
     for rad, (zc, yc, lut) in enumerate(((.375, BORD + .004, .16), (-.045, BORD + .13, .20))):
         for i in range(4):
             x = 1.5 * .595 - i * .595 + rng.uniform(-.008, .008)

@@ -1,5 +1,5 @@
 """Syrenens blommor till bersån. Allt är uträknat här, inget foto. 1024 px:
-övre halvan: fyra mattor av små fyrflikiga blommor (256 x 512) som lindas runt klasens kropp, foten nertill, skarven i sidled syns inte.
+övre halvan: fyra mattor (två och två) av små fyrflikiga blommor (512 x 256) som lindas runt klasens kropp, foten nertill, skarven i sidled syns inte.
 nedre halvan: 8 x 4 små knippen med genomskinlig bakgrund, som sticker ut i klasens kant.
 
     python tools\\miljo\\syren_tex.py <mapp>"""
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 S = 1024
-TON = ((.86, .75, .92), (.88, .72, .88), (.76, .67, .90), (.72, .56, .80))      # ljuslila, rosa, blåare och mörkare
+TON = ((.71, .56, .81), (.74, .54, .76), (.61, .51, .79), (.54, .38, .66))      # ljuslila, rosa, blåare och mörkare
 
 if __name__ == "__main__":
     rng = np.random.default_rng(7)
@@ -29,18 +29,19 @@ if __name__ == "__main__":
         C[Y[m], X[m]], A[Y[m], X[m]] = f[m], 1
 
     for k, ton in enumerate(TON):                                           # mattorna
-        C[0:512, 256 * k:256 * k + 256], A[0:512, 256 * k:256 * k + 256] = np.array(ton) * .42, 1
-        F = [(rng.random(), rng.uniform(0, 256), rng.uniform(0, 512)) for _ in range(1500)]
+        X0, Y0 = 512 * (k % 2), 256 * (k // 2)
+        C[Y0:Y0 + 256, X0:X0 + 512], A[Y0:Y0 + 256, X0:X0 + 512] = np.array(ton) * .50, 1
+        F = [(rng.random(), rng.uniform(0, 512), rng.uniform(0, 256)) for _ in range(1500)]
         for d, cx, cy in sorted(F):
-            t = 1 - cy / 512                                                # 0 vid foten, 1 i spetsen
+            t = 1 - cy / 256                                                # 0 vid foten, 1 i spetsen
             knopp = rng.random() < .85 * min(1, max(0, (t - .72) / .16))
             bas = np.array(ton) * ((.74, .64, .80) if knopp else (1, 1, 1)) * rng.uniform(.92, 1.08) + rng.uniform(-.02, .02) * np.array((1, 0, .4))
-            blomma(cx, cy, (6.5 if knopp else 11) * rng.uniform(.85, 1.12), bas, .56 + .46 * d, 256 * k, 0, 256, 512, True)
+            blomma(cx, cy, (6.5 if knopp else 11) * rng.uniform(.85, 1.12), bas, .60 + .45 * d, X0, Y0, 512, 256, True)
     for j in range(4):                                                      # knippena, en rad per ton
         for i in range(8):
-            for q in sorted(rng.random(rng.integers(6, 10))):
-                a, r = rng.uniform(0, 2 * math.pi), 40 * rng.random() ** .6
-                blomma(64 + r * math.cos(a), 64 + r * math.sin(a), rng.uniform(17, 22), np.array(TON[j]) * rng.uniform(.93, 1.07), .72 + .30 * q, 128 * i, 512 + 128 * j, 128, 128)
+            for q in sorted(rng.random(rng.integers(15, 21))):
+                a, r = rng.uniform(0, 2 * math.pi), 48 * rng.random() ** .55
+                blomma(64 + r * math.cos(a), 64 + r * math.sin(a), rng.uniform(11.5, 14.5), np.array(TON[j]) * rng.uniform(.93, 1.07), .62 + .42 * q, 128 * i, 512 + 128 * j, 128, 128)
     for _ in range(12):                                                     # färgen fortsätter utanför kanten, annars ljusa eller mörka ränder
         B = np.pad(C * A[..., None], ((1, 1), (1, 1), (0, 0)))
         V = np.pad(A, 1)

@@ -142,7 +142,7 @@ def stad(bas, pr, barn, metall, tra, LATT):
                      for k, v in (("fram", ""), ("bak", "   angles 0 180 0\n")))
     t = med_barn(bas("Torgklocka", 3000, stor="MediumDestructible", **JARN))
     ut(pr("Torgklocka"), t.rstrip()[:-1] + f" {{\n{visare} }}\n}}\n", ET)
-    for n in ("Torgstand", "Torgstand_Tomt"):
+    for n in ("Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla"):
         ut(pr(n), bas(n, 1200, stor="MediumDestructible", **TRA), ET)
     for n in ("Cykelstall", "Cykelstall_Tomt"):
         ut(pr(n), bas(n, 1500, stor="MediumDestructible", **JARN), ET)
@@ -161,12 +161,12 @@ def stad(bas, pr, barn, metall, tra, LATT):
 
 
 STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackros", "Damm"), ("Damm_Nacken", "Damm"), *((f"Hack_{n}",) * 2 for n in ("Rak", "Horn", "Port")), *((f"Gravsten_0{i}",) * 2 for i in range(1, 7)),
-        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt", "Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")))
+        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla", "Cykelstall", "Cykelstall_Tomt", "Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")))
 
 
 YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
         **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")},
-        "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",), "Torgklocka": ("metal",), "Cykelstall": ("metal",), "Cykelstall_Tomt": ("metal",), "Torgstand": ("metal", "wood"), "Torgstand_Tomt": ("metal", "wood"),
+        "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",), "Torgklocka": ("metal",), "Cykelstall": ("metal",), "Cykelstall_Tomt": ("metal",), "Torgstand": ("metal", "wood"), "Torgstand_Tomt": ("metal", "wood"), "Torgstand_Rod": ("metal", "wood"), "Torgstand_Bla": ("metal", "wood"),
         **{n: ("concrete",) for n in ("Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten")}, "Langbord": ("wood",), "Brunn": ("concrete", "wood", "metal"), "Vindskydd": ("concrete", "wood"), "Eldstad": ("concrete", "wood"), "Badbrygga": ("wood", "metal"), "Natstall": ("wood", "metal"), "Syrenbersa": ("wood",),
         **{f"Hack_{n}": ("wood",) for n in ("Rak", "Horn", "Port")}, **{n: ("concrete",) for n in (*(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind")}}
 

@@ -15,6 +15,7 @@ GRUPP = {                                                                   # gr
     "Byn": (2048, ["Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn"]),
     "Vatten": (2048, ["Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa"]),
     "Torg2": (2048, ["Torgstand", "Torgstand_Tomt", "Torgklocka", "Cykelstall", "Cykelstall_Tomt"]),
+    "Torg3": (2048, ["Torgstand_Rod", "Torgstand_Bla"]),
 }
 JARN = ("AnkarJarn", "TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
 TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit", "Timmer", "TimmerMork", "BryggPale", "AlgPale")
@@ -261,7 +262,7 @@ def mala(IN, grupp):
     jarn, tra = arI(*JARN), arI(*TRA)
     jord = arI("RabattJord", "GravGrus", "DammBotten", "HackKarna")
     sten = ~jarn & ~tra & ~jord
-    ALDER = {"Torgstand": .22, "Torgstand_Tomt": .22, "Cykelstall": .6, "Cykelstall_Tomt": .6, "Gravsten_01": .42, "Gravsten_02": .72, "Gravsten_03": .45, "Gravsten_04": 1., "Gravsten_05": .85, "Gravsten_06": .6, "Minneslund": .6, "Jarnkors": .85, "Gravstaket": .85, "Vattenpost": .7, "Kannstall": .95, "Parksoffa": .75, "Pollare": .8, "Pollare_Kedja": .8, "Gatlykta_01": .6, "Gatlykta_02": .6, "Blomurna": .6}
+    ALDER = {"Torgstand": .22, "Torgstand_Tomt": .22, "Torgstand_Rod": .22, "Torgstand_Bla": .22, "Cykelstall": .6, "Cykelstall_Tomt": .6, "Gravsten_01": .42, "Gravsten_02": .72, "Gravsten_03": .45, "Gravsten_04": 1., "Gravsten_05": .85, "Gravsten_06": .6, "Minneslund": .6, "Jarnkors": .85, "Gravstaket": .85, "Vattenpost": .7, "Kannstall": .95, "Parksoffa": .75, "Pollare": .8, "Pollare_Kedja": .8, "Gatlykta_01": .6, "Gatlykta_02": .6, "Blomurna": .6}
     al = np.array([ALDER.get(o, 1.) for o in obj], "f4")[O]
     grav = arI("Grav")
     al = np.where(sten & ~grav, np.maximum(al, .6), al)                     # socklarna är äldre än de putsade stenarna

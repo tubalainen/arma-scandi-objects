@@ -2,7 +2,7 @@ r"""En gemensam egen textur för torgståndets varor, markisväv, våg och cykel
 Allt är räknat här, inget kommer från foton eller spelet. REG ger rutorna som torg2.py lägger ut ytorna i."""
 import math, sys
 PX = 2048
-REG = {"DukG1": (0, 0, 256, 1024), "DukG2": (256, 0, 256, 1024), "DukV1": (512, 0, 256, 1024), "DukV2": (768, 0, 256, 1024), "Blad": (1024, 0, 512, 512), "Flat": (1536, 0, 512, 512), "Tavla": (1024, 512, 512, 512), "Lack": (1536, 512, 256, 512),
+REG = {"DukG1": (0, 0, 256, 1024), "DukR1": (256, 0, 256, 1024), "DukV1": (512, 0, 256, 1024), "DukB1": (768, 0, 256, 1024), "Blad": (1024, 0, 512, 512), "Flat": (1536, 0, 512, 512), "Tavla": (1024, 512, 512, 512), "Lack": (1536, 512, 256, 512),
        "Papp": (1792, 512, 256, 512), "Lok1": (0, 1024, 256, 512), "Lok2": (256, 1024, 256, 512), "Morot": (512, 1024, 256, 512), "Potatis": (768, 1024, 512, 512), "Apple": (1280, 1024, 512, 512), "Paron": (1792, 1024, 256, 512), "Tomat1": (0, 1536, 256, 512),
        "Tomat2": (256, 1536, 256, 512), "Gurka": (512, 1536, 256, 512), "ApplG": (768, 1536, 512, 512), "Gron": (1280, 1536, 256, 512), "Lins": (1536, 1536, 256, 256), "Stra": (1536, 1792, 256, 256), "Kal": (1792, 1536, 256, 512)}
 
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         F[y:y + h, x:x + w], RU[y:y + h, x:x + w], H[y:y + h, x:x + w] = f, ru, hojd
     mix = lambda a, b, t: a * (1 - t[..., None]) + b * t[..., None]
     # markisväv: tuskaft, veck som löper nedåt, solblekt, smuts och vattenränder mot kanten (v = 0)
-    for r, c, blek in (("DukG1", (46, 98, 68), (92, 128, 98)), ("DukG2", (42, 92, 66), (88, 124, 96)), ("DukV1", (206, 200, 180), (216, 212, 198)), ("DukV2", (200, 194, 173), (212, 208, 192))):
+    for r, c, blek in (("DukG1", (46, 98, 68), (92, 128, 98)), ("DukR1", (146, 46, 40), (170, 100, 86)), ("DukV1", (206, 200, 180), (216, 212, 198)), ("DukB1", (48, 78, 122), (100, 124, 150))):
         h, w, u, v = ruta(r)
         j, i = np.mgrid[0:h, 0:w]
         vav = .5 + .25 * np.cos(i * math.pi / 1.5) * np.where((j // 3) % 2, 1, -1) + .25 * np.cos(j * math.pi / 1.5)

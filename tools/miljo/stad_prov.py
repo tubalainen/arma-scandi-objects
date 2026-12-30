@@ -8,13 +8,13 @@ sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
 import in_i_mod as I  # noqa: E402
 K = I.K
 MODELL = ("Musikpaviljong", "Trabro", "Nacken", "Damm", "Damm_Vatten", "Damm_Vaxter", "Hack_Rak", "Hack_Horn", "Hack_Port", *(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Kyrkogrind_Blad",
-          "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgklocka_Visare", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt", "Midsommarstang", "Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna", *(f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")))
+          "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgklocka_Visare", "Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla", "Cykelstall", "Cykelstall_Tomt", "Midsommarstang", "Parksoffa", "Pollare", "Pollare_Kedja", "Gatlykta_01", "Gatlykta_02", "Blomurna", *(f"Gardesgard_{n}" for n in ("Rak", "Horn", "Grind", "Grindblad", "Ande_V", "Ande_H", "Kort")))
 ETAPP1 = ("soffa", "poll", "kedja", "lykt1", "lykt2", "urnpense", "gard", "gardv", "gardkort")                 # nya ytor även på dessa
 TEX = ("TorgVara_BCR", "TorgVara_NMO") + tuple(f"{g}_{k}" for g in I.K.slitgrupper for k in ("MCR", "MASK")) + ("Blom4_BCR", "Blom4_A", "Grav_BCR", "Grav_NMO", "NackBrons_BCR", "NackBrons_NMO", "NackBerg_BCR", "NackBerg_NMO", *(f"{n}{m}_{k}" for n in ("Grund", "Tant") for m in ("Brons", "Berg") for k in ("BCR", "NMO")))
 VY = {"pav": ("4.5 3.2 11.5", "0 2.7 0"), "bro": ("3.6 2.2 5.4", "0 .4 0"), "nack": ("1.3 1.5 3.4", "0 .75 0"), "damm": ("2.6 2.6 5.6", "0 .4 0"), "dammnack": ("1.8 2.0 4.6", "0 .85 0"), "hack": ("1.4 1.8 3.8", "0 .75 0"), "hackhorn": ("2.8 2.2 3.6", "-.2 .7 .2"),
       "hackport": ("1.6 1.8 5.6", "0 1.4 0"), "grav": (".8 1.4 2.5", "0 .5 .2"), "mur": ("1.4 1.8 4.4", "0 .5 0"), "murhorn": ("2.8 2.2 4.4", "-.4 .5 .4"), "kgrind": ("1.4 1.8 5.4", "0 .9 0"), "minne": ("1.7 2.2 4.6", "0 .3 0"),
       "jarn": (".8 1.5 2.9", "0 .8 0"), "gravstak": ("1.8 2.2 3.6", "0 .6 0"), "vpost": ("1.2 1.5 2.7", "0 .55 .2"), "kannor": ("1.0 1.6 3.4", "0 .85 0"),
-      "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0"), "stand": ("1.9 1.75 4.6", "0 1.2 0"), "standtom": ("-1.9 1.7 4.6", "0 1.2 0"), "cykel": ("2.0 1.7 3.6", "0 .5 .35"), "cykeltom": ("1.4 1.5 3.2", "0 .2 0"),
+      "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0"), "stand": ("1.9 1.75 4.6", "0 1.2 0"), "standtom": ("-1.9 1.7 4.6", "0 1.2 0"), "standrod": ("1.9 1.75 4.6", "0 1.2 0"), "standbla": ("1.9 1.75 4.6", "0 1.2 0"), "cykel": ("2.0 1.7 3.6", "0 .5 .35"), "cykeltom": ("1.4 1.5 3.2", "0 .2 0"),
       "baut1": ("1.4 1.7 4.2", "0 1.0 0"), "baut2": ("1.2 1.6 3.6", "0 .8 0"), "dom": (".9 1.3 2.2", "0 .3 0"), "milst": (".8 1.4 2.9", "0 .65 0"), "bord": ("2.0 2.0 4.2", "0 .5 0"), "brunn": ("1.5 1.7 3.6", "0 .7 0"), "skydd": ("2.8 1.9 6.4", "0 1.0 0"), "eld": ("1.4 1.7 3.2", "0 .15 0"),
       "brygga": ("4.6 2.4 8.0", "0 .2 0"), "ankare": ("1.3 1.6 3.8", "0 .9 0"), "natst": ("2.0 1.7 5.0", "0 .95 0"), "bersa": ("2.0 2.2 7.6", "0 1.0 0")}
 vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav", "dom") if o.startswith(k))] if o in K.STAD else I_gm(o)
@@ -134,8 +134,8 @@ def prov():
     return K.spel(rensa=False)
 
 
-TORGMOD = ("Torgklocka", "Torgklocka_Visare", "Torgstand", "Torgstand_Tomt", "Cykelstall", "Cykelstall_Tomt", "Torgtanten")      # allt som ritats om sedan förra provet
-TORGTEX = ("TorgVara_BCR", "TorgVara_NMO", "Torg2_MCR", "Torg2_MASK", "TantBrons_BCR", "TantBrons_NMO", "TantBerg_BCR", "TantBerg_NMO")
+TORGMOD = ("Torgklocka", "Torgklocka_Visare", "Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla", "Cykelstall", "Cykelstall_Tomt", "Torgtanten")      # allt som ritats om sedan förra provet
+TORGTEX = ("TorgVara_BCR", "TorgVara_NMO", "Torg2_MCR", "Torg2_MASK", "Torg3_MCR", "Torg3_MASK", "TantBrons_BCR", "TantBrons_NMO", "TantBerg_BCR", "TantBerg_NMO")
 
 
 def klocka():
@@ -201,16 +201,19 @@ def klocka():
 def torg():
     """Torget som färdig plats: på plan mark, på vanlig lite ojämn mark och i en by, flyttat, och en del i taget rivet."""
     torr()
-    P = ["f0 torg 0.5 205", "fk torg 100 205", "fb torg 200 205"]
+    P = ["f0 torgstor 0.6 205", "fk torg 100 205", "fb torglilla 200 205", "fs torgstor 100 205", "fl torglilla 0.6 205", "fd torg 0.6 205"]      # 0.6 = plant, 100 = lite ojämnt, 200 = i byn
+    MATT = {"torgstor": 1.35, "torg": 1., "torglilla": .62}                    # kamerans avstånd efter torgets storlek
     L = ["12000 ut", "1500 tid 14.5"]
     for p in P:
-        n, g = p.split()[0], p.split()[2]
+        n, o, g = p.split()[:3]
+        s = MATT[o]
+        ut = lambda x: f"{float(x.split()[0]) * s:.2f} {max(1.7, float(x.split()[1]) * s):.2f} {float(x.split()[2]) * s:.2f}"
         L += [f"300 delar {n}"]
-        for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("2.5 1.7 4.5", "8 1.2 0"), ("0 16 13", "0 0 0"), ("-1.5 1.7 1.8", "-6 1.6 4"), ("1.5 2.2 5.5", "0 .8 0"))):
-            L += [f"{4000 if i == 0 else 2500} kam {n} {a} {b}", f"600 bild torg_{g}_{i}"]
-    L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 1.5 4.5 17 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam fk 1.5 4.5 17 0 1 0", "600 bild torg_natt"]
+        for i, (a, b) in enumerate((("1.5 4.5 17", "0 1 0"), ("-15 5 9", "0 .8 0"), ("0 1.7 9.5", "0 1.2 0"), ("0 20 13", "0 0 0"))):
+            L += [f"{4000 if i == 0 else 2500} kam {n} {ut(a)} {b}", f"600 bild {o}_{g}_{i}"]
+    L += ["1500 flytta f0 30 20 90", "1500 delar f0", "3000 kam f0 2 6 23 0 1 0", "600 bild torg_flyttat", "300 rivdel f0 9", "4000 delar f0", "600 bild torg_enriven", "1500 tid 22.5", "3000 kam fs 2 6 23 0 1 0", "600 bild torg_natt", "3000 kam fd 1.5 4.5 17 0 1 0", "600 bild torg_natt_dag"]
     for i in range(6):                                                         # torget i byn: varvet runt och uppifrån
-        L += [f"2500 kam fb {15 * math.sin(i * math.pi / 3):.1f} 2.4 {15 * math.cos(i * math.pi / 3):.1f} 0 1 0", f"600 bild torg_by_{i}"]
+        L += [f"2500 kam fb {11 * math.sin(i * math.pi / 3):.1f} 2.4 {11 * math.cos(i * math.pi / 3):.1f} 0 1 0", f"600 bild torg_by_{i}"]
     L += ["3000 kam fb 0 30 24 0 0 0", "600 bild torg_by_upp"]
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")

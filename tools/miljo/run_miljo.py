@@ -34,7 +34,7 @@ PARK = {"alg": "Alg_Brons", "dala": "Dalahast", "run1": "Runsten_01", "run2": "R
 OBJ.update(PARK)
 STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "Damm_Nackros", "dammnack": "Damm_Nacken", "hack": "Hack_Rak", "hackhorn": "Hack_Horn", "hackport": "Hack_Port", **{f"grav{i}": f"Gravsten_0{i}" for i in range(1, 7)},
         "mur": "Kyrkogardsmur_Rak", "murhorn": "Kyrkogardsmur_Horn", "kgrind": "Kyrkogrind", "minne": "Minneslund", "jarn": "Jarnkors", "gravstak": "Gravstaket", "vpost": "Vattenpost", "kannor": "Kannstall",
-        "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka", "stand": "Torgstand", "standtom": "Torgstand_Tomt", "cykel": "Cykelstall", "cykeltom": "Cykelstall_Tomt"}      # etapp 2, omgång 1 (stad_prov.py)
+        "grund": "Grundlaggaren", "tant": "Torgtanten", "torgkl": "Torgklocka", "stand": "Torgstand", "standtom": "Torgstand_Tomt", "standrod": "Torgstand_Rod", "standbla": "Torgstand_Bla", "cykel": "Cykelstall", "cykeltom": "Cykelstall_Tomt"}      # etapp 2, omgång 1 (stad_prov.py)
 BY = {"baut1": "Bautasten_01", "baut2": "Bautasten_02", **{f"dom{i}": f"Domarsten_0{i}" for i in (1, 2, 3)}, "milst": "Milsten", "bord": "Langbord", "brunn": "Brunn",
       "skydd": "Vindskydd", "eld": "Eldstad", "brygga": "Badbrygga", "ankare": "Ankare", "natst": "Natstall", "bersa": "Syrenbersa"}      # omgång 3 (stad_prov.py by)
 STAD.update(BY)
