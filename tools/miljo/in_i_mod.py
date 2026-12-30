@@ -29,7 +29,9 @@ else:
     NAMN = [n for n in NAMN if n[3:] not in K.STAD.values()]
 PARKFIL = re.compile(r"SO_(Alg_Brons|Dalahast|Runsten_|Midsommarstang|Gardesgard_|Rabatt_)|SO_Miljo_(AlgBrons|AlgBerg|Dala|Runsten|Vx(?!Pelargon|Ljung)\w+?|\w+?Mark|RabattJord|RabattSten|StangTra|StangStenMork|StangSkugga|GardTra(?:Mork|Ljus)?|GardVidja)[_.]")
 STANG = re.compile(r"E_SO_Flaggstang_(Flagga|Tom|Vimpel)\.et")
-med = lambda f: "FontanProv" not in f.name and (DEL != "torget" or not PARKFIL.match(f.name))       # provets kopior ska aldrig in
+PROVFIL = re.compile(r"SO_(Fontan(Prov|Utgiven|VarB|Ny)|Miljo_(LindLov|TorgGlas)[A-H]\.)")
+foraldralos = lambda f: f.name.endswith(".emat.meta") and not (K.IN / f.relative_to(SRC)).with_suffix("").exists() if f.is_relative_to(SRC) else False      # metafil efter ett gammalt prov, materialet finns inte
+med = lambda f: not PROVFIL.match(f.name) and "MiljoProv" not in f.parts[-2] and not foraldralos(f) and (DEL != "torget" or not PARKFIL.match(f.name))       # provets kopior ska aldrig in
 
 
 def bilder(SKOTT=SKOTT):

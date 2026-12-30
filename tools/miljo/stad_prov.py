@@ -30,7 +30,7 @@ def plats(kort=False):
     P = [f"{k}{g} {o} {max(g, .5)} 205" for k, o in LUTA.items() for g in ((0,) if kort else (0, 3))]
     P += [f"m{i} {o} 0.5 205" for i, o in enumerate(o for o in K.STAD if o not in LUTA.values())] + ["s0 stang 0.5 205"]
     P += [f"x{i} {o} 0.5 205" for i, o in enumerate(ETAPP1)]
-    P += ["t0 torg 0.5 205"] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205", "f5 grund 0.5 205", "f6 tant 0.5 205"]
+    P += ["t0 torg 0.5 205", "t1 restorgsten 300 0", "f0 font 0.5 205"] if kort else ["f0 font 0.5 205", "f1 granit 0.5 205", "f2 lykt1 0.5 205", "f3 rabrund 0.5 205", "f4 dammros 0.5 205", "f5 grund 0.5 205", "f6 tant 0.5 205"]
     return P
 
 
@@ -44,7 +44,8 @@ def plan(P, kort):
         if float(g) < 1 and n[0] not in "sft":
             L += ["2800 kam %s %s %s" % (n, *vy(o)), f"700 bild {bild_}{o}"]
     if kort:
-        return L + [f"2800 kam s0 {K.GM['stang'][0]} {K.GM['stang'][1]}", "700 bild mod_stang", "300 delar t0", "4000 kam t0 1.5 4.5 17 0 1 0", "700 bild mod_torg"] + [f"300 lista {n} ute" for n in (var["dammnack"], var["kgrind"])] + ["300 kollision"]
+        return L + [f"2800 kam s0 {K.GM['stang'][0]} {K.GM['stang'][1]}", "700 bild mod_stang", "300 delar t0", "4000 kam t0 1.5 4.5 17 0 1 0", "700 bild mod_torg", "300 delar t1", "4500 kam t1 22 17 -74 0 0 -14", "700 bild mod_restorgsten"] + [f"300 lista {n} ute" for n in (var["dammnack"], var["kgrind"], var["svardtorg"])] + ["300 kollision", "6000 kam f0 1.2 1.2 1.6 0 .5 0", "300 bild modljud_fore", "200 flytta f0 40 0 0", "6000 mark f0 -40 1.3 1.6 -40 .3 0", "300 bild modljud_gamla", "5000 mark f0 1.2 1.3 1.6 1.2 .3 0", "300 bild modljud_nya", "300 riv f0",
+                                     "4500 tid 22.5", "3500 kam t1 3 1.7 -46 0 3 -20", "700 bild mod_restorgsten_natt", "1000 tid 14.5"]
     m = var
     for namn, o, a, b in (("pav_inne", "pav", "0 2.4 2.6", "0 1.9 -2"), ("pav_tak", "pav", "3.4 4.4 5.2", "0 4.4 0"), ("bro_ga", "bro", "4.6 1.7 .3", "0 .7 0"), ("nack_liggande", "dammnack", "-.2 .65 3.1", "0 .95 -.3"), ("nack_liggv", "dammnack", "1.3 .65 2.6", "0 .95 -.3"), ("nack_liggh", "dammnack", "-1.4 .65 2.5", "0 .95 -.3"), ("nack_sida", "dammnack", "-2.4 1.0 .6", "0 .85 -.35"), ("nack_ansikte", "dammnack", "-.5 1.75 1.15", "0 1.40 -.2"), ("nack_fiol", "dammnack", ".9 1.3 1.3", "0 1.1 -.2"),
                           ("nack_bak", "dammnack", "-1.4 1.9 -3.4", "0 .9 -.3"), ("nack_sten", "dammnack", ".8 .9 1.5", "0 .4 -.1"), ("damm_ros", "dammros", ".9 1.1 1.9", ".3 .33 .4"), ("damm_kant", "dammros", "2.4 1.1 3.4", "1.3 .3 1.5"),
