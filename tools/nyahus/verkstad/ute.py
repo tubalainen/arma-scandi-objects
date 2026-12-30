@@ -88,7 +88,8 @@ def dack(R_=.31, b=.19, falg=None):
     r = R_ * .60; sp = [(R_, .05)]
     if form.LOD == 0:                                                                  # två spår runt om, som på riktiga personbilsdäck
         for z in (b * .39, b * .61): sp += [(R_, z - .006), (R_ - .008, z - .004), (R_ - .008, z + .004), (R_, z + .006)]
-    svarv([(r, .02), (r + .02, .004), (R_ - .05, .0), (R_ - .012, .022), *sp, (R_, b - .05), (R_ - .012, b - .022), (R_ - .05, b), (r + .02, b - .004), (r, b - .02), (r + .03, b / 2), (r, .02)], "gummi", form.nn(26, 12), 35, tat=False)
+    prof = [(r, .02), (r + .02, .004), (R_ - .05, .0), (R_ - .012, .022), *sp, (R_, b - .05), (R_ - .012, b - .022), (R_ - .05, b), (r + .02, b - .004), (r, b - .02), (r + .03, b / 2), (r, .02)] if form.LOD < 2 else [(r, .01), (R_ - .05, .0), (R_, .05), (R_, b - .05), (R_ - .05, b), (r, b - .01), (r, .01)]
+    svarv(prof, "gummi", (36, 30, 24, 10)[form.LOD], 35, tat=False)          # runda även på rummets avstånd: antalet sidor hålls uppe och profilen förenklas i stället
     if form.LOD == 0:
         for i in range(28):                                                            # smala lameller i skuldrorna, snett åt var sitt håll
             for z0, z1, d in ((.030, b * .39 - .010, .07), (b * .61 + .010, b - .030, -.07)):
