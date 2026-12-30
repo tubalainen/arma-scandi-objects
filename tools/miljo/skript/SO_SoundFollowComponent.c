@@ -61,7 +61,8 @@ class SO_SoundFollowComponent : ScriptComponent
 		}
 		vector mat[4];
 		owner.GetWorldTransform(mat);
-		if (m_Handle == AudioHandle.Invalid || !AudioSystem.IsSoundPlayed(m_Handle))
+		// IsSoundPlayed is true when the sound has FINISHED playing
+		if (m_Handle == AudioHandle.Invalid || AudioSystem.IsSoundPlayed(m_Handle))
 		{
 			m_Handle = AudioSystem.PlayEvent(m_rSound, m_sEvent, mat);
 			m_vLast = mat[3];

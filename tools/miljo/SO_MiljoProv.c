@@ -785,6 +785,26 @@ class SO_MiljoProv
 		Say(r);
 	}
 
+	// Som när en Game Master drar i en sammansatt plats (SCR_TransformingEditorComponent): varje del behåller sin höjd över marken.
+	// SetTransformWithChildren är "snäpp mot marken" och behåller i stället höjdskillnaderna från den gamla platsen.
+	static void Dra(SCR_EditableEntityComponent ed, vector t[4])
+	{
+		set<SCR_EditableEntityComponent> alla = new set<SCR_EditableEntityComponent>();
+		alla.Insert(ed);
+		EntitySpawnParams sp = new EntitySpawnParams();
+		ed.GetOwner().GetWorldTransform(sp.Transform);
+		ResourceName mat;
+		SCR_RefPreviewEntity r = SCR_RefPreviewEntity.Cast(SCR_RefPreviewEntity.SpawnPreviewFromEditableEntities(alla, "SCR_RefPreviewEntity", GetGame().GetWorld(), sp, mat, EPreviewEntityFlag.IGNORE_PREFAB | EPreviewEntityFlag.ONLY_EDITABLE));
+		if (!r)
+		{
+			Say("FEL ingen forhandsbild att dra");
+			return;
+		}
+		SCR_EditorPreviewParams par = SCR_EditorPreviewParams.CreateParams(t, verticalMode: EEditorTransformVertical.TERRAIN);
+		r.ApplyReference(par);
+		delete r;
+	}
+
 	static void Flytta(int i, float dx, float dz, float vrid)
 	{
 		IEntity e = s_aEnt[i];
@@ -806,7 +826,7 @@ class SO_MiljoProv
 		bool ok = true;
 		SCR_EditorLinkComponent lk = SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent));
 		if (lk)
-			ed.SetTransformWithChildren(t);		// så flyttar Game Master en sammansatt plats: varje del ställs på marken igen
+			Dra(ed, t);
 		else
 			ok = ed.SetTransform(t, true);
 		s_aPos[i] = p;
@@ -1107,7 +1127,7 @@ class SO_MiljoProv
 			t[3][1] = Y(t[3][0], t[3][2]);
 			if (SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent)))
 			{
-				ed.SetTransformWithChildren(t);
+				Dra(ed, t);
 				Say("SERVER flyttar " + k + " med delar");
 				continue;
 			}

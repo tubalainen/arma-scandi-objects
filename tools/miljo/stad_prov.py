@@ -147,7 +147,7 @@ def klocka():
         return False
     rad = next(p for p in plats() if p.split()[1] == "torgkl" and float(p.split()[2]) < 1)
     n = rad.split()[0]
-    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205", "f2 utgiven 0.5 205", "f3 mora 0.5 205"], lambda: ["12000 ut"]
+    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205", "f2 utgiven 0.5 205", "f3 mora 0.5 205", "f4 varb 0.5 205", "f5 utgiven1 0.5 205", "f6 font 0.5 205"], lambda: ["12000 ut"]
     K.bygg("park")
     f = K.SRC / K.SKRIPT                                                       # bara i provet: skriv när ljudet sätts ut och tas bort
     t = f.read_text(encoding="utf-8")
@@ -203,8 +203,8 @@ def klocka():
     L += ["6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore", "6000 mark f1 40 1.3 1.6 40 .3 0", "300 bild ljud_fore40", "6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore2", "200 flytta f1 40 0 0"] + [x for k, u in (("gamla", -40), ("mitt", -20), ("nya", 1.2), ("bortom", 40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")] + ["200 riv f1"] + [x for k, u in (("riven", 1.2), ("riven_gamla", -40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")]
     i = next(i for i, x in enumerate(L) if "ljud_fore" in x) - 1
     ljud = L[i:]
-    for n, pre in (("f2", "utgljud"), ("f3", "moraljud")):                    # samma prov med fontänen som är utgiven i 1.0.11 och med en moraklocka
-        L += [(x + " ").replace(" f1 ", f" {n} ").replace(" ljud_", f" {pre}_").strip() for x in ljud]
+    for n, pre in (("f4", "varbljud"), ("f6", "fontljud"), ("f2", "utgljud"), ("f5", "utg1ljud"), ("f3", "moraljud")):                    # samma prov med fontänen som är utgiven i 1.0.11 och med en moraklocka
+        L += [(x + " ").replace(" f1 ", f" {n} ").replace(" ljud_", f" {pre}_").replace(" 1.2 1.2 1.6 " if n == "f3" else "\0", " .3 1.5 .5 ").replace(" 1.2 1.3 1.6 " if n == "f3" else "\0", " .3 1.5 .5 ").strip() for x in ljud]      # tickandet är svagt: lyssna närmare
     K.skriv(K.TMP / "plan.txt", "\n".join(L) + "\n")
     return K.spel(rensa=False)
 
@@ -277,6 +277,7 @@ def byprov():
     return by() and K.spel(rensa=False)
 
 
+LIND = "{C46F2709EDF643D4}Prefabs/Vegetation/Tree/t_tilia_cordata/t_tilia_cordata_3s.et"                          # spelets egen lind, bara att jämföra med
 RESMOD = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torgfontan_Vatten", "Torglykta", "Torglykta_Glas", "Blomtrad", "Blomtrad_Blom", "Papperskorg", "Residens_Golv", "Svardsbryterskan", "Svardsbryterskan_Hog", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")
 RESTEX = (*(f"Res{n}_{k}" for n in ("Bage", "Rod", "Mork") for k in ("BCR", "NMO")), "ResTorg_MCR", "LindLov_BCR", "LindLov_A", "Residens_MCR", "Residens_MASK", "Vatten_MCR", "Vatten_MASK", *(f"Svard{n}_{k}" for n in ("Brons", "Berg", "HBerg") for k in ("BCR", "NMO")))
 
@@ -322,6 +323,22 @@ def res():
     K.PLATS_PARK, K.plan_park = P, lambda: L
     K.bygg("park")
     return True
+
+
+def ljus():
+    """Kort: våra klippta lindar bredvid spelets egen lind i samma ljus, syrenbersån, torget med de ljusare lindarna dag och natt."""
+    torr()
+    if not K.imp(("Lind_Klippt_01",), [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in ("LindLov_BCR", "LindLov_A")]):
+        return False
+    K.PLATS_PARK = ["a0 lind1 0.5 205", "a1 lind2 0.5 205", "f2 bersa 0.5 205", "f1 tfont 0.5 205", "r1 restorgsten 300 0"]
+    L = ["12000 ut", "1500 tid 14.5", "300 modell a0 9 0 %s 0 0" % LIND, "4000 kam a0 4.5 1.7 16 4.5 3.6 0", "700 bild lj_lind_med", "3000 kam a0 4.5 1.7 -16 4.5 3.6 0", "700 bild lj_lind_mot", "3000 kam a0 1.5 1.7 4 0 3.6 0", "700 bild lj_lind_nara",
+         "4000 kam f2 .4 1.7 6 0 1.2 0", "700 bild lj_bersa_ut", "3000 kam f2 0 1.6 .8 0 1.2 -2", "700 bild lj_bersa_in", "3000 kam f2 9 2 12 0 1 0", "700 bild lj_bersa_15"]
+    for v, a in (("oga", "3 1.7 -46 0 3 -20"), ("staty", "-7 1.7 -20 0 3 -32"), ("rad", "20 1.7 -14 23 3 -50"), ("vatten", "6 1.7 27 0 .5 33"), ("hog", "0 14 -72 0 0 10")):
+        L += [f"3500 kam r1 {a}", f"700 bild lj_torg_{v}"]
+    L += ["5000 tid 22.5", "3000 kam r1 3 1.7 -46 0 3 -20", "700 bild lj_torg_natt", "3000 kam a0 4.5 1.7 16 4.5 3.6 0", "300 tid 14.5"]
+    K.plan_park = lambda: L
+    K.bygg("park")
+    return K.spel(rensa=False)
 
 
 def resimp():
@@ -379,7 +396,7 @@ def slot(steg):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1
