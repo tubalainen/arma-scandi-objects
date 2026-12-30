@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{B454C02FBB52B315}Prefabs/Structures/Industria
     Name "Fyr, Kråkskär (lighthouse, medium)"
     m_Image "{81C1A8C563109955}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fyr_02.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_L

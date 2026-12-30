@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{6D34B7D202B45097}Prefabs/Structures/Houses/No
     Name "Transformatorstation, putsat torn (transformer tower, plaster)"
     m_Image "{5765072B131E638B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Natstation_02.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M

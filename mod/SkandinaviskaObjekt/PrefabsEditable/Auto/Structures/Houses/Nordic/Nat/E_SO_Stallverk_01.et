@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{A00C7565A4D2C81D}Prefabs/Structures/Houses/No
     Name "Ställverk, långt (switchgear building, long)"
     m_Image "{9A50D72A6D330D5F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Stallverk_01.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_L

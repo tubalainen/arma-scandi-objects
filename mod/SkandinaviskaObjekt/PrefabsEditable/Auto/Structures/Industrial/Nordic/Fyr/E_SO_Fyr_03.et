@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{DAF0D891901DCADF}Prefabs/Structures/Industria
     Name "Fyr, Måsklippan (lighthouse, slim)"
     m_Image "{FB81AB6774595652}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fyr_03.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_L

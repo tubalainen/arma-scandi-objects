@@ -50,6 +50,12 @@ Repot fylls på löpande.
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
 | Flik i Game Master, "Swedish Objects", med 379 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
+| Brandstation | `SO_Brandstation_01`, med två vagnhallar, larmställ och dagrum | spelets brandstation omklädd, egen tillbyggnad och inredning |
+| Stadskärnehus: bostäder och konditori | `Houses/Nordic/Stad/` | spelets stadshus omklädda, egna skyltar och inredning |
+| Transformatorstationer och ställverk | `Houses/Nordic/Nat/` | spelets hus omklädda |
+| Fyra fyrar | `Industrial/Nordic/Fyr/` | spelets fyrar omklädda, egna målade band |
+| Bilverkstad, däckhotell och mekanisk verkstad | `Houses/Nordic/Verk/` | spelets verkstäder omklädda, egen inredning |
+| Jakttorn, öppet och med tak | `Structures/Nordic/Jakttorn/` | spelets jakttorn omklätt, eget tak |
 
 Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
 i [NOTES.md](NOTES.md) och [prototyp-rapport.md](prototyp-rapport.md).

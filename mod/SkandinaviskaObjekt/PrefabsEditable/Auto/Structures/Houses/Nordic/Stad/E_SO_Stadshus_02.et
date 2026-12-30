@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{9F6DB609327F309E}Prefabs/Structures/Houses/No
     Name "Stadskärnehus, konditori (town house, cafe)"
     m_Image "{48C05259071813C5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Stadshus_02.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 102
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_L

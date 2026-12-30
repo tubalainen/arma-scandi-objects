@@ -804,3 +804,14 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - **Bygg om katalogen vid varje ny modversion:** `python3 tools/katalog/bygg_katalog.py --version <x.y.z> --datum <åååå-mm-dd>`. Den läser Game Master-registret och stannar om ett objekt saknar text i `tools/katalog/texter.txt`.
 - Nya objekt: skriv en rad i `texter.txt`, kör `tools/katalog/rendera.py` för bild 2 och 3 (eller lägg foton i `tools/katalog/bilder/`), och uppdatera `tools/gm/matt.txt`. Bild 1 är Game Master-bilden.
 - `tools/gm/matt.txt` har för stora mått på hus med trädfria zoner (villorna 24,6 m djupa i stället för 11,1). Därför går `objektlista/objekt.json` före.
+
+## Sex hustyper: brandstation, stadskärnehus, transformatorstationer, fyrar, verkstäder, jakttorn (ärende #14)
+
+- 16 prefabar, alla är spelets hus omklädda (ärvd prefab, egna material, egna delar utanpå). Rivningen och grunden är spelets. Skripten ligger i `tools/nyahus`, ett paket per hustyp med `spel.py`.
+- Kedjan: `gen.py <hus>` skriver prefabar och material och kontrollerar dem, `run_nyahus.py <hus> slot import,ute,meny,hall,mp` provar i ett eget provaddon, `in_i_gren.py <hus> <worktree>` lägger det provade i mod-mappen i en gren.
+- Målade band på runda torn: flytta punkterna ut från tornets axel, inte längs varje ytas normal. Annars spricker bandet i skarvarna på 30–60 m.
+- Samma dörrprefab med olika underdelar i samma hus: klienterna visar bara den ena. Ge dörrarna samma delar.
+- Spelets dörrar har en egen färgplätt för långt håll (`Color_palette_*`, platsen heter `color_pallete`). Byts den inte ut blir dörren grå på 60 m.
+- `SO_LampComponent` skriver över ljusets färg när spelet körs. Svaga skyltlampor med egen färg ska vara utan den.
+- Ett stort hus ligger kvar i serverns lista en stund efter rivningen. Vänta 40 s innan servern jämförs med klienten.
+- Lillbergas ruin har ingen blå sockel: den skulle kräva en egen ruinmodell (#25).

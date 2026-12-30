@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{4A8130018EB8000C}Prefabs/Structures/Houses/No
     Name "Bilverkstad (car workshop)"
     m_Image "{84C76F294860C22E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Verkstad_01.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 106
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M

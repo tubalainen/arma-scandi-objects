@@ -1,13 +1,13 @@
 # Moddens hus och objekt för kartgeneratorn och importören
 
-Genererad 2026-12-29 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
+Genererad 2026-12-30 av `tools/objektlista/gen_objektlista.py`. Ändra inte här: ändra `tools/objektlista/katalog.py` och kör om. Samma uppgifter, fler fält: `objekt.json`.
 
 Mod: **Swedish Objects**, ID `SkandinaviskaObjekt`, GUID `4011137F1A614505`.
 
 | Läge | Antal |
 |---|---|
 | Provad i spelet | 44 |
-| Provkörd av skript i spelet | 61 |
+| Provkörd av skript i spelet | 77 |
 | Delvis provad i spelet | 0 |
 | Provad i spelet, fel att rätta | 0 |
 | Bara bilder i Workbench | 1 |
@@ -57,6 +57,12 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Järnvägsstation, röd | `SO_Station_01_Rod` | 40.0 × 16.6, 11.1 | 0.8 | 0.55 | +Z | Civic | `building=train_station`<br>`railway=station` | Provkörd av skript i spelet |
 | Korvkiosk | `SO_Korvkiosk_01` | 6.0 × 4.2, 3.9 | 0.5 | 0.15 | +Z | Kiosk | `amenity=fast_food (fristående punkt)`<br>`building=kiosk`<br>`shop=kiosk` | Provkörd av skript i spelet |
 | Dass | `SO_Dass_01` | 2.0 × 2.4, 2.6 | 0.4 | 0.22 | +Z | Shed | `building=toilets (på landet)`<br>`amenity=toilets (på landet)`<br>`vid fritidshus och sjöbodar` | Provkörd av skript i spelet |
+| Brandstation | `SO_Brandstation_01` | 15.9 × 15.7, 9.7 | 4.45 | 0.05 | +Z | Civic | `amenity=fire_station`<br>`building=fire_station` | Provkörd av skript i spelet |
+| Stadskärnehus, bostäder | `SO_Stadshus_01` | 12.4 × 16.8, 15.1 | 5.45 | 0.2 | +Z | Apartments | `building=apartments (två våningar, gammal stadskärna)` | Provkörd av skript i spelet |
+| Stadskärnehus, konditori i bottenvåningen | `SO_Stadshus_02` | 12.4 × 16.8, 15.1 | 5.45 | 0.2 | +Z | Commercial | `shop=bakery`<br>`shop=pastry`<br>`amenity=cafe (gammal stadskärna)` | Provkörd av skript i spelet |
+| Bilverkstad | `SO_Verkstad_01` | 12.2 × 7.6, 4.1 | 2.36 | 0.19 | +Z | Industrial | `shop=car_repair` | Provkörd av skript i spelet |
+| Däckhotell, garage | `SO_Verkstad_02` | 8.3 × 5.8, 4.1 | 2.36 | 0.19 | +Z | Industrial | `shop=tyres` | Provkörd av skript i spelet |
+| Mekanisk verkstad | `SO_Verkstad_03` | 8.9 × 15.5, 6.2 | 3.0 | 0.5 | +Z | Industrial | `craft=metal_construction`<br>`building=workshop` | Provkörd av skript i spelet |
 
 ## Landmärken och hela anläggningar
 
@@ -65,6 +71,14 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Bensinstation MACKAPÄR, hela macken | `SO_Bensinstation_Mackapar` | 28.2 × 31.7, 1.6 | 0.5 | 0.04 | +Z | landmark | `amenity=fuel (punkt eller yta)` | Inte testad |
 | Vattentorn, svampformat | `SO_Vattentorn_Svamp` | 21.7 × 22.1, 31.6 | 0.6 | 0.15 | +Z | landmark | `man_made=water_tower` | Provkörd av skript i spelet |
 | Vattentorn, tegel | `SO_Vattentorn_Tegel` | 10.3 × 10.3, 28.2 | 0.6 | 0.15 | +Z | landmark | `man_made=water_tower` | Provkörd av skript i spelet |
+| Transformatorstation, tegeltorn | `SO_Natstation_01` | 4.1 × 4.6, 8.2 | 3.0 | 0.01 | +Z | landmark | `building=transformer_tower`<br>`power=substation + substation=minor_distribution` | Provkörd av skript i spelet |
+| Transformatorstation, putsat torn | `SO_Natstation_02` | 4.1 × 4.6, 8.2 | 3.0 | 0.01 | +Z | landmark | `building=transformer_tower`<br>`power=substation + substation=minor_distribution` | Provkörd av skript i spelet |
+| Ställverk, långt | `SO_Stallverk_01` | 23.3 × 10.0, 6.1 | 6.0 | 0.04 | +Z | landmark | `power=substation + substation=distribution` | Provkörd av skript i spelet |
+| Ställverk med torn | `SO_Stallverk_02` | 14.2 × 12.8, 12.3 | 4.95 | 0.05 | +Z | landmark | `power=substation + substation=distribution` | Provkörd av skript i spelet |
+| Fyr, Tärnholmen | `SO_Fyr_01` | 11.2 × 11.2, 35.7 | 6.0 | 0.6 | +Z | landmark | `man_made=lighthouse (hög, över 25 m)` | Provkörd av skript i spelet |
+| Fyr, Kråkskär | `SO_Fyr_02` | 10.1 × 13.0, 26.4 | 6.01 | 0.75 | +Z | landmark | `man_made=lighthouse (18 till 25 m)` | Provkörd av skript i spelet |
+| Fyr, Måsklippan | `SO_Fyr_03` | 5.1 × 4.8, 30.2 | 5.78 | 0.37 | +Z | landmark | `man_made=lighthouse (smal)` | Provkörd av skript i spelet |
+| Fyr, Lillhällan | `SO_Fyr_04` | 4.2 × 5.1, 10.1 | 3.79 | 0.33 | +Z | landmark | `man_made=lighthouse (liten)` | Provkörd av skript i spelet |
 
 ## Fristående objekt
 
@@ -145,6 +159,8 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Mjölkpall, röd | `SO_Mjolkpall_01_Rod` | 2.9 × 1.3, 1.5 | 0.5 | 0.0 | +Z | objekt | `vid vägen utanför building=farm` | Provkörd av skript i spelet |
 | Mjölkpall, röd med kannor | `SO_Mjolkpall_01_Rod_Kannor` | 2.9 × 1.3, 1.5 | 0.5 | 0.0 | +Z | objekt | `vid vägen utanför building=farm` | Provkörd av skript i spelet |
 | Eka | `SO_Eka_01` | 1.7 × 5.0, 0.9 | 0.45 | 0.0 | ? | objekt | `leisure=marina`<br>`man_made=pier` | Inte testad |
+| Jakttorn, pass 7 | `SO_Jakttorn_01` | 2.8 × 4.0, 7.9 | 0.67 | 0.0 | +Z | objekt | `amenity=hunting_stand` | Provkörd av skript i spelet |
+| Jakttorn med tak, pass 12 | `SO_Jakttorn_02` | 2.8 × 4.0, 7.9 | 0.67 | 0.0 | +Z | objekt | `amenity=hunting_stand` | Provkörd av skript i spelet |
 
 ## Prefab-sökväg och GUID
 
@@ -265,6 +281,22 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | SO_Mjolkpall_01_Rod | `{4AFA20652A5040DE}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod.et` | GenericEntity | absolut höjd |
 | SO_Mjolkpall_01_Rod_Kannor | `{DC0592523F7E5288}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod_Kannor.et` | GenericEntity | absolut höjd |
 | SO_Eka_01 | `{CC76508EEBB48F83}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.et` | GenericEntity | absolut höjd |
+| SO_Brandstation_01 | `{3E75EA92FCDBEDAB}Prefabs/Structures/Services/Nordic/Brandstation/SO_Brandstation_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Stadshus_01 | `{8187175823D6E4C4}Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Stadshus_02 | `{9F6DB609327F309E}Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_02.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Natstation_01 | `{25BB7E92202878BD}Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Natstation_02 | `{6D34B7D202B45097}Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_02.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Stallverk_01 | `{A00C7565A4D2C81D}Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Stallverk_02 | `{60CBBC3A2C639B73}Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_02.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Fyr_01 | `{D92B23E2CB988840}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Fyr_02 | `{B454C02FBB52B315}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_02.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Fyr_03 | `{DAF0D891901DCADF}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_03.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Fyr_04 | `{044E540112F331EF}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_04.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Verkstad_01 | `{4A8130018EB8000C}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Verkstad_02 | `{9ADAB35CF5DC7EA8}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_02.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Verkstad_03 | `{DA523AC5B35E822C}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_03.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Jakttorn_01 | `{82F282DC65A02F1F}Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_01.et` | SCR_DestructibleBuildingEntity | höjd över marken |
+| SO_Jakttorn_02 | `{3BBE413C459798D5}Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_02.et` | SCR_DestructibleBuildingEntity | höjd över marken |
 
 ## Vad som är testat
 
@@ -383,6 +415,22 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 - **Mjölkpall, röd** (`SO_Mjolkpall_01_Rod`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
 - **Mjölkpall, röd med kannor** (`SO_Mjolkpall_01_Rod_Kannor`): Färgvarianten SO_Mjolkpall_01_Kannor provades: Skriptat speltest 2026-12-28 14:17: 0 av 0 dörrar går upp. går sönder och försvinner som spelets egna föremål.
 - **Eka** (`SO_Eka_01`): Finns i modden. Inte provad i spelet än.
+- **Brandstation** (`SO_Brandstation_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Stadskärnehus, bostäder** (`SO_Stadshus_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Stadskärnehus, konditori i bottenvåningen** (`SO_Stadshus_02`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Transformatorstation, tegeltorn** (`SO_Natstation_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Transformatorstation, putsat torn** (`SO_Natstation_02`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Ställverk, långt** (`SO_Stallverk_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Ställverk med torn** (`SO_Stallverk_02`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Fyr, Tärnholmen** (`SO_Fyr_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Fyr, Kråkskär** (`SO_Fyr_02`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Fyr, Måsklippan** (`SO_Fyr_03`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Fyr, Lillhällan** (`SO_Fyr_04`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Bilverkstad** (`SO_Verkstad_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Däckhotell, garage** (`SO_Verkstad_02`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Mekanisk verkstad** (`SO_Verkstad_03`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Jakttorn, pass 7** (`SO_Jakttorn_01`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
+- **Jakttorn med tak, pass 12** (`SO_Jakttorn_02`): Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.
 
 ## Uppgifter som saknas
 
@@ -398,13 +446,13 @@ Inget.
 Delar som följer med husen. Varje fil finns i `objekt.json` under `delar`.
 
 - bas som andra hus ärver: 4 st
-- byggdel eller butiksinredning, ingår i huset: 87 st
+- byggdel eller butiksinredning, ingår i huset: 373 st
 - byggdel eller fast inredning (till exempel kakelugn), ingår i huset: 4 st
 - byggdel, ingår i huset: 15 st
 - del som andra objekt bär med sig eller ärver: 7 st
 - enstaka del av återvinningsstationen eller lekplatsen, kan placeras för sig: 14 st
 - fontänens bas utan vatten, de andra fontänerna ärver den: 1 st
-- förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig: 119 st
+- förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig: 117 st
 - inredning (tavlor, affischer, mattor), hängs eller ställs inne i husen: 65 st
 - möbel (moraklocka), ställs inne i husen: 3 st
 - möblering, ingår i huset: 28 st
