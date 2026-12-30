@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{3EA889CE10E9CDA3}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{65B29EB6702EB3E1}" {
+     SourceMaterial "SO_Bst_pmur_F8321E9007C76CD2"
+     AssignedMaterial "{377917C47D7FAD46}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pmur.emat"
+    }
+    MaterialAssignClass "{68D3BB500565A898}" {
+     SourceMaterial "SO_Bst_pputsl_82DB6CF159A714E7"
+     AssignedMaterial "{E4232164C1F5E3F1}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pputsl.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

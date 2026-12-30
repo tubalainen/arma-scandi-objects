@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{415757897CD636C0}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_G.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

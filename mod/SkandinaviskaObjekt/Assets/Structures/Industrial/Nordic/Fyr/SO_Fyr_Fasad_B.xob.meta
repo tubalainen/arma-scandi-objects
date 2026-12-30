@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{AF56A6310D2AF78F}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Fasad_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DFC51AAD26571B9A}" {
+     SourceMaterial "SO_Bst_glas_DABB2869BFDD519B"
+     AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"
+    }
+    MaterialAssignClass "{D1C7D83D50E83E1D}" {
+     SourceMaterial "SO_Bst_lyse_A8D9DAC940933B63"
+     AssignedMaterial "{A8D9DAC940933B63}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_lyse.emat"
+    }
+    MaterialAssignClass "{C93E6D9194D04668}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{16714D485BBCF2C1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{A689C752CEC7AF73}" {
+     SourceMaterial "SO_Fyr_fgraf_A392FC3E4C312A70"
+     AssignedMaterial "{8CD468A4318976B4}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fgraf.emat"
+    }
+    MaterialAssignClass "{06BFDAE50A4D322F}" {
+     SourceMaterial "SO_Fyr_finne_E41A39380B412F11"
+     AssignedMaterial "{E41A39380B412F11}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_finne.emat"
+    }
+    MaterialAssignClass "{58A162E4A77EF86F}" {
+     SourceMaterial "SO_Fyr_frod_7738DDEBD61A419B"
+     AssignedMaterial "{C0A02F10C98BB679}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_frod.emat"
+    }
+    MaterialAssignClass "{7C77D234C49AC71B}" {
+     SourceMaterial "SO_Fyr_frodm_C4F4665CDF5A1ABC"
+     AssignedMaterial "{ED8EFDD62937341C}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_frodm.emat"
+    }
+    MaterialAssignClass "{035189520BE50FC0}" {
+     SourceMaterial "SO_Fyr_fsvartm_7AB10BA2001A3CB5"
+     AssignedMaterial "{7825A54DB6EFE99E}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fsvartm.emat"
+    }
+    MaterialAssignClass "{3189A7E9EB0A0F21}" {
+     SourceMaterial "SO_Fyr_fvitm_DABA6E0837255C89"
+     AssignedMaterial "{42683EC78D900C4D}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Fyr_fvitm.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Fasad_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

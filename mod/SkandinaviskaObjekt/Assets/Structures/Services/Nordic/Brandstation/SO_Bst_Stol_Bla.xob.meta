@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{565EC4365E568012}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Stol_Bla.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E181FC51E6A8F94B}" {
+     SourceMaterial "SO_Bst_rostfri_DF88FEAF394180D0"
+     AssignedMaterial "{DF88FEAF394180D0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_rostfri.emat"
+    }
+    MaterialAssignClass "{0A781CF579FD774B}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Stol_Bla {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bst_Stol_Bla {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bst_Stol_Bla_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8524E82DB1D8F69C}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Fsk_betong.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "8A8839EAD32BD1B7"
+ components {
+  MeshObject "{5034D935C7AB4ACE}" {
+   Object "{B3B7350D3C054AAA}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Gardin_170_Ros.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{885589363E43F9E0}" {
+  }
+ }
+}

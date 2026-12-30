@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6A7552C1585A075D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljefat.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

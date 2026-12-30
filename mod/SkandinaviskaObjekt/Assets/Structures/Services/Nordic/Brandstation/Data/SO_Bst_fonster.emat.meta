@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{68DBDE6EB0FC5AD3}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_fonster.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

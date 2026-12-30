@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8363E3B716EA68C0}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Kabeltrumma_Liten.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

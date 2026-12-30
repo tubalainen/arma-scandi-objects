@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{D071EA3E4EDD4542}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Kabeltrumma.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F133010431527E24}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+    MaterialAssignClass "{761A800BD6E435DB}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{2D90724678347EAF}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Nat_Kabeltrumma {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Nat_Kabeltrumma {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Nat_Kabeltrumma_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

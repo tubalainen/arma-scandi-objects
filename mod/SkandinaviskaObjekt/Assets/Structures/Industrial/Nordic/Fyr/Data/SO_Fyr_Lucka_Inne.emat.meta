@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{482546346A045B62}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Lucka_Inne.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

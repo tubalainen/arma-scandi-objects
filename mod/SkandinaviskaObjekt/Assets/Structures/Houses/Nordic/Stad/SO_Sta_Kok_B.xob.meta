@@ -1,0 +1,84 @@
+MetaFileClass {
+ Name "{54B5C114ED3AEF60}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Kok_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8FC80347E56A9F1E}" {
+     SourceMaterial "SO_Bst_glas_DABB2869BFDD519B"
+     AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"
+    }
+    MaterialAssignClass "{074177DE724F63BB}" {
+     SourceMaterial "SO_Bst_grafik_FAA78E1F13842998"
+     AssignedMaterial "{FAA78E1F13842998}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_grafik.emat"
+    }
+    MaterialAssignClass "{CBB91B1C22D4CAAE}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{23340B82A0FA7C20}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{38D56717BF2A367B}" {
+     SourceMaterial "SO_Bst_rostfri_DF88FEAF394180D0"
+     AssignedMaterial "{DF88FEAF394180D0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_rostfri.emat"
+    }
+    MaterialAssignClass "{2FB33FE65A70AFAF}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{93D3BD7B753CE4E6}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{3E4ED047D5CBCA85}" {
+     SourceMaterial "SO_Fsk_kakel_EAEBF94199C75DE7"
+     AssignedMaterial "{EAEBF94199C75DE7}Assets/Props/Nordic/Forskola/Data/SO_Fsk_kakel.emat"
+    }
+    MaterialAssignClass "{1C7B41E40B0E7032}" {
+     SourceMaterial "SO_Fsk_malat_ljus_601C272FAA78CE16"
+     AssignedMaterial "{601C272FAA78CE16}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_ljus.emat"
+    }
+    MaterialAssignClass "{B7A4D4249F4922FA}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Kok_B {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Kok_B {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Kok_B_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{D952585856A028F5}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Malning_T.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{932BEAD3C73DF798}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{2273AC3D101668EB}" {
+     SourceMaterial "SO_Nat_nbrost_6ADF5CA1AC324B22"
+     AssignedMaterial "{6ADF5CA1AC324B22}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_nbrost.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Nat_Malning_T {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

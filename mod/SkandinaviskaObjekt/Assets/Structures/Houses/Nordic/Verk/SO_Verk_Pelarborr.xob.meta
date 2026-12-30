@@ -1,0 +1,76 @@
+MetaFileClass {
+ Name "{E745961A0536940D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Pelarborr.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{97E6C3EF8732E0BB}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{A330C1603F3F1476}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{A913F4772FE0B8BF}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{77ECC67C09A93DEC}" {
+     SourceMaterial "SO_Bst_rostfri_DF88FEAF394180D0"
+     AssignedMaterial "{DF88FEAF394180D0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_rostfri.emat"
+    }
+    MaterialAssignClass "{FD7E9AD42877FE4E}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+    MaterialAssignClass "{983782CFCC3859DE}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{5804241A465ED068}" {
+     SourceMaterial "SO_Verk_vgron_16462788280B27D9"
+     AssignedMaterial "{16462788280B27D9}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgron.emat"
+    }
+    MaterialAssignClass "{17138FAA95AF9C6C}" {
+     SourceMaterial "SO_Verk_vmotor_23EA9A39FEDF55BF"
+     AssignedMaterial "{23EA9A39FEDF55BF}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vmotor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Pelarborr {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Verk_Pelarborr {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Verk_Pelarborr_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

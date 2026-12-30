@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "103A2E653B5F8883"
+ components {
+  MeshObject "{EF481867486D0AD9}" {
+   Object "{7EAC1051DDE04743}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Right_EXT_COV_B.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{B11B708D75F7603A}" {
+  }
+ }
+}

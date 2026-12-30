@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "BC9131DFE8728682"
+ components {
+  MeshObject "{F1EBA1EF4EA7061A}" {
+   Object "{09774EC236A2E34B}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Lampa_Klot.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{98E27C01122742CF}" {
+  }
+ }
+}

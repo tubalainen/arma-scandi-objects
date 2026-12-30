@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F4B197EFEB470615}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Dorr_Industri.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

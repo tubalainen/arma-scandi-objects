@@ -1,0 +1,19 @@
+GenericEntity {
+ ID "31E7D1E6B364FF48"
+ components {
+  MeshObject "{8F2942C611A9DCFC}" {
+   Object "{AED3A17C96F9F924}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Fasad.xob"
+   LODFactors {
+    160 30 6 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{6C8C4224AFB6E1D1}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{E4D3A1CB153BAB72}" {
+  }
+ }
+}

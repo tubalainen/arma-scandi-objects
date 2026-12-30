@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{01EE239CC01051CB}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Barometer.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{4CF2A44DF663D33D}" {
+     SourceMaterial "SO_Fsk_malat_falu_1412D49DE3D2B1E7"
+     AssignedMaterial "{1412D49DE3D2B1E7}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_falu.emat"
+    }
+    MaterialAssignClass "{6BB8683E6F416D9E}" {
+     SourceMaterial "SO_Fyr_fgraf_A392FC3E4C312A70"
+     AssignedMaterial "{A392FC3E4C312A70}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_fgraf.emat"
+    }
+    MaterialAssignClass "{026545075F1EE05B}" {
+     SourceMaterial "SO_Stad_guld_139634349764305F"
+     AssignedMaterial "{139634349764305F}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_guld.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Barometer {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

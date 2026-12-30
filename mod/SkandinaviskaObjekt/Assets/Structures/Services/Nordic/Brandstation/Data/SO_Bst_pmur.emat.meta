@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F8321E9007C76CD2}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmur.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

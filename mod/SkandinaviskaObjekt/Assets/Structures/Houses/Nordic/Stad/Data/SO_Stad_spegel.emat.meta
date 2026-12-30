@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3D6272540CBEF6A2}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_spegel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

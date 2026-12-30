@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "987440FD19BB9A03"
+ components {
+  MeshObject "{EAA2ABA88B01607C}" {
+   Object "{ADFB35C4AE4D73CF}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Lagersaker.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{3AF0E62FB46CD36E}" {
+  }
+ }
+}

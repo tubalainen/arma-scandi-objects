@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{19E6F863FF4209DA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Trasmatta.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1FAF20BA9D23BD13}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fikagrejer.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

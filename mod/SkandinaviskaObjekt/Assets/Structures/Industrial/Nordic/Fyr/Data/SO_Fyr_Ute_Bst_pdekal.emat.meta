@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D258BB7708E9815C}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_pdekal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

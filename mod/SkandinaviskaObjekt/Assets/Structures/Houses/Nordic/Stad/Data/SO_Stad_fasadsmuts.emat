@@ -1,0 +1,10 @@
+MatPBRDecal {
+ Color .62 .62 .62 1
+ AlphaTest 0.02
+ AlphaMul 1
+ BlendMode AlphaBlend
+ MetalnessScale 0
+ BCRMap "{02BA07E1EAC1A9EF}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_Smuts_BCR.edds"
+ OpacityMap "{3CEC5F7268978293}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_Smuts_A.edds"
+ GBufferRoughness 1
+}

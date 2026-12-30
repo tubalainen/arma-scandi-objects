@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9CE3A882E8CA86EA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kylskap.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

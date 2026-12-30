@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{02E9D39A529AD441}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_W.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

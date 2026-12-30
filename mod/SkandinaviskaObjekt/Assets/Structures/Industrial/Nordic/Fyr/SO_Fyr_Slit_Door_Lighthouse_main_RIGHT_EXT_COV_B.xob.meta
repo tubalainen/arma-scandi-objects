@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{0FCC68EB97F5D0AC}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C1D27C7A60B98FEB}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{D258BB7708E9815C}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_pdekal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FACE7FC06E017B0C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_02_Inredning.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

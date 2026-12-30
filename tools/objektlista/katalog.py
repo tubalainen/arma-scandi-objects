@@ -24,6 +24,7 @@ VT = dict(kat="landmark", osm=["man_made=water_tower"], lm=[], front=0, golv=Non
 OBJ = dict(kat="objekt", lm=[], golv=0.0, golv_kalla=S, trappa=False, **NY)
 
 MILJO = "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29."
+NYH = dict(status="skript", bevis="Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.")
 KATALOG = {
     # bostäder
     "SO_House_Wooden_E_1I01_Falu": dict(namn="Trähus, falurött", kat="Building_House", osm=["building=detached", "building=house", "building=cabin"],
@@ -204,6 +205,19 @@ KATALOG = {
     **{f"SO_Mjolkpall_01{a}{b}": dict(OBJ, namn="Mjölkpall" + (", röd" if a else "") + (" med kannor" if b else ""), osm=["vid vägen utanför building=farm"],
         front=0, grupp="mjolkpall") for a in ("", "_Rod") for b in ("", "_Kannor")},
     "SO_Eka_01": dict(OBJ, namn="Eka", osm=["leisure=marina", "man_made=pier"], front=None, ingen_front=True, hojd_origo="vattenytan", anm="Origo är vattenytan. Ligger längs z."),
+    # sex hustyper (ärende 14, tools/nyahus)
+    "SO_Brandstation_01": dict(namn="Brandstation", kat="Building_Civic", osm=["amenity=fire_station", "building=fire_station"], lm=["Samhällsfunktion;Brandstation"], front=0, golv=0.05, golv_kalla=S, trappa=None, **NYH),
+    **{f"SO_Stadshus_{n}": dict(namn="Stadskärnehus, " + t, kat=k, osm=o, lm=l, front=0, golv=0.20, golv_kalla=S, trappa=None, **NYH) for n, t, k, o, l in (
+        ("01", "bostäder", "Building_Apartments", ["building=apartments (två våningar, gammal stadskärna)"], ["Bostad;Flerfamiljshus"]),
+        ("02", "konditori i bottenvåningen", "Building_Commercial", ["shop=bakery", "shop=pastry", "amenity=cafe (gammal stadskärna)"], ["Verksamhet"]))},
+    **{f"SO_Natstation_{n}": dict(namn="Transformatorstation, " + t, kat="landmark", osm=["building=transformer_tower", "power=substation + substation=minor_distribution"], lm=[], front=0, golv=0.01, golv_kalla=S, trappa=None,
+        anm="Ledningsfästena sitter som på spelets TransformerSubstation_01.", **NYH) for n, t in (("01", "tegeltorn"), ("02", "putsat torn"))},
+    **{f"SO_Stallverk_{n}": dict(namn="Ställverk" + t, kat="landmark", osm=["power=substation + substation=distribution"], lm=[], front=0, golv=0.04, golv_kalla=S, trappa=None, **NYH) for n, t in (("01", ", långt"), ("02", " med torn"))},
+    **{f"SO_Fyr_{n}": dict(namn="Fyr, " + t, kat="landmark", osm=["man_made=lighthouse" + o], lm=[], front=0, golv=g, golv_kalla="golvet innanför dörren; mätningen träffar även sockeln och trappan", golv_fast=True, trappa=None, **NYH) for n, t, o, g in (
+        ("01", "Tärnholmen", " (hög, över 25 m)", 0.60), ("02", "Kråkskär", " (18 till 25 m)", 0.75), ("03", "Måsklippan", " (smal)", 0.37), ("04", "Lillhällan", " (liten)", 0.33))},
+    **{f"SO_Verkstad_{n}": dict(namn=t, kat="Building_Industrial", osm=o, lm=["Industri"], front=0, golv=g, golv_kalla=S, trappa=None, **NYH) for n, t, o, g in (
+        ("01", "Bilverkstad", ["shop=car_repair"], 0.19), ("02", "Däckhotell, garage", ["shop=tyres"], 0.19), ("03", "Mekanisk verkstad", ["craft=metal_construction", "building=workshop"], 0.50))},
+    **{f"SO_Jakttorn_{n}": dict(OBJ, namn="Jakttorn" + t, osm=["amenity=hunting_stand"], front=0, golv_kalla="står på marken", **NYH) for n, t in (("01", ", pass 7"), ("02", " med tak, pass 12"))},
 }
 
 # Delar som andra prefabs bär med sig. Kartan ska aldrig placera dem själva. (mönster mot sökvägen, etikett)

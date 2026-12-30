@@ -1,0 +1,37 @@
+MatPBRMulti : "{687ED94AB052B506}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/Data/TransformerStation_E_02_EXT_Walls.emat" {
+ Color_1 0.3626 0.3372 0.2683 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_1 1
+ Metalness_1 0
+ UVTransform_1 MatUVTransform "{564504AD813468FC}" {
+  TilingU 2.5
+  TilingV 2.5
+ }
+ Enabled_2 1
+ Color_2 0.47 0.385 0.215 1
+ BCR_2 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_2 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ Roughness_2 1
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{564504A2E34306E7}" {
+  TilingU 2.5
+  TilingV 2.5
+ }
+ MudOpacity 0.12
+ MudColor 0.16 0.15 0.13 1
+ DirtOpacity 0.25
+ DirtColor 0.128 0.12 0.104 1
+ Enabled_3 1
+ Color_3 0.2346 0.2296 0.2146 1
+ BCR_3 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_3 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_3 1
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.2914 0.2868 0.2637 1
+ BCR_4 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_4 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_4 1
+ Metalness_4 0
+}

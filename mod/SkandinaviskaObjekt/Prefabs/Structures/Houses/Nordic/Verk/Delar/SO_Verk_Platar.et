@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "101927C056E17913"
+ components {
+  MeshObject "{C84778AC33FB264D}" {
+   Object "{2A77DC5EB9AC7A82}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Platar.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{F57D5B1552D4AF67}" {
+  }
+ }
+}

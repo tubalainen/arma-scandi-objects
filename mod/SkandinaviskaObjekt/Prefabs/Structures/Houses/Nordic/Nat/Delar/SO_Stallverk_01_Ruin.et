@@ -1,0 +1,13 @@
+StaticModelEntity : "{5215F8254B638B76}Prefabs/Structures/Infrastructure/Power/TransformerStation_E_01/Dst/TransformerStation_E_01_ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{75B952D8C29D2F18}" {
+     SourceMaterial "TransformerStation_01_Ruin_EXT_Walls"
+     AssignedMaterial "{B22B5B97EC136D36}Assets/Structures/Houses/Nordic/Nat/Data/SO_Stallverk_01_Ruin_Vagg.emat"
+    }
+   }
+  }
+ }
+}

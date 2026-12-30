@@ -1,0 +1,4 @@
+MatPBRMulti : "{B23AA81A64E564C3}Assets/Structures/Services/Fire/FireStation_E_01/Data/Firestation_internal_floor.emat" {
+ DirtOpacity 0.3
+ MudOpacity 0.3
+}

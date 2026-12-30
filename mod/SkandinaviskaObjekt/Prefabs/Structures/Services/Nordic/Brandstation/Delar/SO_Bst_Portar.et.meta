@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F5CDFC92906A2FD8}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Portar.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

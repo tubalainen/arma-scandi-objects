@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "E7E0406888BA20A2"
+ components {
+  MeshObject "{1E006C93658F4F44}" {
+   Object "{ABFC51B6908A7FE2}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Fonster.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{6DC197F26D385D1B}" {
+  }
+ }
+}

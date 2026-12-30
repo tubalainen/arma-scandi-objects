@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "13BB434EF5262FE6"
+ components {
+  MeshObject "{1F66F30F42789677}" {
+   Object "{914A1B4CCA617099}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Skylt_led.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{49453997099F2BD0}" {
+  }
+ }
+}

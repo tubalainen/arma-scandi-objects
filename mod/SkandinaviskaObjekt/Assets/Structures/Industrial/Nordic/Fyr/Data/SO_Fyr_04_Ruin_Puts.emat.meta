@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0C13862259779B59}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_04_Ruin_Puts.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

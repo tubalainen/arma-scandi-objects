@@ -1,0 +1,131 @@
+GenericEntity {
+ ID "EA813C4C2AEA963B"
+ components {
+  Hierarchy "{BEFB09641D4353FC}" {
+  }
+ }
+ {
+  GenericEntity : "{478B53F1A311DE12}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Rockar.et" {
+   ID "B35E96A76BDA84ED"
+   coords 1.932 0.6 1.74
+   angles 0 228 0
+  }
+  GenericEntity : "{C494D4D8FA338470}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Bank.et" {
+   ID "1CF2DDC5852F5C35"
+   components {
+    Hierarchy "{5207B05227B24E25}" {
+    }
+   }
+   coords 2.278 0.6 -0.32
+   angles 0 278 0
+  }
+  GenericEntity : "{3BD3059D2102D620}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Historia_T.et" {
+   ID "C1724834AF35B263"
+   coords 2.604 2.15 -0.366
+   angles 0 278 0
+  }
+  GenericEntity : "{7BFE8B5996E8955F}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Tross.et" {
+   ID "187BA5A53C8CD230"
+   components {
+    Hierarchy "{E078162D75DF3D42}" {
+    }
+   }
+   coords 0.693 0.6 -1.715
+   angles 0 358 0
+  }
+  GenericEntity : "{DC940301DCB89349}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Dunkar.et" {
+   ID "AB8B13A2B1BD4031"
+   components {
+    Hierarchy "{4FF5F5DD5C7E4AE0}" {
+    }
+   }
+   coords 1.635 0.6 -1.472
+   angles 0 312 0
+  }
+  GenericEntity : "{E96C04C56258DEDE}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Brandslackare.et" {
+   ID "D4218CD5D74DA2E6"
+   components {
+    Hierarchy "{A769D6D5B47F163D}" {
+    }
+   }
+   coords 1.058 0.6 2.375
+   angles 0 204 0
+  }
+  GenericEntity : "{61A3B48AB5E066F4}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Vaktbord.et" {
+   ID "DD945CAF4A169A1E"
+   components {
+    Hierarchy "{83120ADA5D57B281}" {
+    }
+   }
+   coords -2.476 19.92 -0.348
+   angles 0 82 0
+  }
+  GenericEntity : "{AF5BE8E7F77E3FAA}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Pinnstol.et" {
+   ID "4FB3E370B9D9BBA6"
+   components {
+    Hierarchy "{B658D60AF5DA1727}" {
+    }
+   }
+   coords -1.535 19.92 -0.216
+   angles 0 254 0
+  }
+  GenericEntity : "{334B3D56256147EA}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sjokort.et" {
+   ID "4EAF10FEC9D9479D"
+   coords -2.313 21.4 -1.23
+   angles 0 62 0
+  }
+  GenericEntity : "{26BA74BEBF620B4A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Barometer.et" {
+   ID "B586F45CEF1797AB"
+   coords -1.732 21.35 -1.992
+   angles 0 41 0
+  }
+  GenericEntity : "{00AF81A2E597DCBE}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Klocka.et" {
+   ID "04B6D6A3BA7A7731"
+   coords -2.481 21.75 0.903
+   angles 0 110 0
+  }
+  GenericEntity : "{1BB99C07724F9CE8}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar.et" {
+   ID "518FF832DE8CBE40"
+   coords -1.619 21.35 2.072
+   angles 0 142 0
+  }
+  GenericEntity : "{5840001010DC6C1D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Elskap.et" {
+   ID "7603D0E9DCDA4559"
+   components {
+    Hierarchy "{78F82AA7584AB485}" {
+    }
+   }
+   coords -1.066 21.1 -2.393
+   angles 0 24 0
+  }
+  GenericEntity : "{E78B8C7FED38E0E6}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_2.et" {
+   ID "5788B7B203A0B354"
+   coords -2.18 21.3 1.471
+   angles 0 124 0
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "958CC2FE9B1BAF70"
+   coords 0 2.55 1.6
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "B0273B908ED626FF"
+   coords 1.3 2.15 -0.6
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "9827534909F6F965"
+   coords -1.2 22.85 0
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "8C2CF6DBD9FDC559"
+   coords 0 11.65 0
+  }
+  GenericEntity : "{D32E7BB16736FBE6}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_M.et" {
+   ID "385436770660B88B"
+   coords 0 28.05 0
+  }
+  LightEntity : "{C8096ED95082547B}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Lykta.et" {
+   ID "A327496EE47DF343"
+   coords 0.95 28.6 0.95
+  }
+ }
+}

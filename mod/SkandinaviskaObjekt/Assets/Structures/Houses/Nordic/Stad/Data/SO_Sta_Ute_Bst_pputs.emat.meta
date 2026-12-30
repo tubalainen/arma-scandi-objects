@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4700C34E6F8E0725}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pputs.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

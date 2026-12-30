@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "DF6F9AA6E4D5BD99"
+ components {
+  MeshObject "{D7040EF690451620}" {
+   Object "{66100DDEAD6D9751}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Slit_K.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{85B222FB074A95F4}" {
+  }
+ }
+}

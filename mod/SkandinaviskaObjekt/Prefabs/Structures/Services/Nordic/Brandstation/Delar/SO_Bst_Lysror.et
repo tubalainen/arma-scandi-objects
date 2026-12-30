@@ -1,0 +1,19 @@
+GenericEntity : "{DF9B306707F2BD15}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_02.et" {
+ ID "FAD00A7AABE5E6C9"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{2B208E76967C5932}" {
+     SourceMaterial "LampFluorescent_01_cover"
+     AssignedMaterial "{B4830363C6BEE7A6}Assets/Props/Furniture/LampFluorescent_01/Data/LampFluorescent_01_cover_lit.emat"
+    }
+   }
+  }
+ }
+ {
+  LightEntity : "{0D40E0D13244B3EF}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ljus_Rum.et" {
+   ID "A9E022F2C52A26AE"
+   coords 0 -0.45 0
+  }
+ }
+}

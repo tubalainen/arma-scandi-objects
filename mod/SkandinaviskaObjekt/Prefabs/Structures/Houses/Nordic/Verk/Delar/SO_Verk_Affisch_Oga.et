@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "7114BC9231BB9DF1"
+ components {
+  MeshObject "{4A40983C557DE61D}" {
+   Object "{424FE8D0BDFDB13D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Affisch_Oga.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{EBAA8C816ABD5D65}" {
+  }
+ }
+}

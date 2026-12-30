@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "996BD6F381F347E3"
+ components {
+  MeshObject "{252E3D6F16450E5B}" {
+   Object "{DB0D0634583B0040}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_TransformerStation_E_02_transformer.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{76524A9C03C8199B}" {
+  }
+ }
+}

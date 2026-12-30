@@ -1,0 +1,21 @@
+MatPBRMulti : "{4D3AADDEBCEBFA9D}Assets/Structures/Commercial/Shop/ShopHouse_E_2I01/Data/ShopHouse_E_2I01_Ext_Sides.emat" {
+ Color_1 0.284 0.3255 0.2459 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_1 1
+ Color_2 0.3054 0.35 0.2644 1
+ BCR_2 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_2 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_2 1
+ Color_3 0.2962 0.3395 0.2565 1
+ BCR_3 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_3 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_3 1
+ Color_4 0.2748 0.315 0.238 1
+ BCR_4 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_4 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_4 1
+ MudOpacity 0.2
+ MudColor 0.1893 0.217 0.1639 1
+ DirtOpacity 0.2
+}

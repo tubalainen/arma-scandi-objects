@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.055 0.078 0.125 1
+ BCRMap "{DD969A29495B41E6}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Larm_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+ NMOMap "{50D19CB0D8DD892C}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Larm_NMO.edds"
+}

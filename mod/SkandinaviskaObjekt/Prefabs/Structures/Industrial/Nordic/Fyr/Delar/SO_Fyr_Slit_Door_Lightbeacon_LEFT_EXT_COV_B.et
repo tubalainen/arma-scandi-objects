@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "15384E4D9D52C0A9"
+ components {
+  MeshObject "{F67002E72BE27E53}" {
+   Object "{E618008E40E3BCBD}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{78E82FCE44569A6A}" {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "CCF8EE73873C4F8D"
+ components {
+  MeshObject "{D64B0A24368C6CAE}" {
+   Object "{FFC34ED4628503C8}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+  }
+  Hierarchy "{CD23DE64BF29E01A}" {
+  }
+ }
+}

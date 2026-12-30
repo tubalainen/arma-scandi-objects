@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EF3076B2AEDAA35C}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_bolja.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
