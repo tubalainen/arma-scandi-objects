@@ -2,7 +2,7 @@ r"""De nya hustyperna: prov i ett eget litet addon (könamn nordic-nyahus). mod\
 
     python tools\nyahus\run_nyahus.py brand torr                bygger provaddonet (ingen Workbench)
     python tools\nyahus\run_nyahus.py brand slot import,ute,... [stad import,ute ...]    väntar på turen och kör stegen under ett lås, sedan fler hus
-Steget mp = server med två klienter (mp.py). Övriga steg (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
+Steget meny = Game Masters menybilder ur ute, mp = server med två klienter (mp.py). Övriga steg (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
 import hashlib, importlib, json, os, re, shutil, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
@@ -208,10 +208,24 @@ def kor_mp():
     import mp; bygg("mp"); return mp.kor(K, TMP)
 
 
+FRAM = {"brand": ["u_fram"], "stad": ["u_b_fram", "u_k_fram"], "nat": [f"u_{x}_fram" for x in "trsn"], "fyr": [f"u_{x}_fram" for x in "msob"], "verkstad": [f"u_{x}_fram" for x in "mgw"], "jakt": ["u_a_fram", "u_d_fram"]}
+
+
+def meny():
+    """Game Masters menybilder ur steget ute: samma beskärning som för de andra objekten."""
+    from PIL import Image
+    d = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"; mall, L = (MOD / d / "SO_Lek_Alg.edds.meta").read_text(encoding="utf-8"), []
+    for v, s in zip(RADER, FRAM[NAMN], strict=True):
+        n = Path(v[1].split("}")[1]).stem; im = Image.open(TMP / f"shots/{s}.png").convert("RGB"); x0, y0, x1, y1 = K.VY; assert im.size == K.FONSTER, im.size
+        br, m = (y1 - y0) * 4 // 3, (x0 + x1) // 2; p = SRC / d / f"{n}.tif"; p.parent.mkdir(parents=True, exist_ok=True); im.crop((m - br // 2, y0, m + br // 2, y1)).resize((400, 300), Image.LANCZOS).save(p); L.append(p)
+        skriv(p.with_name(f"{n}.edds.meta"), re.sub(r'Name "[^"]+"', lambda _: f'Name "{{{K.gid("BILD" + n)}}}{d}/{n}.edds"', mall, count=1))
+    shutil.rmtree(SRC / "Scripts", ignore_errors=True); ok = K.imp((), L); print("menybilder", len(L), [p.name for p in L if not p.with_suffix(".edds").exists()], flush=True); return ok
+
+
 def inne(steg):
     """Kör stegen; låset hålls redan."""
     for s in ["flytt" if s == "lut" else s for s in steg]:                                   # lut fanns förut, nu provas bara plan mark
-        ok = importera() if s == "import" else kor_mp() if s == "mp" else spel(s); print("STEG", NAMN, s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+        ok = importera() if s == "import" else kor_mp() if s == "mp" else meny() if s == "meny" else spel(s); print("STEG", NAMN, s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
         if not ok: return 1
     return 0
 
