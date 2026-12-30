@@ -4,7 +4,8 @@ Avsiktligt utan sovjetiska tidningar och affischer med kyrillisk text: bara kopp
 """
 N_, E_, S_, V_ = 0, 90, 180, 270
 CI, FU, DE, LI = "Prefabs/Props/Civilian/", "Prefabs/Props/Furniture/", "Prefabs/Props/Decorations/Flowerpots/", "Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/"
-ITEM = {"AshtrayStreet": CI + "AshtrayStreet_01.et", "Ashtray": CI + "Ashtray_01_Full_clear.et", "Broom": CI + "Broom_01.et", "Bucket": CI + "Bucket_01.et",
+LUTAD = 0.58                                  # gitarrens origo över golvet när den står på högkant
+ITEM = {"Blandare": FU + "Faucet_01/Faucet_01.et", "AshtrayStreet": CI + "AshtrayStreet_01.et", "Ashtray": CI + "Ashtray_01_Full_clear.et", "Broom": CI + "Broom_01.et", "Bucket": CI + "Bucket_01.et",
         "FileStack": CI + "FileOffice_01_Stack.et", "FileOpen": CI + "FileOffice_01_Open.et", "FileOne": CI + "FileOffice_01_Single.et", "Globe": CI + "Globe_01.et",
         "Guitar": CI + "Guitar_01/Guitar_01.et", "Lantern": CI + "LampKerosene_01/LampKerosene_01_blue.et", "Loudspeaker": CI + "Loudspeaker_01/Loudspeaker.et",
         "NoteOpen": CI + "Notebook_01_Open.et", "NoteBlue": CI + "Notebook_01_Single_Blue.et", "PaintCan": CI + "PaintCan_01.et", "SackTruck": CI + "SackTruck_01.et",
@@ -17,7 +18,7 @@ ITEM = {"AshtrayStreet": CI + "AshtrayStreet_01.et", "Ashtray": CI + "Ashtray_01
         "PlanterLong": DE + "FlowerpotStreet_01/FlowerpotStreet_01_rect_long_Tagetes_orange.et", "PlanterShort": DE + "FlowerpotStreet_01/FlowerpotStreet_01_rect_short_begonia_pink.et",
         "Cup": LI + "LitterInterior_USSR_01_cup.et", "Mug": LI + "LitterInterior_USSR_01_mug.et", "Bowl": LI + "LitterInterior_USSR_01_bowl.et"}
 # tar ingen golvyta: står på bord, hänger på vägg eller är platt skräp
-FREE = {"Ashtray", "Broom", "FileStack", "FileOpen", "FileOne", "Globe", "Guitar", "Lantern", "Loudspeaker", "NoteOpen", "NoteBlue", "Soda", "Fan", "AlarmClock", "Cashier",
+FREE = {"Blandare", "Ashtray", "Broom", "FileStack", "FileOpen", "FileOne", "Globe", "Guitar", "Lantern", "Loudspeaker", "NoteOpen", "NoteBlue", "Soda", "Fan", "AlarmClock", "Cashier",
         "CoffeeGrinder", "FirstAid", "PhoneTable", "TowelRack", "Litter", "Blanket", "Cup", "Mug", "Bowl", "Stepladder"}
 HANG = ("FirstAid", "TowelRack", "Rek_")
 REKLAM = ("Algkaffe", "Bavertand", "Bergvall", "Krasch", "Lingona", "Myggfritt", "Plaskens", "Polarglass", "Skogsnet", "Tallfon", "TimmerTage", "Tuffsing")
@@ -46,7 +47,8 @@ L = [
     ("FileStack", 0, -8.35, -0.15, 10, "free", ON("Safe_01")), ("FileOne", 0, -7.90, -0.15, 0, "free", ON("Safe_01")), ("Globe", 0, -5.20, 2.20, V_, "free", ON("Bookshelf_01")),
     ("FileStack", 0, -5.20, 1.40, V_, "free", ON("Bookshelf_01")), ("Cabinet", 0, -8.30, 4.20, S_, "wall", 0), ("BinInterior", 0, -8.45, 0.92, 0, "free", 0),
     # wc
-    ("TowelRack", 0, 5.88, -1.235, S_, "wall", ("mid", 1.25)), ("Bucket", 0, 8.35, -3.88, 0, "free", 0), ("Broom", 0, 8.02, -4.19, N_, "wall", 0),
+    ("Blandare", 0, 6.45, -1.235, S_, "wall", 1.068), ("Blandare", 1, 6.75, -0.915, S_, "wall", 1.068),
+    ("TowelRack", 0, 5.76, -1.235, S_, "wall", ("mid", 1.25)), ("Bucket", 0, 8.35, -3.88, 0, "free", 0), ("Broom", 0, 8.02, -4.19, N_, "wall", 0),
     # förvaring: postsäck, väskor, kvarglömd gitarr ovanpå boxarna
     ("Sack", 0, 8.22, 0.42, 250, "free", 0), ("Suitcase_01", 0, 5.00, -0.24, 5, "free", 0), ("Guitar", 0, 7.05, -0.82, 86, "free", BOX), ("Kartong", 0, 5.35, -0.82, 88, "free", BOX),
     # godsmagasin
@@ -61,8 +63,8 @@ L = [
     ("Bowl", 1, -6.25, -3.10, 0, "free", ON("TableKitchen_01")), ("Mug", 1, -5.50, -2.90, 60, "free", ON("TableKitchen_01")), ("Cup", 1, -5.50, -3.25, 0, "free", ON("TableKitchen_01")),
     ("ClockWall_01", 1, -5.35, -4.20, N_, "wall", ("mid", 1.95)), ("BinInterior", 1, -8.40, -3.90, 0, "free", 0), ("PosterA3", 1, -8.70, -1.00, E_, "wall", ("mid", 1.55)),
     ("Globe", 1, -4.45, 3.90, 200, "free", ON("Desk_01_short")), ("NoteOpen", 1, -3.35, 3.72, 175, "free", ON("Desk_01_short")), ("Soda", 1, -4.20, 3.65, 0, "free", ON("Desk_01_short")),
-    ("Guitar", 1, -7.10, 3.10, 20, "free", 0), ("Suitcase_01", 1, -4.95, 0.20, 0, "free", ON("Wardrobe_02")), ("Kartong", 1, -6.55, 0.08, 90, "free", ON("Bookshelf_01")),
-    ("AlarmClock", 1, 6.02, 4.05, S_, "free", ON("Nightstand_01")), ("Laundry", 1, 8.38, 0.45, E_, "free", 0), ("TowelRack", 1, 5.735, -3.60, E_, "wall", ("mid", 1.25)),
+    ("Guitar", 1, -8.605, 2.95, E_, "free", LUTAD), ("Suitcase_01", 1, -4.95, 0.20, 0, "free", ON("Wardrobe_02")), ("Kartong", 1, -6.55, 0.08, 90, "free", ON("Bookshelf_01")),
+    ("AlarmClock", 1, 5.96, 4.05, S_, "free", ON("Nightstand_02")), ("Laundry", 1, 8.38, 0.45, E_, "free", 0), ("TowelRack", 1, 5.735, -3.60, E_, "wall", ("mid", 1.25)),
     ("CoatHook_01", 1, 4.95, 4.20, S_, "wall", ("mid", 1.70)), ("Suitcase_01", 1, 4.78, -4.02, 4, "free", 0), ("Broom", 1, 3.06, -3.30, E_, "wall", 0),
     # perrong och entré: blomlådor, askkoppar, högtalare, lite skräp vid den slitna bänken
     ("PlanterLong", 2, -7.20, 4.56, N_, "wall", 0), ("PlanterLong", 2, 7.20, 4.56, N_, "wall", 0), ("AshtrayStreet", 2, -1.78, 4.56, N_, "wall", 0),

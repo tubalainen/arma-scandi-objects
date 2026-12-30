@@ -184,8 +184,8 @@
    "namn": "SO_Tavla_Big_Tuvstarr",
    "hus": "SO_Radhus_4",
    "varfor": "satt inne i väggen",
-   "till": "6.403 4.99 -3.85",
-   "fran": "6.445 4.99 -3.85"
+   "till": "6.403 4.99 -3.8",
+   "fran": "6.445 4.99 -3.8"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et": {
@@ -539,14 +539,6 @@
    "varfor": "förbandslådan",
    "till": "-2.741 1.2 -1.979",
    "fran": "-2.591 1.2 -1.979"
-  },
-  "A25796EC31E78CFD": {
-   "namn": "SO_Affisch_Socialmoderaterna",
-   "hus": "SO_Bensinstation_Butik",
-   "varfor": "läskkylen",
-   "till": "7.194 1.8 -2.4",
-   "angles": "0 270.000 0",
-   "fran": "0.7 1.7 -1.834"
   },
   "5CCA2B59B8D57AAD": {
    "namn": "SO_Affisch_Dansband",

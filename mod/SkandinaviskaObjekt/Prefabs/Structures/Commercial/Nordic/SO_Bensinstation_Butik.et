@@ -147,23 +147,23 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
   }
   GenericEntity : "{3B58A243F817AABB}Prefabs/Props/Furniture/Chair_03/Chair_03_red.et" {
    ID "4CE9C35891E266E0"
-   coords -3.8 0.16 4.889
-   angles 0 0 0
+   coords -3.8 0.16 4.891
+   angles 0 180 0
   }
   GenericEntity : "{3B58A243F817AABB}Prefabs/Props/Furniture/Chair_03/Chair_03_red.et" {
    ID "696422FA252BD060"
-   coords -3.84 0.16 3.531
-   angles 0 188 0
+   coords -3.84 0.16 3.529
+   angles 0 8 0
   }
   GenericEntity : "{3B58A243F817AABB}Prefabs/Props/Furniture/Chair_03/Chair_03_red.et" {
    ID "D13AF89B8E83E8FD"
-   coords -5.35 0.16 4.879
-   angles 0 0 0
+   coords -5.35 0.16 4.881
+   angles 0 180 0
   }
   GenericEntity : "{3B58A243F817AABB}Prefabs/Props/Furniture/Chair_03/Chair_03_red.et" {
    ID "90371FD4834E2F28"
-   coords -5.3 0.16 3.521
-   angles 0 172 0
+   coords -5.3 0.16 3.519
+   angles 0 352 0
   }
   GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
    ID "C303D3F1A36BCC6C"
@@ -208,11 +208,6 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords 3.648 0.149 4.898
    angles 0 230 0
   }
-  GenericEntity : "{D5C3CF5996B43A27}Prefabs/Props/Civilian/BasketWicker_01.et" {
-   ID "1E936E30BEFEAF82"
-   coords 4.265 0.15 4.866
-   angles 0 248 0
-  }
   GenericEntity : "{910424AC5CABE800}Prefabs/Props/Garbage/Bins/BinInterior_01_red.et" {
    ID "570EAEF062885DDA"
    coords -6.952 0.159 4.922
@@ -241,11 +236,6 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
   GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
    ID "5CCA2B59B8D57AAD"
    coords -4.606 1.7 -4.35
-   angles 0 270.000 0
-  }
-  GenericEntity : "{698EDD5C2791CE61}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et" {
-   ID "A25796EC31E78CFD"
-   coords 7.194 1.8 -2.4
    angles 0 270.000 0
   }
   GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
@@ -379,7 +369,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
   }
   GenericEntity : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
    ID "402ACDEF2E4075CB"
-   coords -7.126 -0.25 -3.95
+   coords -7.2 0.07 -3.95
    angles 0 90 0
   }
   GenericEntity : "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et" {
@@ -406,11 +396,6 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    ID "0C35A2B305F4FE4B"
    coords -6.33 0.15 4.95
    angles 0 180 0
-  }
-  GenericEntity : "{078B9372FC15735D}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_red.et" {
-   ID "DD994601C8D1E53D"
-   coords 0.748 0.151 4.15
-   angles 0 270 0
   }
   GenericEntity : "{975B4AB9CF32FDBA}Prefabs/Props/Civilian/Fan_01.et" {
    ID "9A81329F6418560F"
@@ -686,6 +671,11 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    ID "6675AA89B4D37C25"
    coords 2.636 1.723 -4.95
    angles 0 180 0
+  }
+  GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
+   ID "B70B67B1099CF4B9"
+   coords -7.234 1.218 -3.95
+   angles 0 90 0
   }
   GenericEntity : "{C9A6A89E58BE2A61}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_red.et" {
    ID "085502E8382CEE7F"
