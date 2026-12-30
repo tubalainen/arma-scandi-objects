@@ -147,7 +147,7 @@ def klocka():
         return False
     rad = next(p for p in plats() if p.split()[1] == "torgkl" and float(p.split()[2]) < 1)
     n = rad.split()[0]
-    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205", "f2 utgiven 0.5 205"], lambda: ["12000 ut"]
+    K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205", "f2 utgiven 0.5 205", "f3 mora 0.5 205"], lambda: ["12000 ut"]
     K.bygg("park")
     f = K.SRC / K.SKRIPT                                                       # bara i provet: skriv när ljudet sätts ut och tas bort
     t = f.read_text(encoding="utf-8")
@@ -202,7 +202,9 @@ def klocka():
     # ljudet ska följa fontänen: nära, sedan flytta den 40 m och lyssna på gamla och nya platsen
     L += ["6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore", "6000 mark f1 40 1.3 1.6 40 .3 0", "300 bild ljud_fore40", "6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild ljud_fore2", "200 flytta f1 40 0 0"] + [x for k, u in (("gamla", -40), ("mitt", -20), ("nya", 1.2), ("bortom", 40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")] + ["200 riv f1"] + [x for k, u in (("riven", 1.2), ("riven_gamla", -40)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild ljud_{k}")]
     i = next(i for i, x in enumerate(L) if "ljud_fore" in x) - 1
-    L += [x.replace(" f1 ", " f2 ").replace(" ljud_", " utgljud_") if not x.endswith(" f1") else x.replace(" f1", " f2") for x in L[i:]]                 # samma prov med fontänen som är utgiven i 1.0.11
+    ljud = L[i:]
+    for n, pre in (("f2", "utgljud"), ("f3", "moraljud")):                    # samma prov med fontänen som är utgiven i 1.0.11 och med en moraklocka
+        L += [(x + " ").replace(" f1 ", f" {n} ").replace(" ljud_", f" {pre}_").strip() for x in ljud]
     K.skriv(K.TMP / "plan.txt", "\n".join(L) + "\n")
     return K.spel(rensa=False)
 

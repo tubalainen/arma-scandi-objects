@@ -220,6 +220,7 @@ def bygg(del_="torget"):
         skriv(SRC / till, x)
     assert "StaticSoundComponent" in ren(SRC / r1)
     res["utgiven"] = byt[gref(e0, MOD)]
+    res["mora"] = gref("PrefabsEditable/Auto/Props/Nordic/Moraklocka/E_SO_Moraklocka_Bla.et", MOD)      # bara ljudprovet: stannar tickandet kvar när klockan flyttas?
     fr = gref("Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et", MOD)        # en kopia av Game Master-filen med samma regler som gor_e.py ger den i modden
     fe = "PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_ProvStang.et"
     flagg = f"{{{gid(fe)}}}{fe}"
