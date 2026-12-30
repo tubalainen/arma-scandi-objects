@@ -2,7 +2,7 @@ r"""Etapp 2, omgång 1 (stadsparken och kyrkogården) och midsommarstången på 
 
     python tools\miljo\stad_prov.py torr                       bygger provaddonet och planen, ingen Workbench
     python tools\miljo\stad_prov.py slot import,prov,in,mod    väntar på turen och kör stegen under ett lås"""
-import json, math, re, shutil, sys, time
+import json, math, re, shutil, subprocess, sys, time
 STEG, sys.argv = sys.argv[1:], [sys.argv[0], "stad"]
 sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
 import in_i_mod as I  # noqa: E402
@@ -149,13 +149,7 @@ def klocka():
     n = rad.split()[0]
     K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205", "f2 utgiven 0.5 205", "f3 mora 0.5 205", "f4 varb 0.5 205", "f5 utgiven1 0.5 205", "f6 font 0.5 205"], lambda: ["12000 ut"]
     K.bygg("park")
-    f = K.SRC / K.SKRIPT                                                       # bara i provet: skriv när ljudet sätts ut och tas bort
-    t = f.read_text(encoding="utf-8")
-    for a, b in (("			m_Handle = AudioSystem.PlayEvent(m_rSound, m_sEvent, mat);\n", "			Print(\"[SO] MI LJUD start \" + m_Handle.ToString() + \" vid \" + mat[3].ToString());\n"), ("			AudioSystem.SetSoundTransformation(m_Handle, mat);\n", "			Print(\"[SO] MI LJUD flyttat till \" + mat[3].ToString());\n"), ("			AudioSystem.TerminateSoundFadeOut(m_Handle, true, 0.3);\n", None)):
-        assert t.count(a) == 1
-        if b:
-            t = t.replace(a, a + b)
-    f.write_text(t, encoding="utf-8", newline="\n")
+    ljudlogg()
     xob = K.gref(f"{K.A}/SO_Torgklocka_Visare.xob", K.IN)
     meta = K.ren(K.IN / (K.prel("Torgklocka") + ".meta"))
     comp = """ components {
@@ -366,6 +360,67 @@ def ljus():
     return K.spel(rensa=False)
 
 
+def ljudlogg():
+    """Bara i provet: skriv när fontänens ljud startas och stoppas."""
+    f = K.SRC / K.SKRIPT
+    t = f.read_text(encoding="utf-8").replace("\r\n", "\n")
+    for a, b in (("\t\t\tm_Handle = AudioSystem.PlayEvent(m_rSound, m_sEvent, mat);\n", '\t\t\tPrint("[SO] MI LJUD start " + m_Handle.ToString() + " vid " + mat[3].ToString());\n'),
+                 ("\t\t\tAudioSystem.TerminateSoundFadeOut(m_Handle, true, 0.3);\n", '\t\tPrint("[SO] MI LJUD stopp " + m_Handle.ToString());\n')):
+        assert t.count(a) == 1, a
+        t = t.replace(a, a + b)
+    f.write_text(t, encoding="utf-8", newline="\n")
+
+
+def ljus2():
+    """Kort: fyra varianter av lindarnas löv och tre av lyktglaset bredvid spelets lind och lykta, dag och natt, och strålkastarnas kostnad i bildhastighet."""
+    subprocess.run([sys.executable, str(K.HERE / "gen_miljo.py"), "in"], check=True, cwd=K.ROOT, stdout=subprocess.DEVNULL)      # vinkeln på strålkastarna
+    torr()
+    eg = lambda rel: f"{{{K.gid(rel)}}}{rel}"
+    slot = next(m for m in json.loads((K.TMP / "fbx/ut_residens_delar_lind.json").read_text())["Lind_Klippt_01"]["mats"] if "LindLov" in m)
+    G = next(m for m in json.loads((K.TMP / "fbx/ut_residens_delar_lykta.json").read_text())["Torglykta_Glas"]["mats"] if "TorgGlas" in m)
+    P0 = "Prefabs/Structures/Cultural/Nordic/Miljo/SO_"
+    farg = lambda k: lambda t: re.sub(r"^ Color ([\d.]+) ([\d.]+) ([\d.]+) 1$", lambda m: " Color " + " ".join(f"{float(x) * k:.3g}" for x in m.groups()) + " 1", t, count=1, flags=re.M)
+    himmel = lambda t: t.replace(" SpecularIBL 0.25 0.27 0.2 1\n SpecularMul 0.4\n", " SpecularIBL 0.433 0.456 0.346 1\n")
+    lampa = lambda rad: lambda t: re.sub(r" Emissive [^\n]+\n EmissiveLV 6\n", rad, t)
+    V = {"C": ("LindLov", lambda t: himmel(farg(1.8)(t))), "D": ("LindLov", lambda t: himmel(farg(2.6)(t))), "E": ("LindLov", farg(2.8)), "F": ("LindLov", himmel),
+         "G": ("TorgGlas", lampa("")), "H": ("TorgGlas", lampa(" Emissive 1 .70 .42 1\n EmissiveLV 0\n"))}
+    filer, plats = [], {}
+    def kopia_av(mall, rel, f):
+        t0 = K.ren(K.SRC / mall)
+        t = f(t0)
+        assert t != t0, rel
+        filer.append((rel, t))
+        filer.append((rel + ".meta", re.sub(r'Name "[^"]+"', lambda m: f'Name "{eg(rel)}"', K.ren(K.SRC / (mall + ".meta")), count=1)))
+        plats[rel] = eg(rel)
+        return eg(rel)
+    byt = lambda s0, em: lambda t: re.sub(r'(  MeshObject "[^"]+" \{\n   Object "[^"]+"\n)', lambda m: m[1] + f'   Materials {{\n    MaterialAssignClass "{{{K.gid("ma" + em)}}}" {{\n     SourceMaterial "{s0}"\n     AssignedMaterial "{em}"\n    }}\n   }}\n', t, count=1)
+    R = {}
+    for k, (bas, f) in V.items():
+        em = kopia_av(f"{K.A}/Data/SO_Miljo_{bas}.emat", f"{K.A}/Data/SO_Miljo_{bas}{k}.emat", f)
+        if bas == "LindLov":
+            R[k] = kopia_av(P0 + "Lind_Klippt_01.et", f"Prefabs/MiljoProv/Lind{k}.et", byt(slot, em))
+        else:
+            gl = kopia_av(P0 + "Torglykta_Glas.et", f"Prefabs/MiljoProv/Glas{k}.et", byt(G, em))
+            R[k] = kopia_av(P0 + "Torglykta.et", f"Prefabs/MiljoProv/Lykta{k}.et", lambda t: t.replace(K.gref(P0 + "Torglykta_Glas.et", K.IN), gl))
+    R["A"] = K.gref(P0 + "Torglykta.et", K.IN)
+    K.PLATS_PARK = ["a0 lind1 0.5 205", "f1 granit 0.5 205", "b1 svardhog 0.5 205", "r1 restorgsten 300 0"]
+    L = ["12000 ut", "1500 tid 14.5", "6000 kam f1 1.2 1.2 1.6 0 .5 0", "300 bild l2ljud_fore", "200 flytta f1 40 0 0"]
+    L += [x for k, u in (("gamla", -40), ("nya", 1.2), ("gamla2", -40), ("nya2", 1.2)) for x in (f"5000 mark f1 {u} 1.3 1.6 {u} .3 0", f"300 bild l2ljud_{k}")] + ["200 riv f1", "4000 mark f1 1.2 1.3 1.6 1.2 .3 0", "300 bild l2ljud_riven"]
+    L += [f"300 modell r1 9 -80 {LIND}"] + [f"300 modell r1 {-6 - 6 * i} -80 {R[k]}" for i, k in enumerate("CDEF")]
+    L += [f"300 modell r1 {x} -76 {R[k]}" for x, k in ((3, "A"), (-3, "G"), (-9, "H"), (-15, "A"), (-21, "G"))]
+    VY = (("alla", "-9 1.7 -50 -9 3.6 -80"), ("bak", "-9 1.7 -106 -9 3.6 -80"), ("tva", "-9 1.7 -70 -9 3.6 -80"), ("tva2", "-21 1.7 -70 -21 3.6 -80"), ("spel", "4 1.7 -70 6 3.8 -80"))
+    for tid, n in (("14.5", "dag"), ("22.5", "natt")):
+        L += [f"5000 tid {tid}", f"300 lampor {n}"] + [x for v, a in VY for x in (f"3000 mark r1 {a}", f"700 bild l2_{v}_{n}")]
+        L += ["2500 mark r1 -3 2.6 -73.5 -3 4 -76", f"700 bild l2_glasG_{n}", "2500 mark r1 -9 2.6 -73.5 -9 4 -76", f"700 bild l2_glasH_{n}", "2500 mark r1 3 2.6 -73.5 3 4 -76", f"700 bild l2_glasA_{n}"]
+    L += [x for v, a in (("staty", "1.5 1.7 -25 0 2.6 -32"), ("oga", "-7 1.7 -20 0 3 -32")) for x in (f"3500 kam r1 {a}", f"700 bild l2_{v}_natt")]
+    K.plan_park = lambda: L
+    K.bygg("park")
+    for rel, t in filer:
+        K.skriv(K.SRC / rel, t)
+    ljudlogg()
+    return K.spel(rensa=False)
+
+
 def resimp():
     return res() and K.imp(RESMOD, [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in RESTEX])
 
@@ -421,7 +476,7 @@ def slot(steg):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "ljus": ljus, "ljus2": ljus2, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1

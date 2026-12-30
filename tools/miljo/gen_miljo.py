@@ -476,8 +476,8 @@ def residens(bas, pr, barn, metall, tra, LATT):
     ut(pr("Torglykta"), inuti(med_barn(bas("Torglykta", 5000, **JARN)), foremal("Torglykta_Glas", "torglykta:glas", 4.27)), ET)
     # markstrålkastarna vid statyns trappsteg: samma lykta, men ljuset är en svag strålkastare snett uppåt
     p = gid("id:stralkljus")
-    for a, c in ((egen(f"{A}/SO_Torglykta_Glas.xob"), egen(f"{A}/SO_Stralkastare_Glas.xob")), (gid("pmi:torglykta"), gid("pmi:stralk")), (gid("id:torgljus"), p), ("   coords 0 -0.03 0\n", "   coords 0 0.186 0.079\n   angles 42 0 0\n"),
-                 ("   LV 8\n", "   LV 7.5\n"), ("   Type Point\n   Radius 11\n", "   Type Spot\n   Radius 9\n   SpotAngle 52\n"), ("   NearPlane 0.2\n", "   NearPlane 0.05\n")):
+    for a, c in ((egen(f"{A}/SO_Torglykta_Glas.xob"), egen(f"{A}/SO_Stralkastare_Glas.xob")), (gid("pmi:torglykta"), gid("pmi:stralk")), (gid("id:torgljus"), p), ("   coords 0 -0.03 0\n", "   coords 0 0.186 0.079\n   angles 51 0 0\n"),
+                 ("   LV 8\n", "   LV 6.6\n"), ("   Type Point\n   Radius 11\n", "   Type Spot\n   Radius 9\n   SpotAngle 32\n"), ("   NearPlane 0.2\n", "   NearPlane 0.05\n")):
         assert g.count(a) == 1, a
         g = g.replace(a, c)
     ut(pr("Stralkastare_Glas"), g, ET)

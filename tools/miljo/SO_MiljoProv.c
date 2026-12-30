@@ -1035,7 +1035,8 @@ class SO_MiljoProv
 		int n;
 		foreach (IEntity e : s_aFunna)
 		{
-			if (FilePath.StripPath(e.GetVObject().GetResourceName()).StartsWith("SO_"))
+			string mn = FilePath.StripPath(e.GetVObject().GetResourceName());
+			if (mn.StartsWith("SO_") && !mn.EndsWith(".ptc"))		// vatteneffekten finns bara hos spelarna
 				n++;
 		}
 		string r = " delar " + n.ToString();

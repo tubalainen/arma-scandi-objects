@@ -61,16 +61,22 @@ class SO_SoundFollowComponent : ScriptComponent
 		}
 		vector mat[4];
 		owner.GetWorldTransform(mat);
+		// SetSoundTransformation left the loop audible at the old place, so a moved sound is stopped and started again once the object stands still
+		if (m_Handle != AudioHandle.Invalid && vector.Distance(mat[3], m_vLast) > MOVED)
+		{
+			Silence();
+			m_vLast = mat[3];
+			return;
+		}
 		// IsSoundPlayed is true when the sound has FINISHED playing
 		if (m_Handle == AudioHandle.Invalid || AudioSystem.IsSoundPlayed(m_Handle))
 		{
+			if (m_Handle == AudioHandle.Invalid && vector.Distance(mat[3], m_vLast) > MOVED)
+			{
+				m_vLast = mat[3];
+				return;
+			}
 			m_Handle = AudioSystem.PlayEvent(m_rSound, m_sEvent, mat);
-			m_vLast = mat[3];
-		}
-		else if (vector.Distance(mat[3], m_vLast) > MOVED)
-		{
-			AudioSystem.SetSoundTransformation(m_Handle, mat);
-			m_vLast = mat[3];
 		}
 	}
 }
