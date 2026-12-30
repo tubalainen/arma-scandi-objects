@@ -62,10 +62,10 @@ def livboj(x, y, z):
 
 
 def bank(L=1.5):
-    """Enkel träbänk på gjutna klossar, grånad och nött. Fötterna går djupt så att den står på ojämn mark."""
+    """Enkel träbänk på gjutna klossar, grånad och nött."""
     for i, y in enumerate((-.17, 0, .17)): lada(-L / 2 + .01 * i, L / 2 - .008 * i, y - .078, y + .078, .42, .465, "malat_gra", .008, adr=0)
-    for x in (-L / 2 + .28, L / 2 - .28): lada(x - .09, x + .09, -.21, .21, -.6, .42, "fsten", .015)
-    if form.LOD == 0: kol(-L / 2, L / 2, -.25, .25, -.6, .465, "wood")
+    for x in (-L / 2 + .28, L / 2 - .28): lada(x - .09, x + .09, -.21, .21, -.12, .42, "fsten", .015)
+    if form.LOD == 0: kol(-L / 2, L / 2, -.25, .25, -.12, .465, "wood")
 
 
 rM = lambda z: float(np.interp(z, (.5, 2.2, 4.2, 6.2, 8.2, 10.2, 12.2, 22.2), (4.62, 4.39, 4.14, 3.92, 3.74, 3.59, 3.49, 3.08)))
@@ -93,17 +93,14 @@ def ute_s():
     trappa(); aska(lambda z: 2.96, 1.0, 18.6, 152); aska(lambda z: 2.96, 1.0, 18.6, 212)
 
 
-STEG = ((.75, 4.64, 13.6), (.56, 4.81, 13.9), (.37, 5.40, 18.4), (.18, 5.90, 23.), (-.01, 6.41, 23.), (-.20, 6.91, 23.), (-.39, 7.41, 23.), (-.58, 7.91, 23.)) + tuple((round(-.58 - .19 * i, 2), round(7.91 + .30 * i, 2), math.degrees(math.asin(3.09 / (7.91 + .30 * i)))) for i in range(1, 11))   # de tio sista syns bara där marken faller
+STEG = ((.75, 4.64, 13.6), (.56, 4.81, 13.9), (.37, 5.40, 18.4), (.18, 5.90, 23.), (-.01, 6.41, 23.), (-.20, 6.91, 23.), (-.39, 7.41, 23.), (-.58, 7.91, 23.))
 
 
 def trappa():
-    """Kråkskär: omgjutna steg med hela kanter utanpå de gamla. De går ner i marken för sluttande tomter."""
+    """Kråkskär: omgjutna steg med hela kanter utanpå de gamla."""
     for j, (y1, r1, hv) in enumerate(STEG):
         n = form.nn(14, 6); hv += .055 * ((j * 7) % 18); V = [math.radians(-hv + 2 * hv * i / n) for i in range(n + 1)]; R = r1 + .068; y1 += .0015 * (j % 2)
-        platta([(R * sin(a), R * cos(a)) for a in V] + [((r1 - .62) * sin(a), (r1 - .62) * cos(a)) for a in (V[-1], V[0])], min(y1 - .40, -.27 * R - 1.0), y1 + .026, "btrapp", .012)      # ner under marken också i 15 graders lutning
-        if j > 7:
-            for a in (-2 / 3, 0, 2 / 3):
-                with at(rz=-a * hv): kol(-R * math.radians(hv) / 3 - .02, R * math.radians(hv) / 3 + .02, R - .40, R * .996, y1 - .60, y1 + .026, "concrete")
+        platta([(R * sin(a), R * cos(a)) for a in V] + [((r1 - .62) * sin(a), (r1 - .62) * cos(a)) for a in (V[-1], V[0])], y1 - .40, y1 + .026, "btrapp", .012)
 
 
 def racke_o():
