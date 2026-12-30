@@ -8,7 +8,7 @@ MAT = {
     "bgalv": ("Bst_Galv", None, 1, 1, .3, "metal"), "bvit": ("Bst_Vit", None, 1, 1, 0, "wood"), "btrapp": ("Bst_Betong", None, 1, 1, 0, "concrete"),
     "grafik": ("Bst_Grafik", None, 1, 1, 0, "metal"), "larm": ("Bst_Larm", (.030, .034, .046), 1, 1, 0, "fabric"), "larm_gul": ("Bst_Larm", (.36, .24, .075), 1, 1, 0, "fabric"),
     "tegel": (SD + "Brick/ST_Bricks_Clean_01", (.47, .40, .235), 1, 1, 0, "brick"), "puts": (SD + "Plaster/ST_Plaster_Clean_White_01", (.56, .545, .475), 1, 1, 0, "plaster"),
-    "platrod": (SD + "Metal/ST_MetalPaint_Mate_1m", (.205, .030, .022), 1, 1.8, 0, "metal"), "platsvart": (SD + "Metal/ST_MetalPaint_Mate_1m", (.035, .037, .04), 1, 1.8, 0, "metal"),
+    "platrod": (SD + "Metal/ST_MetalPaint_Mate_1m", (.205, .030, .022), 1, 2.7, 0, "metal"), "platsvart": (SD + "Metal/ST_MetalPaint_Mate_1m", (.035, .037, .04), 1, 2.4, 0, "metal"),
     "stal": (SD + "Metal/ST_Metal_Galv_01", (.40, .41, .42), 1, 1.2, .5, "metal"), "rostfri": (SD + "Metal/ST_MetalPaint_Mate_1m", (.40, .405, .40), 1, .85, .75, "metal"), "element": (SD + "Metal/ST_MetalPaint_Mate_1m", (.47, .445, .375), 1, 1.4, 0, "metal"), "lyse": (None, (.80, .77, .68), 1, .6, 0, "glass"),
     "fonster": (SD + "Metal/ST_MetalPaint_Mate_1m", (.43, .405, .33), 1, 1.3, 0, "wood"),                              # spelets vita fönsterbågar, brutet vitt
     "glas": (None, (.6, .7, .7), 1, .05, 0, "glass"),
