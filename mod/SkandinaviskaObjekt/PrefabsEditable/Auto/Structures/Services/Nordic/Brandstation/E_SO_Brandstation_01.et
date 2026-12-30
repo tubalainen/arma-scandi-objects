@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{3E75EA92FCDBEDAB}Prefabs/Structures/Services/
     Name "Brandstation (fire station)"
     m_Image "{BC11B4A784C291CC}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Brandstation_01.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_SERVICES ENTITYTYPE_OBJECT SIZE_L

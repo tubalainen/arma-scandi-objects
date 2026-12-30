@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{DA523AC5B35E822C}Prefabs/Structures/Houses/No
     Name "Mekanisk verkstad (metal workshop)"
     m_Image "{F960FE00B307C106}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Verkstad_03.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 106
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_L

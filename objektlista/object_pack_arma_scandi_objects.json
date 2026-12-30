@@ -2538,6 +2538,278 @@
     0.9,
     2.329
    ]
+  },
+  "Prefabs/Structures/Services/Nordic/Brandstation/SO_Brandstation_01.et": {
+   "guid": "3E75EA92FCDBEDAB",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -8.135,
+    -4.45,
+    -7.948
+   ],
+   "maxs": [
+    7.781,
+    9.671,
+    7.735
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_01.et": {
+   "guid": "8187175823D6E4C4",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -6.146,
+    -5.454,
+    -8.703
+   ],
+   "maxs": [
+    6.217,
+    15.115,
+    8.053
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_02.et": {
+   "guid": "9F6DB609327F309E",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -6.146,
+    -5.454,
+    -8.703
+   ],
+   "maxs": [
+    6.217,
+    15.115,
+    8.053
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_01.et": {
+   "guid": "25BB7E92202878BD",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.931,
+    -3.0,
+    -2.292
+   ],
+   "maxs": [
+    2.161,
+    8.211,
+    2.328
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_02.et": {
+   "guid": "6D34B7D202B45097",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.931,
+    -3.0,
+    -2.292
+   ],
+   "maxs": [
+    2.161,
+    8.211,
+    2.328
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_01.et": {
+   "guid": "A00C7565A4D2C81D",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -11.194,
+    -6.0,
+    -4.536
+   ],
+   "maxs": [
+    12.14,
+    6.093,
+    5.452
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_02.et": {
+   "guid": "60CBBC3A2C639B73",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -7.078,
+    -4.95,
+    -5.886
+   ],
+   "maxs": [
+    7.139,
+    12.32,
+    6.963
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_01.et": {
+   "guid": "D92B23E2CB988840",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -5.594,
+    -6.0,
+    -5.594
+   ],
+   "maxs": [
+    5.594,
+    35.69,
+    5.594
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_02.et": {
+   "guid": "B454C02FBB52B315",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -5.05,
+    -6.013,
+    -5.109
+   ],
+   "maxs": [
+    5.05,
+    26.446,
+    7.94
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_03.et": {
+   "guid": "DAF0D891901DCADF",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.58,
+    -5.778,
+    -2.376
+   ],
+   "maxs": [
+    2.568,
+    30.189,
+    2.379
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_04.et": {
+   "guid": "044E540112F331EF",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -2.133,
+    -3.79,
+    -2.618
+   ],
+   "maxs": [
+    2.11,
+    10.123,
+    2.506
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_01.et": {
+   "guid": "4A8130018EB8000C",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -6.192,
+    -2.36,
+    -3.663
+   ],
+   "maxs": [
+    5.959,
+    4.136,
+    3.912
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_02.et": {
+   "guid": "9ADAB35CF5DC7EA8",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -3.95,
+    -2.36,
+    -2.915
+   ],
+   "maxs": [
+    4.371,
+    4.129,
+    2.909
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_03.et": {
+   "guid": "DA523AC5B35E822C",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -4.474,
+    -3.0,
+    -9.269
+   ],
+   "maxs": [
+    4.442,
+    6.185,
+    6.197
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_01.et": {
+   "guid": "82F282DC65A02F1F",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.401,
+    -0.673,
+    -1.429
+   ],
+   "maxs": [
+    1.425,
+    7.87,
+    2.547
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
+  },
+  "Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_02.et": {
+   "guid": "3BBE413C459798D5",
+   "class": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "mins": [
+    -1.401,
+    -0.673,
+    -1.429
+   ],
+   "maxs": [
+    1.425,
+    7.87,
+    2.547
+   ],
+   "tree_mins": null,
+   "tree_maxs": null
   }
  }
 }

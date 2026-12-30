@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{D92B23E2CB988840}Prefabs/Structures/Industria
     Name "Fyr, Tärnholmen (lighthouse, tall)"
     m_Image "{ECC8C3F889AA64F4}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fyr_01.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_XL

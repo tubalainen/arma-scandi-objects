@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{82F282DC65A02F1F}Prefabs/Structures/Nordic/Ja
     Name "Jakttorn, pass 7 (hunting tower)"
     m_Image "{775F17728B2AB21F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Jakttorn_01.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      ENTITYTYPE_OBJECT SIZE_M

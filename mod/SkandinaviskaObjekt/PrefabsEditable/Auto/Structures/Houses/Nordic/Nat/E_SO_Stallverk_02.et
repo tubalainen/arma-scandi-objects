@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{60CBBC3A2C639B73}Prefabs/Structures/Houses/No
     Name "Ställverk med torn (switchgear building, tower)"
     m_Image "{A045EF61BB5532EB}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Stallverk_02.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_L

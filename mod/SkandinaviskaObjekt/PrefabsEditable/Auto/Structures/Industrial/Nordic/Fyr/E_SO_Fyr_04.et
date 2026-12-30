@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{044E540112F331EF}Prefabs/Structures/Industria
     Name "Fyr, Lillhällan (light beacon)"
     m_Image "{32A4AEB8CE76DC32}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Fyr_04.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_M

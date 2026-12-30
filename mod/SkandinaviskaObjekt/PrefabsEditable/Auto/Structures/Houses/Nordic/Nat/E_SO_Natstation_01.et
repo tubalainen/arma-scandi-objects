@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{25BB7E92202878BD}Prefabs/Structures/Houses/No
     Name "Transformatorstation, tegeltorn (transformer tower, brick)"
     m_Image "{605E7B2FC7B205E5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Natstation_01.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 107
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M

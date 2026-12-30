@@ -6,7 +6,7 @@ SCR_DestructibleBuildingEntity : "{9ADAB35CF5DC7EA8}Prefabs/Structures/Houses/No
     Name "Däckhotell, garage (tyre storage)"
     m_Image "{AE2FC2649080CB5E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Verkstad_02.edds"
     m_aAuthoredLabels {
-     401100 105
+     401100 106
     }
     m_aAutoLabels {
      THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
