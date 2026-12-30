@@ -1,0 +1,224 @@
+SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Building_Base.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  LadderComponent "{522A86D7EE15FAFB}" {
+   BottomFrontPositionInfo LadderExitPointInfo "{522A86D7E44BBBE6}" {
+    Offset 0 0.505 -1.03
+    Angles 0 180 0
+    FinalTransform PointInfo "{6270C742C9C9D2C5}" {
+     Offset -0.0055 0.3494 -0.5228
+    }
+   }
+   TopFrontPositionInfo LadderExitPointInfo "{522A86D7E56674C0}" {
+    Offset 0 8.1882 -1.03
+    FinalTransform PointInfo "{6270C743E54DBD1A}" {
+     Offset 0 8.5522 -1.6303
+    }
+   }
+   TopVariant FromFloor
+  }
+  MeshObject "{506EDA9D46FC6C06}" {
+   Object "{BCE12FC0F255131F}Assets/Structures/Infrastructure/Naval/Lighthouse/LightBeacon_01.xob"
+   Materials {
+    MaterialAssignClass "{5CD9CB13A1213489}" {
+     SourceMaterial "lightbeacon_01"
+     AssignedMaterial "{9549FAC3E7E7066E}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_04_Puts.emat"
+    }
+    MaterialAssignClass "{C2219C96FADA9BBA}" {
+     SourceMaterial "lightbeacon_interior"
+     AssignedMaterial "{F08FF2E145AA4B4E}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_04_Inne.emat"
+    }
+    MaterialAssignClass "{9896990FC0C667B7}" {
+     SourceMaterial "lightbeacon_Mlod"
+     AssignedMaterial "{BADC7BEC60A10FA1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Fjarr_B.emat"
+    }
+    MaterialAssignClass "{66369ACBC154CE57}" {
+     SourceMaterial "glass"
+     AssignedMaterial "{6B70EA068644A72C}Assets/Structures/Infrastructure/Naval/Lighthouse/Data/LightBeacon_01_glass_red.emat"
+    }
+   }
+  }
+  RigidBody "{506EDA9CBE1B57FF}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructibleBuildingComponent "{5D7AD094A2BF2C98}" : "{7E6635733B9A9F75}Prefabs/Structures/Core/Destruction/DestructibleBuildingComponent_Metal_Small.ct" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_bPersistent 1
+     m_sRuinsPrefab "{191284312D75F466}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_04_Ruin.et"
+    }
+   }
+   m_aInteriorQueryBoundingBoxes {
+    SCR_InteriorBoundingBox "{62B29C09F21F0637}" {
+     m_vCenter PointInfo "{62B29C09F9DF95DF}" {
+      Offset 0 2.4172 -0.6474
+     }
+     m_vScale 2.5 12 2.5
+    }
+    SCR_InteriorBoundingBox "{62B29C0824A001EB}" {
+     m_vCenter PointInfo "{62B29C0824A001A3}" {
+      Offset 0 9.3 -0.6474
+     }
+     m_vScale 3.5 2 3.5
+    }
+   }
+  }
+  SCR_MapDescriptorComponent "{5528D5A455AB60CE}" {
+   MainType Lighthouse
+  }
+  ActionsManagerComponent "{591A8B3CA2AA8203}" : "{F0F464A7853E5603}Prefabs/Structures/Core/Ladder_ActionsManager.ct" {
+   ActionContexts {
+    UserActionContext "{5916A63C9D2ABA4A}" {
+     Position PointInfo "{5916A63C9B51DDAE}" {
+      Offset -0.0106 8.551 -1.0158
+      Angles 0 155 0
+     }
+     Radius 1.85
+     Omnidirectional 0
+     VisibilityAngle 70
+    }
+    UserActionContext "{5916A63C9CED0D8A}" {
+     Position PointInfo "{5916A63CE468E545}" {
+      Offset -0.0004 1.9061 -1.0303
+     }
+     Radius 1
+    }
+   }
+  }
+  RplComponent "{50A4E7C9B5728062}" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity : "{7085D2C25B1E1732}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_B.et" {
+   ID "232D7FA49D287F66"
+   coords 0 0 0
+  }
+  GenericEntity : "{CAF4FAB1769ED746}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_B.et" {
+   ID "8E3DE3453AB5DB77"
+   coords 0 0 0
+  }
+  GenericEntity : "{2CF0D32718E0FDF7}Prefabs/Structures/BuildingParts/Doors/HatchSet_Lightbeacon.et" {
+   ID "55EAD3589C12FB73"
+   components {
+    DoorSlotComponent "{6E2BA747A45AFB82}" {
+     DoorAngleRangeOverride 137.6
+    }
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{703724CF3CA4F506}" {
+       SourceMaterial "lightbeacon_01"
+       AssignedMaterial "{AFF37F22690820BA}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Lucka.emat"
+      }
+      MaterialAssignClass "{4D02B9C369C5B570}" {
+       SourceMaterial "lightbeacon_01_INT"
+       AssignedMaterial "{482546346A045B62}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Lucka_Inne.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_hatchframe"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity {
+     ID "65A70CD651A3C319"
+     components {
+      DoorComponent "{221C667A9F7D4B69}" {
+       AngleRange -138
+      }
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{925072B6FFC1CF59}" {
+         SourceMaterial "lightbeacon_01"
+         AssignedMaterial "{AFF37F22690820BA}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Lucka.emat"
+        }
+        MaterialAssignClass "{076E815BA718A2A7}" {
+         SourceMaterial "lightbeacon_01_INT"
+         AssignedMaterial "{482546346A045B62}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Lucka_Inne.emat"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  GameEnvironmentProbeEntity : "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et" {
+   ID "521A820ADF74DB63"
+   components {
+   }
+   coords 0.013 3.173 -0.413
+  }
+  GenericEntity : "{6AC8D23F42CFB64E}Prefabs/Structures/BuildingParts/Doors/DoorSet_LightBeacon.et" {
+   ID "55EAD3589C12FB6D"
+   components {
+    MeshObject "{61B367470698533A}" {
+     Materials {
+      MaterialAssignClass "{9F98A79F34B6A7EA}" {
+       SourceMaterial "lightbeacon"
+       AssignedMaterial "{F96DC1AACC676BB0}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Dorr_Rod.emat"
+      }
+      MaterialAssignClass "{FA2CED3D8D46E584}" {
+       SourceMaterial "color_pallete"
+       AssignedMaterial "{F96DC1AACC676BB0}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Dorr_Rod.emat"
+      }
+      MaterialAssignClass "{FD17E17C27B0AF58}" {
+       SourceMaterial "lightbeacon_INT"
+       AssignedMaterial "{228657A8688604F0}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Dorr_Rod_Inne.emat"
+      }
+     }
+    }
+    Hierarchy "{612AE78C85563E26}" {
+     Enabled 1
+     PivotID "socket_doorframe"
+     AutoTransform 1
+    }
+   }
+   coords 0 0 0
+   {
+    GenericEntity {
+     ID "568AF714618CA44F"
+     components {
+      MeshObject "{309366462BDAFB24}" {
+       Materials {
+        MaterialAssignClass "{DF222743A25585AC}" {
+         SourceMaterial "lightbeacon"
+         AssignedMaterial "{F96DC1AACC676BB0}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Dorr_Rod.emat"
+        }
+        MaterialAssignClass "{4EF94758A07F2978}" {
+         SourceMaterial "color_pallete"
+         AssignedMaterial "{F96DC1AACC676BB0}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Dorr_Rod.emat"
+        }
+        MaterialAssignClass "{AE4DEA9CD7D2D5FE}" {
+         SourceMaterial "lightbeacon_INT"
+         AssignedMaterial "{228657A8688604F0}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Dorr_Rod_Inne.emat"
+        }
+       }
+      }
+     }
+     {
+      GenericEntity : "{B1AF2D0E2D7134B9}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B.et" {
+       ID "F81E40797D6F4EE1"
+       coords 0 0 0
+      }
+     }
+    }
+   }
+  }
+  GenericEntity : "{7D87D495790DE4A3}Prefabs/Props/Naval/Buoy_01_lightsource_red.et" {
+   ID "66369ACBFD3D9FB1"
+   components {
+   }
+   coords -0.002 9.917 -2.475
+   angles 0 12.3 0
+  }
+  GenericEntity : "{555C775FB5514B5A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_04_Inredning.et" {
+   ID "018A669E6BFD0F19"
+   coords 0 0 0
+  }
+ }
+}

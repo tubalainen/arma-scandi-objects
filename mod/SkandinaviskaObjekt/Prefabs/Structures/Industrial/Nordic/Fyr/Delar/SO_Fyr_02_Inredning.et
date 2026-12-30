@@ -1,0 +1,82 @@
+GenericEntity {
+ ID "11A96C9AA1D5B93B"
+ components {
+  Hierarchy "{0511B322E66951F0}" {
+  }
+ }
+ {
+  GenericEntity : "{D547DAEEA0B5DB08}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Gastbord.et" {
+   ID "D2A968D69ACD6E35"
+   components {
+    Hierarchy "{A6C0A385DFC93407}" {
+    }
+   }
+   coords 2.031 0.75 1.08
+   angles 0 242 0
+  }
+  GenericEntity : "{AD730158DCA5CB3D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Historia.et" {
+   ID "C0425D581C5F8CC5"
+   coords 2.084 2.1 1.108
+   angles 0 242 0
+  }
+  GenericEntity : "{61B9D5B75F88CF04}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_1.et" {
+   ID "3C19AA77C8C3AC24"
+   coords 2.359 2.15 -0.082
+   angles 0 272 0
+  }
+  GenericEntity : "{C494D4D8FA338470}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Bank.et" {
+   ID "7ACB22CD63E5F9B8"
+   components {
+    Hierarchy "{7A23031D938F5DF3}" {
+    }
+   }
+   coords 1.921 0.75 -0.624
+   angles 0 288 0
+  }
+  GenericEntity : "{AE4FAA5818FDD580}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_3.et" {
+   ID "0C51A6FA00B24D2E"
+   coords 2.084 1.98 -1.108
+   angles 0 298 0
+  }
+  GenericEntity : "{E96C04C56258DEDE}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Brandslackare.et" {
+   ID "754C5D50A030D085"
+   components {
+    Hierarchy "{600C9B19B90AACF6}" {
+    }
+   }
+   coords 1.17 0.75 2.026
+   angles 0 210 0
+  }
+  GenericEntity : "{E78B8C7FED38E0E6}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_2.et" {
+   ID "240D6FA9AB90391B"
+   coords -1.579 2.35 1.754
+   angles 0 138 0
+  }
+  GenericEntity : "{5212E92CC97FA469}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Livrakning.et" {
+   ID "F8E049A2078BD055"
+   coords 1.852 16.25 -1.447
+   angles 0 308 0
+  }
+  GenericEntity : "{7E1B22B564BFA26D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_S.et" {
+   ID "681BB92B16FB66F8"
+   coords 2.28 17.75 -0.611
+   angles 0 285 0
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "E36B72D2C727C58A"
+   coords 0.6 2.55 0.9
+  }
+  LightEntity : "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et" {
+   ID "A0D611E999D9F5DD"
+   coords 0.9 18.35 -1
+  }
+  GenericEntity : "{9F90084C272C5E13}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_S.et" {
+   ID "09BC1E203C64E2D2"
+   coords 0 21.75 0
+  }
+  LightEntity : "{C8096ED95082547B}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Lykta.et" {
+   ID "FEAECDE86250A7C4"
+   coords 0.62 22.25 0.62
+  }
+ }
+}

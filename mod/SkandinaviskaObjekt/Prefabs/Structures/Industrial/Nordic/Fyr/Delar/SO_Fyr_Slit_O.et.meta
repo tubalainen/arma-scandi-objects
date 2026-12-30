@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0C57E8805C308E1F}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_O.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

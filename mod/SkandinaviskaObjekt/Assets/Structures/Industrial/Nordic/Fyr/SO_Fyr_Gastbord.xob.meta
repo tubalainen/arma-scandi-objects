@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{9CAD7ACD764E5524}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Gastbord.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6723271A110B2B9B}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{EB514156226ED8B8}" {
+     SourceMaterial "SO_Fyr_fgraf_A392FC3E4C312A70"
+     AssignedMaterial "{A392FC3E4C312A70}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_fgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Gastbord {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Fyr_Gastbord {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Fyr_Gastbord_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

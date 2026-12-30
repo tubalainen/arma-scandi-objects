@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D547DAEEA0B5DB08}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Gastbord.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{D912EBADF36E85BF}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Slit_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{20D18854A66FC92E}" {
+     SourceMaterial "SO_Bst_pgolv_6E556AC35B8519CB"
+     AssignedMaterial "{6E556AC35B8519CB}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolv.emat"
+    }
+    MaterialAssignClass "{D8F5D206506476D1}" {
+     SourceMaterial "SO_Bst_pplat_A438C030330BDF59"
+     AssignedMaterial "{E8507C0525CBCC07}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_pplat.emat"
+    }
+    MaterialAssignClass "{65AB8572F65D6DB4}" {
+     SourceMaterial "SO_Bst_pputs_C061E9E4B514F4C3"
+     AssignedMaterial "{6028EDBA6594F526}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_pputs.emat"
+    }
+    MaterialAssignClass "{EC32C54092999AA2}" {
+     SourceMaterial "SO_Bst_pute_B1E4FD186C9AC9E3"
+     AssignedMaterial "{2F8DE98F4470AE0F}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_pute.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Slit_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

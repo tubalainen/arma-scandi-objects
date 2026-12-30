@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E41A39380B412F11}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_finne.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

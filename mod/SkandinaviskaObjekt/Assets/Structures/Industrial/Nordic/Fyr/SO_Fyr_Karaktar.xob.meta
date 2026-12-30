@@ -1,0 +1,42 @@
+MetaFileClass {
+ Name "{C92D22FFA6C64EEC}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Karaktar.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B702EBC4157C05C3}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{2DC01026F95506BC}" {
+     SourceMaterial "SO_Fsk_malat_falu_1412D49DE3D2B1E7"
+     AssignedMaterial "{1412D49DE3D2B1E7}Assets/Props/Nordic/Forskola/Data/SO_Fsk_malat_falu.emat"
+    }
+    MaterialAssignClass "{4F75B27C335440FB}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{9E29641DD2392BB4}" {
+     SourceMaterial "SO_Fyr_fgraf_A392FC3E4C312A70"
+     AssignedMaterial "{A392FC3E4C312A70}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_fgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Fyr_Karaktar {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

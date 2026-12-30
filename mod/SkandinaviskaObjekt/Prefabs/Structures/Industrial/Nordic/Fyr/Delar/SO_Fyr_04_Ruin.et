@@ -1,0 +1,13 @@
+StaticModelEntity : "{C9A4D23A09337E61}Prefabs/Structures/Infrastructure/Naval/Lighthouse/LightBeacon_01/Dst/LightBeacon_01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{F5B4282765DB517D}" {
+     SourceMaterial "lightbeacon_01"
+     AssignedMaterial "{0C13862259779B59}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_04_Ruin_Puts.emat"
+    }
+   }
+  }
+ }
+}

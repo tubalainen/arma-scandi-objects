@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BADC7BEC60A10FA1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Fjarr_B.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
