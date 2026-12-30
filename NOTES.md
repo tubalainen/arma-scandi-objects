@@ -808,3 +808,14 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - **Torgklockans visare:** en egen modell med benen `HourHand` och `MinuteHand`, som spelets `Clock_hands.pap` vrider. Två barn i prefaben, det bakre vridet 180 grader. Metafilen måste ha `ExportSkinning 1` och `ExportSceneHierarchy 1`.
 - **Varor och väv (`vara_tex.py`):** egen atlas `TorgVara`. Tunn väv delas i trianglar längs samma diagonal på båda sidor, annars sticker insidan ut genom utsidan.
 - **Prov med två spelare:** `stad_prov.py slot nat`. Spelare 1 är inne när allt sätts ut, spelare 2 ansluter sent. Servern flyttar, spelare 2 river, och Game Master stängs och öppnas igen.
+- **Visare som ska röra sig behöver en kollisionskropp.** `ProcAnimComponent` gör inget på en modell utan kollision ("Provided entity is not valid for procedural animation"). Moraklockan och spelets klockor har en liten kropp plus `RigidBody`. Vår klocka har fått det 2026-12-29, oprovat.
+- **Färdiga platser (`torgplats.py`) behöver `m_Flags 1793`.** Utan `ORIENT_CHILDREN` (1024) ligger alla delar i ett plan och svävar eller sjunker på ojämn mark. `tools/gm/run_gm.py` skriver om registret från objektlistan och tappar då platsernas rader: kör `in_i_mod.py` efteråt.
+- **`Mesh`-axlar i `yta()`:** stockar i `vatten.py` blev svarta (ut och in) med fel tecken. Titta alltid på en bild före Workbench.
+- **Importen startar Workbench på riktigt.** `imp()` vägrar nu utan eget kölås, även i en torrkörning.
+
+#### Läge 2026-12-30 (etapp 2)
+
+- Provat och godkänt i Workbench: parken, kyrkogården, torgets objekt och torget som plats (18 delar). Server med två spelare: 73 objekt, ingen kastades ut.
+- Föll, rättat men oprovat: klockans visare stod still, torgets delar följde inte ojämn mark, ljudmätningen vid fontänen skrevs över.
+- Oprovat: de 14 objekten i `byn.py` och `vatten.py`, domarringen som plats, och alla dem med två spelare.
+- Inget av etapp 2 ligger i den delade mod-mappen. Nästa steg: `stad_prov.py slot klocka,torg,byimport,by`, sedan `nat` med de nya objekten.
