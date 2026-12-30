@@ -370,7 +370,7 @@ for o in front[:3]:
 # entrétak: rundad framkant, gul kant, två smala stolpar
 e = rundrekt(-.55, 2.95, Z + .02, Z + 1.55, .75, .75, 0, 0, 10)
 f_.prisma(e, 3.34, 3.47, "Teal", rt=.03, rb=.02, lock=True)
-f_.prisma(rundrekt(-.556, 2.956, Z + .02, Z + 1.556, .756, .756, 0, 0, 10), 3.375, 3.405, "Gul", lock=False)
+f_.prisma(rundrekt(-.556, 2.956, Z + .026, Z + 1.556, .756, .756, 0, 0, 10), 3.375, 3.405, "Gul", lock=False)
 yta(m, e, 3.34, .02, "Undertak", False)
 m.kol(-.55, 2.95, 3.34, 3.47, -Z - 1.55, -Z)
 for x in (-.38, 2.78):
@@ -474,7 +474,7 @@ for xc in (-4, 4):
         f_.prisma(rundrekt(x - .275, x + .275, -.275, .275, .06, .06, .06, .06, 5), 1.08, 1.14, "Betong", rt=.02, botten=True)
         m.kol(x - .25, x + .25, .15, 1.13, -.25, .25)
         m.kol(x - .16, x + .16, .15, Y0 + .02, -.16, .16)
-        for yw, z in ((180, -.186), (0, .186)):
+        for yw, z in ((180, -.190), (0, .190)):
             m.bild(x, 2.75, z, .26, .26, yw, f"nr{nr}", "GrafikLjus")
             m.bild(x, 2.05, z, .26, .211, yw, "s_rok")
         for y, h in ((2.75, .15), (2.05, .125)):
@@ -483,9 +483,9 @@ for xc in (-4, 4):
         for z in (-.36, .36):                                              # påkörningsskydd: rör med kupol och svarta ringar
             f_.svarva(px, .15, z, [(.062, 0), (.062, .84), (.055, .885), (.034, .915), (.001, .926)], "Gul", 18)
             for y in (.50, .68):
-                f_.svarva(px, .15 + y, z, [(.0635, 0), (.0635, .07)], "Mork", 18, lods=(0, 1))
+                f_.svarva(px, .15 + y, z, [(.0655, 0), (.0655, .07)], "Mork", 18, lods=(0, 1))
             m.kol(px - .06, px + .06, .15, 1.07, z - .06, z + .06)
-f_.slang([(-4 - 2.15 + .19, 4.55, .05), (-4 - 2.15 + .19, .9, .05), (-4 - 2.15 + .24, .3, .05)], .032, "Metall", 10, lods=(0, 1))
+f_.slang([(-4 - 2.15 + .19, 4.55, .05), (-4 - 2.15 + .19, 1.10, .05)], .032, "Metall", 10, lods=(0, 1))      # rakt ner genom betonghatten, inne i den murade foten
 m.build()
 
 # ================================================================== PUMP
@@ -496,7 +496,7 @@ f_.prisma(rundrekt(-.45, .45, -.25, .25, .045, .045, .045, .045, 6), .08, 2.0, "
 f_.prisma(rundrekt(-.50, .50, -.31, .31, .10, .10, .10, .10, 8), 1.97, 2.16, "Teal", rt=.06, rb=.02, botten=True)
 f_.prisma(rundrekt(-.505, .505, -.315, .315, .105, .105, .105, .105, 8), 2.02, 2.045, "Gul", lock=False)
 m.kol(-.47, .47, 0, 2.14, -.28, .28)
-for yw, z in ((180, -.2525), (0, .2525)):
+for yw, z in ((180, -.256), (0, .256)):
     m.bild(0, 1.03, z, .80, .80 * 1.97 / .89, yw, "pump")
 for sg in (-1, 1):                                                        # sidor: tealfärgad panel, munstycken i hållare, hängande slangar
     a, b = sorted((sg * .445, sg * .457))
@@ -592,7 +592,7 @@ for k in range(4):                                                        # luft
     f_.slang([(10.43 + .012 * k, .80 + (.20 + .012 * k) * C(2 * math.pi * q / 20), 8.70 + (.17 + .01 * k) * S(2 * math.pi * q / 20)) for q in range(21)], .011, "Gummi", 6)
 f_.box(10.39, 10.50, .97, 1.01, 8.66, 8.74, "Mork", rund=.01)
 for yw, z in ((180, -8.915), (0, -8.485)):
-    m.bild(10.1, 1.22, z, .46, .46, yw, "s_luft")
+    m.bild(10.1, 1.22, z + (.008 if yw == 0 else -.008), .46, .46, yw, "s_luft")      # utanför höljet: i samma plan flimrade skylten
     m.box(9.95, 10.25, .55, .85, *sorted((z + (-.006 if yw == 0 else .006), z + (.03 if yw == 0 else -.03))), "Mork", True)
 m.build()
 info["Butik"]["affischer"] = AFF

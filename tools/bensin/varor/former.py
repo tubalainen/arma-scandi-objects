@@ -106,7 +106,8 @@ class Former:
             for a, b in zip(O, O[1:] + O[:1]):
                 L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
             Q = O + O[:1]
-            pts = [(x - nx * i, y, z - nz * i) for i, y, _, _ in prof for x, z, nx, nz in Q]
+            M = inat(O); M += M[:1]                                          # skarpa hörn dras in till en punkt, annars korsar locket sig självt
+            pts = [(x - mx * i, y, z - mz * i) for i, y, _, _ in prof for (x, z, _, _), (mx, mz) in zip(Q, M)]
             nor = [(nx * h, v, nz * h) for _, _, h, v in prof for x, z, nx, nz in Q]
             uv = [(L[q] / TILE, y / TILE) for _, y, _, _ in prof for q in range(n + 1)]
             w = n + 1
@@ -114,8 +115,10 @@ class Former:
             s.add(mat, pts, F, uv, l, nor)
             for finns, i, y, ny in ((lock, prof[-1][0], prof[-1][1], 1), (botten, prof[0][0], prof[0][1], -1)):
                 if finns:
-                    c = [(x - nx * i, y, z - nz * i) for x, z, nx, nz in O]
-                    c = [p for e, p in enumerate(c) if e == 0 or math.dist(p, c[e - 1]) > 1e-6]
+                    c = [(x - mx * i, y, z - mz * i) for (x, z, _, _), (mx, mz) in zip(O, M)]
+                    c = [p for e, p in enumerate(c) if math.dist(p, c[e - 1]) > 1e-6]
+                    if korsar(c):
+                        raise ValueError(f"locket korsar sig självt: {mat} y {y:.3f} rundning {i:.3f} hörn {[(round(p[0], 3), round(p[2], 3)) for p in c]}")
                     X, Z = [p[0] for p in c], [p[2] for p in c]
                     if uvlock:                                                # bild över hela locket, läses från framsidan
                         a = uvlock
@@ -137,17 +140,22 @@ class Former:
             s.add(mat, pts, [(a * w + q, a * w + q + 1, (a + 1) * w + q + 1, (a + 1) * w + q) for a in range(len(prof) - 1) for q in range(n)], uv, l)
 
     def slang(s, P, r, mat, seg=8, lods=(0, 1)):
-        """Rör genom punkterna P."""
+        """Rör genom punkterna P. Skarpa böjar rundas, och tvärsnittet följer med runt böjen utan att vridas (annars kläms röret ihop)."""
+        P0 = [tuple(map(float, p)) for p in P]
         for l in lods:
             n = seg if l == 0 else 4
-            pts, uv = [], []
+            P = bojar(P0, r, (5, 3, 2)[l])
+            pts, uv, u = [], [], None
             for k, p in enumerate(P):
                 a, b = P[max(0, k - 1)], P[min(len(P) - 1, k + 1)]
                 t = [b[e] - a[e] for e in range(3)]
                 L = math.sqrt(sum(e * e for e in t))
                 t = [e / L for e in t]
-                h = (0, 0, 1) if abs(t[1]) > .9 else (0, 1, 0)
-                u = [t[1] * h[2] - t[2] * h[1], t[2] * h[0] - t[0] * h[2], t[0] * h[1] - t[1] * h[0]]
+                if u is None:
+                    h = (0, 0, 1) if abs(t[1]) > .9 else (0, 1, 0)
+                    u = [t[1] * h[2] - t[2] * h[1], t[2] * h[0] - t[0] * h[2], t[0] * h[1] - t[1] * h[0]]
+                else:                                                         # förra ringens riktning, rätad mot den nya tangenten
+                    d_ = sum(u[e] * t[e] for e in range(3)); u = [u[e] - d_ * t[e] for e in range(3)]
                 L = math.sqrt(sum(e * e for e in u))
                 u = [e / L for e in u]
                 v = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]]
@@ -206,6 +214,44 @@ class Former:
 def U(i, x, y):
     u0, v0, u1, v1 = i["uv"]
     return u0 + (u1 - u0) * min(1, max(0, x)), v0 + (v1 - v0) * min(1, max(0, y))
+
+
+def inat(O):
+    """Riktningen inåt för varje punkt i en kontur: normalen, men två normaler i samma punkt (skarpt hörn) får hörnets gemensamma."""
+    ut = [(q[2], q[3]) for q in O]
+    for a in range(len(O)):
+        b = (a + 1) % len(O); d = O[a][2] * O[b][2] + O[a][3] * O[b][3]
+        if math.dist(O[a][:2], O[b][:2]) < 1e-6 and .999 > d > -.9:
+            ut[a] = ut[b] = ((O[a][2] + O[b][2]) / (1 + d), (O[a][3] + O[b][3]) / (1 + d))
+    return ut
+
+
+def korsar(c):
+    """Sant om konturen [(x, y, z)] korsar sig själv."""
+    n, q = len(c), [(p[0], p[2]) for p in c]
+    s = lambda a, b, p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    for i in range(n):
+        for j in range(i + 2, n - (i == 0)):
+            a, b, e, f = q[i], q[(i + 1) % n], q[j], q[(j + 1) % n]
+            if s(a, b, e) * s(a, b, f) < -1e-14 and s(e, f, a) * s(e, f, b) < -1e-14:
+                return True
+    return False
+
+
+def bojar(P, r, k):
+    """Bruten linje -> samma linje med rundade böjar (radie högst 2,5 rör, minst halva biten kvar). Små vinklar lämnas."""
+    ut = [P[0]]
+    for a, p, b in zip(P, P[1:], P[2:]):
+        la, lb = math.dist(a, p), math.dist(p, b)
+        ta, tb = [(p[e] - a[e]) / la for e in range(3)], [(b[e] - p[e]) / lb for e in range(3)]
+        v = math.acos(max(-1, min(1, sum(x * y for x, y in zip(ta, tb)))))
+        if v < math.radians(20):
+            ut.append(p); continue
+        d = min(2.5 * r * math.tan(v / 2), .48 * la, .48 * lb)
+        A, B_ = [p[e] - ta[e] * d for e in range(3)], [p[e] + tb[e] * d for e in range(3)]
+        for q in range(k + 1):
+            f = q / k; ut.append(tuple((1 - f) ** 2 * A[e] + 2 * f * (1 - f) * p[e] + f * f * B_[e] for e in range(3)))
+    return ut + [P[-1]]
 
 
 def rundrekt(x0, x1, z0, z1, rfl=0., rfr=0., rbr=0., rbl=0., seg=8):
