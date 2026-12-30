@@ -114,7 +114,7 @@ def oljehylla():
     for i in range(5): n, f = E_[(i * 3) % 4]; dunk(-.40 + i * .19, .22 + .02 * (i % 2), Z[2], n, f, rz=6 * sin(i * 2.3))
     for i in range(6): n, f = (("e_fett", "gul"), ("e_motor", "rod"), ("e_kylar", "gron"))[(i * 2) % 3]; burk(-.42 + i * .145, .21 + .03 * (i % 2), Z[3], n, f, rz=17 * sin(i * 1.9), h=.13 + .03 * (i % 2))
     for i in range(4): flaska(-.40 + i * .115, .20 + .03 * (i % 2), Z[1], ("svart", "bla", "gul", "svart")[i], .22 + .03 * (i % 3))
-    batteri(.16, .19, Z[1], 4, "e_motor"); batteri(.385, .20, Z[1], -7, None)
+    batteri(.16, .19, Z[1], 4, "e_batteri"); batteri(.385, .20, Z[1], -7, None)
     for i, (x, w, f) in enumerate(((-.32, .30, "brun"), (.05, .34, "creme"), (.36, .22, "brun"))):
         with at(x, .19, Z[0], rz=4 * (i - 1)): lada(-w / 2, w / 2, -.13, .13, 0, .20 + .05 * (i % 2), K_ + f, .004)
     lada(-.45, -.10, .07, .32, Z[4], Z[4] + .15, K_ + "brun", .004); [cyl(.12 + .16 * i, .18, Z[4], Z[4] + .16, .062, K_ + ("rod", "bla")[i], 18, .004) for i in range(2)]

@@ -83,5 +83,13 @@ print("höjd", hh); assert hh <= S, hh
 A = np.zeros((S, S, 3), "f4") + 120
 for n, im in B.items():
     (x, y), (w, h) = LAGE[n][:2], im.size; a = np.asarray(im, "f4"); br = G(q.normal(size=(h, w)), 14); fl = np.clip(G(q.normal(size=(h, w)), 26) * 60 - .5, 0, 1); a = a * (1 + br / br.std() * .03 - .10 * fl)[..., None] * (.985, .965, .91); A[y:y + h, x:x + w] = a; R[n] = [(x + 1.5) / S, 1 - (y + h - 1.5) / S, (x + w - 1.5) / S, 1 - (y + 1.5) / S]
+# läggs i en ledig yta efteråt, så att de andra bilderna inte flyttas och modellerna slipper byggas om
+im, d = ny(120, 130, (208, 204, 190)); d.rectangle((0, 0, 239, 84), fill=(36, 62, 104)); t(d, (120, 43), "BATTERI", "arialbd", 50, VIT, mx=210); t(d, (120, 134), "12 V  60 Ah", "arialbd", 38, mx=200); t(d, (120, 184), "Laddat 3/11", HAND, 32, BLACK, mx=200); t(d, (52, 232), "–", "arialbd", 50); t(d, (188, 230), "+", "arialbd", 50, B_ROD)
+for f in np.arange(1, .4, -.04):                                                     # största storlek som får plats
+    w, h = round(120 * k * f), round(130 * k * f); upp = np.ones((S, S), bool)
+    for n in B: (x, y), (bw, bh) = LAGE[n][:2], B[n].size; upp[max(y - h - 6, 0):y + bh + 6, max(x - w - 6, 0):x + bw + 6] = False
+    upp[S - h:] = False; upp[:, S - w:] = False
+    if upp.any(): break
+print("batteri", w, h); im = im.resize((w, h), Image.LANCZOS); y, x = np.argwhere(upp)[0]; A[y:y + h, x:x + w] = np.asarray(im, "f4") * (.95, .93, .87) * (1 + G(q.normal(size=(h, w)), 9) * .5)[..., None]; R["e_batteri"] = [(x + 1.5) / S, 1 - (y + h - 1.5) / S, (x + w - 1.5) / S, 1 - (y + 1.5) / S]
 A = np.minimum(A, 214); Image.fromarray(np.dstack([A, np.full((S, S), .66 * 255)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Verk_Grafik_BCR.tif"); Image.fromarray(A.clip(0, 255).astype("uint8")).save(ROOT / ".tmp/nyahus/a_verk.jpg", quality=90)
 (HERE / "rutor.json").write_text(json.dumps(R, indent=1)); print(len(R), "rutor", {n: round(b.size[0] / b.size[1], 3) for n, b in B.items()})
