@@ -107,7 +107,8 @@ MAT.update({                                                                 # v
     "Timmer": (SD + "Wood/ST_WoodPlain_Rough_01", (.36, .30, .235), 1, 1.1, 0),               # grånat rundtimmer
     "TimmerMork": (SD + "Wood/ST_WoodPlain_Rough_01", (.26, .215, .165), 1, 1.15, 0),
     "TimmerAnde": (SD + "Wood/ST_WoodPlain_Rough_01", (.40, .32, .225), 1, 1.2, 0),
-    "Torv": (SD + "Soil/ST_Soil_01_1m", (.235, .250, .110), 2, 1.3, 0),
+    "FogMossa": ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.30, .35, .20), 2, 1.3, 0),       # mossan i vindskyddets fogar
+    "Torv": (SD + "Soil/ST_Soil_01_1m", (.27, .34, .13), 2, 1.3, 0),
     "SotSten": (SD + "Stone/Granite_01", (.19, .18, .17), 2, 1.25, 0),
     "SotJarn": (SD + "Metal/ST_Metal_Hammer_01", (.030, .029, .028), 9, 1.5, .1),
     "Aska": (SD + "Soil/ST_Soil_01_1m", (.40, .39, .38), 4, 1.4, 0),
@@ -219,4 +220,4 @@ VAXT = {
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}
-BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg", "TorgVara")                          # egna texturer BCR + NMO
+BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg", "TorgVara", "ByVara")                          # egna texturer BCR + NMO

@@ -11,7 +11,8 @@ from fontan import M, ALL, L0, L01, TILE, sin, cos, pi, Vector, kurva, ror, svar
 from torget import kula, svarv_vid, kantig, lada, rund_ring  # noqa: E402
 from vaxter import knol  # noqa: E402
 from stadspark import lodrat, kloss  # noqa: E402
-from vara_tex import uv as vuv  # noqa: E402
+from vara_tex import uv as vuv_torg  # noqa: E402
+import by_tex  # noqa: E402
 L12, L2 = (1, 2), (2,)
 TR, TRL, ST = "TorgTra", "LadTra", "TorgZink"
 
@@ -45,6 +46,8 @@ def delat(m, n0):
 
 
 VARA = "TorgVara"
+vuv = lambda r, u, v: (by_tex.uv if r in by_tex.REG else vuv_torg)(r, u, v)      # två egna texturer: torgets varor och byns
+vmat = lambda r: "ByVara" if r in by_tex.REG else VARA
 
 
 def nat(m, G, ruta, l, sg=0, mitt=None, T=None, slut=False, hog=(1, 1)):
@@ -89,7 +92,7 @@ def nat(m, G, ruta, l, sg=0, mitt=None, T=None, slut=False, hog=(1, 1)):
             f = f.normalized()
             if f.dot(sum(S, Vector((0, 0, 0)))) < 0:
                 P, U, S, f = P[::-1], U[::-1], S[::-1], -f
-            m.face([tuple(p) for p in P], U, tuple(f), VARA, (l,), [tuple(q) for q in S])
+            m.face([tuple(p) for p in P], U, tuple(f), vmat(ruta), (l,), [tuple(q) for q in S])
 
 
 def kropp(m, c, prof, ruta, axel=(0, 1, 0), nu=(8, 5, 4), lods=L01, vrid=0., boj=None):

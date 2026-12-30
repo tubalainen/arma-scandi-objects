@@ -10,11 +10,13 @@ import fontan as F  # noqa: E402
 from fontan import M, ALL, L0, L01, TILE, GM, sin, cos, pi, Vector, mid, kurva, ror, svarv, yta, cylkol, mo  # noqa: E402
 from torget import kula, svarv_vid, lada, rund_ring  # noqa: E402
 from vaxter import knol  # noqa: E402
-from vaxtbas import gras, stjalk, prastkrage, smorblomma  # noqa: E402
-from stadspark import lodrat, kluven, kloss  # noqa: E402
-from torg2 import flytta  # noqa: E402
+from vaxtbas import gras, stjalk, prastkrage, smorblomma, blaklint, kort, r as ruta_  # noqa: E402
+from stadspark import lodrat, langs, kluven, kloss  # noqa: E402
+from torg2 import flytta, nat, kropp  # noqa: E402
 from kyrkogard import ny  # noqa: E402
 FONT = {}
+TI = lambda *a: ruta_("VxSyren", *a, 512, 256)
+LOV = (TI(178, 14, 365, 195), TI(374, 0, 512, 150), TI(374, 100, 512, 215))      # blad till buketterna
 
 
 def skrift(m, s, stl, c, mat, font="georgiab.ttf", lods=L01):
@@ -162,18 +164,173 @@ def milsten():
 
 
 # ---------------------------------------------------------------- långbordet
-def tallrik(m, x, y, z, r=.115):
-    svarv_vid(m, x, z, [[(r * .60, y), (r * .66, y + .003), (r, y + .018)], [(r, y + .018), (r * .995, y + .0215), (r * .97, y + .022)], [(r * .97, y + .022), (r * .70, y + .009), (r * .62, y + .006)], [(r * .62, y + .006), (.001, y + .0055)]], "Porslin", L01)
+SG = 1                                                                      # nat: normalen utåt när profilen går nedifrån och upp
+
+
+def rund(m, x, z, prof, ruta, lods=L01, nu=(28, 14, 8), V=None, vrid=0.):
+    """Slät svarvad kropp i den egna texturen. prof = [(radie, höjd)], V = v i rutan för varje punkt."""
+    for l in lods:
+        n = nu[l]
+        G = [[(x + r * sin(2 * pi * i / n + vrid), y, z + r * cos(2 * pi * i / n + vrid)) for i in range(n + 1)] for r, y in prof]
+        L = [0.]
+        for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
+            L.append(L[-1] + math.hypot(r1 - r0, y1 - y0))
+        W = V or [q / L[-1] for q in L]
+        nat(m, G, ruta, l, SG, None, lambda j, i, n=n, W=W: (i / n, W[j]), True)
+
+
+def skal_(m, x, z, y, r, h, ruta, tj=.004):
+    """Skål eller mugg: utsida nedifrån och upp, rundad kant, insida ned till botten."""
+    ut = [(r * .52, y), (r * .60, y + .004), (r * .86, y + h * .45), (r, y + h)]
+    rund(m, x, z, ut, ruta, V=[0, .05, .5, .97])
+    rund(m, x, z, [(r, y + h), (r - tj * .5, y + h + .0015), (r - tj, y + h)], ruta, V=[.97, 1, .97])
+    rund(m, x, z, [(r - tj, y + h), (r * .82, y + h * .48), (r * .52, y + .010), (.0004, y + .008)], ruta, V=[.94, .6, .3, .05])
+
+
+def tallrik(m, x, y, z, r=.118):
+    rund(m, x, z, [(r * .58, y), (r * .62, y + .003), (r, y + .017)], "Porslin")
+    rund(m, x, z, [(r, y + .017), (r * .995, y + .0195), (r * .97, y + .019), (r * .70, y + .009), (r * .60, y + .0055), (.0004, y + .005)], "Tallrik", V=[1, .99, .96, .69, .58, 0])
 
 
 def mugg(m, x, y, z, rng, mat):
-    svarv_vid(m, x, z, [[(.031, y), (.036, y + .006), (.038, y + .078)], [(.038, y + .078), (.035, y + .079), (.033, y + .030), (.001, y + .028)]], mat, L01)
+    r, h = .038, .078
+    rund(m, x, z, [(r * .86, y), (r * .95, y + .004), (r, y + .012), (r, y + h)], mat, nu=(18, 10, 6), V=[0, .05, .15, .97])
+    rund(m, x, z, [(r, y + h), (r - .0010, y + h + .0012), (r - .0022, y + h)], mat, nu=(18, 10, 6), V=[.97, 1, .97])
+    rund(m, x, z, [(r - .0022, y + h), (r - .003, y + .052)], mat, nu=(18, 10, 6), V=[.94, .5])
+    rund(m, x, z, [(r - .003, y + .052), (.0004, y + .052)], "Saft", nu=(18, 10, 6))
     a = rng.uniform(0, 6.28)
-    ror(m, [(x + (.036 + d) * sin(a), y + h, z + (.036 + d) * cos(a)) for d, h in ((0, .062), (.020, .058), (.024, .040), (.016, .022), (0, .018))], lambda t: .004, mat, L0, (5, 4, 3))
+    P = kurva([(x + (r - .001 + d) * sin(a), y + q, z + (r - .001 + d) * cos(a)) for d, q in ((0, .064), (.018, .062), (.026, .046), (.018, .026), (0, .020))], 3)
+    n = 7
+    for l in L0:                                                            # örat: ett slätt band i samma emalj
+        G = []
+        for j, p in enumerate(P):
+            d = (Vector(P[min(j + 1, len(P) - 1)]) - Vector(P[max(j - 1, 0)])).normalized()
+            s = Vector((cos(a), 0, -sin(a)))
+            u = d.cross(s)
+            G.append([Vector(p) + s * (.0055 * cos(2 * pi * i / n)) + u * (.0022 * sin(2 * pi * i / n)) for i in range(n + 1)])
+        nat(m, G, mat, l, -1, None, lambda j, i: (.3 + .2 * i / n, .3 + .4 * j / len(P)), True)
+
+
+def platt(m, P, y, t, lods=L0):
+    """Platt metallbit: P = [(x, z)] konvex kontur, t = tjocklek."""
+    A, B = [(x, y + t, z) for x, z in P], [(x, y, z) for x, z in P]
+    k = len(P)
+    m.solid([A, B] + [[A[i], A[(i + 1) % k], B[(i + 1) % k], B[i]] for i in range(k)], "BestickMatt", lods, None)
+
+
+def bestick(m, x, y, z, slag, rng, s=1):
+    """Kniv eller gaffel, 20 cm, skaftet mot bordskanten (s * +z) och lite snett lagd."""
+    n0, w = len(m.f), .0032
+    skaft = [(-.0042, -.004), (.0042, -.004), (.0085, .070), (.0075, .098), (.0025, .104), (-.0025, .104), (-.0075, .098), (-.0085, .070)]
+    platt(m, skaft, 0, w)
+    if slag == "kniv":
+        platt(m, [(-.0045, -.004), (.0045, -.004), (.0095, -.020), (.0105, -.070), (.0075, -.092), (.001, -.103), (-.0060, -.098), (-.0062, -.020)], .0008, .0014)
+    else:
+        platt(m, [(-.0040, -.004), (.0040, -.004), (.0050, -.030), (-.0050, -.030)], .0004, w * .8)
+        platt(m, [(-.0050, -.030), (.0050, -.030), (.0115, -.044), (.0120, -.054), (-.0120, -.054), (-.0115, -.044)], .0010, .0018)
+        for k in range(4):
+            c = -.0098 + .00653 * k
+            platt(m, [(c - .0020, -.053), (c + .0020, -.053), (c + .0011, -.098), (c - .0011, -.098)], .0014 + .0006 * (k % 2), .0016)
+    flytta(m, n0, (x, y, z), 0, (0 if s > 0 else pi) + rng.uniform(-.07, .07))
+
+
+def buketten(m, x, y, z, rng):
+    """Midsommarbukett: mest blommor, sedan blad, bara några strån."""
+    rund(m, x, z, [(.040, y), (.043, y + .008), (.043, y + .105), (.036, y + .125), (.033, y + .125), (.033, y + .10), (.0004, y + .10)], "MuggBla", nu=(20, 10, 6))
+    for k in range(24):
+        a, r, h = k * 2.4 + rng.uniform(-.2, .2), .125 * ((k + .6) / 24) ** .55, 0.
+        h = .205 - .085 * (r / .125) ** 2 + rng.uniform(-.025, .025)
+        p1 = (x + r * sin(a), y + .10 + h, z + r * cos(a))
+        stjalk(m, (x + .014 * sin(a), y + .09, z + .014 * cos(a)), p1, .0035, (0., .10))
+        ax_ = Vector((.8 * sin(a) * r / .11, 1, .8 * cos(a) * r / .11)).normalized()
+        (prastkrage, blaklint, prastkrage, smorblomma)[k % 4](m, p1, ax_, rng, .10)
+    for k in range(20):                                                     # blad mellan blommorna och över burkens kant
+        a, r = k * 2.4 + 1, rng.uniform(.02, .06)
+        d = Vector((sin(a) * rng.uniform(.6, 1.3), rng.uniform(.25, 1.1), cos(a) * rng.uniform(.6, 1.3)))
+        kort(m, (x + r * .5 * sin(a), y + .115, z + r * .5 * cos(a)), d, Vector((-d.x * .6, 1, -d.z * .6)), rng.uniform(.10, .16), LOV[k % len(LOV)], (.02, .10), L01, None, .15)
+    for k in range(3):
+        a = k * 2.1 + .4
+        gras(m, (x + .015 * sin(a), y + .10, z + .015 * cos(a)), rng.uniform(.13, .19), rng)
+
+
+def sillfat(m, x, y, z, rng):
+    """Avlångt fat med inlagd sill i bitar, lökringar och dill."""
+    n0 = len(m.f)
+    rund(m, 0, 0, [(.070, 0), (.078, .004), (.125, .020), (.125, .022), (.120, .021), (.085, .009), (.0004, .008)], "Tallrik", V=[.3, .4, 1, .99, .95, .7, 0])
+    for q in range(n0, len(m.f)):                                           # runt fat blir ovalt
+        P, uv, n, mt, l, sm_ = m.f[q]
+        k = lambda p: (p[0] * 1.5, p[1], p[2] * .86)
+        kn = lambda p: tuple(Vector((p[0] / 1.5, p[1], p[2] / .86)).normalized())
+        m.f[q] = ([k(p) for p in P], uv, kn(n), mt, l, [kn(p) for p in sm_])
+    for rad in range(2):
+        for i in range(9):
+            cx, cz, a = -.104 + .026 * i + rng.uniform(-.002, .002), (-.030, .030)[rad] + rng.uniform(-.004, .004), .25 + rng.uniform(-.12, .12)
+            n1 = len(m.f)
+            for l in L01:
+                nx, nz = ((4, 6), (2, 3))[l]
+                hj = lambda u, v: .010 + .013 * (1 - (2 * v - 1) ** 2 * .55) * (1 - .15 * u)
+                G = [[(-.013 + .026 * u, hj(u, v), -.026 + .052 * v) for v in (j / nz for j in range(nz + 1))] for u in (i_ / nx for i_ in range(nx + 1))]
+                nat(m, G, "Sill", l, -1, None, lambda j, i_, nx=nx, nz=nz: (.1 + .3 * j / nx + .5 * (i % 2), i_ / nz))
+                for s, u in ((-1, 0), (1, 1)):                              # snittytorna
+                    G = [[(-.013 + .026 * u, q * hj(u, v) + (1 - q) * .008, -.026 + .052 * v) for v in (j / nz for j in range(nz + 1))] for q in (0, 1)]
+                    nat(m, G, "SillKott", l, 0, (-s, .01, 0) if s > 0 else (1, .01, 0), lambda j, i_, nz=nz: (i_ / nz, j))
+                for s, v in ((-1, 0), (1, 1)):
+                    G = [[(-.013 + .026 * u, q * hj(u, v) + (1 - q) * .008, -.026 + .052 * v) for u in (0, 1)] for q in (0, 1)]
+                    nat(m, G, "Sill", l, 0, (0, .01, -s), lambda j, i_, v=v: (i_ * .2, .02 + .96 * v))
+            flytta(m, n1, (cx, 0, cz), 0, a)
+    for i in range(9):                                                      # lökringar
+        cx, cz, r, l_ = rng.uniform(-.11, .11), rng.uniform(-.045, .045), rng.uniform(.009, .017), rng.uniform(-.25, .25)
+        n1 = len(m.f)
+        G = [[((r + .0022 * cos(b)) * sin(a), .0022 * sin(b), (r + .0022 * cos(b)) * cos(a)) for a in (2 * pi * q / 12 for q in range(13))] for b in (2 * pi * w / 4 for w in range(5))]
+        nat(m, G, "Lokring", 0, 1, None, lambda j, i_: (i_ / 12, abs(j / 2 - 1)))
+        flytta(m, n1, (cx, .0265, cz), l_, rng.uniform(0, 6))
+    dill(m, 0, .024, 0, rng, 9, (.10, .045))
+    flytta(m, n0, (x, y, z), 0, rng.uniform(-.12, .12))
+
+
+def dill(m, x, y, z, rng, antal, R):
+    """Hackad dill: små trådfina kvistar."""
+    for _ in range(antal):
+        p, a = Vector((x + rng.uniform(-R[0], R[0]), y, z + rng.uniform(-R[1], R[1]))), rng.uniform(0, 6)
+        for k in range(5):
+            b = a + (k - 2) * .55
+            kropp(m, p, [(.0009, 0), (.0008, .009), (.0003, rng.uniform(.014, .022))], "Dill", (sin(b), rng.uniform(.05, .35), cos(b)), (3, 3, 3), L0)
+
+
+def knackebrod(m, x, y, z, rng):
+    """Brödkorg av trä med rutor av knäckebröd på högkant och en trave."""
+    for k in range(5):                                                      # traven
+        a, s, h = rng.uniform(-.25, .25), .062, y + .004 + .0085 * k
+        n0 = len(m.f)
+        for l in L01:
+            nat(m, [[(-s, .0075, -s), (s, .0075, -s)], [(-s, .0075, s), (s, .0075, s)]], "Knacke", l, -1)
+            for ax_ in range(4):
+                c, d = cos(ax_ * pi / 2), sin(ax_ * pi / 2)
+                nat(m, [[(s * c - s * d, q, s * d + s * c), (s * c + s * d, q, s * d - s * c)] for q in (0, .0075)], "KnackeKant", l, 0, (0, .004, 0))
+        flytta(m, n0, (x + rng.uniform(-.006, .006), h, z + rng.uniform(-.006, .006)), 0, a)
+
+
+def jordgubbar(m, x, y, z, rng):
+    """Skål med jordgubbar, foder kvar på en del."""
+    skal_(m, x, z, y, .115, .062, "Tallrik")
+    PR = [(.0006, -1.15), (.34, -1.02), (.66, -.66), (.92, -.10), (1., .28), (.86, .62), (.45, .80), (.0006, .82)]
+    for lag, (n, R, h) in enumerate(((12, .082, .046), (8, .055, .066), (3, .022, .084))):
+        for i in range(n):
+            a, r = 2 * pi * i / n + lag + rng.uniform(-.15, .15), .0165 * rng.uniform(.85, 1.15)
+            c = Vector((x + R * sin(a), y + h + rng.uniform(-.003, .003), z + R * cos(a)))
+            A = Vector((rng.uniform(-1, 1), rng.uniform(-.5, 1), rng.uniform(-1, 1))).normalized()
+            kropp(m, c, [(q * r, v * r) for q, v in PR], "Jordg", A, (9, 6, 4), vrid=rng.uniform(0, 6))
+            if rng.random() < .6:
+                t, u = c + A * (r * .82), A.orthogonal().normalized()
+                w = A.cross(u)
+                for k in range(6):
+                    b = 2 * pi * k / 6
+                    d, e = u * cos(b) + w * sin(b), w * cos(b) - u * sin(b)
+                    nat(m, [[t - e * .0018, t + e * .0018], [t + d * r * .5 - e * .0026 + A * .001, t + d * r * .5 + e * .0026 + A * .001], [t + d * r - A * .001 - e * .0003, t + d * r - A * .001 + e * .0003]], "Dill", 0, 0, tuple(c))
 
 
 def langbord():
-    F.VARV = (14, 8, 5)
+    F.VARV = (22, 12, 6)
     m = ny("Langbord")
     rng = random.Random(24)
     TR, L, BH = "BroTra", 2.40, .74
@@ -181,17 +338,21 @@ def langbord():
     for i in range(4):                                                      # skivan: fyra plankor
         z = -.33 + .22 * i
         m.box(-L + rng.uniform(0, .03), L - rng.uniform(0, .03), BH - .036, BH + rng.uniform(-.002, .002), z - .107, z + .107, TR, col=None)
+        langs(m, len(m.f) - 6, (1, 0, 0), rng)
     m.box(-L, L, BH - .036, BH, -.44, .44, {"*": None}, col="wood")
     for x in (-1.85, 0, 1.85):                                              # bockar
         m.box(x - .045, x + .045, BH - .115, BH - .036, -.36, .36, TR, col=None)
         for sz in (-1, 1):
             for sx in (-1, 1):
+                n1 = len(m.f)
                 m.beam((x + sx * .03, BH - .08, sz * .26), (x + sx * .15, -.45, sz * .41), .052, .040, TR, ALL, "wood" if sx > 0 else None)
+                langs(m, n1, (sx * .12, -1.11, sz * .15), rng)
         m.box(x - .022, x + .022, .27, .34, -.36, .36, TR, L01, None)
     for sz in (-1, 1):                                                      # bänkar
         for k in (0, 1):
             c = sz * (.80 + .135 * (k - .5))
             m.box(-L + .05 + rng.uniform(0, .03), L - .05 - rng.uniform(0, .03), .415, .450, c - .064, c + .064, TR, col=None)
+            langs(m, len(m.f) - 6, (1, 0, 0), rng)
         m.box(-L + .05, L - .05, .415, .45, sz * .80 - .132, sz * .80 + .132, {"*": None}, col="wood")
         for x in (-1.9, -.02, 1.9):
             n1 = len(m.f)
@@ -215,27 +376,26 @@ def langbord():
             x = -1.95 + .78 * i + rng.uniform(-.03, .03)
             tallrik(m, x, y, sz * .285 + rng.uniform(-.012, .012))
             mugg(m, x - sz * .165 + rng.uniform(-.02, .02), y, sz * (.215 + rng.uniform(-.03, .03)), rng, rng.choice(("MuggVit", "MuggBla", "MuggVit")))
-            for d, b in ((-.150, .008), (.148, .006)):
-                m.box(x + sz * d - b, x + sz * d + b, y, y + .003, sz * .285 - .09, sz * .285 + .09, "BestickMatt", L0, None)
+            for d, slag in ((-.146, "gaffel"), (.146, "kniv")):              # gaffeln till vänster för den som sitter där
+                bestick(m, x + d * -sz, y, sz * .285, slag, rng, sz)
     for x, z in ((-1.18, .02), (1.20, -.03)):                               # potatis med dill i skål
-        svarv_vid(m, x, z, [kurva([(.06, y), (.115, y + .035), (.150, y + .085)], 3), [(.150, y + .085), (.143, y + .087)], [(.143, y + .087), (.10, y + .045), (.001, y + .040)]], "MuggBla", L01)
-        for k in range(15):
-            a, r = k * 2.4, .098 * (k / 15) ** .5
-            knol(m, (x + r * sin(a), y + .088 + .030 * (1 - k / 15), z + r * cos(a)), (.027, .021, .023), rng, rng.choice(("Potatis", "Potatis", "PotatisMork")), L01, ((7, 5), (5, 3), (4, 3)), .10, a)
+        skal_(m, x, z, y, .150, .085, "MuggBla")
+        for lag, (n, R, h) in enumerate(((13, .108, .070), (9, .070, .092), (4, .030, .112))):      # små runda färskpotatisar
+            for k in range(n):
+                a, q, s = 2 * pi * k / n + lag * .4 + rng.uniform(-.12, .12), .0235 * rng.uniform(.82, 1.14), rng.uniform(1.02, 1.28)
+                b = rng.uniform(0, 6)
+                kropp(m, (x + R * sin(a), y + h + rng.uniform(-.004, .004), z + R * cos(a)), [(u * q, v * q * s) for u, v in ((.0006, -1.), (.55, -.84), (.90, -.44), (1., .0), (.92, .40), (.58, .82), (.0006, 1.))], "Farsk", (cos(b), rng.uniform(-.4, .4), sin(b)), (9, 6, 4), vrid=b)
+        dill(m, x, y + .128, z, rng, 6, (.05, .05)), dill(m, x, y + .108, z, rng, 6, (.10, .10))
     for x, z in ((.42, .04), (-2.02, -.02)):                                # kannor med saft
-        svarv_vid(m, x, z, [kurva([(.058, y), (.074, y + .05), (.068, y + .13), (.044, y + .18), (.050, y + .215)], 3), [(.050, y + .215), (.044, y + .214), (.040, y + .17), (.001, y + .165)]], "MuggVit", L01)
-        ror(m, kurva([(x + .046, y + .20, z), (x + .098, y + .185, z), (x + .104, y + .11, z), (x + .070, y + .07, z)], 3), lambda t: .0065, "MuggVit", L01, (6, 4, 3))
-    for x in (-.40, 2.02):                                                  # björklöv och ängsblommor i glasburk
-        svarv_vid(m, x, 0, [[(.040, y), (.043, y + .008), (.043, y + .105), (.036, y + .125)], [(.036, y + .125), (.033, y + .124), (.001, y + .100)]], "MuggBla", L01)
-        for k in range(9):
-            a, h, r = k * 2.4, rng.uniform(.13, .24), rng.uniform(.03, .11)
-            p1 = (x + r * sin(a), y + .11 + h, r * cos(a))
-            stjalk(m, (x + .012 * sin(a), y + .10, .012 * cos(a)), p1, .004, (0., .10))
-            ax_ = Vector((.5 * sin(a) * r / .11, 1, .5 * cos(a) * r / .11)).normalized()
-            (prastkrage if k % 3 else smorblomma)(m, p1, ax_, rng, .10)
-        for k in range(6):
-            a = k * 1.05 + .4
-            gras(m, (x + .015 * sin(a), y + .10, .015 * cos(a)), rng.uniform(.11, .17), rng)
+        rund(m, x, z, kurva([(.058, y), (.074, y + .05), (.068, y + .13), (.044, y + .18), (.050, y + .215)], 4), "MuggVit")
+        rund(m, x, z, [(.050, y + .215), (.047, y + .2165), (.044, y + .215), (.040, y + .17)], "MuggVit", V=[.97, 1, .97, .6]), rund(m, x, z, [(.040, y + .17), (.0004, y + .168)], "Saft")
+        kn = kurva([(x + .046, y + .20, z), (x + .098, y + .185, z), (x + .104, y + .11, z), (x + .070, y + .07, z)], 4)
+        for l in L01:
+            nat(m, [[Vector(p) + Vector((0, .0065 * cos(b), .0065 * sin(b))) if 3 < j < len(kn) - 2 else Vector(p) + Vector((.0055 * cos(b), .0055 * cos(b), .0065 * sin(b))) for b in (2 * pi * i / 7 for i in range(8))] for j, p in enumerate(kn)], "MuggVit", l, -1, None, lambda j, i: (.3 + .05 * i, .2 + .03 * j), True)
+    buketten(m, -.40, y, 0, rng), buketten(m, 2.02, y, 0, rng)
+    sillfat(m, -.80, y, .01, rng), sillfat(m, 1.62, y, -.02, rng)
+    knackebrod(m, -1.55, y, .03, rng), knackebrod(m, .78, y, -.02, rng)
+    jordgubbar(m, .05, y, -.01, rng)
     m.build()
 
 
@@ -257,9 +417,13 @@ def brunn():
     for i in range(10):
         x = -br * .93 + .1645 * i + .01
         d = math.sqrt(max(.02, br * br - x * x))
+        n1 = len(m.f)
         m.box(x - .080, x + .080, H + .028, H + .062, -d + rng.uniform(-.008, .008), d + rng.uniform(-.008, .008), TR, ALL, None)
+        langs(m, n1, (0, 0, 1), rng)
     for z in (-.36, .36):
+        n1 = len(m.f)
         m.box(-.66, .66, H + .062, H + .092, z - .05, z + .05, TR, L01, None)
+        langs(m, n1, (1, 0, 0), rng)
     m.box(-.68, .68, H, H + .062, -.68, .68, {"*": None}, col="wood")
     for sx in (-1, 1):
         ror(m, [(sx * .22, H + .064, .0), (sx * .22, H + .10, .02), (sx * .22, H + .10, .13), (sx * .22, H + .064, .15)], lambda t: .009, "TorgJarn", L01, (6, 4, 3))

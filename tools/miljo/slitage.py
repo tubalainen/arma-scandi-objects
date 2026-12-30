@@ -19,7 +19,7 @@ GRUPP = {                                                                   # gr
 JARN = ("AnkarJarn", "TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
 TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit", "Timmer", "TimmerMork", "BryggPale", "AlgPale")
 LJUS = lambda t: 1.9 if t in JARN else 1.3                                  # kartan får bara mörka ned (se mala): grundfärgen höjs så mycket i materialet
-UNDAN = ("Torv", "Aska", "Kol", "SotJarn", "BojGlas", "Rep", "TimmerAnde", "MilText", "Linne", "Porslin", "MuggBla", "MuggVit", "BestickMatt", "HinkZink", "Vx", "Blom", "Syren", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "TorgVara", "KlockVisare", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
+UNDAN = ("Torv", "FogMossa", "Aska", "Kol", "SotJarn", "BojGlas", "Rep", "TimmerAnde", "MilText", "Linne", "Porslin", "MuggBla", "MuggVit", "BestickMatt", "HinkZink", "Vx", "Blom", "Syren", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "TorgVara", "ByVara", "KlockVisare", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
 GOMT = .012                                                                 # hörnbit i kartan för allt som ligger under marken
 
 
@@ -328,6 +328,12 @@ def mala(IN, grupp):
     text = grav                                        # texten ska gå att läsa på nära håll
     mitt = text * sm(.10, .30, y / np.maximum(otopp[O], .1)) * (1 - sm(.86, .97, y / np.maximum(otopp[O], .1)))
     mossa = mossa * (mitt < .5)                                              # laven glesas ut med tröskeln ovan: halv styrka syns inte i spelet
+    eld = np.array([o == "Eldstad" for o in obj])[O] & sten                  # stenringen: ingen mossa mot elden, sot där i stället
+    rad_ = np.hypot(x, z)
+    inat = -(N[:, 0] * x + N[:, 1] * z) / np.maximum(rad_, .05)              # vänd mot elden
+    sot = eld * np.clip(sm(-.25, .35, inat) + sm(.60, .48, rad_), 0, 1) * (rad_ < .80)
+    mossa, lav = mossa * (1 - sm(.05, .30, sot)), lav * (1 - sm(.05, .30, sot))
+    mul(sot * np.clip(.62 + .55 * (mel - .5) + .25 * (1 - sm(.02, .16, y)), 0, 1), (.13, .125, .12))
     # järn: matt, damm i vrårna, en antydan rost där delar möts och nertill
     j = jarn.astype("f4")
     mul(j * .75 * sm(.30, .75, 1 - stort), (.58, .57, .52))

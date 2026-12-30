@@ -218,7 +218,7 @@ def torg():
 
 
 BYMOD = ("Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")
-BYTEX = tuple(f"{g}_{k}" for g in ("Byn", "Vatten") for k in ("MCR", "MASK")) + ("Syren_BCR", "Syren_A")
+BYTEX = tuple(f"{g}_{k}" for g in ("Byn", "Vatten") for k in ("MCR", "MASK")) + ("Syren_BCR", "Syren_A", "ByVara_BCR", "ByVara_NMO")
 
 
 def by():

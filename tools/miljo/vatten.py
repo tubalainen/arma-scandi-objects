@@ -11,21 +11,23 @@ from fontan import ALL, L0, L01, TILE, GM, sin, cos, pi, Vector, mid, kurva, ror
 from torget import kula, svarv_vid, lada, rund_ring  # noqa: E402
 from vaxter import knol  # noqa: E402
 from vaxtbas import gras, r, kort  # noqa: E402
-from stadspark import lodrat, kluven, bekla  # noqa: E402
+from stadspark import lodrat, langs, kluven, bekla  # noqa: E402
 from kyrkogard import ny  # noqa: E402
+import by_tex  # noqa: E402
 L1, L2 = (1,), (2,)
-SY = [r("Syren", 256 * k + 24, 30, 256 * k + 232, 511, 512) for k in (0, 1)]
+SY = [r("Syren", 256 * k + 4, 4, 256 * k + 252, 511, 512) for k in (0, 1)]
 TI = lambda *a, fot="ner": r("VxSyren", *a, 512, 256, fot)
 SYREN = (TI(178, 14, 365, 195), TI(374, 0, 512, 150), TI(180, 140, 365, 254), TI(374, 100, 512, 215))
 
 
-def stock(m, a, b, r0, r1, mat, rng, andar="TimmerAnde", kant=(10, 7, 4), lods=ALL, krok=.012, col=True):
+def stock(m, a, b, r0, r1, mat, rng, andar=("Ring1", "Ring2", "RingGra"), kant=(10, 7, 4), lods=ALL, krok=.012, col=True):
     """Rund stock med sågade ändar."""
     a, b = Vector(a), Vector(b)
     d = (b - a).normalized()
     u = d.orthogonal().normalized()
     w = d.cross(u)
-    f1, f2, k = rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(-krok, krok)
+    f1, f2, k, o1, o2 = rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(-krok, krok), rng.random(), rng.random()
+    ring = andar if isinstance(andar, str) else "RingGra" if mat.startswith(("GardTraMork", "TimmerMork")) else rng.choice(andar)
     for l in lods:
         n, st = kant[l], (4, 2, 1)[l]
         G = []
@@ -34,11 +36,19 @@ def stock(m, a, b, r0, r1, mat, rng, andar="TimmerAnde", kant=(10, 7, 4), lods=A
             p = a.lerp(b, t) + u * (k * sin(pi * t))
             R = (r0 + (r1 - r0) * t)
             G.append([tuple(p + (u * cos(q) + w * sin(q)) * (R * (1 + .035 * sin(2 * q + f1) + .02 * sin(5 * q + f2 + 3 * t)))) for q in (2 * pi * i / n for i in range(n))])
+        n0 = len(m.f)
         yta(m, G, mat, l, -1)
+        for q in range(n0, len(m.f)):                                       # ådringen löper längs stocken, varje stock har sin egen bit av texturen
+            P, uv, *resten = m.f[q]
+            m.f[q] = (P, [(x + o1, y + o2) if mat.startswith(("Gard", "StangTra")) else (y + o1, x + o2) for x, y in uv], *resten)
         for g, dd in ((G[0], -d), (G[-1], d)):
             P = g if (Vector(g[1]) - Vector(g[0])).cross(Vector(g[2]) - Vector(g[0])).dot(dd) > 0 else g[::-1]
             c = sum((Vector(p) for p in P), Vector()) / n
-            m.face(P, [((Vector(p) - c).dot(u) / .5 + .5, (Vector(p) - c).dot(w) / .5 + .5) for p in P], tuple(dd), andar, (l,))
+            if isinstance(andar, str):
+                m.face(P, [((Vector(p) - c).dot(u) / .5 + .5, (Vector(p) - c).dot(w) / .5 + .5) for p in P], tuple(dd), andar, (l,))
+            else:                                                           # årsringar, ringarna fyller hela änden
+                R_ = max((Vector(p) - c).length for p in P) * 2.04
+                m.face(P, [by_tex.uv(ring, (Vector(p) - c).dot(u) / R_ + .5, (Vector(p) - c).dot(w) / R_ + .5) for p in P], tuple(dd), "ByVara", (l,))
     if col:
         Q = [[tuple(p + (u * x + w * y) * R * .92) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for p, R in ((a, r0), (b, r1))]
         m.col.append(([Q[0], Q[1]] + [[Q[0][i], Q[0][(i + 1) % 4], Q[1][(i + 1) % 4], Q[1][i]] for i in range(4)], mid(Q[0] + Q[1]), GM["wood"]))
@@ -62,18 +72,23 @@ def vindskydd():
             kluven(m, (x, -.30, z), (.24, .48, .24), rng, rng.choice(("RestSten", "RestStenRod")), ALL, vrid=rng.uniform(0, 3), lut=.08)
     r0 = .092
     tak = lambda z: HB + (HF - HB) * (z + D) / (2 * D)                       # takets underkant
-    lag = 0
-    y = .24
+    y, STEG = .24, .160                                                     # stockarna ligger tätt, med mossa i fogarna
+    mossa = lambda x0, x1, y, z0, z1: m.box(x0, x1, y - .046, y + .046, z0, z1, "FogMossa", ALL, None)
     while y < HF - .05:                                                     # sidorna: liggande stockar som blir kortare uppåt mot taket
         zb = max(-D, -D + (y + .10 - HB) / (HF - HB) * 2 * D) if y + .10 > HB else -D
         for sx in (-1, 1):
             R = r0 * rng.uniform(.93, 1.06)
             stock(m, (sx * B, y, zb - (.20 if zb == -D else .02)), (sx * B, y, D + rng.uniform(.10, .20)), R, R * .96, rng.choice((T, T, "TimmerMork")), rng)
-        if y + .09 < HB:                                                    # bakväggen, en halv stock högre
-            R = r0 * rng.uniform(.93, 1.06)
-            stock(m, (-B - .20, y + r0 * .95, -D), (B + .20, y + r0 * .95, -D), R, R * .95, rng.choice((T, T, "TimmerMork")), rng)
-        y += r0 * 1.90
-        lag += 1
+            if y + STEG < HF - .05:
+                mossa(sx * B - .070, sx * B + .070, y + STEG / 2, zb + .05, D + .07)
+        y += STEG
+    nb = round((HB + .06 - .155 - (.24 + STEG / 2)) / STEG)                 # bakväggen, en halv stock högre, ända upp mot takåsen
+    for i in range(nb + 1):
+        yb = .24 + STEG / 2 + (HB + .06 - .155 - .24 - STEG / 2) * i / nb
+        R = r0 * rng.uniform(.95, 1.06)
+        stock(m, (-B - .20, yb, -D), (B + .20, yb, -D), R, R * .97, rng.choice((T, T, "TimmerMork")), rng)
+        mossa(-B - .10, B + .10, yb + .079, -D - .070, -D + .070)
+    mossa(-B - .10, B + .10, .24, -D - .070, -D + .070)
     stock(m, (-B - .20, .20, D), (B + .20, .20, D), .10, .095, T, rng)      # syllen fram
     for sx in (-1, 1):                                                      # stolpar fram bär takåsen
         stock(m, (sx * (B - .19), .10, D - .02), (sx * (B - .19), HF - .05, D - .02), .080, .072, T, rng)
@@ -83,7 +98,9 @@ def vindskydd():
     n0 = len(m.f)
     for i in range(12):                                                     # golvet: brits av plank
         z = -D + .16 + .198 * i
+        n1 = len(m.f)
         m.box(-B + .09, B - .09, .345, .385, z - .095, z + .095, "BroTra", ALL, None)
+        langs(m, n1, (1, 0, 0), rng)
     m.box(-B + .08, B - .08, -.05, .385, -D + .06, D + .02, {"*": None}, col="wood")
     m.box(-B + .09, B - .09, .02, .34, D - .005, D + .018, "BroTra", ALL, None)
     ut_ = .42                                                               # taket: brädor på längden med näver och torv ovanpå
@@ -95,7 +112,9 @@ def vindskydd():
     for i in range(19):
         x0, x1 = -B - .36 + (2 * B + .72) * i / 19, -B - .36 + (2 * B + .72) * (i + 1) / 19 - .008
         e = rng.uniform(-.015, .02)
+        n1 = len(m.f)
         platta(m, [P(x0, -D - ut_, .024), P(x1, -D - ut_, .024), P(x1, D + ut_ + e, .024), P(x0, D + ut_ + e, .024)], .024, rng.choice(("GardTra", "BroTra", "GardTraLjus")), ALL, None)
+        langs(m, n1, (0, HF - HB, 2 * D), rng)
     platta(m, [P(-B - .36, -D - ut_, .15), P(B + .36, -D - ut_, .15), P(B + .36, D + ut_, .15), P(-B - .36, D + ut_, .15)], .17, {"*": None}, ALL, "wood")
     for l, (nx, nz) in ((0, (22, 16)), (1, (10, 7)), (2, (3, 2))):          # torven
         hj = lambda x, z: .105 + .022 * sin(2.7 * x + 1) * sin(3.1 * z) + .014 * sin(7 * x + 4 * z)
@@ -111,8 +130,8 @@ def vindskydd():
                 m.face(Q, [((p[0] + p[2]) / TILE, p[1] / TILE) for p in Q], tuple(q), "Torv", (l,))
     for z, s in ((D + ut_ - .03, 1), (-D - ut_ + .03, -1)):                  # mullbräda som håller torven
         a, b = P(-B - .38, z, .10), P(B + .38, z, .10)
-        m.beam(a, b, .13, .032, "GardTraMork", ALL, None)
-    for _ in range(150):                                                    # gräs på taket
+        m.beam(a, b, .032, .15, "GardTraMork", ALL, None)
+    for _ in range(300):                                                    # gräs på taket
         x, z = rng.uniform(-B - .28, B + .28), rng.uniform(-D - ut_ + .10, D + ut_ - .10)
         gras(m, P(x, z, .095), rng.uniform(.07, .20), rng, ax=rng.random() < .15)
     m.build()
@@ -134,11 +153,11 @@ def eldstad():
     for sx in (-1, 1):                                                      # järnställning med galler
         ror(m, [(sx * .47, -.30, 0), (sx * .47, .46, 0)], lambda t: .010, "TorgJarn", ALL, (6, 4, 3))
     ror(m, [(-.50, .46, 0), (.50, .46, 0)], lambda t: .009, "TorgJarn", ALL, (6, 4, 3))
-    for x in (-.16, .16):                                                   # krokar och kaffepanna
+    for x in (0, .24):                                                   # krokar och kaffepanna
         ror(m, [(x, .468, 0), (x, .40, .0), (x, .385, .012)], lambda t: .004, "TorgJarn", L0, (5, 4, 3))
-    svarv_vid(m, -.16, 0, [kurva([(.070, .175), (.082, .19), (.078, .26), (.052, .315)], 3), [(.052, .315), (.054, .322), (.020, .338), (.010, .350), (.001, .352)]], "SotJarn", L01)
-    ror(m, [(-.16 + .062 * cos(t), .315 + .078 * sin(t), 0) for t in (pi * i / 8 for i in range(9))], lambda t: .0035, "SotJarn", L01, (5, 4, 3))
-    ror(m, [(-.232, .225, 0), (-.275, .27, 0), (-.29, .315, 0)], lambda t: .013 - .005 * t, "SotJarn", L01, (6, 4, 3))
+    svarv_vid(m, 0, 0, [kurva([(.070, .175), (.082, .19), (.078, .26), (.052, .315)], 3), [(.052, .315), (.054, .322), (.020, .338), (.010, .350), (.001, .352)]], "SotJarn", L01)
+    ror(m, [(.062 * cos(t), .315 + .078 * sin(t), 0) for t in (pi * i / 8 for i in range(9))], lambda t: .0035, "SotJarn", L01, (5, 4, 3))
+    ror(m, [(-.072, .225, 0), (-.115, .27, 0), (-.13, .315, 0)], lambda t: .013 - .005 * t, "SotJarn", L01, (6, 4, 3))
     for a, L in ((pi / 2, 1.55), (-pi / 2, 1.55)):                           # sittstockar på var sida
         c = Vector((sin(a) * 1.42, .16, 0))
         stock(m, tuple(c + Vector((.05, 0, -L / 2))), tuple(c + Vector((-.05, 0, L / 2))), .175, .160, "Timmer", rng, kant=(14, 9, 5))
@@ -156,11 +175,15 @@ def brygga():
     for i in range(n):
         z = -L + 2 * L * (i + .5) / n
         e = rng.uniform(-.012, .012)
+        n1 = len(m.f)
         m.box(-B + e, B + e, Y - .032 + rng.uniform(-.0015, .0015), Y, z - L / n + .006, z + L / n - .006, rng.choice(("BroTra", "BroTra", "GardTra", "GardTraLjus")), L01, None)
+        langs(m, n1, (1, 0, 0), rng)
     m.box(-B, B, Y - .032, Y - .001, -L, L, "BroTra", L2, None)
     m.box(-B, B, Y - .06, Y, -L, L, {"*": None}, col="wood")
+    n1 = len(m.f)
     for x in (-.68, 0, .68):                                                # bärlinor
         m.box(x - .038, x + .038, Y - .20, Y - .033, -L + .02, L - .02, "BroTra", ALL, None)
+    langs(m, n1, (0, 0, 1), rng)
     for i, z in enumerate((-3.4, -1.2, 1.1, 3.55)):                          # pålar som går ned i botten
         for sx in (-1, 1):
             h = Y + (.52 if i == 3 else -.02)
@@ -170,6 +193,7 @@ def brygga():
         m.box(-B - .16, B + .16, Y - .345, Y - .205, z - .115, z - .080, "BroTra", ALL, None)
     for sx in (-1, 1):                                                      # avbärare längs kanten
         m.box(sx * (B + .001) - .018, sx * (B + .001) + .018, Y - .17, Y - .035, -L, L, "GardTraMork", ALL, None)
+    langs(m, len(m.f) - 36, (0, 0, 1), rng, ("GardTraMork",))
     # badstegen i slutet: bockade rör och trappsteg i trä
     for sx in (-1, 1):
         x = sx * .27
@@ -315,6 +339,8 @@ def bersa():
         return (rad * sin(a), max(.02, y * (.86 + .14 * slut ** .5) * (1 + .05 * sin(4 * a + 2)) + nny * b), rad * cos(a)), Vector((nd * sin(a), nny, nd * cos(a))).normalized()
     yt = RM * (2 * pi - 2 * OPP) * (2 * H + 2 * HB)
     bekla(m, [(f, yt)], rng, .85, SYREN, SYREN, 0.)
+    for v0, v1 in ((.0, .26), (.80, 1.)):                                   # tätare nertill, där den mörka kärnan annars syns
+        bekla(m, [(lambda u, v, v0=v0, v1=v1: f(u, v0 + (v1 - v0) * v), yt * (v1 - v0))], rng, .9, SYREN, SYREN, 0.)
     for s in (-1, 1):                                                       # gavlarna vid öppningen
         a = s * OPP
         g = lambda u, v, a=a, s=s: ((( RM + HB * .62 * (2 * u - 1)) * sin(a), .05 + H * .84 * v, (RM + HB * .62 * (2 * u - 1)) * cos(a)), Vector((-s * cos(a), 0, s * sin(a))))
@@ -333,21 +359,22 @@ def bersa():
             v, R = rng.uniform(a, b), RM + rng.uniform(-.24, .24)
             p = Vector((R * sin(v), -.35, R * cos(v)))
             ror(m, [tuple(p), tuple(p + Vector((rng.uniform(-.05, .05), .55, rng.uniform(-.05, .05)))), tuple(p + Vector((rng.uniform(-.14, .14), 1.05, rng.uniform(-.14, .14))))], lambda t: .026 - .008 * t, "GardTraMork", L01, (6, 4, 3))
-    for i in range(150):                                                    # blomklasarna, mest upptill och på solsidan
-        u, v = rng.random(), rng.triangular(.10, .90, .42)
+    for i in range(250):                                                    # blomklasarna, mest upptill och på solsidan
+        u, v = rng.random(), rng.triangular(.12, .88, .46)
         p, no = f(u, v)
         p, no = Vector(p), Vector(no)
         d = (no + Vector((rng.uniform(-.25, .25), rng.uniform(.5, 1.3), rng.uniform(-.25, .25)))).normalized()
-        for k in range(1 if i % 3 else 2):
-            dd = (d + Vector((rng.uniform(-.4, .4), 0, rng.uniform(-.4, .4))) * k).normalized()
-            Lk = rng.uniform(.15, .23)
+        sida = d.cross(Vector((rng.uniform(-1, 1), .3, rng.uniform(-1, 1)))).normalized()
+        for k in range(2 if i % 4 else 1):
+            dd = (d + sida * (.42 if k else -.42) * (i % 4 > 0)).normalized()       # två och två i skottets spets
+            Lk = rng.uniform(.14, .21)
             c = p + no * .06 + dd * Lk
             lo = ALL if i % 2 and not k else L01
             v0 = rng.uniform(0, pi)
             o = dd.orthogonal().normalized()
             for q in range(3):                                              # tre korsade kort per klase
                 h = v0 + q * pi / 3
-                kort(m, p + no * .02, dd, o * cos(h) + dd.cross(o) * sin(h), Lk * 1.25, SY[(i + k) % 2], (.12, .34), tuple(l for l in lo if q == 0 or l < 2 and q < 3 - l), None, 0, 1, 0, .35, no)
+                kort(m, p + no * .02, dd, o * cos(h) + dd.cross(o) * sin(h), Lk * 1.12, SY[(i + k) % 2], (.12, .34), tuple(l for l in lo if q == 0 or l < 2 and q < 3 - l), Lk * .80, 0, 1, 0, .35, no)
     V_ = "PavVit"                                                           # trädgårdsbord och tre bänkar, avskavd vit färg
     F.VARV = (22, 14, 8)
     svarv_vid(m, 0, -.10, [[(.46, .690), (.475, .695), (.475, .722), (.462, .728)], [(.462, .728), (.001, .728)], [(.001, .690), (.46, .690)]], V_)

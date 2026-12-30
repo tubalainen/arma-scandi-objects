@@ -97,6 +97,18 @@ def lodrat(m, n0, mats):
             m.f[i] = (P, [(v, u) for u, v in uv], n, mat, *resten)
 
 
+def langs(m, n0, axel, rng, mats=None):
+    """Ådringen längs virket: hela brädan får en enda sammanhängande bit av texturen, och varje bräda en egen bit. axel = virkets riktning."""
+    a, o1, o2 = Vector(axel).normalized(), rng.random(), rng.random()
+    for i in range(n0, len(m.f)):
+        P, uv, n, mat, *resten = m.f[i]
+        n_ = Vector(n)
+        if (mats and mat not in mats) or abs(n_.dot(a)) > .8:
+            continue
+        w = n_.cross(a).normalized()
+        m.f[i] = (P, [(Vector(p).dot(a) / TILE + o1, Vector(p).dot(w) / TILE + o2) for p in P], n, mat, *resten)
+
+
 # ---------------------------------------------------------------- musikpaviljongen
 GOLV, RP, TAKFOT, TOPP = .76, 3.28, 3.62, 5.55
 
