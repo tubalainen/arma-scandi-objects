@@ -69,7 +69,7 @@ SCR_SpawnPoint SOG_Spawn_10 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_
  }
 }
 SCR_SpawnPoint SOG_Spawn_11 : "{F26BA0860D54B7DF}Prefabs/MP/Spawning/SpawnPoint_CIV.et" {
- coords 1647.208 39.05 2840.555
+ coords 1650.099 39.05 2841.357
  angles 0 74.5 0
  m_Info SCR_UIInfo "{56B4CC4ECACA2C37}" {
   Name "11 Förskolans saker"

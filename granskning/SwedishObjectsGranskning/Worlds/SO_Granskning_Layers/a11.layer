@@ -1,528 +1,540 @@
 GenericEntity SOG_264 : "{361AC3669F277EC1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barmark.et" {
- coords 1662.588 38.903 2804.556
+ coords 1665.479 38.927 2805.358
  angles 0 164.5 0
 }
 GenericEntity SOG_265 : "{80EFACA10E6F43FD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Rod.et" {
- coords 1665.295 38.876 2804.673
+ coords 1668.186 38.916 2805.475
  angles 0 164.5 0
 }
 GenericEntity SOG_266 : "{71F1C61059269134}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Turkos.et" {
- coords 1666.914 38.894 2805.122
+ coords 1669.805 38.932 2805.924
  angles 0 164.5 0
 }
 GenericEntity SOG_267 : "{BF6206F7806E618D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.et" {
- coords 1668.573 38.874 2805.132
+ coords 1671.464 38.885 2805.933
  angles 0 164.5 0
 }
 GenericEntity SOG_268 : "{BE0361FDBEB32F36}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.et" {
- coords 1670.04 38.886 2805.538
+ coords 1672.931 38.884 2806.34
  angles 0 164.5 0
 }
 GenericEntity SOG_269 : "{A64BAA3C667A298A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.et" {
- coords 1671.506 38.885 2805.945
+ coords 1674.397 38.896 2806.747
  angles 0 164.5 0
 }
 GenericEntity SOG_270 : "{1FC1651ECB536AD6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.et" {
- coords 1672.973 38.884 2806.352
+ coords 1675.864 38.905 2807.153
  angles 0 164.5 0
 }
 GenericEntity SOG_271 : "{916A1AB0087D1E54}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Bla.et" {
- coords 1674.467 38.92 2807.067
+ coords 1677.358 38.956 2807.869
  angles 0 164.5 0
 }
 GenericEntity SOG_272 : "{1A27880D5F5F9D1B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Gron.et" {
- coords 1676.144 38.931 2807.532
+ coords 1679.035 38.96 2808.334
  angles 0 164.5 0
 }
 GenericEntity SOG_273 : "{4E598CBC68CE8E80}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bokhylla.et" {
- coords 1678.136 38.965 2807.984
+ coords 1681.026 38.943 2808.785
  angles 0 164.5 0
 }
 GenericEntity SOG_274 : "{2CED0DCB3831BD20}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord.et" {
- coords 1680.406 38.95 2808.668
+ coords 1683.297 38.962 2809.47
  angles 0 164.5 0
 }
 GenericEntity SOG_275 : "{EB268891F7B7E07A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.et" {
- coords 1682.721 38.953 2809.31
+ coords 1685.612 39 2810.112
  angles 0 164.5 0
 }
 GenericEntity SOG_276 : "{7EC576505881D661}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.et" {
- coords 1685.035 38.995 2809.952
+ coords 1687.926 38.962 2810.754
  angles 0 164.5 0
 }
 GenericEntity SOG_277 : "{B2394E2999BA7062}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.et" {
- coords 1660.083 39 2811.282
+ coords 1662.974 39 2812.084
  angles 0 164.5 0
 }
 GenericEntity SOG_278 : "{5C9FE0003FA0C64A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Cykelstall.et" {
- coords 1662.914 39 2811.745
+ coords 1665.805 39 2812.546
  angles 0 164.5 0
 }
 GenericEntity SOG_279 : "{48ABE09E33396007}Prefabs/Props/Nordic/Forskola/SO_Fsk_Docksang.et" {
- coords 1665.396 39 2812.516
+ coords 1668.287 39 2813.318
  angles 0 164.5 0
 }
 GenericEntity SOG_280 : "{7EC7849BABF74566}Prefabs/Props/Nordic/Forskola/SO_Fsk_Dockvagn.et" {
- coords 1667.004 39 2812.888
+ coords 1669.895 39 2813.69
  angles 0 164.5 0
 }
 GenericEntity SOG_281 : "{BF1717A973F4117C}Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_01.et" {
- coords 1668.671 39 2813.491
+ coords 1671.562 39 2814.292
  angles 0 164.5 0
 }
 GenericEntity SOG_282 : "{1D9487D9FF3F06B3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Golvlek_02.et" {
- coords 1670.85 39 2814.216
+ coords 1673.741 39 2815.018
  angles 0 164.5 0
 }
 GenericEntity SOG_283 : "{6C67F800A0ED7CC2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_01.et" {
- coords 1674.087 39 2816.844
+ coords 1676.978 39 2817.646
  angles 0 164.5 0
 }
 GenericEntity SOG_284 : "{E559B06A95521813}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_02.et" {
- coords 1679.412 39 2818.281
+ coords 1682.303 39 2819.083
  angles 0 164.5 0
 }
 GenericEntity SOG_285 : "{E797AF8C61E21370}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grasmatta_03.et" {
- coords 1659.116 39 2820.82
+ coords 1662.006 39 2821.621
  angles 0 164.5 0
 }
-GenericEntity SOG_286 : "{6D216CEC7D486191}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grind.et" {
- coords 1663.655 39 2819.892
+GenericEntity SOG_286 : "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et" {
+ coords 1666.246 39 2820.679
  angles 0 164.5 0
 }
-GenericEntity SOG_287 : "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et" {
- coords 1665.91 39 2820.586
+GenericEntity SOG_287 : "{AA3361D2D91541F9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker.et" {
+ coords 1668.345 39 2821.497
  angles 0 164.5 0
 }
-GenericEntity SOG_288 : "{AA3361D2D91541F9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker.et" {
- coords 1668.009 39 2821.404
+GenericEntity SOG_288 : "{05EBEE3DDC30CC25}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_02.et" {
+ coords 1670.679 39 2822.144
  angles 0 164.5 0
 }
-GenericEntity SOG_289 : "{05EBEE3DDC30CC25}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_02.et" {
- coords 1670.343 39 2822.051
+GenericEntity SOG_289 : "{B37432C80266A27B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_03.et" {
+ coords 1673.013 39 2822.791
  angles 0 164.5 0
 }
-GenericEntity SOG_290 : "{B37432C80266A27B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_03.et" {
- coords 1672.677 39 2822.698
+GenericEntity SOG_290 : "{83EF5F4B5EC52F0E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.et" {
+ coords 1675.347 39 2823.439
  angles 0 164.5 0
 }
-GenericEntity SOG_291 : "{83EF5F4B5EC52F0E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.et" {
- coords 1675.011 39 2823.345
+GenericEntity SOG_291 : "{4D5F3E97BBD31C59}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.et" {
+ coords 1677.681 39 2824.086
  angles 0 164.5 0
 }
-GenericEntity SOG_292 : "{4D5F3E97BBD31C59}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.et" {
- coords 1677.345 39 2823.993
+GenericEntity SOG_292 : "{A4E6D0A46BB50BF1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et" {
+ coords 1680.015 39 2824.733
  angles 0 164.5 0
 }
-GenericEntity SOG_293 : "{A4E6D0A46BB50BF1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.et" {
- coords 1679.678 39 2824.64
+GenericEntity SOG_293 : "{BA4191B535A7F742}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kalas.et" {
+ coords 1682.242 39 2825.443
  angles 0 164.5 0
 }
-GenericEntity SOG_294 : "{BA4191B535A7F742}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kalas.et" {
- coords 1681.906 39 2825.35
+GenericEntity SOG_294 : "{1888EA7036EAB060}Prefabs/Props/Nordic/Forskola/SO_Fsk_Klossar.et" {
+ coords 1684.353 39 2825.9
  angles 0 164.5 0
 }
-GenericEntity SOG_295 : "{EB02628F8D08C2D9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_01.et" {
- coords 1656.135 39 2826.216
+GenericEntity SOG_295 : "{CBD3A63E52C4CEA0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Koja.et" {
+ coords 1658.762 39 2827.058
  angles 0 164.5 0
 }
-GenericEntity SOG_296 : "{3D8E77AA0F2BA9E8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.et" {
- coords 1658.775 39 2826.949
+GenericEntity SOG_296 : "{3FC2DA8D7FCEE4F2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et" {
+ coords 1661.655 39 2828.034
  angles 0 164.5 0
 }
-GenericEntity SOG_297 : "{222F50942306F33E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et" {
- coords 1661.416 39 2827.681
+GenericEntity SOG_297 : "{7BA751A93DD0D1A6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et" {
+ coords 1663.956 39 2828.375
  angles 0 164.5 0
 }
-GenericEntity SOG_298 : "{1888EA7036EAB060}Prefabs/Props/Nordic/Forskola/SO_Fsk_Klossar.et" {
- coords 1663.742 39 2828.278
+GenericEntity SOG_298 : "{D5A4AD2A972B90C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et" {
+ coords 1665.805 39 2829.159
  angles 0 164.5 0
 }
-GenericEntity SOG_299 : "{CBD3A63E52C4CEA0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Koja.et" {
- coords 1665.837 39 2829.02
+GenericEntity SOG_299 : "{B26A9DABEF2B1C8E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et" {
+ coords 1667.592 39 2829.654
  angles 0 164.5 0
 }
-GenericEntity SOG_300 : "{3FC2DA8D7FCEE4F2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lashorna.et" {
- coords 1668.73 39 2829.996
+GenericEntity SOG_300 : "{3382AFDFA60E88ED}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_03.et" {
+ coords 1669.378 39 2830.15
  angles 0 164.5 0
 }
-GenericEntity SOG_301 : "{7BA751A93DD0D1A6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Lekspis.et" {
- coords 1671.03 39 2830.337
+GenericEntity SOG_301 : "{746FFC349F262BA2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.et" {
+ coords 1671.478 39 2830.743
  angles 0 164.5 0
 }
-GenericEntity SOG_302 : "{D5A4AD2A972B90C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_01.et" {
- coords 1672.88 39 2831.121
+GenericEntity SOG_302 : "{ACEFB3D7C7C7D33F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.et" {
+ coords 1674.369 39 2831.795
  angles 0 164.5 0
 }
-GenericEntity SOG_303 : "{B26A9DABEF2B1C8E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_02.et" {
- coords 1674.667 39 2831.616
+GenericEntity SOG_303 : "{93603C0CD021D173}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.et" {
+ coords 1677.619 39 2832.8
  angles 0 164.5 0
 }
-GenericEntity SOG_304 : "{3382AFDFA60E88ED}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrass_03.et" {
- coords 1676.453 39 2832.112
+GenericEntity SOG_304 : "{03C30700861268C1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et" {
+ coords 1681.427 39 2833.285
  angles 0 164.5 0
 }
-GenericEntity SOG_305 : "{746FFC349F262BA2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.et" {
- coords 1678.553 39 2832.705
+GenericEntity SOG_305 : "{EF05A5E12EB6367E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Picknickbord.et" {
+ coords 1656.827 39 2834.873
  angles 0 164.5 0
 }
-GenericEntity SOG_306 : "{ACEFB3D7C7C7D33F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.et" {
- coords 1654.33 39 2834.332
+GenericEntity SOG_306 : "{F795A7F905EA2E62}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.et" {
+ coords 1659.452 39 2835.496
  angles 0 164.5 0
 }
-GenericEntity SOG_307 : "{93603C0CD021D173}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.et" {
- coords 1657.58 39 2835.337
+GenericEntity SOG_307 : "{55FEB76CCB7632BE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sandleksaker.et" {
+ coords 1661.926 39 2835.962
  angles 0 164.5 0
 }
-GenericEntity SOG_308 : "{03C30700861268C1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.et" {
- coords 1661.388 39 2835.823
+GenericEntity SOG_308 : "{BB687F479C54520A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Serveringsvagn.et" {
+ coords 1664.022 39 2836.382
  angles 0 164.5 0
 }
-GenericEntity SOG_309 : "{EF05A5E12EB6367E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Picknickbord.et" {
- coords 1664.726 39 2837.064
+GenericEntity SOG_309 : "{F0ED5C1CB82088C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.et" {
+ coords 1666.428 39 2837.932
  angles 0 164.5 0
 }
-GenericEntity SOG_310 : "{F795A7F905EA2E62}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.et" {
- coords 1667.351 39 2837.687
+GenericEntity SOG_310 : "{CB80B23E74FDD79D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.et" {
+ coords 1668.67 39 2838.521
  angles 0 164.5 0
 }
-GenericEntity SOG_311 : "{55FEB76CCB7632BE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sandleksaker.et" {
- coords 1669.826 39 2838.153
+GenericEntity SOG_311 : "{1D39A6CF11B955D1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skotbord.et" {
+ coords 1670.355 39 2838.701
  angles 0 164.5 0
 }
-GenericEntity SOG_312 : "{BB687F479C54520A}Prefabs/Props/Nordic/Forskola/SO_Fsk_Serveringsvagn.et" {
- coords 1671.922 39 2838.573
+GenericEntity SOG_312 : "{00C95DC2FCEBE2BD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli.et" {
+ coords 1672.395 39 2838.699
  angles 0 164.5 0
 }
-GenericEntity SOG_313 : "{F0ED5C1CB82088C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.et" {
- coords 1674.328 39 2840.123
+GenericEntity SOG_313 : "{520CD6A01113AB18}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli_02.et" {
+ coords 1674.154 39 2839.187
  angles 0 164.5 0
 }
-GenericEntity SOG_314 : "{CB80B23E74FDD79D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.et" {
- coords 1676.569 39 2840.712
+GenericEntity SOG_314 : "{AE09BB7683F33B5D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.et" {
+ coords 1676.175 39 2839.82
  angles 0 164.5 0
 }
-GenericEntity SOG_315 : "{1D39A6CF11B955D1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skotbord.et" {
- coords 1651.544 39 2841.578
+GenericEntity SOG_315 : "{7EFB9660EB08C610}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tagbana.et" {
+ coords 1678.337 39 2840.433
  angles 0 164.5 0
 }
-GenericEntity SOG_316 : "{00C95DC2FCEBE2BD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli.et" {
- coords 1653.583 39 2841.576
+GenericEntity SOG_316 : "{ACAA1253696690F1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et" {
+ coords 1680.29 39 2841.182
  angles 0 164.5 0
 }
-GenericEntity SOG_317 : "{520CD6A01113AB18}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staffli_02.et" {
- coords 1655.343 39 2842.064
+GenericEntity SOG_317 : "{658BE1EEB70121FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et" {
+ coords 1654.342 39 2842.153
  angles 0 164.5 0
 }
-GenericEntity SOG_318 : "{AE09BB7683F33B5D}Prefabs/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.et" {
- coords 1657.364 39 2842.697
+GenericEntity SOG_318 : "{A5425623A068E067}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.et" {
+ coords 1656.076 39 2842.413
  angles 0 164.5 0
 }
-GenericEntity SOG_319 : "{7EFB9660EB08C610}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tagbana.et" {
- coords 1659.526 39 2843.31
+GenericEntity SOG_319 : "{17109B8CAC997706}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Rod.et" {
+ coords 1657.695 39 2842.862
  angles 0 164.5 0
 }
-GenericEntity SOG_320 : "{ACAA1253696690F1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Toalett.et" {
- coords 1661.479 39 2844.059
+GenericEntity SOG_320 : "{D5BBD8618C886098}Prefabs/Props/Nordic/Forskola/SO_Fsk_Utkladning.et" {
+ coords 1659.787 39 2843.216
  angles 0 164.5 0
 }
-GenericEntity SOG_321 : "{658BE1EEB70121FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Torkskap.et" {
- coords 1663.068 39 2844.573
+GenericEntity SOG_321 : "{779B6AC312C7B481}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Forrad.et" {
+ coords 1662.662 39 2845.01
  angles 0 164.5 0
 }
-GenericEntity SOG_322 : "{A5425623A068E067}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Gul.et" {
- coords 1664.802 39 2844.833
+GenericEntity SOG_322 : "{83AF0666628ED510}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Vagntak.et" {
+ coords 1666.803 39 2846.248
  angles 0 164.5 0
 }
-GenericEntity SOG_323 : "{17109B8CAC997706}Prefabs/Props/Nordic/Forskola/SO_Fsk_Trehjuling_Rod.et" {
- coords 1666.421 39 2845.282
+GenericEntity SOG_323 : "{1057207BD60C802B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m_B.et" {
+ coords 1674.799 39 2848.622
  angles 0 164.5 0
 }
-GenericEntity SOG_324 : "{6EA529C24D9390B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tvattstall.et" {
- coords 1668.648 39 2845.89
+GenericEntity SOG_324 : "{D1BCA51F71136891}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m.et" {
+ coords 1672.872 39 2848.088
  angles 0 164.5 0
 }
-GenericEntity SOG_325 : "{D5BBD8618C886098}Prefabs/Props/Nordic/Forskola/SO_Fsk_Utkladning.et" {
- coords 1671.056 39 2846.341
+GenericEntity SOG_325 : "{6D216CEC7D486191}Prefabs/Props/Nordic/Forskola/SO_Fsk_Grind.et" {
+ coords 1671.277 39 2847.645
  angles 0 164.5 0
 }
-GenericEntity SOG_326 : "{779B6AC312C7B481}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Forrad.et" {
- coords 1673.931 39 2848.135
+GenericEntity SOG_326 : "{ABA21D3A23651BA1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_1m.et" {
+ coords 1670.164 39 2847.337
  angles 0 164.5 0
 }
-GenericEntity SOG_327 : "{83AF0666628ED510}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Vagntak.et" {
- coords 1650.589 39 2849.846
+GenericEntity SOG_327 : "{D5CFC87C735F9D06}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_Stolpe.et" {
+ coords 1669.682 39 2847.203
  angles 0 164.5 0
 }
-SCR_DestructibleEntity SOG_X_a11_1 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1665.222 0 2852.985
+StaticModelEntity SOG_X_a11_1 : "{E2971F2C529A6F83}Prefabs/Structures/Walls/Concrete/SilageWall_01/SilageWall_01_5m_M1.et" {
+ coords 1656.832 0 2850.385
+ angles 0 164.5 0
+}
+GenericEntity SOG_328 : "{E6630703334E8E64}Prefabs/Props/Nordic/Forskola/SO_Fsk_Alfabet.et" {
+ coords 1654.487 40.55 2849.672
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_2 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1662.331 0 2852.184
+ coords 1669.454 0 2854.265
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_3 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1659.44 0 2851.382
+ coords 1666.563 0 2853.463
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_4 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1656.549 0 2850.58
- angles 0 164.5 0
-}
-GenericEntity SOG_328 : "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et" {
- coords 1654.472 40.55 2849.947
- angles 0 164.5 0
-}
-GenericEntity SOG_329 : "{CEFFBDC31B5AB59B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.et" {
- coords 1655.05 40.55 2850.107
- angles 0 164.5 0
-}
-GenericEntity SOG_330 : "{E6630703334E8E64}Prefabs/Props/Nordic/Forskola/SO_Fsk_Alfabet.et" {
- coords 1657.122 40.55 2850.682
- angles 0 164.5 0
-}
-GenericEntity SOG_331 : "{38027FFE24D2DCD3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.et" {
- coords 1659.853 40.549 2851.439
- angles 0 164.5 0
-}
-GenericEntity SOG_332 : "{45E01BEDA96A81CE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et" {
- coords 1661.42 40.55 2851.873
- angles 0 164.5 0
-}
-GenericEntity SOG_333 : "{B402C566A777F1DC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Handdukar.et" {
- coords 1662.757 39 2852.244
- angles 0 164.5 0
-}
-GenericEntity SOG_334 : "{80A89C3993C23DE2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et" {
- coords 1664.107 40.529 2852.602
+ coords 1663.672 0 2852.661
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_5 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1658.689 0 2859.028
+ coords 1660.781 0 2851.86
+ angles 0 164.5 0
+}
+GenericEntity SOG_329 : "{08BC4DCF5EDB4945}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.et" {
+ coords 1658.177 40.55 2851.082
+ angles 0 164.5 0
+}
+GenericEntity SOG_330 : "{CEFFBDC31B5AB59B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.et" {
+ coords 1658.594 40.55 2851.195
+ angles 0 164.5 0
+}
+GenericEntity SOG_331 : "{38027FFE24D2DCD3}Prefabs/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.et" {
+ coords 1659.673 40.55 2851.483
+ angles 0 164.5 0
+}
+GenericEntity SOG_332 : "{45E01BEDA96A81CE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.et" {
+ coords 1661.469 40.55 2851.992
+ angles 0 164.5 0
+}
+GenericEntity SOG_333 : "{B402C566A777F1DC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Handdukar.et" {
+ coords 1662.718 39 2852.336
+ angles 0 164.5 0
+}
+GenericEntity SOG_334 : "{80A89C3993C23DE2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Hyllplan.et" {
+ coords 1665.044 40.529 2852.954
+ angles 0 164.5 0
+}
+GenericEntity SOG_335 : "{EB02628F8D08C2D9}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_01.et" {
+ coords 1667.929 39 2853.776
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_6 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1655.798 0 2858.227
+ coords 1661.491 0 2860.151
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_7 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1652.907 0 2857.425
+ coords 1658.6 0 2859.349
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_8 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1650.017 0 2856.623
- angles 0 164.5 0
-}
-GenericEntity SOG_335 : "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et" {
- coords 1648.35 40.537 2856.104
- angles 0 164.5 0
-}
-GenericEntity SOG_336 : "{5605A3DDC19849C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_02.et" {
- coords 1650.094 40.537 2856.587
- angles 0 164.5 0
-}
-GenericEntity SOG_337 : "{C933967D6E259686}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_03.et" {
- coords 1651.838 40.538 2857.071
- angles 0 164.5 0
-}
-GenericEntity SOG_338 : "{2A511E4721FCF730}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_04.et" {
- coords 1653.582 40.538 2857.555
- angles 0 164.5 0
-}
-GenericEntity SOG_339 : "{A583378AFE1CF772}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et" {
- coords 1654.801 40.55 2857.893
- angles 0 164.5 0
-}
-GenericEntity SOG_340 : "{BAEF14D42E2E90B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et" {
- coords 1656.064 40.55 2858.243
- angles 0 164.5 0
-}
-GenericEntity SOG_341 : "{401F99A99378DB31}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.et" {
- coords 1657.326 40.55 2858.593
- angles 0 164.5 0
-}
-GenericEntity SOG_342 : "{DC55C972ADD8A7AE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et" {
- coords 1658.02 40.55 2858.785
+ coords 1655.709 0 2858.548
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_9 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1671.388 0 2862.633
+ coords 1652.818 0 2857.746
+ angles 0 164.5 0
+}
+GenericEntity SOG_336 : "{3D8E77AA0F2BA9E8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.et" {
+ coords 1651.294 39 2857.257
+ angles 0 164.5 0
+}
+GenericEntity SOG_337 : "{222F50942306F33E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.et" {
+ coords 1654.184 39 2858.059
+ angles 0 164.5 0
+}
+GenericEntity SOG_338 : "{7FB46E3468EAEB65}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_01.et" {
+ coords 1657.076 40.538 2858.858
+ angles 0 164.5 0
+}
+GenericEntity SOG_339 : "{5605A3DDC19849C7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_02.et" {
+ coords 1659.967 40.538 2859.66
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_10 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1668.497 0 2861.831
+ coords 1674.309 0 2863.326
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_11 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1665.606 0 2861.03
+ coords 1671.418 0 2862.524
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_12 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1662.715 0 2860.228
- angles 0 164.5 0
-}
-GenericEntity SOG_343 : "{9FC1307515E02B04}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.et" {
- coords 1660.803 40.55 2859.64
- angles 0 164.5 0
-}
-GenericEntity SOG_344 : "{8CC9E2961DD60000}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et" {
- coords 1661.496 40.55 2859.832
- angles 0 164.5 0
-}
-GenericEntity SOG_345 : "{D2DD023ECEF46523}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.et" {
- coords 1662.19 40.55 2860.025
- angles 0 164.5 0
-}
-GenericEntity SOG_346 : "{0C8FB8703E143733}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.et" {
- coords 1662.884 40.55 2860.217
- angles 0 164.5 0
-}
-GenericEntity SOG_347 : "{43EDEA8F8554BDD8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.et" {
- coords 1663.578 40.55 2860.41
- angles 0 164.5 0
-}
-GenericEntity SOG_348 : "{CE929645AD5DC4EC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.et" {
- coords 1664.272 40.55 2860.602
- angles 0 164.5 0
-}
-GenericEntity SOG_349 : "{ABA21D3A23651BA1}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_1m.et" {
- coords 1665.239 40.221 2860.819
- angles 0 164.5 0
-}
-GenericEntity SOG_350 : "{D1BCA51F71136891}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m.et" {
- coords 1667.004 40.221 2861.309
- angles 0 164.5 0
-}
-GenericEntity SOG_351 : "{1057207BD60C802B}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_2m_B.et" {
- coords 1669.251 40.221 2861.932
- angles 0 164.5 0
-}
-GenericEntity SOG_352 : "{D5CFC87C735F9D06}Prefabs/Props/Nordic/Forskola/SO_Fsk_Staket_Stolpe.et" {
- coords 1670.604 40.23 2862.307
+ coords 1668.527 0 2861.722
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_13 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1656.6 0 2866.56
+ coords 1665.636 0 2860.921
+ angles 0 164.5 0
+}
+GenericEntity SOG_340 : "{C933967D6E259686}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_03.et" {
+ coords 1664.112 40.538 2860.43
+ angles 0 164.5 0
+}
+GenericEntity SOG_341 : "{2A511E4721FCF730}Prefabs/Props/Nordic/Forskola/SO_Fsk_Malningar_04.et" {
+ coords 1666.661 40.538 2861.137
+ angles 0 164.5 0
+}
+GenericEntity SOG_342 : "{A583378AFE1CF772}Prefabs/Props/Nordic/Forskola/SO_Fsk_Matsedel.et" {
+ coords 1667.869 40.55 2861.478
+ angles 0 164.5 0
+}
+GenericEntity SOG_343 : "{BAEF14D42E2E90B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Siffror.et" {
+ coords 1669.566 40.55 2861.943
+ angles 0 164.5 0
+}
+GenericEntity SOG_344 : "{401F99A99378DB31}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.et" {
+ coords 1670.788 40.55 2862.29
+ angles 0 164.5 0
+}
+GenericEntity SOG_345 : "{DC55C972ADD8A7AE}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.et" {
+ coords 1671.851 40.55 2862.587
+ angles 0 164.5 0
+}
+GenericEntity SOG_346 : "{9FC1307515E02B04}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.et" {
+ coords 1672.473 40.55 2862.755
+ angles 0 164.5 0
+}
+GenericEntity SOG_347 : "{8CC9E2961DD60000}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.et" {
+ coords 1673.094 40.55 2862.922
+ angles 0 164.5 0
+}
+GenericEntity SOG_348 : "{D2DD023ECEF46523}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.et" {
+ coords 1673.713 40.55 2863.101
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_14 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1653.71 0 2865.758
+ coords 1659.504 0 2867.315
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_15 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1650.819 0 2864.957
+ coords 1656.614 0 2866.513
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_16 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1647.928 0 2864.155
- angles 0 164.5 0
-}
-GenericEntity SOG_353 : "{9EE8D866697B3710}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_01.et" {
- coords 1646.911 40.553 2863.815
- angles 0 164.5 0
-}
-GenericEntity SOG_354 : "{2A98D433E23D8CF2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_02.et" {
- coords 1649.526 40.553 2864.541
- angles 0 164.5 0
-}
-GenericEntity SOG_355 : "{3D96EFCF86C28877}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_03.et" {
- coords 1652.141 40.553 2865.266
- angles 0 164.5 0
-}
-GenericEntity SOG_356 : "{1CD57AC34C070743}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_04.et" {
- coords 1654.756 40.553 2865.991
+ coords 1653.723 0 2865.711
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_17 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1666.417 0 2869.332
+ coords 1650.832 0 2864.909
+ angles 0 164.5 0
+}
+GenericEntity SOG_349 : "{0C8FB8703E143733}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.et" {
+ coords 1648.529 40.55 2864.213
+ angles 0 164.5 0
+}
+GenericEntity SOG_350 : "{43EDEA8F8554BDD8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.et" {
+ coords 1649.307 40.55 2864.419
+ angles 0 164.5 0
+}
+GenericEntity SOG_351 : "{CE929645AD5DC4EC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.et" {
+ coords 1650.082 40.55 2864.64
+ angles 0 164.5 0
+}
+GenericEntity SOG_352 : "{9EE8D866697B3710}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_01.et" {
+ coords 1652.198 40.553 2865.221
+ angles 0 164.5 0
+}
+GenericEntity SOG_353 : "{2A98D433E23D8CF2}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_02.et" {
+ coords 1655.089 40.553 2866.023
+ angles 0 164.5 0
+}
+GenericEntity SOG_354 : "{3D96EFCF86C28877}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_03.et" {
+ coords 1657.98 40.553 2866.825
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_18 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1663.526 0 2868.53
+ coords 1672.123 0 2871.209
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a11_19 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1660.635 0 2867.729
+ coords 1669.232 0 2870.408
  angles 0 164.5 0
 }
-GenericEntity SOG_357 : "{ED7B6DF759F164FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.et" {
- coords 1659.459 40.553 2867.345
+SCR_DestructibleEntity SOG_X_a11_20 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1666.341 0 2869.606
  angles 0 164.5 0
 }
-GenericEntity SOG_358 : "{F31E2A42238A6393}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.et" {
- coords 1662.074 40.553 2868.07
+SCR_DestructibleEntity SOG_X_a11_21 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1663.45 0 2868.804
+ angles 0 164.5 0
+}
+GenericEntity SOG_355 : "{1CD57AC34C070743}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_04.et" {
+ coords 1661.925 40.553 2868.314
+ angles 0 164.5 0
+}
+GenericEntity SOG_356 : "{ED7B6DF759F164FF}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.et" {
+ coords 1664.816 40.553 2869.116
+ angles 0 164.5 0
+}
+GenericEntity SOG_357 : "{F31E2A42238A6393}Prefabs/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.et" {
+ coords 1667.707 40.553 2869.918
+ angles 0 164.5 0
+}
+GenericEntity SOG_358 : "{6EA529C24D9390B7}Prefabs/Props/Nordic/Forskola/SO_Fsk_Tvattstall.et" {
+ coords 1670.215 39 2870.613
  angles 0 164.5 0
 }
 GenericEntity SOG_359 : "{76E1D268D03D16F0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Veckoschema.et" {
- coords 1663.989 40.55 2868.601
+ coords 1671.355 40.55 2870.931
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a11_22 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1648.736 0 2872.466
  angles 0 164.5 0
 }
 GenericEntity SOG_360 : "{85A4CCA48DE7BFDD}Prefabs/Props/Nordic/Forskola/SO_Fsk_Whiteboard.et" {
- coords 1665.317 40.553 2868.97
- angles 0 164.5 0
-}
-GenericEntity SOG_X_a11_20 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1668.234 39 2870.244
- angles 0 164.5 0
-}
-GenericEntity SOG_361 : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
- coords 1667.752 39.898 2870.11
- angles 0 164.5 0
-}
-GenericEntity SOG_362 : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
- coords 1668.234 39.898 2870.244
- angles 0 164.5 0
-}
-GenericEntity SOG_363 : "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et" {
- coords 1668.716 39.898 2870.378
- angles 0 164.5 0
-}
-GenericEntity SOG_X_a11_21 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1643.601 39 2871.507
- angles 0 164.5 0
-}
-GenericEntity SOG_364 : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
- coords 1643.119 39.892 2871.373
- angles 0 164.5 0
-}
-GenericEntity SOG_365 : "{4BD3E60CD33CE36E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_02.et" {
- coords 1643.601 39.892 2871.507
- angles 0 164.5 0
-}
-GenericEntity SOG_366 : "{58756B1450B37C6E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_03.et" {
- coords 1644.082 39.892 2871.641
- angles 0 164.5 0
-}
-GenericEntity SOG_X_a11_22 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1646.286 39 2872.252
- angles 0 164.5 0
-}
-GenericEntity SOG_367 : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
- coords 1645.804 39.898 2872.118
- angles 0 164.5 0
-}
-GenericEntity SOG_368 : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
- coords 1646.286 39.898 2872.252
- angles 0 164.5 0
-}
-GenericEntity SOG_369 : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
- coords 1646.768 39.898 2872.385
+ coords 1647.211 40.553 2871.975
  angles 0 164.5 0
 }
 GenericEntity SOG_X_a11_23 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
- coords 1648.972 39 2872.997
+ coords 1650.539 39 2873.431
+ angles 0 164.5 0
+}
+GenericEntity SOG_361 : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+ coords 1650.057 39.898 2873.297
+ angles 0 164.5 0
+}
+GenericEntity SOG_362 : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
+ coords 1650.539 39.898 2873.431
+ angles 0 164.5 0
+}
+GenericEntity SOG_363 : "{1E678FAC34602010}Prefabs/Props/Nordic/Forskola/SO_Fsk_Krasse_01.et" {
+ coords 1651.021 39.898 2873.565
+ angles 0 164.5 0
+}
+GenericEntity SOG_X_a11_24 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1653.224 39 2874.176
+ angles 0 164.5 0
+}
+GenericEntity SOG_364 : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
+ coords 1652.743 39.892 2874.042
+ angles 0 164.5 0
+}
+GenericEntity SOG_365 : "{4BD3E60CD33CE36E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_02.et" {
+ coords 1653.224 39.892 2874.176
+ angles 0 164.5 0
+}
+GenericEntity SOG_366 : "{58756B1450B37C6E}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle_03.et" {
+ coords 1653.706 39.892 2874.31
+ angles 0 164.5 0
+}
+GenericEntity SOG_X_a11_25 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1655.91 39 2874.921
+ angles 0 164.5 0
+}
+GenericEntity SOG_367 : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
+ coords 1655.428 39.898 2874.787
+ angles 0 164.5 0
+}
+GenericEntity SOG_368 : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
+ coords 1655.91 39.898 2874.921
+ angles 0 164.5 0
+}
+GenericEntity SOG_369 : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
+ coords 1656.392 39.898 2875.054
+ angles 0 164.5 0
+}
+GenericEntity SOG_X_a11_26 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1658.596 39 2875.665
  angles 0 164.5 0
 }
 GenericEntity SOG_370 : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
- coords 1648.49 39.898 2872.863
+ coords 1658.114 39.898 2875.532
  angles 0 164.5 0
 }
 GenericEntity SOG_371 : "{A9ED77738F6F4362}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_01.et" {
- coords 1648.972 39.898 2872.997
+ coords 1658.596 39.898 2875.665
  angles 0 164.5 0
 }
 GenericEntity SOG_372 : "{08C2076D366A0EF0}Prefabs/Props/Nordic/Forskola/SO_Fsk_Solros_02.et" {
- coords 1649.454 39.898 2873.13
+ coords 1659.078 39.898 2875.799
  angles 0 164.5 0
 }

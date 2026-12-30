@@ -35,418 +35,434 @@ GenericEntity SOG_133 : "{628F12C872C483B6}Prefabs/Props/Decorations/Rekvisita/S
  angles 0 344.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_1 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1619.944 0 2807.897
+ coords 1619.963 0 2807.829
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_2 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1617.054 0 2807.095
+ coords 1617.072 0 2807.027
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_3 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1614.163 0 2806.293
+ coords 1614.181 0 2806.226
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_4 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1611.272 0 2805.492
+ coords 1611.29 0 2805.424
  angles 0 164.5 0
 }
 GenericEntity SOG_134 : "{776B5B80F8C2AF48}Prefabs/Props/Nordic/Redskap/SO_Grep_01.et" {
- coords 1608.958 39 2804.792
+ coords 1608.724 39 2804.671
  angles 0 164.5 0
 }
 GenericEntity SOG_135 : "{628D80D56B48249F}Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et" {
- coords 1609.455 39 2804.93
+ coords 1609.135 39 2804.783
  angles 0 164.5 0
 }
 GenericEntity SOG_136 : "{5B6BA55BB05CA15E}Prefabs/Props/Nordic/Redskap/SO_Skyffel_01.et" {
- coords 1610.018 39 2805.086
+ coords 1609.615 39 2804.906
  angles 0 164.5 0
 }
 GenericEntity SOG_137 : "{3573526D3B2E394F}Prefabs/Props/Nordic/Redskap/SO_Spade_01.et" {
- coords 1610.575 39.953 2805.241
+ coords 1610.084 39 2805.042
  angles 0 164.5 0
 }
 GenericEntity SOG_138 : "{F01F4C2EE9B6EBB6}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Altartavla.et" {
- coords 1611.23 40.55 2805.379
+ coords 1610.658 40.55 2805.138
  angles 0 164.5 0
 }
 GenericEntity SOG_139 : "{616E0E8A123F21DD}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Barnen.et" {
- coords 1612.086 40.55 2805.66
+ coords 1611.848 40.55 2805.519
  angles 0 164.5 0
 }
 GenericEntity SOG_140 : "{D26D5737C87ADED3}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Frid.et" {
- coords 1612.965 40.55 2805.86
+ coords 1612.669 40.55 2805.691
  angles 0 164.5 0
 }
 GenericEntity SOG_141 : "{7824D56ACC70BBA8}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_GudKarlek.et" {
- coords 1613.821 40.55 2806.141
+ coords 1613.463 40.55 2805.962
  angles 0 164.5 0
 }
 GenericEntity SOG_142 : "{125B037DF225CACB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Herde.et" {
- coords 1614.905 40.59 2806.442
+ coords 1614.936 40.59 2806.373
  angles 0 164.5 0
 }
 GenericEntity SOG_143 : "{60F64DBA6103E8F2}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Kommen.et" {
- coords 1616.158 40.59 2806.789
+ coords 1616.158 40.59 2806.706
  angles 0 164.5 0
 }
 GenericEntity SOG_144 : "{E2B3640DEE74B0CB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Valkommen.et" {
- coords 1617.242 40.55 2807.09
+ coords 1617.598 40.55 2807.114
  angles 0 164.5 0
 }
 GenericEntity SOG_145 : "{94809EF8D1EE96C4}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Psalmtavla.et" {
- coords 1618.12 40.55 2807.29
+ coords 1618.388 40.55 2807.277
  angles 0 164.5 0
 }
 GenericEntity SOG_146 : "{766F7CA9D709E706}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Glasogon.et" {
- coords 1618.802 40.55 2807.522
+ coords 1618.976 40.55 2807.49
  angles 0 164.5 0
 }
 GenericEntity SOG_147 : "{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et" {
- coords 1619.369 40.55 2807.679
+ coords 1619.45 40.55 2807.627
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_5 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1617.884 0 2815.326
+ coords 1617.891 0 2815.302
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_6 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1614.993 0 2814.525
+ coords 1615 0 2814.5
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_7 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1612.102 0 2813.723
+ coords 1612.109 0 2813.699
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_8 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1609.211 0 2812.921
+ coords 1609.218 0 2812.897
  angles 0 164.5 0
 }
 GenericEntity SOG_148 : "{98D995485B2FD280}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Algkaffe.et" {
- coords 1607.092 40.55 2812.276
+ coords 1606.874 40.55 2812.188
  angles 0 164.5 0
 }
 GenericEntity SOG_149 : "{C906B9209571C76E}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bavertand.et" {
- coords 1607.953 40.55 2812.515
+ coords 1607.694 40.55 2812.406
  angles 0 164.5 0
 }
 GenericEntity SOG_150 : "{6FD987C5E015D71A}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bergvall.et" {
- coords 1608.815 40.55 2812.754
+ coords 1608.51 40.55 2812.636
  angles 0 164.5 0
 }
 GenericEntity SOG_151 : "{724AD8E9C6C474D1}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Krasch.et" {
- coords 1609.676 40.55 2812.993
+ coords 1609.765 40.55 2812.989
  angles 0 164.5 0
 }
 GenericEntity SOG_152 : "{5C7F46A1418E2220}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Lingona.et" {
- coords 1610.538 40.55 2813.231
+ coords 1610.585 40.55 2813.208
  angles 0 164.5 0
 }
 GenericEntity SOG_153 : "{73F1A5E71C89C970}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Myggfritt.et" {
- coords 1611.399 40.55 2813.47
+ coords 1611.401 40.55 2813.438
  angles 0 164.5 0
 }
 GenericEntity SOG_154 : "{FAF6594606DF8DAB}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Plaskens.et" {
- coords 1612.261 40.55 2813.709
+ coords 1612.656 40.55 2813.791
  angles 0 164.5 0
 }
 GenericEntity SOG_155 : "{1E683D95885E6B69}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Polarglass.et" {
- coords 1613.122 40.55 2813.948
+ coords 1613.476 40.55 2814.009
  angles 0 164.5 0
 }
 GenericEntity SOG_156 : "{E24565A64F7238E4}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Skogsnet.et" {
- coords 1613.984 40.55 2814.187
+ coords 1614.292 40.55 2814.24
  angles 0 164.5 0
 }
 GenericEntity SOG_157 : "{0BB7DABD1C25A792}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tallfon.et" {
- coords 1614.845 40.55 2814.426
+ coords 1615.44 40.55 2814.564
  angles 0 164.5 0
 }
 GenericEntity SOG_158 : "{AC9E7BAFB2F64A60}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_TimmerTage.et" {
- coords 1615.707 40.55 2814.665
+ coords 1616.154 40.55 2814.752
  angles 0 164.5 0
 }
 GenericEntity SOG_159 : "{3A27A91D4ACA2C67}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Tuffsing.et" {
- coords 1616.568 40.55 2814.904
+ coords 1616.865 40.55 2814.951
  angles 0 164.5 0
 }
 GenericEntity SOG_160 : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
- coords 1617.286 40.55 2815.103
+ coords 1617.431 40.55 2815.116
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_9 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1615.8 0 2822.843
+ coords 1615.806 0 2822.818
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_10 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1612.909 0 2822.041
+ coords 1612.915 0 2822.017
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_11 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1610.018 0 2821.239
+ coords 1610.024 0 2821.215
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_12 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1607.127 0 2820.437
+ coords 1607.134 0 2820.413
  angles 0 164.5 0
 }
 GenericEntity SOG_161 : "{D820B133CD2D8382}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Arvikafestivalen2004.et" {
- coords 1604.864 40.55 2819.752
+ coords 1604.683 40.55 2819.675
  angles 0 164.5 0
 }
 GenericEntity SOG_162 : "{6DA34C3DC2602BD8}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Balte.et" {
- coords 1605.725 40.55 2819.991
+ coords 1605.397 40.55 2819.863
  angles 0 164.5 0
 }
 GenericEntity SOG_163 : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
- coords 1606.587 40.55 2820.23
+ coords 1606.108 40.55 2820.062
  angles 0 164.5 0
 }
 GenericEntity SOG_164 : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {
- coords 1607.305 40.55 2820.429
+ coords 1606.674 40.55 2820.227
  angles 0 164.5 0
 }
 GenericEntity SOG_165 : "{8FC6672D99FD6DD6}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Inbrott.et" {
- coords 1608.022 40.55 2820.628
+ coords 1607.632 40.55 2820.492
  angles 0 164.5 0
 }
 GenericEntity SOG_166 : "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et" {
- coords 1608.74 40.55 2820.827
+ coords 1608.258 40.55 2820.662
  angles 0 164.5 0
 }
 GenericEntity SOG_167 : "{FC8ECAA5CFF3DA56}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Langning.et" {
- coords 1609.458 40.55 2821.026
+ coords 1608.885 40.55 2820.831
  angles 0 164.5 0
 }
 GenericEntity SOG_168 : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
- coords 1610.176 40.55 2821.226
+ coords 1609.508 40.55 2821.012
  angles 0 164.5 0
 }
 GenericEntity SOG_169 : "{D9A091E4539AAA16}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et" {
- coords 1610.894 40.55 2821.425
+ coords 1610.571 40.55 2821.307
  angles 0 164.5 0
 }
 GenericEntity SOG_170 : "{66C3A30AD577A87A}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommarnubbe.et" {
- coords 1611.756 40.55 2821.664
+ coords 1611.391 40.55 2821.526
  angles 0 164.5 0
 }
 GenericEntity SOG_171 : "{B7E85F66BE9FFFFF}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Nationaldag.et" {
- coords 1612.617 40.55 2821.902
+ coords 1612.208 40.55 2821.756
  angles 0 164.5 0
 }
 GenericEntity SOG_172 : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
- coords 1613.479 40.55 2822.141
+ coords 1613.462 40.55 2822.109
  angles 0 164.5 0
 }
 GenericEntity SOG_173 : "{698EDD5C2791CE61}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et" {
- coords 1614.34 40.55 2822.38
+ coords 1614.282 40.55 2822.327
  angles 0 164.5 0
 }
 GenericEntity SOG_174 : "{8D2FCC03E290C0D0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Tips.et" {
- coords 1615.201 40.55 2822.619
+ coords 1615.099 40.55 2822.558
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_13 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1613.705 0 2830.395
+ coords 1613.716 0 2830.356
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_14 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1610.814 0 2829.593
+ coords 1610.825 0 2829.554
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_15 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1607.923 0 2828.791
+ coords 1607.934 0 2828.753
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_16 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1605.033 0 2827.989
+ coords 1605.043 0 2827.951
  angles 0 164.5 0
 }
 GenericEntity SOG_175 : "{CFF9A63457809C35}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Vinprovning.et" {
- coords 1603.003 40.55 2827.369
+ coords 1602.72 40.55 2827.247
  angles 0 164.5 0
 }
-GenericEntity SOG_176 : "{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et" {
- coords 1603.669 40.447 2827.51
+GenericEntity SOG_176 : "{B16D21541A02695F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischArvikafestivalen2004.et" {
+ coords 1603.552 40.55 2827.422
  angles 0 164.5 0
 }
-GenericEntity SOG_177 : "{793E17DD3E088D4C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et" {
- coords 1604.114 40.447 2827.634
+GenericEntity SOG_177 : "{B49199D9ABDAC311}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et" {
+ coords 1604.348 40.55 2827.647
  angles 0 164.5 0
 }
-GenericEntity SOG_178 : "{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et" {
- coords 1604.558 40.447 2827.757
+GenericEntity SOG_178 : "{7D60451951115596}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et" {
+ coords 1605.613 40.55 2828.003
  angles 0 164.5 0
 }
-GenericEntity SOG_179 : "{8B114F7B408EB824}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et" {
- coords 1605.002 40.447 2827.88
+GenericEntity SOG_179 : "{36316BDF08005AC4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNationaldag.et" {
+ coords 1606.422 40.55 2828.218
  angles 0 164.5 0
 }
-GenericEntity SOG_180 : "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et" {
- coords 1605.446 40.447 2828.003
+GenericEntity SOG_180 : "{B71FED526CFEAC77}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNorrland.et" {
+ coords 1607.228 40.55 2828.446
  angles 0 164.5 0
 }
-GenericEntity SOG_181 : "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et" {
- coords 1605.891 40.447 2828.126
+GenericEntity SOG_181 : "{52DCC00575E3C89D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et" {
+ coords 1608.628 40.55 2828.839
  angles 0 164.5 0
 }
-GenericEntity SOG_182 : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
- coords 1606.335 40.447 2828.249
+GenericEntity SOG_182 : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
+ coords 1609.767 40.59 2829.192
  angles 0 164.5 0
 }
-GenericEntity SOG_183 : "{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et" {
- coords 1606.779 40.447 2828.373
+GenericEntity SOG_183 : "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et" {
+ coords 1611.58 40.59 2829.701
  angles 0 164.5 0
 }
-GenericEntity SOG_184 : "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et" {
- coords 1607.223 40.447 2828.496
- angles 0 164.5 0
-}
-GenericEntity SOG_185 : "{D9326F2F56DA0C86}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Midsommar.et" {
- coords 1607.668 40.447 2828.619
- angles 0 164.5 0
-}
-GenericEntity SOG_186 : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {
- coords 1608.112 40.447 2828.742
- angles 0 164.5 0
-}
-GenericEntity SOG_187 : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {
- coords 1608.556 40.447 2828.865
- angles 0 164.5 0
-}
-GenericEntity SOG_188 : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
- coords 1609 40.447 2828.989
- angles 0 164.5 0
-}
-GenericEntity SOG_189 : "{B16D21541A02695F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischArvikafestivalen2004.et" {
- coords 1609.63 40.55 2829.163
- angles 0 164.5 0
-}
-GenericEntity SOG_190 : "{B49199D9ABDAC311}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischDansband.et" {
- coords 1610.449 40.55 2829.39
- angles 0 164.5 0
-}
-GenericEntity SOG_191 : "{7D60451951115596}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et" {
- coords 1611.268 40.55 2829.617
- angles 0 164.5 0
-}
-GenericEntity SOG_192 : "{36316BDF08005AC4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNationaldag.et" {
- coords 1612.087 40.55 2829.845
- angles 0 164.5 0
-}
-GenericEntity SOG_193 : "{B71FED526CFEAC77}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNorrland.et" {
- coords 1612.906 40.55 2830.072
+GenericEntity SOG_184 : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
+ coords 1612.802 40.59 2830.035
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_17 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1611.617 0 2837.925
+ coords 1611.631 0 2837.872
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_18 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1608.726 0 2837.124
+ coords 1608.741 0 2837.071
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_19 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1605.835 0 2836.322
+ coords 1605.85 0 2836.269
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_20 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1602.944 0 2835.52
+ coords 1602.959 0 2835.467
  angles 0 164.5 0
 }
-GenericEntity SOG_194 : "{52DCC00575E3C89D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischSocialmoderaterna.et" {
- coords 1600.874 40.55 2834.845
+GenericEntity SOG_185 : "{C9BCAD0F8D191D00}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTrutenNabb.et" {
+ coords 1600.823 40.59 2834.813
  angles 0 164.5 0
 }
-GenericEntity SOG_195 : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
- coords 1601.899 40.59 2835.173
+GenericEntity SOG_186 : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
+ coords 1602.045 40.59 2835.146
  angles 0 164.5 0
 }
-GenericEntity SOG_196 : "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et" {
- coords 1603.152 40.59 2835.52
+GenericEntity SOG_187 : "{AC3E1D857BD0B48A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadVantar.et" {
+ coords 1603.42 40.55 2835.489
  angles 0 164.5 0
 }
-GenericEntity SOG_197 : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
- coords 1604.404 40.59 2835.868
+GenericEntity SOG_188 : "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et" {
+ coords 1604.121 40.55 2835.674
  angles 0 164.5 0
 }
-GenericEntity SOG_198 : "{C9BCAD0F8D191D00}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTrutenNabb.et" {
- coords 1605.657 40.59 2836.215
+GenericEntity SOG_189 : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
+ coords 1605.024 40.59 2835.973
  angles 0 164.5 0
 }
-GenericEntity SOG_199 : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
- coords 1606.91 40.59 2836.562
+GenericEntity SOG_190 : "{C8172128D90EC282}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Tuvstarr.et" {
+ coords 1606.344 40.55 2836.3
  angles 0 164.5 0
 }
-GenericEntity SOG_200 : "{AC3E1D857BD0B48A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadVantar.et" {
- coords 1607.957 40.55 2836.809
+GenericEntity SOG_191 : "{130E5378948183F4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et" {
+ coords 1606.994 40.55 2836.52
  angles 0 164.5 0
 }
-GenericEntity SOG_201 : "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et" {
- coords 1608.776 40.55 2837.036
+GenericEntity SOG_192 : "{0A9131CE6BBF6C22}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et" {
+ coords 1607.582 40.55 2836.682
  angles 0 164.5 0
 }
-GenericEntity SOG_202 : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
- coords 1609.801 40.59 2837.364
+GenericEntity SOG_193 : "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et" {
+ coords 1608.169 40.55 2836.85
  angles 0 164.5 0
 }
-GenericEntity SOG_203 : "{C8172128D90EC282}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Tuvstarr.et" {
- coords 1610.848 40.55 2837.611
+GenericEntity SOG_194 : "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et" {
+ coords 1609.213 40.55 2837.143
+ angles 0 164.5 0
+}
+GenericEntity SOG_195 : "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et" {
+ coords 1609.987 40.55 2837.348
+ angles 0 164.5 0
+}
+GenericEntity SOG_196 : "{EC1D93D4CE5EABAF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et" {
+ coords 1610.877 40.55 2837.598
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_21 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1606.647 0 2844.619
+ coords 1603.771 0 2843.764
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a08_22 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1603.756 0 2843.817
+ coords 1600.88 0 2842.962
  angles 0 164.5 0
 }
-SCR_DestructibleEntity SOG_X_a08_23 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1600.865 0 2843.015
+GenericEntity SOG_197 : "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et" {
+ coords 1598.501 40.55 2842.243
  angles 0 164.5 0
 }
-GenericEntity SOG_204 : "{130E5378948183F4}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischAllemansratten.et" {
- coords 1598.471 40.55 2842.294
+GenericEntity SOG_198 : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
+ coords 1599.192 40.55 2842.426
  angles 0 164.5 0
 }
-GenericEntity SOG_205 : "{0A9131CE6BBF6C22}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischFika.et" {
- coords 1599.146 40.55 2842.481
+GenericEntity SOG_199 : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
+ coords 1599.76 40.55 2842.585
  angles 0 164.5 0
 }
-GenericEntity SOG_206 : "{CF7E2C7563E287DA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischKraftskiva.et" {
- coords 1599.82 40.55 2842.668
+GenericEntity SOG_200 : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
+ coords 1600.328 40.55 2842.747
  angles 0 164.5 0
 }
-GenericEntity SOG_207 : "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et" {
- coords 1600.495 40.55 2842.855
+GenericEntity SOG_201 : "{57FD22F9E6B08F98}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_RottHus.et" {
+ coords 1602.247 40.55 2843.273
  angles 0 164.5 0
 }
-GenericEntity SOG_208 : "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et" {
- coords 1601.29 40.55 2843.075
+GenericEntity SOG_X_a08_23 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1605.563 39 2844.769
  angles 0 164.5 0
 }
-GenericEntity SOG_209 : "{EC1D93D4CE5EABAF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et" {
- coords 1602.205 40.55 2843.329
+GenericEntity SOG_202 : "{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et" {
+ coords 1605.081 39.898 2844.636
  angles 0 164.5 0
 }
-GenericEntity SOG_210 : "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et" {
- coords 1603.121 40.55 2843.583
+GenericEntity SOG_203 : "{793E17DD3E088D4C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Bjorkar.et" {
+ coords 1605.563 39.898 2844.769
  angles 0 164.5 0
 }
-GenericEntity SOG_211 : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
- coords 1603.916 40.55 2843.804
+GenericEntity SOG_204 : "{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et" {
+ coords 1606.044 39.898 2844.903
  angles 0 164.5 0
 }
-GenericEntity SOG_212 : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
- coords 1604.59 40.55 2843.991
+GenericEntity SOG_X_a08_24 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1608.248 39 2845.514
  angles 0 164.5 0
 }
-GenericEntity SOG_213 : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
- coords 1605.265 40.55 2844.178
+GenericEntity SOG_205 : "{8B114F7B408EB824}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et" {
+ coords 1607.766 39.898 2845.38
  angles 0 164.5 0
 }
-GenericEntity SOG_214 : "{57FD22F9E6B08F98}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_RottHus.et" {
- coords 1606.06 40.55 2844.398
+GenericEntity SOG_206 : "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et" {
+ coords 1608.248 39.898 2845.514
+ angles 0 164.5 0
+}
+GenericEntity SOG_207 : "{DF25846330C3DA89}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fjall.et" {
+ coords 1608.73 39.898 2845.648
+ angles 0 164.5 0
+}
+GenericEntity SOG_X_a08_25 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1596.54 39 2850.362
+ angles 0 164.5 0
+}
+GenericEntity SOG_208 : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
+ coords 1596.058 39.898 2850.228
+ angles 0 164.5 0
+}
+GenericEntity SOG_209 : "{78CC6919C81179C1}Prefabs/Props/Decorations/Rekvisita/SO_Foto_GodJul.et" {
+ coords 1596.54 39.898 2850.362
+ angles 0 164.5 0
+}
+GenericEntity SOG_210 : "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et" {
+ coords 1597.022 39.898 2850.495
+ angles 0 164.5 0
+}
+GenericEntity SOG_X_a08_26 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1599.226 39 2851.106
+ angles 0 164.5 0
+}
+GenericEntity SOG_211 : "{D9326F2F56DA0C86}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Midsommar.et" {
+ coords 1598.744 39.898 2850.973
+ angles 0 164.5 0
+}
+GenericEntity SOG_212 : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {
+ coords 1599.226 39.898 2851.106
+ angles 0 164.5 0
+}
+GenericEntity SOG_213 : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {
+ coords 1599.707 39.898 2851.24
+ angles 0 164.5 0
+}
+GenericEntity SOG_X_a08_27 : "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et" {
+ coords 1601.911 39 2851.851
+ angles 0 164.5 0
+}
+GenericEntity SOG_214 : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
+ coords 1601.429 39.898 2851.717
  angles 0 164.5 0
 }

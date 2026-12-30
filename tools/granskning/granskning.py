@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 HARNESS = next(p for p in (ROOT.parent / "workbench-api-baseline/tools", Path("Q:/Claude/workbench-api-baseline/tools")) if p.exists())
 sys.path[:0] = [str(HERE), str(ROOT / "tools/utstallning"), str(ROOT / "tools/gm"), str(ROOT / "tools/objektlista"), str(HARNESS)]
+import nat  # noqa: E402
 import utstallning as U  # noqa: E402
 
 MOD, UT = U.MOD, ROOT / "granskning"
@@ -124,7 +125,14 @@ def kropp(p):
 
 
 VAGGIG = lambda b: b[2] > -.06 and b[5] > .02                                                     # ryggen i z = 0  # noqa: E731
-PLATT = lambda b: b[5] - b[2] < .14 and b[4] - b[1] > .12 and b[2] > -.06                          # hängs på vägg  # noqa: E731
+# Det här, och bara det här, sätts mot en mur (ägaren 2026-12-30: inga staket på muren, inget på pelarna).
+VAGGSAK = re.compile(r"^SO_(Tavla|Affisch|Reklam|Kyrkkonst|Skylt)_|^SO_(Grep|Hotjuga|Skyffel|Spade)_|^SO_Butik_Gavel|^SO_Polis_(Anslagstavla|Flaggskylt|Fotovagg|Vaggskylt|Whiteboard)"
+                     r"|^SO_Fsk_(Affisch|Alfabet|Anslagstavla|Fodelsedagar|Handdukar|Hyllplan|Kapprad|Malningar|Matsedel|Siffror|Skylt|Teckningar|Tvattstall|Veckoschema|Whiteboard)")
+PA_GOLV = re.compile(r"Grep|Hotjuga|Skyffel|Spade|Gavel|Fotovagg|Handdukar|Kapprad|Tvattstall")      # höjden är inbyggd, y = 0
+STAKET = [("SO_Fsk_Staket_2m_B", 0.0), ("SO_Fsk_Staket_2m", 2.0), ("SO_Fsk_Grind", 3.655), ("SO_Fsk_Staket_1m", 4.81), ("SO_Fsk_Staket_Stolpe", 5.31)]   # måtten från förskolans gård
+SLAT = "{%s}Prefabs/Structures/Walls/Concrete/SilageWall_01/SilageWall_01_5m_M1.et"                  # slät 5 m-mur utan pelare, för det som är bredare än ett fält
+FALT, MURL = (.20, 3.00), 3.0                          # släta fältet på ConcreteWall_01_3m_white; pelaren står på 0-0,195 och sticker ut 0,07 m (nat.py)
+MARG, MELLAN = .08, .15
 LITEN = lambda b: max(b[3] - b[0], b[5] - b[2]) < .46 and b[4] - b[1] < .5                         # ställs på bord  # noqa: E731
 
 
@@ -132,43 +140,106 @@ def klumpar(ps, typ):
     """Småsaker samlas på vita murar och bord; resten står var för sig. -> [(låda, framsida, delar, poster)]"""
     if typ != "sma":
         return [(*kropp(p), [p] * len(kropp(p)[2])) for p in ps]
-    vagg, bord, ut = [], [], []
+    vagg, bord, ut, st = [], [], [], {}
     for p in ps:
         b = lada(p["res"])
-        if b and (PLATT(b) or "Flaggskylt" in p["namn"] or re.search("Hyllplan|Handdukar", p["namn"])):
+        if p["namn"] in dict(STAKET):
+            st[p["namn"]] = p
+        elif VAGGSAK.search(p["namn"]):
             vagg.append((p, b))
         elif b and LITEN(b):
             bord.append((p, b))
         else:
             ut.append((*kropp(p), [p]))
-    vb, rem, grad = U.G.bounds(U.G.prefab(U.VAGG.split("}")[1])[1]), [], 0.0
-    remsor = []
+    if st:                                                # ett kort staket på marken med grinden i
+        ut.append(((-1.05, 0, -.8, 5.4, 1.6, 1.4), 0, [(st[n]["res"], x, 0.0, 0.0, 0.0) for n, x in STAKET], [st[n] for n, _ in STAKET]))
+    bred = lambda b: b[3] - b[0]  # noqa: E731
+    rum = FALT[1] - FALT[0] - 2 * MARG
+    falt = []                                             # ett fält = det som får plats mellan två pelare
     for p, b in vagg:
-        w = b[3] - b[0] + .3
-        if rem and grad + w > 11.8:
-            remsor.append((rem, grad))
-            rem, grad = [], 0.0
-        rem.append((p, b, grad + .15 - b[0]))
-        grad += w
-    if rem:
-        remsor.append((rem, grad))
-    for rem, l in remsor:
-        n = max(1, math.ceil((l + .2) / 3))
-        delar, poster_ = [(U.VAGG, 3.0 * i, 0.0, 0.0, 0.0) for i in range(n)], [None] * n
-        marg = (3 * n - l) / 2
-        for p, b, u in rem:
-            h = b[4] - b[1]
-            y = 0.0 if b[1] >= -.02 and (h > 1.3 or b[1] > .2) else (2.1 if "Flaggskylt" in p["namn"] else 1.55) - (b[1] + b[4]) / 2
-            delar.append((p["res"], 3 * n - (u + marg + b[0]) - b[3], y,                    # +X ligger till vänster för den som tittar
-                           U.MATT["vagg_yta"] + max(.006, -b[2] + .003), 0.0))
-            poster_.append(p)
-        dj = max(b[5] for _, b, _ in rem)
-        ut.append(((0, 0, vb[2], 3.0 * n, 3, vb[5] + dj), 0, delar, poster_))
+        if bred(b) > rum:
+            ut.append(mur([[(p, b)]], slat=True))
+        elif falt and sum(bred(x) + MELLAN for _, x in falt[-1]) + bred(b) <= rum:
+            falt[-1].append((p, b))
+        else:
+            falt.append([(p, b)])
+    ut += [mur(falt[i:i + 4]) for i in range(0, len(falt), 4)]
     tb = U.G.bounds(U.G.prefab(U.BORD.split("}")[1])[1])
     for i in range(0, len(bord), 3):
         grupp = bord[i:i + 3]
         ut.append((tb, 0, [(U.BORD, 0.0, 0.0, 0.0, 0.0)] + [(p["res"], (.5, 0, -.5)[j], U.MATT["bord_hojd"] - b[1], 0.0, 0.0) for j, (p, b) in enumerate(grupp)], [None] + [p for p, _ in grupp]))
     return ut
+
+
+def muryta(res):
+    """Synliga ytans djup (rutnät 2 cm) ur modellen; kollisionen är inte samma yta."""
+    if res not in _YTA:
+        P, T = nat.nat(U.G.data(U.G.prefab(res.split("}")[1])[1]))
+        xs, ys = np.arange(0, 5.0, .02), np.arange(0, 2.7, .02)
+        _YTA[res] = nat.djup(P, T, xs, ys)
+    return _YTA[res]
+
+
+_YTA = {}
+
+
+def mur(falt, slat=False):
+    """En mursträcka, ett 3 m-block per fält. +X ligger till vänster för den som tittar, så ordningen läggs från höger x."""
+    n, res = len(falt), slatmur() if slat else U.VAGG
+    delar, vem, dj, L = [(res, MURL * i, 0.0, 0.0, 0.0) for i in range(n)], [None] * n, .1, 4.9 if slat else MURL * n
+    for i, saker in enumerate(falt):
+        x0 = 0.0 if slat else MURL * (n - 1 - i)
+        a, e = (0.0, 4.9) if slat else (x0 + FALT[0], x0 + FALT[1])
+        luft = (e - a - sum(b[3] - b[0] for _, b in saker)) / (len(saker) + 1)
+        u = e
+        for p, b in saker:
+            u -= luft + b[3] - b[0]                       # sakens vänstra x-kant
+            y = 0.0 if PA_GOLV.search(p["namn"]) else (2.1 if "Flaggskylt" in p["namn"] else 1.55) - (b[1] + b[4]) / 2
+            Z = muryta(res)[max(0, int((y + b[1]) / .02)):int((y + b[4]) / .02) + 2, int((u - x0) / .02):int((u - x0 + b[3] - b[0]) / .02) + 2]
+            delar.append((p["res"], u - b[0], y, float(Z.max()) + .004 - b[2], 0.0))
+            vem.append(p)
+            dj = max(dj, .07 + b[5] - b[2])
+    return (0, 0, -.13, L, 3, dj), 0, delar, vem
+
+
+def slatmur():
+    import gen_objektlista, rdb
+    rel = SLAT[4:]
+    return SLAT % rdb.parse_rdb(gen_objektlista.DATA / "resourceDatabase.rdb")[rel]
+
+
+def kontroll_murar(ting):
+    """Räknar om från världens koordinater: inget som står eller hänger inom en halvmeter framför en mur får nå in över en pelare, och allt på muren ska vara en väggsak."""
+    fel, antal, minst = [], 0, 9.0
+    murar = [t for t in ting if t["res"] == U.VAGG]
+    for t in ting:
+        if t["res"] == U.VAGG or "SilageWall" in t["res"] or not (b := lada(t["res"])):
+            continue
+        mot, i_falt = False, False
+        for m in murar:
+            if math.hypot(t["x"] - m["x"], t["z"] - m["z"]) > 9:
+                continue
+            w, v = math.radians(m["yaw"]), math.radians(t["yaw"])
+            H = []
+            for bx in (b[0], b[3]):
+                for bz in (b[2], b[5]):
+                    dx, dz = t["x"] + bx * math.cos(v) + bz * math.sin(v) - m["x"], t["z"] - bx * math.sin(v) + bz * math.cos(v) - m["z"]
+                    H.append((dx * math.cos(w) - dz * math.sin(w), dx * math.sin(w) + dz * math.cos(w)))
+            x0, x1, z0, z1 = min(h[0] for h in H), max(h[0] for h in H), min(h[1] for h in H), max(h[1] for h in H)
+            if z1 < -.13 or z0 > .5 or x1 < 0 or x0 > MURL + .2:
+                continue
+            mot = True
+            for a, e in ((0.0, FALT[0]), (MURL, MURL + FALT[0])):
+                if x0 < e and x1 > a:
+                    fel.append(f"PELARE {t['namn']} {x0:.2f}..{x1:.2f}")
+            if x0 >= FALT[0] and x1 <= FALT[1]:
+                i_falt, minst = True, min(minst, x0 - FALT[0], FALT[1] - x1)
+        if mot:
+            antal += 1
+            if not i_falt or not VAGGSAK.search(t["namn"]):
+                fel.append(f"MUR {t['namn']}: {'inte i ett fält' if not i_falt else 'ingen väggsak'}")
+    print(f"murkontroll: {len(murar)} murblock, {antal} saker mot dem, minsta avstånd till pelare {minst * 100:.0f} cm, fel {len(fel)}")
+    return fel
 
 
 def lagg(kl, rad, s0):
@@ -348,6 +419,10 @@ def main():
     for i, (_, r) in enumerate(rutor):
         fel += [f"krock {r} {o}" for _, o in rutor[i + 1:] if r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3]]
         fel += [f"spawn {a} i ruta" for a, s, q in gator if r[0] - 1.5 < s < r[2] + 1.5 and r[1] - 1.5 < q < r[3] + 1.5]
+    fel += kontroll_murar(ting)
+    if "torr" in sys.argv:
+        print(len(u), "objekt", *fel[:20], sep="\n  ")
+        return bool(fel)
     print("ändrade filer i modden:", skriv_modd(ting, spawn, us))
     TMP.mkdir(parents=True, exist_ok=True)
     (TMP / "platser.json").write_text(json.dumps(dict(ting=ting, spawn=spawn, us=us), ensure_ascii=False, indent=0), encoding="utf-8")

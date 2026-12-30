@@ -107,34 +107,34 @@ GenericEntity SOG_241 : "{C8C17ACC15366F98}Prefabs/Structures/Services/Nordic/In
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a09_1 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1620.786 0 2864.733
+ coords 1620.801 0 2864.68
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a09_2 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1617.895 0 2863.931
+ coords 1617.91 0 2863.878
  angles 0 164.5 0
 }
 SCR_DestructibleEntity SOG_X_a09_3 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
- coords 1615.004 0 2863.129
+ coords 1615.019 0 2863.076
  angles 0 164.5 0
 }
 GenericEntity SOG_242 : "{68821DB9E24B64C1}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Falukorv.et" {
- coords 1614.113 39 2862.825
+ coords 1612.897 39 2862.421
  angles 0 164.5 0
 }
 GenericEntity SOG_243 : "{76343DA7CA599597}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Glass.et" {
- coords 1615.289 39 2863.151
+ coords 1614.092 39 2862.752
  angles 0 164.5 0
 }
 GenericEntity SOG_244 : "{5A08D6B76C07585E}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Kaffe.et" {
- coords 1616.465 39 2863.477
+ coords 1615.788 39 2863.223
  angles 0 164.5 0
 }
 GenericEntity SOG_245 : "{0BEE88D34D998934}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Knacke.et" {
- coords 1617.64 39 2863.803
+ coords 1616.983 39 2863.554
  angles 0 164.5 0
 }
 GenericEntity SOG_246 : "{B45231E28E7B58C8}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Sill.et" {
- coords 1618.816 39 2864.129
+ coords 1619.277 39 2864.189
  angles 0 164.5 0
 }

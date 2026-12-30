@@ -3,6 +3,7 @@ r"""Granskningskartan i Workbench-kön (könamn nordic-granskning). Allt under E
     python tools\granskning\run_granskning.py kolla,bilder,packa,prov
 kolla   öppnar kartan i Workbench, jämför varje objekt med platser.json (finns, plats, höjd), läser loggen efter fel om våra filer
 bilder  bilder av gatorna, murarna, borden och stranden -> .tmp\granskning\shots
+murar   bara murarna, staketet och fotona rakt framifrån
 packa   packar kartmodden -> .tmp\granskning\packad\SwedishObjectsGranskning (och provaddonet bredvid, i en egen mapp)
 prov    dedikerad server + klient 1 (stannar kvar) + klient 2 som ansluter efteråt, bara 127.0.0.1-klienter på samma dator
 las     läser det senaste provet igen (utan kö)
@@ -70,7 +71,7 @@ def kolla():
     return not fel and len(sp) == len(d["spawn"]) + 1
 
 
-def vyer():
+def vyer(bara_murar=False):
     S, d = [], P()
 
     def vy(namn, s, q, upp, s2, q2, upp2):
@@ -88,14 +89,25 @@ def vyer():
         vy(f"soder{s + 1000}", s, 40, 5, s + 28, 20, 2)
     for i, q in enumerate((3, 32, 58)):
         vy(f"ute{i}", 388, q, 4, 430, q + 6, 0)
-    sedda = set()
-    for t in d["ting"]:                                       # murar och bord rakt framifrån, rader av småsaker snett uppifrån
-        r = tuple(t["ruta"])
-        if t["avd"] in [a for a, _, typ in K.AVD if typ == "sma"] and r not in sedda:
-            sedda.add(r)
-            m = (r[0] + r[2]) / 2
-            if t["res"] == U.VAGG:
-                vy(f"mur{t['ent'][-3:]}_{r[0]:.0f}_{r[1]:.0f}", m, r[1] - 5.6, 1.7, m, r[1], 1.4)
+    if bara_murar:
+        S.clear()
+        S.append("efter_forskola|1661.03 40.70 2845.63|-0.267 -0.053 0.962")      # samma läge som ägarens skärmbild
+    remsa = {}
+    for t in d["ting"]:                                       # murarna rakt framifrån, två fält per bild
+        if t["res"] == U.VAGG or "SilageWall" in t["res"]:
+            remsa.setdefault(tuple(t["ruta"]), []).append(t)
+    for i, (r, m) in enumerate(remsa.items()):
+        for k in range(0, len(m), 2):
+            mitt = r[0] + min(3.0 * k + 3.0, (r[2] - r[0]) - 1.5 if len(m) > 1 else (r[2] - r[0]) / 2)
+            vy(f"mur{[a for a, *_ in K.AVD].index(m[0]['avd']) + 1}_{i:02d}_{k // 2}", mitt, r[1] - 5.6, 1.7, mitt, r[1], 1.4)
+    st = next(t for t in d["ting"] if t["namn"] == "SO_Fsk_Grind")["ruta"]
+    vy("staket", (st[0] + st[2]) / 2 - 1, st[1] - 5.0, 1.9, (st[0] + st[2]) / 2, st[1] + 1, .6)
+    fo = next(t for t in d["ting"] if t["namn"].startswith("SO_Foto_"))["ruta"]
+    vy("foton", (fo[0] + fo[2]) / 2 + 1, fo[1] - 2.0, 1.7, (fo[0] + fo[2]) / 2 + 1, fo[1] + .5, .9)
+    if bara_murar:
+        (TMP / "shots.txt").write_text("\n".join(S) + "\n", encoding="utf-8")
+        print(len(S), "bilder planerade", flush=True)
+        return
     for (a, s0, s1) in [(a, min(t["ruta"][0] for t in d["ting"] if t["avd"] == a), max(t["ruta"][2] for t in d["ting"] if t["avd"] == a)) for a, _, typ in K.AVD if typ == "sma"]:
         for i in range(0, 10, 3):
             vy(f"sma_{[x for x, *_ in K.AVD].index(a) + 1}_{i}", (s0 + s1) / 2, 1 + 7.8 * i - 6, 6.5, (s0 + s1) / 2, 1 + 7.8 * i + 9, 0)
@@ -111,8 +123,12 @@ def vyer():
     print(len(S), "bilder planerade", flush=True)
 
 
-def bilder():
-    vyer()
+def murar():
+    return bilder(True)
+
+
+def bilder(bara_murar=False):
+    vyer(bara_murar)
     shutil.rmtree(TMP / "shots", ignore_errors=True)
     return not run([PY, KIT / "capture.py", "--project", K.ADDON, "--world", VARLD, *DEP, "--shots", TMP / "shots.txt", "--out-dir", TMP / "shots", "--work", TMP / "cap", "--settle", "20", "--settle-next", "2",
                     "--session", SESSION, "--timeout", "900"]).returncode
@@ -131,7 +147,8 @@ def provaddon():
         x, z = next((x, z) for a, x, z, _ in d["spawn"] if a == t["avd"] or (a.startswith("Sjö") and t["avd"].startswith("Sjö")))
         rader.append(f'"SOG_{nr:03d} K - {x:.1f} {U.mark(x, z):.2f} {z - 24:.1f} 0"')
     k = (ROOT / "tools/dorrar/SO_DorrMp.c").read_text(encoding="utf-8")
-    for a, b in (("@HUS@", ", ".join(rader)), ("MAX = 8", "MAX = 3"), ('"ABAABBA"', '"ABB"'), ('"SO_K_" + v[0]', "v[0]"), ("if (f != 10)", "if (f != -1)"), ("s_iHus > HUS.Count()", f"s_iHus > {len(HUS)}"),
+    for a, b in (("@HUS@", ", ".join(rader)), ("MAX = 8", "MAX = 3"), ('"ABAABBA"', '"ABB"'), ('"SO_K_" + v[0]', "v[0]"), ("if (s_bStart || !System.IsCLIParam(\"soDorrMp\"))", "if (s_bStart || !System.IsCLIParam(\"soDorrMp\") || (Replication.IsServer() && !FileIO.FileExists(\"$profile:bytt.txt\")))"),
+                 ("if (f != 10)", "if (f != -1)"), ("s_iHus > HUS.Count()", f"s_iHus > {len(HUS)}"),
                  ("s_iHus == HUS.Count()", f"s_iHus == {len(HUS)}"), ("\tstatic void Starta()", f"\tstatic bool Klar()\n\t{{\n\t\treturn s_iHus > {len(HUS)};\n\t}}\n\n\tstatic void Starta()")):
         assert k.count(a) == 1, (a, k.count(a))
         k = k.replace(a, b)
@@ -261,7 +278,7 @@ def min_tur():
     return q[0].split("|")[0].strip() == SESSION and go.split("|")[0].strip() == SESSION and not (WBQ / "wb.lock").exists()
 
 
-STEG = dict(kolla=kolla, bilder=bilder, packa=packa, prov=prov)
+STEG = dict(kolla=kolla, bilder=bilder, murar=murar, packa=packa, prov=prov)
 
 
 def main():

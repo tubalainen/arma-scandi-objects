@@ -24,6 +24,7 @@ class SO_GranskProv
 		f.Close();
 		bool ok = GameStateTransitions.RequestScenarioChangeTransition("@MISSION@", "{8DDC2A311929D52F}Configs/Systems/GameMasterSystems.conf", "");
 		Print("[SO] GP SERVER byter uppdrag " + ok.ToString());
+		s_bStart = false;                             // statiska värden lever kvar över bytet
 	}
 
 	static void Klient()
@@ -132,7 +133,7 @@ class SO_GranskProv
 			return;
 		s_bStart = true;
 		if (Replication.IsServer())
-			GetGame().GetCallqueue().CallLater(Byt, 8000, false);
+			GetGame().GetCallqueue().CallLater(Byt, 5000, false);
 		else
 			GetGame().GetCallqueue().CallLater(Klient, 1000, true);
 	}
