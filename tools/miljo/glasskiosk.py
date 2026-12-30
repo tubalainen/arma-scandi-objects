@@ -359,18 +359,29 @@ def halva(M, h):
 
 hU, hN = OZ1 - OZM - .004, OZM - OZ0 - .004
 xl = OX0 + .006
-if STANGD:
-    halva(ram((xl, YF - .004, OZM + .002), (1, 0, 0), (0, 0, 1)), hU), halva(ram((xl, YF - .004, OZ0 + .002), (1, 0, 0), (0, 0, 1)), hN)
-    lada(-.40, -.34, YF - .052, YF - .040, OZM - .07, OZM + .07, JARN)
-else:
-    a = math.radians(12)                                                    # övre halvan: nästan vågrät, lutar lite nedåt utåt
-    d = Vector((0, -math.cos(a), -math.sin(a)))
-    halva(ram(Vector((xl, YF - .035, OZ1 - .01)) + d * hU, (1, 0, 0), -d), hU)
-    for x in (OX0 + .06, OX1 - .06):                                        # stag
-        bom((x, YF - .02, OZ1 - .30), Vector((x, YF - .035, OZ1 - .03)) + d * (hU - .06), .012, .012, JARN)
-    halva(ram((xl, YF - .035 - hN, OZ0 - .012), (1, 0, 0), (0, 1, 0)) @ Matrix.Diagonal((1, 1, -1, 1)), hN)
-    for x in (OX0 + .14, OX1 - .14):
-        konsol(ram((x, YF - .03, OZ0 - .052), (0, -1, 0), (0, 0, 1)), .36)
+
+
+def luckan(STANGD):
+    fore = set(bpy.data.objects)
+    if STANGD:
+        halva(ram((xl, YF - .004, OZM + .002), (1, 0, 0), (0, 0, 1)), hU), halva(ram((xl, YF - .004, OZ0 + .002), (1, 0, 0), (0, 0, 1)), hN)
+        lada(-.40, -.34, YF - .052, YF - .040, OZM - .07, OZM + .07, JARN)
+    else:
+        a = math.radians(12)                                                    # övre halvan: nästan vågrät, lutar lite nedåt utåt
+        d = Vector((0, -math.cos(a), -math.sin(a)))
+        halva(ram(Vector((xl, YF - .035, OZ1 - .01)) + d * hU, (1, 0, 0), -d), hU)
+        for x in (OX0 + .06, OX1 - .06):                                        # stag
+            bom((x, YF - .02, OZ1 - .30), Vector((x, YF - .035, OZ1 - .03)) + d * (hU - .06), .012, .012, JARN)
+        halva(ram((xl, YF - .035 - hN, OZ0 - .012), (1, 0, 0), (0, 1, 0)) @ Matrix.Diagonal((1, 1, -1, 1)), hN)
+        for x in (OX0 + .14, OX1 - .14):
+            konsol(ram((x, YF - .03, OZ0 - .052), (0, -1, 0), (0, 0, 1)), .36)
+    for o in set(bpy.data.objects) - fore:
+        o.name = ("stangd" if STANGD else "oppen") + "_" + o.name
+
+
+BADE = bool(os.environ.get("BADE"))                                         # båda lägena i samma fil, till saga_spel.py
+for q in (False, True) if BADE else (STANGD,):
+    luckan(q)
 lada(OX0, OX1, YF - .02, YF + .16, OZ0 - .035, OZ0 - .008, GRA)
 # ---------------------------------------------------------------- prislistan och en liten blombräda utan blommor
 SW, SH = .60, .84
@@ -493,15 +504,20 @@ lada(-.66, -.36, YB - .275, YB - .10, zz0, zz0 + .15, KART[0], None, .003), lada
 burk(-.12, yh, zz0, STR[1], .104), burk(.0, yh, zz0, STR[2], .060)
 for x, n in ((.14, 10), (.24, 6)):
     strutar(x, yh, zz0, n)
+fore_ = set(bpy.data.objects)
 if not STANGD:                                                              # på disken: servettställ och strutställ
     lada(-.88, -.76, YF - .30, YF - .22, OZ0 + .010, OZ0 + .075, KART[0], None, .002), lada(-.885, -.755, YF - .306, YF - .300, OZ0, OZ0 + .06, STAL, None, .001), lada(-.90, -.74, YF - .32, YF - .20, OZ0 - .008, OZ0 + .010, GRA)
     lada(-.02, .16, YF - .30, YF - .18, OZ0 + .055, OZ0 + .065, GRA), lada(-.02, -.005, YF - .30, YF - .18, OZ0 - .008, OZ0 + .06, GRA), lada(.145, .16, YF - .30, YF - .18, OZ0 - .008, OZ0 + .06, GRA)
     for x in (.03, .11):
         svarvad([(.001, -.066), (.0035, -.064), (.031, .042), (.0345, .045), (.0345, .060), (.031, .060), (.001, .0)], x, YF - .24, OZ0 + .065, RANN, 24)
+for o in set(bpy.data.objects) - fore_:
+    o.name = "oppen_" + o.name
 L = bpy.data.objects.new("inne", bpy.data.lights.new("inne", "AREA"))
 L.data.energy, L.data.size, L.location = 9, .6, (-.2, .2, 2.2)
 S.collection.objects.link(L)
-bpy.ops.wm.save_as_mainfile(filepath=s.UTB + "/glasskiosk.blend", compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=s.UTB + ("/glasskiosk_spel.blend" if BADE else "/glasskiosk.blend"), compress=True)
+if BADE:
+    sys.exit()
 K = {"fram": ((.2, -8.6, 1.70), (0, 0, 1.62), 52), "snett": ((-4.9, -6.6, 1.75), (0, -.2, 1.62), 52), "bak": ((5.6, 5.8, 2.1), (0, 0, 1.60), 50), "lucka": ((.35, -3.6, 1.62), (-.02, -.7, 1.52), 45), "krona": ((-1.5, -4.0, 2.2), (0, -1.3, 2.75), 60)}
 sfx = "_stangd" if STANGD else ""
 for v in V_:
