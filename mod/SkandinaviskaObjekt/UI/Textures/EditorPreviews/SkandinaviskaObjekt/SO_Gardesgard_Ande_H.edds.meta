@@ -1,17 +1,17 @@
 MetaFileClass {
  Name "{DCF8A04AA4B751BC}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gardesgard_Ande_H.edds"
  Configurations {
-  TIFFResourceClass PC : "{6B149ECE3A72EF45}Configs/System/ResourceTypes/PC/TextureOneChannel.conf" {
+  TIFFResourceClass PC : "{865CD89AB649BDB4}Configs/System/ResourceTypes/PC/TextureEntityPreview.conf" {
   }
-  TIFFResourceClass XBOX_ONE : "{DC95471339A9BC2B}Configs/System/ResourceTypes/XBOX_ONE/TextureOneChannel.conf" {
+  TIFFResourceClass XBOX_ONE : "{695C2F012C2F4577}Configs/System/ResourceTypes/XBOX_ONE/TextureEntityPreview.conf" {
   }
-  TIFFResourceClass XBOX_SERIES : "{C2F053ADC70F3804}Configs/System/ResourceTypes/XBOX_SERIES/TextureOneChannel.conf" {
+  TIFFResourceClass XBOX_SERIES : "{95AF36FCAEB55435}Configs/System/ResourceTypes/XBOX_SERIES/TextureEntityPreview.conf" {
   }
-  TIFFResourceClass PS4 : "{19FBA5E0ACB1C98E}Configs/System/ResourceTypes/PS4/TextureOneChannel.conf" {
+  TIFFResourceClass PS4 : "{6A6C8AB20CB27BA5}Configs/System/ResourceTypes/PS4/TextureEntityPreview.conf" {
   }
-  TIFFResourceClass PS5 : "{EE57BA009CACD0D1}Configs/System/ResourceTypes/PS5/TextureOneChannel.conf" {
+  TIFFResourceClass PS5 : "{59E8F4BEF772ED8F}Configs/System/ResourceTypes/PS5/TextureEntityPreview.conf" {
   }
-  TIFFResourceClass HEADLESS : "{6866463573917E52}Configs/System/ResourceTypes/HEADLESS/TextureOneChannel.conf" {
+  TIFFResourceClass HEADLESS : "{EFB15B79EE1CA4D1}Configs/System/ResourceTypes/HEADLESS/TextureEntityPreview.conf" {
   }
  }
 }
