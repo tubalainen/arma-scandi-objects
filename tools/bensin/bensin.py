@@ -10,7 +10,7 @@ from pathlib import Path
 import bmesh, bpy
 from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent / "varor"))
-from former import C, S, Former, rundrekt, rundel  # noqa: E402
+from former import C, S, Former, inat, korsar, rundrekt, rundel  # noqa: E402
 
 OUT, MATS, INFO = sys.argv[sys.argv.index("--") + 1:][:3]
 MAT = json.load(open(MATS))
@@ -279,8 +279,9 @@ def ringlock(m, fo, y, inne, rx, rz, mat, upp=True):
 def yta(m, fo, y, inne, mat, upp=True):
     """Hel vågrät yta innanför en kontur."""
     for l in (0, 1, 2):
-        q = [(x - nx * inne, y, z - nz * inne) for x, z, nx, nz in fo(l)]
+        q = [(x - nx * inne, y, z - nz * inne) for (x, z, _, _), (nx, nz) in zip(fo(l), inat(fo(l)))]
         q = [p for i, p in enumerate(q) if math.dist(p, q[i - 1]) > 1e-5]
+        assert not korsar(q), (mat, y)
         n = sum(q[i - 1][0] * q[i][2] - q[i][0] * q[i - 1][2] for i in range(len(q)))
         if (n < 0) != upp:
             q = q[::-1]
