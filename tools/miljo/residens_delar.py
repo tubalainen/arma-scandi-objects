@@ -543,7 +543,44 @@ def golv():
     m.build()
 
 
-DELAR = {"lind": lambda: [lind(i) for i in (1, 2, 3)], "steg": steg, "stenbank": stenbank, "vagbank": vagbank, "kiosk": kiosk, "fontan": fontan, "lykta": lykta, "blomtrad": blomtrad, "korg": papperskorg, "golv": golv}
+def stralkastare():
+    """Liten markstrålkastare vid statyns trappsteg: rund kåpa på en låg fot, vinklad 42 grader uppåt mot +Z. Glaset är en egen del med ljuset (som torglyktan)."""
+    K, J = "TorgJarnKant", "TorgJarn"
+    V, Y0 = math.radians(42), .115
+    ax = (0, sin(V), cos(V))
+    p = lambda t: (0, Y0 + ax[1] * t, ax[2] * t)
+    vin = (0, cos(V), -sin(V))                                              # tvärs mot axeln, uppåt
+
+    def sned(m, prof, mat):
+        """Svarvad form runt den lutande axeln: prof = (läge längs axeln, radie), utsidan till vänster om riktningen framåt."""
+        for l, N in enumerate((20, 12, 8)):
+            ring = lambda t, r: [tuple(p(t)[k] + r * (cos(a) * (1, 0, 0)[k] + sin(a) * vin[k]) for k in range(3)) for a in (2 * pi * i / N for i in range(N))]
+            for (t0, r0), (t1, r1) in zip(prof, prof[1:]):
+                A_, B_, L_ = ring(t0, r0), ring(t1, r1), math.hypot(t1 - t0, r1 - r0)
+                for i in range(N):
+                    j, a = (i + 1) % N, 2 * pi * (i + .5) / N
+                    no = tuple((t1 - t0) / L_ * (cos(a) * (1, 0, 0)[k] + sin(a) * vin[k]) - (r1 - r0) / L_ * ax[k] for k in range(3))
+                    P = [A_[i], B_[i], B_[j], A_[j]] if r0 > 0 and r1 > 0 else [A_[i], B_[i], B_[j]] if r1 > 0 else [A_[i], B_[i], A_[j]]
+                    u = lambda q: (sum(q[k] * (1, 0, 0)[k] for k in range(3)) / TILE, sum(q[k] * vin[k] for k in range(3)) / TILE)
+                    m.face(P, [u(q) for q in P], no, mat, (l,))
+
+    m = ny("Stralkastare")
+    F.VARV = (20, 12, 8)
+    svarv(m, [[(.075, -.12), (.075, .012)], [(.075, .012), (.066, .020)], [(.066, .020), (.001, .021)]], J)
+    for s in (-1, 1):                                                       # bygeln
+        ror(m, [(s * .030, .015, 0), (s * .072, .045, 0), (s * .072, Y0 + .012, 0)], lambda t: .007, K, L01, (6, 4, 3))
+    sned(m, [(-.088, 0), (-.088, .026), (-.080, .036), (-.052, .050), (.062, .060)], K)
+    sned(m, [(.062, .060), (.062, .067), (.094, .067), (.097, .064), (.097, .058), (.090, .057)], J)      # ringen runt glaset
+    cylkol(m, .09, .09, -.12, .19, 8, "metal")
+    m.build()
+    m = ny("Stralkastare_Glas")
+    sned(m, [(.090, .058), (.0925, .030), (.0935, 0)], "TorgGlas")
+    a = p(.092)
+    kollada(m, 0, a[2], .08, .03, a[1] - .04, a[1] + .04, "glass")
+    m.build()
+
+
+DELAR = {"stralk": stralkastare, "lind": lambda: [lind(i) for i in (1, 2, 3)], "steg": steg, "stenbank": stenbank, "vagbank": vagbank, "kiosk": kiosk, "fontan": fontan, "lykta": lykta, "blomtrad": blomtrad, "korg": papperskorg, "golv": golv}
 if __name__ == "__main__":
     VAL = sys.argv[sys.argv.index("--") + 4:]
     for n, f in DELAR.items():

@@ -86,7 +86,6 @@ if __name__ == "__main__":
         ny = ~fylld & (v > 0)
         F[ny], fylld = s[ny] / v[ny][:, None], fylld | ny
     F[~fylld] = TON.mean(0) * .7
-    F = np.clip(F * 2.1, 0, .6)                                             # provet 2026-12-30: kronorna var mycket mörkare än spelets träd bredvid
     ut = Path(sys.argv[1])
     b8 = lambda x: (np.clip(x, 0, 1) * 255).round().astype("u1")
     Image.fromarray(np.dstack([b8(sr(F)), np.full((S, S), 150, "u1")]), "RGBA").save(ut / "SO_Miljo_LindLov_BCR.tif")

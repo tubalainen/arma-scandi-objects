@@ -76,7 +76,7 @@ def material():
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
            f' GlobalMapsUVTransform MatUVTransform "{{{gid("uvg:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n}}\n', "EMATResourceClass")
     ut(mrel("KlockVisare"), "MatPBRBasic {\n Color .030 .030 .029 1\n RoughnessScale .55\n MetalnessScale 0\n}\n", "EMATResourceClass")
-    ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .50 .47 .40 1\n Emissive 1 .70 .42 1\n EmissiveLV 6\n CastShadow 0\n ReceiveShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
+    ut(mrel(LYKTGLAS), f'MatPBRBasic {{\n Color .20 .19 .165 1\n Emissive 1 .70 .42 1\n EmissiveLV 6\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n RoughnessScale .35\n MetalnessScale 0\n}}\n', "EMATResourceClass")
     roll = next(p for p in R if p.lower().endswith("achillea_millefolium_bcr.edds") and "_aut" not in p.lower())[:-8]
     vag = lambda m: f'"{ref(m[1].replace("ROLL", roll[:-1] if roll.endswith("_") else roll))}"'
     for n, (arv, rader) in VAXT.items():
@@ -167,7 +167,7 @@ STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackro
         *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla", "Cykelstall", "Cykelstall_Tomt", "Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa", *RESID)), *((("Svardsbryterskan_Torg", "Residens_Steg"),) if "Svardsbryterskan" in RESID else ()))
 
 
-YTOR = {**{f"Lind_Klippt_0{i}": ("wood",) for i in (1, 2, 3)}, **{n: ("concrete",) for n in ("Residens_Steg", "Stenbank", "Vagbank", "Torgfontan", "Residens_Golv")}, "Torgkiosk": ("concrete", "wood", "metal"), **{n: ("metal",) for n in ("Torglykta", "Blomtrad", "Papperskorg")}, "Torglykta_Glas": ("glass",), **{n: ("concrete", "metal") for n in ("Svardsbryterskan", "Svardsbryterskan_Hog")},
+YTOR = {**{f"Lind_Klippt_0{i}": ("wood",) for i in (1, 2, 3)}, **{n: ("concrete",) for n in ("Residens_Steg", "Stenbank", "Vagbank", "Torgfontan", "Residens_Golv")}, "Torgkiosk": ("concrete", "wood", "metal"), **{n: ("metal",) for n in ("Torglykta", "Blomtrad", "Papperskorg", "Stralkastare")}, "Torglykta_Glas": ("glass",), "Stralkastare_Glas": ("glass",), **{n: ("concrete", "metal") for n in ("Svardsbryterskan", "Svardsbryterskan_Hog")},
         "Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
         **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")},
         "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",), "Torgklocka": ("metal",), "Cykelstall": ("metal",), "Cykelstall_Tomt": ("metal",), "Torgstand": ("metal", "wood"), "Torgstand_Tomt": ("metal", "wood"), "Torgstand_Rod": ("metal", "wood"), "Torgstand_Bla": ("metal", "wood"),
@@ -175,7 +175,7 @@ YTOR = {**{f"Lind_Klippt_0{i}": ("wood",) for i in (1, 2, 3)}, **{n: ("concrete"
         **{f"Hack_{n}": ("wood",) for n in ("Rak", "Horn", "Port")}, **{n: ("concrete",) for n in (*(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind")}}
 
 
-RESUT = [f"ut_residens_delar_{x}.json" for x in ("lind", "steg", "stenbank", "vagbank", "kiosk", "fontan", "lykta", "blomtrad", "korg", "golv")] + [f"ut_staty_{x}.json" for x in ("sv", "svh") if (F / f"ut_staty_{x}.json").exists()]
+RESUT = [f"ut_residens_delar_{x}.json" for x in ("lind", "steg", "stenbank", "vagbank", "kiosk", "fontan", "lykta", "blomtrad", "korg", "golv", "stralk")] + [f"ut_staty_{x}.json" for x in ("sv", "svh") if (F / f"ut_staty_{x}.json").exists()]
 
 
 def modeller():
@@ -474,6 +474,14 @@ def residens(bas, pr, barn, metall, tra, LATT):
         g = g.replace(a, c)
     ut(pr("Torglykta_Glas"), g, ET)
     ut(pr("Torglykta"), inuti(med_barn(bas("Torglykta", 5000, **JARN)), foremal("Torglykta_Glas", "torglykta:glas", 4.27)), ET)
+    # markstrålkastarna vid statyns trappsteg: samma lykta, men ljuset är en svag strålkastare snett uppåt
+    p = gid("id:stralkljus")
+    for a, c in ((egen(f"{A}/SO_Torglykta_Glas.xob"), egen(f"{A}/SO_Stralkastare_Glas.xob")), (gid("pmi:torglykta"), gid("pmi:stralk")), (gid("id:torgljus"), p), ("   coords 0 -0.03 0\n", "   coords 0 0.186 0.079\n   angles 42 0 0\n"),
+                 ("   LV 8\n", "   LV 7.5\n"), ("   Type Point\n   Radius 11\n", "   Type Spot\n   Radius 9\n   SpotAngle 52\n"), ("   NearPlane 0.2\n", "   NearPlane 0.05\n")):
+        assert g.count(a) == 1, a
+        g = g.replace(a, c)
+    ut(pr("Stralkastare_Glas"), g, ET)
+    ut(pr("Stralkastare"), inuti(med_barn(bas("Stralkastare", 300, stor="SmallDestructible", **JARN)), foremal("Stralkastare_Glas", "stralk:glas", 0)), ET)
     ljud = (f'  GenericEntity {{\n   ID "{gid("id:ljud3")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud3")}}}" {{\n     m_rSound "{egen(ACP)}"\n    }}\n    Hierarchy "{{{gid("hi:ljud3")}}}" {{\n    }}\n   }}\n   coords 0 .6 0\n  }}\n')
     effekt = f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt3")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC3)}"\n  }}\n'
     ut(pr("Torgfontan"), inuti(med_barn(bas("Torgfontan", 9000)), barn("Torgfontan", "Torgfontan_Vatten", "vatten") + effekt + ljud), ET)
@@ -481,7 +489,8 @@ def residens(bas, pr, barn, metall, tra, LATT):
     if "Svardsbryterskan" in INFO:
         ut(pr("Svardsbryterskan"), bas("Svardsbryterskan", 6000), ET)
         ut(pr("Svardsbryterskan_Hog"), bas("Svardsbryterskan_Hog", 6000), ET)
-        ut(pr("Svardsbryterskan_Torg"), inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP)), ET)
+        ut(pr("Svardsbryterskan_Torg"), inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP) + "".join(
+            f'  GenericEntity : "{egen(pr("Stralkastare"))}" {{\n   ID "{gid(f"id:steg:ljus{i}")}"\n   coords {x:g} 0 2.62\n   angles 0 {v:g} 0\n  }}\n' for i, (x, v) in enumerate(((-1.7, 147), (1.7, 213))))), ET)
     # golvet är bara mark att gå och köra på: går inte att spränga bort, men en Game Master kan ta bort det
     ut(pr("Residens_Golv"), f'''StaticModelEntity {{
  ID "56ACD1C4DB91DB10"

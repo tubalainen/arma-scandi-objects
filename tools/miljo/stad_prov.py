@@ -2,7 +2,7 @@ r"""Etapp 2, omgång 1 (stadsparken och kyrkogården) och midsommarstången på 
 
     python tools\miljo\stad_prov.py torr                       bygger provaddonet och planen, ingen Workbench
     python tools\miljo\stad_prov.py slot import,prov,in,mod    väntar på turen och kör stegen under ett lås"""
-import math, re, shutil, sys, time
+import json, math, re, shutil, sys, time
 STEG, sys.argv = sys.argv[1:], [sys.argv[0], "stad"]
 sys.path.insert(0, __file__.replace("\\", "/").rsplit("/", 1)[0])
 import in_i_mod as I  # noqa: E402
@@ -278,7 +278,7 @@ def byprov():
 
 
 LIND = "{C46F2709EDF643D4}Prefabs/Vegetation/Tree/t_tilia_cordata/t_tilia_cordata_3s.et"                          # spelets egen lind, bara att jämföra med
-RESMOD = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torgfontan_Vatten", "Torglykta", "Torglykta_Glas", "Blomtrad", "Blomtrad_Blom", "Papperskorg", "Residens_Golv", "Svardsbryterskan", "Svardsbryterskan_Hog", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")
+RESMOD = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torgfontan_Vatten", "Torglykta", "Torglykta_Glas", "Blomtrad", "Blomtrad_Blom", "Papperskorg", "Residens_Golv", "Svardsbryterskan", "Svardsbryterskan_Hog", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa", "Stralkastare", "Stralkastare_Glas")
 RESTEX = (*(f"Res{n}_{k}" for n in ("Bage", "Rod", "Mork") for k in ("BCR", "NMO")), "ResTorg_MCR", "LindLov_BCR", "LindLov_A", "Residens_MCR", "Residens_MASK", "Vatten_MCR", "Vatten_MASK", *(f"Svard{n}_{k}" for n in ("Brons", "Berg", "HBerg") for k in ("BCR", "NMO")))
 
 
@@ -326,18 +326,43 @@ def res():
 
 
 def ljus():
-    """Kort: våra klippta lindar bredvid spelets egen lind i samma ljus, syrenbersån, torget med de ljusare lindarna dag och natt."""
+    """Kort: våra klippta lindar (och en ljusare variant B) bredvid spelets egen lind dag och natt, syrenbersån, lyktglaset, statyns hår och strålkastare, torget dag och natt, bildserie i rörelse över gatstenen."""
     torr()
-    if not K.imp(("Lind_Klippt_01",), [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in ("LindLov_BCR", "LindLov_A")]):
+    if not K.imp(("Lind_Klippt_01", "Stralkastare", "Stralkastare_Glas"), [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in ("LindLov_BCR", "LindLov_A", "SvardBrons_BCR", "SvardBrons_NMO")]):
         return False
-    K.PLATS_PARK = ["a0 lind1 0.5 205", "a1 lind2 0.5 205", "f2 bersa 0.5 205", "f1 tfont 0.5 205", "r1 restorgsten 300 0"]
-    L = ["12000 ut", "1500 tid 14.5", "300 modell a0 9 0 %s 0 0" % LIND, "4000 kam a0 4.5 1.7 16 4.5 3.6 0", "700 bild lj_lind_med", "3000 kam a0 4.5 1.7 -16 4.5 3.6 0", "700 bild lj_lind_mot", "3000 kam a0 1.5 1.7 4 0 3.6 0", "700 bild lj_lind_nara",
-         "4000 kam f2 .4 1.7 6 0 1.2 0", "700 bild lj_bersa_ut", "3000 kam f2 0 1.6 .8 0 1.2 -2", "700 bild lj_bersa_in", "3000 kam f2 9 2 12 0 1 0", "700 bild lj_bersa_15"]
+    # variant B av linden: samma träd, 1,8 gånger ljusare blad. Bara i provet
+    eg = lambda rel: f"{{{K.gid(rel)}}}{rel}"
+    em, pr = f"{K.A}/Data/SO_Miljo_LindLovB.emat", "Prefabs/MiljoProv/LindB.et"
+    LYKTA = K.gref("Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torglykta.et", K.IN)
+    K.PLATS_PARK = ["a0 lind1 0.5 205", "f2 bersa 0.5 205", "f1 tfont 0.5 205", "b1 svardhog 0.5 205", "r1 restorgsten 300 0"]
+    TRAD = [x for v, a in (("alla", "0 1.7 21 0 3.6 0"), ("motsol", "0 1.7 -21 0 3.6 0"), ("var", "2 1.7 5.5 0 3.6 0"), ("spelets", "11 1.7 5.5 9 3.8 0"), ("varb", "-7 1.7 5.5 -9 3.6 0")) for x in (f"3000 mark a0 {a}", f"700 bild lj_lind_{v}_@")]
+    L = ["12000 ut", "1500 tid 14.5", f"300 modell a0 9 0 {LIND}", f"300 modell a0 -9 0 {eg(pr)}", f"300 modell a0 4.5 2.5 {LYKTA}", f"3000 modell a0 -4.5 2.5 {LYKTA}"] + [x.replace("@", "dag") for x in TRAD] + ["3000 mark a0 5.3 3.6 4.1 4.5 4.2 2.5", "700 bild lj_lykta_dag"]
+    L += ["4000 kam f2 .4 1.7 6 0 1.2 0", "700 bild lj_bersa_ut", "3000 kam f2 0 1.6 .8 0 1.2 -2", "700 bild lj_bersa_in", "3000 kam f2 9 2 12 0 1 0", "700 bild lj_bersa_15"]
+    for v, a in (("nara", "1.0 2.4 2.6 0 2.7 0"), ("har", ".5 3.75 1.4 .03 3.6 .3"), ("6m", "2 1.7 6 0 2.6 0"), ("15m", "5 1.7 14 0 2.4 0")):
+        L += [f"3000 kam b1 {a}", f"700 bild lj_svard_{v}"]
     for v, a in (("oga", "3 1.7 -46 0 3 -20"), ("staty", "-7 1.7 -20 0 3 -32"), ("rad", "20 1.7 -14 23 3 -50"), ("vatten", "6 1.7 27 0 .5 33"), ("hog", "0 14 -72 0 0 10")):
         L += [f"3500 kam r1 {a}", f"700 bild lj_torg_{v}"]
-    L += ["5000 tid 22.5", "3000 kam r1 3 1.7 -46 0 3 -20", "700 bild lj_torg_natt", "3000 kam a0 4.5 1.7 16 4.5 3.6 0", "300 tid 14.5"]
+    # film: kameran går 12 cm i taget, 1,7 m över stenen, och glider sedan på 12 m höjd
+    for i in range(24):
+        L += [f"{250 if i else 3000} kam r1 {8 + .02 * i:g} 1.7 {-8 + .12 * i:.2f} 7 0 40", f"500 bild film_lag_{i:02d}"]
+    for i in range(16):
+        L += [f"{250 if i else 3000} kam r1 {-3 + .25 * i:g} 12 -40 {-3 + .25 * i:g} 0 5", f"500 bild film_hog_{i:02d}"]
+    L += ["5000 tid 22.5"] + [x.replace("@", "natt") for x in TRAD]
+    for v, a in (("natt", "3 1.7 -46 0 3 -20"), ("natt_staty", "-7 1.7 -20 0 3 -32"), ("natt_statynara", "1.5 1.7 -26.5 0 2.4 -32"), ("natt_hog", "0 14 -72 0 0 10")):
+        L += [f"3500 kam r1 {a}", f"700 bild lj_torg_{v}"]
+    L += [x for k, w in (("langs", "0 6 -62 0 1 0"), ("tvars", "24 3 0 -10 1 0"), ("hogt", "0 45 -70 0 0 0")) for x in [f"3500 mark r1 {w}"] + [f"400 fps ljus_r1_{k}_natt"] * 4] + ["300 tid 14.5"]
     K.plan_park = lambda: L
     K.bygg("park")
+    slot = next(m for m in json.loads((K.TMP / "fbx/ut_residens_delar_lind.json").read_text())["Lind_Klippt_01"]["mats"] if "LindLov" in m)
+    for rel, mall, bas in ((em, f"{K.A}/Data/SO_Miljo_LindLov.emat", None), (pr, "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.et", 1)):
+        t = K.ren(K.SRC / mall)
+        if bas:
+            t, n = re.subn(r'(  MeshObject "[^"]+" \{\n   Object "[^"]+"\n)', lambda m: m[1] + f'   Materials {{\n    MaterialAssignClass "{{{K.gid("lindb")}}}" {{\n     SourceMaterial "{slot}"\n     AssignedMaterial "{eg(em)}"\n    }}\n   }}\n', t)
+        else:
+            t, n = re.subn(r"^ Color ([\d.]+) ([\d.]+) ([\d.]+) 1$", lambda m: " Color " + " ".join(f"{float(x) * 1.8:.3g}" for x in m.groups()) + " 1", t, flags=re.M)
+        assert n == 1, (rel, n)
+        K.skriv(K.SRC / rel, t)
+        K.skriv(K.SRC / (rel + ".meta"), re.sub(r'Name "[^"]+"', lambda m: f'Name "{eg(rel)}"', K.ren(K.SRC / (mall + ".meta")), count=1))
     return K.spel(rensa=False)
 
 

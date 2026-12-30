@@ -137,6 +137,7 @@ GOLV = ("ResBage", "ResRod", "ResMork")                                    # res
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
+LINDFARG = "1.00 0.82 1.15"                                                 # samma ljushet som bladen på spelets egen lind; ljuset ska gå genom bladen (NTC-kartan), inte komma från en ljus färg: den blev vitgrå i lyktljuset
 VAXT = {
     "VxBjork": (None, """ Color 0.92 1.0 0.62 1
  SpecularIBL 0.25 0.27 0.18 1
@@ -235,11 +236,13 @@ VAXT = {
  RoughnessScale 1.1
  BCRMap "#LindLov_BCR"
  OpacityMap "#LindLov_A"
- ThicknessScale 0.6
+ NTCMap "@Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_NTC.edds"
+ NormalPower 1
+ ThicknessScale 0.7
  SSSIndirectionIntensity {.9 if b == "LindLov" else .3}
- SSSColor 0.392 0.392 0.392 1
+ SSSColor 0.667 0.667 0.667 1
  SSSColorMultiply 1
-""") for b, f in (("LindLov", "1.70 1.45 1.60"), ("LindInne", "0.80 0.72 0.70"))},
+""") for b, f in (("LindLov", LINDFARG), ("LindInne", "0.55 0.45 0.60"))},
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}

@@ -34,6 +34,33 @@ for d, namn in (("brons", NAMN + "Brons"), ("berg", NAMN + "Berg")) if ALG else 
             tx, L1 = np.clip(np.load(IN / f"{PRE}_brons_text.npy")[..., :1].astype(np.float32), 0, 1) * .92, L
             TX = {"farg": np.array([.40, .31, .185], np.float32), "stravt": .46, "metall": .70}
             L = lambda q: L1(q) * (1 - tx) + TX[q] * tx if q in TX else L1(q)
+    if namn == "SvardBrons" and (IN / "svst_huvud.npy").exists():             # håret: tusentals smala bitar i texturen med var sin hård normal glittrade i Workbench. Formen finns i modellen, så kartan jämnas ut där (har_mask.py)
+        m = Image.new("L", n.shape[1::-1])
+        for t in np.load(IN / "svst_huvud.npy"):
+            ImageDraw.Draw(m).polygon([(u * m.size[0], (1 - v) * m.size[1]) for u, v in t], fill=255, outline=255)
+        bred = np.asarray(m.filter(ImageFilter.MinFilter(21)).filter(ImageFilter.MaxFilter(27)))      # breda sammanhängande bitar är ansiktet: orört
+        m = Image.fromarray(np.where(bred > 0, 0, np.asarray(m)).astype("u1")).filter(ImageFilter.MaxFilter(5))
+        w = np.asarray(m, np.float32)[..., None] / 255
+        n = n * (1 - .85 * w) + np.array([.5, .5, 1], np.float32) * .85 * w
+        L2 = L
+        HAR = {"farg": lambda x: x * (1 - .45 * w), "stravt": lambda x: x * (1 - w) + np.maximum(x, .66) * w, "metall": lambda x: x * (1 - .35 * w)}
+        L = lambda q: HAR[q](L2(q)) if q in HAR else L2(q)
+        print("HAR", round(float(w.mean()), 3))
+        # tomrummet mellan bitarna var svart och blankt och blödde in i de smala bitarna på håll: fyll det från närmaste bit
+        K_ = {q: np.array(L(q), np.float32) for q in ("farg", "stravt", "metall")} | {"normal": n, "ao": np.repeat(ao[..., None], 3, 2)}
+        fylld = K_["farg"].max(2) > .002
+        print("TOMT", round(1 - float(fylld.mean()), 3))
+        for _ in range(48):
+            V = fylld.astype(np.float32)
+            v = sum(np.roll(V, d, x) for d in (-1, 1) for x in (0, 1))
+            ny = ~fylld & (v > 0)
+            if not ny.any():
+                break
+            for q, x in K_.items():
+                B = x * V[..., None]
+                x[ny] = sum(np.roll(B, d, y) for d in (-1, 1) for y in (0, 1))[ny] / v[ny][:, None]
+            fylld |= ny
+        n, ao, L = K_["normal"], K_["ao"][..., 0], K_.__getitem__
     for pre, slut, px in (("", "", 2048), ("sno_", "Sno", 1024))[:1 if ALG else 2]:
         spara(f"{namn}{slut}_BCR", sr(L(pre + "farg")), L(pre + "stravt")[..., 0], px)
         nn = np.dstack([n[..., :2], L(pre + "metall")[..., 0]])
