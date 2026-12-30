@@ -24,6 +24,7 @@ sys.path[:0] = [str(HERE), str(KIT)]
 import importlib  # noqa: E402
 import gm_objekt  # noqa: E402
 import gor_e  # noqa: E402
+import bildmeta  # noqa: E402
 import wb  # noqa: E402
 
 SESSION = "nordic-gmmeny"
@@ -276,14 +277,20 @@ def beskar():
 
 
 def imp():
-    args = [PY, KIT / "import_asset.py", "--project", KOPIA]
+    ny = []
     for f in sorted((KOPIA / BILD).glob("*.tif")):
         edds = f.with_suffix(".edds")
-        if edds.exists() and edds.stat().st_mtime > f.stat().st_mtime:
+        if not bildmeta.meta(f, BILD) and edds.exists() and edds.stat().st_mtime > f.stat().st_mtime:
             continue
         edds.unlink(missing_ok=True)                        # byggs om; .meta (GUID) är kvar
-        args += ["--texture", f]
-    run(args + ["--work", TMP / "imp", "--session", SESSION, "--timeout", "600"])
+        ny.append(f)
+    for i in range(0, len(ny), 100):                        # fler ryms inte på Windows kommandorad
+        for f in ny[i:i + 100]:
+            os.utime(f)
+        run([PY, KIT / "import_asset.py", "--project", KOPIA, *[a for f in ny[i:i + 100] for a in ("--texture", f)],
+             "--work", TMP / "imp", "--session", SESSION, "--timeout", "600"])
+    if fel := bildmeta.fel(KOPIA / BILD):                   # annars urtvättade eller gråa i listan
+        raise RuntimeError("; ".join(fel[:10]))
 
 
 def spel():
