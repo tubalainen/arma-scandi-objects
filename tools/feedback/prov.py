@@ -32,5 +32,10 @@ UTE = (
     + [f"300 skottalla {h} DORR" for h in (R, V, S, B)] + [f"300 skottalla {h} Table 1" for h in (R, V)] + [f"300 dorrar {V} stangd -9", f"3500 dorrar {V} oppnar 1"] + kam(V, "villa_garage_oppen", "9 2.2 11", "6.5 .4 3") + kam(V, "villa_garage_nara", "3 1.2 7.5", "6.5 .05 4.7")
     + ["14000 tid 23"] + kam(B, "natt_mack", "3 1.9 20", "0 1.6 6") + kam(Y, "natt_kyrka", "14 5 24", "0 5 0"))
 LOD = kam("g1", "varm", "0 1.6 4", "0 .8 0", 6000) + [x for g in range(1, 6) for d in (5, 10, 15, 30, 60, 100) for x in kam(f"g{g}", f"g{g}_{d}m", f"0 1.6 {d}", "0 .8 0", 1500, 500)]
-MP = ["Kyrka_Landsort", "Villa60_TegelRod", "Fabrik", "Polishus_SE", "Bensinstation_Butik"]
-STEG = {"mp": {"plats": [f"h{i} {h} 0 0 18" for i, h in enumerate(MP)], "plan": []}, "ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}
+# omtaget: garagegolvet utan gräs, radhusens och stationens nya innerdörrar i trä, spelets egna dörrar som jämförelse
+DORR = (kam("h0", "varm", "10 4 18", "3 1.5 0", 9000) + ["300 dorrar h0 stangd -9", "3500 dorrar h0 oppnar 1"] + kam("h0", "garage_oppen", "9 2.2 11", "6.5 .4 3") + kam("h0", "garage_nara", "3 1.2 7.5", "6.5 .05 4.7") + kam("h0", "garage_inne", "8.6 1.7 -3", "5.4 0 4")
+        + ["300 skottalla h1 DORR", "300 skottalla h2 DORR", "300 dorrar h1 stangd -9", "300 dorrar h2 stangd -9"] + [x for h, m in (("h1", "radhus"), ("h2", "station")) for x in
+           (f"2600 kamdel {h} SO_Innerdorr_Tra 0.46 1.3 1.9 0.46 1 0", f"600 bild {m}_dorr_a", f"1500 kamdel {h} SO_Innerdorr_Tra 0.46 1.3 -1.9 0.46 1 0", f"600 bild {m}_dorr_b", f"1500 kamdel {h} SO_Innerdorr_Tra 0.6 1.35 0.7 0.82 1 0", f"600 bild {m}_handtag",
+            f"3500 dorrar {h} oppnar 1", f"1500 kamdel {h} SO_Innerdorr_Tra 0.46 1.3 1.6 0.2 1 0", f"600 bild {m}_oppen")])
+MP = ["Kyrka_Landsort", "Villa60_TegelRod", "Fabrik", "Polishus_SE", "Bensinstation_Butik", "Radhus_4"]
+STEG = {"dorr": {"plats": ["h0 Villa60_TegelRod 0.5 205 18", "h1 Radhus_4 0.5 205 18", "h2 Station_01 0.5 205 24"], "plan": DORR}, "mp": {"plats": [f"h{i} {h} 0 0 18" for i, h in enumerate(MP)], "plan": []}, "ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}

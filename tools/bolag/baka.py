@@ -36,13 +36,7 @@ for o in kit.DEL:
         o.data.attributes.new("rnd", "FLOAT", "CORNER").data.foreach_set("value", [o["rnd"]] * len(o.data.loops))
 bpy.context.view_layer.update()
 dg = bpy.context.evaluated_depsgraph_get()
-sc.render.engine = "CYCLES"
-p = bpy.context.preferences.addons["cycles"].preferences
-p.compute_device_type = "OPTIX"
-p.get_devices()
-for q in p.devices:
-    q.use = q.type == "OPTIX"
-sc.cycles.device = "GPU"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "miljo")); import grafik; grafik.grafikkort(sc)  # noqa: E401,E402,E702
 
 
 def nat(o):

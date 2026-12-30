@@ -525,7 +525,8 @@ assert not missing, f"saknas i xob.meta: {missing}"
 for n, (t, col) in MATS.items():
     write(f"{DIR}/Data/SO_Radhus_{n}.emat", emat(t, col, n), EG[n], "EMATResourceClass")
 
-# ------------------------------------------------------------------ innerdörr: vanilla Door_Metal_02 (0.93 m blad) i vit träfärg
+# ------------------------------------------------------------------ innerdörr: karm och funktion från spelets Door_Metal_02, eget blad i trä (tools\dorrar\tradorr.py), ståldörren stoppade kulor
+import sys as _s; _s.path.append(str(ROOT / "tools/dorrar")); from tradorr import XOB as TRADORR  # noqa: E401,E402,E702
 dm = write(f"{DIR}/Data/SO_Radhus_Innerdorr.emat", emat(METAL, "0.9 0.9 0.87 1", "Innerdorr"), gid("res:innerdorr.emat"), "EMATResourceClass")
 DP = "Prefabs/Structures/BuildingParts/Doors/"
 
@@ -552,9 +553,10 @@ def innerdorr(namn: str, k: str, blad: str, sockel: str, vinkel: str = "") -> st
      SoundFilename "{{20BF71F689270E57}}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
     }}
     MeshObject "{{309366462BDAFB24}}" {{
+     Object "{TRADORR}"
      Materials {{
       MaterialAssignClass "{{{gid(f"ma:{k}2")}}}" {{
-       SourceMaterial "Door_Metal_B"
+       SourceMaterial "SO_Innerdorr_Vit"
        AssignedMaterial "{dm}"
       }}
      }}

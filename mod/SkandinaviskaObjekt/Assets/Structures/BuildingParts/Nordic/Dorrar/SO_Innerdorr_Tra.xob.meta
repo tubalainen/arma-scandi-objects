@@ -1,0 +1,41 @@
+MetaFileClass {
+ Name "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{62527324BF7FA858}" {
+     SourceMaterial "SO_Innerdorr_Vit"
+     AssignedMaterial "{350DCD070B2A553B}Assets/Structures/Houses/Nordic/Radhus/Data/SO_Radhus_Innerdorr.emat"
+    }
+    MaterialAssignClass "{67654962F15419AB}" {
+     SourceMaterial "SO_Innerdorr_Handtag"
+     AssignedMaterial "{95090CED67C4AD35}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Rostfri.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Innerdorr_Tra {
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_Innerdorr_Tra {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -457,7 +457,8 @@ for n in D.REKLAM:                                      # reklamaffischer: egna 
 }}
 ''', gid("res:rek:" + n), "EntityPrefabResourceClass")
 
-# ------------------------------------------------------------------ innerdörr: vanilla Door_Metal_02 (0.93 m blad) i vit träfärg
+# ------------------------------------------------------------------ innerdörr: karm och funktion från spelets Door_Metal_02, eget blad i trä (tools\dorrar\tradorr.py), ståldörren stoppade kulor
+import sys as _s; _s.path.append(str(ROOT / "tools/dorrar")); from tradorr import XOB as TRADORR  # noqa: E401,E402,E702
 dm = write(f"{DIR}/Data/SO_Station_Innerdorr.emat", emat(METAL, "0.9 0.9 0.87 1", "Innerdorr"), gid("res:innerdorr.emat"), "EMATResourceClass")
 DP = "Prefabs/Structures/BuildingParts/Doors/"
 
@@ -482,7 +483,8 @@ idoor = write(f"{PDIR}/SO_Station_Innerdorr.et", f'''GenericEntity : "{ref(DP + 
      SoundFilename "{{20BF71F689270E57}}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
     }}
     MeshObject "{{309366462BDAFB24}}" {{
-     {assign("ma:idoor2", "Door_Metal_B", dm)}
+     Object "{TRADORR}"
+     {assign("ma:idoor2", "SO_Innerdorr_Vit", dm)}
     }}
     Hierarchy "{{7642683606C70747}}" {{
      PivotID "socket_door_LEFT"

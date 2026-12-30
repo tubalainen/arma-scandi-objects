@@ -258,7 +258,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{41B04C1BCC069E87}" {
      m_iParentID 23
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -278,7 +278,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{8B8B9BC373D20E44}" {
      m_iParentID 25
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -298,7 +298,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{720144DE83E14E91}" {
      m_iParentID 27
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -318,7 +318,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{6E190767F3E78E03}" {
      m_iParentID 29
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -338,7 +338,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{BF903997C3925F24}" {
      m_iParentID 31
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -578,7 +578,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{5E0B8C02A279B8C7}" {
      m_iParentID 55
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -598,7 +598,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{665AC3464BE3073F}" {
      m_iParentID 57
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -618,7 +618,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{EB05598942FAFDDC}" {
      m_iParentID 59
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -638,7 +638,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{9C0A0AE41138BD55}" {
      m_iParentID 61
-     m_Mesh "{D03E843E516F32EF}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_RIGHT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_RIGHT"
@@ -658,7 +658,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{1408623B86001E84}" {
      m_iParentID 63
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -898,7 +898,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{6C1F833DC6BCBBB5}" {
      m_iParentID 87
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -918,7 +918,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{53BFD037F9972700}" {
      m_iParentID 89
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -938,7 +938,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{9A89FA35571CD27E}" {
      m_iParentID 91
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -958,7 +958,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{F4A602C08D9A6CCF}" {
      m_iParentID 93
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -978,7 +978,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{36738FA40E412CFA}" {
      m_iParentID 95
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -1218,7 +1218,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{D5C944BABBA977AD}" {
      m_iParentID 119
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -1238,7 +1238,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{AA4975796D531E69}" {
      m_iParentID 121
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -1258,7 +1258,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{E6D9A900C2D52513}" {
      m_iParentID 123
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
@@ -1278,7 +1278,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{A0C652EE77D545A5}" {
      m_iParentID 125
-     m_Mesh "{D03E843E516F32EF}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_RIGHT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_RIGHT"
@@ -1298,7 +1298,7 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
     }
     SCR_BasePreviewEntry "{870AE348AE0A50D7}" {
      m_iParentID 127
-     m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
+     m_Mesh "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_LEFT"
