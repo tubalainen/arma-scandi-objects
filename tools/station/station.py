@@ -429,6 +429,12 @@ for x in (-2.1, 2.1):
 box(-2.04, 2.04, 3.20, 3.36, -6.30, -6.22, "Trim", "01", None, "canopy")
 
 
+# godsmottagningen på gatusidan: vilplan i nivå med golvet så att båda portbladen kan slå ut, två steg ned
+box(11.10, 13.90, -BURY, PT, -4.75, -GZ, ["Plinth", "Plinth", "Plinth", "Edge", "Plinth", None], col="concrete", tag="porch")
+for k in range(2):
+    box(11.10, 13.90, -BURY, PT - (k + 1) * PT / 3, -4.75 - (k + 1) * 0.34, -4.75 - k * 0.34, ["Plinth", "Plinth", "Plinth", "Edge", "Plinth", None], col="concrete", tag="porch")
+
+
 # ------------------------------------------------------------------ perrong
 def platform(x0, x1, z0=Z1, ends=(True, True), z1=PZ1):
     e = [("Plinth" if v else None) for v in ends]
