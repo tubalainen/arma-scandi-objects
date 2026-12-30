@@ -9,7 +9,7 @@ HUS = {"m": ("SO_Verkstad_01", "Workshop_01/Workshop_01_Main", "_Ruin", "5D7AD09
 
 
 def bygg(s):
-    from gen import ref
+    from gen import KARM, ref
     sm = s.smuts(.15, .30, (.20, .18, .15)); fil = lambda n: s.spelfiler(n + ".emat")[0]
 
     def lag(f, n, *rad, **mer):
@@ -27,8 +27,8 @@ def bygg(s):
     inne = e("01_Inne", f + "int_walls.emat", lag(f + "int_walls.emat", 1, (1, "vgolv", 1), (2, "vgolv", .95), (3, "vinne", .95), (4, "vinne", 1))); tak = e("01_Tak", f + "ext_roof.emat", lag(f + "ext_roof.emat", 1.4, (1, "vtak", 1), (2, "vtak", 1.1), (3, "vtak", 1.2), (4, "vtak", 1)))
     rv, ri = e("01_Ruin_Vagg", f + "ext_walls_Ruin.emat", lag(f + "ext_walls_Ruin.emat", 1, (2, "vputs", .97), (3, "vputs", 1), **trasig)), e("01_Ruin_Inne", f + "int_walls_Ruin.emat", lag(f + "int_walls_Ruin.emat", 1, (2, "vgolv", 1), (3, "vinne", .95), (4, "vinne", 1), **trasig))
     g = D2 + "workshop_02_exterior.emat"; ut2 = e("03_Ute", g, {**lag(g, 1, (1, "Bst_btrapp", 1), (2, "Bst_btrapp", .9)), **lag(g, 1.3, (3, "Bst_bgalv", 1), (4, "Bst_bgalv", .95))}); h = D2 + "workshop_02_walls.emat"; v2 = e("03_Vagg", h, lag(h, 1, *((i, "Bst_btrapp", 1) for i in (1, 2, 3, 4))))
-    h = D2 + "workshop02_interior.emat"; i2 = e("03_Inne", h, lag(h, 4, (1, "vinne", 1), (2, "vgolv", 1), (3, "vinne", .95), (4, "vinne", .95)))
-    h = D2 + "workshop_02_EXT_Ruin.emat"; r2 = e("03_Ruin_Vagg", h, lag(h, 1, (1, "vpan", 1), (2, "vpan", .9), (3, "Bst_btrapp", 1), (4, "Bst_btrapp", .9), **trasig)); h = D2 + "workshop02_INT_Ruin.emat"; r3 = e("03_Ruin_Inne", h, lag(h, 1, (1, "vinne", 1), (4, "vgolv", 1), **trasig))
+    h = D2 + "workshop02_interior.emat"; rum = {"GlobalMCRMap": f'"{s.texref("Verk_Rum", "MCR")}"'}; i2 = e("03_Inne", h, {**lag(h, 4, (1, "vinne", 1), (2, "vgolv", 1), (3, "vinne", .95), (4, "vinne", .95)), **rum})
+    h = D2 + "workshop_02_EXT_Ruin.emat"; r2 = e("03_Ruin_Vagg", h, lag(h, 1, (1, "vpan", 1), (2, "vpan", .9), (3, "Bst_btrapp", 1), (4, "Bst_btrapp", .9), **trasig)); h = D2 + "workshop02_INT_Ruin.emat"; r3 = e("03_Ruin_Inne", h, {**lag(h, 1, (1, "vinne", 1), (4, "vgolv", 1), **trasig), **rum})
     mat = {"m": {"Workshop_01_base": bas, "Workshop_01_ext_walls": vagg, "Workshop_01_int_walls": inne, "Workshop_01_ext_roof": tak, "Workshop_01_ext_MLOD_E7F847CF963405BC": fjarr(D1 + "Workshop_01_ext_MLOD.emat", "M")},
            "w": {"workshop_02_exterior": ut2, "workshop_02_walls": v2, "workshop02_interior": i2, "workshop02_MLod": fjarr(D2 + "workshop02_MLod.emat", "W")}}
     mat["g"] = {**{a: b for a, b in mat["m"].items() if "MLOD" not in a}, "Workshop_01_ext_MLOD": fjarr(D1 + "Workshop_01_ext_MLOD.emat", "G")}
@@ -36,7 +36,7 @@ def bygg(s):
 
     for k, (namn, sp, ru, komp, matt) in HUS.items():
         def over(n, piv, i, k=k):
-            if n.startswith("Door"): return s.malad(s.hela(n), i, piv, {} if "_INT_" in n else dorr["g" if k == "w" else "b"])
+            if n.startswith("Door"): return s.malad(s.hela(n), i, piv, {q: s.matref("SO_Bst_fonster_x") for q in KARM} if "_INT_" in n else dorr["g" if k == "w" else "b"])
             if n.startswith("Entry_"): return s.malad(s.hela(n), i, piv, trapp)
         F = k.upper(); bort = [b + "*" for b in plan.BORT[k] if "@" not in b]; plats = [b.split("@") for b in plan.BORT[k] if "@" in b]
         ruin = s.ruin(namn, K + sp.replace("/", "/Dst/") + ru + ".et", rmat[k]); kids = s.delar([n for n in (f"Fasad_{F}", f"Slit_{F}") if n in s.INFO]) + s.spelets_barn(K + sp + ".et", bort=["*furniture*", *bort], over=over, byt=byt)

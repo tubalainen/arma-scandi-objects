@@ -93,3 +93,8 @@ for f in np.arange(1, .4, -.04):                                                
 print("batteri", w, h); im = im.resize((w, h), Image.LANCZOS); y, x = np.argwhere(upp)[0]; A[y:y + h, x:x + w] = np.asarray(im, "f4") * (.95, .93, .87) * (1 + G(q.normal(size=(h, w)), 9) * .5)[..., None]; R["e_batteri"] = [(x + 1.5) / S, 1 - (y + h - 1.5) / S, (x + w - 1.5) / S, 1 - (y + 1.5) / S]
 A = np.minimum(A, 214); Image.fromarray(np.dstack([A, np.full((S, S), .66 * 255)]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Verk_Grafik_BCR.tif"); Image.fromarray(A.clip(0, 255).astype("uint8")).save(ROOT / ".tmp/nyahus/a_verk.jpg", quality=90)
 (HERE / "rutor.json").write_text(json.dumps(R, indent=1)); print(len(R), "rutor", {n: round(b.size[0] / b.size[1], 3) for n, b in B.items()})
+
+# Storängens rum: spelets färgkarta har en brun bröstning inbakad. Skuggorna behålls, färgen tas bort.
+import sys; sys.path.insert(0, str(HERE.parent)); import spelmat  # noqa: E401,E402
+M = np.asarray(Image.open(spelmat.edds("Assets/Structures/Industrial/Houses/Workshop_02/Data/workshop_02_interior_MCR.edds"))).astype(float); F = M[..., :3]; brun = np.clip((F.max(2) - F.min(2) - 8) / 14, 0, 1)
+L = F @ (.299, .587, .114); L = np.minimum(L * (1 + brun * .48), 140); Image.fromarray(np.dstack([L, L, L, M[..., 3]]).clip(0, 255).astype("uint8"), "RGBA").save(UT / "SO_Verk_Rum_MCR.tif")
