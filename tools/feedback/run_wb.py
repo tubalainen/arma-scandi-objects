@@ -22,22 +22,22 @@ KULA = r"""
 		string sr = "SKOTT " + vad;
 		for (int sn = 0; sn < 8; sn++)
 		{
-			TraceParam st = new TraceParam();
-			st.Start = sa;
-			st.End = sb;
-			st.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
-			st.LayerMask = EPhysicsLayerPresets.Projectile;
-			float sf = GetGame().GetWorld().TraceMove(st, null);
+			TraceParam kt = new TraceParam();
+			kt.Start = sa;
+			kt.End = sb;
+			kt.Flags = TraceFlags.ENTS | TraceFlags.WORLD;
+			kt.LayerMask = EPhysicsLayerPresets.Projectile;
+			float sf = GetGame().GetWorld().TraceMove(kt, null);
 			if (sf >= 1)
 				break;
 			sa = sa + (sb - sa) * sf + sd * 0.012;
 			string sx = "-";
-			if (st.TraceEnt && st.TraceEnt.GetVObject())
-				sx = FilePath.StripPath(st.TraceEnt.GetVObject().GetResourceName());
+			if (kt.TraceEnt && kt.TraceEnt.GetVObject())
+				sx = FilePath.StripPath(kt.TraceEnt.GetVObject().GetResourceName());
 			string sm = "-";
-			if (st.SurfaceProps)
-				sm = FilePath.StripPath(st.SurfaceProps.GetResourceName());
-			sr += " | " + V(hus.CoordToLocal(sa)) + " " + sx + " " + sm + " " + st.ColliderName;
+			if (kt.SurfaceProps)
+				sm = FilePath.StripPath(kt.SurfaceProps.GetResourceName());
+			sr += " | " + V(hus.CoordToLocal(sa)) + " " + sx + " " + sm + " " + kt.ColliderName;
 		}
 		Say(sr);
 	}
@@ -88,17 +88,17 @@ EXTRA = r"""
 					continue;
 				vector lo, hi;
 				ax.GetBounds(lo, hi);
-				vector st = hi - lo;
+				vector storl = hi - lo;
 				int led = 0;
-				if (st[1] < st[led])
+				if (storl[1] < storl[led])
 					led = 1;
-				if (st[2] < st[led])
+				if (storl[2] < storl[led])
 					led = 2;
 				vector am = (lo + hi) * 0.5;
 				if (v.Count() > 4)
 					led = v[4].ToInt();
 				vector ad = "0 0 0";
-				ad[led] = st[led] * 0.5 + 0.5;
+				ad[led] = storl[led] * 0.5 + 0.5;
 				Kula(s_aEnt[i], ax.CoordToParent(am + ad), ax.CoordToParent(am - ad), v[2] + " " + FilePath.StripPath(an));
 			}
 		}
