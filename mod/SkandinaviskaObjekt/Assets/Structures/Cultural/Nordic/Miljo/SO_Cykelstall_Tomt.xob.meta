@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{989D3DF5DA5F39F8}Assets/Structures/Cultural/Nordic/Miljo/SO_Cykelstall_Tomt.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D5F72979AE158CFB}" {
+     SourceMaterial "SO_Miljo_TorgZink_Torg2_C928B45DAB9D2D03"
+     AssignedMaterial "{C928B45DAB9D2D03}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgZink_Torg2.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Cykelstall_Tomt {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Cykelstall_Tomt {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Cykelstall_Tomt_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,74 @@
+MetaFileClass {
+ Name "{794FBC0D12011D24}Assets/Structures/Cultural/Nordic/Miljo/SO_Kannstall.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{3F1A0CAFE4585139}" {
+     SourceMaterial "SO_Miljo_BroTra_KyrkSten_B35C1369A2FC5734"
+     AssignedMaterial "{B35C1369A2FC5734}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_KyrkSten.emat"
+    }
+    MaterialAssignClass "{F7B3A55BAD7CF67A}" {
+     SourceMaterial "SO_Miljo_Grav_KyrkSten_6F8458B16F03DD87"
+     AssignedMaterial "{6F8458B16F03DD87}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_KyrkSten.emat"
+    }
+    MaterialAssignClass "{D27DC7BC2FFB2DF7}" {
+     SourceMaterial "SO_Miljo_KannGron_KyrkSten_27136DBAC5EDB695"
+     AssignedMaterial "{27136DBAC5EDB695}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KannGron_KyrkSten.emat"
+    }
+    MaterialAssignClass "{525E171E26D5A87E}" {
+     SourceMaterial "SO_Miljo_KannVit_KyrkSten_3462348861564844"
+     AssignedMaterial "{3462348861564844}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KannVit_KyrkSten.emat"
+    }
+    MaterialAssignClass "{96D46B629C5E8062}" {
+     SourceMaterial "SO_Miljo_PavTak_KyrkSten_0087DFAFCA89C1E7"
+     AssignedMaterial "{0087DFAFCA89C1E7}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavTak_KyrkSten.emat"
+    }
+    MaterialAssignClass "{6E62324B45F83B98}" {
+     SourceMaterial "SO_Miljo_RabattJord_KyrkSten_25C5E60B253B025B"
+     AssignedMaterial "{25C5E60B253B025B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord_KyrkSten.emat"
+    }
+    MaterialAssignClass "{6E02A4062ED9CEA1}" {
+     SourceMaterial "SO_Miljo_TorgJarn_KyrkSten_FBC882FC510C62FF"
+     AssignedMaterial "{FBC882FC510C62FF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_KyrkSten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kannstall {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kannstall {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kannstall_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

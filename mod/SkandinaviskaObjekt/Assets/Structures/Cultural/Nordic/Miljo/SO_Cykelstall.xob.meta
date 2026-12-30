@@ -1,0 +1,80 @@
+MetaFileClass {
+ Name "{BE57F6AD4552872E}Assets/Structures/Cultural/Nordic/Miljo/SO_Cykelstall.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{50809074FF19D278}" {
+     SourceMaterial "SO_Miljo_ApplRod_6326D58DF4724D16"
+     AssignedMaterial "{6326D58DF4724D16}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ApplRod.emat"
+    }
+    MaterialAssignClass "{66AD92C68DB23F5B}" {
+     SourceMaterial "SO_Miljo_CykelBla_Torg2_0462DCF2FF08A908"
+     AssignedMaterial "{0462DCF2FF08A908}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelBla_Torg2.emat"
+    }
+    MaterialAssignClass "{A7DA53ABEAEEF8B8}" {
+     SourceMaterial "SO_Miljo_CykelGron_Torg2_118A46F36EB42AD9"
+     AssignedMaterial "{118A46F36EB42AD9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelGron_Torg2.emat"
+    }
+    MaterialAssignClass "{C87F588C9EDDB698}" {
+     SourceMaterial "SO_Miljo_CykelGummi_30FD8CFE81284B45"
+     AssignedMaterial "{30FD8CFE81284B45}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelGummi.emat"
+    }
+    MaterialAssignClass "{1372FD4282E46621}" {
+     SourceMaterial "SO_Miljo_CykelKrom_1C3004E2AD65622C"
+     AssignedMaterial "{1C3004E2AD65622C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelKrom.emat"
+    }
+    MaterialAssignClass "{07D35E12159A70AB}" {
+     SourceMaterial "SO_Miljo_CykelRod_Torg2_526BD0C8FAA4F2D2"
+     AssignedMaterial "{526BD0C8FAA4F2D2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_CykelRod_Torg2.emat"
+    }
+    MaterialAssignClass "{6007FEF6D538EC54}" {
+     SourceMaterial "SO_Miljo_SadelBrun_C32AAB6603960ABC"
+     AssignedMaterial "{C32AAB6603960ABC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SadelBrun.emat"
+    }
+    MaterialAssignClass "{F271F8856173095C}" {
+     SourceMaterial "SO_Miljo_TorgVara_88378126F90E153F"
+     AssignedMaterial "{88378126F90E153F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgVara.emat"
+    }
+    MaterialAssignClass "{279D0E91271FA0E3}" {
+     SourceMaterial "SO_Miljo_TorgZink_Torg2_C928B45DAB9D2D03"
+     AssignedMaterial "{C928B45DAB9D2D03}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgZink_Torg2.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Cykelstall {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Cykelstall {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Cykelstall_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

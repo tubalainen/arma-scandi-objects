@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{4EE5B6FE34478EAA}Assets/Structures/Cultural/Nordic/Miljo/SO_Jarnkors.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{2B29F684282F9722}" {
+     SourceMaterial "SO_Miljo_GravSockel_KyrkSten_51B0976CE837F556"
+     AssignedMaterial "{51B0976CE837F556}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GravSockel_KyrkSten.emat"
+    }
+    MaterialAssignClass "{3A333DC4563BD06C}" {
+     SourceMaterial "SO_Miljo_Grav_KyrkSten_6F8458B16F03DD87"
+     AssignedMaterial "{6F8458B16F03DD87}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_KyrkSten.emat"
+    }
+    MaterialAssignClass "{1C4C8B318C48BAEA}" {
+     SourceMaterial "SO_Miljo_TorgJarn_KyrkSten_FBC882FC510C62FF"
+     AssignedMaterial "{FBC882FC510C62FF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_KyrkSten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Jarnkors {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Jarnkors {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Jarnkors_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

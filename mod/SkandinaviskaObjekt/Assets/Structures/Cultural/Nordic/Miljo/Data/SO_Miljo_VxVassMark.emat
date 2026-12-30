@@ -1,0 +1,18 @@
+MatPBRTreeCrown {
+ SpecularIBL 0.4 0.42 0.32 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "{73E769AD55F980A4}Assets/Vegetation/_Polyplanes/polyplane_phragmites_australis_BCR.edds"
+ OpacityMap "{E1F03E7385CF3373}Assets/Vegetation/_Polyplanes/polyplane_phragmites_australis_A.edds"
+ NTCMap "{E089842A9E8303A1}Assets/Vegetation/_Polyplanes/polyplane_phragmites_australis_NTC.edds"
+ ThicknessScale 0.4
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.157 0.157 0.157 1
+ SSSColorMultiply 1
+ WindStiffness 0.12
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.02
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

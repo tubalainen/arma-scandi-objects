@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{DD528D596D12B4DC}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B7ED686156D6EB16}" {
+     SourceMaterial "SO_Miljo_DammBotten_Damm_0A88199424C2D7CA"
+     AssignedMaterial "{0A88199424C2D7CA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammBotten_Damm.emat"
+    }
+    MaterialAssignClass "{6D1B85CAFA05110E}" {
+     SourceMaterial "SO_Miljo_DammStenMork_Damm_25DEB474402188D9"
+     AssignedMaterial "{25DEB474402188D9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammStenMork_Damm.emat"
+    }
+    MaterialAssignClass "{86B2C60075AF86E6}" {
+     SourceMaterial "SO_Miljo_DammStenVat_Damm_832A00BC9D94F5B2"
+     AssignedMaterial "{832A00BC9D94F5B2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammStenVat_Damm.emat"
+    }
+    MaterialAssignClass "{19CC450786CE9A16}" {
+     SourceMaterial "SO_Miljo_DammSten_Damm_41276DA79B957C58"
+     AssignedMaterial "{41276DA79B957C58}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammSten_Damm.emat"
+    }
+    MaterialAssignClass "{960043551CFF8798}" {
+     SourceMaterial "SO_Miljo_MurLjus_Damm_F0608DF90AF34A7F"
+     AssignedMaterial "{F0608DF90AF34A7F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_MurLjus_Damm.emat"
+    }
+    MaterialAssignClass "{B4B733268779D18A}" {
+     SourceMaterial "SO_Miljo_MurRod_Damm_9FBF6B1F175DF83F"
+     AssignedMaterial "{9FBF6B1F175DF83F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_MurRod_Damm.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Damm {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Damm {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Damm_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

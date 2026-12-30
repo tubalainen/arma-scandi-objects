@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{20C7C50650FAC129}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad_Blom.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B836821F3F60E6EE}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{1F9096AA843CE16C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3.emat"
+    }
+    MaterialAssignClass "{2D40EA48AA2C1950}" {
+     SourceMaterial "SO_Miljo_VxPelargon_E7BB4110EF4244EB"
+     AssignedMaterial "{E7BB4110EF4244EB}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxPelargon.emat"
+    }
+    MaterialAssignClass "{4A1A9592406C293D}" {
+     SourceMaterial "SO_Miljo_VxTagetes_F65BCD24B44EDE76"
+     AssignedMaterial "{F65BCD24B44EDE76}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxTagetes.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Blomtrad_Blom {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

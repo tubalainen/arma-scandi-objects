@@ -1,0 +1,19 @@
+MatPBRTreeCrown {
+ Color 0.7427 0.7885 0.6647 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "{22A7228B7528A7F4}Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_BCR.edds"
+ OpacityMap "{79CEBF7058D7E66F}Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_A.edds"
+ NTCMap "{B1C9CF0CBE5224F1}Assets/Vegetation/_Polyplanes/polyplane_tilia_cordata_NTC.edds"
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.392 0.392 0.392 1
+ SSSColorMultiply 1
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1C523122E6E8A530}" {
+     SourceMaterial "SO_Miljo_LindBark_41EA8F722E3C39ED"
+     AssignedMaterial "{41EA8F722E3C39ED}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LindBark.emat"
+    }
+    MaterialAssignClass "{5D68B9E3603C5FA8}" {
+     SourceMaterial "SO_Miljo_LindInne_E8884BABF9A73B57"
+     AssignedMaterial "{E8884BABF9A73B57}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LindInne.emat"
+    }
+    MaterialAssignClass "{E7F103D668CACCE0}" {
+     SourceMaterial "SO_Miljo_LindLov_7BC009EDE907C454"
+     AssignedMaterial "{7BC009EDE907C454}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_LindLov.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Lind_Klippt_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Lind_Klippt_01 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Lind_Klippt_01_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

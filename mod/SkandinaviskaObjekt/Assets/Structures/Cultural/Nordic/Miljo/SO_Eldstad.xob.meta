@@ -1,0 +1,86 @@
+MetaFileClass {
+ Name "{5EE58CD7B77788C6}Assets/Structures/Cultural/Nordic/Miljo/SO_Eldstad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DD0C53FB3520D744}" {
+     SourceMaterial "SO_Miljo_Aska_5A2A9759B796B505"
+     AssignedMaterial "{5A2A9759B796B505}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Aska.emat"
+    }
+    MaterialAssignClass "{102637C17E340EA6}" {
+     SourceMaterial "SO_Miljo_ByVara_5CB3272A7671D77A"
+     AssignedMaterial "{5CB3272A7671D77A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ByVara.emat"
+    }
+    MaterialAssignClass "{69D30ED6816E7F1C}" {
+     SourceMaterial "SO_Miljo_Kol_3E3EE7AE6EC8B843"
+     AssignedMaterial "{3E3EE7AE6EC8B843}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Kol.emat"
+    }
+    MaterialAssignClass "{F4D9AB4708CD21AA}" {
+     SourceMaterial "SO_Miljo_RestStenRod_Vatten_83971E0BDEA5C58D"
+     AssignedMaterial "{83971E0BDEA5C58D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenRod_Vatten.emat"
+    }
+    MaterialAssignClass "{43F8E793525B0AC5}" {
+     SourceMaterial "SO_Miljo_RestSten_Vatten_C0EAAF4B3108384A"
+     AssignedMaterial "{C0EAAF4B3108384A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestSten_Vatten.emat"
+    }
+    MaterialAssignClass "{CF2D653ED9D68052}" {
+     SourceMaterial "SO_Miljo_SotJarn_84830C35B2017B08"
+     AssignedMaterial "{84830C35B2017B08}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SotJarn.emat"
+    }
+    MaterialAssignClass "{DD394B8AB7238F73}" {
+     SourceMaterial "SO_Miljo_SotSten_Vatten_D96B790601E71EBE"
+     AssignedMaterial "{D96B790601E71EBE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SotSten_Vatten.emat"
+    }
+    MaterialAssignClass "{453686F5AEE702BC}" {
+     SourceMaterial "SO_Miljo_Timmer_Vatten_E3944BB3D5DB7AAC"
+     AssignedMaterial "{E3944BB3D5DB7AAC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Timmer_Vatten.emat"
+    }
+    MaterialAssignClass "{C1C3D3F31741E11F}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Vatten_A820F7C509119EAB"
+     AssignedMaterial "{A820F7C509119EAB}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Vatten.emat"
+    }
+    MaterialAssignClass "{EBA967D7DCD512C1}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Eldstad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Eldstad {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Eldstad_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

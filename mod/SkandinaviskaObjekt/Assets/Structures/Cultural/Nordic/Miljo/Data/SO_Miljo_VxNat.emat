@@ -1,0 +1,13 @@
+MatPBRTreeCrown {
+ Color 0.2401 0.2257 0.1777 1
+ SpecularMul 0.3
+ RoughnessScale 1.2
+ BCRMap "{E241EB62FE6F2BA3}Assets/Props/Naval/FishingGear_01/Data/FishingNet_01_BCR.edds"
+ OpacityMap "{917F77A2F47D18CF}Assets/Props/Naval/FishingGear_01/Data/FishingNet_01_A.edds"
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}
