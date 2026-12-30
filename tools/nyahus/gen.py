@@ -111,6 +111,7 @@ class Hus:
 
     def texturer(s):
         U = MOD / "Assets/Props/Nordic/Utemiljo/Data"; mall = {k: (U / f"SO_Utemiljo_LekTra_{k}.edds.meta").read_bytes().decode("utf-8") for k in ("BCR", "NMO")}; mall["A"] = (MOD / "Assets/Structures/Houses/Nordic/Skola/Data/SO_Skola_KlotterB_A.edds.meta").read_bytes().decode("utf-8")
+        mall["MCR"] = re.sub(r'"\{\w+\}(Configs/System/ResourceTypes/\w+/)TextureColorMap\.conf"', lambda m: f'"{ref(m[1] + "TextureMask.conf")}"', mall["BCR"])          # färgkarta för hela rummet: lagras oförändrad, utan omräkning av färgrymd
         for rel, f, g in sorted(s.tex):
             m = s.IN / rel; m.parent.mkdir(parents=True, exist_ok=True); t = m.with_suffix(".tif"); Image.open(f).convert("RGB").save(t) if f.stem.endswith("_A") else shutil.copy2(f, t); s.lan[rel] = g                      # Workbench läser inte TIFF med en kanal
             (s.IN / (rel + ".meta")).write_bytes(re.sub(r'Name "[^"]+"', f'Name "{{{g}}}{rel}"', mall[f.stem.rsplit("_", 1)[1]], count=1).encode("utf-8"))

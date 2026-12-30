@@ -92,7 +92,7 @@ def bygg(steg):
     c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); 
     shutil.rmtree(SRC / "Assets/ProbProv", ignore_errors=True)
     if steg == "ga": import ga; c = ga.kod(c)
-    if steg == "flytt": c = plan_yta(c)
+    c = plan_plats(c); c = plan_yta(c) if steg == "flytt" else c
     if steg == "prob": import prob; c = prob.gor(c, SRC, IN, MOD, skriv, *prov.PROB)
     skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
@@ -100,9 +100,9 @@ def bygg(steg):
     L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
 
 
-def plan_yta(c):
-    """Flyttprovet på plan mark: husen flyttas till den planaste ytan inom 24 m, och marken under huset skrivs mot dess golvnivå."""
-    a = "\t\tp[1] = Y(p[0], p[2]);\n\t\tvector t[4];\n"; b = '\t\tSay("flyttad till " + V(e.GetOrigin()));\n'; f = "\tstatic void Flytta(IEntity e"; assert c.count(a) == c.count(b) == c.count(f) == 1
+def plan_plats(c):
+    """Husen sätts ut där marken är plan under hela huset, annars sticker den upp genom golvet: först 8 cm skillnad, sedan mer om ingen sådan plats finns."""
+    f, l, g = "\tstatic void Flytta(IEntity e", "\tstatic bool Leta(float vill, float radie, out vector pos, out vector ned, out float grad)\n", "\t\t\tfloat varst = 0;\n"; assert c.count(f) == c.count(l) == c.count(g) == 1
     c = c.replace(f, """\tstatic void Mark(vector p, out float lag, out float hog)
 \t{
 \t\tlag = 9999;
@@ -119,6 +119,32 @@ def plan_yta(c):
 \t}
 
 """ + f)
+    c = c.replace(l, """\tstatic float s_fTal;
+
+\tstatic bool Leta(float vill, float radie, out vector pos, out vector ned, out float grad)
+\t{
+\t\tfor (s_fTal = 0.08; s_fTal < 1.5; s_fTal = s_fTal * 1.6)
+\t\t{
+\t\t\tif (LetaPlan(vill, radie, pos, ned, grad))
+\t\t\t{
+\t\t\t\tSay("plan plats, skillnad hogst " + s_fTal.ToString(-1, 2));
+\t\t\t\treturn true;
+\t\t\t}
+\t\t}
+\t\treturn false;
+\t}
+
+""" + l.replace("Leta(", "LetaPlan("))
+    return c.replace(g, """\t\t\tfloat lag, hog;
+\t\t\tMark(Vector(x, 0, z), lag, hog);
+\t\t\tif (hog - lag > s_fTal)
+\t\t\t\tcontinue;
+""" + g)
+
+
+def plan_yta(c):
+    """Flyttprovet på plan mark: husen flyttas till den planaste ytan inom 24 m, och marken under huset skrivs mot dess golvnivå."""
+    a = "\t\tp[1] = Y(p[0], p[2]);\n\t\tvector t[4];\n"; b = '\t\tSay("flyttad till " + V(e.GetOrigin()));\n'; assert c.count(a) == c.count(b) == 1
     c = c.replace(a, """\t\tfloat lag, hog, bast = 9999;
 \t\tvector mitt = p;
 \t\tfor (int fx = -24; fx <= 24; fx += 4)
