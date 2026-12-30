@@ -133,7 +133,7 @@ def _band(t, z0, z1):
 
 def malat(namn, slots, mat, z0, z1, e=.012, bara=None, skala=2., tri=None):
     """Målat fält på ett runt torn: spelets egna ytor mellan z0 och z1, e meter utanför, med fönsterhålen kvar."""
-    T, N, A, S, _ = tri or las(namn)
+    T, N, A, S, _ = tri or las(namn); e += (0, .030, .060, .060)[form.LOD]          # spelets torn byter nivå på andra avstånd än vår modell: annars buktar dess yta ut genom färgen
     for t, n, s in zip(T, N, S):
         if s not in slots or n[0] * (t[:, 0].mean() - MITT[0]) + n[2] * (t[:, 2].mean() - MITT[1]) <= .3 or t[:, 1].max() < z0 or t[:, 1].min() > z1 or bara and not bara(t.mean(0), n): continue
         Q = _band(t, z0, z1)

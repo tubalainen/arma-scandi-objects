@@ -216,6 +216,10 @@ class Hus:
         """Bara ljuset, utan armatur. SO_LampComponent följer dygnet: samma styrka som är lagom på dagen bländar på natten."""
         return s.ut(s.prel(namn), f'LightEntity : "{ref("Prefabs/Structures/Core/Lamp_LightEntity_base.et")}" {{\n ID "{s.gid("root:" + namn)}"\n components {{\n{s.lampkomp(namn, lv)} }}\n Color {farg} 1\n LV {lv[1]}\n CastShadow {skugga}\n ClipEV -10\n Type Point\n Radius {radie:g}\n NearPlane .1\n LensFlareType Disabled\n}}\n')
 
+    def sken(s, namn, storlek, lv=10, farg="1 .80 .52"):
+        """Ett ljussken som syns på långt håll i mörker, som på spelets sjömärken och varningsljus. Lyser inte upp något."""
+        return s.ut(s.prel(namn), f'GenericEntity : "{ref("Prefabs/Structures/Core/LightSourceVisualization_base.et")}" {{\n ID "{s.gid("root:" + namn)}"\n components {{\n  LightSourceVisualizationObject "{{5A02839A0D5BE210}}" {{\n   Size {storlek:g}\n   Color {farg} 1\n   LV {lv:g}\n  }}\n  Hierarchy "{{{s.gid("hier:" + namn)}}}" {{\n  }}\n }}\n}}\n')
+
     def lampkomp(s, k, lv, tab="  "):
         t = f'StreetLampComponent "{{55A0954A909C9109}}" {{\n Enabled 0\n}}\nSO_LampComponent "{{{s.gid("lamp:" + k)}}}" {{\n m_fDay {lv[0]}\n m_fNight {lv[1]}\n}}\n'
         return "".join(tab + r + "\n" for r in t.splitlines())
