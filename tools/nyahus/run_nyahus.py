@@ -18,6 +18,10 @@ RADER = [r.split("|") for r in (TMP / "matt_rader.txt").read_text(encoding="utf-
 kort = lambda n: n.replace("SO_", "")
 
 
+def egen(r):
+    m = IN / (r + ".meta"); return re.search(r'Name "([^"]+)"', m.read_text(encoding="utf-8"))[1] if m.exists() else gen.ref(r)
+
+
 def e_filer(mal):
     """Game Master-varianterna, så att husen sätts ut som i Game Master."""
     ur = gor_e.G.data; gor_e.G.data = lambda r: next((d / r for d in (IN, SRC) if (d / r).exists()), None).read_bytes() if (IN / r).exists() or (SRC / r).exists() else ur(r); gor_e.G.data.cache_clear = lambda: None; gor_e.las.cache_clear(); ut = {}
@@ -56,7 +60,7 @@ def bygg(steg):
         if not (IN / K.A / f.name).exists(): [f.with_name(f.name.replace(".fbx", e)).unlink(missing_ok=True) for e in (".fbx", ".xob", ".xob.meta")]                      # delar som inte längre finns
     for f in (SRC / K.A / "Data").glob("*.emat*"):
         if not (IN / K.A / "Data" / f.name).exists(): f.unlink()                          # material som inte längre används, och vita reservmaterial från importen
-    lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {gen.ref(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
+    lana(); E = e_filer(SRC); obj = [f"{kort(n)} {r}" for n, r in E.items()] + [f"v_{k} {egen(r)}" for k, r in getattr(prov, "VANILJ", {}).items()]
     li = lambda L: ", ".join(f'"{x}"' for x in L); c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("@OBJ@", li(obj)).replace("@PLATS@", li(prov.PLATS[steg if steg in prov.PLATS else "ute"]))
     assert "QueryEntitiesBySphere(s_aPos[i], 5, Samla)" in c; g = "\t\tstring tr;\n\t\tfor (int k = 4; k + 3 < v.Count(); k += 2)"; c = c.replace("\r", ""); assert c.count(g) == 1
     kam = "Kam(s_aEnt[i].CoordToParent(Vec(v, 3)), s_aEnt[i].CoordToParent(Vec(v, 6)));"; fr = 'v[1] == "kam" && i >= 0 && s_aEnt[i])'; ut = '\t\tif (v[1] == "ut")\n'; assert c.count(kam) == c.count(fr) == c.count(ut) == 1          # kameran ska stå kvar när huset är rivet
@@ -84,7 +88,10 @@ def bygg(steg):
 \t}
 
 \tstatic void Kam(vector a, vector b)""", 1); assert "s_aLage.Insert" in c
-    c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
+    c = c.replace(g, '\t\tint at = v[3].IndexOf("@");\t\t// golvhöjden efter @\n\t\tif (at >= 0)\n\t\t\tbas = v[3].Substring(at + 1, v[3].Length() - at - 1).ToFloat();\n' + g); 
+    shutil.rmtree(SRC / "Assets/ProbProv", ignore_errors=True)
+    if steg == "prob": import prob; c = prob.gor(c, SRC, IN, MOD, skriv, *prov.PROB)
+    skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)
     L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
