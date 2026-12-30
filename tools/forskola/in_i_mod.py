@@ -2,7 +2,7 @@ r"""Lägger den provade förskolan i mod\ och i Game Master-fliken (könamn nord
 
     python tools\forskola\in_i_mod.py bilder          beskär menybilderna ur spel3 till provaddonet
     python tools\forskola\in_i_mod.py slot,bara,nat    bara server och två klienter, ur mod\
-    python tools\forskola\in_i_mod.py slot,racke     importerar det som ändrats, bilder på trappräckena, lägger in i mod\
+    python tools\forskola\in_i_mod.py slot,racke     importerar det som ändrats, menybilder, lägger in i mod\
     python tools\forskola\in_i_mod.py slot,meny[,nat]  bara småsakernas menybilder tas om
     python tools\forskola\in_i_mod.py slot[,nat]      väntar på turen: bygger menybilderna, lägger in allt, provar ur mod\ (och server med två klienter)
 Bara förskolans filer rörs; raderna läggs till sist i registret."""
@@ -17,7 +17,7 @@ from PIL import Image  # noqa: E402
 K, gen, MOD, SRC, TMP, skriv = F.K, F.gen, F.MOD, F.SRC, F.TMP, F.skriv
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
-SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta", "SO_Forskola_01_Backe": "gm_backe", "SO_Forskola_01_Gard_Backe": "gm_gardbacke"}
+SKOTT = {**{n: "gm_" + F.kort(n) for n in F.SAKER}, "SO_Forskola_01_Gard": "gm_gard", "SO_Forskolegard_01": "gm_yta"}
 bref = lambda n: f'{{{K.gid("BILD" + n)}}}{BILD}/{n}.edds'
 NY = re.compile(r"/Nordic/Forskola/|SkandinaviskaObjekt/(E_SO_Forskol|SO_Forskol|SO_Fsk_)")
 
