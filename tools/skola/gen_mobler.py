@@ -53,7 +53,7 @@ for n, v in INFO.items():
     (MOD / (rel + ".meta")).write_text(f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n'
         + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in PLAT[1:]) + " }\n}\n", encoding="utf-8", newline="\n")
     if v["col"]:                                                                    # går sönder som spelets möbler, samma mall som förskolans bord
-        t = re.sub(r'Object "[^"]+"', f'Object "{egen(rel)}"', LADA, count=1)
+        t = re.sub(r'(?<!Mesh)Object "[^"]+"', f'Object "{egen(rel)}"', LADA, count=1)
         t = re.sub(r'^ ID "\w+"', f' ID "{gid("root:" + n)}"', t, count=1, flags=re.M)
         for kl in ("SCR_DebrisSpawnable", "SCR_ParticleSpawnable"):
             t = re.sub(kl + r' "\{\w+\}"', f'{kl} "{{{gid(kl + n)}}}"', t, count=1)

@@ -112,6 +112,23 @@ def pennfodral(x, y, z, f):
         ror([(-.09, 0, .037), (.09, 0, .037)], .002, STAL, 5)
 
 
+def skapbank(w=1.92, d=.42, H=.98, n=4):
+    """Låga materialskåp med luckor i de stora salarna, täcker det ställ för vapen som sitter fast i spelets husmodell. Ryggen i y = 0."""
+    for s in (-1, 1):
+        lada(s * (w / 2 - .011) - .011, s * (w / 2 - .011) + .011, 0, d - .02, 0, H - .03, B_, .002, adr=2)
+    lada(-w / 2 - .01, w / 2 + .01, 0, d + .01, H - .03, H, B_, .005, adr=0)
+    lada(-w / 2 + .02, w / 2 - .02, d - .06, d - .045, 0, .08, K_ + "morkgra", .002)
+    lada(-w / 2 + .02, w / 2 - .02, .012, d - .03, .08, .10, B_, 0, adr=0)
+    b = (w - .044) / n
+    for i in range(n):
+        x = -w / 2 + .022 + i * b; h = 1 if i % 2 == 0 else -1
+        lada(x + .002, x + b - .002, d - .022, d - .002, .085, H - .034, B_, .003, adr=2)
+        xg = x + b - .05 if h > 0 else x + .05
+        ror([(xg, d - .004, H - .20), (xg, d + .024, H - .19), (xg, d + .024, H - .09), (xg, d - .004, H - .08)], .0045, STAL, 6, .008)
+    bocker(.62, .20, H, 4, 12), papper(.10, .20, H, 14)
+    kol(-w / 2, w / 2, 0, d, 0, H)
+
+
 def kateder():
     """Lärarens bord 1,4 x 0,65 med hurts och stol. Läraren sitter på -y-sidan och tittar mot +y."""
     w, d, h = 1.4, .65, .74
@@ -374,7 +391,7 @@ MOBLER = {
     **{f"Bank_{c}": (bank, i) for i, c in enumerate(("A", "B", "C", "NO"))}, "Kateder": (kateder,),
     "Matbord_A": (matbord, 3, 1.8, .8, 1), "Matbord_B": (matbord, 3, 1.8, .8, 0), "Grupprumsbord": (matbord, 2, 1.2, .8, 2),
     "Bokhylla_A": (bokhylla, 0), "Bokhylla_B": (bokhylla, 1), "Bokhylla_Lag": (bokhylla, 2, .98, 1.02, .30, 3),
-    "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
+    "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
     "Krokrad_A": (krokrad, 0), "Krokrad_B": (krokrad, 1),
     **{"Tavla_" + n.capitalize(): (skrivtavla, n) for n in ("matte", "svenska", "engelska", "natur", "sverige", "slojd")},
     **{"Skylt_" + k[6:].capitalize(): (skylt, k[6:]) for k in form.R if k.startswith("skylt_")},

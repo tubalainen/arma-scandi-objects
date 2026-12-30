@@ -50,7 +50,7 @@ def innerdorr():
 
 
 def skola(t):
-    """Takdörrarna utåt som bakdörrarna (samma blad), klassrumsdörrarna (en per våning) till den egna satsen."""
+    """Takdörrarna utåt som bakdörrarna (samma blad). Klassrumsdörrarna slår in som spelets (sedan 2026-12-30 står bänkarna så att de går fria, ärende 53)."""
     import re
     lugg = lambda blad, v: (f'    {{\n     GenericEntity {{\n      ID "{blad}"\n      components {{\n       DoorComponent "{{221C667A9F7D4B69}}" {{\n        AngleRange {v}\n       }}\n      }}\n     }}\n    }}\n')
     post = lambda s: f'      PivotID "{s}"\n      AutoTransform 1\n     }}\n    }}\n    coords 0 0 0\n'
@@ -58,14 +58,7 @@ def skola(t):
         a, b = post(f"socket_Door_Ext_{n}"), lugg("59C89781C6ED43DE", -90); assert t.count(a) == 1, n
         if a + b not in t:
             t = t.replace(a, a + b)
-    egna = ""
-    for n in ("25", "18", "09"):
-        m = re.search(r'   \{\n    ID "[0-9A-F]{16}"\n    components \{\n     Hierarchy "\{612AE78C85563E26\}" \{\n      Enabled 1\n' + re.escape(post(f"socket_Door_Int_Right_{n}")) + f'(?:{re.escape(lugg("55649319921183B4", 90))})?   }}\n', t)
-        assert m, n
-        rad = m[0].replace(lugg("55649319921183B4", 90), "").splitlines(); t = t.replace(m[0], "")
-        egna += f'  GenericEntity : "{INNER_REF["COV"][1]}" {{\n' + "".join(x[1:] + "\n" for x in rad[1:-1]) + "  }\n"
-    g = '  $grp GenericEntity : "{3001595FE0D14B45}' + D + 'DoorSet_Village_E_01_R_INT_COV_B.et" {\n'; assert t.count(g) == 1
-    return t.replace(g, egna + g)
+    return t
 
 
 def ladugard(dorr):

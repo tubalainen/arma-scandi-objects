@@ -1,8 +1,11 @@
 GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
  ID "B406D25DCAB4C821"
  components {
-  MeshObject "{525DC5D02B5DC8A5}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Tavla_Sverige.xob" {
-   Object "{885BD515BDC0AB84}Assets/Props/Nordic/Forskola/SO_Fsk_Bord.xob"
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{525DC5D02B5DC8A5}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Tavla_Sverige.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
   }
   RigidBody "{5872F0EB7DFB5A9D}" {
    ResponseIndex "TinyDestructible"
