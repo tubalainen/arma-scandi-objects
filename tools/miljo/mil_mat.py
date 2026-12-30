@@ -124,12 +124,12 @@ MAT.update({                                                                 # v
 })
 MAT.update({                                                                 # residens_delar.py (Residensstadens torg)
     "LindBark": ("Assets/Vegetation/_Barks/bark_tilia_cordata", (.84, .80, .80), 2, 1., 0),
-    "ResGranit": (SD + "Stone/Granite_01", (.40, .390, .375), 2, 1.1, 0),                    # grå, huggen granit: steg och fontän
+    "ResGranit": (SD + "Stone/Granite_01", (.50, .485, .46), 2, 1.1, 0),                    # grå, huggen granit: steg och fontän
     "ResGranitMork": (SD + "Stone/Granite_01", (.20, .197, .19), 2, 1.1, 0),
-    "ResGranitRod": (SD + "Stone/Granite_01", (.37, .235, .19), 2, 1., 0),                   # rödbrun: bänkar och stenarna i fontänen
+    "ResGranitRod": (SD + "Stone/Granite_01", (.52, .33, .26), 2, 1., 0),                   # rödbrun: bänkar och stenarna i fontänen
     "ResGranitVat": (SD + "Stone/Granite_01", (.15, .148, .135), 2, .6, 0),
-    "ResBetong": (SD + "Concrete/ST_Concrete_Rough_01", (.56, .54, .495), 1, 1.05, 0),
-    "ResVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.60, .565, .485), 1, 1.25, 0),            # kioskernas gamla linoljevita
+    "ResBetong": (SD + "Concrete/ST_Concrete_Clean_01", (.56, .545, .505), 1, 1.05, 0),
+    "ResVit": (SD + "Metal/ST_Metal_Hammer_01", (.40, .375, .315), 9, 1.35, 0),            # kioskernas gamla linoljevita
     "ResPlat": (SD + "Metal/ST_Metal_Hammer_01", (.155, .185, .172), 2, 1.5, .10),            # tak av åldrad plåt
     "ResRuta": (SD + "Metal/ST_Metal_Hammer_01", (.030, .036, .038), 9, .35, .05),            # mörka fönster
 })

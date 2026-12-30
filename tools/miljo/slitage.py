@@ -16,11 +16,12 @@ GRUPP = {                                                                   # gr
     "Vatten": (2048, ["Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa"]),
     "Torg2": (2048, ["Torgstand", "Torgstand_Tomt", "Torgklocka", "Cykelstall", "Cykelstall_Tomt"]),
     "Torg3": (2048, ["Torgstand_Rod", "Torgstand_Bla"]),
+    "Residens": (2048, ["Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan"]),
 }
-JARN = ("AnkarJarn", "TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
-TRA = ("BroTra", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit", "Timmer", "TimmerMork", "BryggPale", "AlgPale")
+JARN = ("AnkarJarn", "ResPlat", "TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
+TRA = ("BroTra", "ResVit", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit", "Timmer", "TimmerMork", "BryggPale", "AlgPale")
 LJUS = lambda t: 1.9 if t in JARN else 1.3                                  # kartan får bara mörka ned (se mala): grundfärgen höjs så mycket i materialet
-UNDAN = ("Torv", "FogMossa", "Aska", "Kol", "SotJarn", "BojGlas", "Rep", "TimmerAnde", "MilText", "Linne", "Porslin", "MuggBla", "MuggVit", "BestickMatt", "HinkZink", "Vx", "Blom", "Syren", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "TorgVara", "ByVara", "KlockVisare", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
+UNDAN = ("Torv", "ResRuta", "Lind", "FogMossa", "Aska", "Kol", "SotJarn", "BojGlas", "Rep", "TimmerAnde", "MilText", "Linne", "Porslin", "MuggBla", "MuggVit", "BestickMatt", "HinkZink", "Vx", "Blom", "Syren", "TorgGlas", "FontVatten", "FontStrale", "FontFilm", "GardSnitt", "CykelK", "CykelGummi", "SadelBrun", "Appl", "Tomat", "Potatis", "Lok", "Morot", "Kal", "VagGron", "KorgVidja", "TorgVara", "ByVara", "KlockVisare", "Griffel", "Krit", "Papper")                                          # växter och glas har egna material
 GOMT = .012                                                                 # hörnbit i kartan för allt som ligger under marken
 
 
@@ -266,6 +267,8 @@ def mala(IN, grupp):
     al = np.array([ALDER.get(o, 1.) for o in obj], "f4")[O]
     grav = arI("Grav")
     al = np.where(sten & ~grav, np.maximum(al, .6), al)                     # socklarna är äldre än de putsade stenarna
+    if grupp == "Residens":                                                 # torg i bruk: sopat och nött, smuts i fogar och vrår men nästan ingen lav
+        al = np.minimum(al, .48)
     stort, mel, fin = brus(.55, fro=1), brus(.14, fro=2, okt=4), brus(.03, fro=3)
     vagg = 1 - sm(.55, .85, np.abs(up))
     ned = np.where(grav | tra, topp[C] - y, topp[C] - y)
@@ -335,6 +338,13 @@ def mala(IN, grupp):
     sot = eld * np.clip(sm(-.25, .35, inat) + sm(.60, .48, rad_), 0, 1) * (rad_ < .80)
     mossa, lav = mossa * (1 - sm(.05, .30, sot)), lav * (1 - sm(.05, .30, sot))
     mul(sot * np.clip(.62 + .55 * (mel - .5) + .25 * (1 - sm(.02, .16, y)), 0, 1), (.13, .125, .12))
+    if grupp == "Residens":
+        bet = arI("ResBetong")
+        lav, mossa = lav * np.where(sten, .30, 1) * ~bet, mossa * np.where(sten, .35 - .15 * np.clip(up, 0, 1), 1)
+        mul(s * .30 * np.clip(up, 0, 1) * sm(.45, .75, brus(.09, fro=41, okt=4)), (.66, .64, .58))      # spill och skospår där folk sitter och går
+        f *= (1 + s * .22 * np.clip(1 - np.abs(up), 0, 1) * sm(.02, .0, topp[C] - y - .012))[:, None]      # nötta, ljusare kanter
+        mul(bet * .55 * sm(.58, .72, brus(.02, sy=.35, fro=42, okt=2)) * vagg, (.62, .60, .54))      # rinnmärken på betongens sidor
+        f *= (1 - .55 * bet * sm(.80, .84, brus(.018, fro=43, okt=1)) * vagg)[:, None]      # gjutblåsor
     # järn: matt, damm i vrårna, en antydan rost där delar möts och nertill
     j = jarn.astype("f4")
     mul(j * .75 * sm(.30, .75, 1 - stort), (.58, .57, .52))
@@ -365,7 +375,7 @@ def mala(IN, grupp):
     mul(t * al * np.clip(vra + .8 * fukt + .5 * rinn, 0, 1), (.45, .44, .36))
     mul(t * al * sm(.45, .8, brus(.4, fro=11)) * .7, (.74, .84, .58))
     ru += t * 25
-    malat = arI("PavVit", "PavGron", "BroRacke", "SoffaTra")
+    malat = arI("PavVit", "ResVit", "PavGron", "BroRacke", "SoffaTra")
     racke = arI("BroRacke")
     mul(racke * .75 * sm(.40, .70, brus(.22, fro=33, okt=4)), (.62, .72, .74))      # solblekt och smutsig rödfärg i fläckar
     golv, benk = arI("PavGolv", "BroTra"), arI("SoffaTra")
@@ -375,11 +385,15 @@ def mala(IN, grupp):
     f *= (1 + malat * (.22 * (stort - .5) + .25 * (sm(.3, .8, mel) - .5)))[:, None]
     mul(malat * (.25 + .6 * sm(.35, .75, 1 - stort)), (.72, .70, .60))
     mul(malat * .8 * (1 - sm(.0, .45, y - bott[C])) * (.4 + .6 * mel), (.55, .55, .45))   # smutsigare nertill
+    vit = arI("ResVit").astype("f4")                                          # kioskerna: underhållna men gulnade, damm och regnränder, bara lite flagad färg
+    lav = np.where(vit > 0, sm(.80 - .12 * kant, .825 - .12 * kant, flag), lav)
+    f = f * (1 - vit[:, None]) + vit[:, None] * np.sqrt(np.clip(f, 0, 2)) * np.array([1.03, 1., .93], "f4")
+    mul(vit * .45 * rinn, (.60, .57, .48))
     f = np.where((tra & (up < -.6))[:, None], f ** .55, f)                   # undersidor och innertak: torrt, bara lite gulnat
     gang = golv * np.clip(up, 0, 1) * np.exp(-(np.minimum(np.abs(x), np.abs(z)) / .7) ** 2)      # där folk går: ljusare och blankare
     f *= (1 + .35 * gang * mel)[:, None]
     ru -= 30 * gang
-    mossa = np.where(tra, sm(.72, .82, .5 * stort + .5 * mel + .30 * fukt + .12 * vra) * .7 * al * (1 - gang), mossa)
+    mossa = np.where(tra, sm(.72, .82, .5 * stort + .5 * mel + .30 * fukt + .12 * vra) * .7 * al * (1 - gang) * ~arI("ResVit"), mossa)
     # jord och grus
     g = jord.astype("f4")
     f *= (1 - g + g * (.45 + .55 * mel + .42 * stort))[:, None]

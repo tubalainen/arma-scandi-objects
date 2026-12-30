@@ -287,9 +287,7 @@ def korg():
 
 def statyn():
     """Svärdsbryterskan i ungefär 1,3 gånger naturlig storlek på sitt block, på två låga granitsteg."""
-    b = Bygg()
-    b.lada((0, 0, .09), (4.6, 4.6, .18), GRANIT), b.lada((0, 0, .27), (3.4, 3.4, .18), GRANIT)
-    ut = b.klar("steg")
+    ut = []
     fil = os.environ.get("STATY")
     if fil and os.path.exists(fil):
         with bpy.data.libraries.load(fil) as (a, c):
@@ -298,7 +296,7 @@ def statyn():
             C.objects.link(o)
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
-        z0 = .35 - (.452 - .004 - .62) * 1.3
+        z0 = .335 - (.452 - .004 - float(os.environ.get("HJ", ".62"))) * 1.3
         for o in list(c.objects):
             if o.type == "MESH":
                 m = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg)
@@ -308,20 +306,33 @@ def statyn():
     return ut
 
 
-FORM = {"Lind_Klippt": [lind(i) for i in range(3)], "Torglykta": [lykta()], "Torgflagga": [flagga()], "Torgkiosk": [kiosk()], "Busskur": [kur()], "Blomtrad": [blomtrad(1), blomtrad(2)], "Torgfontan": [fontanen()],
-        "Vagbank": [vagbank()], "Stenbank": [bank(ROSTGR, 2.2)], "Trabank": [bank(TRA, 2.6, True)], "Papperskorg": [korg()], "Svardsbryterskan": [statyn()]}
+FORM = {"Torglykta": [lykta()], "Torgflagga": [flagga()], "Busskur": [kur()], "Blomtrad": [blomtrad(1), blomtrad(2)], "Trabank": [bank(TRA, 2.6, True)], "Papperskorg": [korg()], "Svardsbryterskan": [statyn()]}
+SPEL = {"Torgkiosk": ("Torgkiosk",), "Torgfontan": ("Torgfontan", "Torgfontan_Vatten"), "Vagbank": ("Vagbank",), "Stenbank": ("Stenbank",), "Svardsbryterskan": ("Residens_Steg",)}      # de riktiga spelmodellerna
+
+
+def spel(n, x, z, v):
+    o = T.hamta(n, 0).copy()
+    o.location, o.rotation_euler = (x, z, 0), (0, 0, -math.radians(v))
+    C.objects.link(o)
+
+
+forra = 0
 rakna = 0
 for n, x, z, v in R.DELAR:
     v = {"Lind_Klippt": 90, "Torgflagga": 200, "Torgfontan": 90}.get(n, v)
     if n == "Lind_Klippt":
-        v = 0 if z > 60 else 90                                             # kronorna löper längs raden
-        v += 90
+        forra = rng.choice([k for k in (1, 2, 3) if k != forra])             # aldrig två lika bredvid varandra
+        spel(f"Lind_Klippt_0{forra}", x, z, (0 if z > 60 else 90) + rng.choice((0, 180)))
+        rakna += 1
+        continue
+    for k in SPEL.get(n, ()):
+        spel(k, x, z, v - (90 if n == "Vagbank" else 0))
     if n in FORM:
         for m, d, s in rng.choice(FORM[n]):
             o = bpy.data.objects.new(n, m)
             o.location, o.rotation_euler = (x, z, 0), (0, 0, -math.radians(v))
             C.objects.link(o)
-    else:
+    elif n not in SPEL:
         o = T.hamta(n, 0).copy()
         o.location, o.rotation_euler = (x, z, 0), (0, 0, -math.radians(v))
         C.objects.link(o)
@@ -351,7 +362,8 @@ print("delar", rakna)
 k = S.camera.data
 k.clip_end = 900
 VY = {"uppe": ((70, 84, 88), (1, 9, 0), 36), "plan": ((0, .01, 200), (0, 0, 0), 50), "oga": ((3.0, -1.5, 1.7), (-.6, -40, 2.6), 27), "staty": ((5.6, -20.5, 1.65), (-.2, -32.5, 1.9), 30), "skola": ((-2.8, 11.5, 1.7), (.8, 44, 1.6), 27),
-      "rad": ((13.8, -48, 1.7), (17.5, -8, 2.3), 28)}
+      "rad": ((13.8, -48, 1.7), (17.5, -8, 2.3), 28),
+      "vatten": ((-3.4, 24.5, 1.7), (.8, 34, .5), 28), "golv": ((1.2, -18.5, 1.7), (.4, -23.5, 0), 30), "kiosk": ((3.5, 45.5, 1.7), (8.5, 55.5, 1.7), 30)}
 for n, (fr, ti, li) in VY.items():
     if VAL and n not in VAL:
         continue
