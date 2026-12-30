@@ -15,6 +15,67 @@ K.GUID, K.VARLD, K.PACKAD = "5A07E57A11D1F530", "5A07E57A11D1F531", MOD.parent
 K.VISA = r"\[SO\] MI (?!shot)|SCRIPT +\(E\)|Hierarchy cannot|RplCreationError|\(E\).*SO_"
 DELAD = next(p for p in ROOT.parents if (p / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent").exists()) / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent"
 KULA = r"""
+	// en riktig kula (5,56 mm som i M16): hur långt den kom förbi målet och med vilken fart. Stannar den tas den bort av spelet
+	static IEntity s_Kula;
+	static vector s_vKa, s_vKb, s_vKd;
+	static string s_sKula;
+	static float s_fKlangst, s_fKfart, s_fKfore;
+	static int s_iKn;
+
+	static void Skjut(IEntity hus, string vad, vector ka, vector kb)
+	{
+		s_vKa = hus.CoordToParent(ka);
+		s_vKb = hus.CoordToParent(kb);
+		s_vKd = (s_vKb - s_vKa).Normalized();
+		s_sKula = vad;
+		s_fKlangst = -99;
+		s_fKfart = 0;
+		s_iKn = 0;
+		vector km[4];
+		vector kupp = "0 1 0";
+		if (Math.AbsFloat(s_vKd[1]) > 0.95)
+			kupp = "1 0 0";
+		Math3D.DirectionAndUpMatrix(s_vKd, kupp, km);
+		km[3] = s_vKa;
+		EntitySpawnParams ksp = new EntitySpawnParams();
+		ksp.TransformMode = ETransformMode.WORLD;
+		ksp.Transform = km;
+		s_Kula = GetGame().SpawnEntityPrefab(Resource.Load("{9CE4CC890A2A574F}Prefabs/Weapons/Ammo/Ammo_556x45_Ball_M193.et"), GetGame().GetWorld(), ksp);
+		ProjectileMoveComponent kmv;
+		if (s_Kula)
+			kmv = ProjectileMoveComponent.Cast(s_Kula.FindComponent(ProjectileMoveComponent));
+		if (!kmv)
+		{
+			Say("FEL ingen kula");
+			return;
+		}
+		kmv.Launch(s_vKd, vector.Zero, 1, s_Kula, null, null, null, null);
+		GetGame().GetCallqueue().CallLater(Kulkoll, 1, true);
+	}
+
+	static void Kulkoll()
+	{
+		s_iKn++;
+		if (s_Kula)
+		{
+			float kl = vector.Dot(s_Kula.GetOrigin() - s_vKb, s_vKd);
+			if (kl > s_fKlangst)
+				s_fKlangst = kl;
+			ProjectileMoveComponent kmv = ProjectileMoveComponent.Cast(s_Kula.FindComponent(ProjectileMoveComponent));
+			if (kmv && kl > 0)
+				s_fKfart = kmv.GetVelocity().Length();
+		}
+		if (s_Kula && s_iKn < 40 && s_fKlangst < 60)
+			return;
+		GetGame().GetCallqueue().Remove(Kulkoll);
+		string ku = "STOPPAD";
+		if (s_fKlangst > 0.3)
+			ku = "IGENOM";
+		Say("SKJUT " + s_sKula + " " + ku + " langst forbi " + s_fKlangst.ToString(-1, 2) + " m fart " + s_fKfart.ToString(-1, 0) + " bilder " + s_iKn.ToString());
+		if (s_Kula)
+			SCR_EntityHelper.DeleteEntityAndChildren(s_Kula);
+	}
+
 	// allt en kula möter på vägen, med ytans material
 	static void Kula(IEntity hus, vector sa, vector sb, string vad)
 	{
@@ -102,6 +163,8 @@ EXTRA = r"""
 				Kula(s_aEnt[i], ax.CoordToParent(am + ad), ax.CoordToParent(am - ad), v[2] + " " + FilePath.StripPath(an));
 			}
 		}
+		else if (v[1] == "skjut" && i >= 0 && s_aEnt[i])		// skjut <namn> <vad> x y z x y z: en riktig kula, startar i första punkten och ska förbi den andra
+			Skjut(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
 		else if (v[1] == "skott" && i >= 0 && s_aEnt[i])		// skott <namn> <vad> x y z x y z
 			Kula(s_aEnt[i], s_aEnt[i].CoordToParent(Vec(v, 4)), s_aEnt[i].CoordToParent(Vec(v, 7)), v[2] + " " + v[3]);
 """
