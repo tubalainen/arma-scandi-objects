@@ -2,7 +2,7 @@ r"""De nya hustyperna: prov i ett eget litet addon (könamn nordic-nyahus). mod\
 
     python tools\nyahus\run_nyahus.py brand torr                bygger provaddonet (ingen Workbench)
     python tools\nyahus\run_nyahus.py brand slot import,ute,... [stad import,ute ...]    väntar på turen och kör stegen under ett lås, sedan fler hus
-Stegen (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
+Steget mp = server med två klienter (mp.py). Övriga steg (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
 import hashlib, importlib, json, os, re, shutil, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
@@ -93,11 +93,12 @@ def bygg(steg):
     shutil.rmtree(SRC / "Assets/ProbProv", ignore_errors=True)
     if steg == "ga": import ga; c = ga.kod(c)
     c = plan_plats(c); c = plan_yta(c) if steg == "flytt" else c
+    if steg == "mp": import mp; c = mp.gor(c)
     if steg == "prob": import prob; c = prob.gor(c, SRC, IN, MOD, skriv, *prov.PROB)
     skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)
-    L = ["14000 ut", "1500 tid 14.5"] + prov.plan(steg); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
+    L = ["14000 ut", "1500 tid 14.5"] + ([] if steg == "mp" else prov.plan(steg)); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
 
 
 def plan_plats(c):
@@ -203,10 +204,14 @@ def spel(steg):
     return ok and not fel
 
 
+def kor_mp():
+    import mp; bygg("mp"); return mp.kor(K, TMP)
+
+
 def inne(steg):
     """Kör stegen; låset hålls redan."""
     for s in ["flytt" if s == "lut" else s for s in steg]:                                   # lut fanns förut, nu provas bara plan mark
-        ok = importera() if s == "import" else spel(s); print("STEG", NAMN, s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+        ok = importera() if s == "import" else kor_mp() if s == "mp" else spel(s); print("STEG", NAMN, s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
         if not ok: return 1
     return 0
 
