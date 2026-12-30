@@ -44,6 +44,8 @@ class SO_MiljoProv
 		float hav = w.GetOceanBaseHeight();
 		if (vill < 0)
 			return LetaVatten(hav, pos, ned, grad);
+		if (vill >= 100)
+			return LetaKuperat(hav, pos, ned, grad);
 		for (int i = 0; i < 26000; i++)
 		{
 			int rad = i / 125;
@@ -92,6 +94,60 @@ class SO_MiljoProv
 	}
 
 	// Bryggan: strandkant där det blir 1,2-2,6 m djupt 8 m ut. pos = 4 m ut i vattenytan, ned = rakt ut från land
+	// Kuperad mark för färdiga platser: marken går upp och ned 0.7 till 1.6 m kring planet inom 9 m.
+	static bool LetaKuperat(float hav, out vector pos, out vector ned, out float grad)
+	{
+		BaseWorld w = GetGame().GetWorld();
+		for (int i = 0; i < 40000; i++)
+		{
+			int rad = i / 200;
+			float x = 700 + 13 * (i - rad * 200);
+			float z = 700 + 13 * rad;
+			float y = Y(x, z);
+			if (y < hav + 4)
+				continue;
+			float gx = (Y(x + 9, z) - Y(x - 9, z)) / 18;
+			float gz = (Y(x, z + 9) - Y(x, z - 9)) / 18;
+			float g = Math.Atan2(Math.Sqrt(gx * gx + gz * gz), 1) * Math.RAD2DEG;
+			if (g > 9)
+				continue;
+			float varst = 0;
+			for (int k = 0; k < 24; k++)
+			{
+				float a = k * Math.PI / 6;
+				float r = 9;
+				if (k >= 12)
+					r = 5;
+				float dx = Math.Cos(a) * r;
+				float dz = Math.Sin(a) * r;
+				varst = Math.Max(varst, Math.AbsFloat(Y(x + dx, z + dz) - y - gx * dx - gz * dz));
+			}
+			if (varst < 0.7 || varst > 1.6)
+				continue;
+			pos = Vector(x, y, z);
+			bool nara = false;
+			foreach (vector q : s_aPos)
+			{
+				if (vector.DistanceXZ(q, pos) < 60)
+					nara = true;
+			}
+			if (nara)
+				continue;
+			s_aFunna.Clear();
+			w.QueryEntitiesBySphere(pos, 11, Samla);
+			if (s_aFunna.Count() > 0)
+				continue;
+			ned = Vector(-gx, 0, -gz);
+			if (ned.LengthSq() < 0.0001)
+				ned = "0 0 1";
+			ned = ned.Normalized();
+			grad = g;
+			Say("KUPERAT ojamnt " + varst.ToString(-1, 2) + " m kring planet");
+			return true;
+		}
+		return false;
+	}
+
 	static bool LetaVatten(float hav, out vector pos, out vector ned, out float grad)
 	{
 		BaseWorld w = GetGame().GetWorld();

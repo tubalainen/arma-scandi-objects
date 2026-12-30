@@ -195,9 +195,9 @@ def klocka():
 
 
 def torg():
-    """Torget som färdig plats: på plan mark och i 5 och 10 graders slänt, flyttat, och en del i taget rivet."""
+    """Torget som färdig plats: på plan mark, i 5, 8 och 15 graders slänt och på kuperad mark, flyttat, och en del i taget rivet."""
     torr()
-    P = ["f0 torg 0.5 205", "f5 torg 5 205", "f8 torg 10 205"]
+    P = ["f0 torg 0.5 205", "f5 torg 5 205", "f8 torg 8 205", "f15 torg 15 205", "fk torg 100 205"]
     L = ["12000 ut", "1500 tid 14.5"]
     for p in P:
         n, g = p.split()[0], p.split()[2]
