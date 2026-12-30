@@ -123,7 +123,7 @@ def mossa(m, farg, hojd, tack=.55, m0=.35):
     return m.mix(k, farg, gron), m.mix(k, hojd, m.ma("ADD", m.ma("MULTIPLY", lud, .5, k=False), .9, k=False)), k
 
 
-def stenmat(namn="block", tack=.6):
+def stenmat(namn="block", tack=.6, ton=1.):
     m = Nod(namn)
     P = m.pos()
     g = m.mix(m.ramp(m.brus(P, 60, 4), .38, .62), (.105, .100, .094), (.235, .225, .21))
@@ -131,7 +131,7 @@ def stenmat(namn="block", tack=.6):
     lav = m.ma("MULTIPLY", m.ramp(m.brus(P, 7, 6, .62), .56, .60), m.ramp(m.brus(P, 1.6, 2), .42, .55))
     g = m.mix(lav, g, m.mix(m.brus(P, 40), (.28, .29, .24), (.44, .45, .38)))
     h = m.ma("ADD", m.ma("MULTIPLY", m.brus(P, 14, 8, .6), .8, k=False), m.ma("MULTIPLY", m.brus(P, 90, 3), .25, k=False), k=False)
-    f, h, _ = mossa(m, g, h, tack)
+    f, h, _ = mossa(m, m.mix(1, g, (ton, ton, ton), "MULTIPLY"), h, tack, .35 if tack < 1 else .18)
     return m.ut(f, .88, h, .02)
 
 

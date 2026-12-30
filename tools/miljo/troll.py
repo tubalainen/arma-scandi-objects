@@ -160,6 +160,7 @@ print("fält", round(time.time() - t0), "s", len(SEG), "bitar", flush=True)
 P, Fc = F.nat()
 P = P.astype(np.float32)
 best, tj = np.full(len(P), 9., np.float32), np.ones(len(P), np.float32)
+nast = np.full(len(P), 9., np.float32)                                      # näst närmaste roten (en annan än den närmaste)
 G, HOR = np.zeros((len(P), 3), np.float32), np.zeros(len(P), int)
 for a, b, r, u, w, sl, o, nr in SEG:                                            # närmaste roten bestämmer ådringens riktning
     d = b - a
@@ -172,6 +173,8 @@ for a, b, r, u, w, sl, o, nr in SEG:                                            
     v = v - t[:, None] * d
     e = np.abs(np.linalg.norm(v, axis=1) - r) / (r + .03)
     k = e < best[m]
+    annan = HOR[m] != nr
+    nast[m] = np.where(k & annan, best[m], np.where(~k & annan, np.minimum(nast[m], e), nast[m]))
     m, v, t = m[k], v[k], t[k]
     best[m], tj[m], HOR[m] = e[k], r, nr
     G[m] = np.stack([v @ u, v @ w, (sl + t * L) * .11], -1) + o
@@ -202,7 +205,15 @@ valj = (h4[:, :, None] == h4[:, None, :]).sum(2).argmax(1)
 ratt = h4 == h4[np.arange(len(Q4)), valj][:, None]
 GH = np.where(ratt[:, :, None], G[Q4], G[Q4[np.arange(len(Q4)), valj]][:, None, :])
 fara = fara.copy()
-fara[np.unique(Q4[~ratt.all(1)])] *= .35                                    # mörkt i skarven: smutsen samlas där
+sk = np.clip((nast - best) / .55, 0, 1)
+for _ in range(6):                                                          # jämnas ut över grannarna
+    su, an_ = np.zeros(len(P)), np.zeros(len(P))
+    me_ = sk[Q4].mean(1)
+    for k_ in range(4):
+        np.add.at(su, Q4[:, k_], me_), np.add.at(an_, Q4[:, k_], 1)
+    sk = su / np.maximum(an_, 1)
+sk = sk * sk * (3 - 2 * sk)
+P2 = P2 - N * ((1 - sk) * .007 * tj)[:, None]                               # en mjuk ränna mellan rötterna
 print("bark", len(P), round(time.time() - t0), "s", flush=True)
 
 # ---------------------------------------------------------------- material
@@ -214,15 +225,20 @@ fin2 = m.brus(q, 130, 4, .6)
 Pp = m.pos()
 ved = m.mix(m.ramp(fin, .35, .68), (.040, .026, .017), (.165, .118, .078))
 ved = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(Pp, 2.6, 4), .45, .62), .75), ved, m.mix(fin, (.105, .092, .078), (.30, .275, .235)))      # solblekt grått
-ved = m.mix(m.ramp(djup, .46, .20), ved, (.010, .007, .005))
+ved = m.mix(m.ma("MULTIPLY", m.ramp(djup, .46, .20), .85), ved, (.014, .010, .007))
+ved = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., m.attr("skarv")), .62), ved, (.026, .020, .014))
+ao = m.n("AmbientOcclusion")
+ao.inputs["Distance"].default_value = .12
+ved = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao.outputs["AO"]), .8), ved, (.018, .014, .010))
 lav = m.ma("MULTIPLY", m.ramp(m.brus(Pp, 16, 6, .65), .60, .64), m.ramp(m.brus(Pp, 2.1, 2), .5, .6))
 ved = m.mix(lav, ved, (.30, .33, .25))
 h = m.ma("ADD", m.ma("MULTIPLY", fin, 1., k=False), m.ma("MULTIPLY", fin2, .45, k=False), k=False)
 f_, h_, _ = s.mossa(m, ved, h, .25, .62)
 ROT = m.ut(f_, .82, h_, .014)
-OGA = s.Nod("oga").ut((.012, .009, .006), .16)
-STEN = s.stenmat()
-tr = s.objekt("troll", P2, Fc, ROT, {"fara": fara})
+OGA = s.Nod("oga")
+OGA = OGA.ut(OGA.mix(OGA.brus(OGA.pos(), 60, 4), (.010, .009, .008), (.050, .046, .040)), .95, OGA.brus(OGA.pos(), 90, 4), .004)
+STEN = s.stenmat("block", 1.15, .62)
+tr = s.objekt("troll", P2, Fc, ROT, {"fara": fara, "skarv": sk})
 me = tr.data
 at = me.attributes.new("adra", "FLOAT_VECTOR", "CORNER")
 at.data.foreach_set("vector", np.concatenate([GH[i, :len(f)] for i, f in enumerate(Fc)]).astype(np.float32).ravel())
@@ -234,28 +250,34 @@ s.objekt("block", Pb + Nb * (brus3(Pb, 2.2, 2, 4) * .016 + brus3(Pb, 9, 4, 3) * 
 delar = []
 
 
-def trad(p, d, l, r, tyngd, lock=.25, n=14):
+def trad(p, d, l, r, tyngd, lock=.25, n=16, av=.28):
     p, d = np.array(p, float), np.array(d, float)
     d /= np.linalg.norm(d)
     Q, v = [p], rg.normal(size=3)
     for i in range(n):
-        v = v * .72 + rg.normal(size=3) * .55
+        v = v * .60 + rg.normal(size=3) * .75
         d = d + np.array([0, -tyngd, 0]) / n * 2.2 + v * lock / math.sqrt(n)
         d /= np.linalg.norm(d)
         Q.append(Q[-1] + d * l / n)
-    v_, f_, _ = s.ror(Q, r * (1 - np.linspace(0, 1, n + 1) ** 1.5 * .88), 6)
+    t = np.linspace(0, 1, n + 1)
+    x = np.arange(0, n + 4, 2)
+    R = r * (1 - t ** 1.2 * (.45 if rg.random() < av else .90)) * (1 + .22 * np.interp(np.arange(n + 1), x, rg.normal(size=len(x))))      # ojämn, ibland tvärt avbruten
+    v_, f_, _ = s.ror(Q, np.maximum(R, .0007), 7)
+    f_ += [tuple(range(7))[::-1], tuple(range(len(v_) - 7, len(v_)))]
     o = rg.uniform(-9, 9, 3)
-    delar.append((v_, f_, [o + (math.cos(k % 6) * r, math.sin(k % 6) * r, k // 6 * l / n * .11) for k in range(len(v_))]))
+    delar.append((v_, f_, [o + (math.cos(k % 7) * r, math.sin(k % 7) * r, k // 7 * l / n * .11) for k in range(len(v_))]))
     return Q
 
 
-for Q, r in KRONA:                                                          # fina rötter från rotplattan
-    for _ in range(9):
-        j = rg.integers(3, len(Q) - 1)
-        d = (Q[j] - Q[j - 1]) / np.linalg.norm(Q[j] - Q[j - 1]) + rg.normal(size=3) * .55
-        q = trad(Q[j], d, rg.uniform(.12, .42), min(.012, r[j] * .6), rg.uniform(.2, .9), .38)
-        if rg.random() < .5:
-            trad(q[6], rg.normal(size=3) + d, rg.uniform(.06, .18), .004, .7, .4, 8)
+for Q, r in KRONA:                                                          # rottrådar från rotplattan
+    for _ in range(26):
+        j = rg.integers(2, len(Q) - 1)
+        d = (Q[j] - Q[j - 1]) / np.linalg.norm(Q[j] - Q[j - 1]) * rg.uniform(.2, 1.1) + rg.normal(size=3) * .75
+        gr = rg.choice((.0014, .0024, .0045, .009), p=(.36, .34, .20, .10)) * rg.uniform(.7, 1.3)
+        q = trad(Q[j], d, rg.uniform(.05, .20) + gr * 26 * rg.random(), min(gr, r[j] * .55), rg.uniform(.5, 1.6), .62)
+        for _ in range(rg.integers(0, 4)):
+            i_ = rg.integers(3, 14)
+            trad(q[i_], rg.normal(size=3) * .8 + d, rg.uniform(.03, .13), min(gr * .55, .003), 1.0, .7, 9)
 for i in range(120):                                                        # skägget
     x = rg.uniform(-.20, .27)
     trad((x, 1.235 + abs(x - .03) * .2 + rg.uniform(-.03, .02), .31 - abs(x - .03) * .55), (rg.normal() * .2, -1, .35), rg.uniform(.12, .42), rg.uniform(.003, .009), .6, .26)
@@ -266,11 +288,16 @@ for i in range(60):                                                         # tr
         continue
     trad(a + (0, -r * .7, 0), (rg.normal() * .3, -1, rg.normal() * .3), rg.uniform(.08, .26), rg.uniform(.003, .007), .8, .25, 9)
 V, Ff, G2 = s.ihop(delar)
-s.objekt("tradar", V, s.vanda(V, Ff), ROT, {"adra": G2, "fara": np.full(len(V), .6)})
-for x, y, z in ((-.100, 1.680, .218), (.232, 1.718, .200)):
+s.objekt("tradar", V, s.vanda(V, Ff), ROT, {"adra": G2, "fara": np.full(len(V), .6), "skarv": np.ones(len(V))})
+for x, y, z in ((-.100, 1.676, .186), (.232, 1.714, .168)):
     import bpy
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=.036, location=(x, -z, y))
-    bpy.context.object.data.shade_smooth(), bpy.context.object.data.materials.append(OGA)
+    o = bpy.context.object
+    for q_ in o.data.vertices:                                              # en ojämn sten, inte en kula
+        n_ = q_.co.normalized()
+        q_.co *= .92 + .16 * float(brus3(np.array([[n_.x * .8 + x * 9, n_.y * .8, n_.z * .8]], np.float32), 1.3, 7, 2)[0])
+    o.scale = (1.1, .8, .78)
+    o.data.shade_smooth(), o.data.materials.append(OGA)
 bpy.ops.wm.save_as_mainfile(filepath=s.UTB + "/troll.blend", compress=True)
 K = {"fram": ((0, -6.2, 1.65), (0, 0, 1.10), 50), "snett": ((3.0, -5.0, 1.7), (0, 0, 1.08), 50), "sida": ((-5.9, -1.4, 1.7), (0, 0, 1.08), 50), "ansikte": ((.35, -2.7, 1.72), (.04, 0, 1.55), 62), "bak": ((-1.6, 5.8, 1.8), (0, 0, 1.08), 50)}
 for v in V_:

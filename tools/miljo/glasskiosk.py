@@ -14,7 +14,7 @@ rng = random.Random(8)
 
 
 # ---------------------------------------------------------------- material: målat trä som stått ute några somrar
-def farg(namn, c, slit=.5, smuts=1.):
+def farg(namn, c, slit=.5, smuts=1., slitplats=.12):
     m = s.Nod(namn)
     P = m.pos()
     sep = m.n("SeparateXYZ")
@@ -37,8 +37,12 @@ def farg(namn, c, slit=.5, smuts=1.):
     vp.operation = "DOT_PRODUCT"
     m.l(be.outputs[0], vp.inputs[0]), m.l(m.n("NewGeometry").outputs["Normal"], vp.inputs[1])
     kant = m.ramp(vp.outputs["Value"], .985, .90)
-    flag = m.ma("MULTIPLY", m.ma("ADD", m.ma("MULTIPLY", kant, .30), m.ramp(m.brus(P, 34, 6, .62), .60, .66)), m.ramp(m.brus(P, 3.1, 4), .62 - .14 * slit, .72 - .14 * slit))
-    tra = m.mix(m.brus(mp.outputs[0], 4., 5), (.14, .12, .095), (.31, .28, .23))
+    xx, yy, zz = sep.outputs
+    ned = m.ma("MULTIPLY", m.ramp(zz, .95, .22), m.ramp(zz, .10, .24))      # nederst på väggen
+    lu = m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(zz, .90, 1.03), m.ramp(zz, 1.30, 1.10)), m.ma("MULTIPLY", m.ramp(xx, .42, .22), m.ramp(yy, -.60, -.70)))      # runt luckan och på disken
+    plats = m.ma("MULTIPLY", m.ma("MAXIMUM", ned, lu), slitplats, k=False)
+    flag = m.ma("MULTIPLY", m.ma("ADD", m.ma("MULTIPLY", kant, .30), m.ramp(m.ma("ADD", m.brus(P, 34, 6, .62), m.ma("MULTIPLY", plats, .55, k=False), k=False), .60, .65)), m.ramp(m.ma("ADD", m.brus(P, 3.1, 4), plats, k=False), .62 - .14 * slit, .72 - .14 * slit))
+    tra = m.mix(m.brus(mp.outputs[0], 4., 5), (.125, .105, .08), (.25, .22, .175))
     ton = m.mix(m.ma("MULTIPLY", flag, .9), ton, tra)
     h = m.ma("SUBTRACT", m.ma("MULTIPLY", m.brus(mp.outputs[0], 3., 4), .35, k=False), m.ma("MULTIPLY", flag, .6, k=False), k=False)
     return m.ut(ton, m.mix(flag, .52, .85), h, .0022)
@@ -158,7 +162,7 @@ YV = -1.34                                                                  # ve
 OX0, OX1, OZ0, OZM, OZ1 = -.98, .24, 1.06, 1.52, 1.99                       # luckans öppning
 for x in (-BX + .08, BX - .08):                                             # plintar
     for y in (YV, YF + .05, YB - .08):
-        lada(x - .12, x + .12, y - .12, y + .12, -.12, .10 + rng.uniform(-.01, .01), STEN, None, .02)
+        lada(x - .12, x + .12, y - .12, y + .12, -.55, .10 + rng.uniform(-.01, .01), STEN, None, .02)
 for y in (YV, YF, YB):                                                      # syllar
     lada(-BX - .02, BX + .02, y - .05, y + .05, .10, GO - .03, GRON)
 for x in (-BX, BX):
@@ -167,7 +171,7 @@ for i in range(6):                                                          # ve
     y = YV - .10 + i * .112
     lada(-BX - .07, BX + .07, y, y + .106, GO - .03, GO + rng.uniform(-.002, .002), GRA)
 lada(-BX, BX, YF, YB, GO - .03, GO, GRA)
-lada(-.62, .62, YV - .42, YV - .12, -.02, .125, STEN, None, .025)           # trappsten
+lada(-.62, .62, YV - .42, YV - .12, -.40, .125, STEN, None, .025)           # trappsten
 
 
 # ---------------------------------------------------------------- väggar: stående panel med täcklister
@@ -374,24 +378,116 @@ for a, b, c, d in ((-SW / 2 - .03, SW / 2 + .03, SH / 2, SH / 2 + .035), (-SW / 
 # ---------------------------------------------------------------- inredning
 lada(-1.02, .30, -.42, .10, GO, .98, FRYS, None, .02)                       # frysdisken
 lada(-1.03, .31, -.43, .11, .98, 1.01, JARN, None, .004)
-for i in range(4):
-    x = -.83 + i * .32
-    svarvad([(.125, 0), (.125, .02), (.118, .022)], x, -.16, 1.01, JARN, 28), svarvad([(.112, 0), (.106, .035), (.07, .058), (.001, .066)], x, -.16, 1.01, GLASB[i], 28)
 for z in (1.30, 1.66):
     lada(-1.0, 1.0, YB - .30, YB - .06, z, z + .025, GRA)
-for i in range(9):                                                          # staplar med strutar, burkar med strössel
-    x = -.86 + i * .20
-    if i % 3 == 1:
-        svarvad([(.055, 0), (.058, .01), (.058, .13), (.050, .145), (.050, .165), (.001, .168)], x, YB - .18, 1.685, GLASB[i % 4], 20)
-    else:
-        for j in range(4 + i % 3):
-            svarvad([(.032, 0), (.034, .05), (.001, .049)], x, YB - .18, 1.685 + j * .028, RAN, 16)
-    svarvad([(.05, 0), (.055, .01), (.055, .11), (.001, .112)], x + .05, YB - .18, 1.325, (FRYS, GRON, RAN)[i % 3], 20)
+import numpy as np  # noqa: E402
+from form import brus3  # noqa: E402
+STAL = enkel("stal", (.36, .36, .35), (.48, .48, .47), .32, .9, sk=20, d=.0006)
+GLASR = s.Nod("burk")
+GLASR.p.inputs["Transmission Weight"].default_value = 1
+GLASR = GLASR.ut((.93, .95, .93), .04)
+
+
+def glassfarg(namn, a, b, prick=None):
+    m = s.Nod(namn)
+    P = m.pos()
+    f = m.mix(m.ramp(m.brus(P, 26, 5), .3, .7), a, b)
+    if prick:                                                               # bär, choklad eller vanilj
+        f = m.mix(m.ma("MULTIPLY", m.ramp(m.cell(P, 95), .20, .12), m.ramp(m.brus(P, 30, 2), .42, .52)), f, prick)
+    m.p.inputs["Subsurface Weight"].default_value, m.p.inputs["Subsurface Radius"].default_value, m.p.inputs["Subsurface Scale"].default_value = .25, (1, .7, .5), .006
+    return m.ut(f, .55, m.ma("ADD", m.brus(P, 160, 4), m.ma("MULTIPLY", m.brus(P, 420, 2), .5, k=False), k=False), .0025)
+
+
+SORT = [glassfarg("hallon", (.50, .15, .19), (.62, .25, .27), (.26, .02, .05)), glassfarg("vanilj", (.66, .56, .36), (.74, .65, .45), (.10, .06, .03)), glassfarg("blabar", (.25, .17, .33), (.36, .27, .43), (.06, .03, .11)),
+        glassfarg("choklad", (.115, .058, .032), (.175, .095, .055)), glassfarg("paron", (.50, .54, .28), (.60, .62, .38)), glassfarg("lakrits", (.075, .070, .072), (.13, .125, .125))]
+for i in range(6):                                                          # kantiner av stål med glass och skopspår
+    x0, x1, y0, y1 = -.985 + i * .212, -.985 + i * .212 + .196, -.375, -.045
+    for q in ((x0, x1, y0, y0 + .012), (x0, x1, y1 - .012, y1), (x0, x0 + .010, y0, y1), (x1 - .010, x1, y0, y1)):
+        lada(*q, .95, 1.024, STAL, None, .003)
+    nx, ny = 46, 76
+    X, Y = np.meshgrid(np.linspace(x0 + .008, x1 - .008, nx), np.linspace(y0 + .010, y1 - .010, ny))
+    fx, fy = (X - x0) / (x1 - x0), (Y - y0) / (y1 - y0)
+    P = np.stack([X * 1., Y * 1., np.full_like(X, i * 3.)], -1).reshape(-1, 3).astype(np.float32)
+    kull = (np.clip(4 * fx * (1 - fx), 0, 1) ** .5) * (np.clip(4 * fy * (1 - fy), 0, 1) ** .4)
+    z = 1.004 + .030 * kull + .006 * brus3(P * 14, 1., i, 3).reshape(X.shape)
+    rn = random.Random(40 + i)
+    for k in range(rn.randint(2, 4)):                                       # skopans drag: en ränna med vall i änden
+        cx, a_ = rn.uniform(.28, .72), rn.uniform(-.25, .25)
+        ya, yb = rn.uniform(.02, .20), rn.uniform(.55, .92)
+        u = (X - (x0 + cx * (x1 - x0)) - a_ * (Y - y0)) / .031
+        r_ = np.clip(1 - u * u, 0, 1) ** .5
+        lag_ = np.clip((fy - ya) / .10, 0, 1) * np.clip((yb - fy) / .06, 0, 1)
+        z -= .026 * r_ * lag_ * (1 + .10 * np.sin(Y * 520 + k))
+        z += .012 * np.exp(-((fy - yb) / .035) ** 2) * np.exp(-u * u * .8) + .006 * np.exp(-((np.abs(u) - 1.08) / .16) ** 2) * lag_
+    me = bpy.data.meshes.new("glass")
+    me.from_pydata(np.stack([X, Y, np.maximum(z, .966)], -1).reshape(-1, 3).tolist(), [], [(j * nx + k, j * nx + k + 1, (j + 1) * nx + k + 1, (j + 1) * nx + k) for j in range(ny - 1) for k in range(nx - 1)])
+    me.shade_smooth()
+    obj("glass", me, SORT[i], 0)
+bom((-.40, -.20, 1.030), (-.44, -.415, 1.085), .016, .010, STAL), svarvad([(.012, 0), (.024, .008), (.027, .022), (.025, .022), (.001, .010)], -.395, -.175, 1.012, STAL, 20)      # skopan ligger kvar
+
+RANN = s.Nod("strut")                                                       # rånstrut: rutor i ytan
+P_ = RANN.pos()
+W_ = RANN.n("TexChecker")
+rk = RANN.cell(P_, 150, "DISTANCE_TO_EDGE")
+RANN = RANN.ut(RANN.mix(RANN.ramp(rk, .10, .02), RANN.mix(RANN.brus(P_, 30, 4), (.44, .25, .095), (.58, .36, .16)), (.29, .145, .05)), .8, RANN.ma("MULTIPLY", RANN.ramp(rk, .0, .14), -1., k=False), .001)
+KART = [enkel("k" + str(i), c, tuple(q * .86 for q in c), .7, sk=5, d=.0004) for i, c in enumerate(((.50, .46, .36), (.40, .16, .14), (.17, .26, .20)))]
+
+
+def strutar(x, y, z, n):
+    """Strutar upp och ned, trädda i varandra."""
+    for j in range(n):
+        dx, dy = rng.uniform(-.0015, .0015), rng.uniform(-.0015, .0015)
+        svarvad([(.0335, 0), (.0345, .004), (.0345, .017), (.0315, .020), (.0035, .128), (.001, .130)], x + dx, y + dy, z + j * .0215, RANN, 20)
+
+
+def bagare(x, y, z, n, mat):
+    """Pappersbägare upp och ned i stapel, med vikt kant."""
+    for j in range(n):
+        svarvad([(.0420, 0), (.0438, .002), (.0438, .005), (.0418, .007), (.0320, .070), (.0305, .070), (.0300, .066), (.001, .066)], x + rng.uniform(-.001, .001), y, z + j * .0125, mat, 24)
+
+
+def burk(x, y, z, sort, niva):
+    """Glasburk med lock och strössel eller krossade nötter."""
+    svarvad([(.046, 0), (.050, .004), (.050, .118), (.046, .130), (.041, .136), (.041, .146), (.039, .146), (.039, .136), (.044, .129), (.047, .118), (.047, .008), (.001, .007)], x, y, z, GLASR, 28)
+    svarvad([(.001, .008), (.0465, .009), (.0465, niva - .004), (.030, niva), (.001, niva + .004)], x, y, z, sort, 28)
+    svarvad([(.044, .140), (.045, .142), (.045, .160), (.042, .164), (.012, .166), (.010, .170), (.013, .180), (.009, .187), (.001, .188)], x, y, z, JARN if niva > .09 else STAL, 28)
+
+
+def strossel(namn, farger, sk):
+    m = s.Nod(namn)
+    P = m.pos()
+    c = m.n("TexVoronoi")
+    c.inputs["Scale"].default_value = sk
+    m.l(P, c.inputs["Vector"])
+    sp = m.n("SeparateColor")
+    m.l(c.outputs["Color"], sp.inputs[0])
+    f = farger[0]
+    for i, q in enumerate(farger[1:]):
+        g = (i + 1) / len(farger)
+        f = m.mix(m.ramp(sp.outputs[0], g - .001, g + .001), f, q)
+    f = m.mix(m.ramp(c.outputs["Distance"], .35, .75), f, (.03, .02, .015))
+    return m.ut(f, .5, m.ma("SUBTRACT", 1., c.outputs["Distance"]), .003)
+
+
+STR = [strossel("s1", ((.55, .07, .07), (.62, .42, .06), (.10, .30, .12), (.62, .55, .42), (.10, .13, .36)), 210), strossel("s2", ((.09, .045, .025), (.14, .075, .04)), 230), strossel("s3", ((.45, .28, .12), (.56, .39, .20), (.33, .17, .07)), 150)]
+zz0, zz1, yh = 1.325, 1.685, YB - .175
+for x, n in ((-.88, 9), (-.78, 7), (-.68, 11), (.52, 8)):
+    strutar(x, yh + rng.uniform(-.03, .03), zz1, n)
+for i, x in enumerate((-.50, -.36, -.22)):
+    burk(x, yh + rng.uniform(-.015, .015), zz1, STR[i], (.112, .078, .096)[i])
+for x, n, k in ((-.02, 9, 0), (.10, 6, 0), (.22, 11, 1), (.34, 7, 2)):
+    bagare(x, yh, zz1, n, KART[k])
+for x, n, k in ((-.90, 10, 0), (-.79, 7, 0), (-.25, 8, 2)):
+    bagare(x, yh, zz0, n, KART[k])
+lada(-.66, -.36, YB - .275, YB - .10, zz0, zz0 + .15, KART[0], None, .003), lada(-.663, -.357, YB - .278, YB - .097, zz0 + .11, zz0 + .154, KART[1], None, .003)      # kartong med servetter
+burk(-.12, yh, zz0, STR[1], .104), burk(.0, yh, zz0, STR[2], .060)
+for x, n in ((.14, 10), (.24, 6)):
+    strutar(x, yh, zz0, n)
 if not STANGD:                                                              # på disken: servettställ och strutställ
-    lada(-.88, -.76, YF - .30, YF - .22, OZ0 - .008, OZ0 + .075, FRYS), lada(-.90, -.74, YF - .32, YF - .20, OZ0 - .008, OZ0 + .010, GRA)
+    lada(-.88, -.76, YF - .30, YF - .22, OZ0 + .010, OZ0 + .075, KART[0], None, .002), lada(-.885, -.755, YF - .306, YF - .300, OZ0, OZ0 + .06, STAL, None, .001), lada(-.90, -.74, YF - .32, YF - .20, OZ0 - .008, OZ0 + .010, GRA)
     lada(-.02, .16, YF - .30, YF - .18, OZ0 + .055, OZ0 + .065, GRA), lada(-.02, -.005, YF - .30, YF - .18, OZ0 - .008, OZ0 + .06, GRA), lada(.145, .16, YF - .30, YF - .18, OZ0 - .008, OZ0 + .06, GRA)
     for x in (.03, .11):
-        svarvad([(.004, -.062), (.022, .0), (.031, .035), (.033, .045), (.001, .040)], x, YF - .24, OZ0 + .065, RAN, 18)
+        svarvad([(.001, -.066), (.0035, -.064), (.031, .042), (.0345, .045), (.0345, .060), (.031, .060), (.001, .0)], x, YF - .24, OZ0 + .065, RANN, 24)
 L = bpy.data.objects.new("inne", bpy.data.lights.new("inne", "AREA"))
 L.data.energy, L.data.size, L.location = 9, .6, (-.2, .2, 2.2)
 S.collection.objects.link(L)
