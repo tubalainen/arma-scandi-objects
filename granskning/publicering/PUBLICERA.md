@@ -14,7 +14,7 @@ Första publiceringen går bara att göra i Workbench-fönstret. Modden: `gransk
 | Visibility | **Unlisted** |
 | License | Arma Public License (APL) |
 | Preview image | `omslag.jpg` |
-| Tags | TEST, SCANDINAVIAN, SWEDISH |
+| Tags | TEST, SWEDISH |
 | Dependencies | Swedish Objects (4011137F1A614505), kommer från projektet |
 
 3. **Läs av att Visibility står på Unlisted.** Går det inte att välja: avbryt.
