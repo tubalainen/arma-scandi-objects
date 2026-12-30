@@ -48,7 +48,7 @@ Repot fylls på löpande.
 | Förskolan Älgkalven med gård och 110 lösa föremål | `Houses/Nordic/Forskola/`, `Props/Nordic/Forskola/` | spelets barack omklädd, egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
-| Flik i Game Master, "Swedish Objects", med 381 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
+| Flik i Game Master, "Swedish Objects", med 379 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 
 Mått och kartdata för varje hus står i [objektlista/objektlista.md](objektlista/objektlista.md). Beslut och lärdomar står
