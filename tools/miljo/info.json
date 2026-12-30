@@ -2472,6 +2472,11 @@
   ]
  },
  "Gardesgard_Ande_H": {
+  "tris": [
+   13116,
+   6392,
+   702
+  ],
   "bounds": [
    -1.009,
    -0.551,
@@ -2480,6 +2485,19 @@
    1.602,
    0.115
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardSnitt_587F26C94421D34C",
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -2493,27 +2511,14 @@
      0.07
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   13116,
-   6392,
-   702
   ]
  },
  "Gardesgard_Ande_V": {
+  "tris": [
+   13230,
+   6444,
+   726
+  ],
   "bounds": [
    -1.555,
    -0.551,
@@ -2522,6 +2527,19 @@
    1.528,
    0.115
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardSnitt_587F26C94421D34C",
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -2535,24 +2553,6 @@
      0.07
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   13230,
-   6444,
-   726
   ]
  },
  "Gardesgard_Grind": {
@@ -2647,6 +2647,11 @@
   ]
  },
  "Gardesgard_Horn": {
+  "tris": [
+   10796,
+   5390,
+   542
+  ],
   "bounds": [
    -1.686,
    -0.6,
@@ -2655,6 +2660,18 @@
    1.438,
    1.795
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -2680,26 +2697,14 @@
      1.0
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   10796,
-   5390,
-   542
   ]
  },
  "Gardesgard_Kort": {
+  "tris": [
+   17246,
+   8468,
+   932
+  ],
   "bounds": [
    -1.009,
    -0.551,
@@ -2708,6 +2713,19 @@
    1.529,
    0.115
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardSnitt_587F26C94421D34C",
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -2721,27 +2739,14 @@
      0.07
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardSnitt_587F26C94421D34C",
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   17246,
-   8468,
-   932
   ]
  },
  "Gardesgard_Rak": {
+  "tris": [
+   9212,
+   4424,
+   508
+  ],
   "bounds": [
    -1.664,
    -0.551,
@@ -2750,6 +2755,18 @@
    1.438,
    0.115
   ],
+  "coplanar": [
+   0,
+   0,
+   0
+  ],
+  "mats": [
+   "SO_Miljo_GardTraLjus_Gard_26EB7FC002E35E00",
+   "SO_Miljo_GardTraMork_Gard_BBB986FDE9B29BF9",
+   "SO_Miljo_GardTra_Gard_2C456ADB0CBA21BC",
+   "SO_Miljo_GardVidja_Gard_A89124DAF25A7F85"
+  ],
+  "kids": [],
   "col": [
    [
     [
@@ -2763,23 +2780,6 @@
      0.07
     ]
    ]
-  ],
-  "coplanar": [
-   0,
-   0,
-   0
-  ],
-  "kids": [],
-  "mats": [
-   "SO_Miljo_GardTraLjus_EE11CF1EAE7A128F",
-   "SO_Miljo_GardTraMork_FCE06BCBC280CD56",
-   "SO_Miljo_GardTra_E3E72093A6A4BCEC",
-   "SO_Miljo_GardVidja_90C08187F1FDCC67"
-  ],
-  "tris": [
-   9212,
-   4424,
-   508
   ]
  },
  "Gatlykta_01": {
