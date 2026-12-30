@@ -601,6 +601,10 @@ dst = ('  SCR_DestructibleBuildingComponent "{5D7AD09D522C0868}" {\n   m_aEffect
        '    SCR_TimedPrefab Prefab_Ruins_01 {\n     m_bPersistent 1\n'
        f'     m_sRuinsPrefab "{RUIN_REF}"\n    }}\n   }}\n  }}\n')
 btxt = btxt.replace(" components {\n", " components {\n" + mo + dst, 1)
+import korfonster                                                        # målat glas i korfönstret ovanför altartavlan (ärende 53)
+_kor = "{BA6FC8B28508DD4A}Prefabs/Structures/BuildingParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_74x159_B.et"
+assert btxt.count(_kor) == 1, "korfönstret"
+btxt = btxt.replace(_kor, korfonster.filer())
 fchild = (f'  GenericEntity : "{FURN_REF}" {{\n   ID "{gid("ent:furnchild")}"\n   coords 0 0 0\n  }}\n')
 i = btxt.rstrip().rfind("}")
 j = btxt.rstrip()[:i].rstrip().rfind("}")

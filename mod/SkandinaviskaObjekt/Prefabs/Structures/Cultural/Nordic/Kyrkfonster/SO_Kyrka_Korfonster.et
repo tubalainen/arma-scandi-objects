@@ -1,0 +1,44 @@
+Building {
+ ID "50AAD981C1858FC8"
+ components {
+  MeshObject "{0FD32831A0EEB363}" {
+   Object "{59CB7DE71B7DD5E9}Assets/Structures/BuildingsParts/Windows/Win_ChurchSmall_E_A/Win_ChurchSmall_E_A_74x159_B.xob"
+  }
+  RigidBody "{0FD3283195541F4B}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ {
+  GenericEntity : "{D6B038B18CCCF0A2}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_V1.et" {
+   ID "147A0075A514FCAE"
+  }
+  GenericEntity : "{D7F898E4957997AE}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_V2.et" {
+   ID "E66CAAC5E1678E6F"
+  }
+  GenericEntity : "{7831C40911341AE0}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_V3.et" {
+   ID "C886932B0AB1ED44"
+  }
+  GenericEntity : "{A564C1762DB92AAB}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_V4.et" {
+   ID "F6C3DD7F03161C1C"
+  }
+  GenericEntity : "{48E15DBE58698F54}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_V5.et" {
+   ID "156B181903243392"
+  }
+  GenericEntity : "{D44D411093228F4E}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_H1.et" {
+   ID "FC517DC3698BE783"
+  }
+  GenericEntity : "{5CFEBFC2BAB49EC8}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_H2.et" {
+   ID "5E3257DBEF23F885"
+  }
+  GenericEntity : "{80BF8BD6F2B4EB2A}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_H3.et" {
+   ID "AAF365763E8B02BA"
+  }
+  GenericEntity : "{E3A7EE308FAC1AA1}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_H4.et" {
+   ID "3F0D9B285D94B6CD"
+  }
+  GenericEntity : "{7E18239BEB6BD240}Prefabs/Structures/Cultural/Nordic/Kyrkfonster/SO_Kyrka_Korglas_H5.et" {
+   ID "8676E8F14BB0886C"
+  }
+ }
+}

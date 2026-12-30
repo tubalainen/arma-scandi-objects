@@ -233,8 +233,12 @@ class M:
 
     def skarvor(s, pl, w, h, r, mat, uvr, lods=ALL, fro=3):
         """Skärvor som sitter kvar i listen när rutan är krossad: taggar längs kanten, sedda från båda håll."""
-        R, a, b, c, d = random.Random(fro), *UVR[uvr]
-        K = rund(w, h, r)
+        a, b, c, d = UVR[uvr]
+        s.skarvor_i(pl, rund(w, h, r), lambda u, v: (a + (c - a) * (u / w + .5), b + (d - b) * (v / h + .5)), mat, lods, fro)
+
+    def skarvor_i(s, pl, K, uvf, mat, lods=ALL, fro=3, djup=.19):
+        """Samma längs en fri form K [(u, v)] kring origo; uvf(u, v) ger texturens läge."""
+        R = random.Random(fro)
         L = [math.dist(p, q) for p, q in zip(K, K[1:] + K[:1])]
         O = sum(L)
 
@@ -252,9 +256,9 @@ class M:
             if R.random() < .72:
                 P = [kant(t + bredd * i / 3) for i in range(4)]
                 mu, mv = kant(t + bredd * R.uniform(.25, .75))
-                dj = R.uniform(.25, 1) * min(.19, bredd * 1.5) / max(math.hypot(mu, mv), .05)
+                dj = R.uniform(.25, 1) * min(djup, bredd * 1.5) / max(math.hypot(mu, mv), .05)
                 P.append((mu * (1 - dj), mv * (1 - dj)))
-                uv = [(a + (c - a) * (u / w + .5), b + (d - b) * (v / h + .5)) for u, v in P]
+                uv = [uvf(u, v) for u, v in P]
                 for sg in (1, -1):
                     s.face([pl(u, v, sg * .0015) for u, v in P], uv, tuple(sg * x for x in pl.W), mat, lods)
             t += bredd

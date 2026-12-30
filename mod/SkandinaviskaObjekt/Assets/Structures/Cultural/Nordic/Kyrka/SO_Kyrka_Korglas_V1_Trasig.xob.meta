@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{6A2CFAFE7E3030B3}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V1_Trasig.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{CD533AB58681E8F3}" {
+     SourceMaterial "SO_Kyrka_Korglas"
+     AssignedMaterial "{06D0640F7065E2A2}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Korglas.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kyrka_Korglas_V1_Trasig {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}
