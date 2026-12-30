@@ -122,6 +122,17 @@ MAT.update({                                                                 # v
     "Rep": (SD + "Wood/ST_WoodPlain_Rough_01", (.33, .27, .175), 3, 1.3, 0),
     "Kork": (SD + "Wood/ST_WoodPlain_Rough_01", (.34, .235, .135), 3, 1.3, 0),
 })
+MAT.update({                                                                 # residens_delar.py (Residensstadens torg)
+    "LindBark": ("Assets/Vegetation/_Barks/bark_tilia_cordata", (.84, .80, .80), 2, 1., 0),
+    "ResGranit": (SD + "Stone/Granite_01", (.40, .390, .375), 2, 1.1, 0),                    # grå, huggen granit: steg och fontän
+    "ResGranitMork": (SD + "Stone/Granite_01", (.20, .197, .19), 2, 1.1, 0),
+    "ResGranitRod": (SD + "Stone/Granite_01", (.37, .235, .19), 2, 1., 0),                   # rödbrun: bänkar och stenarna i fontänen
+    "ResGranitVat": (SD + "Stone/Granite_01", (.15, .148, .135), 2, .6, 0),
+    "ResBetong": (SD + "Concrete/ST_Concrete_Rough_01", (.56, .54, .495), 1, 1.05, 0),
+    "ResVit": (SD + "Wood/ST_WoodPlain_Clean_01", (.60, .565, .485), 1, 1.25, 0),            # kioskernas gamla linoljevita
+    "ResPlat": (SD + "Metal/ST_Metal_Hammer_01", (.155, .185, .172), 2, 1.5, .10),            # tak av åldrad plåt
+    "ResRuta": (SD + "Metal/ST_Metal_Hammer_01", (.030, .036, .038), 9, .35, .05),            # mörka fönster
+})
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
@@ -217,6 +228,17 @@ VAXT = {
  SSSColor 0.35 0.35 0.35 1
  SSSColorMultiply 1
 """) for b in ("Blom", "Blom3", "Blom4", "Syren")},
+    **{b: (None, f""" Color {f} 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "#LindLov_BCR"
+ OpacityMap "#LindLov_A"
+ ThicknessScale 0.6
+ SSSIndirectionIntensity {.9 if b == "LindLov" else .3}
+ SSSColor 0.392 0.392 0.392 1
+ SSSColorMultiply 1
+""") for b, f in (("LindLov", "1.12 0.95 1.05"), ("LindInne", "0.52 0.48 0.46"))},
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}

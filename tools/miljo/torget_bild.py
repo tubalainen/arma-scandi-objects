@@ -59,6 +59,8 @@ SCENER.update({"skydd": ([("Vindskydd", 0), ("Eldstad", 0, 3.4, 0)], (3.2, 9.0, 
                "brygga": ([("Badbrygga", 0)], (3.6, 9.0, 1.9), (0, 0, .3), 38, 0), "stege": ([("Badbrygga", 0)], (1.6, 6.4, 1.7), (0, 3.6, .6), 38, 0), "ankare": ([("Ankare", 0)], (1.5, 4.0, 1.5), (0, 0, .95), 42, 0),
                "natst": ([("Natstall", 0)], (2.2, 5.4, 1.6), (0, 0, .95), 38, 0), "natnara": ([("Natstall", 0)], (-.6, 1.9, 1.4), (-1.0, 0, 1.1), 38, 0), "bersa": ([("Syrenbersa", 0)], (2.6, 9.0, 1.8), (0, 0, 1.1), 38, 0), "bersain": ([("Syrenbersa", 0)], (.25, 4.0, 1.65), (0, 0, .75), 28, 0)})
 SCENER.update({n.lower(): ([(n, 0)], (.8, d, 1.6), (0, 0, h), 40, 0) for n, d, h in (("Bautasten_01", 5.4, 1.1), ("Bautasten_02", 4.4, .8), ("Domarsten_01", 3.2, .45), ("Domarsten_02", 3.2, .45), ("Domarsten_03", 3.2, .45))})
+LI = [("Lind_Klippt_01", 6.2), ("Lind_Klippt_02", 0), ("Lind_Klippt_03", -6.2)]
+SCENER.update({"lind": (LI, (4.5, 13, 1.7), (0, 0, 3.2), 30, 0), "lindunder": (LI, (2.2, 2.6, 1.7), (-1.5, -.3, 3.1), 24, 0), "lindnara": (LI, (.8, 6.5, 1.7), (0, 0, 3.6), 45, 0), "lindlod1": (LI, (4.5, 40, 1.7), (0, 0, 3.2), 90, 1), "lindlod2": (LI, (4.5, 80, 1.7), (0, 0, 3.2), 180, 2)})
 ALLT = {"stang": [("Midsommarstang", 0)], "som": RB("Rund", "Sommar", 0), "var": RB("Rund", "Var", 0), "hos": RB("Rund", "Host", 0), "granit": [("Fontan_Granit", 0), ("Fontan_Granit_Vatten", 0)], "lykta": [("Gatlykta_02", 0), ("Gatlykta_Glas", 0)],
         "soffa": [("Parksoffa", 0)], "urna": [("Blomurna", 0), ("Blomurna_Pelargon", 0)], "kedja": [("Pollare_Kedja", -1), ("Pollare", 1)], "gard": [("Gardesgard_Rak", -2), ("Gardesgard_Rak", 0), ("Gardesgard_Rak", 2)], "dala": [("Dalahast", 0)], "run": [("Runsten_02", 0)], "alg": [("Alg_Brons", 0)]}
 HOJD = {"stang": (1.6, 4.0, 4.4), "lykta": (1.7, 1.8, 1.8), "dala": (1.6, 1.4, 1.5), "alg": (1.6, 1.3, 1.4), "run": (1.0, .9, 1), "som": (.25, .2, 1), "var": (.25, .2, 1), "hos": (.25, .2, 1), "granit": (.45, .4, 1)}
@@ -95,7 +97,7 @@ def tex(n, bcr, a):
     return m
 
 
-VX = {"Syren": ("BlomSyren", 1.), "VxSyren": ("lind", (1.0, 1.12, .92)), "VxNat": ("nat", (.50, .47, .37)), "VxAvenTorr": ("avenbok", (1.25, .80, .42)), "VxGras": ("gras", (1.4, 1.5, 1.1)), "VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
+VX = {"LindLov": ("LindLov", (1.12, .95, 1.05)), "LindInne": ("LindLov", (.52, .48, .46)), "Syren": ("BlomSyren", 1.), "VxSyren": ("lind", (1.0, 1.12, .92)), "VxNat": ("nat", (.50, .47, .37)), "VxAvenTorr": ("avenbok", (1.25, .80, .42)), "VxGras": ("gras", (1.4, 1.5, 1.1)), "VxAvenbok": ("avenbok", (1.05, 1.12, .80)), "VxVass": ("vass", 1.), "Blom4": ("Blom4", .85), "VxBjork": ("bjork3", (.92, 1., .62)), "VxBegonia": ("begonia", .42), "VxTagetes": ("tagetes", .55), "VxPelargon": ("pelargonia", .8), "VxKlover": ("klover", .9), "VxRollika": ("rollika", .8), "VxSedum": ("rollika", (.75, .28, .33)), "VxEchium": ("echium", .5), "VxLjung": ("calluna", .9), "Blom3": ("Blom3", .85), "Blom": ("Blom", .85)}
 
 
 def vaxt(k):
@@ -108,7 +110,7 @@ def vaxt(k):
     t.nodes.remove(t.nodes["Principled BSDF"])
     N = lambda n: t.nodes.new("ShaderNode" + n)
     i = N("TexImage")
-    if fil.startswith("Blom"):
+    if fil.startswith(("Blom", "Lind")):
         i.image, j = bpy.data.images.load(f"{IN}/Data/SO_Miljo_{fil}_BCR.tif"), N("TexImage")
         i.image.alpha_mode = "CHANNEL_PACKED"
         j.image = bpy.data.images.load(f"{IN}/Data/SO_Miljo_{fil}_A.tif")
