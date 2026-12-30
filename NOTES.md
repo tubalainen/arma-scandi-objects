@@ -881,3 +881,20 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - `SO_LampComponent` skriver över ljusets färg när spelet körs. Svaga skyltlampor med egen färg ska vara utan den.
 - Ett stort hus ligger kvar i serverns lista en stund efter rivningen. Vänta 40 s innan servern jämförs med klienten.
 - Lillbergas ruin har ingen blå sockel: den skulle kräva en egen ruinmodell (#25).
+
+## Rättningar efter testservern (ärende 53, 2026-12-30)
+
+Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och våra modeller utan Workbench), `fbx.py` (bild av en FBX, `plan` = ytor i samma plan), `rita.py` (bild av ett helt hus), `lock.py` (lock som korsar sig själva), `ivagen.py` (låga saker som bryter en 90 cm bred gång), `kor.sh` (kör en generator och städar), `run_wb.py` + `prov.py` (import i grenens egen kopia, bilder, krossat glas, skottprov, avståndsprov).
+
+- Småhusen: `ARG="--layer" bash tools/feedback/kor.sh tools/smahus/gen_smahus.py`. Utan `--layer` skrivs lagret om.
+- Barnens ID räknas av nyckel eller ordningsnummer. Ta aldrig bort en rad mitt i en möbellista; skriv `add(rum, "-", 0, 0, 0)`.
+- Framsidan på stolar och soffor är +Z i spelets modeller; mät med `matt_alla.py` innan en ny modell används.
+- Kollisionslager: "Building" tar inga kulor, "BuildingFireView" tar både personer och kulor, glas ska ha "GlassFire".
+- Glas som ska gå sönder behöver `m_PhaseModel` i `SCR_DestructionMultiPhaseComponent`, annars försvinner rutan helt eller står kvar.
+- Träfibrerna i trämaterialen löper längs U: brädans längd ska ligga på U.
+- Spelets garagegolv ligger i plan med marken, så gräs lyser igenom. Våra garage har en egen platta (`smahus\garagegolv.py`), och allt som står på den höjs lika mycket.
+- Kundkorgarna är egna (`butik\kundkorg.py`), i ställ vid entrén; spelets korghög flimrar.
+- Perrongklockans visare: `station\visare.py`, samma rörelse som torgklockan (`Clock_hands.pap`, benen HourHand och MinuteHand).
+- Kyrkans korfönster: `kyrka\korfonster.py`, tio rutor som går sönder var för sig. Långhusets fönster är spelets, där hela nedre delen är EN ruta.
+- Rundade prismor med hörnradie 0 ger lock som korsar sig själva; bygget i `bensin.py` stoppar på det.
+- Enforce Script: variabelnamnet `st` ger kompileringsfel (se även Småhus).
