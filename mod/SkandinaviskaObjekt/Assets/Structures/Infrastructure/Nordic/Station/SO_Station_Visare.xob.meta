@@ -1,0 +1,50 @@
+MetaFileClass {
+ Name "{62DFDC3420073641}Assets/Structures/Infrastructure/Nordic/Station/SO_Station_Visare.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{385CD036FC96945B}" {
+     SourceMaterial "SO_Miljo_KlockVisare_60D8BC7301B2AD15"
+     AssignedMaterial "{60D8BC7301B2AD15}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KlockVisare.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Station_Visare {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Station_Visare {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Station_Visare_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

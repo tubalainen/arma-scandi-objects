@@ -1,0 +1,27 @@
+GenericEntity {
+ ID "29B2285206EF5E0B"
+ components {
+  SignalsManagerComponent "{D5D9A756BA6BA820}" {
+  }
+  MeshObject "{52DA72D5375359B5}" {
+   Object "{62DFDC3420073641}Assets/Structures/Infrastructure/Nordic/Station/SO_Station_Visare.xob"
+  }
+  RigidBody "{FC583CF7B7F531DB}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{6D81CE5A76F15DEB}" {
+  }
+  ProcAnimComponent "{0E62BC068D0A5172}" {
+   Parameters {
+    ProcAnimParams "{F9857B8681E4F7C4}" {
+     ResourceName "{8874E8B89A7D57F1}anims/proc/Clock_hands.pap"
+     BoneNames {
+      "HourHand" "MinuteHand" ""
+     }
+     SimulateOnDedicatedServer 0
+    }
+   }
+  }
+ }
+}

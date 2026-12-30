@@ -417,7 +417,7 @@ def emat(t, col, key):
             f' UVTransform_1 MatUVTransform "{{{gid("uvt:" + key)}}}" {{\n  TilingU 1\n  TilingV 1\n }}\n Metalness_1 0\n}}\n')
 
 
-XOBS = {n: f"{DIR}/SO_{n}.xob" for n in ("Station_01", "Station_01_Ruin", "Perrong_20m", "Perrong_Ramp", "Spar_20m", "Stoppbock")}
+XOBS = {n: f"{DIR}/SO_{n}.xob" for n in ("Station_01", "Station_01_Ruin", "Perrong_20m", "Perrong_Ramp", "Spar_20m", "Stoppbock", "Station_Visare")}
 XG, EG = {}, {}
 for n, x in XOBS.items():
     t = (MOD / (x + ".meta")).read_text(encoding="utf-8")
@@ -522,6 +522,36 @@ FR = write(f"{PDIR}/Furniture/SO_Station_01_furniture_01.et",
            f'GenericEntity : "{ref("Prefabs/Structures/Core/BuildingFurniture_base.et")}" {{\n ID "{gid("ent:furnroot")}"\n components {{\n  Hierarchy "{{{gid("hier:furnroot")}}}" {{\n  }}\n }}\n {{\n' + "".join(furn) + " }\n}\n",
            gid("res:furn"), "EntityPrefabResourceClass")
 kids.append(child("GenericEntity", FR, "furnchild", (0, 0, 0), 0))
+VIS = write(f"{PDIR}/SO_Station_Visare.et", f'''GenericEntity {{
+ ID "{gid("ent:visare")}"
+ components {{
+  SignalsManagerComponent "{{{gid("sm:visare")}}}" {{
+  }}
+  MeshObject "{{{gid("mo:visare")}}}" {{
+   Object "{XG["Station_Visare"]}"
+  }}
+  RigidBody "{{{gid("rb:visare")}}}" {{
+   ModelGeometry 1
+   Static 1
+  }}
+  Hierarchy "{{{gid("hi:visare")}}}" {{
+  }}
+  ProcAnimComponent "{{{gid("pa:visare")}}}" {{
+   Parameters {{
+    ProcAnimParams "{{{gid("pp:visare")}}}" {{
+     ResourceName "{ref("anims/proc/Clock_hands.pap")}"
+     BoneNames {{
+      "HourHand" "MinuteHand" ""
+     }}
+     SimulateOnDedicatedServer 0
+    }}
+   }}
+  }}
+ }}
+}}
+''', gid("res:visare"), "EntityPrefabResourceClass")
+for k, yw in (("ost", 90), ("vast", 270)):                              # perrongklockans två tavlor, mitten som CLK i station.py
+    kids.append(child("GenericEntity", VIS, "visare:" + k, (3.02, 3.18, 6.0), yw))
 ruin = write(f"{PDIR}/Dst/SO_Station_01_Ruin.et", f'''StaticModelEntity : "{ref("Prefabs/Structures/Core/BuildingRuin_base.et")}" {{
  ID "{gid("ent:ruin")}"
  components {{
