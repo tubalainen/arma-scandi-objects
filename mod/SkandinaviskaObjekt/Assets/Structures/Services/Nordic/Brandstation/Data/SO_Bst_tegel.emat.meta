@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E5EBF6F474832CF8}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_tegel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

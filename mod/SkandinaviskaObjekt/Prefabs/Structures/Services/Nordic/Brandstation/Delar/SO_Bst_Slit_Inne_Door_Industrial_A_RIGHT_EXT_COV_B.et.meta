@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6596A1C49D86E979}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Inne_Door_Industrial_A_RIGHT_EXT_COV_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

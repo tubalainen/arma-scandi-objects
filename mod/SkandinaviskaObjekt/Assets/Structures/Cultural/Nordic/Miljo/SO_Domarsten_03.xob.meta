@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{EA14FCF5C57AF7C5}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_03.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7B0ECA7CB4774F41}" {
+     SourceMaterial "SO_Miljo_RestStenLjus_Byn_476B7872CDB0231F"
+     AssignedMaterial "{476B7872CDB0231F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenLjus_Byn.emat"
+    }
+    MaterialAssignClass "{F850F31C982E9035}" {
+     SourceMaterial "SO_Miljo_RestSten_Byn_BBD03323D99BCD22"
+     AssignedMaterial "{BBD03323D99BCD22}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestSten_Byn.emat"
+    }
+    MaterialAssignClass "{F1017B579231846B}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Domarsten_03 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Domarsten_03 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Domarsten_03_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

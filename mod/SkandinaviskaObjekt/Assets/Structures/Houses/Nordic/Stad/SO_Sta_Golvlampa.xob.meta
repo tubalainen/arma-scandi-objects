@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{973FC47D54938462}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Golvlampa.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{37CB6B70AF6B8572}" {
+     SourceMaterial "SO_Bst_lyse_A8D9DAC940933B63"
+     AssignedMaterial "{A8D9DAC940933B63}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_lyse.emat"
+    }
+    MaterialAssignClass "{827C3F5CDD9C4B06}" {
+     SourceMaterial "SO_Stad_guld_139634349764305F"
+     AssignedMaterial "{139634349764305F}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_guld.emat"
+    }
+    MaterialAssignClass "{09F235B392F04B55}" {
+     SourceMaterial "SO_Stad_sgraf_E18AC75BF39F15B5"
+     AssignedMaterial "{E18AC75BF39F15B5}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_sgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Golvlampa {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Golvlampa {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Golvlampa_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

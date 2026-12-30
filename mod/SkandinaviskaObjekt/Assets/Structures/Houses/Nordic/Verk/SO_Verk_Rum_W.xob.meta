@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{F601D5279FF9EB06}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Rum_W.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F24B27702D683F9A}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{40CF35F7FC96A506}" {
+     SourceMaterial "SO_Verk_vbrost2_2F77D4F68EC2E985"
+     AssignedMaterial "{2F77D4F68EC2E985}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vbrost2.emat"
+    }
+    MaterialAssignClass "{76F5DB4F6CDD7963}" {
+     SourceMaterial "SO_Verk_vgolvm_31C603832B8A7B32"
+     AssignedMaterial "{31C603832B8A7B32}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vgolvm.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Rum_W {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7085D2C25B1E1732}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_B.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

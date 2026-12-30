@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E6CB2A41DE606BAA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Svardsbryterskan_Hog.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

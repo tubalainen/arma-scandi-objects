@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7D9224E9246E5785}Particles/Nordic/SO_Torgfontan.ptc"
+ Configurations {
+  PTCResourceClass PC {
+  }
+  PTCResourceClass XBOX_ONE : PC {
+  }
+  PTCResourceClass XBOX_SERIES : PC {
+  }
+  PTCResourceClass PS4 : PC {
+  }
+  PTCResourceClass PS5 : PC {
+  }
+  PTCResourceClass HEADLESS : PC {
+  }
+ }
+}

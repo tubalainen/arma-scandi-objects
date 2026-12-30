@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9AB2CEE393449A2D}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakt_jgraf.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

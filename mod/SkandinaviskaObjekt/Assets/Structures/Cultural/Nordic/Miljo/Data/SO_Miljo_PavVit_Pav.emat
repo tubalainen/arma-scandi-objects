@@ -1,0 +1,36 @@
+MatPBRMulti {
+ Color_1 0.3456 0.31 0.2459 1
+ BCR_1 "{BC9A8DF1F2EDD684}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_BCR.edds"
+ NMO_1 "{844236632B9A841A}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{6D9E9AF028A991A0}" {
+  TilingU 1
+  TilingV 1
+ }
+ Roughness_1 1.25
+ Metalness_1 0
+ UVSrcGlobalMaps "UV set 2"
+ GlobalMCRMap "{92F76E45F8ED0ACA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Pav_MCR.edds"
+ OverlayBlackPower 1
+ OverlayWhitePower 0
+ MaskMap "{576FB64EEF87414E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Pav_MASK.edds"
+ Enabled_2 1
+ Color_2 0.3476 0.3153 0.2636 1
+ BCR_2 "{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds"
+ NMO_2 "{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds"
+ UVTransform_2 MatUVTransform "{900DE841045FAF1D}" {
+  TilingU 1
+  TilingV 1
+ }
+ MaskSharpness_2 2
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.2057 0.2541 0.1634 1
+ BCR_3 "{EF0F038286F1C5A2}Assets/_SharedData/Moss/ST_Moss_Green_01_BCR.edds"
+ NMO_3 "{D7D7B8105F86973C}Assets/_SharedData/Moss/ST_Moss_Green_01_NMO.edds"
+ UVTransform_3 MatUVTransform "{9987D0DE8876EFDB}" {
+  TilingU 2
+  TilingV 2
+ }
+ MaskSharpness_3 2
+ Metalness_3 0
+}

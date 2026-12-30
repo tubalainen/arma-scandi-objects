@@ -1,0 +1,19 @@
+GenericEntity {
+ ID "F6CE938BFF210045"
+ components {
+  MeshObject "{A0F606C7AC2714F4}" {
+   Object "{04F20DF6FF34435B}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Fasad_K.xob"
+   LODFactors {
+    160 30 6 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{78F7C4FB01D5D623}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{1745AF3E046D6DB7}" {
+  }
+ }
+}

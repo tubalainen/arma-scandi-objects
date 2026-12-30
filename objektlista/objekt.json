@@ -1,6 +1,6 @@
 {
  "format": 1,
- "genererad": "2026-12-29",
+ "genererad": "2026-12-30",
  "addon": {
   "id": "SkandinaviskaObjekt",
   "guid": "4011137F1A614505",
@@ -5988,6 +5988,890 @@
    "hojd_origo": "vattenytan",
    "anm": "Origo är vattenytan. Ligger längs z.",
    "saknas": []
+  },
+  {
+   "namn": "SO_Brandstation_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/SO_Brandstation_01.et",
+   "guid": "3E75EA92FCDBEDAB",
+   "resurs": "{3E75EA92FCDBEDAB}Prefabs/Structures/Services/Nordic/Brandstation/SO_Brandstation_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Services/Fire/FireStation_E_01/FireStation_E_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -8.135,
+    -4.45,
+    -7.948
+   ],
+   "maxs": [
+    7.781,
+    9.671,
+    7.735
+   ],
+   "bredd_x": 15.9,
+   "djup_z": 15.7,
+   "hojd": 9.7,
+   "grund_m": 4.45,
+   "centrum_xz": [
+    -0.18,
+    -0.11
+   ],
+   "yta_m2": 250,
+   "trad_mins": [
+    -13.79,
+    -5.97,
+    -12.884
+   ],
+   "trad_maxs": [
+    7.781,
+    12.621,
+    12.898
+   ],
+   "svenskt_namn": "Brandstation",
+   "kategori": "Building_Civic",
+   "osm": [
+    "amenity=fire_station",
+    "building=fire_station"
+   ],
+   "lantmateriet": [
+    "Samhällsfunktion;Brandstation"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.05,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Stadshus_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_01.et",
+   "guid": "8187175823D6E4C4",
+   "resurs": "{8187175823D6E4C4}Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Houses/Town/House_Town_E_2I01/House_Town_E_2I01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -6.146,
+    -5.454,
+    -8.703
+   ],
+   "maxs": [
+    6.217,
+    15.115,
+    8.053
+   ],
+   "bredd_x": 12.4,
+   "djup_z": 16.8,
+   "hojd": 15.1,
+   "grund_m": 5.45,
+   "centrum_xz": [
+    0.04,
+    -0.32
+   ],
+   "yta_m2": 207,
+   "trad_mins": [
+    -6.193,
+    -5.454,
+    -11.622
+   ],
+   "trad_maxs": [
+    6.253,
+    15.115,
+    12.736
+   ],
+   "svenskt_namn": "Stadskärnehus, bostäder",
+   "kategori": "Building_Apartments",
+   "osm": [
+    "building=apartments (två våningar, gammal stadskärna)"
+   ],
+   "lantmateriet": [
+    "Bostad;Flerfamiljshus"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.2,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Stadshus_02",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_02.et",
+   "guid": "9F6DB609327F309E",
+   "resurs": "{9F6DB609327F309E}Prefabs/Structures/Houses/Nordic/Stad/SO_Stadshus_02.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Commercial/Shop/ShopHouse_E_2I01/ShopHouse_E_2I01t.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -6.146,
+    -5.454,
+    -8.703
+   ],
+   "maxs": [
+    6.217,
+    15.115,
+    8.053
+   ],
+   "bredd_x": 12.4,
+   "djup_z": 16.8,
+   "hojd": 15.1,
+   "grund_m": 5.45,
+   "centrum_xz": [
+    0.04,
+    -0.32
+   ],
+   "yta_m2": 207,
+   "trad_mins": [
+    -6.193,
+    -5.454,
+    -13.632
+   ],
+   "trad_maxs": [
+    6.253,
+    15.115,
+    12.736
+   ],
+   "svenskt_namn": "Stadskärnehus, konditori i bottenvåningen",
+   "kategori": "Building_Commercial",
+   "osm": [
+    "shop=bakery",
+    "shop=pastry",
+    "amenity=cafe (gammal stadskärna)"
+   ],
+   "lantmateriet": [
+    "Verksamhet"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.2,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Natstation_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_01.et",
+   "guid": "25BB7E92202878BD",
+   "resurs": "{25BB7E92202878BD}Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Power/TransformerSubstation_01/TransformerSubstation_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -1.931,
+    -3.0,
+    -2.292
+   ],
+   "maxs": [
+    2.161,
+    8.211,
+    2.328
+   ],
+   "bredd_x": 4.1,
+   "djup_z": 4.6,
+   "hojd": 8.2,
+   "grund_m": 3.0,
+   "centrum_xz": [
+    0.11,
+    0.02
+   ],
+   "yta_m2": 19,
+   "trad_mins": [
+    -2.276,
+    -3.953,
+    -2.292
+   ],
+   "trad_maxs": [
+    2.276,
+    10.36,
+    7.149
+   ],
+   "svenskt_namn": "Transformatorstation, tegeltorn",
+   "kategori": "landmark",
+   "osm": [
+    "building=transformer_tower",
+    "power=substation + substation=minor_distribution"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.01,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "anm": "Ledningsfästena sitter som på spelets TransformerSubstation_01.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Natstation_02",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_02.et",
+   "guid": "6D34B7D202B45097",
+   "resurs": "{6D34B7D202B45097}Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_02.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Power/TransformerSubstation_01/TransformerSubstation_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -1.931,
+    -3.0,
+    -2.292
+   ],
+   "maxs": [
+    2.161,
+    8.211,
+    2.328
+   ],
+   "bredd_x": 4.1,
+   "djup_z": 4.6,
+   "hojd": 8.2,
+   "grund_m": 3.0,
+   "centrum_xz": [
+    0.11,
+    0.02
+   ],
+   "yta_m2": 19,
+   "trad_mins": [
+    -2.276,
+    -3.953,
+    -2.292
+   ],
+   "trad_maxs": [
+    2.276,
+    10.36,
+    7.149
+   ],
+   "svenskt_namn": "Transformatorstation, putsat torn",
+   "kategori": "landmark",
+   "osm": [
+    "building=transformer_tower",
+    "power=substation + substation=minor_distribution"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.01,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "anm": "Ledningsfästena sitter som på spelets TransformerSubstation_01.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Stallverk_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_01.et",
+   "guid": "A00C7565A4D2C81D",
+   "resurs": "{A00C7565A4D2C81D}Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Power/TransformerStation_E_01/TransformerStation_E_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -11.194,
+    -6.0,
+    -4.536
+   ],
+   "maxs": [
+    12.14,
+    6.093,
+    5.452
+   ],
+   "bredd_x": 23.3,
+   "djup_z": 10.0,
+   "hojd": 6.1,
+   "grund_m": 6.0,
+   "centrum_xz": [
+    0.47,
+    0.46
+   ],
+   "yta_m2": 233,
+   "trad_mins": [
+    -11.201,
+    -6.0,
+    -4.536
+   ],
+   "trad_maxs": [
+    12.14,
+    6.096,
+    5.455
+   ],
+   "svenskt_namn": "Ställverk, långt",
+   "kategori": "landmark",
+   "osm": [
+    "power=substation + substation=distribution"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.04,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Stallverk_02",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_02.et",
+   "guid": "60CBBC3A2C639B73",
+   "resurs": "{60CBBC3A2C639B73}Prefabs/Structures/Houses/Nordic/Nat/SO_Stallverk_02.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Power/TransformerStation_E_02/TransformerStation_E_02.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -7.078,
+    -4.95,
+    -5.886
+   ],
+   "maxs": [
+    7.139,
+    12.32,
+    6.963
+   ],
+   "bredd_x": 14.2,
+   "djup_z": 12.8,
+   "hojd": 12.3,
+   "grund_m": 4.95,
+   "centrum_xz": [
+    0.03,
+    0.54
+   ],
+   "yta_m2": 183,
+   "trad_mins": [
+    -7.078,
+    -4.95,
+    -10.2
+   ],
+   "trad_maxs": [
+    11.039,
+    12.32,
+    6.963
+   ],
+   "svenskt_namn": "Ställverk med torn",
+   "kategori": "landmark",
+   "osm": [
+    "power=substation + substation=distribution"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.05,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fyr_01",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_01.et",
+   "guid": "D92B23E2CB988840",
+   "resurs": "{D92B23E2CB988840}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/LighthouseMedium_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -5.594,
+    -6.0,
+    -5.594
+   ],
+   "maxs": [
+    5.594,
+    35.69,
+    5.594
+   ],
+   "bredd_x": 11.2,
+   "djup_z": 11.2,
+   "hojd": 35.7,
+   "grund_m": 6.0,
+   "centrum_xz": [
+    0.0,
+    0.0
+   ],
+   "yta_m2": 125,
+   "trad_mins": [
+    -5.594,
+    -6.0,
+    -5.594
+   ],
+   "trad_maxs": [
+    5.594,
+    35.69,
+    5.594
+   ],
+   "svenskt_namn": "Fyr, Tärnholmen",
+   "kategori": "landmark",
+   "osm": [
+    "man_made=lighthouse (hög, över 25 m)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.6,
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fyr_02",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_02.et",
+   "guid": "B454C02FBB52B315",
+   "resurs": "{B454C02FBB52B315}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_02.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/LighthouseSmall_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -5.05,
+    -6.013,
+    -5.109
+   ],
+   "maxs": [
+    5.05,
+    26.446,
+    7.94
+   ],
+   "bredd_x": 10.1,
+   "djup_z": 13.0,
+   "hojd": 26.4,
+   "grund_m": 6.01,
+   "centrum_xz": [
+    0.0,
+    1.42
+   ],
+   "yta_m2": 132,
+   "trad_mins": [
+    -5.126,
+    -6.013,
+    -5.126
+   ],
+   "trad_maxs": [
+    5.126,
+    26.446,
+    8.578
+   ],
+   "svenskt_namn": "Fyr, Kråkskär",
+   "kategori": "landmark",
+   "osm": [
+    "man_made=lighthouse (18 till 25 m)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.75,
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fyr_03",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_03.et",
+   "guid": "DAF0D891901DCADF",
+   "resurs": "{DAF0D891901DCADF}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_03.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/Lighthouse_04/Lighthouse_04.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -2.58,
+    -5.778,
+    -2.376
+   ],
+   "maxs": [
+    2.568,
+    30.189,
+    2.379
+   ],
+   "bredd_x": 5.1,
+   "djup_z": 4.8,
+   "hojd": 30.2,
+   "grund_m": 5.78,
+   "centrum_xz": [
+    -0.01,
+    0.0
+   ],
+   "yta_m2": 24,
+   "trad_mins": [
+    -2.58,
+    -5.778,
+    -2.376
+   ],
+   "trad_maxs": [
+    2.568,
+    30.19,
+    2.379
+   ],
+   "svenskt_namn": "Fyr, Måsklippan",
+   "kategori": "landmark",
+   "osm": [
+    "man_made=lighthouse (smal)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.37,
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Fyr_04",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_04.et",
+   "guid": "044E540112F331EF",
+   "resurs": "{044E540112F331EF}Prefabs/Structures/Industrial/Nordic/Fyr/SO_Fyr_04.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Infrastructure/Naval/Lighthouse/LightBeacon_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -2.133,
+    -3.79,
+    -2.618
+   ],
+   "maxs": [
+    2.11,
+    10.123,
+    2.506
+   ],
+   "bredd_x": 4.2,
+   "djup_z": 5.1,
+   "hojd": 10.1,
+   "grund_m": 3.79,
+   "centrum_xz": [
+    -0.01,
+    -0.06
+   ],
+   "yta_m2": 22,
+   "trad_mins": [
+    -2.133,
+    -3.79,
+    -3.07
+   ],
+   "trad_maxs": [
+    2.11,
+    10.417,
+    2.506
+   ],
+   "svenskt_namn": "Fyr, Lillhällan",
+   "kategori": "landmark",
+   "osm": [
+    "man_made=lighthouse (liten)"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.33,
+   "golv_kalla": "golvet innanför dörren; mätningen träffar även sockeln och trappan",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Verkstad_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_01.et",
+   "guid": "4A8130018EB8000C",
+   "resurs": "{4A8130018EB8000C}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -6.192,
+    -2.36,
+    -3.663
+   ],
+   "maxs": [
+    5.959,
+    4.136,
+    3.912
+   ],
+   "bredd_x": 12.2,
+   "djup_z": 7.6,
+   "hojd": 4.1,
+   "grund_m": 2.36,
+   "centrum_xz": [
+    -0.12,
+    0.12
+   ],
+   "yta_m2": 92,
+   "trad_mins": [
+    -11.32,
+    -5.813,
+    -8.995
+   ],
+   "trad_maxs": [
+    6.072,
+    4.19,
+    9.027
+   ],
+   "svenskt_namn": "Bilverkstad",
+   "kategori": "Building_Industrial",
+   "osm": [
+    "shop=car_repair"
+   ],
+   "lantmateriet": [
+    "Industri"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.19,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Verkstad_02",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_02.et",
+   "guid": "9ADAB35CF5DC7EA8",
+   "resurs": "{9ADAB35CF5DC7EA8}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_02.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Industrial/Houses/Workshop_01/Workshop_01_Garage.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -3.95,
+    -2.36,
+    -2.915
+   ],
+   "maxs": [
+    4.371,
+    4.129,
+    2.909
+   ],
+   "bredd_x": 8.3,
+   "djup_z": 5.8,
+   "hojd": 4.1,
+   "grund_m": 2.36,
+   "centrum_xz": [
+    0.21,
+    -0.0
+   ],
+   "yta_m2": 48,
+   "trad_mins": [
+    -4.012,
+    -5.816,
+    -2.952
+   ],
+   "trad_maxs": [
+    11.28,
+    4.21,
+    8.046
+   ],
+   "svenskt_namn": "Däckhotell, garage",
+   "kategori": "Building_Industrial",
+   "osm": [
+    "shop=tyres"
+   ],
+   "lantmateriet": [
+    "Industri"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.19,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Verkstad_03",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_03.et",
+   "guid": "DA523AC5B35E822C",
+   "resurs": "{DA523AC5B35E822C}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_03.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Industrial/Houses/Workshop_02/workshop_02.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -4.474,
+    -3.0,
+    -9.269
+   ],
+   "maxs": [
+    4.442,
+    6.185,
+    6.197
+   ],
+   "bredd_x": 8.9,
+   "djup_z": 15.5,
+   "hojd": 6.2,
+   "grund_m": 3.0,
+   "centrum_xz": [
+    -0.02,
+    -1.54
+   ],
+   "yta_m2": 138,
+   "trad_mins": [
+    -8.418,
+    -3.511,
+    -9.269
+   ],
+   "trad_maxs": [
+    4.442,
+    6.189,
+    11.418
+   ],
+   "svenskt_namn": "Mekanisk verkstad",
+   "kategori": "Building_Industrial",
+   "osm": [
+    "craft=metal_construction",
+    "building=workshop"
+   ],
+   "lantmateriet": [
+    "Industri"
+   ],
+   "framsida_grader": 0,
+   "golv_m": 0.5,
+   "golv_kalla": "mätt i Workbench",
+   "trappa_ute": null,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Jakttorn_01",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_01.et",
+   "guid": "82F282DC65A02F1F",
+   "resurs": "{82F282DC65A02F1F}Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_01.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Forest/DeerStands/DeerStand_01/DeerStand_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -1.401,
+    -0.673,
+    -1.429
+   ],
+   "maxs": [
+    1.425,
+    7.87,
+    2.547
+   ],
+   "bredd_x": 2.8,
+   "djup_z": 4.0,
+   "hojd": 7.9,
+   "grund_m": 0.67,
+   "centrum_xz": [
+    0.01,
+    0.56
+   ],
+   "yta_m2": 11,
+   "trad_mins": [
+    -4.217,
+    -1.585,
+    -4.152
+   ],
+   "trad_maxs": [
+    3.858,
+    7.934,
+    2.547
+   ],
+   "svenskt_namn": "Jakttorn, pass 7",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=hunting_stand"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "står på marken",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
+  },
+  {
+   "namn": "SO_Jakttorn_02",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_02.et",
+   "guid": "3BBE413C459798D5",
+   "resurs": "{3BBE413C459798D5}Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_02.et",
+   "publik": true,
+   "klass": "SCR_DestructibleBuildingEntity",
+   "relative_y": true,
+   "modell": "Assets/Structures/Forest/DeerStands/DeerStand_01/DeerStand_01.xob",
+   "matt_kalla": "mätt i Workbench",
+   "mins": [
+    -1.401,
+    -0.673,
+    -1.429
+   ],
+   "maxs": [
+    1.425,
+    7.87,
+    2.547
+   ],
+   "bredd_x": 2.8,
+   "djup_z": 4.0,
+   "hojd": 7.9,
+   "grund_m": 0.67,
+   "centrum_xz": [
+    0.01,
+    0.56
+   ],
+   "yta_m2": 11,
+   "trad_mins": [
+    -4.217,
+    -1.585,
+    -4.152
+   ],
+   "trad_maxs": [
+    3.858,
+    7.923,
+    2.547
+   ],
+   "svenskt_namn": "Jakttorn med tak, pass 12",
+   "kategori": "objekt",
+   "osm": [
+    "amenity=hunting_stand"
+   ],
+   "lantmateriet": [],
+   "framsida_grader": 0,
+   "golv_m": 0.0,
+   "golv_kalla": "står på marken",
+   "trappa_ute": false,
+   "variantgrupp": null,
+   "status": "skript",
+   "bevis": "Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.",
+   "saknas": []
   }
  ],
  "saknar_uppgifter": [
@@ -9024,6 +9908,334 @@
    "typ": "möblering, ingår i huset"
   },
   {
+   "namn": "SO_Nat_Bord",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Bord.et",
+   "guid": "E8D2CF83E0BCA436",
+   "resurs": "{E8D2CF83E0BCA436}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Bord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Fasad_N",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_N.et",
+   "guid": "638E1F81F80D95E7",
+   "resurs": "{638E1F81F80D95E7}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_N.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Fasad_R",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_R.et",
+   "guid": "827CE48EF966F781",
+   "resurs": "{827CE48EF966F781}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_R.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Fasad_S",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_S.et",
+   "guid": "BB6A9E742CA639BB",
+   "resurs": "{BB6A9E742CA639BB}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Fasad_T",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_T.et",
+   "guid": "F9289029A135EA05",
+   "resurs": "{F9289029A135EA05}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_T.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Fikagrejer",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fikagrejer.et",
+   "guid": "1FAF20BA9D23BD13",
+   "resurs": "{1FAF20BA9D23BD13}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fikagrejer.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Fikagrejer_N",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fikagrejer_N.et",
+   "guid": "86E19918BFC74BF8",
+   "resurs": "{86E19918BFC74BF8}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fikagrejer_N.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Gummimatta",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta.et",
+   "guid": "68B03C7EC25C1C09",
+   "resurs": "{68B03C7EC25C1C09}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Gummimatta_Kort",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta_Kort.et",
+   "guid": "603D7C1D1FE4F779",
+   "resurs": "{603D7C1D1FE4F779}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta_Kort.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Hjalmkrok",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Hjalmkrok.et",
+   "guid": "CBD398C89D1ADBFC",
+   "resurs": "{CBD398C89D1ADBFC}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Hjalmkrok.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Instrumenttavla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Instrumenttavla.et",
+   "guid": "5FB77516AE80C5A8",
+   "resurs": "{5FB77516AE80C5A8}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Instrumenttavla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Jordlinor",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Jordlinor.et",
+   "guid": "2DBF530E75944185",
+   "resurs": "{2DBF530E75944185}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Jordlinor.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Kabeltrumma",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Kabeltrumma.et",
+   "guid": "4191AAD1EA4EB68D",
+   "resurs": "{4191AAD1EA4EB68D}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Kabeltrumma.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Kabeltrumma_Liten",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Kabeltrumma_Liten.et",
+   "guid": "8363E3B716EA68C0",
+   "resurs": "{8363E3B716EA68C0}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Kabeltrumma_Liten.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Ljus_Rum",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Ljus_Rum.et",
+   "guid": "6B90D8BA27F7E24A",
+   "resurs": "{6B90D8BA27F7E24A}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Ljus_Rum.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Malning_N",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_N.et",
+   "guid": "135C35599C99960B",
+   "resurs": "{135C35599C99960B}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_N.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Malning_S",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_S.et",
+   "guid": "CA18EB71415878D6",
+   "resurs": "{CA18EB71415878D6}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Malning_T",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_T.et",
+   "guid": "7D4DFF0CC57FF971",
+   "resurs": "{7D4DFF0CC57FF971}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_T.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Manoverstanger",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Manoverstanger.et",
+   "guid": "A7DF05DCC83B73FF",
+   "resurs": "{A7DF05DCC83B73FF}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Manoverstanger.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Nat_N",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Nat_N.et",
+   "guid": "4930A39135A5798D",
+   "resurs": "{4930A39135A5798D}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Nat_N.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Nat_S",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Nat_S.et",
+   "guid": "F976B2349E8B4AC7",
+   "resurs": "{F976B2349E8B4AC7}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Nat_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Pulpet",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Pulpet.et",
+   "guid": "8EDD1545444AB1D4",
+   "resurs": "{8EDD1545444AB1D4}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Pulpet.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Sakringstavla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Sakringstavla.et",
+   "guid": "42132722E90B5B80",
+   "resurs": "{42132722E90B5B80}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Sakringstavla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Skyltar_N",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_N.et",
+   "guid": "A00130C4006BBF42",
+   "resurs": "{A00130C4006BBF42}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_N.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Skyltar_R",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_R.et",
+   "guid": "B4B0FF1588BF4096",
+   "resurs": "{B4B0FF1588BF4096}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_R.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Skyltar_S",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_S.et",
+   "guid": "E528F768E6CC0D59",
+   "resurs": "{E528F768E6CC0D59}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Skyltar_T",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_T.et",
+   "guid": "5A1EDC12AC92D3A2",
+   "resurs": "{5A1EDC12AC92D3A2}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_T.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Slit_N",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_N.et",
+   "guid": "7D79BFA5F1198251",
+   "resurs": "{7D79BFA5F1198251}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_N.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Slit_R",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_R.et",
+   "guid": "DFE56ACFF7273A4D",
+   "resurs": "{DFE56ACFF7273A4D}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_R.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Slit_S",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_S.et",
+   "guid": "E89B069A4417851D",
+   "resurs": "{E89B069A4417851D}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Slit_T",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_T.et",
+   "guid": "99C17860648B6753",
+   "resurs": "{99C17860648B6753}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Slit_T.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Vaggskap",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Vaggskap.et",
+   "guid": "6142DABACF71B026",
+   "resurs": "{6142DABACF71B026}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Vaggskap.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Nat_Verktygslada",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Verktygslada.et",
+   "guid": "E678DEB1127E3C68",
+   "resurs": "{E678DEB1127E3C68}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Verktygslada.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Natstation_01_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_01_Inredning.et",
+   "guid": "EBA1E769E8CAC190",
+   "resurs": "{EBA1E769E8CAC190}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Natstation_01_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_01_Ruin.et",
+   "guid": "B7FC17ADDB142441",
+   "resurs": "{B7FC17ADDB142441}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Natstation_02_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_02_Inredning.et",
+   "guid": "D1D5A6CE2798F1FD",
+   "resurs": "{D1D5A6CE2798F1FD}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_02_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Natstation_02_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_02_Ruin.et",
+   "guid": "D1DF7B47101DEBA4",
+   "resurs": "{D1DF7B47101DEBA4}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Natstation_02_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stallverk_01_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_01_Inredning.et",
+   "guid": "0115E2E0281CCB09",
+   "resurs": "{0115E2E0281CCB09}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stallverk_01_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_01_Ruin.et",
+   "guid": "B37110A164B71ACD",
+   "resurs": "{B37110A164B71ACD}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stallverk_02_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_02_Inredning.et",
+   "guid": "84409F9F46585F8E",
+   "resurs": "{84409F9F46585F8E}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_02_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stallverk_02_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_02_Ruin.et",
+   "guid": "BB81CA67EAE159F6",
+   "resurs": "{BB81CA67EAE159F6}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Stallverk_02_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
    "namn": "SO_Radhus_4_Ruin",
    "prefab": "Prefabs/Structures/Houses/Nordic/Radhus/Dst/SO_Radhus_4_Ruin.et",
    "guid": "348C2D1DD295806B",
@@ -9144,6 +10356,950 @@
    "typ": "möblering, ingår i huset"
   },
   {
+   "namn": "SO_Sta_Bokhylla_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Bokhylla_A.et",
+   "guid": "87160ECBD8A9B96E",
+   "resurs": "{87160ECBD8A9B96E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Bokhylla_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Bokhylla_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Bokhylla_B.et",
+   "guid": "AD236AA9D43EF7E7",
+   "resurs": "{AD236AA9D43EF7E7}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Bokhylla_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Bokhylla_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Bokhylla_C.et",
+   "guid": "4D192D9405887290",
+   "resurs": "{4D192D9405887290}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Bokhylla_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Brodhylla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Brodhylla.et",
+   "guid": "0AD4F8FE18D07240",
+   "resurs": "{0AD4F8FE18D07240}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Brodhylla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Byra_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Byra_A.et",
+   "guid": "08F9047FA18D2B41",
+   "resurs": "{08F9047FA18D2B41}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Byra_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Byra_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Byra_B.et",
+   "guid": "727385F8A0BA7D9D",
+   "resurs": "{727385F8A0BA7D9D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Byra_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Byra_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Byra_C.et",
+   "guid": "A66A243DFFA07137",
+   "resurs": "{A66A243DFFA07137}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Byra_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Disk",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Disk.et",
+   "guid": "2590826503046DC4",
+   "resurs": "{2590826503046DC4}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Disk.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Fasad_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Fasad_B.et",
+   "guid": "1FA0DF1050A9A53E",
+   "resurs": "{1FA0DF1050A9A53E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Fasad_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Fasad_K",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Fasad_K.et",
+   "guid": "FFAFEFA2B39FD346",
+   "resurs": "{FFAFEFA2B39FD346}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Fasad_K.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_170_Blad",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Blad.et",
+   "guid": "58A5A4CC0C8A8895",
+   "resurs": "{58A5A4CC0C8A8895}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Blad.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_170_Rand",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Rand.et",
+   "guid": "1FD70E0E3486C33E",
+   "resurs": "{1FD70E0E3486C33E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Rand.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_170_Ros",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Ros.et",
+   "guid": "7F26C83193C10C5D",
+   "resurs": "{7F26C83193C10C5D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Ros.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_170_Rutig",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Rutig.et",
+   "guid": "E9AE896F31AD7766",
+   "resurs": "{E9AE896F31AD7766}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_170_Rutig.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_195_Blad",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_195_Blad.et",
+   "guid": "DE1CEB6A843D1A12",
+   "resurs": "{DE1CEB6A843D1A12}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_195_Blad.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_195_Ros",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_195_Ros.et",
+   "guid": "ECF0793204B49710",
+   "resurs": "{ECF0793204B49710}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_195_Ros.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Gardin_195_Rutig",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_195_Rutig.et",
+   "guid": "55007AE92C0E055C",
+   "resurs": "{55007AE92C0E055C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Gardin_195_Rutig.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Golvlampa",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Golvlampa.et",
+   "guid": "F19362ADEB86C66F",
+   "resurs": "{F19362ADEB86C66F}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Golvlampa.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Hatthylla_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_A.et",
+   "guid": "073A5D733B1144FF",
+   "resurs": "{073A5D733B1144FF}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Hatthylla_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_B.et",
+   "guid": "87B293F483DA1863",
+   "resurs": "{87B293F483DA1863}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Hatthylla_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_C.et",
+   "guid": "310A392755850DFA",
+   "resurs": "{310A392755850DFA}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Hatthylla_Kafe",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_Kafe.et",
+   "guid": "09006F0568E47F20",
+   "resurs": "{09006F0568E47F20}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Hatthylla_Kafe.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kafebord_01",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kafebord_01.et",
+   "guid": "4307C2B7E0F56571",
+   "resurs": "{4307C2B7E0F56571}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kafebord_01.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kafebord_02",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kafebord_02.et",
+   "guid": "F4807ED4A29F29A3",
+   "resurs": "{F4807ED4A29F29A3}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kafebord_02.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kafestol",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kafestol.et",
+   "guid": "1AE1337271F00A12",
+   "resurs": "{1AE1337271F00A12}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kafestol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kakelugn_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_A.et",
+   "guid": "704DFF2DB9868C17",
+   "resurs": "{704DFF2DB9868C17}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kakelugn_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_B.et",
+   "guid": "05DDC918F6BC4761",
+   "resurs": "{05DDC918F6BC4761}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kakelugn_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_C.et",
+   "guid": "ED1067DA75F8B663",
+   "resurs": "{ED1067DA75F8B663}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kakelugn_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kok_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kok_A.et",
+   "guid": "2078669137022D29",
+   "resurs": "{2078669137022D29}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kok_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kok_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kok_B.et",
+   "guid": "1680F6A8AC64C9E9",
+   "resurs": "{1680F6A8AC64C9E9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kok_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kok_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kok_C.et",
+   "guid": "88911309FB81E9B4",
+   "resurs": "{88911309FB81E9B4}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kok_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Koksbord_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_A.et",
+   "guid": "E13A302A3EFAEA97",
+   "resurs": "{E13A302A3EFAEA97}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Koksbord_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_B.et",
+   "guid": "2FD2CD16E66BEE4E",
+   "resurs": "{2FD2CD16E66BEE4E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Koksbord_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_C.et",
+   "guid": "82A5A857433102C8",
+   "resurs": "{82A5A857433102C8}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kylskap_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kylskap_A.et",
+   "guid": "815CE10F10E02A1D",
+   "resurs": "{815CE10F10E02A1D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kylskap_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kylskap_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kylskap_B.et",
+   "guid": "99874A7858CE1D81",
+   "resurs": "{99874A7858CE1D81}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kylskap_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Kylskap_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kylskap_C.et",
+   "guid": "EA0A9FB1BDEF414C",
+   "resurs": "{EA0A9FB1BDEF414C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Kylskap_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Lampa_Klot",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Lampa_Klot.et",
+   "guid": "3CA8B9AB4C1BC3F9",
+   "resurs": "{3CA8B9AB4C1BC3F9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Lampa_Klot.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Lampa_Skarm",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Lampa_Skarm.et",
+   "guid": "FE2629B1DAC62855",
+   "resurs": "{FE2629B1DAC62855}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Lampa_Skarm.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Ljus_Rum",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Ljus_Rum.et",
+   "guid": "C458C292C43A30C3",
+   "resurs": "{C458C292C43A30C3}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Ljus_Rum.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Ljus_Skylt",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Ljus_Skylt.et",
+   "guid": "7B5A12D2B898723D",
+   "resurs": "{7B5A12D2B898723D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Ljus_Skylt.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Meny",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Meny.et",
+   "guid": "BEC32FCC18E5ABA9",
+   "resurs": "{BEC32FCC18E5ABA9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Meny.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Pinnstol",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Pinnstol.et",
+   "guid": "E42B6AD715662967",
+   "resurs": "{E42B6AD715662967}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Pinnstol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Pinnstol_Rod",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Pinnstol_Rod.et",
+   "guid": "6A30FFA871FF658C",
+   "resurs": "{6A30FFA871FF658C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Pinnstol_Rod.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Pratare",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Pratare.et",
+   "guid": "C868FD8152A2A228",
+   "resurs": "{C868FD8152A2A228}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Pratare.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Rummen_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Rummen_B.et",
+   "guid": "557920E8E274615D",
+   "resurs": "{557920E8E274615D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Rummen_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Rummen_K",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Rummen_K.et",
+   "guid": "9B1C6635D2EFEB2C",
+   "resurs": "{9B1C6635D2EFEB2C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Rummen_K.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Sang_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_A.et",
+   "guid": "F0A9AAFED69C4CFE",
+   "resurs": "{F0A9AAFED69C4CFE}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Sang_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_B.et",
+   "guid": "9474FBF4606E3BB0",
+   "resurs": "{9474FBF4606E3BB0}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Sang_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_C.et",
+   "guid": "5953BD25F651000C",
+   "resurs": "{5953BD25F651000C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Skrivbordssaker",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Skrivbordssaker.et",
+   "guid": "5DA0223EF4103652",
+   "resurs": "{5DA0223EF4103652}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Skrivbordssaker.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Slit_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_B.et",
+   "guid": "E4451930E03AD5FD",
+   "resurs": "{E4451930E03AD5FD}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Slit_Door_House_Town_E_A_Left_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Left_EXT_COV_B.et",
+   "guid": "8FE7BFC751BFECD4",
+   "resurs": "{8FE7BFC751BFECD4}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Left_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Slit_Door_House_Town_E_A_Right_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Right_EXT_COV_B.et",
+   "guid": "BFC41C68FA9A0ABE",
+   "resurs": "{BFC41C68FA9A0ABE}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_Door_House_Town_E_A_Right_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.et",
+   "guid": "A781A6E6B0E5DD2E",
+   "resurs": "{A781A6E6B0E5DD2E}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_DoorSet_House_Town_E_2l01_E_A_EXT_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Slit_K",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_K.et",
+   "guid": "B9B17E42D31B428D",
+   "resurs": "{B9B17E42D31B428D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Slit_K.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Soffa_Gron",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffa_Gron.et",
+   "guid": "6F1E7433F486F4A3",
+   "resurs": "{6F1E7433F486F4A3}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffa_Gron.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Soffa_Rod",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffa_Rod.et",
+   "guid": "36F7EAE8EEAB638B",
+   "resurs": "{36F7EAE8EEAB638B}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffa_Rod.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Soffbord_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffbord_A.et",
+   "guid": "9D82334BA3788460",
+   "resurs": "{9D82334BA3788460}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffbord_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Soffbord_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffbord_B.et",
+   "guid": "FC56111F8AB7FE07",
+   "resurs": "{FC56111F8AB7FE07}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffbord_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Spis_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Spis_A.et",
+   "guid": "217E684C159331E2",
+   "resurs": "{217E684C159331E2}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Spis_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Spis_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Spis_B.et",
+   "guid": "F50A4CD551D42154",
+   "resurs": "{F50A4CD551D42154}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Spis_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Spis_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Spis_C.et",
+   "guid": "26F76D35D5A5F9F1",
+   "resurs": "{26F76D35D5A5F9F1}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Spis_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Trasmatta_Bla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Trasmatta_Bla.et",
+   "guid": "2C7C1BE8B1DA712C",
+   "resurs": "{2C7C1BE8B1DA712C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Trasmatta_Bla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Sta_Trasmatta_Rod",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Trasmatta_Rod.et",
+   "guid": "1C7D54F46CBF487B",
+   "resurs": "{1C7D54F46CBF487B}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Trasmatta_Rod.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stadshus_01_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Inredning.et",
+   "guid": "FB3050C27B839DA9",
+   "resurs": "{FB3050C27B839DA9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stadshus_01_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Ruin.et",
+   "guid": "B88BCA93B807CB06",
+   "resurs": "{B88BCA93B807CB06}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stadshus_02_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_02_Inredning.et",
+   "guid": "33827542CC1F9FE1",
+   "resurs": "{33827542CC1F9FE1}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_02_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Stadshus_02_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_02_Ruin.et",
+   "guid": "831D676FC4817129",
+   "resurs": "{831D676FC4817129}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_02_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Affisch_Oga",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Oga.et",
+   "guid": "101F328015218FCD",
+   "resurs": "{101F328015218FCD}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Oga.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Affisch_Pris",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Pris.et",
+   "guid": "647DA6641F19B048",
+   "resurs": "{647DA6641F19B048}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Pris.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Affisch_Vinter",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Vinter.et",
+   "guid": "FEC4A821BCFA3CF4",
+   "resurs": "{FEC4A821BCFA3CF4}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Vinter.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Dacklappar_A",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_A.et",
+   "guid": "FD171A1D8D2527DE",
+   "resurs": "{FD171A1D8D2527DE}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Dacklappar_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_B.et",
+   "guid": "C6538410C77EFB23",
+   "resurs": "{C6538410C77EFB23}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Dacklappar_C",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_C.et",
+   "guid": "BB0C065F308D550D",
+   "resurs": "{BB0C065F308D550D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_C.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Dacklappar_D",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_D.et",
+   "guid": "F6949D49E0028829",
+   "resurs": "{F6949D49E0028829}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dacklappar_D.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Dackstall",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dackstall.et",
+   "guid": "8259DF74D9AE7588",
+   "resurs": "{8259DF74D9AE7588}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dackstall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Dackstall_2",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dackstall_2.et",
+   "guid": "8B4ADA83817A055F",
+   "resurs": "{8B4ADA83817A055F}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Dackstall_2.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Domkraft",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Domkraft.et",
+   "guid": "6057653B298A657F",
+   "resurs": "{6057653B298A657F}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Domkraft.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Fasad_G",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_G.et",
+   "guid": "415757897CD636C0",
+   "resurs": "{415757897CD636C0}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_G.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Fasad_M",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_M.et",
+   "guid": "98FF17F121E6EC6A",
+   "resurs": "{98FF17F121E6EC6A}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_M.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Fasad_W",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_W.et",
+   "guid": "21C58D0FE06C08C9",
+   "resurs": "{21C58D0FE06C08C9}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_W.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Gasvagn",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Gasvagn.et",
+   "guid": "90AB6E2E0331976C",
+   "resurs": "{90AB6E2E0331976C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Gasvagn.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Kalender",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Kalender.et",
+   "guid": "E2A216BFAD538A51",
+   "resurs": "{E2A216BFAD538A51}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Kalender.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Kassadisk",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Kassadisk.et",
+   "guid": "EA2870B4E38BF450",
+   "resurs": "{EA2870B4E38BF450}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Kassadisk.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Korktavla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Korktavla.et",
+   "guid": "83BC3F274E5AD37C",
+   "resurs": "{83BC3F274E5AD37C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Korktavla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Lagersaker",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Lagersaker.et",
+   "guid": "B26566E5A85268AB",
+   "resurs": "{B26566E5A85268AB}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Lagersaker.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Ljus_Rum",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et",
+   "guid": "51A5D8E527777809",
+   "resurs": "{51A5D8E527777809}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ljus_Rum.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Motorbock",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Motorbock.et",
+   "guid": "969ED033D9A24816",
+   "resurs": "{969ED033D9A24816}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Motorbock.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Oljefat",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljefat.et",
+   "guid": "6A7552C1585A075D",
+   "resurs": "{6A7552C1585A075D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljefat.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Oljehylla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljehylla.et",
+   "guid": "3F46666A088D7CDA",
+   "resurs": "{3F46666A088D7CDA}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljehylla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Parmhylla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Parmhylla.et",
+   "guid": "F549F5CB6B312D62",
+   "resurs": "{F549F5CB6B312D62}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Parmhylla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Pelarborr",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Pelarborr.et",
+   "guid": "1D407C1CE2066A43",
+   "resurs": "{1D407C1CE2066A43}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Pelarborr.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Platar",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Platar.et",
+   "guid": "04A4EF4A993B92EC",
+   "resurs": "{04A4EF4A993B92EC}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Platar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Ritning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ritning.et",
+   "guid": "0D1B55A03A6EA7DE",
+   "resurs": "{0D1B55A03A6EA7DE}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Ritning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Rum_G",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_G.et",
+   "guid": "81A25EAC6077C865",
+   "resurs": "{81A25EAC6077C865}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_G.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Rum_M",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_M.et",
+   "guid": "A8E3D8FB93159B43",
+   "resurs": "{A8E3D8FB93159B43}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_M.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Rum_W",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_W.et",
+   "guid": "02E9D39A529AD441",
+   "resurs": "{02E9D39A529AD441}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Rum_W.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Skrivbord",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skrivbord.et",
+   "guid": "BF1235D756488B00",
+   "resurs": "{BF1235D756488B00}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skrivbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Skylt_Glasogon",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skylt_Glasogon.et",
+   "guid": "741CA5043031171D",
+   "resurs": "{741CA5043031171D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skylt_Glasogon.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Skylt_Rokning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skylt_Rokning.et",
+   "guid": "2D6333F32B58E5AA",
+   "resurs": "{2D6333F32B58E5AA}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Skylt_Rokning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_Door_Garage_E_01_A_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Garage_E_01_A_LEFT_EXT_COV_B.et",
+   "guid": "E782D795FAF2C4E3",
+   "resurs": "{E782D795FAF2C4E3}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Garage_E_01_A_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_Door_Garage_E_01_A_RIGHT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Garage_E_01_A_RIGHT_EXT_COV_B.et",
+   "guid": "F3DB63B51A5FAD24",
+   "resurs": "{F3DB63B51A5FAD24}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Garage_E_01_A_RIGHT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_Door_Village_E_A_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_LEFT_EXT_COV_B.et",
+   "guid": "AD42C3B6FB75317C",
+   "resurs": "{AD42C3B6FB75317C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_Door_Village_E_A_RIGHT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.et",
+   "guid": "A4727B8CC29A2425",
+   "resurs": "{A4727B8CC29A2425}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_Door_Village_E_A_RIGHT_INT_COV_B",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_RIGHT_INT_COV_B.et",
+   "guid": "10E42D9D4A571432",
+   "resurs": "{10E42D9D4A571432}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_Door_Village_E_A_RIGHT_INT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_G",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_G.et",
+   "guid": "0BDFEA9630C6E443",
+   "resurs": "{0BDFEA9630C6E443}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_G.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_M",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_M.et",
+   "guid": "CC316B6C6FCB819C",
+   "resurs": "{CC316B6C6FCB819C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_M.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Slit_W",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_W.et",
+   "guid": "4649C88A5E8B731C",
+   "resurs": "{4649C88A5E8B731C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_W.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Stangstall",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Stangstall.et",
+   "guid": "CCDFE1337A76689A",
+   "resurs": "{CCDFE1337A76689A}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Stangstall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Svetsbord",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Svetsbord.et",
+   "guid": "4CE0087BA2D7AAA9",
+   "resurs": "{4CE0087BA2D7AAA9}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Svetsbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verk_Verktygstavla",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Verktygstavla.et",
+   "guid": "E46A3F5572E40E12",
+   "resurs": "{E46A3F5572E40E12}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Verktygstavla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verkstad_01_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Inredning.et",
+   "guid": "0A3D5D91AC988F36",
+   "resurs": "{0A3D5D91AC988F36}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verkstad_01_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Ruin.et",
+   "guid": "0F6C3B90075E7FAD",
+   "resurs": "{0F6C3B90075E7FAD}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verkstad_02_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_02_Inredning.et",
+   "guid": "FACE7FC06E017B0C",
+   "resurs": "{FACE7FC06E017B0C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_02_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verkstad_02_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_02_Ruin.et",
+   "guid": "A8ACBE825576AF74",
+   "resurs": "{A8ACBE825576AF74}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_02_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verkstad_03_Inredning",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_03_Inredning.et",
+   "guid": "D893ABA5557C15E7",
+   "resurs": "{D893ABA5557C15E7}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_03_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Verkstad_03_Ruin",
+   "prefab": "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_03_Ruin.et",
+   "guid": "AC78F7D345FD934D",
+   "resurs": "{AC78F7D345FD934D}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_03_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
    "namn": "SO_Villa60_sf_Sv",
    "prefab": "Prefabs/Structures/Houses/Nordic/Villa60/Base/SO_Villa60_sf_Sv.et",
    "guid": "EEE377EF6972B661",
@@ -9262,6 +11418,390 @@
    "resurs": "{509B556BA9BC1ED1}Prefabs/Structures/Industrial/Nordic/Fabrik/Pabyggnad/SO_Fabrik_Ventilation.et",
    "publik": true,
    "typ": "byggdel, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_01_Inredning",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_01_Inredning.et",
+   "guid": "1C525B90D765BA76",
+   "resurs": "{1C525B90D765BA76}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_01_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_01_Ruin.et",
+   "guid": "D15B3C20E38016C3",
+   "resurs": "{D15B3C20E38016C3}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_02_Inredning",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_02_Inredning.et",
+   "guid": "BFCC37F9594C5698",
+   "resurs": "{BFCC37F9594C5698}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_02_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_02_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_02_Ruin.et",
+   "guid": "0AB35AE55C6F4F03",
+   "resurs": "{0AB35AE55C6F4F03}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_02_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_03_Inredning",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_03_Inredning.et",
+   "guid": "DD52C7DD62018940",
+   "resurs": "{DD52C7DD62018940}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_03_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_03_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_03_Ruin.et",
+   "guid": "42EB40B4D0EC0805",
+   "resurs": "{42EB40B4D0EC0805}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_03_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_04_Inredning",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_04_Inredning.et",
+   "guid": "555C775FB5514B5A",
+   "resurs": "{555C775FB5514B5A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_04_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_04_Ruin",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_04_Ruin.et",
+   "guid": "191284312D75F466",
+   "resurs": "{191284312D75F466}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_04_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Bank",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Bank.et",
+   "guid": "8D13D53B5B41A592",
+   "resurs": "{8D13D53B5B41A592}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Bank.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Barometer",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Barometer.et",
+   "guid": "26BA74BEBF620B4A",
+   "resurs": "{26BA74BEBF620B4A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Barometer.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Batterier",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Batterier.et",
+   "guid": "455FBA55A3739DAF",
+   "resurs": "{455FBA55A3739DAF}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Batterier.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Brandslackare",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Brandslackare.et",
+   "guid": "E96C04C56258DEDE",
+   "resurs": "{E96C04C56258DEDE}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Brandslackare.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Dunkar",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Dunkar.et",
+   "guid": "DC940301DCB89349",
+   "resurs": "{DC940301DCB89349}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Dunkar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Elskap",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Elskap.et",
+   "guid": "5840001010DC6C1D",
+   "resurs": "{5840001010DC6C1D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Elskap.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Fasad_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_B.et",
+   "guid": "7085D2C25B1E1732",
+   "resurs": "{7085D2C25B1E1732}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Fasad_M",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_M.et",
+   "guid": "C7D43B1C761F96A4",
+   "resurs": "{C7D43B1C761F96A4}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_M.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Fasad_O",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_O.et",
+   "guid": "3755E52FD72118B9",
+   "resurs": "{3755E52FD72118B9}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_O.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Fasad_S",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_S.et",
+   "guid": "33859940F55DC398",
+   "resurs": "{33859940F55DC398}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Fasad_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Foto_1",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_1.et",
+   "guid": "61B9D5B75F88CF04",
+   "resurs": "{61B9D5B75F88CF04}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_1.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Foto_2",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_2.et",
+   "guid": "E78B8C7FED38E0E6",
+   "resurs": "{E78B8C7FED38E0E6}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_2.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Foto_3",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_3.et",
+   "guid": "AE4FAA5818FDD580",
+   "resurs": "{AE4FAA5818FDD580}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Foto_3.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Gastbord",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Gastbord.et",
+   "guid": "D547DAEEA0B5DB08",
+   "resurs": "{D547DAEEA0B5DB08}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Gastbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Historia",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Historia.et",
+   "guid": "AD730158DCA5CB3D",
+   "resurs": "{AD730158DCA5CB3D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Historia.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Historia_T",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Historia_T.et",
+   "guid": "3BD3059D2102D620",
+   "resurs": "{3BD3059D2102D620}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Historia_T.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Karaktar",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar.et",
+   "guid": "1BB99C07724F9CE8",
+   "resurs": "{1BB99C07724F9CE8}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Karaktar_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_B.et",
+   "guid": "8D32396D42E0E42F",
+   "resurs": "{8D32396D42E0E42F}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Karaktar_O",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_O.et",
+   "guid": "F2A40DE8C40CDF09",
+   "resurs": "{F2A40DE8C40CDF09}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_O.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Karaktar_S",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_S.et",
+   "guid": "7E1B22B564BFA26D",
+   "resurs": "{7E1B22B564BFA26D}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Karaktar_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Livrakning",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Livrakning.et",
+   "guid": "5212E92CC97FA469",
+   "resurs": "{5212E92CC97FA469}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Livrakning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Ljus_Lykta",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Lykta.et",
+   "guid": "C8096ED95082547B",
+   "resurs": "{C8096ED95082547B}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Lykta.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Ljus_Rum",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et",
+   "guid": "8D09905960197E8A",
+   "resurs": "{8D09905960197E8A}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Ljus_Rum.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Pinnstol",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Pinnstol.et",
+   "guid": "AF5BE8E7F77E3FAA",
+   "resurs": "{AF5BE8E7F77E3FAA}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Pinnstol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Rockar",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Rockar.et",
+   "guid": "478B53F1A311DE12",
+   "resurs": "{478B53F1A311DE12}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Rockar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Sjokort",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sjokort.et",
+   "guid": "334B3D56256147EA",
+   "resurs": "{334B3D56256147EA}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sjokort.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Sken_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_B.et",
+   "guid": "7C6CD0F0FE2C97C0",
+   "resurs": "{7C6CD0F0FE2C97C0}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Sken_M",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_M.et",
+   "guid": "D32E7BB16736FBE6",
+   "resurs": "{D32E7BB16736FBE6}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_M.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Sken_O",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_O.et",
+   "guid": "9161B08F8BD05D82",
+   "resurs": "{9161B08F8BD05D82}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_O.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Sken_S",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_S.et",
+   "guid": "9F90084C272C5E13",
+   "resurs": "{9F90084C272C5E13}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Sken_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_B.et",
+   "guid": "CAF4FAB1769ED746",
+   "resurs": "{CAF4FAB1769ED746}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B.et",
+   "guid": "B1AF2D0E2D7134B9",
+   "resurs": "{B1AF2D0E2D7134B9}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lightbeacon_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B.et",
+   "guid": "A07AD6BC82C9AA66",
+   "resurs": "{A07AD6BC82C9AA66}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_Lighthouse_main_RIGHT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_Door_LighthouseMedium_LEFT_EXT_ST_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_LighthouseMedium_LEFT_EXT_ST_B.et",
+   "guid": "D9EA4614C32E6AB2",
+   "resurs": "{D9EA4614C32E6AB2}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_LighthouseMedium_LEFT_EXT_ST_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_Door_LighthouseMedium_RIGHT_EXT_ST_B",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_LighthouseMedium_RIGHT_EXT_ST_B.et",
+   "guid": "011BB39325BDC475",
+   "resurs": "{011BB39325BDC475}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_Door_LighthouseMedium_RIGHT_EXT_ST_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_M",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_M.et",
+   "guid": "C2C072115B3A670F",
+   "resurs": "{C2C072115B3A670F}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_M.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_O",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_O.et",
+   "guid": "0C57E8805C308E1F",
+   "resurs": "{0C57E8805C308E1F}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_O.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Slit_S",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_S.et",
+   "guid": "83135F71B05BE0C7",
+   "resurs": "{83135F71B05BE0C7}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Slit_S.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Tross",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Tross.et",
+   "guid": "7BFE8B5996E8955F",
+   "resurs": "{7BFE8B5996E8955F}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Tross.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Fyr_Vaktbord",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Vaktbord.et",
+   "guid": "61A3B48AB5E066F4",
+   "resurs": "{61A3B48AB5E066F4}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_Vaktbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
   },
   {
    "namn": "SO_Maskinhall_Falu_Ruin",
@@ -9548,6 +12088,638 @@
    "prefab": "Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et",
    "guid": "A76716BE8581A67A",
    "resurs": "{A76716BE8581A67A}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_Glas.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Jakt_Fasad_A",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Fasad_A.et",
+   "guid": "49BBA293EFC02F26",
+   "resurs": "{49BBA293EFC02F26}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Fasad_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Jakt_Fasad_B",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Fasad_B.et",
+   "guid": "4B0566814D5ABAB6",
+   "resurs": "{4B0566814D5ABAB6}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Fasad_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Jakt_Slit_A",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Slit_A.et",
+   "guid": "937DF7CF5C79EC7B",
+   "resurs": "{937DF7CF5C79EC7B}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Slit_A.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Jakt_Slit_B",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Slit_B.et",
+   "guid": "3020287D0AEA31C9",
+   "resurs": "{3020287D0AEA31C9}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Slit_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Jakttorn_Ben",
+   "prefab": "Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakttorn_Ben.et",
+   "guid": "E7D0A15F6878C679",
+   "resurs": "{E7D0A15F6878C679}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakttorn_Ben.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Brandstation_01_Inredning",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Brandstation_01_Inredning.et",
+   "guid": "C3154C452D3D5D35",
+   "resurs": "{C3154C452D3D5D35}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Brandstation_01_Inredning.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Brandstation_01_Ruin",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Brandstation_01_Ruin.et",
+   "guid": "5A9C566055450D84",
+   "resurs": "{5A9C566055450D84}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Brandstation_01_Ruin.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Affisch_Oppet",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Affisch_Oppet.et",
+   "guid": "BF6EBBD64DA81D0B",
+   "resurs": "{BF6EBBD64DA81D0B}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Affisch_Oppet.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Affisch_Varnare",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Affisch_Varnare.et",
+   "guid": "5BC8442C6848C7ED",
+   "resurs": "{5BC8442C6848C7ED}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Affisch_Varnare.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Avgasslang",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Avgasslang.et",
+   "guid": "990F22499CDD99D7",
+   "resurs": "{990F22499CDD99D7}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Avgasslang.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Bank",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Bank.et",
+   "guid": "C494D4D8FA338470",
+   "resurs": "{C494D4D8FA338470}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Bank.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Brandslackare",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Brandslackare.et",
+   "guid": "A92950C70D7F0FF3",
+   "resurs": "{A92950C70D7F0FF3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Brandslackare.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Dackhog",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Dackhog.et",
+   "guid": "CFB87AA4A889E646",
+   "resurs": "{CFB87AA4A889E646}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Dackhog.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Dunkar",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Dunkar.et",
+   "guid": "F3E43CD3AB75BB1F",
+   "resurs": "{F3E43CD3AB75BB1F}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Dunkar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Fasad",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Fasad.et",
+   "guid": "59DC2E854E0154EC",
+   "resurs": "{59DC2E854E0154EC}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Fasad.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Fonster",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Fonster.et",
+   "guid": "76948289E447AE6D",
+   "resurs": "{76948289E447AE6D}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Fonster.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Gavel",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Gavel.et",
+   "guid": "D98D638C32FEEB4B",
+   "resurs": "{D98D638C32FEEB4B}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Gavel.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Hallsaker",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Hallsaker.et",
+   "guid": "4BE2DF5F29C5FDD6",
+   "resurs": "{4BE2DF5F29C5FDD6}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Hallsaker.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Karta",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Karta.et",
+   "guid": "05C0264D010B0073",
+   "resurs": "{05C0264D010B0073}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Karta.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Klocka",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Klocka.et",
+   "guid": "00AF81A2E597DCBE",
+   "resurs": "{00AF81A2E597DCBE}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Klocka.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Kok",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kok.et",
+   "guid": "149BB04E4280B231",
+   "resurs": "{149BB04E4280B231}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kok.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Kon",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kon.et",
+   "guid": "8B14F544B8B5333E",
+   "resurs": "{8B14F544B8B5333E}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kon.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Kontorsstol",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kontorsstol.et",
+   "guid": "F6B1B200DAC23CD5",
+   "resurs": "{F6B1B200DAC23CD5}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kontorsstol.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Korktavla",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Korktavla.et",
+   "guid": "EB588EDC1FF4F141",
+   "resurs": "{EB588EDC1FF4F141}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Korktavla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Kylskap",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kylskap.et",
+   "guid": "9CE3A882E8CA86EA",
+   "resurs": "{9CE3A882E8CA86EA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kylskap.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Laddhylla",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Laddhylla.et",
+   "guid": "D50557E062F929EF",
+   "resurs": "{D50557E062F929EF}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Laddhylla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Larmstall_1",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Larmstall_1.et",
+   "guid": "4A949114FA121425",
+   "resurs": "{4A949114FA121425}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Larmstall_1.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Larmstall_2",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Larmstall_2.et",
+   "guid": "CC52C5ABFDCC7B69",
+   "resurs": "{CC52C5ABFDCC7B69}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Larmstall_2.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Ljus_Hall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ljus_Hall.et",
+   "guid": "B5364ECDC5C24344",
+   "resurs": "{B5364ECDC5C24344}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ljus_Hall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Ljus_Rum",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ljus_Rum.et",
+   "guid": "0D40E0D13244B3EF",
+   "resurs": "{0D40E0D13244B3EF}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ljus_Rum.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Luftstall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Luftstall.et",
+   "guid": "C036956C873FC953",
+   "resurs": "{C036956C873FC953}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Luftstall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Lysror",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Lysror.et",
+   "guid": "1B3D0C9F367812F0",
+   "resurs": "{1B3D0C9F367812F0}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Lysror.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Matbord",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Matbord.et",
+   "guid": "D6109FA34813B8AC",
+   "resurs": "{D6109FA34813B8AC}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Matbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Pall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Pall.et",
+   "guid": "313BA2D13A8CC6AE",
+   "resurs": "{313BA2D13A8CC6AE}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Pall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Parmhylla",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Parmhylla.et",
+   "guid": "9C58A6C7FFEF03A2",
+   "resurs": "{9C58A6C7FFEF03A2}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Parmhylla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Portar",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Portar.et",
+   "guid": "F5CDFC92906A2FD8",
+   "resurs": "{F5CDFC92906A2FD8}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Portar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Pumpvagn",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Pumpvagn.et",
+   "guid": "29CFF7228FC0D9F7",
+   "resurs": "{29CFF7228FC0D9F7}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Pumpvagn.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Radiobord",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Radiobord.et",
+   "guid": "408701DF589CD9F5",
+   "resurs": "{408701DF589CD9F5}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Radiobord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Ruin_Till",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ruin_Till.et",
+   "guid": "AB3D74AA4DCC473B",
+   "resurs": "{AB3D74AA4DCC473B}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ruin_Till.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Rum",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Rum.et",
+   "guid": "24A7CDEF592B899C",
+   "resurs": "{24A7CDEF592B899C}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Rum.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Skylt_dag",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_dag.et",
+   "guid": "ADD0FA97EE32DA20",
+   "resurs": "{ADD0FA97EE32DA20}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_dag.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Skylt_hall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_hall.et",
+   "guid": "BB1DE1018E1D9C71",
+   "resurs": "{BB1DE1018E1D9C71}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_hall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Skylt_larm",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_larm.et",
+   "guid": "9CF48AA636450E05",
+   "resurs": "{9CF48AA636450E05}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_larm.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Skylt_led",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_led.et",
+   "guid": "BBE7F3DE832FD8FB",
+   "resurs": "{BBE7F3DE832FD8FB}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_led.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Skylt_torn",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_torn.et",
+   "guid": "4416E4552AEECACA",
+   "resurs": "{4416E4552AEECACA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_torn.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Skylt_wc",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_wc.et",
+   "guid": "BFCB81C89842E139",
+   "resurs": "{BFCB81C89842E139}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_wc.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slangstall",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slangstall.et",
+   "guid": "531B6E75249B6C0C",
+   "resurs": "{531B6E75249B6C0C}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slangstall.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slangtork",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slangtork.et",
+   "guid": "E119DCE45EC37A61",
+   "resurs": "{E119DCE45EC37A61}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slangtork.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit.et",
+   "guid": "565DED257846994E",
+   "resurs": "{565DED257846994E}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Garage_E_02_A_SMALL_EXT_COV_B_02",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_EXT_COV_B_02.et",
+   "guid": "A48F0C01E651878A",
+   "resurs": "{A48F0C01E651878A}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_EXT_COV_B_02.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Left_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Left_EXT_COV_B.et",
+   "guid": "701A46D64FD40FAD",
+   "resurs": "{701A46D64FD40FAD}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Left_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Right_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Right_EXT_COV_B.et",
+   "guid": "ACD628D2078AFDE2",
+   "resurs": "{ACD628D2078AFDE2}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Garage_E_02_A_SMALL_Right_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Industrial_A_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Industrial_A_LEFT_EXT_COV_B.et",
+   "guid": "9AF852DE6E16631F",
+   "resurs": "{9AF852DE6E16631F}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Industrial_A_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Industrial_A_RIGHT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Industrial_A_RIGHT_EXT_COV_B.et",
+   "guid": "B6680B1F0EE8AED4",
+   "resurs": "{B6680B1F0EE8AED4}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Industrial_A_RIGHT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Metal_A_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Metal_A_LEFT_EXT_COV_B.et",
+   "guid": "669EC825AAFA7E85",
+   "resurs": "{669EC825AAFA7E85}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Metal_A_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Village_E_A_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_LEFT_EXT_COV_B.et",
+   "guid": "75F376514A2AC790",
+   "resurs": "{75F376514A2AC790}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Village_E_A_LEFT_INT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_LEFT_INT_COV_B.et",
+   "guid": "ADBBA95EC584361A",
+   "resurs": "{ADBBA95EC584361A}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_LEFT_INT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Village_E_A_RIGHT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.et",
+   "guid": "AB4FA0C7A05B0C89",
+   "resurs": "{AB4FA0C7A05B0C89}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_COV_B.et",
+   "guid": "5DF393AC6E8DDC97",
+   "resurs": "{5DF393AC6E8DDC97}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_ST_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_ST_B.et",
+   "guid": "7F82804AE421619A",
+   "resurs": "{7F82804AE421619A}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Door_Village_E_A_RIGHT_INT_ST_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_ElectricCabinetInterior_01",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_ElectricCabinetInterior_01.et",
+   "guid": "E9CBC4E494CA7A9D",
+   "resurs": "{E9CBC4E494CA7A9D}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_ElectricCabinetInterior_01.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Inne_Door_Industrial_A_LEFT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Inne_Door_Industrial_A_LEFT_EXT_COV_B.et",
+   "guid": "7F00ED1C0D688608",
+   "resurs": "{7F00ED1C0D688608}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Inne_Door_Industrial_A_LEFT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Inne_Door_Industrial_A_RIGHT_EXT_COV_B",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Inne_Door_Industrial_A_RIGHT_EXT_COV_B.et",
+   "guid": "6596A1C49D86E979",
+   "resurs": "{6596A1C49D86E979}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Inne_Door_Industrial_A_RIGHT_EXT_COV_B.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Port_H",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Port_H.et",
+   "guid": "A6A066FDB58FF6EB",
+   "resurs": "{A6A066FDB58FF6EB}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Port_H.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Port_V",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Port_V.et",
+   "guid": "C87F2A966CC9B2CA",
+   "resurs": "{C87F2A966CC9B2CA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Port_V.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_Transformer110kV_E_01_scaled50",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Transformer110kV_E_01_scaled50.et",
+   "guid": "3D39575AAB863FEF",
+   "resurs": "{3D39575AAB863FEF}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_Transformer110kV_E_01_scaled50.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Slit_TransformerStation_E_02_transformer",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_TransformerStation_E_02_transformer.et",
+   "guid": "4C1A67B1478064BA",
+   "resurs": "{4C1A67B1478064BA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slit_TransformerStation_E_02_transformer.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Smygar",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Smygar.et",
+   "guid": "4AACB898DB2D987E",
+   "resurs": "{4AACB898DB2D987E}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Smygar.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Soffa",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Soffa.et",
+   "guid": "B033999D0902DBC2",
+   "resurs": "{B033999D0902DBC2}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Soffa.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Soffbord",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Soffbord.et",
+   "guid": "FBB3D6AD577F48C7",
+   "resurs": "{FBB3D6AD577F48C7}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Soffbord.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Stege",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stege.et",
+   "guid": "E14121CA254038A0",
+   "resurs": "{E14121CA254038A0}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stege.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Stol_Bla",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Bla.et",
+   "guid": "AFCB3C4DC97720E3",
+   "resurs": "{AFCB3C4DC97720E3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Bla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Stol_Rod",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Rod.et",
+   "guid": "C549CCDBD9CCD617",
+   "resurs": "{C549CCDBD9CCD617}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Rod.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Tillbygge",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tillbygge.et",
+   "guid": "6D32B053C4E8F59E",
+   "resurs": "{6D32B053C4E8F59E}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tillbygge.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Trasmatta",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Trasmatta.et",
+   "guid": "19E6F863FF4209DA",
+   "resurs": "{19E6F863FF4209DA}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Trasmatta.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Tvattho",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tvattho.et",
+   "guid": "B578FE04526B038C",
+   "resurs": "{B578FE04526B038C}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tvattho.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Tvbank",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tvbank.et",
+   "guid": "8F84E7D8D174AEC8",
+   "resurs": "{8F84E7D8D174AEC8}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tvbank.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Verktygstavla",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Verktygstavla.et",
+   "guid": "8254BAF7432B62E1",
+   "resurs": "{8254BAF7432B62E1}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Verktygstavla.et",
+   "publik": true,
+   "typ": "byggdel eller butiksinredning, ingår i huset"
+  },
+  {
+   "namn": "SO_Bst_Whiteboard",
+   "prefab": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Whiteboard.et",
+   "guid": "AE4B7F596433426B",
+   "resurs": "{AE4B7F596433426B}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Whiteboard.et",
    "publik": true,
    "typ": "byggdel eller butiksinredning, ingår i huset"
   },

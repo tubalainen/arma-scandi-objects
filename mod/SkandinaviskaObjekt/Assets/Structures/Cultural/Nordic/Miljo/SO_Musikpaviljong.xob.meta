@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{670BB1E01516CA2F}Assets/Structures/Cultural/Nordic/Miljo/SO_Musikpaviljong.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{AF70D8793611016D}" {
+     SourceMaterial "SO_Miljo_PavGolv_Pav_F5AECA7131ECDA4A"
+     AssignedMaterial "{F5AECA7131ECDA4A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavGolv_Pav.emat"
+    }
+    MaterialAssignClass "{2E916105D4145D59}" {
+     SourceMaterial "SO_Miljo_PavGron_Pav_7557CE2C544B2275"
+     AssignedMaterial "{7557CE2C544B2275}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavGron_Pav.emat"
+    }
+    MaterialAssignClass "{BCD8BD6150850234}" {
+     SourceMaterial "SO_Miljo_PavSten_Pav_DB35E10B611F4E82"
+     AssignedMaterial "{DB35E10B611F4E82}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavSten_Pav.emat"
+    }
+    MaterialAssignClass "{477438755532F0DE}" {
+     SourceMaterial "SO_Miljo_PavTak_Pav_263658B1BBD31349"
+     AssignedMaterial "{263658B1BBD31349}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavTak_Pav.emat"
+    }
+    MaterialAssignClass "{5343733B61ED4AD6}" {
+     SourceMaterial "SO_Miljo_PavVit_Pav_3815560CDFA7116A"
+     AssignedMaterial "{3815560CDFA7116A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_PavVit_Pav.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Musikpaviljong {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Musikpaviljong {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Musikpaviljong_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

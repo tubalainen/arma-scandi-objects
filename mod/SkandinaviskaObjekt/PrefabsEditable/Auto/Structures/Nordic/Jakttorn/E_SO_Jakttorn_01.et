@@ -1,0 +1,53 @@
+SCR_DestructibleBuildingEntity : "{82F282DC65A02F1F}Prefabs/Structures/Nordic/Jakttorn/SO_Jakttorn_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{907D2EF9681CB0A1}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Jakttorn, pass 7 (hunting tower)"
+    m_Image "{775F17728B2AB21F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Jakttorn_01.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A3EE5C66C04AD804}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{5F7CB89DF15D7515}" {
+     m_iParentID -1
+     m_Mesh "{068876CA79F3D231}Assets/Structures/Forest/DeerStands/DeerStand_01/DeerStand_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7010D4D4B76FB8DF}" {
+     m_iParentID 0
+     m_Mesh "{712B20A21ECA1AF7}Assets/Structures/Nordic/Jakttorn/SO_Jakt_Fasad_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{95B63FAD5CB923CF}" {
+     m_iParentID 0
+     m_Mesh "{7E6DA1846A00661F}Assets/Structures/Nordic/Jakttorn/SO_Jakt_Slit_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

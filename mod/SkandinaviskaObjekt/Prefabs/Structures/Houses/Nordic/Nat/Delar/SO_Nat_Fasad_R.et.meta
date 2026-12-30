@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{827CE48EF966F781}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Fasad_R.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

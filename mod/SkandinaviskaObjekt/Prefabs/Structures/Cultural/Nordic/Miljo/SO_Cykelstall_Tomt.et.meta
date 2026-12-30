@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{519E825D8ECA9FEA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Cykelstall_Tomt.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

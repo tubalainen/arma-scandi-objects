@@ -1,0 +1,948 @@
+SCR_DestructibleBuildingEntity : "{4A8130018EB8000C}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{F28D66FA0A106872}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Bilverkstad (car workshop)"
+    m_Image "{84C76F294860C22E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Verkstad_01.edds"
+    m_aAuthoredLabels {
+     401100 106
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B6E14F6B01572650}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{C951E9A7A4F9F3EA}" {
+     m_iParentID -1
+     m_Mesh "{6C66693906ED238D}Assets/Structures/Industrial/Houses/Workshop_01/Workshop_01_Main.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{403500861A09D137}" {
+     m_iParentID 0
+     m_Mesh "{59A0D2DA5EE677DC}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Fasad_M.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{56D261D75E2740BF}" {
+     m_iParentID 0
+     m_Mesh "{6865B4C1AA4AFF8B}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_M.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{105BFCBEA0CB9706}" {
+     m_iParentID 0
+     m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_170x142_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0729656C0975A2FF}" {
+     m_iParentID 3
+     m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_74x126_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E7151CE6FBFB3FCD}" {
+     m_iParentID 3
+     m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_74x126_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{638CBA737A5176A9}" {
+     m_iParentID 0
+     m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_170x142_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B0608B4576E0AF64}" {
+     m_iParentID 6
+     m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_74x126_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F5F2FAE3973F28F5}" {
+     m_iParentID 6
+     m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_74x126_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{222C177B14D1D99C}" {
+     m_iParentID 0
+     m_Mesh "{516533C21D78C932}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_70x72_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_70x72_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C075EFA242E2E32E}" {
+     m_iParentID 9
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{52C86D53B6B88061}" {
+     m_iParentID 0
+     m_Mesh "{516533C21D78C932}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_70x72_1_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_win_70x72_03"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1120A630E246269A}" {
+     m_iParentID 11
+     m_Mesh "{7248FEBD229E6AAB}Assets/Structures/BuildingsParts/Windows/Glass_54x55/Glass_01_54x55.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_54x55_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{86CE66FDC152CB68}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_entry_narrow_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0F45DFD3BB063EB7}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_entry_narrow_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{ADD33747F7521D13}" {
+     m_iParentID 0
+     m_Mesh "{935ED8F4713BB34E}Assets/Structures/BuildingsParts/Entry/ConcreteSlope_01_entry.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_entry_wide_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{225C9C5A25502CA6}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_door_int_right_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{73AF972A7FE6E8F0}" {
+     m_iParentID 16
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_right"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B2BB0F29545732E6}" {
+     m_iParentID 17
+     m_Mesh "{C3683009757CF134}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{63014D8DACFD4C2F}" {
+     m_iParentID 0
+     m_Mesh "{F23A1D8C1DCD2A81}Assets/Structures/BuildingsParts/Doors/Door_Industrial/DoorFrame_Industrial_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_DoorFrame_Industrial"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2F65C2B29392EE79}" {
+     m_iParentID 19
+     m_Mesh "{6DAA0FBDF97D0841}Assets/Structures/BuildingsParts/Doors/Door_Industrial/Door_Industrial_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{06935C893DECFF9A}" {
+     m_iParentID 20
+     m_Mesh "{AA61640993BFD504}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Industrial_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0A6AD2D684BF1ED0}" {
+     m_iParentID 19
+     m_Mesh "{FF4F97CF18CFFEC9}Assets/Structures/BuildingsParts/Doors/Door_Industrial/Door_Industrial_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EED58C34C9F9772D}" {
+     m_iParentID 22
+     m_Mesh "{577942520A923B64}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Industrial_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EB3D5E39BA1386F9}" {
+     m_iParentID 0
+     m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_door_ext_left_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{11483AFCB4D37EE1}" {
+     m_iParentID 24
+     m_Mesh "{90344D813BB36313}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C95F8668A0660A07}" {
+     m_iParentID 25
+     m_Mesh "{CAF4D88CCA6F6789}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Village_E_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FA7501C555691F4A}" {
+     m_iParentID 0
+     m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_door_ext_right_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5FC6BF4544E56C15}" {
+     m_iParentID 27
+     m_Mesh "{EE8D650C74DB5AE6}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_right"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7692AA53FB59F770}" {
+     m_iParentID 28
+     m_Mesh "{FC68B1A992D3A660}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{50CAA529E5F9FDD0}" {
+     m_iParentID 0
+     m_Mesh ""
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{400AB6616606CF6F}" {
+     m_iParentID 30
+     m_Mesh "{7CBA5CDD26BC594C}Assets/Props/Civilian/CoatHook_01/CoatHook_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.05 1.906 -1.032
+     m_vAngles 0 -90 0
+    }
+    SCR_BasePreviewEntry "{1B8B2F40EE5F0E01}" {
+     m_iParentID 30
+     m_Mesh "{7071D507EA7CA65D}Assets/Props/Furniture/BenchWooden_03/BenchWooden_03.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.353 0.19 -1.152
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{637BD36F7803CF19}" {
+     m_iParentID 30
+     m_Mesh "{A5D6D0275C2DBC9B}Assets/Props/Furniture/PlantRoom_04/PlantRoom_04.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.53 1.53 1.53
+     m_vPosition -1.228 0.19 -0.047
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{66A54E8410FFADC6}" {
+     m_iParentID 30
+     m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.405 0.19 -0.169
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{606183624F6653BC}" {
+     m_iParentID 30
+     m_Mesh "{3AD9663D7E918C86}Assets/Props/Industrial/Workbench_01/Workbench_Vice_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.625 1.15 -0.58
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B3297DB762DFD33E}" {
+     m_iParentID 30
+     m_Mesh "{B9851CFAF3FAF523}Assets/Props/Furniture/MirrorBathroom_01/MirrorBathroom_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.888 1.628 -3.235
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5AA41D7DC1CF84DC}" {
+     m_iParentID 30
+     m_Mesh "{75A8E7B6F06E47C6}Assets/Props/Furniture/LightWall_01/LightWall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.634 2.711 -0.269
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{6EDC4ACB24142E63}" {
+     m_iParentID 30
+     m_Mesh "{75A8E7B6F06E47C6}Assets/Props/Furniture/LightWall_01/LightWall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.5 2.681 -0.368
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{29AC799122EB1B84}" {
+     m_iParentID 30
+     m_Mesh "{A8E70069FF549170}Assets/Props/Furniture/Sink_01/Sink_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.878 0.269 -3.235
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{95151E924E9E42F9}" {
+     m_iParentID 30
+     m_Mesh "{A37FF2A869C56461}Assets/Props/Industrial/Workbench_02/Workbench_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.644 0.19 -0.873
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{38F53F7E62952789}" {
+     m_iParentID 30
+     m_Mesh "{C49938FB93639A54}Assets/Props/Furniture/CabinetMetal_02/CabinetMetal_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.162 0.19 -3.226
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{58970D249557EE58}" {
+     m_iParentID 30
+     m_Mesh "{D055B781E81BED87}Assets/Structures/BuildingsParts/Electrical/LightSwitch/LightSwitch_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.634 1.428 0.205
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C20385805AE97F93}" {
+     m_iParentID 30
+     m_Mesh "{D055B781E81BED87}Assets/Structures/BuildingsParts/Electrical/LightSwitch/LightSwitch_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.05 1.478 0.188
+     m_vAngles 0 -90 0
+    }
+    SCR_BasePreviewEntry "{A67CBD2FD0ED8124}" {
+     m_iParentID 30
+     m_Mesh "{D055B781E81BED87}Assets/Structures/BuildingsParts/Electrical/LightSwitch/LightSwitch_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.5 1.424 -0.659
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{CEC55748281D6EE9}" {
+     m_iParentID 30
+     m_Mesh "{D055B781E81BED87}Assets/Structures/BuildingsParts/Electrical/LightSwitch/LightSwitch_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.523 1.488 3.2
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{0BD8EE6B89430511}" {
+     m_iParentID 30
+     m_Mesh "{B277A1F4822B50BB}Assets/Props/Furniture/TowelRack_01/TowelRack_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.434 1.341 -3.216
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F8268CD68B657563}" {
+     m_iParentID 30
+     m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.608 0.19 -2.955
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{45A028D26175A799}" {
+     m_iParentID 30
+     m_Mesh "{2A3B9E45C4ACA4FC}Assets/Props/Furniture/Faucet_01/Faucet_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.892 1.494 -3.235
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{103FCBEB1FCFA70B}" {
+     m_iParentID 30
+     m_Mesh "{639E1EC29FD13DF2}Assets/Props/Furniture/FirstAidBox_01/FirstAidBox_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.11 1.609 -2.345
+     m_vAngles 0 -90 0
+    }
+    SCR_BasePreviewEntry "{FD901133671C8B26}" {
+     m_iParentID 30
+     m_Mesh "{6EF1EA2E0BBB512E}Assets/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.242 0.19 -0.03
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{F865E73609C1D017}" {
+     m_iParentID 30
+     m_Mesh "{6EF1EA2E0BBB512E}Assets/Props/Commercial/CabinetCardFile_01/CabinetCardFile_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.242 0.19 0.435
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{E1452D0F56204A1C}" {
+     m_iParentID 30
+     m_Mesh "{E7251982B464F3CA}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Rum_M.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4EBE75ECBF9D26ED}" {
+     m_iParentID 30
+     m_Mesh "{91C54A22A1A2360F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dackstall.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.4 0.19 0.22
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{D3722BEED310CDF4}" {
+     m_iParentID 30
+     m_Mesh "{912675519C77CB93}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.4 0.19 0.22
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{E246CE70BAA2504C}" {
+     m_iParentID 30
+     m_Mesh "{E745961A0536940D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Pelarborr.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.17 0.19 1.78
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{531CA06DB0B8C1E5}" {
+     m_iParentID 30
+     m_Mesh "{BFB9BC61B93218D1}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Oljefat.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.03 0.19 2.74
+     m_vAngles 0 200 0
+    }
+    SCR_BasePreviewEntry "{31701218E0704DE6}" {
+     m_iParentID 30
+     m_Mesh "{7A615FE8FEC94B7F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Verktygstavla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.28 1.29 3.195
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{AF1ACD6829A59BB1}" {
+     m_iParentID 30
+     m_Mesh "{053B535DFF45DB52}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Dackhog.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.82 0.19 2.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3559446D6999A0CC}" {
+     m_iParentID 30
+     m_Mesh "{A01607B5E345F7B9}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Oljehylla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.02 0.19 3.18
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{674D6FD3D005FD7D}" {
+     m_iParentID 30
+     m_Mesh "{7305171638FF5E5E}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Motorbock.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.02 0.19 2.52
+     m_vAngles 0 200 0
+    }
+    SCR_BasePreviewEntry "{903C3AF34B5E15D0}" {
+     m_iParentID 30
+     m_Mesh "{E59EE6C99A178C06}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Domkraft.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.35 0.19 1.35
+     m_vAngles 0 35 0
+    }
+    SCR_BasePreviewEntry "{C6A17FC8B919D7AE}" {
+     m_iParentID 30
+     m_Mesh "{539B0A873EBC7869}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Affisch_Pris.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.98 1.98 3.195
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{AE58A5F4B18DC8E6}" {
+     m_iParentID 30
+     m_Mesh "{EEFC40E86E0F28C9}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Kalender.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.625 1.72 -0.72
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{084BCFDCE030F97B}" {
+     m_iParentID 30
+     m_Mesh "{2A77DC5EB9AC7A82}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Platar.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.625 2.25 2.35
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{E0CBC7BB047CBDA1}" {
+     m_iParentID 30
+     m_Mesh "{4DB9A893ECFE836B}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Skylt_Glasogon.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.525 2.12 1.78
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{C0BE231F73E8BA0E}" {
+     m_iParentID 30
+     m_Mesh "{B3CB38ACDAB37457}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Brandslackare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.5 0.49 3.19
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{45A39664540E55BE}" {
+     m_iParentID 30
+     m_Mesh "{7269BF4F29944DC5}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Klocka.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.525 2.62 -0.55
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{8AABFC2C674F3749}" {
+     m_iParentID 30
+     m_Mesh "{5D0658FBB8AAC81A}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Kassadisk.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.1 0.19 0.72
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{228C8494B3D3CA9D}" {
+     m_iParentID 30
+     m_Mesh "{5FDC537CDB89D5FF}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Skrivbord.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.88 0.19 3.18
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{64A323AA3B59DA9E}" {
+     m_iParentID 30
+     m_Mesh "{3AFB9BCDEA7D8478}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Kontorsstol.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.75 0.19 1.95
+     m_vAngles 0 10 0
+    }
+    SCR_BasePreviewEntry "{0865BFC47C15CC35}" {
+     m_iParentID 30
+     m_Mesh "{8FFB1B35393ADD0C}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Parmhylla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.48 0.19 2.35
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{60B3613BB63A9C9F}" {
+     m_iParentID 30
+     m_Mesh "{7269BF4F29944DC5}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Klocka.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3 2.72 -3.235
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{13AC0DC7CDE30223}" {
+     m_iParentID 30
+     m_Mesh "{539B0A873EBC7869}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Affisch_Pris.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.495 2.1 1.45
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{FB67530461681512}" {
+     m_iParentID 30
+     m_Mesh "{A3F235F23863B96D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Korktavla.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.06 1.62 2.55
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{642C2D7AFE99396F}" {
+     m_iParentID 30
+     m_Mesh "{8897321F593E753F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Skylt_Rokning.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -5.495 1.95 -0.55
+     m_vAngles 0 90 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "59F4C44F429F3D8A"
+   components {
+    Hierarchy "{1E95AF21E92C0AE2}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "52283F295A51FFF8"
+   {
+    GenericEntity {
+     ID "58568DE51601FC09"
+     components {
+      Hierarchy "{0A292B3BE9697421}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FC3B"
+     components {
+      Hierarchy "{98607F0B652D4890}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FC28"
+     components {
+      Hierarchy "{8E2744BDC5B9CB7A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FC87"
+     components {
+      Hierarchy "{9CE03E4201F2F2CA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F275"
+     components {
+      Hierarchy "{049129CB8562A5A7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F32E"
+     components {
+      Hierarchy "{0E8312B58C971B5B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F302"
+     components {
+      Hierarchy "{C90F23C6E1AF9DDE}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F361"
+     components {
+      Hierarchy "{573CB3DCDE9855D5}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F330"
+     components {
+      Hierarchy "{662AE551DD8EE17D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F244"
+     components {
+      Hierarchy "{025E11650C59D508}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F349"
+     components {
+      Hierarchy "{F9C1991620C6B497}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F316"
+     components {
+      Hierarchy "{612AE78C95E98EEB}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F36E"
+     components {
+      Hierarchy "{612AE78C95E98EEB}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F375"
+     components {
+      Hierarchy "{612AE78C95E98EEB}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F3E8"
+     components {
+      Hierarchy "{612AE78C95E98EEB}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F35B"
+     components {
+      Hierarchy "{7713DCED465D9F4D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FC9A"
+     components {
+      Hierarchy "{4ED46F3248ED4015}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601F325"
+     components {
+      Hierarchy "{A52CF1F5310F0B9E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FCB5"
+     components {
+      Hierarchy "{1D5153D5483AB5FA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FCAD"
+     components {
+      Hierarchy "{58D59423068F18C7}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DE51601FCD9"
+     components {
+      Hierarchy "{3B8C8A015299FA06}" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

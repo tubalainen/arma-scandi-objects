@@ -1,0 +1,19 @@
+MatPBRTreeCrown {
+ Color 0.4846 0.5169 0.3692 1
+ SpecularIBL 0.25 0.27 0.2 1
+ SpecularMul 0.4
+ RoughnessScale 1.1
+ BCRMap "{1C621AE62DC7D350}Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_BCR.edds"
+ OpacityMap "{A82C44C9B86312AA}Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_A.edds"
+ NTCMap "{8F0CF761E6BD5055}Assets/Vegetation/_Polyplanes/polyplane_carpinus_betulus_NTC.edds"
+ ThicknessScale 0.7
+ SSSIndirectionIntensity 0.9
+ SSSColor 0.392 0.392 0.392 1
+ SSSColorMultiply 1
+ WindStiffness 0.005
+ WindLocalBranchSpeed 0.5
+ WindLocalBranchLength 0.12
+ WindSmoothness 1
+ WindObjectScale 1
+ ObstacleFlatten 0
+}

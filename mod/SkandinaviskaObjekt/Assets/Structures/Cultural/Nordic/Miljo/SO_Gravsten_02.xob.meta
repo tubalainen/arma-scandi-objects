@@ -1,0 +1,72 @@
+MetaFileClass {
+ Name "{033A86BCA1A7CBCD}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_02.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7AB5B71F6844FD10}" {
+     SourceMaterial "SO_Miljo_Blom3_1F9096AA843CE16C"
+     AssignedMaterial "{22096A5A3BB8AB0B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3Mark.emat"
+    }
+    MaterialAssignClass "{93AF338BBDB4EB92}" {
+     SourceMaterial "SO_Miljo_DammSten_KyrkSten_4641B74375B9DF9B"
+     AssignedMaterial "{4641B74375B9DF9B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammSten_KyrkSten.emat"
+    }
+    MaterialAssignClass "{1C21C30648661F65}" {
+     SourceMaterial "SO_Miljo_GravSockel_KyrkSten_51B0976CE837F556"
+     AssignedMaterial "{51B0976CE837F556}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GravSockel_KyrkSten.emat"
+    }
+    MaterialAssignClass "{C37B05BA509E670D}" {
+     SourceMaterial "SO_Miljo_Grav_KyrkSten_6F8458B16F03DD87"
+     AssignedMaterial "{6F8458B16F03DD87}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_KyrkSten.emat"
+    }
+    MaterialAssignClass "{1B0384DB41721C94}" {
+     SourceMaterial "SO_Miljo_RabattJord_KyrkSten_25C5E60B253B025B"
+     AssignedMaterial "{25C5E60B253B025B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord_KyrkSten.emat"
+    }
+    MaterialAssignClass "{46370C441652E075}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+    MaterialAssignClass "{CA5B69CF7BA73DC1}" {
+     SourceMaterial "SO_Miljo_VxPelargon_E7BB4110EF4244EB"
+     AssignedMaterial "{778D9F46B6ACD916}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxPelargonMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gravsten_02 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gravsten_02 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Gravsten_02_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

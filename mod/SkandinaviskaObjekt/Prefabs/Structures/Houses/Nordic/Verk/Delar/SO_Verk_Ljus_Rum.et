@@ -1,0 +1,20 @@
+LightEntity : "{C274EE54AB618B04}Prefabs/Structures/Core/Lamp_LightEntity_base.et" {
+ ID "80FB4E8AC9451A0D"
+ components {
+  StreetLampComponent "{55A0954A909C9109}" {
+   Enabled 0
+  }
+  SO_LampComponent "{80B96B899C42C00E}" {
+   m_fDay 10.4
+   m_fNight 5.7
+  }
+ }
+ Color 1 .953 .87 1
+ LV 5.7
+ CastShadow 1
+ ClipEV -10
+ Type Point
+ Radius 6.5
+ NearPlane .1
+ LensFlareType Disabled
+}

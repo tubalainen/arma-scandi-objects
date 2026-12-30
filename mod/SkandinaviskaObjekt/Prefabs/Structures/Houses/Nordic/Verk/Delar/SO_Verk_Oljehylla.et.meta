@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3F46666A088D7CDA}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Oljehylla.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

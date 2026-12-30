@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F120CA4FC35E3FD2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Timmer.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

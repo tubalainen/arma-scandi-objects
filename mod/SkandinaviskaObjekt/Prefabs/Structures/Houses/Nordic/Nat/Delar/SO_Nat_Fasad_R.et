@@ -1,0 +1,19 @@
+GenericEntity {
+ ID "A47D9C6B2D2AE29C"
+ components {
+  MeshObject "{17D5B642F6F3579E}" {
+   Object "{4B45954C272D5671}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Fasad_R.xob"
+   LODFactors {
+    160 30 6 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{254E5E1B180F48C3}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{70FD6A5F168FE84B}" {
+  }
+ }
+}

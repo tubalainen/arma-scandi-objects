@@ -1,0 +1,33 @@
+StaticModelEntity : "{E94C41A56CE84E70}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gravsten_02.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{6A968F464D95D8D8}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravsten, grå familjegrav (headstone, grey family grave)"
+    m_Image "{5A645A7C1A2C6C4F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravsten_02.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{AAFBEF55632FF145}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F10BDFA7CE28F63F}" {
+     m_iParentID -1
+     m_Mesh "{033A86BCA1A7CBCD}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

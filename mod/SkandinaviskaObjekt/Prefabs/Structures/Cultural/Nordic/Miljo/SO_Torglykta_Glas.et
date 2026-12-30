@@ -1,0 +1,49 @@
+GenericEntity : "{86834A0D5920F32F}Prefabs/Structures/Core/DestructibleGlass_Base.et" {
+ ID "51C4DA20FAD8904E"
+ components {
+  ParametricMaterialInstanceComponent "{21C9F1D0FA3A27DE}" {
+  }
+  MeshObject "{51C4DA208DB0E200}" {
+   Object "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+  }
+  RigidBody "{51C4DA2091875CD5}" {
+   ResponseIndex "SmallDestructible"
+  }
+  SCR_DestructionMultiPhaseComponent "{51C4DA20F6C21A24}" {
+   m_bPassDamageToChildren 1
+   m_bDeleteAfterFinalPhase 1
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{52B6E4A66D596523}" {
+     m_fPhaseHealth 0.01
+    }
+   }
+   m_eMaterialSoundType BREAK_GLASS
+  }
+ }
+ {
+  LightEntity : "{C274EE54AB618B04}Prefabs/Structures/Core/Lamp_LightEntity_base.et" {
+   ID "C341C71FDD2680E1"
+   components {
+    SCR_DestructionMultiPhaseComponent "{55AAFED3CA70E245}" {
+     Enabled 1
+     m_bDeleteAfterFinalPhase 0
+    }
+    StreetLampComponent "{55A0954A909C9109}" {
+     "Emissive Color" 1 0.70 0.42 1
+    }
+    RplComponent "{585699AC653DD54C}" {
+     Enabled 1
+    }
+   }
+   coords 0 -0.03 0
+   Color 1 0.72 0.45 1
+   LV 8
+   CastShadow 0
+   ClipEV -10
+   Type Point
+   Radius 11
+   NearPlane 0.2
+   LensFlareType Disabled
+  }
+ }
+}

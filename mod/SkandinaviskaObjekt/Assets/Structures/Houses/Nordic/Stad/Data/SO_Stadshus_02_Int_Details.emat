@@ -1,0 +1,4 @@
+MatPBRMulti : "{602B074D124769FB}Assets/Structures/Houses/Town/House_Town_E_2I01/Data/House_Town_E_2I01_Int_Details.emat" {
+ Color_4 .62 .58 .50 1
+ BCR_4 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+}

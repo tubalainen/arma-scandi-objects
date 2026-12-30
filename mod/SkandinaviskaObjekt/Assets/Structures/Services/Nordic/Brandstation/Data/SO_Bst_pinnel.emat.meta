@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{86DB2BEB611EC811}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pinnel.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

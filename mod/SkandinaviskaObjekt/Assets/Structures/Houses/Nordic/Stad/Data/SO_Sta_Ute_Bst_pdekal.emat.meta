@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{158D51B6D81C9B16}Assets/Structures/Houses/Nordic/Stad/Data/SO_Sta_Ute_Bst_pdekal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

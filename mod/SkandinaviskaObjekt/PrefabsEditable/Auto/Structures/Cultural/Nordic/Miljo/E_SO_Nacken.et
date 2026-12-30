@@ -1,0 +1,33 @@
+StaticModelEntity : "{4502FC388323F85E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Nacken.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{B1C61FD3C4491BD0}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Näcken, staty på sten, ställs i vatten (statue, the Neck, place in water)"
+    m_Image "{E2CC80C061BA2B30}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Nacken.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{ABE5217B5FBFFBC4}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{635AD7D21A700449}" {
+     m_iParentID -1
+     m_Mesh "{CA3ECF7D2D1E36DC}Assets/Structures/Cultural/Nordic/Miljo/SO_Nacken.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

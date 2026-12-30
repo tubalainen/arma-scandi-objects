@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{11A095BEDFC12313}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_ElectricCabinetInterior_01.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1C405D774F2136E1}" {
+     SourceMaterial "SO_Bst_pgolv_6E556AC35B8519CB"
+     AssignedMaterial "{6E556AC35B8519CB}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolv.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Slit_ElectricCabinetInterior_01 {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

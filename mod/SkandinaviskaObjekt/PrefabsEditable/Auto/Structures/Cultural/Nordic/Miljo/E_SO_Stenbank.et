@@ -1,0 +1,33 @@
+StaticModelEntity : "{E19B582E483B3C70}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Stenbank.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{6C4212BD958BCC0A}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Stenbänk, röd granit (stone bench, red granite)"
+    m_Image "{85C9C3034AFD2CEC}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Stenbank.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E394FE7CBC0BE979}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{BF2F92C10A8DDE6F}" {
+     m_iParentID -1
+     m_Mesh "{66F2A978F3D6F69E}Assets/Structures/Cultural/Nordic/Miljo/SO_Stenbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6F8458B16F03DD87}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav_KyrkSten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

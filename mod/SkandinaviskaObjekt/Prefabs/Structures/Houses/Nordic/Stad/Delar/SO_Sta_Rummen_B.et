@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "52D21461AD48EC1F"
+ components {
+  MeshObject "{883E6DE3C3C336AF}" {
+   Object "{494793816B10E9EA}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Rummen_B.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{89D3E75900F41B6C}" {
+  }
+ }
+}

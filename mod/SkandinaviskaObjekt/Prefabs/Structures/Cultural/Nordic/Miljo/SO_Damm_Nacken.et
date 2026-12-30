@@ -1,0 +1,9 @@
+StaticModelEntity : "{448608B5B34DFCD9}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Damm_Nackros.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  StaticModelEntity : "{4502FC388323F85E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Nacken.et" {
+   ID "43A84749D27409E0"
+   coords 0 .33 -.35
+  }
+ }
+}

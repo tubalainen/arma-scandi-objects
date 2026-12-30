@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.19 0.34 0.24 1
+ BCRMap "{5BFEB318AFD630F5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Gjut_BCR.edds"
+ RoughnessScale 0.8
+ MetalnessScale 0
+}

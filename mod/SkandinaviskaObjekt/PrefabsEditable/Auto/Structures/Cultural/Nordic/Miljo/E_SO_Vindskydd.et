@@ -1,0 +1,33 @@
+StaticModelEntity : "{F79FE7E4F887251C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Vindskydd.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{60A56732BBB83693}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Vindskydd (lean-to shelter)"
+    m_Image "{FD9AB14D15F24603}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Vindskydd.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B6F7A5140A0B060E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{71D205C90FCB0D2E}" {
+     m_iParentID -1
+     m_Mesh "{35B131E33F774297}Assets/Structures/Cultural/Nordic/Miljo/SO_Vindskydd.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

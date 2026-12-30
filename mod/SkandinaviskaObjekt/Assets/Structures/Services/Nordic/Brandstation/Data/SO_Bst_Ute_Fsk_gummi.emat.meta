@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BB71862AFF5B0A73}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Fsk_gummi.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

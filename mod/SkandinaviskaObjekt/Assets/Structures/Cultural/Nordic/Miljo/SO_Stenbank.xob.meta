@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{66F2A978F3D6F69E}Assets/Structures/Cultural/Nordic/Miljo/SO_Stenbank.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8291D397AC2B1460}" {
+     SourceMaterial "SO_Miljo_ResGranitRod_Residens_0FE677909C9492C1"
+     AssignedMaterial "{0FE677909C9492C1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranitRod_Residens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Stenbank {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Stenbank {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Stenbank_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

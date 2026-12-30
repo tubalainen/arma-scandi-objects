@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{F658ACF090E48C6A}Assets/Structures/Cultural/Nordic/Miljo/SO_Hack_Rak.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{EC8D014C95533266}" {
+     SourceMaterial "SO_Miljo_HackKarna_6298332B2526C470"
+     AssignedMaterial "{6298332B2526C470}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_HackKarna.emat"
+    }
+    MaterialAssignClass "{5353F323452AF3B1}" {
+     SourceMaterial "SO_Miljo_VxAvenTorr_10E16FC32596ECDB"
+     AssignedMaterial "{59FAE515F5189EAA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxAvenTorrMark.emat"
+    }
+    MaterialAssignClass "{314B9F66F74B9694}" {
+     SourceMaterial "SO_Miljo_VxAvenbok_A2343A29246E81AE"
+     AssignedMaterial "{6B817B46CB0C7CD6}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxAvenbokMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Hack_Rak {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Hack_Rak {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Hack_Rak_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,84 @@
+MetaFileClass {
+ Name "{94FF6C25E10411AF}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Hatthylla_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{5B6B529172DEA218}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{48CF07F94F3E2BAD}" {
+     SourceMaterial "SO_Bst_rostfri_DF88FEAF394180D0"
+     AssignedMaterial "{DF88FEAF394180D0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_rostfri.emat"
+    }
+    MaterialAssignClass "{A12E4386B3A3381E}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{F79D7BDCB08E1BDD}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{6BE181E18F717DED}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{FE3F9AA741EB2CBA}" {
+     SourceMaterial "SO_Stad_hgraf_075A548EEC5B6500"
+     AssignedMaterial "{075A548EEC5B6500}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_hgraf.emat"
+    }
+    MaterialAssignClass "{0B48AFA5AD684977}" {
+     SourceMaterial "SO_Stad_jbla_216E1F23E06B1792"
+     AssignedMaterial "{216E1F23E06B1792}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jbla.emat"
+    }
+    MaterialAssignClass "{BCFCCDB390179507}" {
+     SourceMaterial "SO_Stad_jgul_067A697D55EFD846"
+     AssignedMaterial "{067A697D55EFD846}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jgul.emat"
+    }
+    MaterialAssignClass "{C68455188651C21A}" {
+     SourceMaterial "SO_Stad_jrod_4C08A7D3B26E17FE"
+     AssignedMaterial "{4C08A7D3B26E17FE}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jrod.emat"
+    }
+    MaterialAssignClass "{2A7457B3A3F4AC4D}" {
+     SourceMaterial "SO_Stad_jsvart_0431CB231B18259B"
+     AssignedMaterial "{0431CB231B18259B}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_jsvart.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Hatthylla_B {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Hatthylla_B {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Hatthylla_B_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

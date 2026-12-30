@@ -18,13 +18,11 @@ StaticModelEntity : "{85A30DF73C4F2A24}Prefabs/Structures/Cultural/Nordic/Miljo/
    UseFrameEvent 1
    EffectPath "{374589AC23DE157B}Particles/Nordic/SO_Fontan_Granit.ptc"
   }
-  GenericEntity : "{11B3A6066129ABD6}Prefabs/Sounds/Sources/SoundSource_Base.et" {
+  GenericEntity {
    ID "BCC2FE0AE9D14B6E"
    components {
-    StaticSoundComponent "{56B7086A4B90F246}" {
-     Filenames {
-      "{317E6606E0235545}Sounds/Nordic/SO_Fontan.acp"
-     }
+    SO_SoundFollowComponent "{8C48737722DB80B4}" {
+     m_rSound "{317E6606E0235545}Sounds/Nordic/SO_Fontan.acp"
     }
     Hierarchy "{A9BAD9C9EFA68F11}" {
     }

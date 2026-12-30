@@ -3,27 +3,38 @@ r"""Lägger de provade filerna i mod\ och i Game Master-listan (könamn nordic-m
     python tools\miljo\in_i_mod.py torget|park bilder                 beskär menybilderna ur provet till provaddonet (.tif + .meta)
     python tools\miljo\in_i_mod.py torget|park slot[,nat]                   väntar på turen: bygger menybilderna, lägger in allt i mod\, provar ur mod\ i Workbench
 Bara de egna objekten rörs: raderna läggs till sist i registret och alla andra objekts filer lämnas som de är."""
-import os, re, shutil, sys, time
+import os, re, shutil, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import run_miljo as K  # noqa: E402
 from PIL import Image  # noqa: E402
-import gm_objekt, gor_e  # noqa: E402,E401
+import gm_objekt, gor_e, torgplats  # noqa: E402,E401
 MOD, SRC, TMP, wb = K.MOD, K.SRC, K.TMP, K.wb
+if not (K.ROOT / "tools/gm/bildmeta.py").exists():                             # ärende 48: tills PR 52 är mergad ligger en kopia från grenen gm-bilder-farg i .tmp
+    sys.path.insert(0, str(TMP / "gmbild"))
+import bildmeta  # noqa: E402
 BILD = "UI/Textures/EditorPreviews/SkandinaviskaObjekt"
 CONF = MOD / "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
 DEL = sys.argv[1]                                                            # torget eller park: en leverans i taget
-assert DEL in ("torget", "park", "bada")                                      # bada: hela etappen i en köplats
+assert DEL in ("torget", "park", "bada", "stad")                                      # bada: hela etappen i en köplats
 SKOTT = {"SO_" + n: "gm_" + o for o, n in K.OBJ.items() if o not in K.FARDIGA and (DEL == "bada" or (o in K.PARK) == (DEL == "park"))}      # nya objekt i den här leveransen
 NAMN = ["SO_" + n for o, n in K.OBJ.items() if "SO_" + n in SKOTT or o in K.FARDIGA]
+if DEL == "stad":                                                               # etapp 2, omgång 1: bara de nya objekten
+    SKOTT = {"SO_" + n: "gm_" + o for o, n in K.STAD.items()}
+    NAMN = [*SKOTT, "SO_Midsommarstang"]
+    SKOTT.update({n: f"{v[2]}_0.5_0" for n, v in torgplats.PLATSER.items()})                                        # torget som färdig plats har ingen egen prefab, bara en Game Master-fil
+else:
+    SKOTT = {n: b for n, b in SKOTT.items() if n[3:] not in K.STAD.values()}
+    NAMN = [n for n in NAMN if n[3:] not in K.STAD.values()]
 PARKFIL = re.compile(r"SO_(Alg_Brons|Dalahast|Runsten_|Midsommarstang|Gardesgard_|Rabatt_)|SO_Miljo_(AlgBrons|AlgBerg|Dala|Runsten|Vx(?!Pelargon|Ljung)\w+?|\w+?Mark|RabattJord|RabattSten|StangTra|StangStenMork|StangSkugga|GardTra(?:Mork|Ljus)?|GardVidja)[_.]")
 STANG = re.compile(r"E_SO_Flaggstang_(Flagga|Tom|Vimpel)\.et")
-med = lambda f: "FontanProv" not in f.name and (DEL != "torget" or not PARKFIL.match(f.name))       # provets kopior ska aldrig in
+PROVFIL = re.compile(r"SO_(Fontan(Prov|Utgiven|VarB|Ny)|Miljo_(LindLov|TorgGlas)[A-H]\.)")
+foraldralos = lambda f: f.name.endswith(".emat.meta") and not (K.IN / f.relative_to(SRC)).with_suffix("").exists() if f.is_relative_to(SRC) else False      # metafil efter ett gammalt prov, materialet finns inte
+med = lambda f: not PROVFIL.match(f.name) and "MiljoProv" not in f.parts[-2] and not foraldralos(f) and (DEL != "torget" or not PARKFIL.match(f.name))       # provets kopior ska aldrig in
 
 
 def bilder(SKOTT=SKOTT):
-    mall = (MOD / BILD / "SO_Lek_Alg.edds.meta").read_text(encoding="utf-8")
     ark = Image.new("RGB", (1600, 300 * -(-len(SKOTT) // 4)))
     for i, (n, s) in enumerate(SKOTT.items()):
         im = Image.open(TMP / f"shots/{s}.png").convert("RGB")
@@ -36,10 +47,28 @@ def bilder(SKOTT=SKOTT):
         p = SRC / BILD / f"{n}.tif"
         p.parent.mkdir(parents=True, exist_ok=True)
         im.save(p)
-        rel = f"{BILD}/{n}.edds"
-        p.with_name(f"{n}.edds.meta").write_text(re.sub(r'Name "[^"]+"', f'Name "{{{K.gid("BILD" + n)}}}{rel}"', mall, count=1), encoding="utf-8", newline="\n")
+        p.with_name(f"{n}.edds.meta").unlink(missing_ok=True)
+        bildmeta.meta(p, BILD, K.gid("BILD" + n))                              # klassen TextureEntityPreview (sRGB), annars urtvättad i listan
         ark.paste(im, (i % 4 * 400, i // 4 * 300))
     ark.save(TMP / f"menybilder_{DEL}.png")
+
+
+def bygg_bilder(namn):
+    """.edds till Game Master-listan med jobbet rebuild. K.imp (import_asset.py --texture) väljer klass efter filnamnet och skriver över vår .meta (#48)."""
+    K.gproj(False)
+    tif = [SRC / BILD / f"{n}.tif" for n in namn]
+    for f in tif:
+        f.with_suffix(".edds").unlink(missing_ok=True)
+        os.utime(f)
+    lista = TMP / "import.txt"                                              # insticket läser bara en fil med just det namnet
+    lista.write_text("".join(f"rebuild|{f}\n" for f in tif), encoding="utf-8", newline="\n")
+    r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", str(SRC), "--input", str(lista), "--work", str(TMP / "imp"),
+                        "--session", K.SESSION, "--timeout", "300", "--close-when-built", *[a for f in tif for a in ("--expect-file", str(f.with_suffix(".edds")))], "--", "-wbbStay", "1"],
+                       cwd=K.ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    fel = [x for x in bildmeta.fel(SRC / BILD) if x.split(".edds")[0] in set(namn)]
+    fel += [f"{n}: fel id i .meta" for n in namn if K.gid("BILD" + n) not in (SRC / BILD / f"{n}.edds.meta").read_text(encoding="utf-8")]
+    print("listbilder", len(tif), "kod", r.returncode, "fel", len(fel), *fel[:6], *([r.stdout[-1500:]] if fel or r.returncode else []), sep="\n  ", flush=True)
+    return not fel and r.returncode == 0
 
 
 def dampa():
@@ -67,16 +96,17 @@ def installera():
     n = 0
     for d in ("Assets", "Prefabs", "Particles", "Sounds", "UI"):
         for f in sorted((SRC / d).rglob("*")):
-            if f.is_file() and med(f):
+            if f.is_file() and med(f) and (d != "UI" or f.name.split(".")[0] in {*SKOTT, "SO_Midsommarstang"}):      # bara turens egna bilder: provaddonet har kvar gamla
                 m = MOD / f.relative_to(SRC)
                 if f.suffix == ".emat":                                      # dampa.py ska minnas ursprungsfärgen: se dampa_koll
                     continue
-                assert not m.exists() or "Miljo" in m.as_posix() or m.stem.split(".")[0] in (*NAMN, "SO_Fontan", "SO_Fontan_Granit") or m.parent.name == "Data" and m.stem.startswith("SO_Fontan_"), m
+                assert not m.exists() or "Miljo" in m.as_posix() or m.stem.split(".")[0] in (*NAMN, *SKOTT, "SO_Midsommarstang", "SO_Fontan", "SO_Fontan_Granit") or m.parent.name == "Data" and m.stem.startswith("SO_Fontan_"), m
                 if not m.exists() or m.read_bytes() != f.read_bytes():
                     m.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(f, m)
                     n += 1
-    print("filer lagda i mod", n)
+    shutil.copyfile(HERE / "skript" / Path(K.SKRIPT).name, MOD / K.SKRIPT)
+    print("filer lagda i mod", n, "+ skriptet", K.SKRIPT)
     rader = {r.split("|")[1]: r.split("|") for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines() if re.search(r"/(SO_\w+)\.et", r)[1] in NAMN}
     mf = K.ROOT / "tools/gm/matt.txt"
     t = mf.read_bytes().decode("utf-8")
@@ -102,6 +132,17 @@ def installera():
         if res not in c:
             nya += f'  "{res}"\n'
         K.EGNA[namn] = res
+    for plats, (_, delar, _) in torgplats.PLATSER.items() if DEL == "stad" else ():
+        e, ny = torgplats.rel(plats), lambda k: gor_e.guid(plats, k)
+        epost = lambda n: K.gref(K.erel(n), MOD) if n in torgplats.ANNAN else (lambda rel: f'{{{gor_e.guid(rel, "META")}}}PrefabsEditable/Auto/{rel[8:].rsplit("/", 1)[0]}/E_SO_{n}.et')(K.prel(n))
+        for n in {d[0] for d in delar}:
+            assert f'"{epost(n)}"' in c + nya and (MOD / epost(n).split("}")[1]).exists(), epost(n)
+        res = f'{{{ny("META")}}}{e}'
+        K.skriv(MOD / e, torgplats.text(plats, gor_e, lambda n: K.gref(K.prel(n), MOD), epost, ny, f'{{{K.gid("BILD" + plats)}}}{BILD}/{plats}.edds'))
+        K.skriv(MOD / (e + ".meta"), f'MetaFileClass {{\n Name "{res}"\n Configurations {{\n{k} }}\n}}')
+        if res not in c:
+            nya += f'  "{res}"\n'
+        K.EGNA[plats] = res
     i = c.rindex(" }\n}")
     CONF.write_text(c[:i] + nya + c[i:], encoding="utf-8", newline="\n")
     print("rader i registret", c.count("PrefabsEditable"), "+", nya.count("\n"))
@@ -158,7 +199,7 @@ def puts_prov():
 
 def puts_in():
     bilder(PUTS_NY)
-    if not K.imp((), [SRC / BILD / f"{n}.tif" for n in PUTS_NY]):
+    if not bygg_bilder(PUTS_NY):
         return False
     for f in (MOD / K.A / "Data").glob("SO_*.emat.meta"):                      # metafiler från gamla vindprov: deras material finns inte
         if re.fullmatch(r"SO_([GST]\d+|Lag)\.emat\.meta", f.name) and not f.with_suffix("").exists():
@@ -183,7 +224,7 @@ def slot(steg=()):
             for f in (CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt", *(MOD / "PrefabsEditable/Auto/Props/Nordic/Utemiljo").glob("E_SO_Flaggstang_*.et")):
                 shutil.copy2(f, kopia / f.name)
             ny = tuple(f"Gardesgard_{x}" for x in ("Ande_V", "Ande_H", "Kort"))
-            for s, f in (("import", puts_import), ("prov", puts_prov), ("in", puts_in), ("mod", puts_mod)) if "puts" in steg else (*((("import", lambda: K.imp(ny, [SRC / K.A / f"Data/SO_Miljo_GardSnitt_{k}.tif" for k in ("BCR", "NMO")])), ("gard", K.spel_gard), ("beskar", lambda: bilder() or True)) if DEL == "bada" else ()), ("bilder", lambda: K.imp((), tif)), ("dampa", dampa), ("installera", installera), *((("torget", lambda: K.prov_mod("torget", True, False)), ("park", lambda: K.prov_mod("park", True, False))) if DEL == "bada" else (("prov", lambda: K.prov_mod(DEL)),)), *((("nat", K.nat),) if "nat" in steg else ())):
+            for s, f in (("import", puts_import), ("prov", puts_prov), ("in", puts_in), ("mod", puts_mod)) if "puts" in steg else (*((("import", lambda: K.imp(ny, [SRC / K.A / f"Data/SO_Miljo_GardSnitt_{k}.tif" for k in ("BCR", "NMO")])), ("gard", K.spel_gard), ("beskar", lambda: bilder() or True)) if DEL == "bada" else ()), ("bilder", lambda: bygg_bilder(SKOTT)), ("dampa", dampa), ("installera", installera), *((("torget", lambda: K.prov_mod("torget", True, False)), ("park", lambda: K.prov_mod("park", True, False))) if DEL == "bada" else (("prov", lambda: K.prov_mod(DEL)),)), *((("nat", K.nat),) if "nat" in steg else ())):
                 ok = f()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:

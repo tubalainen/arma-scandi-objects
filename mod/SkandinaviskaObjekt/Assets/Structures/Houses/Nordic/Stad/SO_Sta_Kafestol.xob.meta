@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{4C30C3BBE5A04154}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Kafestol.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E681F8CDDB049777}" {
+     SourceMaterial "SO_Stad_port_brun_2564AB2F452E5B8C"
+     AssignedMaterial "{2564AB2F452E5B8C}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_port_brun.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Kafestol {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Kafestol {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Kafestol_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

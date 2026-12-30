@@ -1,0 +1,21 @@
+StaticModelEntity : "{C8ECB2A346E83AD8}Prefabs/Structures/Industrial/Houses/Workshop_01/Dst/Workshop_01_Garage_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{5AB200B2806B28D8}" {
+     SourceMaterial "Workshop_01_ext_walls_Ruin"
+     AssignedMaterial "{0BAC7AEF429618A4}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_01_Ruin_Vagg.emat"
+    }
+    MaterialAssignClass "{24898087FF1996BD}" {
+     SourceMaterial "Workshop_01_base"
+     AssignedMaterial "{7E996F1840C0FB29}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_01_Sockel.emat"
+    }
+    MaterialAssignClass "{AC0CE1FEC24FDEBE}" {
+     SourceMaterial "Workshop_01_int_walls_Ruin"
+     AssignedMaterial "{33A08930210885F4}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_01_Ruin_Inne.emat"
+    }
+   }
+  }
+ }
+}

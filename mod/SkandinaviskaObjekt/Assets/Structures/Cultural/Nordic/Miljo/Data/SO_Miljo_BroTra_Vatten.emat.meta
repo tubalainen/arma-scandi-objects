@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FA4BAD4CF60745B1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_Vatten.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

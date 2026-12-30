@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D401A06D4583DD7A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BojGlas.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

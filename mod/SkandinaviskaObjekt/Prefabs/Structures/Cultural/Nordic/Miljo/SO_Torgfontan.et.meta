@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{52325C5D3F3BC5D5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgfontan.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

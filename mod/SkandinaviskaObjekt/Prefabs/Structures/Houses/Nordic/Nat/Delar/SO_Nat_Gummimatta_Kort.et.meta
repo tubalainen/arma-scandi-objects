@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{603D7C1D1FE4F779}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta_Kort.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

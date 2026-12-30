@@ -1,0 +1,86 @@
+MetaFileClass {
+ Name "{8BA0B78AEB7BFC8C}Assets/Structures/Cultural/Nordic/Miljo/SO_Badbrygga.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{05F0B69B9F35B2EA}" {
+     SourceMaterial "SO_Miljo_AlgPale_Vatten_ADD8FDAD81033776"
+     AssignedMaterial "{ADD8FDAD81033776}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_AlgPale_Vatten.emat"
+    }
+    MaterialAssignClass "{C564859D3590607D}" {
+     SourceMaterial "SO_Miljo_BojRod_Vatten_CD2A08E105370803"
+     AssignedMaterial "{CD2A08E105370803}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BojRod_Vatten.emat"
+    }
+    MaterialAssignClass "{A327CEC4438F9F88}" {
+     SourceMaterial "SO_Miljo_BojVit_Vatten_B1C6306548FE3803"
+     AssignedMaterial "{B1C6306548FE3803}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BojVit_Vatten.emat"
+    }
+    MaterialAssignClass "{2B9719CE85C41084}" {
+     SourceMaterial "SO_Miljo_BroTra_Vatten_FA4BAD4CF60745B1"
+     AssignedMaterial "{FA4BAD4CF60745B1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_Vatten.emat"
+    }
+    MaterialAssignClass "{A0DC0B9000ABF3A7}" {
+     SourceMaterial "SO_Miljo_BryggPale_Vatten_F0F087C14AAC7191"
+     AssignedMaterial "{F0F087C14AAC7191}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BryggPale_Vatten.emat"
+    }
+    MaterialAssignClass "{09F6FB3D73099D69}" {
+     SourceMaterial "SO_Miljo_ByVara_5CB3272A7671D77A"
+     AssignedMaterial "{5CB3272A7671D77A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ByVara.emat"
+    }
+    MaterialAssignClass "{FAAA07A4EE08C118}" {
+     SourceMaterial "SO_Miljo_GardTraLjus_Vatten_26DEE54AD3ECDE35"
+     AssignedMaterial "{26DEE54AD3ECDE35}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus_Vatten.emat"
+    }
+    MaterialAssignClass "{8EDA5B753CA53AF7}" {
+     SourceMaterial "SO_Miljo_GardTraMork_Vatten_B262B136A9125C3B"
+     AssignedMaterial "{B262B136A9125C3B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraMork_Vatten.emat"
+    }
+    MaterialAssignClass "{6B641B9A715463E7}" {
+     SourceMaterial "SO_Miljo_GardTra_Vatten_76853C33390F0F52"
+     AssignedMaterial "{76853C33390F0F52}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra_Vatten.emat"
+    }
+    MaterialAssignClass "{02089CA4CD37C1C1}" {
+     SourceMaterial "SO_Miljo_TorgZink_Vatten_123755D9494C86A3"
+     AssignedMaterial "{123755D9494C86A3}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgZink_Vatten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Badbrygga {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Badbrygga {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Badbrygga_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{77B7C5E6956C45F3}PrefabsEditable/Auto/Compositions/Nordic/Miljo/E_SO_Domarring_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

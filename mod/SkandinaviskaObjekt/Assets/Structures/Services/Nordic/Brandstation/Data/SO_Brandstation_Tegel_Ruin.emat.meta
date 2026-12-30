@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B986D844F4196E7B}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_Tegel_Ruin.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

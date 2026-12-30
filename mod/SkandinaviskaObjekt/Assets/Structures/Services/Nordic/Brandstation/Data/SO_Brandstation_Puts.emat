@@ -1,0 +1,15 @@
+MatPBRMulti : "{C18CE32AD489CF2E}Assets/Structures/Services/Fire/FireStation_E_01/Data/Firestation_internal_walls.emat" {
+ Color_1 .56 .545 .475 1
+ BCR_1 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_1 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_1 1
+ Metalness_1 0
+ Color_4 .42 .41 .37 1
+ BCR_4 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_4 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_4 1
+ Metalness_4 0
+ MudOpacity 0.12
+ MudColor .45 .43 .37 1
+ DirtOpacity 0.12
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "EE5CF6FA60028A61"
+ components {
+  MeshObject "{1DFA07170F33ECB0}" {
+   Object "{AFF7AAC5A29950EF}Assets/Structures/Nordic/Jakttorn/SO_Jakt_Fasad_B.xob"
+   LODFactors {
+    160 30 6 1 1
+   }
+  }
+  Hierarchy "{0B5600F452B8FB60}" {
+  }
+ }
+}

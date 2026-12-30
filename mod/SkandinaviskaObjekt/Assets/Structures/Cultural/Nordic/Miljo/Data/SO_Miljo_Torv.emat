@@ -1,0 +1,11 @@
+MatPBRMulti {
+ Color_1 0.1335 0.1682 0.0643 1
+ BCR_1 "{0F4E177CBD0F9B82}Assets/_SharedData/Soil/ST_Soil_01_1m_BCR.edds"
+ NMO_1 "{3796ACEE6478C91C}Assets/_SharedData/Soil/ST_Soil_01_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{E7AC62FEADD5B50B}" {
+  TilingU 2
+  TilingV 2
+ }
+ Roughness_1 1.3
+ Metalness_1 0
+}

@@ -3,13 +3,13 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{AAFE7DA490AF4DD1}" {
-     SourceMaterial "SO_Miljo_TorgJarnKant_B1C01F2286F8143C"
-     AssignedMaterial "{B1C01F2286F8143C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant.emat"
+    MaterialAssignClass "{391DBAF152C4197A}" {
+     SourceMaterial "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59"
+     AssignedMaterial "{57EB4C9007CBDA59}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant_Park.emat"
     }
-    MaterialAssignClass "{0DC5608263ABCCC4}" {
-     SourceMaterial "SO_Miljo_TorgJarn_FFF13E26C54038E4"
-     AssignedMaterial "{FFF13E26C54038E4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn.emat"
+    MaterialAssignClass "{5241BECAE26E14FC}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF"
+     AssignedMaterial "{9A450B4ADB2B74EF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Park.emat"
     }
    }
    MeshParams {

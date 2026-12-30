@@ -1,0 +1,33 @@
+StaticModelEntity : "{ED38CF5AEF59A537}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgtanten.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{EB0E38B376CF7848}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torgtanten, staty på låg sten (statue, market lady)"
+    m_Image "{750A3958C02F1958}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgtanten.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{CDE9001A785A0AF3}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E458AFA9199D8175}" {
+     m_iParentID -1
+     m_Mesh "{7AB8B0E2758C2114}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgtanten.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

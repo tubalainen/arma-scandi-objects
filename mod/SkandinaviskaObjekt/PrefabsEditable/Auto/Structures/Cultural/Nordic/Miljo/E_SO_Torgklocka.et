@@ -1,0 +1,53 @@
+StaticModelEntity : "{0095A1CE103E43A2}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgklocka.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{D5480D8EFDE1B3D1}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torgklocka på stolpe (town clock on post)"
+    m_Image "{AFAA2CA78A8F2968}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgklocka.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{2630A862A97AC3BB}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{38C4FA10C0049117}" {
+     m_iParentID -1
+     m_Mesh "{7B9547E8F685B278}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0A2311030D0499AD}" {
+     m_iParentID 0
+     m_Mesh "{7F276C4365CD0205}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka_Visare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 3.47 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B18A99E7A1815ECF}" {
+     m_iParentID 0
+     m_Mesh "{7F276C4365CD0205}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka_Visare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 3.47 0
+     m_vAngles 0 180 0
+    }
+   }
+  }
+ }
+ placement none
+}

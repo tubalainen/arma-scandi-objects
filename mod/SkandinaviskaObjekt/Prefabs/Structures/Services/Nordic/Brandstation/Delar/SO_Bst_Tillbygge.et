@@ -1,0 +1,19 @@
+GenericEntity {
+ ID "BC8CBA515ECCD19F"
+ components {
+  MeshObject "{E6D304D97EE97D27}" {
+   Object "{55033F128B9824CA}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Tillbygge.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{7BCC8A08AF974078}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{D7E28207F29243D2}" {
+  }
+ }
+}

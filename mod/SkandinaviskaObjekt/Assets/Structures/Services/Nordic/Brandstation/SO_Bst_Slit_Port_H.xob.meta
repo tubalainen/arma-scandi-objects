@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{B97B1D14D5CD2475}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Port_H.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B4F0F67D22BED745}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{5FDA8E3D6C45BDCA}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_pdekal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Slit_Port_H {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

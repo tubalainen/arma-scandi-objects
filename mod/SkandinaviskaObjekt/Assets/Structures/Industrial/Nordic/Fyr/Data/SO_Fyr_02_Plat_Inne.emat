@@ -1,0 +1,26 @@
+MatPBRMulti : "{EF512C4A294398C2}Assets/Structures/Infrastructure/Naval/Lighthouse/Data/Lighthouse_Small_01_mat2_INT.emat" {
+ Enabled_2 1
+ Color_2 0.27 0.045 0.03 1
+ BCR_2 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_2 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_2 2.3
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{61D6D5A9E260B7EF}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_3 1
+ Color_3 0.2835 0.04725 0.0315 1
+ BCR_3 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_3 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_3 2.3
+ Metalness_3 0
+ UVTransform_3 MatUVTransform "{B52D8676FB679053}" {
+  TilingU 1
+  TilingV 1
+ }
+ MudOpacity 0.15
+ MudColor 0.16 0.15 0.13 1
+ DirtOpacity 0.3
+ DirtColor 0.128 0.12 0.104 1
+}

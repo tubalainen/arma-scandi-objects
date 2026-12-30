@@ -1,0 +1,34 @@
+MetaFileClass {
+ Name "{B3B7350D3C054AAA}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Gardin_170_Ros.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E8BEFB34BED6BFB0}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{FDD0B9B602CA2F0A}" {
+     SourceMaterial "SO_Stad_sgraf_E18AC75BF39F15B5"
+     AssignedMaterial "{E18AC75BF39F15B5}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_sgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Gardin_170_Ros {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

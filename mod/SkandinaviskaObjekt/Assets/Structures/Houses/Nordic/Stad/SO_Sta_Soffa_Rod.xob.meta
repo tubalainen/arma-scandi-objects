@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{50C5A61FB7267090}Assets/Structures/Houses/Nordic/Stad/SO_Sta_Soffa_Rod.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B60EA457A15C380D}" {
+     SourceMaterial "SO_Bst_grafik_FAA78E1F13842998"
+     AssignedMaterial "{FAA78E1F13842998}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_grafik.emat"
+    }
+    MaterialAssignClass "{A6BB57A3AC64C9CA}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{1AAB6C10B0C73988}" {
+     SourceMaterial "SO_Stad_sgraf_E18AC75BF39F15B5"
+     AssignedMaterial "{E18AC75BF39F15B5}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_sgraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sta_Soffa_Rod {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Sta_Soffa_Rod {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Sta_Soffa_Rod_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

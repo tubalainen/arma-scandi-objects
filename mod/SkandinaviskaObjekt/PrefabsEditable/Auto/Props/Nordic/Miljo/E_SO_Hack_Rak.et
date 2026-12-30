@@ -1,0 +1,33 @@
+StaticModelEntity : "{43DACCE5C45329B7}Prefabs/Props/Nordic/Miljo/SO_Hack_Rak.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1095FCE8810EE918}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Häck, rak del 2 m (hedge, straight, 2 m)"
+    m_Image "{11739B2CC42A6845}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Hack_Rak.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{6E770D9D5BADC7D0}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D940D7FFF7FADE37}" {
+     m_iParentID -1
+     m_Mesh "{F658ACF090E48C6A}Assets/Structures/Cultural/Nordic/Miljo/SO_Hack_Rak.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

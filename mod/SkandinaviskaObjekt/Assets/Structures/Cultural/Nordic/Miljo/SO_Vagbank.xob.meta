@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{A7DB59744BF3CD30}Assets/Structures/Cultural/Nordic/Miljo/SO_Vagbank.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{78A0FEF2038D1EAB}" {
+     SourceMaterial "SO_Miljo_ResBetong_Residens_51AE6E7EB530EFE7"
+     AssignedMaterial "{51AE6E7EB530EFE7}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResBetong_Residens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Vagbank {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Vagbank {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Vagbank_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

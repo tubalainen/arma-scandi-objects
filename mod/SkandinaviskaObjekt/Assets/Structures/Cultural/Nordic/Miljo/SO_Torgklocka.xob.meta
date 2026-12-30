@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{7B9547E8F685B278}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{F7DB54997FB82397}" {
+     SourceMaterial "SO_Miljo_KlockVit_Torg2_8DD1C77CA2EADBF0"
+     AssignedMaterial "{8DD1C77CA2EADBF0}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KlockVit_Torg2.emat"
+    }
+    MaterialAssignClass "{CC30AD9E9B0808F7}" {
+     SourceMaterial "SO_Miljo_TorgJarnKant_Torg2_543E53E7530B7081"
+     AssignedMaterial "{543E53E7530B7081}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant_Torg2.emat"
+    }
+    MaterialAssignClass "{29E6005DAA1B1E1B}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Torg2_B3A3CC430723D1E5"
+     AssignedMaterial "{B3A3CC430723D1E5}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Torg2.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgklocka {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torgklocka {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torgklocka_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

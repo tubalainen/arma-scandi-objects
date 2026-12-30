@@ -1,0 +1,33 @@
+StaticModelEntity : "{DB138901C5508BA5}Prefabs/Props/Nordic/Miljo/SO_Syrenbersa.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{6E19E0DCF0131224}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Syrenberså (lilac arbour)"
+    m_Image "{B7ADA3A0BF2AD887}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Syrenbersa.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{DA90036DF546220F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{AD36B0D05DA54897}" {
+     m_iParentID -1
+     m_Mesh "{AA1F4125FC23A74C}Assets/Structures/Cultural/Nordic/Miljo/SO_Syrenbersa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

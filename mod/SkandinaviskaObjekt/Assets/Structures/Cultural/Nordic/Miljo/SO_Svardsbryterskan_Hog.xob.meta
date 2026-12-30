@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{99990CCAFFF99C73}Assets/Structures/Cultural/Nordic/Miljo/SO_Svardsbryterskan_Hog.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{A66CAABFF12A4869}" {
+     SourceMaterial "SO_Miljo_SvardBrons_67F8121F9395FDCE"
+     AssignedMaterial "{67F8121F9395FDCE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SvardBrons.emat"
+    }
+    MaterialAssignClass "{71F025953FAA76B3}" {
+     SourceMaterial "SO_Miljo_SvardHBerg_CD932234C4391045"
+     AssignedMaterial "{CD932234C4391045}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SvardHBerg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Svardsbryterskan_Hog {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Svardsbryterskan_Hog {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Svardsbryterskan_Hog_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

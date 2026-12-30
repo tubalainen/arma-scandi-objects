@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "78B8C5576CC6E93B"
+ components {
+  MeshObject "{D07472078AD74244}" {
+   Object "{84DE946B240C95BE}Assets/Structures/Industrial/Nordic/Fyr/SO_Fyr_Foto_1.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{CC32F0D0F29FBC28}" {
+  }
+ }
+}

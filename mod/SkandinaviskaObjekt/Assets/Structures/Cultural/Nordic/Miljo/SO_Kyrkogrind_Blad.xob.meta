@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{F9FB52DDC60057A7}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind_Blad.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{9872A41DFC473E06}" {
+     SourceMaterial "SO_Miljo_TorgJarn_KyrkMur_436515FBBD179E5F"
+     AssignedMaterial "{436515FBBD179E5F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_KyrkMur.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kyrkogrind_Blad {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kyrkogrind_Blad {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kyrkogrind_Blad_FireGeo {
+     LayerPreset "DoorFireView"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

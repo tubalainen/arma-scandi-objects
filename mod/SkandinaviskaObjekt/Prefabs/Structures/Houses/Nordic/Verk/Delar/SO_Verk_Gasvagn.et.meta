@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{90AB6E2E0331976C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Gasvagn.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

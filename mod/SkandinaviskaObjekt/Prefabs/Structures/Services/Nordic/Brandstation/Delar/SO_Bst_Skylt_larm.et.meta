@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9CF48AA636450E05}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Skylt_larm.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

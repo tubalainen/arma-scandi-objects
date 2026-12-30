@@ -1,0 +1,70 @@
+MetaFileClass {
+ Name "{5673C8D2E0C1683F}Assets/Structures/Cultural/Nordic/Miljo/SO_Trabro.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0FEACE081B299785}" {
+     SourceMaterial "SO_Miljo_BroRacke_Bro_2F8F7AE74DE9F50E"
+     AssignedMaterial "{2F8F7AE74DE9F50E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroRacke_Bro.emat"
+    }
+    MaterialAssignClass "{CB8D5E4C2A9BE498}" {
+     SourceMaterial "SO_Miljo_BroTra_Bro_E0CA21C7F8DA144D"
+     AssignedMaterial "{E0CA21C7F8DA144D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_Bro.emat"
+    }
+    MaterialAssignClass "{1B68B717F693497C}" {
+     SourceMaterial "SO_Miljo_DammBotten_Bro_D43C0A1C5E45CBA8"
+     AssignedMaterial "{D43C0A1C5E45CBA8}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammBotten_Bro.emat"
+    }
+    MaterialAssignClass "{952D6E518B6B52F9}" {
+     SourceMaterial "SO_Miljo_DammStenMork_Bro_67A626B1DCB65496"
+     AssignedMaterial "{67A626B1DCB65496}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammStenMork_Bro.emat"
+    }
+    MaterialAssignClass "{B7366EC1F97C8FC4}" {
+     SourceMaterial "SO_Miljo_DammSten_Bro_507D8CAB4DC8132A"
+     AssignedMaterial "{507D8CAB4DC8132A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammSten_Bro.emat"
+    }
+    MaterialAssignClass "{EAFF61A0BA6789C4}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Bro_E3DB373C5073705B"
+     AssignedMaterial "{E3DB373C5073705B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Bro.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Trabro {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Trabro {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Trabro_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

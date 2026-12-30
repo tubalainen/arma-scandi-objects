@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{16714D485BBCF2C1}Assets/Structures/Industrial/Nordic/Fyr/Data/SO_Fyr_Ute_Bst_stal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

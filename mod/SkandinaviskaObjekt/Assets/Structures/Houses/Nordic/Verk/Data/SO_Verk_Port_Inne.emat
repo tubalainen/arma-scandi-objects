@@ -1,0 +1,6 @@
+MatPBRMulti : "{A7BBE3C8316DBA72}Assets/Structures/Houses/Garage/Garage_E_01/Data/Garage_E_01_multi03_INT.emat" {
+ Color_1 0.055 0.105 0.165 1
+ Color_2 0.05775 0.1103 0.1733 1
+ MudOpacity 0.2
+ DirtOpacity 0.15
+}

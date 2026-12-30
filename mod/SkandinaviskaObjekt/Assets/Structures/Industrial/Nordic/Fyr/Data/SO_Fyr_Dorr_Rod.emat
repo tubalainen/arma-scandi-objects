@@ -1,0 +1,7 @@
+MatPBRMulti : "{0557734640A3435E}Assets/Structures/Infrastructure/Naval/Lighthouse/Data/LightBeacon_01.emat" {
+ Color_1 0.27 0.045 0.03 1
+ Color_2 0.2835 0.04725 0.0315 1
+ Color_3 0.2565 0.04275 0.0285 1
+ MudOpacity 0.2
+ DirtOpacity 0.15
+}

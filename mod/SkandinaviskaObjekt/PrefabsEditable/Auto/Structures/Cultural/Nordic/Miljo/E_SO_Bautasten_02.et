@@ -1,0 +1,33 @@
+StaticModelEntity : "{284C7FBD04E4DF7F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Bautasten_02.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{17816775BA918DD6}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Bautasten, låg (standing stone, low)"
+    m_Image "{4138E7D9FB3C526D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Bautasten_02.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{798298955E7A83C5}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7DB88237EC3E1CCD}" {
+     m_iParentID -1
+     m_Mesh "{81F8D65A908DF1D5}Assets/Structures/Cultural/Nordic/Miljo/SO_Bautasten_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

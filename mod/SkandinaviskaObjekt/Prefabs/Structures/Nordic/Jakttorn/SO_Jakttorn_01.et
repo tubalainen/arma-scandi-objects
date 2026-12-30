@@ -1,0 +1,28 @@
+SCR_DestructibleBuildingEntity : "{D0947E26A8A39ECF}Prefabs/Structures/Forest/DeerStands/DeerStand_01.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  BaseSlotComponent "{5196D02A5385672E}" {
+   EntityPrefab "{E7D0A15F6878C679}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakttorn_Ben.et"
+  }
+  MeshObject "{506EDA9D46FC6C06}" {
+   Materials {
+    MaterialAssignClass "{0392B85503A055DC}" {
+     SourceMaterial "DeerStand_01_wood"
+     AssignedMaterial "{B2F98D1AD1C1484F}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakttorn_Virke.emat"
+    }
+   }
+  }
+  SCR_DestructibleBuildingComponent "{5DA867F37316B77C}" {
+  }
+ }
+ {
+  GenericEntity : "{49BBA293EFC02F26}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Fasad_A.et" {
+   ID "05C8A11135D78884"
+   coords 0 0 0
+  }
+  GenericEntity : "{937DF7CF5C79EC7B}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Slit_A.et" {
+   ID "7B65B93BCE178ACE"
+   coords 0 0 0
+  }
+ }
+}

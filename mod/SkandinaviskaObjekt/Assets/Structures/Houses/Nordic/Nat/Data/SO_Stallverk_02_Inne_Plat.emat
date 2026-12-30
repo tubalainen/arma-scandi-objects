@@ -1,0 +1,15 @@
+MatPBRMulti : "{5BCF782678E21627}Assets/Structures/Infrastructure/Power/TransformerStation_E_02/Data/TransformerStation_E_02_INT_Details.emat" {
+ Enabled_3 1
+ Color_3 0.1692 0.1841 0.1841 1
+ BCR_3 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_3 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_3 1.4
+ Metalness_3 0
+ Enabled_4 1
+ Color_4 0.1607 0.1749 0.1749 1
+ BCR_4 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_4 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_4 1.4
+ Metalness_4 0
+ MudOpacity 0.3
+}

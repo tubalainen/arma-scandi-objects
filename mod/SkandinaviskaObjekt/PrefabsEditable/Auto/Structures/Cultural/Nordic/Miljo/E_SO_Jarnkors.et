@@ -1,0 +1,33 @@
+StaticModelEntity : "{6EA8BBF9B65A2F0C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Jarnkors.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{AB559E52E7E45827}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Järnkors (iron cross)"
+    m_Image "{7340492B0DE81AA8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Jarnkors.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{38019C50244E9D8F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{262CE48EFBCE104F}" {
+     m_iParentID -1
+     m_Mesh "{4EE5B6FE34478EAA}Assets/Structures/Cultural/Nordic/Miljo/SO_Jarnkors.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D15B3C20E38016C3}Prefabs/Structures/Industrial/Nordic/Fyr/Delar/SO_Fyr_01_Ruin.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

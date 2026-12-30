@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D88505337B6A4DF9}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Ute_Bst_platsvart.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

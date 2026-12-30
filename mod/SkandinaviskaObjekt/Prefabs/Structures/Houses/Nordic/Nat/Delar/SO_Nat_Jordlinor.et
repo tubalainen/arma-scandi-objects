@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "B30AA504FE032423"
+ components {
+  MeshObject "{27F106C8352E1E59}" {
+   Object "{A349464D73B7ABC7}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Jordlinor.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{53BCA232D207457C}" {
+  }
+ }
+}

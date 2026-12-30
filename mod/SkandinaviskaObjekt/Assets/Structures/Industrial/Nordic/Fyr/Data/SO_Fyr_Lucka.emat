@@ -1,0 +1,6 @@
+MatPBRMulti : "{12C77E32293871BE}Assets/Structures/BuildingsParts/Doors/Data/HatchDoor_LightBeacon_01.emat" {
+ Color_1 0.27 0.045 0.03 1
+ Color_2 0.2835 0.04725 0.0315 1
+ MudOpacity 0.2
+ DirtOpacity 0.15
+}

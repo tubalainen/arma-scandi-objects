@@ -1,0 +1,33 @@
+StaticModelEntity : "{217E53B51F67892D}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kyrkogardsmur_Rak.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{B2AE11E5816C2CF4}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kyrkogårdsmur, 3 m (churchyard wall, 3 m)"
+    m_Image "{39DE94FDC0D72CAF}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kyrkogardsmur_Rak.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8BAB0F723EEAADE7}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{519555E737FEDC3A}" {
+     m_iParentID -1
+     m_Mesh "{8D635FFDF32E3CF6}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogardsmur_Rak.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{E4FD22640BB76F76}Assets/Structures/Nordic/Jakttorn/SO_Jakt_Slit_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C326269147B41EDE}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{E7DD002E46694DB0}" {
+     SourceMaterial "SO_Bst_pgolv_6E556AC35B8519CB"
+     AssignedMaterial "{6E556AC35B8519CB}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolv.emat"
+    }
+    MaterialAssignClass "{83F3EB12185EC42B}" {
+     SourceMaterial "SO_Bst_pplat_A438C030330BDF59"
+     AssignedMaterial "{9A40201E8D392D62}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakt_Ute_Bst_pplat.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Jakt_Slit_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

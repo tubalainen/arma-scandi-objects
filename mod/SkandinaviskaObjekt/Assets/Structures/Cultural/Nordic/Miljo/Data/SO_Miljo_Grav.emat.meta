@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7B0F1BFFF2AAD080}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Grav.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

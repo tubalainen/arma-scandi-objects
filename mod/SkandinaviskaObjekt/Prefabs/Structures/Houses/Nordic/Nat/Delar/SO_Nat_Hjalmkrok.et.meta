@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CBD398C89D1ADBFC}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Hjalmkrok.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{22F70B6D4D49025D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_KorgVidja.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

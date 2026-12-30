@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{59DC2E854E0154EC}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Fasad.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "F9BA8D58DE30BCCF"
+ components {
+  MeshObject "{D373489621081DD9}" {
+   Object "{8897321F593E753F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Skylt_Rokning.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{C47F1B62D490D51E}" {
+  }
+ }
+}

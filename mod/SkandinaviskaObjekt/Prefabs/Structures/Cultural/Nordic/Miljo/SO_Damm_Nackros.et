@@ -1,0 +1,27 @@
+StaticModelEntity : "{37EA0EA5B44AE6E4}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Damm_Tom.et" {
+ ID "56ACD1C4DB91DB10"
+ {
+  GenericEntity {
+   ID "727A362FCC721D36"
+   components {
+    MeshObject "{17C586D1E4A5F675}" {
+     Object "{C7EC370C98163231}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vatten.xob"
+    }
+    Hierarchy "{648E88825D8B84ED}" {
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity {
+   ID "955A909AC6A6F2DF"
+   components {
+    MeshObject "{3F731F570E520D0F}" {
+     Object "{76C06AEF72DAB358}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vaxter.xob"
+    }
+    Hierarchy "{B86A2A26F4F5BDE5}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

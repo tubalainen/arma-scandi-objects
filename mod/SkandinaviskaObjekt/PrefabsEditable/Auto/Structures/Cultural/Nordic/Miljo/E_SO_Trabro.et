@@ -1,0 +1,33 @@
+StaticModelEntity : "{E0E931DA2B32562D}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Trabro.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1F721462E111A53F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Välvd träbro (arched wooden bridge)"
+    m_Image "{5A51F1D7DDA28617}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Trabro.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E287F09E24534D9B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{70C7C46B43F138F0}" {
+     m_iParentID -1
+     m_Mesh "{5673C8D2E0C1683F}Assets/Structures/Cultural/Nordic/Miljo/SO_Trabro.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

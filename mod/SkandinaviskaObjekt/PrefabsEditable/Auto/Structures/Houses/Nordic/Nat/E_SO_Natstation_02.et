@@ -1,0 +1,172 @@
+SCR_DestructibleBuildingEntity : "{6D34B7D202B45097}Prefabs/Structures/Houses/Nordic/Nat/SO_Natstation_02.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{5D3A2EDBA406AB8D}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Transformatorstation, putsat torn (transformer tower, plaster)"
+    m_Image "{5765072B131E638B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Natstation_02.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{0B41D9A877179558}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{354AB9C3563EC37D}" {
+     m_iParentID -1
+     m_Mesh "{712105B0650B7CFB}Assets/Structures/Infrastructure/Power/TransformerSubstation_01/TransformerSubstation_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5ED573BC068B55C6}" {
+     m_iParentID 0
+     m_Mesh "{4B45954C272D5671}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Fasad_R.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BC657B65072C8025}" {
+     m_iParentID 0
+     m_Mesh "{18DF38376C9AE10A}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Slit_R.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{485104223E7AA66D}" {
+     m_iParentID 0
+     m_Mesh "{737534FF4DA005D4}Assets/Structures/BuildingsParts/Doors/DoorFrame_door_metal_A_LEFT_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_ext_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{55514ECD1F610AE7}" {
+     m_iParentID 3
+     m_Mesh "{2F0491B7599A4B61}Assets/Structures/BuildingsParts/Doors/Door_metal_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{88FE4C5EDD9BB953}" {
+     m_iParentID 4
+     m_Mesh "{78FA4583149C455F}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Slit_Door_Metal_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5885A861A579FFC5}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_entry_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{065C5A081F3A3013}" {
+     m_iParentID 0
+     m_Mesh ""
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8480D777CDEC29CA}" {
+     m_iParentID 7
+     m_Mesh "{D952585856A028F5}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Malning_T.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F3543E05CB6FC6EF}" {
+     m_iParentID 7
+     m_Mesh "{596F1AB7565388D5}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Skyltar_R.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C20D6754112DFFDA}" {
+     m_iParentID 7
+     m_Mesh "{A349464D73B7ABC7}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Jordlinor.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.62 0.01 -1.487
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CF91E54D937DC2E0}" {
+     m_iParentID 7
+     m_Mesh "{6AAF0DB2513F0AB4}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Gummimatta_Kort.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.42 0.012 -0.15
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{8D2B5C57545457C0}" {
+     m_iParentID 7
+     m_Mesh "{C3A80A43B5C4260B}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Kabeltrumma_Liten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.02 0.01 0.35
+     m_vAngles 0 84 0
+    }
+    SCR_BasePreviewEntry "{084EF36759ACE2D2}" {
+     m_iParentID 7
+     m_Mesh "{2983814183DC2BA4}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Verktygslada.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.35 0.01 -1.22
+     m_vAngles 0 8 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "521A8208C9BEF163"
+   components {
+    Hierarchy "{BD80BEEB07EFCAC7}" {
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+MatPBRMulti {
+ Color_1 0.2522 0.2396 0.206 1
+ BCR_1 "{794A8F488BA2687E}Assets/_SharedData/Fabric/ST_Fabric_Rough01_1m_BCR.edds"
+ NMO_1 "{419234DA52D53AE0}Assets/_SharedData/Fabric/ST_Fabric_Rough01_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{74C35D32A3FE9783}" {
+  TilingU 3
+  TilingV 3
+ }
+ Roughness_1 1.4
+ Metalness_1 0
+}

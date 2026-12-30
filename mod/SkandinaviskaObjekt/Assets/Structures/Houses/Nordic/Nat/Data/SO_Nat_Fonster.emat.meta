@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4E0985D4062F342A}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Fonster.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{476B7872CDB0231F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenLjus_Byn.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2564AB2F452E5B8C}Assets/Structures/Houses/Nordic/Stad/Data/SO_Stad_port_brun.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

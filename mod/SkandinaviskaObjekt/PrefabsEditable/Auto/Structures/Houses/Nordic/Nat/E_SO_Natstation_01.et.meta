@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C6F8A4460D2C23E7}PrefabsEditable/Auto/Structures/Houses/Nordic/Nat/E_SO_Natstation_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

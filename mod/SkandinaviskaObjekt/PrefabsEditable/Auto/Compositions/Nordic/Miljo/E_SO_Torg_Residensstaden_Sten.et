@@ -1,0 +1,1756 @@
+GenericEntity {
+ ID "FB6CAE1FC4362182"
+ components {
+  SCR_EditableEntityComponent "{3277F335D8662550}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Residensstadens torg med stenläggning, för plan mark (128 x 52 m)"
+    m_Image "{42529688EAF52063}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torg_Residensstaden_Sten.edds"
+    m_aAuthoredLabels {
+     401100 401102
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_COMPOSITION SIZE_L
+    }
+    m_EntityChildrenBudgetCost {
+     SCR_EntityBudgetValue "{0F13056192C59FD8}" {
+      m_BudgetType PROPS
+      m_Value 78
+     }
+    }
+   }
+   m_Flags 833
+  }
+  SCR_EditorLinkComponent "{0F4B398E2F56DEB9}" {
+   m_aEntries {
+    SCR_EditorLinkEntry "{BB14C4D7DD6CFAE5}" {
+     m_Prefab "{A558AAB33D512C73}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Residens_Golv.et"
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{1D6EB82D537B9104}" {
+     m_Prefab "{E9BFB0C1D01EDE7C}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Svardsbryterskan_Torg.et"
+     m_vPosition 0 0.1 -32
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{5614A67BD234F78F}" {
+     m_Prefab "{FCF2E24F8651D9BA}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Stenbank.et"
+     m_vPosition 5.2 0.1 -31.5
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4A394E3437CE58C8}" {
+     m_Prefab "{FCF2E24F8651D9BA}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Stenbank.et"
+     m_vPosition -4.9 0.1 -32.4
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{5EF5E5EDF5450029}" {
+     m_Prefab "{FCF2E24F8651D9BA}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Stenbank.et"
+     m_vPosition -0.6 0.1 -25.9
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B0BB9A284B8D40BB}" {
+     m_Prefab "{FCF2E24F8651D9BA}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Stenbank.et"
+     m_vPosition 0.3 0.1 -38
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{9339B7807CCD5975}" {
+     m_Prefab "{6897D80B211F871A}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et"
+     m_vPosition -9.5 0.1 -41.5
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{EF10D43DF253D62C}" {
+     m_Prefab "{6897D80B211F871A}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et"
+     m_vPosition 9.5 0.1 -41.5
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{72F43CF041C1423E}" {
+     m_Prefab "{6897D80B211F871A}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et"
+     m_vPosition -9.5 0.1 -22.5
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B48C1676241DB8F6}" {
+     m_Prefab "{6897D80B211F871A}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et"
+     m_vPosition 9.5 0.1 -22.5
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{6C10EA0866F87D7C}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition -22.45 0.1 -50.9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{7ECC095D9F49E896}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition -22.45 0.1 -45.1
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{72D679F14083E78D}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition -22.45 0.1 -39
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{52136F420FA87FAA}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition -22.45 0.1 -32.9
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{C575D908AF772D1D}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition -22.45 0.1 -26.4
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4A389B690637CE2B}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition -22.45 0.1 -20.1
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{53D5C6A4FBB2E200}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition -22.45 0.1 -14
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8A9F3FE769BDFBEA}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition -22.45 0.1 -7.6
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{C5906587A15609C3}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition 22.2 0.1 -50.9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{8B9D3DC4C5934341}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition 22.2 0.1 -45.1
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{F8A07DB8FEAF086B}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition 22.2 0.1 -39
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{EB79C5AE3E973734}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition 22.2 0.1 -32.9
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{FAD763A15ADAB54E}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition 22.2 0.1 -26.4
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{0419548689628E51}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition 22.2 0.1 -20.1
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E3946C154761A05C}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition 22.2 0.1 -14
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3BC0C6C5A80739C7}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition 22.2 0.1 -7.6
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B0731C7E67039674}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition -21.5 0.1 62.4
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{10DEABBFD012B683}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition -15 0.1 62.4
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3BCE6475DAD9C5E1}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition -8.8 0.1 62.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{A35FD1C9EE8A4C3D}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition -2.3 0.1 62.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{97C395A0AD6EB0A1}" {
+     m_Prefab "{BC3DE3C74A9F338A}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_03.et"
+     m_vPosition 4.1 0.1 62.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{F7213C3AC7CE2908}" {
+     m_Prefab "{1E6893B958C2BB8D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_01.et"
+     m_vPosition 10.1 0.1 62.4
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{5E14B113C459EE5B}" {
+     m_Prefab "{1CF94B2A72C73706}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lind_Klippt_02.et"
+     m_vPosition 16.3 0.1 62.4
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{28CC222BC81A7259}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -16.5 0.1 -59.7
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{7B5C5E3D53607B10}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -16.5 0.1 -52.1
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{BED7F1F9FF9F4884}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -16.5 0.1 -40
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{ADEF32BF7FD4C4CD}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -16.5 0.1 -28.2
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{AE47FF3F31964947}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -16.5 0.1 -16.6
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{C14B26FAC57A39BD}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -16.5 0.1 -4.2
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{34BE66D43E455E1B}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 17.7 0.1 -59.7
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B7174F49E6D027BB}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 17.7 0.1 -52.1
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{FA4B2924742617EC}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 17.7 0.1 -40
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{AA64E3C3533758BF}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 17.7 0.1 -28.2
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{F4B031C44B08BC89}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 17.7 0.1 -16.6
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{EC42412364A6D1D4}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 17.7 0.1 -4.2
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{A035FBC908E3813B}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -19 0.1 59.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{9817D592D0F184EC}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition -6.3 0.1 59.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{32C14FD33A144AB7}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 6.8 0.1 59.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B4E522F0941AE268}" {
+     m_Prefab "{0E9E8D6F57532A7D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torglykta.et"
+     m_vPosition 18.7 0.1 59.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{ECA0DB3A6173659E}" {
+     m_Prefab "{759AA965414A68AC}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgfontan.et"
+     m_vPosition -0.6 0.1 32.8
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{293DB9428C766DB4}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition 2.6 0.1 27.9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B0CC12ED79FA0803}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition 2.5 0.1 32.8
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E6DFF45FBD6A3000}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition 2.4 0.1 37.4
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{4AF5B77E24E31A19}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition -3.9 0.1 28
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3BF602DF445A18A0}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition -4.1 0.1 32.5
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2C57517B47F7C131}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition -4.3 0.1 37.2
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{CE1800576D900B9E}" {
+     m_Prefab "{AFB6B12AA12CFD3D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgkiosk.et"
+     m_vPosition -10 0.1 55.4
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B1AB2BD17ECF962C}" {
+     m_Prefab "{AFB6B12AA12CFD3D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgkiosk.et"
+     m_vPosition 9.8 0.1 55.4
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{EB699A58AD77C548}" {
+     m_Prefab "{AB3698BAC0391545}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Vagbank.et"
+     m_vPosition -0.6 0.1 22.5
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{290252610F91EEE3}" {
+     m_Prefab "{51A30D6103EC9743}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomtrad.et"
+     m_vPosition -8.6 0.1 20
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{617A8DD86372EA97}" {
+     m_Prefab "{51A30D6103EC9743}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomtrad.et"
+     m_vPosition 8.2 0.1 20
+     m_vAngles 0 180 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{FF66B198B93FD637}" {
+     m_Prefab "{51A30D6103EC9743}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomtrad.et"
+     m_vPosition -6.4 0.1 45
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{530FE777CCF887CD}" {
+     m_Prefab "{51A30D6103EC9743}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomtrad.et"
+     m_vPosition 5.6 0.1 45
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{936725551AD4CF91}" {
+     m_Prefab "{48F4403037B7DF3C}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Busskur_Glas_01.et"
+     m_vPosition 23.4 0.1 23.4
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{EAB62CB5E9D34108}" {
+     m_Prefab "{48F4403037B7DF3C}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Busskur_Glas_01.et"
+     m_vPosition 23.4 0.1 36.9
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E832E7C00EE2A35C}" {
+     m_Prefab "{48F4403037B7DF3C}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Busskur_Glas_01.et"
+     m_vPosition -23.6 0.1 20.7
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2C88123672532E27}" {
+     m_Prefab "{48F4403037B7DF3C}PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Busskur_Glas_01.et"
+     m_vPosition -23.7 0.1 35.1
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{FDE033A902726123}" {
+     m_Prefab "{6499FD605F200824}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Papperskorg.et"
+     m_vPosition -15.2 0.1 -41.7
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{BB3A082D407F2757}" {
+     m_Prefab "{6499FD605F200824}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Papperskorg.et"
+     m_vPosition -21.8 0.1 10.6
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{30EECBB671D7E27F}" {
+     m_Prefab "{6499FD605F200824}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Papperskorg.et"
+     m_vPosition -12.9 0.1 22.3
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B3C2C3299F2F31C4}" {
+     m_Prefab "{6499FD605F200824}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Papperskorg.et"
+     m_vPosition 4.8 0.1 41.4
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{94E6E293671E1C1F}" {
+     m_Prefab "{6499FD605F200824}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Papperskorg.et"
+     m_vPosition -14 0.1 46
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{9BF0313BDE2BCBAC}" {
+     m_Prefab "{CDCB99AA3FD30854}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgstand_Rod.et"
+     m_vPosition -12.6 0.1 -19
+     m_vAngles 0 90 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{B336D040AEC51650}" {
+     m_Prefab "{EA508A79C975921B}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgstand.et"
+     m_vPosition -12.9 0.1 -14
+     m_vAngles 0 94 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{9987A856B557BF8F}" {
+     m_Prefab "{CDCB99AA3FD30854}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgstand_Rod.et"
+     m_vPosition -12.5 0.1 -8.8
+     m_vAngles 0 88 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2EEEA6BBED10B9FD}" {
+     m_Prefab "{691D1F69E67F08CC}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgstand_Bla.et"
+     m_vPosition 13 0.1 0.6
+     m_vAngles 0 270 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E0C2241D7C11A335}" {
+     m_Prefab "{CDCB99AA3FD30854}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgstand_Rod.et"
+     m_vPosition 13.4 0.1 -5.2
+     m_vAngles 0 273 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2079960CE02EF650}" {
+     m_Prefab "{9211620284081F89}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Torgstand_Tomt.et"
+     m_vPosition 12.8 0.1 6.2
+     m_vAngles 0 266 0
+     m_fScale 1
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B1C7BF90CDC08905}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{C354FA06D18D27F9}" {
+     m_iParentID -1
+     m_Mesh ""
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E802A8C4753F8A16}" {
+     m_iParentID 0
+     m_Mesh "{D0DD227463C3B555}Assets/Structures/Cultural/Nordic/Miljo/SO_Residens_Golv.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E1920355EE145656}" {
+     m_iParentID 0
+     m_Mesh "{F6AF1217F82116BD}Assets/Structures/Cultural/Nordic/Miljo/SO_Residens_Steg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.1 -32
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E6448BB954ABAB1C}" {
+     m_iParentID 2
+     m_Mesh "{99990CCAFFF99C73}Assets/Structures/Cultural/Nordic/Miljo/SO_Svardsbryterskan_Hog.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.335 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E3E0449594341618}" {
+     m_iParentID 2
+     m_Mesh "{7F8301DA431CA647}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.7 0 2.62
+     m_vAngles 0 147 0
+    }
+    SCR_BasePreviewEntry "{50313293B3820690}" {
+     m_iParentID 4
+     m_Mesh "{0BD53532D5ED9048}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4FDA7862D8FB252A}" {
+     m_iParentID 2
+     m_Mesh "{7F8301DA431CA647}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.7 0 2.62
+     m_vAngles 0 213 0
+    }
+    SCR_BasePreviewEntry "{64F688E3B6154784}" {
+     m_iParentID 6
+     m_Mesh "{0BD53532D5ED9048}Assets/Structures/Cultural/Nordic/Miljo/SO_Stralkastare_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C4B40B78D0F01C51}" {
+     m_iParentID 0
+     m_Mesh "{66F2A978F3D6F69E}Assets/Structures/Cultural/Nordic/Miljo/SO_Stenbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.2 0.1 -31.5
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C66E80B3BBF1BFD9}" {
+     m_iParentID 0
+     m_Mesh "{66F2A978F3D6F69E}Assets/Structures/Cultural/Nordic/Miljo/SO_Stenbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.9 0.1 -32.4
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{6A5DD330C0D521F2}" {
+     m_iParentID 0
+     m_Mesh "{66F2A978F3D6F69E}Assets/Structures/Cultural/Nordic/Miljo/SO_Stenbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 0.1 -25.9
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FF41450C1921F7A7}" {
+     m_iParentID 0
+     m_Mesh "{66F2A978F3D6F69E}Assets/Structures/Cultural/Nordic/Miljo/SO_Stenbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.3 0.1 -38
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DB5C5040186EFE2C}" {
+     m_iParentID 0
+     m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -9.5 0.1 -41.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{744D35B12F7BAA05}" {
+     m_iParentID 12
+     m_Mesh "{94F7CE276B05E84B}Assets/Props/Fabric/Flags/Flag_1_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.5 1.5 1.5
+     m_vPosition 0 9.1 -0.07
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{ED671890CB213D4B}" {
+     m_iParentID 0
+     m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 9.5 0.1 -41.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F465E69638FC8E03}" {
+     m_iParentID 14
+     m_Mesh "{94F7CE276B05E84B}Assets/Props/Fabric/Flags/Flag_1_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.5 1.5 1.5
+     m_vPosition 0 9.1 -0.07
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{381AF2046B189AD5}" {
+     m_iParentID 0
+     m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -9.5 0.1 -22.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6AEFE5AC9147CD7E}" {
+     m_iParentID 16
+     m_Mesh "{94F7CE276B05E84B}Assets/Props/Fabric/Flags/Flag_1_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.5 1.5 1.5
+     m_vPosition 0 9.1 -0.07
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B04A46CEB9DB6909}" {
+     m_iParentID 0
+     m_Mesh "{2385DC8F86F9A39F}Assets/Props/Nordic/Utemiljo/SO_Flaggstang.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 9.5 0.1 -22.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{328DF22E97FF6CEB}" {
+     m_iParentID 18
+     m_Mesh "{94F7CE276B05E84B}Assets/Props/Fabric/Flags/Flag_1_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1.5 1.5 1.5
+     m_vPosition 0 9.1 -0.07
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{93E43AB2487D3C26}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -50.9
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{28241E7B3FEBBE4D}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -45.1
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{4DE983F980332252}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -39
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{4566479EFC435EFA}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -32.9
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{428C321C304F01F1}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -26.4
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{3E155E40BCD88168}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -20.1
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{7C30D59B539AA874}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -14
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{2DA2AA20ECE99670}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -22.45 0.1 -7.6
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{54388EBDE3ABB176}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -50.9
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{79724C12F1B1ACEB}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -45.1
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{D317DA03E3F474B7}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -39
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{C4CA0BA4E7C86DC4}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -32.9
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{DE6C0423ADD682D0}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -26.4
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{5CC6B9371DEEDF67}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -20.1
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C148C98DB58BDC40}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -14
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{7EE5DA2CF2ABBAA0}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 22.2 0.1 -7.6
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{3F9139618E004D41}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -21.5 0.1 62.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{BDC5E9549330AB3C}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -15 0.1 62.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{6F580502E4396A77}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -8.8 0.1 62.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A42E17C6018F924E}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.3 0.1 62.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{76B3B7F44742F7E2}" {
+     m_iParentID 0
+     m_Mesh "{FF0D9DE0E5C6520B}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.1 0.1 62.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EC1D48DE5F35326B}" {
+     m_iParentID 0
+     m_Mesh "{DECB1524E0B7AE9C}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 10.1 0.1 62.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{3A345BC8FF74E196}" {
+     m_iParentID 0
+     m_Mesh "{8D83FACAFEDFDB1F}Assets/Structures/Cultural/Nordic/Miljo/SO_Lind_Klippt_02.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 16.3 0.1 62.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{93A9E2F0AD7FBDFC}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -16.5 0.1 -59.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{611B6E0F531430A0}" {
+     m_iParentID 43
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{32D54CED5EF26FB8}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -16.5 0.1 -52.1
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BA52F91855955F23}" {
+     m_iParentID 45
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{473771EAF425696C}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -16.5 0.1 -40
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5A1DE0D14EC32ACB}" {
+     m_iParentID 47
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8F2A6967FEDF0C76}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -16.5 0.1 -28.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{96F34E7874B9B7C4}" {
+     m_iParentID 49
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2BFAFD078F9B1943}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -16.5 0.1 -16.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F4E11CD26D898050}" {
+     m_iParentID 51
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1DA8A0B7FF8659EF}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -16.5 0.1 -4.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2C6D238C82251562}" {
+     m_iParentID 53
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E2F0732A6517BEEC}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 17.7 0.1 -59.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B0CF0BA55B25A7DC}" {
+     m_iParentID 55
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EDC275F574633110}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 17.7 0.1 -52.1
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BC775A4E6F797026}" {
+     m_iParentID 57
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DC28964CEAC976E3}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 17.7 0.1 -40
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8177E5C7D1062957}" {
+     m_iParentID 59
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{022D602A9A46AEFE}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 17.7 0.1 -28.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A65E5F1092BEACB5}" {
+     m_iParentID 61
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D8CDCB31CC39DECE}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 17.7 0.1 -16.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3EBCDA080AF8076A}" {
+     m_iParentID 63
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{359608E2CD109E7D}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 17.7 0.1 -4.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1A41CB935BBCFA24}" {
+     m_iParentID 65
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4F8C17A5F87AF276}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -19 0.1 59.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C3431CC56A85ABD8}" {
+     m_iParentID 67
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E881106C6814523C}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.3 0.1 59.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{52C26EE6B9043544}" {
+     m_iParentID 69
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C86BA0244C3BF5C9}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 6.8 0.1 59.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D58EE4200F54974A}" {
+     m_iParentID 71
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{94DE59902F868E62}" {
+     m_iParentID 0
+     m_Mesh "{8834F1148A0AA6D8}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 18.7 0.1 59.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EDB5233F4F94A15A}" {
+     m_iParentID 73
+     m_Mesh "{1F5FC78FE82752A1}Assets/Structures/Cultural/Nordic/Miljo/SO_Torglykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 4.27 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FCBE3588C2A3790A}" {
+     m_iParentID 0
+     m_Mesh "{E015CBFA66654433}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgfontan.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 0.1 32.8
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C877405678A66C87}" {
+     m_iParentID 75
+     m_Mesh "{0A325916D864273D}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgfontan_Vatten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{61C9776AC4A34957}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.6 0.1 27.9
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{6EB944BB37A222AC}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.5 0.1 32.8
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{6FC29742F73D0973}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 2.4 0.1 37.4
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{3693E53A0C53EFB1}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.9 0.1 28
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{245F8265502F228F}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.1 0.1 32.5
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{4B2788395326682A}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -4.3 0.1 37.2
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{AEDE6836383F83B6}" {
+     m_iParentID 0
+     m_Mesh "{784F09B0D4A7F425}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgkiosk.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -10 0.1 55.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{91252B30D728E4FA}" {
+     m_iParentID 0
+     m_Mesh "{784F09B0D4A7F425}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgkiosk.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 9.8 0.1 55.4
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{9BC79B4696085798}" {
+     m_iParentID 0
+     m_Mesh "{A7DB59744BF3CD30}Assets/Structures/Cultural/Nordic/Miljo/SO_Vagbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.6 0.1 22.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E30DDC73830E0730}" {
+     m_iParentID 0
+     m_Mesh "{474274F665463FB2}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -8.6 0.1 20
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{65A6083D101DB18B}" {
+     m_iParentID 86
+     m_Mesh "{20C7C50650FAC129}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad_Blom.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8615EAB4538F4715}" {
+     m_iParentID 0
+     m_Mesh "{474274F665463FB2}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 8.2 0.1 20
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{F450882EE4810F2F}" {
+     m_iParentID 88
+     m_Mesh "{20C7C50650FAC129}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad_Blom.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0A53B10179979B32}" {
+     m_iParentID 0
+     m_Mesh "{474274F665463FB2}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -6.4 0.1 45
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{E538C142BCA3BE6E}" {
+     m_iParentID 90
+     m_Mesh "{20C7C50650FAC129}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad_Blom.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F85BD3EFA971223C}" {
+     m_iParentID 0
+     m_Mesh "{474274F665463FB2}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.6 0.1 45
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{9515BADA7A0567FB}" {
+     m_iParentID 92
+     m_Mesh "{20C7C50650FAC129}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomtrad_Blom.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{103F28CC3FC772FA}" {
+     m_iParentID 0
+     m_Mesh "{2580D8848DE405AF}Assets/Props/Nordic/Utemiljo/SO_Busskur_Glas.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 23.4 0.1 23.4
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{40E34E42903DACD2}" {
+     m_iParentID 94
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{888D08E10304F757}" {
+     m_iParentID 94
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9AD54BAC94B33641}" {
+     m_iParentID 94
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B569BAD614982064}" {
+     m_iParentID 94
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.76 1.21 -0.1
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{175E5D9B38357DB5}" {
+     m_iParentID 0
+     m_Mesh "{2580D8848DE405AF}Assets/Props/Nordic/Utemiljo/SO_Busskur_Glas.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 23.4 0.1 36.9
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{93A07FABBA7B6CA4}" {
+     m_iParentID 99
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0525142AE1F4ED74}" {
+     m_iParentID 99
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{83C4EAC1D28FA31D}" {
+     m_iParentID 99
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B12774F7222254CA}" {
+     m_iParentID 99
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.76 1.21 -0.1
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{42A64B253DD04E58}" {
+     m_iParentID 0
+     m_Mesh "{2580D8848DE405AF}Assets/Props/Nordic/Utemiljo/SO_Busskur_Glas.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -23.6 0.1 20.7
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{33F9D1CBAE7D4A83}" {
+     m_iParentID 104
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BF24D57FCA11DF9B}" {
+     m_iParentID 104
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{ABA5E94F3655AC03}" {
+     m_iParentID 104
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{72256A19B22C5DE0}" {
+     m_iParentID 104
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.76 1.21 -0.1
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{03C9C9D1D00BD9E9}" {
+     m_iParentID 0
+     m_Mesh "{2580D8848DE405AF}Assets/Props/Nordic/Utemiljo/SO_Busskur_Glas.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -23.7 0.1 35.1
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{E76FD54F7673B608}" {
+     m_iParentID 109
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{59073BB4CA8B009A}" {
+     m_iParentID 109
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{62E7DD063DEC7C30}" {
+     m_iParentID 109
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.173 1.21 -0.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F3100CC2DE1C377E}" {
+     m_iParentID 109
+     m_Mesh "{11D06C05FAACDB1A}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.76 1.21 -0.1
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C1D231DC3F5A98D2}" {
+     m_iParentID 0
+     m_Mesh "{8A64139DA33BFEAD}Assets/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -15.2 0.1 -41.7
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{926C387D94010AE1}" {
+     m_iParentID 0
+     m_Mesh "{8A64139DA33BFEAD}Assets/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -21.8 0.1 10.6
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F1D3689AEC8E3AA8}" {
+     m_iParentID 0
+     m_Mesh "{8A64139DA33BFEAD}Assets/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -12.9 0.1 22.3
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BFEE49EBB296E2A0}" {
+     m_iParentID 0
+     m_Mesh "{8A64139DA33BFEAD}Assets/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.8 0.1 41.4
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CF1919A876D7DCE0}" {
+     m_iParentID 0
+     m_Mesh "{8A64139DA33BFEAD}Assets/Structures/Cultural/Nordic/Miljo/SO_Papperskorg.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -14 0.1 46
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7CC60B0967F017BB}" {
+     m_iParentID 0
+     m_Mesh "{B236F46E57A3B9C2}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Rod.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -12.6 0.1 -19
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{A3D278FB5E3CA6FD}" {
+     m_iParentID 0
+     m_Mesh "{1883E04F068D02E4}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -12.9 0.1 -14
+     m_vAngles 0 94 0
+    }
+    SCR_BasePreviewEntry "{D38114FF162236FF}" {
+     m_iParentID 0
+     m_Mesh "{B236F46E57A3B9C2}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Rod.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -12.5 0.1 -8.8
+     m_vAngles 0 88 0
+    }
+    SCR_BasePreviewEntry "{B1F8C9C257E861D1}" {
+     m_iParentID 0
+     m_Mesh "{1AE318C2D8389C78}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Bla.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 13 0.1 0.6
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{7375EDD9D7F4739F}" {
+     m_iParentID 0
+     m_Mesh "{B236F46E57A3B9C2}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Rod.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 13.4 0.1 -5.2
+     m_vAngles 0 273 0
+    }
+    SCR_BasePreviewEntry "{D4463197F2C1A940}" {
+     m_iParentID 0
+     m_Mesh "{25BE7D6B4262367F}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Tomt.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 12.8 0.1 6.2
+     m_vAngles 0 266 0
+    }
+   }
+  }
+  Hierarchy "{0986DAE0F55448AE}" {
+  }
+  RplComponent "{E5AF1D21D526FE47}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+ Flags 0x403 0
+}

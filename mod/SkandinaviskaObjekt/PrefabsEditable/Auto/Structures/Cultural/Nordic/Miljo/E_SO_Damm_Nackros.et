@@ -1,0 +1,53 @@
+StaticModelEntity : "{448608B5B34DFCD9}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Damm_Nackros.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{0956A947C7A879A8}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Damm med näckrosor (pond with water lilies)"
+    m_Image "{BFC5B3C9A0F4EA0F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Damm_Nackros.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5ABF12A7C61CE8A3}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1002B440B6B022BE}" {
+     m_iParentID -1
+     m_Mesh "{DD528D596D12B4DC}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0E10F05CAB54892B}" {
+     m_iParentID 0
+     m_Mesh "{C7EC370C98163231}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vatten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A8D5AF0B0C12234B}" {
+     m_iParentID 0
+     m_Mesh "{76C06AEF72DAB358}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vaxter.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7A94BCD0B263E6F9}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolvl.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

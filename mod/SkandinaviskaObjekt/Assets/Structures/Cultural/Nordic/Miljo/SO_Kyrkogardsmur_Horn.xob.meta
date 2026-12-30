@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{EFABBEC83C609BDF}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogardsmur_Horn.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{27D5AD37921B1062}" {
+     SourceMaterial "SO_Miljo_DammStenMork_KyrkMur_3816FA48F9C1BF09"
+     AssignedMaterial "{3816FA48F9C1BF09}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammStenMork_KyrkMur.emat"
+    }
+    MaterialAssignClass "{626CE9CC59A205F9}" {
+     SourceMaterial "SO_Miljo_DammSten_KyrkMur_5CFF44AD058A8C52"
+     AssignedMaterial "{5CFF44AD058A8C52}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_DammSten_KyrkMur.emat"
+    }
+    MaterialAssignClass "{CF7DE430C97830A5}" {
+     SourceMaterial "SO_Miljo_MurLjus_KyrkMur_29BC3AEE3FA766E7"
+     AssignedMaterial "{29BC3AEE3FA766E7}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_MurLjus_KyrkMur.emat"
+    }
+    MaterialAssignClass "{72020B5B19922E7E}" {
+     SourceMaterial "SO_Miljo_MurRod_KyrkMur_FD0C87F07A5C70C6"
+     AssignedMaterial "{FD0C87F07A5C70C6}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_MurRod_KyrkMur.emat"
+    }
+    MaterialAssignClass "{594D271887E35BF1}" {
+     SourceMaterial "SO_Miljo_RabattJord_KyrkMur_6F4DE3705F3E362C"
+     AssignedMaterial "{6F4DE3705F3E362C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RabattJord_KyrkMur.emat"
+    }
+    MaterialAssignClass "{78D4F58C0575305E}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kyrkogardsmur_Horn {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kyrkogardsmur_Horn {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kyrkogardsmur_Horn_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

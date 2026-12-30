@@ -1,0 +1,26 @@
+MatPBRMulti {
+ Color_1 0.0857 0.123 0.1007 1
+ BCR_1 "{9FD070C8FDF71A6D}Assets/_SharedData/Metal/ST_Metal_Hammer_01_BCR.edds"
+ NMO_1 "{A708CB5A248048F3}Assets/_SharedData/Metal/ST_Metal_Hammer_01_NMO.edds"
+ UVTransform_1 MatUVTransform "{00E415157BB03ECF}" {
+  TilingU 2
+  TilingV 2
+ }
+ Roughness_1 1.7
+ Metalness_1 0.05
+ UVSrcGlobalMaps "UV set 2"
+ GlobalMCRMap "{92F76E45F8ED0ACA}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Pav_MCR.edds"
+ OverlayBlackPower 1
+ OverlayWhitePower 0
+ MaskMap "{576FB64EEF87414E}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Pav_MASK.edds"
+ Enabled_2 1
+ Color_2 0.9339 0.8405 0.7783 1
+ BCR_2 "{D9F47D76A9247FD3}Assets/_SharedData/Metal/ST_Metal_Rust_01_BCR.edds"
+ NMO_2 "{E12CC6E470532D4D}Assets/_SharedData/Metal/ST_Metal_Rust_01_NMO.edds"
+ UVTransform_2 MatUVTransform "{04CD4FF212620158}" {
+  TilingU 3
+  TilingV 3
+ }
+ MaskSharpness_2 1
+ Metalness_2 0
+}

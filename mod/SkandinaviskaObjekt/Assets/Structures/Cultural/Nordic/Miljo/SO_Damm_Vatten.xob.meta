@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{C7EC370C98163231}Assets/Structures/Cultural/Nordic/Miljo/SO_Damm_Vatten.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{346929DBEB7451B3}" {
+     SourceMaterial "SO_Miljo_FontVatten_875C7360CC5F37A4"
+     AssignedMaterial "{875C7360CC5F37A4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontVatten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Damm_Vatten {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

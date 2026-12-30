@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "11B764E61F44E209"
+ components {
+  MeshObject "{6C4FAAEDBF59FB25}" {
+   Object "{E4FD22640BB76F76}Assets/Structures/Nordic/Jakttorn/SO_Jakt_Slit_B.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{39B0AA658381B222}" {
+  }
+ }
+}
