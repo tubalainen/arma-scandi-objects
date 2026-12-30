@@ -1,0 +1,10 @@
+MatPBRDecal {
+ Color .62 .62 .62 1
+ AlphaTest 0.02
+ AlphaMul 1
+ BlendMode AlphaBlend
+ MetalnessScale 0
+ BCRMap "{BFF8F72ABD266C7F}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Pplat_BCR.edds"
+ OpacityMap "{F2278FC64B9F119D}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Pplat_A.edds"
+ GBufferRoughness 1
+}

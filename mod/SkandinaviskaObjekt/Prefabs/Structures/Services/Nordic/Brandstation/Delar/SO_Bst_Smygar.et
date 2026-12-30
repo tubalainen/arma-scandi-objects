@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "A0EA12DE5A1C547E"
+ components {
+  MeshObject "{20B30A9D74162543}" {
+   Object "{C289A06C30B2D9B6}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Smygar.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{EECD06AC79C28462}" {
+  }
+ }
+}

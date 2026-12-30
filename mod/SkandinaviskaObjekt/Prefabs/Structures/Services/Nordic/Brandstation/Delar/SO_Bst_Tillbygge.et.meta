@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6D32B053C4E8F59E}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Tillbygge.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

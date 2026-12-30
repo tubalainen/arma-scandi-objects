@@ -1,0 +1,19 @@
+GenericEntity {
+ ID "2C9F7974EA5A2817"
+ components {
+  MeshObject "{87080B938ADEE4CE}" {
+   Object "{C90DE0E2D0F3C2F3}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Ruin_Till.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{0A5D7D99E00EABE6}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{0515DA81759262D4}" {
+  }
+ }
+}

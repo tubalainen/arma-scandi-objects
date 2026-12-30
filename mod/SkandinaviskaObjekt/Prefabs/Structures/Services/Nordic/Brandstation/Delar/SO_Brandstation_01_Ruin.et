@@ -1,0 +1,46 @@
+StaticModelEntity : "{35E0B98A93BF8EEA}Prefabs/Structures/Services/Fire/FireStation_E_01/FireStation_E_01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{916CE1B6A26029A2}" {
+     SourceMaterial "Firestation_external_walls"
+     AssignedMaterial "{B986D844F4196E7B}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_Tegel_Ruin.emat"
+    }
+    MaterialAssignClass "{6B445E90D2CC042F}" {
+     SourceMaterial "FireStation_E_01_ruin_Bricks"
+     AssignedMaterial "{E4A12D2A3C5BD552}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_Stenar_Ruin.emat"
+    }
+    MaterialAssignClass "{64146D49058E8A87}" {
+     SourceMaterial "firestation_internal_walls"
+     AssignedMaterial "{3B3DCB1B3288F2D5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_Puts_Ruin.emat"
+    }
+    MaterialAssignClass "{368E7E235BFE89F6}" {
+     SourceMaterial "FireStation_E_01_Ruin_MLOD"
+     AssignedMaterial "{0B5D4A73F2FEA113}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_MLOD_Ruin.emat"
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{AB3D74AA4DCC473B}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Ruin_Till.et" {
+   ID "D8213AD8722B0FEF"
+   coords 0 0 0
+  }
+  StaticModelEntity : "{11B789B5F476A4B5}Prefabs/Structures/Debris/DebrisPile_HouseVillage/DebrisPile_HouseVillage_01_Large.et" {
+   ID "E7A0DA1B05CDC3BA"
+   coords -11 0.05 -4.4
+   angles 0 20 0
+  }
+  StaticModelEntity : "{8E4573676405F031}Prefabs/Structures/Debris/DebrisPile_HouseVillage/DebrisPile_HouseVillage_01_Medium.et" {
+   ID "B4A4862279F83FE2"
+   coords -10.6 0.05 -0.6
+   angles 0 110 0
+  }
+  StaticModelEntity : "{11B789B5F476A4B5}Prefabs/Structures/Debris/DebrisPile_HouseVillage/DebrisPile_HouseVillage_01_Large.et" {
+   ID "C9559144A91B3999"
+   coords -11.2 0.05 2
+   angles 0 200 0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{477F6991D0D5A785}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_bvit.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

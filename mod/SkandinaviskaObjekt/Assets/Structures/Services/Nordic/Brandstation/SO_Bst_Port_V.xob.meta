@@ -1,0 +1,64 @@
+MetaFileClass {
+ Name "{2E3DBEC4DC248908}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Port_V.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DB4D1D9F5EE6AE1F}" {
+     SourceMaterial "SO_Bst_glas_DABB2869BFDD519B"
+     AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"
+    }
+    MaterialAssignClass "{DD86266E3E7407F8}" {
+     SourceMaterial "SO_Bst_platrod_34F871B001882C44"
+     AssignedMaterial "{C6F1C641B4862E44}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_platrod.emat"
+    }
+    MaterialAssignClass "{7117247F75FB377B}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{437F7475A8A4D1F9}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{64CEC9A10B67E2F2}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{B9133602C78F2D78}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{6EE83F9702A4723C}" {
+     SourceMaterial "SO_Fsk_gummi_637503D0031F1542"
+     AssignedMaterial "{BB71862AFF5B0A73}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Fsk_gummi.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Bst_Port_V {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Bst_Port_V {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Bst_Port_V_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

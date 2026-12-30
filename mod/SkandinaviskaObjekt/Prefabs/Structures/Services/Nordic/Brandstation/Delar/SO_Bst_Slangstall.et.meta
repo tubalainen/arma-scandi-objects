@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{531B6E75249B6C0C}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Slangstall.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

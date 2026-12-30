@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0B5D4A73F2FEA113}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_MLOD_Ruin.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

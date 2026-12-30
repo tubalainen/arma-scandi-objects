@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "841F90AFB19E2759"
+ components {
+  MeshObject "{AD9B55B6317AA6B6}" {
+   Object "{B77DA1A296934F6B}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Hallsaker.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{5A59BBAB800C314D}" {
+  }
+ }
+}

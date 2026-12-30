@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color 0.7209 0.7209 0.7209 1
+ BCRMap "{96F85960DA1E805E}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Betong_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

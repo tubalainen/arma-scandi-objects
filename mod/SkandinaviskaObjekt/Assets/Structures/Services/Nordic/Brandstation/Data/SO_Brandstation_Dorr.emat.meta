@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D46D0B161C658FEA}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Brandstation_Dorr.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

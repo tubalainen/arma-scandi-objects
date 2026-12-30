@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "A3545F53744AC4D9"
+ components {
+  MeshObject "{F8A6331CA447B784}" {
+   Object "{ED366E187724E30C}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Gavel.xob"
+   LODFactors {
+    14 5 2 1 1
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{5EF7564549B44B42}" {
+  }
+ }
+}

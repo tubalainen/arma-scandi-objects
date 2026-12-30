@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5FDA8E3D6C45BDCA}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Ute_Bst_pdekal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

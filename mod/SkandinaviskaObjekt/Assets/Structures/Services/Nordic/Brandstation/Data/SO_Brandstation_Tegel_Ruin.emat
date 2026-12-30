@@ -1,0 +1,14 @@
+MatPBRMulti : "{0780E78AD8457AE2}Assets/Structures/Services/Fire/FireStation_E_01/Data/Firestation_external_walls_Ruin.emat" {
+ Color_1 .47 .40 .235 1
+ BCR_1 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_1 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ Roughness_1 1
+ Metalness_1 0
+ Enabled_2 0
+ Enabled_3 0
+ Enabled_4 0
+ NormalPower 0.2
+ MudOpacity 0.5
+ MudColor .20 .17 .12 1
+ DirtOpacity 0.5
+}
