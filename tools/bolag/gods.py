@@ -98,14 +98,14 @@ class Gods:
                         P = [pkt(r0, h0, t0), pkt(r0, h0, t1), pkt(r1, h1, t1), pkt(r1, h1, t0)]
                         F.append((P, [nn(k, t0), nn(k, t1), nn(k + 1, t1), nn(k + 1, t0)], [(u0 + (u1 - u0) * ((.5 + a[0] / W * .985) if tecken > 0 else baku(a[0] / max(r0, r1), hoger)), v0 + (v1 - v0) * min(max(a[2] / H, .004), .996)) for a in P]))
             h, r = q[-1]
-            K = [pkt(r, h, t) for t in [t for t, _ in seg[0]][:-1] + ([t for t, _ in seg[1]][:-1] if hel else [2 * pi])]      # samma hörn som ringen, annars syns ett stjärnmönster
+            K = [pkt(r, h, t) for t in [t for t, _ in seg[0]][:-1] + [t for t, _ in seg[1]][:-1]]      # hela kapsylen även på varor utan baksida, samma hörn som ringen
             if n[:2] in ("c_", "k_"):
                 a0, b0, a1, b1 = V["lock"]["uv"]
                 uv = [((a0 + a1) / 2 + (a1 - a0) * .49 * a / r, (b0 + b1) / 2 + (b1 - b0) * .49 * b_ / r) for a, b_, _ in K]
                 K = [(a, b_, h - .002) for a, b_, _ in K]
             else:
                 uv = [((u0 + u1) / 2 + (u1 - u0) * .3 * a / W, v1 - (v1 - v0) * .012) for a, _, _ in K]
-            if tak and (not bak or n[:2] in ("c_", "k_")):
+            if tak:
                 F.append((K, [(0, 0, 1)] * len(K), uv))
             s.lagg(lod, MINNE.setdefault(nyckel, [(np.array(P), np.array(N), uv) for P, N, uv in F]), x, y, z, yaw, tilt)
 
