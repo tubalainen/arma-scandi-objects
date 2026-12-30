@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0A1E54C4DC615384}Assets/Structures/Houses/Nordic/Nat/Data/SO_Stallverk_01_Tak.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

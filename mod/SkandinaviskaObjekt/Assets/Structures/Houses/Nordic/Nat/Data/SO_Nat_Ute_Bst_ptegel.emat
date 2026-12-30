@@ -1,0 +1,3 @@
+MatPBRDecal : "{3DB2A317D1073B80}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_ptegel.emat" {
+ DisableInteriorProbes 1
+}

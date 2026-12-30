@@ -1,0 +1,48 @@
+GenericEntity {
+ ID "B7BC48E22F761C47"
+ components {
+  Hierarchy "{289115C5DA995910}" {
+  }
+ }
+ {
+  GenericEntity : "{7D4DFF0CC57FF971}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Malning_T.et" {
+   ID "D53D84B5BA924164"
+   coords 0 0 0
+  }
+  GenericEntity : "{B4B0FF1588BF4096}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Skyltar_R.et" {
+   ID "783CC34AFB97372B"
+   coords 0 0 0
+  }
+  GenericEntity : "{2DBF530E75944185}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Jordlinor.et" {
+   ID "BCB70D95680FED7D"
+   coords -0.62 0.01 -1.487
+  }
+  GenericEntity : "{603D7C1D1FE4F779}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Gummimatta_Kort.et" {
+   ID "112EC53513C873EF"
+   coords 0.42 0.012 -0.15
+   angles 0 90 0
+  }
+  GenericEntity : "{8363E3B716EA68C0}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Kabeltrumma_Liten.et" {
+   ID "B61EEAB1D8A9111B"
+   components {
+    Hierarchy "{69A67634F45FF162}" {
+    }
+   }
+   coords -1.02 0.01 0.35
+   angles 0 84 0
+  }
+  GenericEntity : "{E678DEB1127E3C68}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Verktygslada.et" {
+   ID "80741956189BA571"
+   components {
+    Hierarchy "{30AE8A7B7B012F08}" {
+    }
+   }
+   coords -0.35 0.01 -1.22
+   angles 0 8 0
+  }
+  LightEntity : "{6B90D8BA27F7E24A}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Ljus_Rum.et" {
+   ID "02054348D8660D29"
+   coords 0 2.85 0
+  }
+ }
+}

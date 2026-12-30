@@ -1,0 +1,7 @@
+MatPBRMulti : "{E68CC6D403E0911A}Assets/Structures/BuildingsParts/Doors/Data/door_garage_e_02_SMALL_EXT_COV_Metal_01.emat" {
+ Color_1 0.045 0.092 0.062 1
+ Color_2 0.04725 0.0966 0.0651 1
+ Color_3 0.04275 0.0874 0.0589 1
+ MudOpacity 0.2
+ DirtOpacity 0.15
+}

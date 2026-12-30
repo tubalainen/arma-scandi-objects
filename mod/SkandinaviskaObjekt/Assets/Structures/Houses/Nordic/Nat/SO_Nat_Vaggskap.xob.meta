@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{27C1B95AD92DCC2D}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Vaggskap.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0F35AFADCA09E8A2}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{59395004DD601F1F}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{E8D8B4F6DE1702C7}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+    MaterialAssignClass "{97272E52CEAEB73E}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{1B20860466FA4492}" {
+     SourceMaterial "SO_Nat_ngra_247D2097C0D9D9C0"
+     AssignedMaterial "{247D2097C0D9D9C0}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_ngra.emat"
+    }
+    MaterialAssignClass "{9898D6DEA798CCDC}" {
+     SourceMaterial "SO_Nat_ngraf_AAE08783BF1E5C8A"
+     AssignedMaterial "{AAE08783BF1E5C8A}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_ngraf.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Nat_Vaggskap {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Nat_Vaggskap {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Nat_Vaggskap_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "DF2403905F4A1BA9"
+ components {
+  MeshObject "{5C085090CF81D55C}" {
+   Object "{C7DB796DA75A41FF}Assets/Structures/Houses/Nordic/Nat/SO_Nat_Nat_S.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{1831226AC3E9F0F1}" {
+  }
+ }
+}

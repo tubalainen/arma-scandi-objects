@@ -1,0 +1,9 @@
+MatPBRMulti : "{F9A043026780321C}Assets/Structures/Infrastructure/Power/TransformerStation_E_01/Data/TransformerStation_01_EXT_Roof.emat" {
+ Enabled_4 1
+ Color_4 0.2346 0.2296 0.2146 1
+ BCR_4 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_4 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_4 1
+ Metalness_4 0
+ DirtOpacity 0.5
+}

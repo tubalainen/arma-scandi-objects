@@ -1,0 +1,21 @@
+MatPBRMulti : "{FBC66C17EA73F6DD}Assets/Structures/Infrastructure/Power/TransformerSubstation_01/Data/TransformerSubstation_01_Details_Interior.emat" {
+ Color_1 0.1665 0.198 0.1575 1
+ BCR_1 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_1 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_1 1.4
+ Metalness_1 0
+ Enabled_2 1
+ Color_2 0.185 0.22 0.175 1
+ BCR_2 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_2 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_2 1.4
+ Metalness_2 0
+ Enabled_3 1
+ Color_3 0.1757 0.209 0.1662 1
+ BCR_3 "{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds"
+ NMO_3 "{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds"
+ Roughness_3 1.4
+ Metalness_3 0
+ MudOpacity 0.15
+ GlobalMCRMap "{F16628997577A9F8}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_Skap_MCR.edds"
+}

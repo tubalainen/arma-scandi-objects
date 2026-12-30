@@ -1,0 +1,45 @@
+MatPBRMulti : "{E4BFD3BDADD7E953}Assets/Structures/Infrastructure/Power/TransformerSubstation_01/Data/TransformerSubstation_01_Walls.emat" {
+ Color_1 0.33 0.142 0.097 1
+ BCR_1 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_1 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ Roughness_1 1
+ Metalness_1 0
+ UVTransform_1 MatUVTransform "{2FE82E367E4A04CD}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_2 1
+ Color_2 0.3069 0.1321 0.09021 1
+ BCR_2 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_2 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ Roughness_2 1
+ Metalness_2 0
+ UVTransform_2 MatUVTransform "{99872B8A8DE844DC}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_3 1
+ Color_3 0.3201 0.1377 0.09409 1
+ BCR_3 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_3 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ Roughness_3 1
+ Metalness_3 0
+ UVTransform_3 MatUVTransform "{770376FBEBBCAA37}" {
+  TilingU 1
+  TilingV 1
+ }
+ Enabled_4 1
+ Color_4 0.3135 0.1349 0.09215 1
+ BCR_4 "{63A5BA526E991FD8}Assets/_SharedData/Brick/ST_Bricks_Clean_01_BCR.edds"
+ NMO_4 "{5B7D01C0B7EE4D46}Assets/_SharedData/Brick/ST_Bricks_Clean_01_NMO.edds"
+ Roughness_4 1
+ Metalness_4 0
+ UVTransform_4 MatUVTransform "{50D8998E82CD3A01}" {
+  TilingU 1
+  TilingV 1
+ }
+ MudOpacity 0.12
+ MudColor 0.16 0.15 0.13 1
+ DirtOpacity 0.25
+ DirtColor 0.128 0.12 0.104 1
+}

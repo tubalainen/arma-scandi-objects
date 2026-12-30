@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4EA59A6709790624}Assets/Structures/Houses/Nordic/Nat/Data/SO_Nat_nsten2.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,15 @@
+MatPBRMulti : "{B99D5217E65DF80D}Assets/Structures/Infrastructure/Power/TransformerSubstation_01/Data/TransformerSubstation_01_Interior.emat" {
+ Enabled_2 1
+ Color_2 0.42 0.42 0.355 1
+ BCR_2 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_2 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_2 1
+ Metalness_2 0
+ Enabled_4 1
+ Color_4 0.336 0.336 0.284 1
+ BCR_4 "{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds"
+ NMO_4 "{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds"
+ Roughness_4 1
+ Metalness_4 0
+ MudOpacity 0.2
+}
