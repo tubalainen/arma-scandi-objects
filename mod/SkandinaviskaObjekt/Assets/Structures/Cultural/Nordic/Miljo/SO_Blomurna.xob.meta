@@ -3,21 +3,21 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{9B440152EE52F5CC}" {
-     SourceMaterial "SO_Miljo_FontJarnKant_825B4AFBFB5D2CA0"
-     AssignedMaterial "{825B4AFBFB5D2CA0}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarnKant.emat"
+    MaterialAssignClass "{B06A207501712480}" {
+     SourceMaterial "SO_Miljo_FontJarnKant_Park_D226999CF5870E27"
+     AssignedMaterial "{D226999CF5870E27}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarnKant_Park.emat"
     }
-    MaterialAssignClass "{8BF3C334F756CED8}" {
-     SourceMaterial "SO_Miljo_FontJarn_B5A2AAEFC683B019"
-     AssignedMaterial "{B5A2AAEFC683B019}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarn.emat"
+    MaterialAssignClass "{F64E183B6392D2B4}" {
+     SourceMaterial "SO_Miljo_FontJarn_Park_67F5EAD63FB25310"
+     AssignedMaterial "{67F5EAD63FB25310}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontJarn_Park.emat"
     }
-    MaterialAssignClass "{2604C3A4959ED051}" {
-     SourceMaterial "SO_Miljo_FontSten_91512857D64A1A0A"
-     AssignedMaterial "{91512857D64A1A0A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten.emat"
+    MaterialAssignClass "{1D9AF39B18C83995}" {
+     SourceMaterial "SO_Miljo_FontSten_Park_9F2A26C8158AEC76"
+     AssignedMaterial "{9F2A26C8158AEC76}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontSten_Park.emat"
     }
-    MaterialAssignClass "{6A2BD0A1D446B926}" {
-     SourceMaterial "SO_Miljo_TorgJord_5F730A1609E342AD"
-     AssignedMaterial "{5F730A1609E342AD}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJord.emat"
+    MaterialAssignClass "{00192896A0CC4DA0}" {
+     SourceMaterial "SO_Miljo_TorgJord_Park_52E2DE9B667F67C4"
+     AssignedMaterial "{52E2DE9B667F67C4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJord_Park.emat"
     }
    }
    MeshParams {

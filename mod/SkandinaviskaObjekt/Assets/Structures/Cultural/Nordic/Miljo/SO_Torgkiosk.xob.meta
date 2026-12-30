@@ -1,0 +1,68 @@
+MetaFileClass {
+ Name "{784F09B0D4A7F425}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgkiosk.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6FDAB3456E3B7A86}" {
+     SourceMaterial "SO_Miljo_ResGranit_Residens_918570C373B976E0"
+     AssignedMaterial "{918570C373B976E0}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranit_Residens.emat"
+    }
+    MaterialAssignClass "{CA159A069EF97F4B}" {
+     SourceMaterial "SO_Miljo_ResPlat_Residens_1B551F9BABE98634"
+     AssignedMaterial "{1B551F9BABE98634}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResPlat_Residens.emat"
+    }
+    MaterialAssignClass "{F048466C90612F33}" {
+     SourceMaterial "SO_Miljo_ResRuta_28A20EAE64282679"
+     AssignedMaterial "{28A20EAE64282679}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResRuta.emat"
+    }
+    MaterialAssignClass "{E4BC136BB1166D63}" {
+     SourceMaterial "SO_Miljo_ResVit_Residens_C7E92A3484903178"
+     AssignedMaterial "{C7E92A3484903178}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResVit_Residens.emat"
+    }
+    MaterialAssignClass "{7C5B6C00DB7AAD90}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Residens_CBC122F029855B73"
+     AssignedMaterial "{CBC122F029855B73}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Residens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgkiosk {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torgkiosk {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torgkiosk_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,94 @@
+MetaFileClass {
+ Name "{35B131E33F774297}Assets/Structures/Cultural/Nordic/Miljo/SO_Vindskydd.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0BFE4E45946ACA7D}" {
+     SourceMaterial "SO_Miljo_BroTra_Vatten_FA4BAD4CF60745B1"
+     AssignedMaterial "{FA4BAD4CF60745B1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BroTra_Vatten.emat"
+    }
+    MaterialAssignClass "{FB46D5B3355D3C9C}" {
+     SourceMaterial "SO_Miljo_ByVara_5CB3272A7671D77A"
+     AssignedMaterial "{5CB3272A7671D77A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ByVara.emat"
+    }
+    MaterialAssignClass "{78DAC1E1A906CCA2}" {
+     SourceMaterial "SO_Miljo_FogMossa_2722C9321A75ECD3"
+     AssignedMaterial "{2722C9321A75ECD3}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FogMossa.emat"
+    }
+    MaterialAssignClass "{C36A04952FD321D4}" {
+     SourceMaterial "SO_Miljo_GardTraLjus_Vatten_26DEE54AD3ECDE35"
+     AssignedMaterial "{26DEE54AD3ECDE35}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraLjus_Vatten.emat"
+    }
+    MaterialAssignClass "{52AF5B45B2FC8081}" {
+     SourceMaterial "SO_Miljo_GardTraMork_Vatten_B262B136A9125C3B"
+     AssignedMaterial "{B262B136A9125C3B}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTraMork_Vatten.emat"
+    }
+    MaterialAssignClass "{C242C054CC6F21F0}" {
+     SourceMaterial "SO_Miljo_GardTra_Vatten_76853C33390F0F52"
+     AssignedMaterial "{76853C33390F0F52}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_GardTra_Vatten.emat"
+    }
+    MaterialAssignClass "{D397C7E5E85AE7A9}" {
+     SourceMaterial "SO_Miljo_RestStenRod_Vatten_83971E0BDEA5C58D"
+     AssignedMaterial "{83971E0BDEA5C58D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestStenRod_Vatten.emat"
+    }
+    MaterialAssignClass "{580637854296ABC9}" {
+     SourceMaterial "SO_Miljo_RestSten_Vatten_C0EAAF4B3108384A"
+     AssignedMaterial "{C0EAAF4B3108384A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_RestSten_Vatten.emat"
+    }
+    MaterialAssignClass "{E1EE6E1F84B25931}" {
+     SourceMaterial "SO_Miljo_TimmerMork_Vatten_774AF5F7D404427F"
+     AssignedMaterial "{774AF5F7D404427F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TimmerMork_Vatten.emat"
+    }
+    MaterialAssignClass "{768D5F8F55283105}" {
+     SourceMaterial "SO_Miljo_Timmer_Vatten_E3944BB3D5DB7AAC"
+     AssignedMaterial "{E3944BB3D5DB7AAC}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Timmer_Vatten.emat"
+    }
+    MaterialAssignClass "{AAAD5AB59FB0A27E}" {
+     SourceMaterial "SO_Miljo_Torv_BC945E0CCED88E65"
+     AssignedMaterial "{BC945E0CCED88E65}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Torv.emat"
+    }
+    MaterialAssignClass "{FE41CD9F1F0B35C4}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{2ABCABCC03951692}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGrasMark.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Vindskydd {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Vindskydd {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Vindskydd_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

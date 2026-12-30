@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{E015CBFA66654433}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgfontan.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{854D79F874B8749B}" {
+     SourceMaterial "SO_Miljo_ResGranitRod_Residens_0FE677909C9492C1"
+     AssignedMaterial "{0FE677909C9492C1}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranitRod_Residens.emat"
+    }
+    MaterialAssignClass "{48862C9463000E40}" {
+     SourceMaterial "SO_Miljo_ResGranitVat_Residens_061ACA32000E1319"
+     AssignedMaterial "{061ACA32000E1319}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranitVat_Residens.emat"
+    }
+    MaterialAssignClass "{E6C5F57B4DA6CF07}" {
+     SourceMaterial "SO_Miljo_ResGranit_Residens_918570C373B976E0"
+     AssignedMaterial "{918570C373B976E0}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResGranit_Residens.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgfontan {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torgfontan {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torgfontan_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

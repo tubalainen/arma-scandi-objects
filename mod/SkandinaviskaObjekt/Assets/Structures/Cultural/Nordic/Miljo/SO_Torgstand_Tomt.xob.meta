@@ -1,0 +1,58 @@
+MetaFileClass {
+ Name "{25BE7D6B4262367F}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgstand_Tomt.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{91D7D8BBE1B94AB6}" {
+     SourceMaterial "SO_Miljo_TorgTra_Torg2_53B524D99839770C"
+     AssignedMaterial "{53B524D99839770C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgTra_Torg2.emat"
+    }
+    MaterialAssignClass "{89CA335E874B8920}" {
+     SourceMaterial "SO_Miljo_TorgVara_88378126F90E153F"
+     AssignedMaterial "{88378126F90E153F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgVara.emat"
+    }
+    MaterialAssignClass "{32313503804EDC04}" {
+     SourceMaterial "SO_Miljo_TorgZink_Torg2_C928B45DAB9D2D03"
+     AssignedMaterial "{C928B45DAB9D2D03}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgZink_Torg2.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgstand_Tomt {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Torgstand_Tomt {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Torgstand_Tomt_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

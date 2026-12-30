@@ -1,0 +1,611 @@
+EffectDef {
+ Version 2
+ Emitters {
+  EmitterDef Bubbel_0 {
+   ConeAngle 360 0 24
+   MaxNum 26
+   BirthRate 40
+   Offset -3.700 0.820 0.100
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.012
+   SizeRND 0.005
+   Velocity 0.7
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.19
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_0_0 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -3.685 0.361 0.541
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_0_0 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset -3.685 0.361 0.541
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_0_1 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -3.322 0.361 0.336
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_0_2 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -3.313 0.361 -0.041
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_0_2 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset -3.313 0.361 -0.041
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_0_3 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -3.565 0.361 -0.299
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_0_4 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -4.040 0.361 -0.185
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_0_4 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset -4.040 0.361 -0.185
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_0_5 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -4.133 0.361 0.118
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Bubbel_1 {
+   ConeAngle 360 0 24
+   MaxNum 26
+   BirthRate 40
+   Offset 0.250 1.200 -0.120
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.012
+   SizeRND 0.005
+   Velocity 0.7
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.19
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_1_0 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 0.176 0.361 0.418
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_1_0 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset 0.176 0.361 0.418
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_1_1 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 0.664 0.361 0.153
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_1_2 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 0.718 0.361 -0.257
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_1_2 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset 0.718 0.361 -0.257
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_1_3 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 0.361 0.361 -0.600
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_1_4 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -0.089 0.361 -0.521
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_1_4 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset -0.089 0.361 -0.521
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_1_5 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset -0.207 0.361 -0.121
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Bubbel_2 {
+   ConeAngle 360 0 24
+   MaxNum 26
+   BirthRate 40
+   Offset 4.000 0.640 0.140
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.012
+   SizeRND 0.005
+   Velocity 0.7
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.19
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_2_0 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 4.024 0.361 0.523
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_2_0 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset 4.024 0.361 0.523
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_2_1 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 4.334 0.361 0.314
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_2_2 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 4.332 0.361 0.009
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_2_2 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset 4.332 0.361 0.009
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_2_3 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 4.117 0.361 -0.254
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Droppar_2_4 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 3.716 0.361 -0.094
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+  EmitterDef Ring_2_4 {
+   ConeAngle 360 0 0
+   Angles 90 0 0
+   LodMin 0
+   LodMax 0
+   Material "{6D8DAF391C7CCBD0}Particles/Nordic/Data/SO_Fontan_Ring.emat"
+   BillboardingType None
+   Velocity 0
+   GravityMultiply 0
+   MaxNum 6
+   BirthRate 2.4
+   BirthRateRND 0.5
+   Offset 3.716 0.361 -0.094
+   SizeMultiplier 0.42
+   SizeRND 0.12
+   Lifetime 1.5
+   Alpha {
+    0 0 0.12 0.5 0.5 0.22 1 0
+   }
+   Size {
+    0 0.08 1 1
+   }
+  }
+  EmitterDef Droppar_2_5 {
+   ConeAngle 360 0 40
+   MaxNum 9
+   BirthRate 22
+   Offset 3.640 0.361 0.131
+   LodMin 0
+   LodMax 0
+   Material "{F0D5A45451682423}Particles/Nordic/Data/SO_Fontan_Droppe.emat"
+   SizeMultiplier 0.01
+   SizeRND 0.005
+   Velocity 0.6
+   VelocityRND 0.3
+   GravityMultiply 1
+   Lifetime 0.16
+   LifetimeRND 0.05
+   Alpha {
+    0 0.7 0.7 0.6 1 0
+   }
+  }
+ }
+}

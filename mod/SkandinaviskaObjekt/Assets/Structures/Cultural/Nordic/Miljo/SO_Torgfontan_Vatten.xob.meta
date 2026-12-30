@@ -1,0 +1,38 @@
+MetaFileClass {
+ Name "{0A325916D864273D}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgfontan_Vatten.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{41EE2A8118AF31C7}" {
+     SourceMaterial "SO_Miljo_FontFilm_10FBCC72961A52E9"
+     AssignedMaterial "{10FBCC72961A52E9}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontFilm.emat"
+    }
+    MaterialAssignClass "{C4B5B6DCCD929961}" {
+     SourceMaterial "SO_Miljo_FontStrale_602E2CEDD07F6A4F"
+     AssignedMaterial "{602E2CEDD07F6A4F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontStrale.emat"
+    }
+    MaterialAssignClass "{F8648EB40446F3B5}" {
+     SourceMaterial "SO_Miljo_FontVatten_875C7360CC5F37A4"
+     AssignedMaterial "{875C7360CC5F37A4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_FontVatten.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Torgfontan_Vatten {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

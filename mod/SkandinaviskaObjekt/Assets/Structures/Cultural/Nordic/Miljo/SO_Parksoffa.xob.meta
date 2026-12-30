@@ -3,17 +3,17 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{7183EF9BE88F8E08}" {
-     SourceMaterial "SO_Miljo_SoffaTra_2D3ADE23EF956118"
-     AssignedMaterial "{2D3ADE23EF956118}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTra.emat"
+    MaterialAssignClass "{E311E1C36CD71CD7}" {
+     SourceMaterial "SO_Miljo_SoffaTra_Park_18E01395C0C23FC3"
+     AssignedMaterial "{18E01395C0C23FC3}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTra_Park.emat"
     }
-    MaterialAssignClass "{8190C33EB2099BC5}" {
-     SourceMaterial "SO_Miljo_TorgJarnKant_B1C01F2286F8143C"
-     AssignedMaterial "{B1C01F2286F8143C}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant.emat"
+    MaterialAssignClass "{A14CED1ABF6E23C9}" {
+     SourceMaterial "SO_Miljo_TorgJarnKant_Park_57EB4C9007CBDA59"
+     AssignedMaterial "{57EB4C9007CBDA59}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarnKant_Park.emat"
     }
-    MaterialAssignClass "{545A30D4F372E81A}" {
-     SourceMaterial "SO_Miljo_TorgJarn_FFF13E26C54038E4"
-     AssignedMaterial "{FFF13E26C54038E4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn.emat"
+    MaterialAssignClass "{590CCDDFFD79A16C}" {
+     SourceMaterial "SO_Miljo_TorgJarn_Park_9A450B4ADB2B74EF"
+     AssignedMaterial "{9A450B4ADB2B74EF}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn_Park.emat"
     }
    }
    MeshParams {
