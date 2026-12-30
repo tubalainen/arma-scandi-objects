@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "3FFA2FAE383174A9"
+ components {
+  MeshObject "{B91A82B80093F876}" {
+   Object "{CAF4D88CCA6F6789}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Village_E_A_LEFT_EXT_COV_B.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{E586A27C0F97E03C}" {
+  }
+ }
+}

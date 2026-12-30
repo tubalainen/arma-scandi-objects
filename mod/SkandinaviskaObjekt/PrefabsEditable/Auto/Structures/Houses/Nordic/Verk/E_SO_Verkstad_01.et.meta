@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F669241798E63604}PrefabsEditable/Auto/Structures/Houses/Nordic/Verk/E_SO_Verkstad_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

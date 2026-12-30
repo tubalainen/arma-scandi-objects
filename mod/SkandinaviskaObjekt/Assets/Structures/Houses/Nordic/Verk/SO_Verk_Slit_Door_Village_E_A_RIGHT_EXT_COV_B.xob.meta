@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{FC68B1A992D3A660}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Village_E_A_RIGHT_EXT_COV_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{50256458A820E71E}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{10E310B8480461ED}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pdekal.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Slit_Door_Village_E_A_RIGHT_EXT_COV_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{8DA0498B840F246B}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_G.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D056D78979EEB829}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{BE68056361B4E5EA}" {
+     SourceMaterial "SO_Bst_pgolv_6E556AC35B8519CB"
+     AssignedMaterial "{6E556AC35B8519CB}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pgolv.emat"
+    }
+    MaterialAssignClass "{4FF77B6D65B46AB0}" {
+     SourceMaterial "SO_Bst_pinne_EB543EE07BC04BF0"
+     AssignedMaterial "{EB543EE07BC04BF0}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pinne.emat"
+    }
+    MaterialAssignClass "{4C22F8126DA7E2BA}" {
+     SourceMaterial "SO_Bst_pplat_A438C030330BDF59"
+     AssignedMaterial "{F7D90F392B41EB35}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pplat.emat"
+    }
+    MaterialAssignClass "{C0B6E8B0B894EB7F}" {
+     SourceMaterial "SO_Bst_pputs_C061E9E4B514F4C3"
+     AssignedMaterial "{FFB9B382BD59FD7E}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pputs.emat"
+    }
+    MaterialAssignClass "{E98C01B0A677D77D}" {
+     SourceMaterial "SO_Bst_pputsl_82DB6CF159A714E7"
+     AssignedMaterial "{65C41A7B011B4E73}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pputsl.emat"
+    }
+    MaterialAssignClass "{1B2DB529D6A98F4E}" {
+     SourceMaterial "SO_Bst_pstig_650CC9910932D044"
+     AssignedMaterial "{650CC9910932D044}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pstig.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Slit_G {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

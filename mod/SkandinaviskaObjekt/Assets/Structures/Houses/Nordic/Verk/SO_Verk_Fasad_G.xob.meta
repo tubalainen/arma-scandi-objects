@@ -1,0 +1,84 @@
+MetaFileClass {
+ Name "{47988F74F6458EA7}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Fasad_G.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{DB770B216EF70F56}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{75658B48646CEFEA}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{006734DFE3474B00}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{4F35959C666AB52E}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{5DA3240B528283F6}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{152F0301C53C2E71}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_stal.emat"
+    }
+    MaterialAssignClass "{0CC0D688F09C255B}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{39A4CA841251E3FD}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{CD0B8C7AEF43F1C0}" {
+     SourceMaterial "SO_Verk_vband_D20A6514EA64CEDC"
+     AssignedMaterial "{BE16CD3F013A1E1C}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Verk_vband.emat"
+    }
+    MaterialAssignClass "{6678557484F4A11E}" {
+     SourceMaterial "SO_Verk_vbla_42E8A8928FE50469"
+     AssignedMaterial "{0F736B75574CC12E}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Verk_vbla.emat"
+    }
+    MaterialAssignClass "{6E80573BAC6C4503}" {
+     SourceMaterial "SO_Verk_vgraf_A07B220F753A2A75"
+     AssignedMaterial "{7EFF70BA69CA2BF9}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Verk_vgraf.emat"
+    }
+    MaterialAssignClass "{EC7A3BFC04A51806}" {
+     SourceMaterial "SO_Verk_vslat_ECC9B5CBA0551D9B"
+     AssignedMaterial "{ECC9B5CBA0551D9B}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vslat.emat"
+    }
+    MaterialAssignClass "{085E7FB61DEFCD0A}" {
+     SourceMaterial "SO_Verk_vsock_A91817A4CB7967A4"
+     AssignedMaterial "{3084EDD44928C07B}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Verk_vsock.emat"
+    }
+    MaterialAssignClass "{C8F4F525A6C9FA9A}" {
+     SourceMaterial "SO_Verk_vtak_49BB71CC0B563A29"
+     AssignedMaterial "{2D5EBCD7F2D49D0E}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Verk_vtak.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Fasad_G {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Verk_Fasad_G {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Verk_Fasad_G_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

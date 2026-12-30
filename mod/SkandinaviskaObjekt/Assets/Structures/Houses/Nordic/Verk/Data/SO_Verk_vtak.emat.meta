@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{49BB71CC0B563A29}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vtak.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "A50A4FA112850762"
+ components {
+  MeshObject "{A2EB6D578CC90179}" {
+   Object "{EEFC40E86E0F28C9}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Kalender.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{A75DE9AECD74CF7C}" {
+  }
+ }
+}

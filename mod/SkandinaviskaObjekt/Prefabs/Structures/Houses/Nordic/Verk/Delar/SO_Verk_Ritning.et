@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "17CE8EDC1C1D2710"
+ components {
+  MeshObject "{8DD4D7CE3DB44186}" {
+   Object "{472F22EBDCF0D59E}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Ritning.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{004DBFA61463E2F7}" {
+  }
+ }
+}

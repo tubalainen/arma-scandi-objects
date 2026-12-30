@@ -1,0 +1,21 @@
+StaticModelEntity : "{A043033D99A05893}Prefabs/Structures/Industrial/Houses/Workshop_02/Dst/Workshop_02_ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{F9D7FADE85C5FE12}" {
+     SourceMaterial "workshop02_INT_Ruin"
+     AssignedMaterial "{A7449D345070E152}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_03_Ruin_Inne.emat"
+    }
+    MaterialAssignClass "{A62BE6F42A5CC850}" {
+     SourceMaterial "workshop_02_Base"
+     AssignedMaterial "{540D3F712C7B4626}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_03_Ute.emat"
+    }
+    MaterialAssignClass "{EC5E5099D5C47BC9}" {
+     SourceMaterial "workshop_02_EXT_Ruin"
+     AssignedMaterial "{6C497B09A6DF308B}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_03_Ruin_Vagg.emat"
+    }
+   }
+  }
+ }
+}

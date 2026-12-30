@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FEC4A821BCFA3CF4}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Affisch_Vinter.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

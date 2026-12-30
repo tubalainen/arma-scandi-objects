@@ -1,0 +1,379 @@
+SCR_DestructibleBuildingEntity : "{9ADAB35CF5DC7EA8}Prefabs/Structures/Houses/Nordic/Verk/SO_Verkstad_02.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{3B0F2B925D30F17F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Däckhotell, garage (tyre storage)"
+    m_Image "{AE2FC2649080CB5E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Verkstad_02.edds"
+    m_aAuthoredLabels {
+     401100 105
+    }
+    m_aAutoLabels {
+     THEME_HOUSES ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7656F4616A4A4D74}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E700425D529D7267}" {
+     m_iParentID -1
+     m_Mesh "{9124E10DBD44FFC5}Assets/Structures/Industrial/Houses/Workshop_01/Workshop_01_Garage.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D51755329322D919}" {
+     m_iParentID 0
+     m_Mesh "{47988F74F6458EA7}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Fasad_G.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{751E463E71BD4BDC}" {
+     m_iParentID 0
+     m_Mesh "{8DA0498B840F246B}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_G.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{77CD6A0C42E1D73B}" {
+     m_iParentID 0
+     m_Mesh "{935ED8F4713BB34E}Assets/Structures/BuildingsParts/Entry/ConcreteSlope_01_entry.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_entry_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1A896470B6846985}" {
+     m_iParentID 0
+     m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_door_ext_right_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3755215D7088ED38}" {
+     m_iParentID 4
+     m_Mesh "{90344D813BB36313}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DAE224F08705B5B3}" {
+     m_iParentID 5
+     m_Mesh "{CAF4D88CCA6F6789}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Village_E_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1EC3742218E26B6E}" {
+     m_iParentID 0
+     m_Mesh "{FD374F45D37C7A94}Assets/Structures/BuildingsParts/Doors/Door_Garage_E_01/Door_Garage_E_01_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Door_Garage_E_01_A_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7252ED389C8ED518}" {
+     m_iParentID 7
+     m_Mesh "{97347EF4AA6AB64C}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Garage_E_01_A_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0DA96874E283120F}" {
+     m_iParentID 0
+     m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_win_170x142"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{728F8D77E083E11E}" {
+     m_iParentID 9
+     m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_74x126_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CCA0D3B320BD9D9E}" {
+     m_iParentID 9
+     m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_glass_74x126_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9465911D5A9767AD}" {
+     m_iParentID 0
+     m_Mesh "{61A338F622C5AEC6}Assets/Structures/BuildingsParts/Doors/Door_Garage_E_01/Door_Garage_E_01_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Door_Garage_E_01_A_RIGHT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EB2A45A5A05F7D31}" {
+     m_iParentID 12
+     m_Mesh "{1A3BE550B707E9B0}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Garage_E_01_A_RIGHT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{B93304ADBD2C5A9B}" {
+     m_iParentID 0
+     m_Mesh "{7B7BF090DECE3F84}Assets/Structures/BuildingsParts/Entry/ConcreteStairs_01_entry_2m.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_entry_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{6DB397F22F828E47}" {
+     m_iParentID 0
+     m_Mesh ""
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{675270E8EE5BB605}" {
+     m_iParentID 15
+     m_Mesh "{75A8E7B6F06E47C6}Assets/Props/Furniture/LightWall_01/LightWall_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.513 2.623 2.217
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{B7919124E90998D3}" {
+     m_iParentID 15
+     m_Mesh "{D055B781E81BED87}Assets/Structures/BuildingsParts/Electrical/LightSwitch/LightSwitch_02.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.74 1.484 2.217
+     m_vAngles 0 -180 0
+    }
+    SCR_BasePreviewEntry "{ADFA3BC068587E7B}" {
+     m_iParentID 15
+     m_Mesh "{0362A91A995E18ED}Assets/Props/Civilian/SackTruck_01/SackTruck_01.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.569 0.19 -1.76
+     m_vAngles 0 -1.642 0
+    }
+    SCR_BasePreviewEntry "{57DBB6B88D1A4633}" {
+     m_iParentID 15
+     m_Mesh "{70E923811A874D3D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Rum_G.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{211D620DC5DB0EDE}" {
+     m_iParentID 15
+     m_Mesh "{91C54A22A1A2360F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dackstall.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.62 0.19 2.1
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{3C2487CBA40A3144}" {
+     m_iParentID 15
+     m_Mesh "{912675519C77CB93}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.62 0.19 2.1
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{4CE0E47608A90616}" {
+     m_iParentID 15
+     m_Mesh "{2BBCF151CEDCEA9D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dackstall_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.42 0.19 2.1
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{6ED3F99BCCD907DB}" {
+     m_iParentID 15
+     m_Mesh "{D93D64574745A016}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.42 0.19 2.1
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{D9D81D53404FA774}" {
+     m_iParentID 15
+     m_Mesh "{2BBCF151CEDCEA9D}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dackstall_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.55 0.19 -2.1
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{201C56838627CB47}" {
+     m_iParentID 15
+     m_Mesh "{CB7E89248BE27DFB}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_C.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.55 0.19 -2.1
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DA2506E83AB12A14}" {
+     m_iParentID 15
+     m_Mesh "{91C54A22A1A2360F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dackstall.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.4 0.19 -0.55
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{7D4C5F55E5F7392E}" {
+     m_iParentID 15
+     m_Mesh "{D9BB028573EB1899}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Dacklappar_D.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.4 0.19 -0.55
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{C8E643755FC21C8D}" {
+     m_iParentID 15
+     m_Mesh "{E59EE6C99A178C06}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Domkraft.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.55 0.19 -1.75
+     m_vAngles 0 80 0
+    }
+    SCR_BasePreviewEntry "{BA525D657B83A095}" {
+     m_iParentID 15
+     m_Mesh "{A1837F0E5DFA76AA}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Affisch_Vinter.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.35 1.8 -2.215
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A609E8F371CBF223}" {
+     m_iParentID 15
+     m_Mesh "{8897321F593E753F}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Skylt_Rokning.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.9 2.05 2.215
+     m_vAngles 0 180 0
+    }
+    SCR_BasePreviewEntry "{7CCC16B49A299505}" {
+     m_iParentID 15
+     m_Mesh "{B3CB38ACDAB37457}Assets/Structures/Services/Nordic/Brandstation/SO_Bst_Brandslackare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.62 0.49 -2.21
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+ {
+  GameEnvironmentProbeEntity {
+   ID "59F4C44F461FB81C"
+   components {
+    Hierarchy "{F0179925891DB300}" {
+    }
+   }
+  }
+  GenericEntity {
+   ID "C70B800FA71729B8"
+   {
+    GenericEntity {
+     ID "58568DD38D656377"
+     components {
+      Hierarchy "{53F74687B368ABFB}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DD323C5F109"
+     components {
+      Hierarchy "{612AE78C95E98EEB}" {
+       Enabled 1
+      }
+     }
+    }
+    GenericEntity {
+     ID "58568DD38D6563B7"
+     components {
+      Hierarchy "{406407ABD4F25723}" {
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5A3B7C5A38FFB369}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Dorr_Bla_Inne.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

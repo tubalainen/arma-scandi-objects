@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "AD6B638C401AF768"
+ components {
+  MeshObject "{75B0E20DE0A4D9FC}" {
+   Object "{97347EF4AA6AB64C}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_Door_Garage_E_01_A_LEFT_EXT_COV_B.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{25228301F0506EEA}" {
+  }
+ }
+}

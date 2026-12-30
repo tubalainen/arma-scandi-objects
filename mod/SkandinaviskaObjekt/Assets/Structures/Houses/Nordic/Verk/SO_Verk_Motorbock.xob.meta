@@ -1,0 +1,100 @@
+MetaFileClass {
+ Name "{7305171638FF5E5E}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Motorbock.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0EABB72655DA95B6}" {
+     SourceMaterial "SO_Bst_balu_282D1F4A6470EBA2"
+     AssignedMaterial "{282D1F4A6470EBA2}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_balu.emat"
+    }
+    MaterialAssignClass "{EB4D70F702955884}" {
+     SourceMaterial "SO_Bst_bgjut_0FE3A1695E4B5DDD"
+     AssignedMaterial "{0FE3A1695E4B5DDD}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_bgjut.emat"
+    }
+    MaterialAssignClass "{56460692FD12C274}" {
+     SourceMaterial "SO_Bst_bmotbla_25DC4BF53E169E67"
+     AssignedMaterial "{25DC4BF53E169E67}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_bmotbla.emat"
+    }
+    MaterialAssignClass "{238DA425A069940A}" {
+     SourceMaterial "SO_Bst_bmotgron_411849E2F351CD01"
+     AssignedMaterial "{411849E2F351CD01}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_bmotgron.emat"
+    }
+    MaterialAssignClass "{074C8D2964D8811A}" {
+     SourceMaterial "SO_Bst_bolja_EF3076B2AEDAA35C"
+     AssignedMaterial "{EF3076B2AEDAA35C}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_bolja.emat"
+    }
+    MaterialAssignClass "{AFF0C54570D74034}" {
+     SourceMaterial "SO_Bst_brost_CDEED36BBD869E44"
+     AssignedMaterial "{CDEED36BBD869E44}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_brost.emat"
+    }
+    MaterialAssignClass "{96FAEFF3ADCC6792}" {
+     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
+     AssignedMaterial "{C6AF1613E703A843}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pdekal.emat"
+    }
+    MaterialAssignClass "{FF189A43C1392466}" {
+     SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
+     AssignedMaterial "{B1D0AC019136A7E7}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_platsvart.emat"
+    }
+    MaterialAssignClass "{96FBD4318339BCD5}" {
+     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
+     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
+    }
+    MaterialAssignClass "{1763B56930FC97A3}" {
+     SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
+     AssignedMaterial "{F01F4A7695DFB517}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_stal.emat"
+    }
+    MaterialAssignClass "{AA7B2AF6D012718B}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{6938AECE9858C521}" {
+     SourceMaterial "SO_Fsk_gummi_637503D0031F1542"
+     AssignedMaterial "{637503D0031F1542}Assets/Props/Nordic/Forskola/Data/SO_Fsk_gummi.emat"
+    }
+    MaterialAssignClass "{C4EE226F90F28934}" {
+     SourceMaterial "SO_Fsk_lek_C3E2E52D1F233115"
+     AssignedMaterial "{C3E2E52D1F233115}Assets/Props/Nordic/Forskola/Data/SO_Fsk_lek.emat"
+    }
+    MaterialAssignClass "{8BAB8D253E634F14}" {
+     SourceMaterial "SO_Verk_vrodm_AD51B0ED767A6261"
+     AssignedMaterial "{AD51B0ED767A6261}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_vrodm.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Verk_Motorbock {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Verk_Motorbock {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Verk_Motorbock_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

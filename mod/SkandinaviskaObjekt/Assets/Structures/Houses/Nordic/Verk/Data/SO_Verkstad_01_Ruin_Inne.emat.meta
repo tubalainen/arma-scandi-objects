@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{33A08930210885F4}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verkstad_01_Ruin_Inne.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
