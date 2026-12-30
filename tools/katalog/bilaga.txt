@@ -1,0 +1,16 @@
+# Prefabar som finns i modden men inte i Game Master-fliken. Rader: namn (får ha *) | svenska | engelska
+# + = går bra att placera ut själv,  - = hör till ett hus och ska inte läggas ut för sig
++ SO_Fontan_01_Torr | Fontän 1 utan vatten. | Fountain 1 without water.
++ SO_Blomurna_Tom | Blomurna utan växter. | Flower urn without plants.
++ SO_Rabatt_*_Tom | Rabatterna (rund, rak, hörn, ände) utan växter. | The flower beds (round, straight, corner, end) without plants.
++ SO_Skola_Text_* | Skolans klotter, ett dekaltryck per text. Läggs mot en vägg. | The school's graffiti, one decal per text. Place it against a wall.
++ SO_Skola_Anslag? | Tre uppsättningar anslag från skolans korridorer. | Three sets of notices from the school corridors.
++ SO_Fsk_Lysror, SO_Fsk_Mobil, SO_Fsk_Vimplar | Förskolans taklampa, hängande mobil och vimpelrad. De hänger från taket. | The preschool's ceiling light, hanging mobile and bunting. They hang from the ceiling.
++ SO_Butik_Frysvaror | Varor till butikens frysdisk. | Goods for the shop's freezer.
+- *_Ruin* | Husens raserade utseende. Spelet byter till dem själv när ett hus förstörs. | The destroyed version of each building. The game switches to them when a building is destroyed.
+- *furniture* | Husens möblering. Följer med när du placerar huset. | The furniture in each building. It comes with the building.
+- *Dorr*, *Door*, *Innerdorr*, *dorr, SO_Bathus_Port, *Grindblad | Dörrar, portar och grindblad som redan sitter i husen och grindarna. | Doors, gates and gate leaves already fitted in the buildings and gates.
+- SO_Bensin_I_* | Bensinmackens inredning, i delar. | The petrol station's interior, in parts.
+- SO_Fabrik_* | Fabrikens tak över entré och lastkaj, skylt och ventilation. | The factory's entrance and loading canopies, sign and ventilation.
+- SO_Fsk_Altan, SO_Fsk_Entre, SO_Fsk_Fasad, SO_Fsk_Fonster, SO_Fsk_Rum, SO_Fsk_Dekal_*, SO_Forskola_01_Inredning | Förskolans byggdelar. | Building parts of the preschool.
+- SO_*_Sv, SO_Flagga, SO_Vimpel, SO_Busskur_Ruta, SO_Telefonkiosk_Glas, SO_Gatlykta_Glas | Grundprefabar och smådelar som andra objekt bygger på. | Base prefabs and small parts used by other objects.

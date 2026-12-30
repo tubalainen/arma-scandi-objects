@@ -3329,24 +3329,24 @@
    "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob",
    "matt_kalla": "läst ur modellfilen",
    "mins": [
-    -2.12,
+    -2.29,
     -1.1,
-    -2.12
+    -2.29
    ],
    "maxs": [
-    2.12,
+    2.29,
     2.355,
-    2.12
+    2.29
    ],
-   "bredd_x": 4.2,
-   "djup_z": 4.2,
+   "bredd_x": 4.6,
+   "djup_z": 4.6,
    "hojd": 2.4,
    "grund_m": 1.1,
    "centrum_xz": [
     0.0,
     0.0
    ],
-   "yta_m2": 18,
+   "yta_m2": 21,
    "svenskt_namn": "Fontän, gjutjärn",
    "kategori": "objekt",
    "osm": [
@@ -3375,24 +3375,24 @@
    "modell": "Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan.xob",
    "matt_kalla": "läst ur modellfilen",
    "mins": [
-    -2.12,
+    -2.29,
     -1.1,
-    -2.12
+    -2.29
    ],
    "maxs": [
-    2.12,
+    2.29,
     2.355,
-    2.12
+    2.29
    ],
-   "bredd_x": 4.2,
-   "djup_z": 4.2,
+   "bredd_x": 4.6,
+   "djup_z": 4.6,
    "hojd": 2.4,
    "grund_m": 1.1,
    "centrum_xz": [
     0.0,
     0.0
    ],
-   "yta_m2": 18,
+   "yta_m2": 21,
    "svenskt_namn": "Fontän, avstängd med höstlöv",
    "kategori": "objekt",
    "osm": [
@@ -8972,22 +8972,6 @@
    "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Rum.et",
    "guid": "D05B224CC446A617",
    "resurs": "{D05B224CC446A617}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Rum.et",
-   "publik": true,
-   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
-  },
-  {
-   "namn": "SO_Fsk_Trappa_Bak",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Bak.et",
-   "guid": "4259C8728FC031E5",
-   "resurs": "{4259C8728FC031E5}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Bak.et",
-   "publik": true,
-   "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
-  },
-  {
-   "namn": "SO_Fsk_Trappa_Fram",
-   "prefab": "Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Fram.et",
-   "guid": "76946CFC5C37B305",
-   "resurs": "{76946CFC5C37B305}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Fram.et",
    "publik": true,
    "typ": "förskolans möbler, skyltar, staket och gårdssaker, ingår i huset eller gården, kan placeras för sig"
   },
