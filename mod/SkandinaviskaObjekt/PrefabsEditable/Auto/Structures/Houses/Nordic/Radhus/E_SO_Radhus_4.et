@@ -1796,13 +1796,6 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "A7E4B04DBACD1381"
-     components {
-      Hierarchy "{417659A7B9AF26A8}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "DB7CBF35D07D7CD8"
      components {
       Hierarchy "{1C12301E31C671BF}" {
@@ -2046,6 +2039,20 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      ID "116F477DCFFB045F"
      components {
       Hierarchy "{4C549FBF9153E6FD}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2179DC654C482DC4"
+     components {
+      Hierarchy "{611DB762C5E03DFA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "012139B22195F2A1"
+     components {
+      Hierarchy "{ABD3F3862315BC83}" {
       }
      }
     }
@@ -2536,13 +2543,6 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "91E08C1D166EAC34"
-     components {
-      Hierarchy "{4B01C62AD300F72D}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "EDA57D656E820E67"
      components {
       Hierarchy "{1500466F76270F13}" {
@@ -2793,6 +2793,20 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      ID "B7E4476AD186ED73"
      components {
       Hierarchy "{22F2966DA40EAD5B}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "F4067BCD16DC04A9"
+     components {
+      Hierarchy "{A9E8862C12EB666A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "47612519166310EF"
+     components {
+      Hierarchy "{04DFFF4593B69909}" {
       }
      }
     }
@@ -3283,13 +3297,6 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "AAFD51B7810AD2F7"
-     components {
-      Hierarchy "{E37DD2DF62C6A642}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "872CEB063A88A1AE"
      components {
       Hierarchy "{71713FBB35DDD680}" {
@@ -3533,6 +3540,20 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      ID "437A66D3C81838E6"
      components {
       Hierarchy "{634863FD370FCCF5}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "5672F2743B609C99"
+     components {
+      Hierarchy "{532DE17B19E2CF18}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "2C513F7C7757D884"
+     components {
+      Hierarchy "{D4451AE50164C061}" {
       }
      }
     }
@@ -4023,13 +4044,6 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "EC46C7E279772A68"
-     components {
-      Hierarchy "{0523B985D13BBB62}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "56933AC6718006D2"
      components {
       Hierarchy "{473245CB9192B6F5}" {
@@ -4280,6 +4294,20 @@ SCR_DestructibleBuildingEntity : "{1B3F8776164164AA}Prefabs/Structures/Houses/No
      ID "28EB49235ECCF5E6"
      components {
       Hierarchy "{21920EF70D76E27E}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "36E6C25BA0B92304"
+     components {
+      Hierarchy "{6EE15492C827D477}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "F885AD3CB4981F9D"
+     components {
+      Hierarchy "{7F42044978D4BBCB}" {
       }
      }
     }

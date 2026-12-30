@@ -511,27 +511,6 @@ SCR_DestructibleBuildingEntity : "{1987DCCD622E0AC2}Prefabs/Structures/Commercia
      }
     }
     GenericEntity {
-     ID "8A33735154C17372"
-     components {
-      Hierarchy "{E620E9921AAD35D0}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "32D861DE135653C5"
-     components {
-      Hierarchy "{40EC52ECB063594A}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "74D44717BDBB4EFC"
-     components {
-      Hierarchy "{251FE75C26253DB9}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "119022B38D8DB012"
      components {
       Hierarchy "{577A7127667E531C}" {

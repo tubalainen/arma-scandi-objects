@@ -508,7 +508,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
     }
     SCR_BasePreviewEntry "{FCA98B002BD1A7BB}" {
      m_iParentID 0
-     m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
+     m_Mesh "{E36FE07C93655C75}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_01_A_EXT_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -518,15 +518,25 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
     }
     SCR_BasePreviewEntry "{E75FF4E867F4E68E}" {
      m_iParentID 49
-     m_Mesh "{E79783BD4DB8C9C8}Assets/Structures/BuildingsParts/Doors/Door_Cowshed_E_01/Door_Cowshed_Right_EXT_COV_B.xob"
+     m_Mesh "{EEB1713C9B4B6888}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_01_RIGHT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_RIGHT"
+     m_iPivotID "Socket_Door_Right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{E6E3D8144C92102D}" {
+     m_iParentID 49
+     m_Mesh "{ED2F500AB16EFD41}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_01_LEFT_EXT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "Socket_Door_Left"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D4887FAD78DC88EB}" {
      m_iParentID 0
      m_Mesh "{8187820E9919C6AC}Assets/Structures/BuildingsParts/Doors/DoorFrame_hayloft_Woodgate_EXT_B.xob"
      m_Flags 0
@@ -536,8 +546,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition -8 0.15 4.9
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D4887FAD78DC88EB}" {
-     m_iParentID 51
+    SCR_BasePreviewEntry "{0C6510972644E270}" {
+     m_iParentID 52
      m_Mesh "{B03F0225A384A2BE}Assets/Structures/BuildingsParts/Doors/Door_Hayloft_E_01/Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -546,8 +556,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{0C6510972644E270}" {
-     m_iParentID 51
+    SCR_BasePreviewEntry "{99DF18531D32849A}" {
+     m_iParentID 52
      m_Mesh "{224165168E2995B0}Assets/Structures/BuildingsParts/Doors/Door_Hayloft_E_01/Door_hayloft_woodgate_LEFT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -556,7 +566,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{99DF18531D32849A}" {
+    SCR_BasePreviewEntry "{A5BCBEE69329A57D}" {
      m_iParentID 0
      m_Mesh "{8187820E9919C6AC}Assets/Structures/BuildingsParts/Doors/DoorFrame_hayloft_Woodgate_EXT_B.xob"
      m_Flags 0
@@ -566,8 +576,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition -8 0.15 -4.9
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A5BCBEE69329A57D}" {
-     m_iParentID 54
+    SCR_BasePreviewEntry "{4CDD5BFEAD371676}" {
+     m_iParentID 55
      m_Mesh "{B03F0225A384A2BE}Assets/Structures/BuildingsParts/Doors/Door_Hayloft_E_01/Door_hayloft_woodgate_RIGHT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -576,8 +586,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{4CDD5BFEAD371676}" {
-     m_iParentID 54
+    SCR_BasePreviewEntry "{1052F63BD17F9A8A}" {
+     m_iParentID 55
      m_Mesh "{224165168E2995B0}Assets/Structures/BuildingsParts/Doors/Door_Hayloft_E_01/Door_hayloft_woodgate_LEFT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -586,7 +596,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{1052F63BD17F9A8A}" {
+    SCR_BasePreviewEntry "{36FBE5F1A3B72C2D}" {
      m_iParentID 0
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
@@ -596,8 +606,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition -3 0.15 2.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{36FBE5F1A3B72C2D}" {
-     m_iParentID 57
+    SCR_BasePreviewEntry "{56273DE55A09879E}" {
+     m_iParentID 58
      m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -606,8 +616,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{56273DE55A09879E}" {
-     m_iParentID 58
+    SCR_BasePreviewEntry "{49B945732BE982FC}" {
+     m_iParentID 59
      m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
      m_Flags 0
      m_Shape MESH
@@ -616,7 +626,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{49B945732BE982FC}" {
+    SCR_BasePreviewEntry "{A5256AF2AB130A20}" {
      m_iParentID 0
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
@@ -626,8 +636,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 9.3 0.15 2.8
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{A5256AF2AB130A20}" {
-     m_iParentID 60
+    SCR_BasePreviewEntry "{86AFA1F9D59D2E51}" {
+     m_iParentID 61
      m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -636,8 +646,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{86AFA1F9D59D2E51}" {
-     m_iParentID 61
+    SCR_BasePreviewEntry "{96E5D203CE101068}" {
+     m_iParentID 62
      m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
      m_Flags 0
      m_Shape MESH
@@ -646,7 +656,7 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{96E5D203CE101068}" {
+    SCR_BasePreviewEntry "{21EF0540534D3311}" {
      m_iParentID 0
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
@@ -656,8 +666,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 9.3 0.15 -2.8
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{21EF0540534D3311}" {
-     m_iParentID 63
+    SCR_BasePreviewEntry "{092B9CBB11734706}" {
+     m_iParentID 64
      m_Mesh "{BC01A8715CDBE0E9}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -666,8 +676,8 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{092B9CBB11734706}" {
-     m_iParentID 64
+    SCR_BasePreviewEntry "{A27759118057C65F}" {
+     m_iParentID 65
      m_Mesh "{197855AC1C3394FA}Assets/Structures/BuildingsParts/Windows/Glass_102x58/Glass_01_102x58.xob"
      m_Flags 0
      m_Shape MESH
@@ -685,23 +695,23 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
    ID "A06ADF55D9AC59CF"
    {
     GenericEntity {
-     ID "3964162EC7C7FF36"
+     ID "8EC1D7FEA58D9BB2"
      components {
-      Hierarchy "{197D0E62F00276E3}" {
+      Hierarchy "{AE99FC14B3DEE6D9}" {
       }
      }
     }
     GenericEntity {
-     ID "43AB52464AF89851"
+     ID "3B617AA2E8640554"
      components {
-      Hierarchy "{A096AEB86C9D5103}" {
+      Hierarchy "{5849B9D2086EABBE}" {
       }
      }
     }
     GenericEntity {
-     ID "A416C13280277298"
+     ID "5B452A5043D614D7"
      components {
-      Hierarchy "{053B72B7A9080D3F}" {
+      Hierarchy "{41EB4B72FCC36874}" {
       }
      }
     }
@@ -734,23 +744,23 @@ SCR_DestructibleBuildingEntity : "{774F86EF952F39EB}Prefabs/Structures/Agricultu
      }
     }
     GenericEntity {
-     ID "C2BF84CFD85703BE"
+     ID "C81D8DCD0F6B5C65"
      components {
-      Hierarchy "{3E2779CCD5253B74}" {
+      Hierarchy "{7D3503CB4B649AB3}" {
       }
      }
     }
     GenericEntity {
-     ID "AF3661ED76395581"
+     ID "033FC00DF6CB97A1"
      components {
-      Hierarchy "{2D609C0921E98BDC}" {
+      Hierarchy "{CF4F5AA33F901425}" {
       }
      }
     }
     GenericEntity {
-     ID "D0097A95986DCAF5"
+     ID "6302361C054A509F"
      components {
-      Hierarchy "{987BEEA37E816D40}" {
+      Hierarchy "{6F3F81D34FACDFC2}" {
       }
      }
     }

@@ -1296,6 +1296,26 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
+    SCR_BasePreviewEntry "{91D9A01B060C43C5}" {
+     m_iParentID 0
+     m_Mesh "{62DFDC3420073641}Assets/Structures/Infrastructure/Nordic/Station/SO_Station_Visare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.02 3.18 -6
+     m_vAngles 0 270 0
+    }
+    SCR_BasePreviewEntry "{AF4A3AC99C6E1958}" {
+     m_iParentID 0
+     m_Mesh "{62DFDC3420073641}Assets/Structures/Infrastructure/Nordic/Station/SO_Station_Visare.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -3.02 3.18 -6
+     m_vAngles 0 90 0
+    }
    }
   }
  }
@@ -1477,9 +1497,9 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
      }
     }
     GenericEntity {
-     ID "8D01CDE460A7BCA3"
+     ID "94CC13F56126858D"
      components {
-      Hierarchy "{AABED88FBCF88FD9}" {
+      Hierarchy "{4568CE8C883C9418}" {
       }
      }
     }
@@ -2071,9 +2091,9 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
      }
     }
     GenericEntity {
-     ID "450BF7C4CAD97801"
+     ID "3E512B3106920DCF"
      components {
-      Hierarchy "{63ADF043C88FD34C}" {
+      Hierarchy "{C61AFE618D31D99F}" {
       }
      }
     }
@@ -2401,9 +2421,23 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
      }
     }
     GenericEntity {
-     ID "0A2B675AAC88A3DE"
+     ID "B3AFD84576204327"
      components {
-      Hierarchy "{0EA52F94ADC3E4C9}" {
+      Hierarchy "{DE3E5703462FA46A}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "32C02044512FAA99"
+     components {
+      Hierarchy "{F1EA281E1FB1BCF3}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "707505D3F17D9F10"
+     components {
+      Hierarchy "{785DE30DAD7E49C9}" {
       }
      }
     }
@@ -2562,9 +2596,9 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
      }
     }
     GenericEntity {
-     ID "B25AED84B02A676F"
+     ID "9CB72A722B2920C0"
      components {
-      Hierarchy "{B4CE4DC96D79BDCC}" {
+      Hierarchy "{D750F49C6814B19C}" {
       }
      }
     }
@@ -2583,9 +2617,9 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
      }
     }
     GenericEntity {
-     ID "EAEAD456C3813D51"
+     ID "6146F403D5F21ACF"
      components {
-      Hierarchy "{845D3266FD2428E2}" {
+      Hierarchy "{6C675760E80EF3E6}" {
       }
      }
     }

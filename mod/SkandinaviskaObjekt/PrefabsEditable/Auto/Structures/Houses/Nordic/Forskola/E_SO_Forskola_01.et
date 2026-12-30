@@ -906,7 +906,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 0 -16.225
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{DBFA3E5CF0CCBC09}" {
+    SCR_BasePreviewEntry "{357751EBA1B99755}" {
      m_iParentID 0
      m_Mesh "{E8C32FB555F4B3A8}Assets/Props/Nordic/Forskola/SO_Fsk_Rum.xob"
      m_Flags 0
@@ -916,7 +916,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{F6EC513BA655B47D}" {
+    SCR_BasePreviewEntry "{FC02769F981AC27D}" {
      m_iParentID 0
      m_Mesh "{6FEA702C234C6042}Assets/Props/Nordic/Forskola/SO_Fsk_Fonster.xob"
      m_Flags 0
@@ -926,7 +926,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FDA7D5E31F1DD6F7}" {
+    SCR_BasePreviewEntry "{DBFA3E5CF0CCBC09}" {
      m_iParentID 0
      m_Mesh ""
      m_Flags 0
@@ -936,7 +936,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7B4AD48F2E6F0F77}" {
+    SCR_BasePreviewEntry "{F6EC513BA655B47D}" {
      m_iParentID 91
      m_Mesh "{D0FAFBB5FEE2C755}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_01.xob"
      m_Flags 0
@@ -946,7 +946,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.95 0.121 13.385
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C33728F976158E4E}" {
+    SCR_BasePreviewEntry "{FDA7D5E31F1DD6F7}" {
      m_iParentID 91
      m_Mesh "{835F2A40A40F8C6B}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.xob"
      m_Flags 0
@@ -956,7 +956,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.39 0.121 13.385
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A36EAC31DC8A9CDA}" {
+    SCR_BasePreviewEntry "{7B4AD48F2E6F0F77}" {
      m_iParentID 91
      m_Mesh "{56B6354D0057FE33}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.xob"
      m_Flags 0
@@ -966,7 +966,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.83 0.121 13.385
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{517A34A6EE1FFA55}" {
+    SCR_BasePreviewEntry "{C33728F976158E4E}" {
      m_iParentID 91
      m_Mesh "{835F2A40A40F8C6B}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_02.xob"
      m_Flags 0
@@ -976,7 +976,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.55 0.121 9.62
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{564AD2514495094D}" {
+    SCR_BasePreviewEntry "{A36EAC31DC8A9CDA}" {
      m_iParentID 91
      m_Mesh "{56B6354D0057FE33}Assets/Props/Nordic/Forskola/SO_Fsk_Kapprad_03.xob"
      m_Flags 0
@@ -986,7 +986,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.55 0.121 9.6
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{899BDF2203B7DAEC}" {
+    SCR_BasePreviewEntry "{517A34A6EE1FFA55}" {
      m_iParentID 91
      m_Mesh "{F43BC9F0010CDFCB}Assets/Props/Nordic/Forskola/SO_Fsk_Torkskap.xob"
      m_Flags 0
@@ -996,7 +996,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.05 0.121 5.91
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{17084ED1EA9D379C}" {
+    SCR_BasePreviewEntry "{564AD2514495094D}" {
      m_iParentID 91
      m_Mesh "{F43BC9F0010CDFCB}Assets/Props/Nordic/Forskola/SO_Fsk_Torkskap.xob"
      m_Flags 0
@@ -1006,7 +1006,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.68 0.121 5.91
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D6522665BBB2279F}" {
+    SCR_BasePreviewEntry "{899BDF2203B7DAEC}" {
      m_iParentID 91
      m_Mesh "{C45DF29B74B2D155}Assets/Props/Nordic/Forskola/SO_Fsk_Stovelhylla.xob"
      m_Flags 0
@@ -1016,7 +1016,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.45 0.121 5.91
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D768AED5CE462868}" {
+    SCR_BasePreviewEntry "{17084ED1EA9D379C}" {
      m_iParentID 91
      m_Mesh "{FBF4CB6139DDA041}Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob"
      m_Flags 0
@@ -1026,7 +1026,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 6.55 0.121 6.42
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{AF48AFFF1F65CB09}" {
+    SCR_BasePreviewEntry "{D6522665BBB2279F}" {
      m_iParentID 91
      m_Mesh "{99F5E4F5D41CAAAE}Assets/Props/Nordic/Forskola/SO_Fsk_Anslagstavla.xob"
      m_Flags 0
@@ -1036,7 +1036,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.09 1.571 9.73
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{E7C7F87DD7F169E0}" {
+    SCR_BasePreviewEntry "{D768AED5CE462868}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -1046,7 +1046,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 11.48
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{017D7DA859C9B26C}" {
+    SCR_BasePreviewEntry "{AF48AFFF1F65CB09}" {
      m_iParentID 91
      m_Mesh "{11D838F07257D257}Assets/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.xob"
      m_Flags 0
@@ -1056,7 +1056,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.49 1.571 10.05
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{AE240C4AF95810CD}" {
+    SCR_BasePreviewEntry "{E7C7F87DD7F169E0}" {
      m_iParentID 91
      m_Mesh "{72F0D6147BF68168}Assets/Props/Nordic/Forskola/SO_Fsk_Affisch_Skor.xob"
      m_Flags 0
@@ -1066,7 +1066,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.49 1.521 9.22
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{9C15E1845429AA7C}" {
+    SCR_BasePreviewEntry "{017D7DA859C9B26C}" {
      m_iParentID 91
      m_Mesh "{7087E8212B8EAA33}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Valkommen.xob"
      m_Flags 0
@@ -1076,7 +1076,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 2.841 5.91
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{DD6F56521F46E7D3}" {
+    SCR_BasePreviewEntry "{AE240C4AF95810CD}" {
      m_iParentID 91
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -1086,7 +1086,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.45 2.221 5.91
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{618274BA8443AF92}" {
+    SCR_BasePreviewEntry "{9C15E1845429AA7C}" {
      m_iParentID 91
      m_Mesh "{C9BE24ADE8BED2ED}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Skotrum.xob"
      m_Flags 0
@@ -1096,7 +1096,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.49 1.621 12.66
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{8ECD738A74B1872C}" {
+    SCR_BasePreviewEntry "{DD6F56521F46E7D3}" {
      m_iParentID 91
      m_Mesh "{8433668FF6BBCFA5}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Personal.xob"
      m_Flags 0
@@ -1106,7 +1106,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.49 1.621 7.02
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{0F0C8B5C05B336F7}" {
+    SCR_BasePreviewEntry "{618274BA8443AF92}" {
      m_iParentID 91
      m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
      m_Flags 0
@@ -1116,7 +1116,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.25 0.121 6.35
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{770378284178E4F4}" {
+    SCR_BasePreviewEntry "{8ECD738A74B1872C}" {
      m_iParentID 91
      m_Mesh "{091F84177DD9D17E}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.xob"
      m_Flags 0
@@ -1126,7 +1126,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.6 0.121 11.4
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{999770E92657376B}" {
+    SCR_BasePreviewEntry "{0F0C8B5C05B336F7}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1136,7 +1136,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.6 3.257 7.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{B60D80F200F2E828}" {
+    SCR_BasePreviewEntry "{770378284178E4F4}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1146,7 +1146,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.6 3.257 11.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{9B6E154B1AB7F763}" {
+    SCR_BasePreviewEntry "{999770E92657376B}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1156,7 +1156,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.2 3.599 7.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{8339F932121C2024}" {
+    SCR_BasePreviewEntry "{B60D80F200F2E828}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1166,7 +1166,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.2 3.599 11.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{F5D1FB03F28B78C0}" {
+    SCR_BasePreviewEntry "{9B6E154B1AB7F763}" {
      m_iParentID 91
      m_Mesh "{E209132B94E63B2A}Assets/Props/Nordic/Forskola/SO_Fsk_Tvattstall.xob"
      m_Flags 0
@@ -1176,7 +1176,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.09 0.121 11.35
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{0DD524CAB71CA5AE}" {
+    SCR_BasePreviewEntry "{8339F932121C2024}" {
      m_iParentID 91
      m_Mesh "{AA016FB6EB4FD36A}Assets/Props/Nordic/Forskola/SO_Fsk_Toalett.xob"
      m_Flags 0
@@ -1186,7 +1186,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -6.45 0.121 9.43
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7259085663B753CD}" {
+    SCR_BasePreviewEntry "{F5D1FB03F28B78C0}" {
      m_iParentID 91
      m_Mesh "{3B689182F6029D90}Assets/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.xob"
      m_Flags 0
@@ -1196,7 +1196,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.8 0.121 9.43
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{363CA7E88241A56D}" {
+    SCR_BasePreviewEntry "{0DD524CAB71CA5AE}" {
      m_iParentID 91
      m_Mesh "{AA016FB6EB4FD36A}Assets/Props/Nordic/Forskola/SO_Fsk_Toalett.xob"
      m_Flags 0
@@ -1206,7 +1206,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.15 0.121 9.43
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{556D2B1E88194E21}" {
+    SCR_BasePreviewEntry "{7259085663B753CD}" {
      m_iParentID 91
      m_Mesh "{3B689182F6029D90}Assets/Props/Nordic/Forskola/SO_Fsk_Skarmvagg.xob"
      m_Flags 0
@@ -1216,7 +1216,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 0.121 9.43
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{909300107D10C6E7}" {
+    SCR_BasePreviewEntry "{363CA7E88241A56D}" {
      m_iParentID 91
      m_Mesh "{55B9B9CE9058E7D9}Assets/Props/Nordic/Forskola/SO_Fsk_Skotbord.xob"
      m_Flags 0
@@ -1226,7 +1226,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.75 0.121 13.385
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{FDB6127C9C17EB09}" {
+    SCR_BasePreviewEntry "{556D2B1E88194E21}" {
      m_iParentID 91
      m_Mesh "{9CB9596D35738BB0}Assets/Props/Nordic/Forskola/SO_Fsk_Handdukar.xob"
      m_Flags 0
@@ -1236,7 +1236,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.05 0.121 13.385
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0A5765C4ACBBA715}" {
+    SCR_BasePreviewEntry "{909300107D10C6E7}" {
      m_iParentID 91
      m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
      m_Flags 0
@@ -1246,7 +1246,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.95 0.121 9.75
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{C4D5DD9641DA8422}" {
+    SCR_BasePreviewEntry "{FDB6127C9C17EB09}" {
      m_iParentID 91
      m_Mesh "{76433D1F5C7108DA}Assets/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.xob"
      m_Flags 0
@@ -1256,7 +1256,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -2.95 1.471 9.43
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{687D0653CF2C88AA}" {
+    SCR_BasePreviewEntry "{0A5765C4ACBBA715}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1266,7 +1266,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.7 3.353 11.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{05C2F7080C3AE890}" {
+    SCR_BasePreviewEntry "{C4D5DD9641DA8422}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1276,7 +1276,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.8 3.129 10.3
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{C8875C93D9AA9DED}" {
+    SCR_BasePreviewEntry "{687D0653CF2C88AA}" {
      m_iParentID 91
      m_Mesh "{E5DDD95373DD3EB6}Assets/Props/Furniture/Sofa_01/Sofa_01.xob"
      m_Flags 0
@@ -1286,7 +1286,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.25 0.121 6.46
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{CEE3742DDC94DAAB}" {
+    SCR_BasePreviewEntry "{05C2F7080C3AE890}" {
      m_iParentID 91
      m_Mesh "{243039883C576CD5}Assets/Props/Furniture/TableSmall_01/TableSmall_01.xob"
      m_Flags 0
@@ -1296,7 +1296,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.05 0.121 7.45
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B7B5535649C04F7F}" {
+    SCR_BasePreviewEntry "{C8875C93D9AA9DED}" {
      m_iParentID 91
      m_Mesh "{3093CB3E78E4A641}Assets/Props/Furniture/Desk_01/Desk_01.xob"
      m_Flags 0
@@ -1306,7 +1306,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.35 0.121 9.19
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5615A0CF675315D7}" {
+    SCR_BasePreviewEntry "{CEE3742DDC94DAAB}" {
      m_iParentID 91
      m_Mesh "{C1E957596C59471E}Assets/Props/Civilian/Computer_E_01/Computer_E_01_Case.xob"
      m_Flags 0
@@ -1316,7 +1316,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -6.1 1.026 8.86
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{E698DF9570CD5081}" {
+    SCR_BasePreviewEntry "{B7B5535649C04F7F}" {
      m_iParentID 129
      m_Mesh "{C280EE8FD95F9B38}Assets/Props/Civilian/Computer_E_01/Computer_E_01_Monitor.xob"
      m_Flags 0
@@ -1326,7 +1326,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 0.116 -0.08
      m_vAngles 0 -1.906 0
     }
-    SCR_BasePreviewEntry "{B5A4DA851CC0BC5F}" {
+    SCR_BasePreviewEntry "{5615A0CF675315D7}" {
      m_iParentID 91
      m_Mesh "{C215E3788A672644}Assets/Props/Furniture/ChairOffice_01/ChairOffice_01.xob"
      m_Flags 0
@@ -1336,7 +1336,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -6.2 0.121 8.15
      m_vAngles 0 15 0
     }
-    SCR_BasePreviewEntry "{0FDA39A7F301D84D}" {
+    SCR_BasePreviewEntry "{E698DF9570CD5081}" {
      m_iParentID 91
      m_Mesh "{4F73099FB2E3BAC9}Assets/Props/Furniture/CoatRack_04/CoatRack_04.xob"
      m_Flags 0
@@ -1346,7 +1346,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -6.65 0.121 6.35
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7AB4F4E6D3401CB4}" {
+    SCR_BasePreviewEntry "{B5A4DA851CC0BC5F}" {
      m_iParentID 91
      m_Mesh "{FBF4CB6139DDA041}Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob"
      m_Flags 0
@@ -1356,7 +1356,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -2.33 0.121 6.3
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7B9BE9102BB69FB8}" {
+    SCR_BasePreviewEntry "{0FDA39A7F301D84D}" {
      m_iParentID 91
      m_Mesh "{639E1EC29FD13DF2}Assets/Props/Furniture/FirstAidBox_01/FirstAidBox_01.xob"
      m_Flags 0
@@ -1366,7 +1366,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.4 1.471 9.12
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5F590607D1A283AD}" {
+    SCR_BasePreviewEntry "{7AB4F4E6D3401CB4}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1376,7 +1376,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 3.268 7.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{67EFF985F308AED3}" {
+    SCR_BasePreviewEntry "{7B9BE9102BB69FB8}" {
      m_iParentID 91
      m_Mesh "{B504CE02FEA237C3}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker.xob"
      m_Flags 0
@@ -1386,7 +1386,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.75 0.121 -1.364
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B412ECAD912274B7}" {
+    SCR_BasePreviewEntry "{5F590607D1A283AD}" {
      m_iParentID 91
      m_Mesh "{EE005E1CDC00DD0C}Assets/Props/Nordic/Forskola/SO_Fsk_Bokhylla.xob"
      m_Flags 0
@@ -1396,7 +1396,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.35 0.121 -1.364
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{741022A23C4D8275}" {
+    SCR_BasePreviewEntry "{67EFF985F308AED3}" {
      m_iParentID 91
      m_Mesh "{17C2F2C93C94C9EF}Assets/Props/Nordic/Forskola/SO_Fsk_Alfabet.xob"
      m_Flags 0
@@ -1406,7 +1406,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.65 1.741 -1.364
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8D20E1E7D2579937}" {
+    SCR_BasePreviewEntry "{B412ECAD912274B7}" {
      m_iParentID 91
      m_Mesh "{3E91876684AD2A8B}Assets/Props/Nordic/Forskola/SO_Fsk_Lekspis.xob"
      m_Flags 0
@@ -1416,7 +1416,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.95 0.121 5.518
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{E27AEB30EF868FB0}" {
+    SCR_BasePreviewEntry "{741022A23C4D8275}" {
      m_iParentID 91
      m_Mesh "{980720AA9E5F3147}Assets/Props/Nordic/Forskola/SO_Fsk_Docksang.xob"
      m_Flags 0
@@ -1426,7 +1426,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5 0.121 5.518
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{205926687B4ADE73}" {
+    SCR_BasePreviewEntry "{8D20E1E7D2579937}" {
      m_iParentID 91
      m_Mesh "{E9985C9BBD20AA51}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_01.xob"
      m_Flags 0
@@ -1436,7 +1436,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 1.671 5.518
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{16ACFB3F20949905}" {
+    SCR_BasePreviewEntry "{E27AEB30EF868FB0}" {
      m_iParentID 91
      m_Mesh "{E0AD1FE6C8DF01D8}Assets/Props/Nordic/Forskola/SO_Fsk_Lashorna.xob"
      m_Flags 0
@@ -1446,7 +1446,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 0.121 4.35
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{16C22C244CF2C69E}" {
+    SCR_BasePreviewEntry "{205926687B4ADE73}" {
      m_iParentID 91
      m_Mesh "{804F9A32AABEEFD1}Assets/Props/Nordic/Forskola/SO_Fsk_Veckoschema.xob"
      m_Flags 0
@@ -1456,7 +1456,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 1.521 -0.12
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7371AEE2430C839F}" {
+    SCR_BasePreviewEntry "{16ACFB3F20949905}" {
      m_iParentID 91
      m_Mesh "{0EE469303CD0882F}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_02.xob"
      m_Flags 0
@@ -1466,7 +1466,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 6.1 0.121 2.22
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{D96141CEAEB20D7A}" {
+    SCR_BasePreviewEntry "{16C22C244CF2C69E}" {
      m_iParentID 91
      m_Mesh "{ABADF3C3B49D380F}Assets/Props/Nordic/Forskola/SO_Fsk_Pusselmatta.xob"
      m_Flags 0
@@ -1476,7 +1476,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.65 0.123 3.15
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{9FD6486576C5C71B}" {
+    SCR_BasePreviewEntry "{7371AEE2430C839F}" {
      m_iParentID 91
      m_Mesh "{EAA5229D2F03AA6C}Assets/Props/Nordic/Forskola/SO_Fsk_Dockvagn.xob"
      m_Flags 0
@@ -1486,7 +1486,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.05 0.121 4.95
      m_vAngles 0 215 0
     }
-    SCR_BasePreviewEntry "{AF090B13A74AE45D}" {
+    SCR_BasePreviewEntry "{D96141CEAEB20D7A}" {
      m_iParentID 91
      m_Mesh "{136C77B5569C594B}Assets/Props/Nordic/Forskola/SO_Fsk_Vimplar.xob"
      m_Flags 0
@@ -1496,7 +1496,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.3 3.408 2.2
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{A0495D9AC09C6890}" {
+    SCR_BasePreviewEntry "{9FD6486576C5C71B}" {
      m_iParentID 91
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -1506,7 +1506,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.35 2.171 5.518
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{E2AA3197B2FFD06B}" {
+    SCR_BasePreviewEntry "{AF090B13A74AE45D}" {
      m_iParentID 91
      m_Mesh "{6AE5100DB89A65D1}Assets/Props/Nordic/Forskola/SO_Fsk_Hyllplan.xob"
      m_Flags 0
@@ -1516,7 +1516,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 1.671 4.35
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{CF41026208C77F45}" {
+    SCR_BasePreviewEntry "{A0495D9AC09C6890}" {
      m_iParentID 91
      m_Mesh "{4AAA15F94FA7AE66}Assets/Props/Nordic/Forskola/SO_Fsk_Koja.xob"
      m_Flags 0
@@ -1526,7 +1526,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.7 0.121 -0.58
      m_vAngles 0 20 0
     }
-    SCR_BasePreviewEntry "{11F7F18624B7CF4E}" {
+    SCR_BasePreviewEntry "{E2AA3197B2FFD06B}" {
      m_iParentID 91
      m_Mesh "{157B41AA12A2D5ED}Assets/Props/Nordic/Forskola/SO_Fsk_Tagbana.xob"
      m_Flags 0
@@ -1536,7 +1536,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.55 0.125 1.35
      m_vAngles 0 40 0
     }
-    SCR_BasePreviewEntry "{3F44EE8BBCF1FD43}" {
+    SCR_BasePreviewEntry "{CF41026208C77F45}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -1546,7 +1546,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 3.92
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{C3883400CB0D905A}" {
+    SCR_BasePreviewEntry "{11F7F18624B7CF4E}" {
      m_iParentID 91
      m_Mesh "{1E6CE64E11210D57}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Bilar.xob"
      m_Flags 0
@@ -1556,7 +1556,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.1 0.121 0.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{5B865932D7EC7E36}" {
+    SCR_BasePreviewEntry "{3F44EE8BBCF1FD43}" {
      m_iParentID 91
      m_Mesh "{81F93B68DCA593EB}Assets/Props/Nordic/Forskola/SO_Fsk_Klossar.xob"
      m_Flags 0
@@ -1566,7 +1566,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.35 0.129 0.8
      m_vAngles 0 60 0
     }
-    SCR_BasePreviewEntry "{2050EABD8125C72B}" {
+    SCR_BasePreviewEntry "{C3883400CB0D905A}" {
      m_iParentID 91
      m_Mesh "{F08E2DBB4FB6B476}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle.xob"
      m_Flags 0
@@ -1576,7 +1576,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 0.129 -0.05
      m_vAngles 0 200 0
     }
-    SCR_BasePreviewEntry "{A5BC27E9FA5F80F5}" {
+    SCR_BasePreviewEntry "{5B865932D7EC7E36}" {
      m_iParentID 91
      m_Mesh "{080469031BD844BD}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.xob"
      m_Flags 0
@@ -1586,7 +1586,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.55 0.121 3.35
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{C10FB62AC91D7ECB}" {
+    SCR_BasePreviewEntry "{2050EABD8125C72B}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -1596,7 +1596,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.85 0.121 2.73
      m_vAngles 0 7 0
     }
-    SCR_BasePreviewEntry "{48A7D18E110AB514}" {
+    SCR_BasePreviewEntry "{A5BC27E9FA5F80F5}" {
      m_iParentID 91
      m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
      m_Flags 0
@@ -1606,7 +1606,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.25 0.121 2.73
      m_vAngles 0 351 0
     }
-    SCR_BasePreviewEntry "{A3D58890D635E391}" {
+    SCR_BasePreviewEntry "{C10FB62AC91D7ECB}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -1616,7 +1616,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.85 0.121 3.97
      m_vAngles 0 184 0
     }
-    SCR_BasePreviewEntry "{666AA8A0CE490076}" {
+    SCR_BasePreviewEntry "{48A7D18E110AB514}" {
      m_iParentID 91
      m_Mesh "{6713FC0BE99811B3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.xob"
      m_Flags 0
@@ -1626,7 +1626,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.25 0.121 3.97
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{FCF617019F6E2126}" {
+    SCR_BasePreviewEntry "{A3D58890D635E391}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -1636,7 +1636,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 0.43
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{DDA4F1AF2AF68C07}" {
+    SCR_BasePreviewEntry "{666AA8A0CE490076}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1646,7 +1646,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 3.268 0.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{3852A6FD4A78A562}" {
+    SCR_BasePreviewEntry "{FCF617019F6E2126}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1656,7 +1656,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 3.268 3.8
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{3BD619330018A16D}" {
+    SCR_BasePreviewEntry "{DDA4F1AF2AF68C07}" {
      m_iParentID 91
      m_Mesh "{7116C406691DA34B}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Rit.xob"
      m_Flags 0
@@ -1666,7 +1666,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.35 0.121 -5.2
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{A5A4975E013A1EF2}" {
+    SCR_BasePreviewEntry "{3852A6FD4A78A562}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -1676,7 +1676,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.75 0.121 -5.8
      m_vAngles 0 7 0
     }
-    SCR_BasePreviewEntry "{C29E4866B3B4D640}" {
+    SCR_BasePreviewEntry "{3BD619330018A16D}" {
      m_iParentID 91
      m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
      m_Flags 0
@@ -1686,7 +1686,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.35 0.121 -5.8
      m_vAngles 0 351 0
     }
-    SCR_BasePreviewEntry "{08DFBA46DF771EF8}" {
+    SCR_BasePreviewEntry "{A5A4975E013A1EF2}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -1696,7 +1696,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.95 0.121 -5.8
      m_vAngles 0 4 0
     }
-    SCR_BasePreviewEntry "{E07E392D7CD5CD51}" {
+    SCR_BasePreviewEntry "{C29E4866B3B4D640}" {
      m_iParentID 91
      m_Mesh "{6713FC0BE99811B3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.xob"
      m_Flags 0
@@ -1706,7 +1706,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.75 0.121 -4.6
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{2E18C3FC04342815}" {
+    SCR_BasePreviewEntry "{08DFBA46DF771EF8}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -1716,7 +1716,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.35 0.121 -4.6
      m_vAngles 0 192 0
     }
-    SCR_BasePreviewEntry "{70FF53FC6069C6A9}" {
+    SCR_BasePreviewEntry "{E07E392D7CD5CD51}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -1726,7 +1726,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.95 0.121 -4.6
      m_vAngles 0 177 0
     }
-    SCR_BasePreviewEntry "{3F0FF484549FD3FC}" {
+    SCR_BasePreviewEntry "{2E18C3FC04342815}" {
      m_iParentID 91
      m_Mesh "{C0AA112D086055E1}Assets/Props/Nordic/Forskola/SO_Fsk_Staffli.xob"
      m_Flags 0
@@ -1736,7 +1736,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 6 0.121 -2.8
      m_vAngles 0 100 0
     }
-    SCR_BasePreviewEntry "{C3782B7A64AF15FB}" {
+    SCR_BasePreviewEntry "{70FF53FC6069C6A9}" {
      m_iParentID 91
      m_Mesh "{9A3CA27235EDE2E3}Assets/Props/Nordic/Forskola/SO_Fsk_Staffli_02.xob"
      m_Flags 0
@@ -1746,7 +1746,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.6 0.121 -2.7
      m_vAngles 0 80 0
     }
-    SCR_BasePreviewEntry "{853CBD2CCBAEC31F}" {
+    SCR_BasePreviewEntry "{3F0FF484549FD3FC}" {
      m_iParentID 91
      m_Mesh "{5FBC389D1BB35677}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.xob"
      m_Flags 0
@@ -1756,7 +1756,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.75 0.121 -8.682
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{CF91A8C9E844C4CF}" {
+    SCR_BasePreviewEntry "{C3782B7A64AF15FB}" {
      m_iParentID 91
      m_Mesh "{E126BE5B9CE5C67C}Assets/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.xob"
      m_Flags 0
@@ -1766,7 +1766,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.6 1.611 -8.682
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8A5B0529D49E15F5}" {
+    SCR_BasePreviewEntry "{853CBD2CCBAEC31F}" {
      m_iParentID 91
      m_Mesh "{6B657D617297BFD7}Assets/Props/Nordic/Forskola/SO_Fsk_Mobil.xob"
      m_Flags 0
@@ -1776,7 +1776,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.2 3.419 -3.4
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{32EE98A620D28664}" {
+    SCR_BasePreviewEntry "{CF91A8C9E844C4CF}" {
      m_iParentID 91
      m_Mesh "{6B657D617297BFD7}Assets/Props/Nordic/Forskola/SO_Fsk_Mobil.xob"
      m_Flags 0
@@ -1786,7 +1786,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3 3.44 -6.6
      m_vAngles 0 50 0
     }
-    SCR_BasePreviewEntry "{BC7A5339F603C3F4}" {
+    SCR_BasePreviewEntry "{8A5B0529D49E15F5}" {
      m_iParentID 91
      m_Mesh "{FB97000FD9D226E3}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_03.xob"
      m_Flags 0
@@ -1796,7 +1796,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 1.671 -1.568
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{D9CC219BF8F38850}" {
+    SCR_BasePreviewEntry "{32EE98A620D28664}" {
      m_iParentID 91
      m_Mesh "{79C45D1AFDA02611}Assets/Props/Nordic/Forskola/SO_Fsk_Whiteboard.xob"
      m_Flags 0
@@ -1806,7 +1806,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 1.471 -7.25
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{F1115B9B79C2DF59}" {
+    SCR_BasePreviewEntry "{BC7A5339F603C3F4}" {
      m_iParentID 91
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -1816,7 +1816,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.55 2.171 -1.568
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{CB868A69A09AEA00}" {
+    SCR_BasePreviewEntry "{D9CC219BF8F38850}" {
      m_iParentID 91
      m_Mesh "{03C40DCD189D9B61}Assets/Props/Nordic/Forskola/SO_Fsk_Golvlek_02.xob"
      m_Flags 0
@@ -1826,7 +1826,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.8 0.125 -6.95
      m_vAngles 0 15 0
     }
-    SCR_BasePreviewEntry "{AAA3581C4434A3D7}" {
+    SCR_BasePreviewEntry "{F1115B9B79C2DF59}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -1836,7 +1836,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 -6.87
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{F53EEE33C99377E2}" {
+    SCR_BasePreviewEntry "{CB868A69A09AEA00}" {
      m_iParentID 91
      m_Mesh "{76433D1F5C7108DA}Assets/Props/Nordic/Forskola/SO_Fsk_Affisch_Hander.xob"
      m_Flags 0
@@ -1846,7 +1846,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 1.421 -3.5
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{AEF132406377F02D}" {
+    SCR_BasePreviewEntry "{AAA3581C4434A3D7}" {
      m_iParentID 91
      m_Mesh "{EE005E1CDC00DD0C}Assets/Props/Nordic/Forskola/SO_Fsk_Bokhylla.xob"
      m_Flags 0
@@ -1856,7 +1856,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.35 0.121 -8.682
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{0CA112283F74A7A1}" {
+    SCR_BasePreviewEntry "{F53EEE33C99377E2}" {
      m_iParentID 91
      m_Mesh "{8DEB4E43AEB77A1D}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_03.xob"
      m_Flags 0
@@ -1866,7 +1866,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.15 0.121 -1.568
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C9F0676981638875}" {
+    SCR_BasePreviewEntry "{AEF132406377F02D}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -1876,7 +1876,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 -3.38
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{DC756F7C3FF9F59A}" {
+    SCR_BasePreviewEntry "{0CA112283F74A7A1}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1886,7 +1886,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 3.268 -6.7
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{55F7F3779F48DCA0}" {
+    SCR_BasePreviewEntry "{C9F0676981638875}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -1896,7 +1896,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 3.268 -3.5
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{20FA647D4117B7E9}" {
+    SCR_BasePreviewEntry "{DC756F7C3FF9F59A}" {
      m_iParentID 91
      m_Mesh "{75C1642BF6B323CA}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Rund.xob"
      m_Flags 0
@@ -1906,7 +1906,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.1 0.121 -13.6
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{F1A9B31699FA159E}" {
+    SCR_BasePreviewEntry "{55F7F3779F48DCA0}" {
      m_iParentID 91
      m_Mesh "{19928B15747EDE2B}Assets/Props/Nordic/Forskola/SO_Fsk_Sittkuddar.xob"
      m_Flags 0
@@ -1916,7 +1916,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.1 0.138 -13.6
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{4CF6BF24F8D03541}" {
+    SCR_BasePreviewEntry "{20FA647D4117B7E9}" {
      m_iParentID 91
      m_Mesh "{EE005E1CDC00DD0C}Assets/Props/Nordic/Forskola/SO_Fsk_Bokhylla.xob"
      m_Flags 0
@@ -1926,7 +1926,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.8 0.121 -15.798
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{AACD7431F6C62847}" {
+    SCR_BasePreviewEntry "{F1A9B31699FA159E}" {
      m_iParentID 91
      m_Mesh "{70C1447C9B65AB4C}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_05.xob"
      m_Flags 0
@@ -1936,7 +1936,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.35 0.121 -15.798
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{884298B675376CC9}" {
+    SCR_BasePreviewEntry "{4CF6BF24F8D03541}" {
      m_iParentID 91
      m_Mesh "{5A3E506E1592F3E7}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_06.xob"
      m_Flags 0
@@ -1946,7 +1946,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 6.1 0.121 -11.88
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{EE7B353E3C7F256E}" {
+    SCR_BasePreviewEntry "{AACD7431F6C62847}" {
      m_iParentID 91
      m_Mesh "{18BCE11840B03885}Assets/Props/Nordic/Forskola/SO_Fsk_Kalas.xob"
      m_Flags 0
@@ -1956,7 +1956,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.65 0.124 -11.05
      m_vAngles 0 20 0
     }
-    SCR_BasePreviewEntry "{DAEEEEFA93A5A4F5}" {
+    SCR_BasePreviewEntry "{884298B675376CC9}" {
      m_iParentID 91
      m_Mesh "{9B05943C2B1625B0}Assets/Props/Nordic/Forskola/SO_Fsk_Gunghast.xob"
      m_Flags 0
@@ -1966,7 +1966,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.6 0.121 -9.55
      m_vAngles 0 8 0
     }
-    SCR_BasePreviewEntry "{642FE0C3F94E78D9}" {
+    SCR_BasePreviewEntry "{EE7B353E3C7F256E}" {
      m_iParentID 91
      m_Mesh "{136C77B5569C594B}Assets/Props/Nordic/Forskola/SO_Fsk_Vimplar.xob"
      m_Flags 0
@@ -1976,7 +1976,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.3 3.408 -12
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{AEEB7551DAD34A16}" {
+    SCR_BasePreviewEntry "{DAEEEEFA93A5A4F5}" {
      m_iParentID 91
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -1986,7 +1986,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 3.1 2.171 -8.884
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{2AFFEDA1B8C1BB69}" {
+    SCR_BasePreviewEntry "{642FE0C3F94E78D9}" {
      m_iParentID 91
      m_Mesh "{D81161737915B202}Assets/Props/Nordic/Forskola/SO_Fsk_Siffror.xob"
      m_Flags 0
@@ -1996,7 +1996,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.1 1.671 -15.798
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{39CB14A01E73B7D3}" {
+    SCR_BasePreviewEntry "{AEEB7551DAD34A16}" {
      m_iParentID 91
      m_Mesh "{3E91876684AD2A8B}Assets/Props/Nordic/Forskola/SO_Fsk_Lekspis.xob"
      m_Flags 0
@@ -2006,7 +2006,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.95 0.121 -8.884
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C9DA3FDB947F603D}" {
+    SCR_BasePreviewEntry "{2AFFEDA1B8C1BB69}" {
      m_iParentID 91
      m_Mesh "{980720AA9E5F3147}Assets/Props/Nordic/Forskola/SO_Fsk_Docksang.xob"
      m_Flags 0
@@ -2016,7 +2016,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5 0.121 -8.884
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A422F1A6D0C35C4E}" {
+    SCR_BasePreviewEntry "{39CB14A01E73B7D3}" {
      m_iParentID 91
      m_Mesh "{AF4217E5A84EA1D7}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_04.xob"
      m_Flags 0
@@ -2026,7 +2026,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.4 1.671 -8.884
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{E11F1748F184FDA4}" {
+    SCR_BasePreviewEntry "{C9DA3FDB947F603D}" {
      m_iParentID 91
      m_Mesh "{885BD515BDC0AB84}Assets/Props/Nordic/Forskola/SO_Fsk_Bord.xob"
      m_Flags 0
@@ -2036,7 +2036,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.5 0.121 -10.8
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{551507FBC9AF9927}" {
+    SCR_BasePreviewEntry "{A422F1A6D0C35C4E}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -2046,7 +2046,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.8 0.121 -11.4
      m_vAngles 0 7 0
     }
-    SCR_BasePreviewEntry "{5A265ACF4D563047}" {
+    SCR_BasePreviewEntry "{E11F1748F184FDA4}" {
      m_iParentID 91
      m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
      m_Flags 0
@@ -2056,7 +2056,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.2 0.121 -11.4
      m_vAngles 0 351 0
     }
-    SCR_BasePreviewEntry "{5F1D402841F78F74}" {
+    SCR_BasePreviewEntry "{551507FBC9AF9927}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -2066,7 +2066,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.8 0.121 -10.2
      m_vAngles 0 184 0
     }
-    SCR_BasePreviewEntry "{B9F8B2D4464B69BC}" {
+    SCR_BasePreviewEntry "{5A265ACF4D563047}" {
      m_iParentID 91
      m_Mesh "{6713FC0BE99811B3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.xob"
      m_Flags 0
@@ -2076,7 +2076,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.2 0.121 -10.2
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{DE0C7C5E16097D99}" {
+    SCR_BasePreviewEntry "{5F1D402841F78F74}" {
      m_iParentID 91
      m_Mesh "{E0AD1FE6C8DF01D8}Assets/Props/Nordic/Forskola/SO_Fsk_Lashorna.xob"
      m_Flags 0
@@ -2086,7 +2086,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 0.121 -10.05
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{D7496E5D1BBBA3CA}" {
+    SCR_BasePreviewEntry "{B9F8B2D4464B69BC}" {
      m_iParentID 91
      m_Mesh "{11D838F07257D257}Assets/Props/Nordic/Forskola/SO_Fsk_Fodelsedagar.xob"
      m_Flags 0
@@ -2096,7 +2096,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.9 1.521 -14.45
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7F377A351C3E1295}" {
+    SCR_BasePreviewEntry "{DE0C7C5E16097D99}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2106,7 +2106,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 -14.17
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{61D47DE7CF99271B}" {
+    SCR_BasePreviewEntry "{D7496E5D1BBBA3CA}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2116,7 +2116,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.08 0.621 -10.68
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{C91053F50AC13E09}" {
+    SCR_BasePreviewEntry "{7F377A351C3E1295}" {
      m_iParentID 91
      m_Mesh "{F3D9EC4F5969C19A}Assets/Props/Nordic/Forskola/SO_Fsk_Utkladning.xob"
      m_Flags 0
@@ -2126,7 +2126,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 2.65 0.121 -15.558
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{3BD3C0D2D5E6608E}" {
+    SCR_BasePreviewEntry "{61D47DE7CF99271B}" {
      m_iParentID 91
      m_Mesh "{F08E2DBB4FB6B476}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle.xob"
      m_Flags 0
@@ -2136,7 +2136,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 5.05 0.138 -13.5
      m_vAngles 0 30 0
     }
-    SCR_BasePreviewEntry "{E541D07A9970AB43}" {
+    SCR_BasePreviewEntry "{C91053F50AC13E09}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2146,7 +2146,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 3.268 -13.8
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7B62D085D51210A1}" {
+    SCR_BasePreviewEntry "{3BD3C0D2D5E6608E}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2156,7 +2156,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 4.5 3.268 -10.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{DACF78B9340A964E}" {
+    SCR_BasePreviewEntry "{E541D07A9970AB43}" {
      m_iParentID 91
      m_Mesh "{2BEC4216AC68FA6B}Assets/Props/Furniture/Kitchen_02/Kitchen_02.xob"
      m_Flags 0
@@ -2166,7 +2166,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.2 0.121 -1.36
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{40A0C0A54C3B7F66}" {
+    SCR_BasePreviewEntry "{7B62D085D51210A1}" {
      m_iParentID 91
      m_Mesh "{C7CA133538EFDC08}Assets/Props/Furniture/Fridge_01/Fridge_01.xob"
      m_Flags 0
@@ -2176,7 +2176,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.12 0.121 -1.35
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{C241D3B85565CCEF}" {
+    SCR_BasePreviewEntry "{DACF78B9340A964E}" {
      m_iParentID 91
      m_Mesh "{8B3E91F9A37E9633}Assets/Props/Furniture/TableKitchen_01/TableKitchen_01.xob"
      m_Flags 0
@@ -2186,7 +2186,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.2 0.121 3.2
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D7CD66CE33290B87}" {
+    SCR_BasePreviewEntry "{40A0C0A54C3B7F66}" {
      m_iParentID 91
      m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
      m_Flags 0
@@ -2196,7 +2196,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 2.5
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{9E2BC71D0AB891BB}" {
+    SCR_BasePreviewEntry "{C241D3B85565CCEF}" {
      m_iParentID 91
      m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
      m_Flags 0
@@ -2206,7 +2206,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.9 0.121 2.5
      m_vAngles 0 4 0
     }
-    SCR_BasePreviewEntry "{EBC39C1A5A6FC764}" {
+    SCR_BasePreviewEntry "{D7CD66CE33290B87}" {
      m_iParentID 91
      m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
      m_Flags 0
@@ -2216,7 +2216,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 3.9
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{47FC9ADFC8D833A0}" {
+    SCR_BasePreviewEntry "{9E2BC71D0AB891BB}" {
      m_iParentID 91
      m_Mesh "{B985DF2EA7B3A806}Assets/Props/Furniture/Chair_01/Chair_01.xob"
      m_Flags 0
@@ -2226,7 +2226,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.9 0.121 3.9
      m_vAngles 0 176 0
     }
-    SCR_BasePreviewEntry "{8CAEB3823728ED22}" {
+    SCR_BasePreviewEntry "{EBC39C1A5A6FC764}" {
      m_iParentID 91
      m_Mesh "{C7DC8F675B2EE257}Assets/Props/Nordic/Forskola/SO_Fsk_Serveringsvagn.xob"
      m_Flags 0
@@ -2236,7 +2236,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.5 0.121 4.5
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{6186390AA2C006E8}" {
+    SCR_BasePreviewEntry "{47FC9ADFC8D833A0}" {
      m_iParentID 91
      m_Mesh "{9285C5BB24CA472C}Assets/Props/Nordic/Forskola/SO_Fsk_Matsedel.xob"
      m_Flags 0
@@ -2246,7 +2246,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.7 1.521 5.718
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{9FE5E739D97A53BE}" {
+    SCR_BasePreviewEntry "{8CAEB3823728ED22}" {
      m_iParentID 91
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -2256,7 +2256,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.9 2.121 5.718
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{1FAA98500A86CA6D}" {
+    SCR_BasePreviewEntry "{6186390AA2C006E8}" {
      m_iParentID 91
      m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
      m_Flags 0
@@ -2266,7 +2266,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -2.03 0.121 -0.25
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{F5B384BAA599B8FD}" {
+    SCR_BasePreviewEntry "{9FE5E739D97A53BE}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2276,7 +2276,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.08 0.621 0.45
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{189884CB315993CB}" {
+    SCR_BasePreviewEntry "{1FAA98500A86CA6D}" {
      m_iParentID 91
      m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
      m_Flags 0
@@ -2286,7 +2286,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -2.78 0.121 -0.95
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{2CAF726626D63E7D}" {
+    SCR_BasePreviewEntry "{F5B384BAA599B8FD}" {
      m_iParentID 91
      m_Mesh "{639E1EC29FD13DF2}Assets/Props/Furniture/FirstAidBox_01/FirstAidBox_01.xob"
      m_Flags 0
@@ -2296,7 +2296,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.976 1.421 3.8
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{6C368729C27C4B34}" {
+    SCR_BasePreviewEntry "{189884CB315993CB}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2306,7 +2306,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 3.268 0.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{3A99DC12CB9B5B6B}" {
+    SCR_BasePreviewEntry "{2CAF726626D63E7D}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2316,7 +2316,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 3.268 3.8
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{3F3F9C726B077F38}" {
+    SCR_BasePreviewEntry "{6C368729C27C4B34}" {
      m_iParentID 91
      m_Mesh "{1BDCB3F4040E5CF0}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.xob"
      m_Flags 0
@@ -2326,7 +2326,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 -6.75
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{64B032981F0E4489}" {
+    SCR_BasePreviewEntry "{3A99DC12CB9B5B6B}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -2336,7 +2336,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.9 0.121 -7.35
      m_vAngles 0 7 0
     }
-    SCR_BasePreviewEntry "{9E4AC31AC8CE481F}" {
+    SCR_BasePreviewEntry "{3F3F9C726B077F38}" {
      m_iParentID 91
      m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
      m_Flags 0
@@ -2346,7 +2346,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 -7.35
      m_vAngles 0 351 0
     }
-    SCR_BasePreviewEntry "{CE4071AC1EB695CD}" {
+    SCR_BasePreviewEntry "{64B032981F0E4489}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -2356,7 +2356,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.1 0.121 -7.35
      m_vAngles 0 4 0
     }
-    SCR_BasePreviewEntry "{96B9F8A1FB280BCE}" {
+    SCR_BasePreviewEntry "{9E4AC31AC8CE481F}" {
      m_iParentID 91
      m_Mesh "{6713FC0BE99811B3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.xob"
      m_Flags 0
@@ -2366,7 +2366,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.9 0.121 -6.15
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{111CB3F87C6D90EA}" {
+    SCR_BasePreviewEntry "{CE4071AC1EB695CD}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -2376,7 +2376,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 -6.15
      m_vAngles 0 192 0
     }
-    SCR_BasePreviewEntry "{B419889D284D2674}" {
+    SCR_BasePreviewEntry "{96B9F8A1FB280BCE}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -2386,7 +2386,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.1 0.121 -6.15
      m_vAngles 0 177 0
     }
-    SCR_BasePreviewEntry "{90D90531E4931F73}" {
+    SCR_BasePreviewEntry "{111CB3F87C6D90EA}" {
      m_iParentID 91
      m_Mesh "{1BDCB3F4040E5CF0}Assets/Props/Nordic/Forskola/SO_Fsk_Bord_Mellanmal.xob"
      m_Flags 0
@@ -2396,7 +2396,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 -3.65
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{66ABE58FE6BB2D62}" {
+    SCR_BasePreviewEntry "{B419889D284D2674}" {
      m_iParentID 91
      m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
      m_Flags 0
@@ -2406,7 +2406,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.9 0.121 -4.25
      m_vAngles 0 7 0
     }
-    SCR_BasePreviewEntry "{A14E4B6E30A6C34B}" {
+    SCR_BasePreviewEntry "{90D90531E4931F73}" {
      m_iParentID 91
      m_Mesh "{17BD7E5638F892F8}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Bla.xob"
      m_Flags 0
@@ -2416,7 +2416,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 -4.25
      m_vAngles 0 351 0
     }
-    SCR_BasePreviewEntry "{3CE6AECAC32BE165}" {
+    SCR_BasePreviewEntry "{66ABE58FE6BB2D62}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -2426,7 +2426,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.1 0.121 -4.25
      m_vAngles 0 4 0
     }
-    SCR_BasePreviewEntry "{BE99613101AE4422}" {
+    SCR_BasePreviewEntry "{A14E4B6E30A6C34B}" {
      m_iParentID 91
      m_Mesh "{6713FC0BE99811B3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gron.xob"
      m_Flags 0
@@ -2436,7 +2436,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.9 0.121 -3.05
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{CFCE183464AD8968}" {
+    SCR_BasePreviewEntry "{3CE6AECAC32BE165}" {
      m_iParentID 91
      m_Mesh "{8F8411666AF4B431}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Gul.xob"
      m_Flags 0
@@ -2446,7 +2446,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.5 0.121 -3.05
      m_vAngles 0 192 0
     }
-    SCR_BasePreviewEntry "{1CA9B456C3513D15}" {
+    SCR_BasePreviewEntry "{BE99613101AE4422}" {
      m_iParentID 91
      m_Mesh "{54A3881DC76D2CA3}Assets/Props/Nordic/Forskola/SO_Fsk_Barnstol_Rod.xob"
      m_Flags 0
@@ -2456,7 +2456,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.1 0.121 -3.05
      m_vAngles 0 177 0
     }
-    SCR_BasePreviewEntry "{5988E23D13889D1B}" {
+    SCR_BasePreviewEntry "{CFCE183464AD8968}" {
      m_iParentID 91
      m_Mesh "{158CC0A8143E0269}Assets/Props/Nordic/Forskola/SO_Fsk_Teckningar_04.xob"
      m_Flags 0
@@ -2466,7 +2466,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.6 1.611 -8.682
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7018391F3693DEDC}" {
+    SCR_BasePreviewEntry "{1CA9B456C3513D15}" {
      m_iParentID 91
      m_Mesh "{6AE5100DB89A65D1}Assets/Props/Nordic/Forskola/SO_Fsk_Hyllplan.xob"
      m_Flags 0
@@ -2476,7 +2476,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.1 1.571 -1.568
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{17F0BE011934D740}" {
+    SCR_BasePreviewEntry "{5988E23D13889D1B}" {
      m_iParentID 91
      m_Mesh "{1FEE17094799D7DA}Assets/Props/Furniture/ClockWall_01/ClockWall_01.xob"
      m_Flags 0
@@ -2486,7 +2486,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.9 2.171 -1.568
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A279ADC2C7D7C7E1}" {
+    SCR_BasePreviewEntry "{7018391F3693DEDC}" {
      m_iParentID 91
      m_Mesh "{9285C5BB24CA472C}Assets/Props/Nordic/Forskola/SO_Fsk_Matsedel.xob"
      m_Flags 0
@@ -2496,7 +2496,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.9 1.521 -7.3
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{ED0B8CDF35760B4B}" {
+    SCR_BasePreviewEntry "{17F0BE011934D740}" {
      m_iParentID 91
      m_Mesh "{804F9A32AABEEFD1}Assets/Props/Nordic/Forskola/SO_Fsk_Veckoschema.xob"
      m_Flags 0
@@ -2506,7 +2506,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.9 1.521 -3.05
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{044A5DCCF39B8398}" {
+    SCR_BasePreviewEntry "{A279ADC2C7D7C7E1}" {
      m_iParentID 91
      m_Mesh "{FBF4CB6139DDA041}Assets/Props/Furniture/PlantPotted_01/PlantRoom_01.xob"
      m_Flags 0
@@ -2516,7 +2516,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -2.75 0.121 -2.018
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{90A3028BACCF15C9}" {
+    SCR_BasePreviewEntry "{ED0B8CDF35760B4B}" {
      m_iParentID 91
      m_Mesh "{5FBC389D1BB35677}Assets/Props/Nordic/Forskola/SO_Fsk_Hylla_Leksaker_04.xob"
      m_Flags 0
@@ -2526,7 +2526,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.9 0.121 -8.682
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{81272A077DA21535}" {
+    SCR_BasePreviewEntry "{044A5DCCF39B8398}" {
      m_iParentID 91
      m_Mesh "{136C77B5569C594B}Assets/Props/Nordic/Forskola/SO_Fsk_Vimplar.xob"
      m_Flags 0
@@ -2536,7 +2536,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.2 3.419 -5.2
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{95221C7AD0D46EDB}" {
+    SCR_BasePreviewEntry "{90A3028BACCF15C9}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2546,7 +2546,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.08 0.621 -6.85
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{561F3B7A8EE5BAB2}" {
+    SCR_BasePreviewEntry "{81272A077DA21535}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2556,7 +2556,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.08 0.621 -3.35
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{A219681BDBC6C680}" {
+    SCR_BasePreviewEntry "{95221C7AD0D46EDB}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2566,7 +2566,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 3.268 -6.7
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{A085E93364A9EACB}" {
+    SCR_BasePreviewEntry "{561F3B7A8EE5BAB2}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2576,7 +2576,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 3.268 -3.5
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{C0DE8BF54E6FE865}" {
+    SCR_BasePreviewEntry "{A219681BDBC6C680}" {
      m_iParentID 91
      m_Mesh "{8A0E916D927AB667}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_01.xob"
      m_Flags 0
@@ -2586,7 +2586,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.8 0.121 -14.55
      m_vAngles 0 2 0
     }
-    SCR_BasePreviewEntry "{DDB5E08474458935}" {
+    SCR_BasePreviewEntry "{A085E93364A9EACB}" {
      m_iParentID 91
      m_Mesh "{AB1A036B1D64C712}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_02.xob"
      m_Flags 0
@@ -2596,7 +2596,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.9 0.121 -14.6
      m_vAngles 0 357 0
     }
-    SCR_BasePreviewEntry "{36BCE1A79A29BF02}" {
+    SCR_BasePreviewEntry "{C0DE8BF54E6FE865}" {
      m_iParentID 91
      m_Mesh "{C08B4F245DBB6E6E}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_03.xob"
      m_Flags 0
@@ -2606,7 +2606,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4 0.121 -14.55
      m_vAngles 0 1 0
     }
-    SCR_BasePreviewEntry "{69B7374D53C67A83}" {
+    SCR_BasePreviewEntry "{DDB5E08474458935}" {
      m_iParentID 91
      m_Mesh "{AB1A036B1D64C712}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_02.xob"
      m_Flags 0
@@ -2616,7 +2616,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.8 0.121 -10.2
      m_vAngles 0 178 0
     }
-    SCR_BasePreviewEntry "{38C93EA5CD838ADF}" {
+    SCR_BasePreviewEntry "{36BCE1A79A29BF02}" {
      m_iParentID 91
      m_Mesh "{C08B4F245DBB6E6E}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_03.xob"
      m_Flags 0
@@ -2626,7 +2626,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.9 0.121 -10.25
      m_vAngles 0 183 0
     }
-    SCR_BasePreviewEntry "{1BC791DA6E04EDB5}" {
+    SCR_BasePreviewEntry "{69B7374D53C67A83}" {
      m_iParentID 91
      m_Mesh "{8A0E916D927AB667}Assets/Props/Nordic/Forskola/SO_Fsk_Madrass_01.xob"
      m_Flags 0
@@ -2636,7 +2636,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4 0.121 -10.2
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{68F508FBF8CA5B14}" {
+    SCR_BasePreviewEntry "{38C93EA5CD838ADF}" {
      m_iParentID 91
      m_Mesh "{091F84177DD9D17E}Assets/Props/Nordic/Forskola/SO_Fsk_Matta_Trasa.xob"
      m_Flags 0
@@ -2646,7 +2646,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.4 0.121 -12.35
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{86DD8F859CC8E1B9}" {
+    SCR_BasePreviewEntry "{1BC791DA6E04EDB5}" {
      m_iParentID 91
      m_Mesh "{C38DEBF5CA52430C}Assets/Props/Nordic/Forskola/SO_Fsk_Madrasstapel.xob"
      m_Flags 0
@@ -2656,7 +2656,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.9 0.121 -10.05
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{FBBEF0DBFCFDB83C}" {
+    SCR_BasePreviewEntry "{68F508FBF8CA5B14}" {
      m_iParentID 91
      m_Mesh "{EE005E1CDC00DD0C}Assets/Props/Nordic/Forskola/SO_Fsk_Bokhylla.xob"
      m_Flags 0
@@ -2666,7 +2666,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.9 0.121 -14.45
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{D7E3B5A63EA8C6DE}" {
+    SCR_BasePreviewEntry "{86DD8F859CC8E1B9}" {
      m_iParentID 91
      m_Mesh "{E9985C9BBD20AA51}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_01.xob"
      m_Flags 0
@@ -2676,7 +2676,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 1.671 -8.884
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{078D23C64EBDBD66}" {
+    SCR_BasePreviewEntry "{FBBEF0DBFCFDB83C}" {
      m_iParentID 91
      m_Mesh "{D6DDDBAE40D227E5}Assets/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.xob"
      m_Flags 0
@@ -2686,7 +2686,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 1.611 -15.798
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{F62356246DA5C278}" {
+    SCR_BasePreviewEntry "{D7E3B5A63EA8C6DE}" {
      m_iParentID 91
      m_Mesh "{6B657D617297BFD7}Assets/Props/Nordic/Forskola/SO_Fsk_Mobil.xob"
      m_Flags 0
@@ -2696,7 +2696,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.3 3.408 -13.6
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{668378702282AB56}" {
+    SCR_BasePreviewEntry "{078D23C64EBDBD66}" {
      m_iParentID 91
      m_Mesh "{6B657D617297BFD7}Assets/Props/Nordic/Forskola/SO_Fsk_Mobil.xob"
      m_Flags 0
@@ -2706,7 +2706,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -3.1 3.429 -10.9
      m_vAngles 0 70 0
     }
-    SCR_BasePreviewEntry "{75CCFDD0730A7FEC}" {
+    SCR_BasePreviewEntry "{F62356246DA5C278}" {
      m_iParentID 91
      m_Mesh "{A9EE150BCA9686DB}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle_02.xob"
      m_Flags 0
@@ -2716,7 +2716,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -5.68 0.251 -14.8
      m_vAngles 0 25 0
     }
-    SCR_BasePreviewEntry "{97CA67DF07B130FE}" {
+    SCR_BasePreviewEntry "{668378702282AB56}" {
      m_iParentID 91
      m_Mesh "{CB17CBABC7A3A147}Assets/Props/Nordic/Forskola/SO_Fsk_Nalle_03.xob"
      m_Flags 0
@@ -2726,7 +2726,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.15 0.251 -9.95
      m_vAngles 0 170 0
     }
-    SCR_BasePreviewEntry "{010D12B34B024ADC}" {
+    SCR_BasePreviewEntry "{75CCFDD0730A7FEC}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2736,7 +2736,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.08 0.621 -13.97
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{97CD7F692EF757C9}" {
+    SCR_BasePreviewEntry "{97CA67DF07B130FE}" {
      m_iParentID 91
      m_Mesh "{89E2E7419C92B8E6}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130_v2.xob"
      m_Flags 0
@@ -2746,7 +2746,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.08 0.621 -10.45
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{D89F77C20B5041C8}" {
+    SCR_BasePreviewEntry "{010D12B34B024ADC}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2756,7 +2756,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -4.5 3.268 -12.2
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{637DCF098D60BC8F}" {
+    SCR_BasePreviewEntry "{97CD7F692EF757C9}" {
      m_iParentID 91
      m_Mesh "{B7F3005B3727894E}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Blabaret.xob"
      m_Flags 0
@@ -2766,7 +2766,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.485 1.621 0.95
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{3B7C336E9A6E5FC5}" {
+    SCR_BasePreviewEntry "{D89F77C20B5041C8}" {
      m_iParentID 91
      m_Mesh "{6349D4B87A401B43}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Atelje.xob"
      m_Flags 0
@@ -2776,7 +2776,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.485 1.621 -6.35
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{A14026DBF78CD9F3}" {
+    SCR_BasePreviewEntry "{637DCF098D60BC8F}" {
      m_iParentID 91
      m_Mesh "{5994181B7D8EEF4C}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.xob"
      m_Flags 0
@@ -2786,7 +2786,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.485 1.621 -13.45
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{D6C1B60A37BB93D7}" {
+    SCR_BasePreviewEntry "{3B7C336E9A6E5FC5}" {
      m_iParentID 91
      m_Mesh "{823D0B7A7CFA6451}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Kok.xob"
      m_Flags 0
@@ -2796,7 +2796,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.485 1.621 0.95
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7791B310B53C3A0C}" {
+    SCR_BasePreviewEntry "{A14026DBF78CD9F3}" {
      m_iParentID 91
      m_Mesh "{5994181B7D8EEF4C}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Lingonet.xob"
      m_Flags 0
@@ -2806,7 +2806,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.485 1.621 -6.35
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{D79AE0A18640BE6D}" {
+    SCR_BasePreviewEntry "{D6C1B60A37BB93D7}" {
      m_iParentID 91
      m_Mesh "{C691CF6F83F1DA2E}Assets/Props/Nordic/Forskola/SO_Fsk_Skylt_Vilrum.xob"
      m_Flags 0
@@ -2816,7 +2816,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.485 1.621 -13.45
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{42F3766F48F65753}" {
+    SCR_BasePreviewEntry "{7791B310B53C3A0C}" {
      m_iParentID 91
      m_Mesh "{D6DDDBAE40D227E5}Assets/Props/Nordic/Forskola/SO_Fsk_Teckningar_06.xob"
      m_Flags 0
@@ -2826,7 +2826,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.485 1.661 -2
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{F108E2BA5679D21E}" {
+    SCR_BasePreviewEntry "{D79AE0A18640BE6D}" {
      m_iParentID 91
      m_Mesh "{E9985C9BBD20AA51}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_01.xob"
      m_Flags 0
@@ -2836,7 +2836,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.485 1.621 -9.6
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{A67391884AE568C6}" {
+    SCR_BasePreviewEntry "{42F3766F48F65753}" {
      m_iParentID 91
      m_Mesh "{E126BE5B9CE5C67C}Assets/Props/Nordic/Forskola/SO_Fsk_Teckningar_05.xob"
      m_Flags 0
@@ -2846,7 +2846,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.485 1.661 -2.4
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{886144E1411E0234}" {
+    SCR_BasePreviewEntry "{F108E2BA5679D21E}" {
      m_iParentID 91
      m_Mesh "{B548C86837DE1CDF}Assets/Props/Nordic/Forskola/SO_Fsk_Malningar_02.xob"
      m_Flags 0
@@ -2856,7 +2856,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.485 1.621 -9.4
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{6E124E68D2C9BE11}" {
+    SCR_BasePreviewEntry "{A67391884AE568C6}" {
      m_iParentID 91
      m_Mesh "{9CB9596D35738BB0}Assets/Props/Nordic/Forskola/SO_Fsk_Handdukar.xob"
      m_Flags 0
@@ -2866,7 +2866,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.485 0.121 4
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{F1BF72DFDD0ED872}" {
+    SCR_BasePreviewEntry "{886144E1411E0234}" {
      m_iParentID 91
      m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
      m_Flags 0
@@ -2876,7 +2876,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 1.25 0.121 -15.4
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{DBD4EB8AED26A20E}" {
+    SCR_BasePreviewEntry "{6E124E68D2C9BE11}" {
      m_iParentID 91
      m_Mesh "{D81161737915B202}Assets/Props/Nordic/Forskola/SO_Fsk_Siffror.xob"
      m_Flags 0
@@ -2886,7 +2886,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -1.485 1.621 3.85
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{B82457A355580BF6}" {
+    SCR_BasePreviewEntry "{F1BF72DFDD0ED872}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2896,7 +2896,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 3.599 3.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7CDE2573B1806FDE}" {
+    SCR_BasePreviewEntry "{DBD4EB8AED26A20E}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2906,7 +2906,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 3.599 -1.6
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{276934913B7AEB35}" {
+    SCR_BasePreviewEntry "{B82457A355580BF6}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2916,7 +2916,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 3.599 -6.8
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{3446436E66544AE1}" {
+    SCR_BasePreviewEntry "{7CDE2573B1806FDE}" {
      m_iParentID 91
      m_Mesh "{E033A2903B925FB7}Assets/Props/Furniture/LampFluorescent_01/LampFluorescent_01.xob"
      m_Flags 0
@@ -2926,7 +2926,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 0 3.599 -12
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{4C9FBCCC16B5A05A}" {
+    SCR_BasePreviewEntry "{276934913B7AEB35}" {
      m_iParentID 91
      m_Mesh "{3C2AED9C034BDBF9}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.xob"
      m_Flags 0
@@ -2936,7 +2936,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -14.505
      m_vAngles 0 276 0
     }
-    SCR_BasePreviewEntry "{172FE4FCCD690432}" {
+    SCR_BasePreviewEntry "{3446436E66544AE1}" {
      m_iParentID 91
      m_Mesh "{4014C1EDD538A2B1}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.xob"
      m_Flags 0
@@ -2946,7 +2946,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -14.115
      m_vAngles 0 279 0
     }
-    SCR_BasePreviewEntry "{EEBD636070E36357}" {
+    SCR_BasePreviewEntry "{4C9FBCCC16B5A05A}" {
      m_iParentID 91
      m_Mesh "{11638A54B59C5651}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.xob"
      m_Flags 0
@@ -2956,7 +2956,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -13.815
      m_vAngles 0 276 0
     }
-    SCR_BasePreviewEntry "{072AB458AE83810D}" {
+    SCR_BasePreviewEntry "{172FE4FCCD690432}" {
      m_iParentID 91
      m_Mesh "{6DCA9C35CF9D962A}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.xob"
      m_Flags 0
@@ -2966,7 +2966,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -10.955
      m_vAngles 0 265 0
     }
-    SCR_BasePreviewEntry "{48D85041A96C6BB6}" {
+    SCR_BasePreviewEntry "{EEBD636070E36357}" {
      m_iParentID 91
      m_Mesh "{08BC6874EF2CE740}Assets/Props/Nordic/Forskola/SO_Fsk_Solros_02.xob"
      m_Flags 0
@@ -2976,7 +2976,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -10.405
      m_vAngles 0 256 0
     }
-    SCR_BasePreviewEntry "{DE627C879E355D6B}" {
+    SCR_BasePreviewEntry "{072AB458AE83810D}" {
      m_iParentID 91
      m_Mesh "{6F5923963C99E3F9}Assets/Props/Nordic/Forskola/SO_Fsk_Solros_01.xob"
      m_Flags 0
@@ -2986,7 +2986,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -7.095
      m_vAngles 0 265 0
     }
-    SCR_BasePreviewEntry "{0AAE8902ED0DD07A}" {
+    SCR_BasePreviewEntry "{48D85041A96C6BB6}" {
      m_iParentID 91
      m_Mesh "{5BCB4B7EB85FB4E3}Assets/Props/Nordic/Forskola/SO_Fsk_Krasse_01.xob"
      m_Flags 0
@@ -2996,7 +2996,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -6.595
      m_vAngles 0 256 0
     }
-    SCR_BasePreviewEntry "{D267F1E9D7C10D15}" {
+    SCR_BasePreviewEntry "{DE627C879E355D6B}" {
      m_iParentID 91
      m_Mesh "{2587A041052A7132}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.xob"
      m_Flags 0
@@ -3006,7 +3006,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -3.735
      m_vAngles 0 265 0
     }
-    SCR_BasePreviewEntry "{90E558B9F2DBD852}" {
+    SCR_BasePreviewEntry "{0AAE8902ED0DD07A}" {
      m_iParentID 91
      m_Mesh "{D05FDFC96D91D752}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.xob"
      m_Flags 0
@@ -3016,7 +3016,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 -3.175
      m_vAngles 0 256 0
     }
-    SCR_BasePreviewEntry "{2403E4D811DBB002}" {
+    SCR_BasePreviewEntry "{D267F1E9D7C10D15}" {
      m_iParentID 91
      m_Mesh "{11638A54B59C5651}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.xob"
      m_Flags 0
@@ -3026,7 +3026,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 0.085
      m_vAngles 0 279 0
     }
-    SCR_BasePreviewEntry "{903EBA71D5D2D11B}" {
+    SCR_BasePreviewEntry "{90E558B9F2DBD852}" {
      m_iParentID 91
      m_Mesh "{3C2AED9C034BDBF9}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.xob"
      m_Flags 0
@@ -3036,7 +3036,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 0.475
      m_vAngles 0 276 0
     }
-    SCR_BasePreviewEntry "{A5D45973A456F326}" {
+    SCR_BasePreviewEntry "{2403E4D811DBB002}" {
      m_iParentID 91
      m_Mesh "{2587A041052A7132}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.xob"
      m_Flags 0
@@ -3046,7 +3046,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 0.795
      m_vAngles 0 279 0
     }
-    SCR_BasePreviewEntry "{876562A0CE2055C5}" {
+    SCR_BasePreviewEntry "{903EBA71D5D2D11B}" {
      m_iParentID 91
      m_Mesh "{5BCB4B7EB85FB4E3}Assets/Props/Nordic/Forskola/SO_Fsk_Krasse_01.xob"
      m_Flags 0
@@ -3056,7 +3056,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 3.655
      m_vAngles 0 279 0
     }
-    SCR_BasePreviewEntry "{28B64CF720630DB1}" {
+    SCR_BasePreviewEntry "{A5D45973A456F326}" {
      m_iParentID 91
      m_Mesh "{6F5923963C99E3F9}Assets/Props/Nordic/Forskola/SO_Fsk_Solros_01.xob"
      m_Flags 0
@@ -3066,7 +3066,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 4.145
      m_vAngles 0 276 0
     }
-    SCR_BasePreviewEntry "{36FB4B5EB3002E95}" {
+    SCR_BasePreviewEntry "{876562A0CE2055C5}" {
      m_iParentID 91
      m_Mesh "{D05FDFC96D91D752}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.xob"
      m_Flags 0
@@ -3076,7 +3076,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 7.69
      m_vAngles 0 279 0
     }
-    SCR_BasePreviewEntry "{75300A2421D66305}" {
+    SCR_BasePreviewEntry "{28B64CF720630DB1}" {
      m_iParentID 91
      m_Mesh "{6DCA9C35CF9D962A}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.xob"
      m_Flags 0
@@ -3086,7 +3086,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 8.23
      m_vAngles 0 276 0
     }
-    SCR_BasePreviewEntry "{F0561EFEE33724ED}" {
+    SCR_BasePreviewEntry "{36FB4B5EB3002E95}" {
      m_iParentID 91
      m_Mesh "{4014C1EDD538A2B1}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.xob"
      m_Flags 0
@@ -3096,7 +3096,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 11.135
      m_vAngles 0 265 0
     }
-    SCR_BasePreviewEntry "{7D4DF82C45D5DBDF}" {
+    SCR_BasePreviewEntry "{75300A2421D66305}" {
      m_iParentID 91
      m_Mesh "{3C2AED9C034BDBF9}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.xob"
      m_Flags 0
@@ -3106,7 +3106,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition 7.11 1.186 11.765
      m_vAngles 0 256 0
     }
-    SCR_BasePreviewEntry "{AA81BAFF08735607}" {
+    SCR_BasePreviewEntry "{F0561EFEE33724ED}" {
      m_iParentID 91
      m_Mesh "{6DCA9C35CF9D962A}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.xob"
      m_Flags 0
@@ -3116,7 +3116,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -14.14
      m_vAngles 0 96 0
     }
-    SCR_BasePreviewEntry "{C77E4BA68525773A}" {
+    SCR_BasePreviewEntry "{7D4DF82C45D5DBDF}" {
      m_iParentID 91
      m_Mesh "{2587A041052A7132}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.xob"
      m_Flags 0
@@ -3126,7 +3126,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -10.96
      m_vAngles 0 85 0
     }
-    SCR_BasePreviewEntry "{DD181AF6B2FD4027}" {
+    SCR_BasePreviewEntry "{AA81BAFF08735607}" {
      m_iParentID 91
      m_Mesh "{11638A54B59C5651}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.xob"
      m_Flags 0
@@ -3136,7 +3136,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -10.4
      m_vAngles 0 76 0
     }
-    SCR_BasePreviewEntry "{8C170C494CFF23C1}" {
+    SCR_BasePreviewEntry "{C77E4BA68525773A}" {
      m_iParentID 91
      m_Mesh "{3C2AED9C034BDBF9}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.xob"
      m_Flags 0
@@ -3146,7 +3146,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -7.17
      m_vAngles 0 85 0
     }
-    SCR_BasePreviewEntry "{FC85DA1A4BB8500F}" {
+    SCR_BasePreviewEntry "{DD181AF6B2FD4027}" {
      m_iParentID 91
      m_Mesh "{D05FDFC96D91D752}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.xob"
      m_Flags 0
@@ -3156,7 +3156,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -6.59
      m_vAngles 0 76 0
     }
-    SCR_BasePreviewEntry "{86A97155EE39CA4A}" {
+    SCR_BasePreviewEntry "{8C170C494CFF23C1}" {
      m_iParentID 91
      m_Mesh "{5BCB4B7EB85FB4E3}Assets/Props/Nordic/Forskola/SO_Fsk_Krasse_01.xob"
      m_Flags 0
@@ -3166,7 +3166,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -3.41
      m_vAngles 0 85 0
     }
-    SCR_BasePreviewEntry "{7C52526E71B2B4A7}" {
+    SCR_BasePreviewEntry "{FC85DA1A4BB8500F}" {
      m_iParentID 91
      m_Mesh "{4014C1EDD538A2B1}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.xob"
      m_Flags 0
@@ -3176,7 +3176,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 -3
      m_vAngles 0 76 0
     }
-    SCR_BasePreviewEntry "{FA7C72A7676DA0DC}" {
+    SCR_BasePreviewEntry "{86A97155EE39CA4A}" {
      m_iParentID 91
      m_Mesh "{D05FDFC96D91D752}Assets/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.xob"
      m_Flags 0
@@ -3186,7 +3186,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 0.39
      m_vAngles 0 99 0
     }
-    SCR_BasePreviewEntry "{CBE0AC7F4E8D99F4}" {
+    SCR_BasePreviewEntry "{7C52526E71B2B4A7}" {
      m_iParentID 91
      m_Mesh "{2587A041052A7132}Assets/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.xob"
      m_Flags 0
@@ -3196,7 +3196,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 0.78
      m_vAngles 0 96 0
     }
-    SCR_BasePreviewEntry "{31DBE5AA34D32827}" {
+    SCR_BasePreviewEntry "{FA7C72A7676DA0DC}" {
      m_iParentID 91
      m_Mesh "{08BC6874EF2CE740}Assets/Props/Nordic/Forskola/SO_Fsk_Solros_02.xob"
      m_Flags 0
@@ -3206,7 +3206,7 @@ SCR_DestructibleBuildingEntity : "{D6D01CAB7FEE7B8C}Prefabs/Structures/Houses/No
      m_vPosition -7.11 1.186 3.66
      m_vAngles 0 99 0
     }
-    SCR_BasePreviewEntry "{11712A93AFEED2DC}" {
+    SCR_BasePreviewEntry "{CBE0AC7F4E8D99F4}" {
      m_iParentID 91
      m_Mesh "{6DCA9C35CF9D962A}Assets/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.xob"
      m_Flags 0
