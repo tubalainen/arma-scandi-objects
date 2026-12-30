@@ -194,8 +194,9 @@ for n, b in RB.items():
           '  RigidBody "{5872F0EB7DFB5A9D}" {\n   ModelGeometry 1\n   Static 1\n  }\n }\n}\n', "EntityPrefabResourceClass")
 
 # ------------------------------------------------------------------ fönster och dörrar
+M["SO_Station_Ytterdorr"] = {"ref": "{D17921489D14C0DA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et", "b": [-1.03, -.114, -.039, 1.03, 2.48, .05]}       # spelets pardörr i plåt, slår utåt
 MODEL = {"w72": "win_cowshed_e_130x72_1_B_white", "w142": "Win_cowshed_e_130x142_11_B_white", "door": "DoorSet_Cowshed_R_EXT_B",
-         "gate": "DoorSet_Hayloft_01_woodgate_Base", "idoor": "DoorSet_Village_E_01_R_INT_ST_B"}
+         "gate": "DoorSet_Hayloft_01_woodgate_Base", "dgate": "SO_Station_Ytterdorr", "idoor": "DoorSet_Village_E_01_R_INT_ST_B"}
 kids, checks, sweeps = [], [], []
 sys.path.insert(0, str(HERE.parent / "dorrar")); import utat  # noqa: E402
 for n, o in enumerate(I["openings"]):
@@ -208,7 +209,7 @@ for n, o in enumerate(I["openings"]):
     if o["wall"] == "x3.0":                                            # bladet slår in på logen i stället för tvärs över gången (issue #1)
         kids[-1] = utat.ladugard(kids[-1])        # egen dörrsats, skrivs av tools\skola\gen_skola.py
     if o["kind"] != "window":                                          # bladets slagyta på +Z-sidan
-        r = 2.25 if o["model"] == "gate" else 1.42
+        r = {"gate": 2.25, "dgate": 1.01}.get(o["model"], 1.42)
         fx, fz = rot(0, -1 if o["wall"] == "x3.0" else 1, o["yaw"])
         a, b = sorted((c, c + (fx + fz) * r))
         w = o["w"] / 2
@@ -229,6 +230,7 @@ BENCH = F0 + (_b[len(_b) // 2] if _b else 0.90) + 0.003               # bänkski
 _h = sorted(v[1] for k, v in HP.items() if k.startswith("ho") and len(v) > 1)   # första träffen (0.601) är kollisionslådans lock
 HO = F0 + (min(_h) if _h else 0.40) + 0.05                            # strax över botten, så att högen möter de sneda sidorna
 print(f"bänk {BENCH:.3f} ho {HO:.3f} (mätt: {bool(_b)}, {bool(_h)})")
+FB_Y = F0 + 0.05                                                      # foderbordets yta
 items, foot = [], []          # foot: (namn, x0, x1, z0, z1, y0, y1)
 
 
@@ -251,10 +253,10 @@ def put(name, x, z, yaw=0.0, y=F0, mode="mid", s=1.0, raw=False, block=True, pit
     return f
 
 
-# fähus: foderho framför båsen, hö i några bås
+# fähus: hö på foderborden framför båsen, hö i några bås
 for s in (-1, 1):
     for x in (-6.0, -3.0, 0.0):
-        put("Trough_01", x, s * 1.27, 90)
+        put("HayPile_01", x + .35, s * 1.31, 90 + x * 40, FB_Y, s=0.17, raw=True, block=False)
     for x, q in ((-6.94, 20), (-3.56, 75), (-1.31, 200), (0.94, 130)):
         put("HayPile_01", x, s * 2.35, q * s, F0 + 0.06, s=0.26, raw=True, block=False)
 put("RakeManure_01", 2.89, 4.15, 270, mode="wall")
@@ -265,14 +267,14 @@ put("Bucket_02", -4.60, 2.05, 0, F0 + 0.06)
 put("Sink_01", -11.0, -4.7, 0, F0, "wall", raw=True)
 for x, z in ((-12.47, -4.46), (-12.07, -4.46), (-12.47, -4.06), (-12.07, -4.06)):
     put("MilkCan_01", x, z, 0 if x < -12.2 else 90)
-put("CabinetMetal_01_Base", -12.3, -0.96, 180, mode="wall")
-put("Freezer_01", -11.4, -0.96, 180, mode="wall")
+put("CabinetMetal_01_Base", -12.0, -1.18, 180, mode="wall")
+put("Freezer_01", -11.12, -1.18, 180, mode="wall")
 put("Bucket_01", -10.2, -4.4)
 # foderkammare (NV): säckar, våg, lår
 put("SackUniversal_01_Pile", -11.92, 3.68, 90, F0 - 0.09)
 put("CrateWooden_01_base", -10.2, 4.24, 90)
-put("WeighingScale_01_green", -10.95, 1.29, 90)
-put("SackTruck_01", -9.62, 1.27, 270)
+put("WeighingScale_01_green", -10.95, 1.51, 90)
+put("SackTruck_01", -9.62, 1.49, 270)
 # Balarnas mått utan löst strå (läst ur modellen): stor 0.03 till 1.12, liten 0.08 till 0.44. Gränslådan räknar med strået och ger glapp.
 BIG, SMALL, SUNK = 1.10, 0.36, 0.07        # stapelhöjd stor/liten, och hur långt en liten bales origo sänks under golvet
 # loge: arbetsbänk, småbalar, däck, skottkärra; lådor under trappans avsats
@@ -308,20 +310,20 @@ put("SO_Grep", 2.9, 2.95, 270, HANG, "wall")
 put("Wheelbarrow_01", 4.72, 0.9, 0)                                 # på logen, längs trappans räcke
 for s in (-1, 1):
     for x in (-6.7, -5.4, -3.6, -2.3, -0.7, 0.6):
-        put("HayPile_01_green" if x in (-5.4, -0.7) else "HayPile_01", x, s * 1.27, 90 + x * 9, HO, s=0.16, raw=True, block=False)
+        put("HayPile_01_green" if x in (-5.4, -0.7) else "HayPile_01", x, s * 1.31, 90 + x * 9, FB_Y, s=0.16, raw=True, block=False)
 put("Bucket_02", -0.10, -2.08, 10, F0 + 0.06)
 put("Bucket_01", -2.50, -2.15, 80, F0 + 0.06)
-# korridormynningen |z| < 0.84 är öppen: väggens yta mot fähuset är x = -9.24 och finns bara utanför den (dörrarna börjar vid |z| 2.09)
+# korridormynningen |z| < 1.06 är öppen: väggens yta mot fähuset är x = -9.24 och finns bara utanför den (dörrarna börjar vid |z| 2.09)
 put("FireExtinguisher_01", -9.24, 1.35, 90, F0 + 0.9, "wall")
-put("LampKerosene_01_blue", -9.11, -1.45, 90, 1.50 + 0.04, block=False)   # skivans ovansida är 0.038 över hyllans underkant
+put("LampKerosene_01_blue", -9.11, -1.635, 90, 1.50 + 0.04, block=False)   # skivans ovansida är 0.038 över hyllans underkant
 # mjölkrum: hylla med kärl, pall, klocka, rockhängare, vattenkanna
-put("Shelf_01", -9.37, -1.5, 270, 1.70, "wall")
-put("Stool_02", -10.75, -1.3, 25)
+put("Shelf_01", -9.37, -1.635, 270, 1.70, "wall")
+put("Stool_02", -10.3, -1.48, 25)
 put("WateringCan_01", -9.75, -4.32, 180)
 put("BasketWicker_01", -12.35, -3.35, 0)
 # foderkammare: öppen foderlåda, plåtfat, skyffel, korg, fler säckar
-put("BarrelMetal_01_blue_open", -12.27, 1.95, 0)
-put("SO_Skyffel", -12.7, 1.28, 90, HANG + 0.25, "wall")
+put("BarrelMetal_01_blue_open", -12.27, 2.10, 0)
+put("SO_Skyffel", -12.7, 1.50, 90, HANG + 0.25, "wall")
 # loge, östra gaveln: arbetsbänk med skruvstycke, verktygslåda, radio och fotogenlampa; verktyg och hjul på väggen
 put("ToolRack_01_tool_02", 12.7, 0.55, 270, 2.62 - 0.42, "wall", block=False)
 for n, dx, z, q in (("ToolBox_01_red", -0.30, 1.35, 270), ("RadioSmall_01_red", -0.22, 0.75, 265), ("LampKerosene_01_green", -0.25, 0.25, 0), ("PaintCan_01", -0.3, -0.15, 0)):
@@ -355,7 +357,7 @@ for x, z, q in ((-5.2, 0, 0), (-0.8, 0, 0), (-5.2, 4.2, 0), (-0.8, 4.2, 0), (-5.
 for x in (4.9, 11.4):
     put("LampIndustrial_02", x, 0, 0, 7.10 - 1.427, raw=True, block=False)
 # hyllan som fotogenlampan i fähuset står på; sist, så att de andra sakerna behåller sina ID
-put("Shelf_01", -9.24, -1.45, 90, 1.50, "wall", block=False)
+put("Shelf_01", -9.24, -1.635, 90, 1.50, "wall", block=False)
 put("LightWall_01", -7.2, -5.0, 180, 2.35, "wall", raw=True, block=False)
 put("LightWall_01", 5.45, -5.0, 180, 3.0, "wall", raw=True, block=False)
 put("LightWall_01", 5.45, 5.0, 0, 3.0, "wall", raw=True, block=False)
@@ -405,8 +407,8 @@ def hang(name, x, z, yaw, yc):
     checks.append((f"{name} på hel, fri vägg {hit or ''}", not hit))
 
 
-hang("Tavla_Small_BonadMorgonstund", -10.6, -0.96, 180, 1.85)
-hang("Affisch_Fika", -12.7, -1.75, 90, 1.75)
+hang("Tavla_Small_BonadMorgonstund", -10.6, -1.18, 180, 1.85)
+hang("Affisch_Fika", -12.7, -1.85, 90, 1.75)
 hang("Affisch_Allemansratten", -9.7, 4.7, 180, 1.95)
 hang("Affisch_Loppis", 12.7, -0.45, 270, 1.75)
 hang("Affisch_Dansband", 12.7, -1.35, 270, 1.75)
