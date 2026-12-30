@@ -23,7 +23,7 @@ def bygg(s):
     m = {k: s.arv(E(k), D + f + ".emat", p) for k, f, p in (("Tegel", "Firestation_external_walls", TEGEL), ("Tak", "Firestation_external_details", SVART), ("Puts", "Firestation_internal_walls", PUTS), ("Golv", "Firestation_internal_floor", GOLV), ("MLOD", "Firestation_MLod", {"Color": ".80 .78 .62 1"}),
         ("Tegel_Ruin", "Firestation_external_walls_Ruin", {**TEGEL, "MudOpacity": .5, "DirtOpacity": .5}), ("Stenar_Ruin", "FireStation_E_01_brick_Ruin", {"Color": ".86 .76 .50 1", "Color2": ".78 .69 .45 1"}), ("Puts_Ruin", "Firestation_internal_walls_Ruin", {k: v for k, v in PUTS.items() if k[:3] != "Mud" and k[:3] != "Dir"}), ("MLOD_Ruin", "FireStation_E_01_Ruin_MLOD", {"Color": ".85 .80 .62 1"}))}
     dorr = s.arv(E("Dorr"), "Assets/Structures/BuildingsParts/Doors/Data/Doors_Industial_V1.emat", {"DirtOpacity": .12})
-    HUSMAT = {"Firestation_external_walls": m["Tegel"], "firestation_external_details": m["Tak"], "firestation_internal_walls": m["Puts"], "firestation_internal_floor": m["Golv"], "Firestation_MLod": m["MLOD"]}
+    HUSMAT = {"Firestation_external_walls": m["Tegel"], "firestation_external_details": m["Tak"], "firestation_internal_walls": m["Puts"], "firestation_internal_floor": m["Golv"], "Firestation_MLod": m["MLOD"], "Firestation_INT_decals_A1DF3F6767BA64A2": s.arv(E("Putsslitage"), "Assets/_SharedData/Decals/ST_Decal_Structures_Interior.emat", {"Color": ".60 .52 .40 1", "AlphaMul": .4})}          # spelets avflagade puts lyste ljusgrå mot den beige väggen
 
     # portarna: spelets karm med våra blad
     DP = "Prefabs/Structures/BuildingParts/Doors/"; gar = ref(DP + "DoorSet_Garage_E_03_EXT.et"); mt = "door_garage_e_02_EXT_COV_Metal_0"

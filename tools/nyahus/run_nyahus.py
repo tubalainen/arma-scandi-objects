@@ -188,7 +188,7 @@ def inne(steg):
 def slot(steg, sedan=()):
     import subprocess
     upptaget = lambda: "ArmaReforgerWorkbench" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout          # kön är inget klartecken om någon annan (Garphyttan) har Workbench öppet
-    borjan = time.strftime("%Y-%m-%dT%H:%M:%S"); ny = lambda: (K.WBQ / "go.txt").read_text(encoding="utf-8-sig", errors="replace").strip().split("|")[-1] > borjan          # ett gammalt klartecken gäller inte
+    borjan = os.environ.get("GO_EFTER") or time.strftime("%Y-%m-%dT%H:%M:%S"); ny = lambda: (K.WBQ / "go.txt").read_text(encoding="utf-8-sig", errors="replace").strip().split("|")[-1] > borjan          # ett gammalt klartecken gäller inte
     while not K.M.min_tur() or not ny() or upptaget(): time.sleep(3)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:

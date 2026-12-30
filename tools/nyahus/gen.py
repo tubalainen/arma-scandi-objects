@@ -101,7 +101,7 @@ class Hus:
             tx, c, ti, ro, me, yta = YTOR[k]; rel = next(r for r in GUIDS if r.endswith(f"/SO_{k}.emat")); s.G.setdefault(rel, GUIDS[rel]) if rel.startswith(s.A) else GEM.setdefault(rel, GUIDS[rel])
             fr = lambda c, m=1: " ".join(f"{x * m:.4g}" for x in c) + " 1"
             if k.endswith("_lyse"): t = f"MatPBRBasic {{\n Color {fr(c)}\n Emissive 1 .93 .80 1\n EmissiveLV 4\n RoughnessScale .6\n MetalnessScale 0\n}}\n"
-            elif tx is None: t = "MatPBRBasic {\n" + (" DisableInteriorProbes 1\n" if k.endswith("_spegel") else "") + f" Color {fr(c)}\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n}}\n"
+            elif tx is None: t = f"MatPBRBasic {{\n Color {fr(c)}\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n}}\n"
             elif tx.startswith("Assets/"):
                 c = c if k in INOMHUS or c is None else dov(c, tx); t = f'MatPBRMulti {{\n Color_1 {fr(c or (1, 1, 1))}\n BCR_1 "{ref(tx + "_BCR.edds")}"\n NMO_1 "{ref(tx + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{s.gid("uvt:" + k)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n}}\n'
             elif (a := s.texref(tx, "A")): t = f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n AlphaMul {STYRKA.get(k, 1):g}\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{s.texref(tx, "BCR")}"\n OpacityMap "{a}"\n GBufferRoughness 1\n}}\n'      # slitage

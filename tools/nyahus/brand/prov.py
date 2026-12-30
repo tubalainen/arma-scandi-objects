@@ -3,7 +3,7 @@ import plan as P
 VANILJ = {"station": "Prefabs/Structures/Services/Fire/FireStation_E_01/FireStation_E_01.et", "portar": "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Portar.et", "bolag": "Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et",
           "jvg": "Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_01.et", "maskin": "Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Falu.et"}
 B = "Brandstation_01"; HUS = {"h": (B, "FireStation_E_01")}
-PLATS = {"ute": [f"h0 {B} 0.5 205 26", "v0 v_station 0.5 205 26"], "flytt": [f"h9 {B} 0.5 205 20", "v9 v_station 0.5 205 20"], "riv": [f"h0 {B} 0.5 205 26"], "prob": [f"h0 {B} 0.5 205 26", "v0 v_station 0.5 205 26", "p0 v_portar 0.5 205 8", "u1 v_bolag 0.5 205 26", "u2 v_jvg 0.5 205 26", "u3 v_maskin 0.5 205 26"]}
+PLATS = {"ute": [f"h0 {B} 0.5 205 26", "v0 v_station 0.5 205 26"], "flytt": [f"h9 {B} 0.5 205 20"], "riv": [f"h0 {B} 0.5 205 26"], "prob": [f"h0 {B} 0.5 205 26", "v0 v_station 0.5 205 26", "p0 v_portar 0.5 205 8", "u1 v_bolag 0.5 205 26", "u2 v_jvg 0.5 205 26", "u3 v_maskin 0.5 205 26"]}
 UTE = {"u_fram": ("-13.5 2.6 26", "-3.2 3.9 3"), "u_hoger": ("17 3 20", "-1 3 1.5"), "u_bak": ("13 3.2 -20", "-2.5 2.4 -2"), "u_vast": ("-27 3 6", "-9 2.4 -1"), "u_port": ("-7 1.7 13.5", "-5.5 2.3 4.5"), "u_tegel": ("9.4 1.6 2.6", "7.5 1.4 0"), "u_entre": ("1.8 1.7 11.5", "-.2 1.7 7.4"),
        "u_fog": ("-6.4 1.7 7.6", "-8.1 1.8 4.2"), "u_gavel": ("13 4 -3", "7.5 5 0"), "u_60m": ("-30 6 60", "-2 3 0"), "u_150m": ("-60 14 140", "-2 3 0")}
 INNE = {k: (f"{a[0]} {a[2]} {a[1]}", f"{b[0]} {b[2]} {b[1]}") for k, (a, b, *_) in P.KAM.items()}
@@ -34,6 +34,6 @@ def plan(steg):
         for n in ("i_hall", "i_dag", "i_larm", "i_till"): L += ab("h0", n, *INNE[n], L=("A", "B"))
         return L
     if steg == "flytt":
-        return ["4000 flytta h9 9 -7 35", "4000 flytta v9 60 -7 35"] + vy("h9", {"l_flytt": ("-15 5 30", "-3 1 0"), "l_flytt_in": INNE["i_hall"], "l_flytt_till": INNE["i_till"]}, 5000) + vy("v9", {"l_v": ("-15 5 30", "-3 1 0"), "l_v_in": INNE["i_hall"]}, 5000)
+        return ["4000 flytta h9 9 -7 35"] + vy("h9", {"l_flytt": ("-15 5 30", "-3 1 0"), "l_flytt_in": INNE["i_hall"], "l_flytt_till": INNE["i_till"]}, 5000)
     L = vy("h0", {"r_fore": UTE["u_fram"]}, 6000) + [f"300 kvar {n} fore" for n in ("h0",)] + [f"300 riv {n}" for n in ("h0",)] + ["6000 bild r_strax", "14000 bild r_efter"] + [f"300 kvar {n} rivet" for n in ("h0",)]
     return L + vy("h0", {"r_hoger": UTE["u_hoger"], "r_bak": UTE["u_bak"], "r_till": ("-19 4 10", "-10 .6 -1"), "r_in": ("-5 1.8 9", "-3 .6 0")})
