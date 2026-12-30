@@ -747,6 +747,7 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 **Färdiga varianter i Game Master**
 - `E_SO_Forskola_01_Gard` (hus och gård) och `E_SO_Forskolegard_01` (bara gården) för plan mark.
 - **Inget görs särskilt för backe** (ägaren 2026-12-30, #45). De två höjda husen `E_SO_Forskola_01_Backe` och `E_SO_Forskola_01_Gard_Backe` och de dolda trapporna `SO_Fsk_Trappa_Fram` och `_Bak` (46 steg, syntes bara i backe) är borttagna efter 1.0.11. Bygg inga nya sådana varianter, varken för förskolan eller andra objekt.
+- **Provat i Workbench 2026-12-30 ur grenen (#45):** fliken 379 rader och inga backehus, 14 dörrblad öppnas, alla gångsträckor och båda ramperna fria, samma mätvärden som 12-29, förhandsvisningens 319 modeller ligger exakt som i huset. `gen.py` hoppar över gamla `SO_Fsk_Trappa_*.fbx` i `.tmp\forskola\fbx`, annars kom trapporna tillbaka.
 - Huset står alltid lodrätt. Med baksidan uppför hamnar bakdörren under mark redan vid några graders lutning.
 
 **Provat i Workbench 2026-12-29**
