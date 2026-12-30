@@ -122,6 +122,75 @@ Runsten_02 | Runsten med annan ristning, Gunnhilds sten. | Runestone with a diff
 Runsten_03 | Runsten med en tredje ristning, Håkans sten. | Runestone with a third carving, Håkan's stone.
 Midsommarstang | Lövad midsommarstång med två kransar och blommor, 9 m hög. | Leaf-clad maypole with two wreaths and flowers, 9 m high.
 Midsommarstang_Kal | Samma stång utan löv, för resten av året. | The same pole without leaves, for the rest of the year.
+== Stadsparken | Town park
+Musikpaviljong | Åttkantig musikpaviljong i trä med grönt tak. Trappan är på framsidan. | Eight-sided wooden bandstand with a green roof. The steps are at the front.
+Trabro | Välvd röd träbro för park och små bäckar. | Arched red wooden bridge for parks and small streams.
+Nacken | Bronsstaty av Näcken som spelar fiol på en sten. Ställ origo på vattenytan, 0,2 till 0,7 m djupt. Egen figur. En per karta räcker. | Bronze statue of the Neck, a water spirit, playing the violin on a rock. Place the origin at the water surface, 0.2 to 0.7 m deep. Our own figure. One per map is enough.
+Damm_Nackros | Liten damm med stenkant, näckrosor och kaveldun. | Small pond with a stone edge, water lilies and bulrushes.
+Damm_Nacken | Samma damm med Näcken i mitten. | The same pond with the Neck in the middle.
+Hack_Rak | Klippt häck, rak del. Ligger längs X. | Clipped hedge, straight section. Runs along X.
+Hack_Horn | Klippt häck, hörn eller avslutning. | Clipped hedge, corner or end.
+Hack_Port | Klippt häck som valv, öppningen är 1,3 m. | Clipped hedge arch with a 1.3 m opening.
+Syrenbersa | Syrenberså med bänkar och bord. Öppningen är framsidan. | Lilac arbour with benches and a table. The opening is the front.
+== Kyrkogården | Churchyard
+Gravsten_01 | Hög gravsten i svart granit med blommor. Alla namn är påhittade. | Tall black granite headstone with flowers. All names are made up.
+Gravsten_02 | Grå gravsten med rosa blommor. | Grey headstone with pink flowers.
+Gravsten_03 | Bred gravsten i röd granit. | Wide red granite headstone.
+Gravsten_04 | Gammal gravsten i kalksten med mossa och lav. | Old limestone headstone with moss and lichen.
+Gravsten_05 | Låg rundad gravsten med ljung. | Low rounded headstone with heather.
+Gravsten_06 | Liten liggande gravsten. | Small flat grave marker.
+Jarnkors | Gammalt gravkors i järn. | Old iron grave cross.
+Gravstaket | Familjegrav med järnstaket och järnkors. | Family grave with an iron fence and an iron cross.
+Minneslund | Minneslund med sten, blommor och ljushållare. En per kyrkogård. | Memorial grove with a stone, flowers and candle holders. One per churchyard.
+Kyrkogardsmur_Rak | Kallmurad kyrkogårdsmur, 3 m. Ligger längs X. | Dry-stone churchyard wall, 3 m. Runs along X.
+Kyrkogardsmur_Horn | Hörn eller avslutning till muren. | Corner or end piece for the wall.
+Kyrkogrind | Järngrind mellan två stenstolpar. Båda bladen går att öppna. | Iron gate between two stone posts. Both leaves open.
+Vattenpost | Grön vattenpost med stenho och vattenkanna. | Green water pump with a stone trough and a watering can.
+Kannstall | Ställ med vattenkannor till låns. | Rack with watering cans to borrow.
+== Torget | Market square
+Torg_Residensstaden | Färdigt stort torg med staty, fontän, lindar, lyktor och torgstånd, 128 x 52 m. Utan stenläggning. Varje del kan flyttas för sig. | Ready-made large square with statue, fountain, lime trees, lamps and market stalls, 128 x 52 m. Without paving. Each part can be moved on its own.
+Torg_Residensstaden_Sten | Samma torg med stenläggning av smågatsten. Kräver plan mark. | The same square with cobbled paving. Needs flat ground.
+Torg_Stortorget | Färdigt torg med fontän, staty, soffor och blommor, 30 x 24 m. | Ready-made square with a fountain, statue, benches and flowers, 30 x 24 m.
+Torg_Torgdagen | Färdigt torg på torgdagen, med stånd, klocka och cyklar, 20 x 16 m. | Ready-made square on market day, with stalls, a clock and bicycles, 20 x 16 m.
+Torg_Lilla | Färdigt litet torg med fontän och Lommannen, 12 x 10 m. | Ready-made small square with a fountain and Lommannen, 12 x 10 m.
+Residens_Golv | Bara stenläggningen till Residensstadens torg, 128 x 52 m. Kräver plan mark. | Only the paving for Residensstaden square, 128 x 52 m. Needs flat ground.
+Svardsbryterskan | Bronsstaty av en kvinna som bryter ett svärd, på en låg sten. Egen figur. En per karta räcker. | Bronze statue of a woman breaking a sword, on a low rock. Our own figure. One per map is enough.
+Svardsbryterskan_Hog | Samma staty på hög sockel. | The same statue on a tall plinth.
+Svardsbryterskan_Torg | Samma staty på hög sockel med trappsteg och två små strålkastare. | The same statue on a tall plinth with steps and two small spotlights.
+Grundlaggaren | Bronsstaty av stadens grundläggare med hatt och stav, på sockel. Egen påhittad figur. | Bronze statue of the town founder with a hat and staff, on a plinth. Our own made-up figure.
+Torgtanten | Bronsstaty av en torghandlerska med korg. Egen påhittad figur. | Bronze statue of a market woman with a basket. Our own made-up figure.
+Torgfontan | Avlång fontän i granit med rinnande vatten och ljud. | Long granite fountain with running water and sound.
+Torgklocka | Torgklocka på stolpe. Visarna följer spelets tid. | Square clock on a post. The hands follow the game's time.
+Torglykta | Hög lykta som tänds på natten. | Tall lamp that lights up at night.
+Torgstand | Torgstånd med grönvitt tak, frukt och grönsaker. | Market stall with a green and white roof, fruit and vegetables.
+Torgstand_Rod | Torgstånd med rödvitt tak. | Market stall with a red and white roof.
+Torgstand_Bla | Torgstånd med blåvitt tak. | Market stall with a blue and white roof.
+Torgstand_Tomt | Tomt torgstånd, för kvällen. | Empty market stall, for the evening.
+Torgkiosk | Stängd kiosk med kupoltak. | Closed kiosk with a domed roof.
+Stenbank | Bänk i röd granit. | Red granite bench.
+Vagbank | Vågformad bänk i betong. | Wave-shaped concrete bench.
+Papperskorg | Grön papperskorg i plåt. | Green metal litter bin.
+Blomtrad | Stolpe med tre blomkorgar. | Post with three flower baskets.
+Lind_Klippt_01 | Klippt lind för rader längs torg och gator. | Clipped lime tree for rows along squares and streets.
+Lind_Klippt_02 | Klippt lind, annan form. | Clipped lime tree, another shape.
+Lind_Klippt_03 | Klippt lind, tredje formen. | Clipped lime tree, a third shape.
+Cykelstall | Cykelställ med tre cyklar. | Bicycle rack with three bicycles.
+Cykelstall_Tomt | Tomt cykelställ. | Empty bicycle rack.
+== Byn, forntiden och vattnet | Village, ancient times and waterside
+Domarring_01 | Domarring med nio stenar. Varje sten kan flyttas för sig. | Stone circle with nine stones. Each stone can be moved on its own.
+Domarsten_01 | En ensam sten till domarringen. | A single stone for the stone circle.
+Domarsten_02 | En ensam sten, lägre form. | A single stone, lower shape.
+Domarsten_03 | En ensam sten, högre form. | A single stone, taller shape.
+Bautasten_01 | Hög bautasten. | Tall standing stone.
+Bautasten_02 | Låg bautasten. | Low standing stone.
+Milsten | Gammal milsten på stenfot. Texten är åt framsidan. | Old milestone on a stone base. The text faces the front.
+Brunn | Gammal brunn i natursten med trälock och pump. | Old stone well with a wooden lid and a pump.
+Langbord | Dukat långbord med bänkar, för fest på byn. | Long table laid for a village party, with benches.
+Vindskydd | Vindskydd av timmer. Öppningen är framsidan. | Log lean-to shelter. The opening is the front.
+Eldstad | Eldstad med stenar och stockar att sitta på. | Fire pit with stones and logs to sit on.
+Badbrygga | Badbrygga med stege och livboj. Ställ den vid strandkanten. | Swimming jetty with a ladder and lifebuoy. Place it at the shoreline.
+Ankare | Gammalt ankare på stenar. | Old anchor on stones.
+Natstall | Ställ med fiskenät på tork. | Rack with fishing nets hung to dry.
 == Blomurnor och rabatter | Flower urns and flower beds
 Blomurna_Pense | Grön gjutjärnsurna med penséer, för våren. | Green cast-iron urn with pansies, for spring.
 Blomurna_Pelargon | Samma urna med röda pelargoner, för sommaren. | The same urn with red geraniums, for summer.
