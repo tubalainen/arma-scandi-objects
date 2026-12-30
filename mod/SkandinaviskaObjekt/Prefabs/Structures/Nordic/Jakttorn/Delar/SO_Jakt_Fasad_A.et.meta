@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{49BBA293EFC02F26}Prefabs/Structures/Nordic/Jakttorn/Delar/SO_Jakt_Fasad_A.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}
