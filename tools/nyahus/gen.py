@@ -36,7 +36,7 @@ def ref(p):
     return f"{{{R[p]}}}{p}" if p in R else imod(p)
 
 
-INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
+INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_tputs", "Bst_tband", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
 
 
 def dov(c, tx):
@@ -44,6 +44,7 @@ def dov(c, tx):
     m = dampa.medel(tx + "_BCR.edds"); L = sum(a * b * w for a, b, w in zip(c, m, dampa.LUM)); f = (.15 + .10 * (1 - math.exp(-(L - .15) / .10))) / L if L > .15 else 1; return tuple(x * f for x in c)
 
 
+KARM = ("Doors_Village_E_A2D32876C291A8BE", "Color_palette_6E0C629D056F2F0C")            # spelets innerkarm: färgen, och den på långt håll
 UTE = ("Fasad", "Gavel", "Port_", "Tillbygge", "Ruin_")                            # modeller som sitter utomhus
 UTSLIT = ("Bst_pputs", "Bst_pputsl", "Bst_pplat", "Bst_pmur", "Bst_pute", "Bst_ptegel", "Bst_ptegell")      # slitage som bara läggs på utsidan
 utslit = lambda n, m: "Slit" in n and ((k := m[3:].rsplit("_", 1)[0]) in UTSLIT or k == "Bst_pdekal" and ("_EXT_" in n and "Inne" not in n or "Slit_Port_" in n))
@@ -100,7 +101,7 @@ class Hus:
             tx, c, ti, ro, me, yta = YTOR[k]; rel = next(r for r in GUIDS if r.endswith(f"/SO_{k}.emat")); s.G.setdefault(rel, GUIDS[rel]) if rel.startswith(s.A) else GEM.setdefault(rel, GUIDS[rel])
             fr = lambda c, m=1: " ".join(f"{x * m:.4g}" for x in c) + " 1"
             if k.endswith("_lyse"): t = f"MatPBRBasic {{\n Color {fr(c)}\n Emissive 1 .93 .80 1\n EmissiveLV 4\n RoughnessScale .6\n MetalnessScale 0\n}}\n"
-            elif tx is None: t = f"MatPBRBasic {{\n Color {fr(c)}\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n}}\n"
+            elif tx is None: t = "MatPBRBasic {\n" + (" DisableInteriorProbes 1\n" if k.endswith("_spegel") else "") + f" Color {fr(c)}\n RoughnessScale {ro:g}\n MetalnessScale {me:g}\n}}\n"
             elif tx.startswith("Assets/"):
                 c = c if k in INOMHUS or c is None else dov(c, tx); t = f'MatPBRMulti {{\n Color_1 {fr(c or (1, 1, 1))}\n BCR_1 "{ref(tx + "_BCR.edds")}"\n NMO_1 "{ref(tx + "_NMO.edds")}"\n UVTransform_1 MatUVTransform "{{{s.gid("uvt:" + k)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n Roughness_1 {ro:g}\n Metalness_1 {me:g}\n}}\n'
             elif (a := s.texref(tx, "A")): t = f'MatPBRDecal {{\n Color .62 .62 .62 1\n AlphaTest 0.02\n AlphaMul {STYRKA.get(k, 1):g}\n BlendMode AlphaBlend\n MetalnessScale 0\n BCRMap "{s.texref(tx, "BCR")}"\n OpacityMap "{a}"\n GBufferRoughness 1\n}}\n'      # slitage
@@ -258,8 +259,8 @@ class Hus:
             eget = over(n, piv, i)
             if eget is not None: ut += eget; continue
             k = "".join(f'    GenericEntity {{\n     ID "{bi}"\n     {{\n' + s.barn(s.egen(s.prel(sn)), f"slit:{i}:{bi}", tab="      ") + "     }\n    }\n" for bi, bn in s.dorrblad(r).items() if (sn := "Slit_" + sort(n, piv) + bn.replace("_red", "").replace("_brown", "")) in s.INFO) if "DoorSet" in n else ""
-            k = rest[1] + k
-            ut += f'  {kl} : "{r}" {{\n   ID "{i}"\n   components {{\n' + rest[2] + (f'    Hierarchy "{h[1]}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if h else "") + f"   }}\n   coords {c[1] if c else '0 0 0'}\n{rest[0]}" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
+            k = rest[1] + k; karm = f'    MeshObject "{{61B367470698533A}}" {{\n{s.assigns({q: s.matref("SO_Bst_fonster_x") for q in KARM}, f"karm:{i}:")}    }}\n' if n.startswith("DoorSet_Village_E_01_") and "_INT_" in n and "MeshObject" not in rest[2] else ""          # innerkarmar i brutet vitt i stället för svart
+            ut += f'  {kl} : "{r}" {{\n   ID "{i}"\n   components {{\n' + karm + rest[2] + (f'    Hierarchy "{h[1]}" {{\n     Enabled 1\n     PivotID "{piv}"\n     AutoTransform 1\n    }}\n' if h else "") + f"   }}\n   coords {c[1] if c else '0 0 0'}\n{rest[0]}" + (f"   {{\n{k}   }}\n" if k else "") + "  }\n"
         return ut
 
     def ovrigt(s, b):

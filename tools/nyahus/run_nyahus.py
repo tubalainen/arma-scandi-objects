@@ -137,7 +137,7 @@ def spel(steg):
 
 def inne(steg):
     """Kör stegen; låset hålls redan."""
-    for s in steg:
+    for s in ["flytt" if s == "lut" else s for s in steg]:                                   # lut fanns förut, nu provas bara plan mark
         ok = importera() if s == "import" else spel(s); print("STEG", NAMN, s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
         if not ok: return 1
     return 0
@@ -146,7 +146,8 @@ def inne(steg):
 def slot(steg, sedan=()):
     import subprocess
     upptaget = lambda: "ArmaReforgerWorkbench" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout          # kön är inget klartecken om någon annan (Garphyttan) har Workbench öppet
-    while not K.M.min_tur() or upptaget(): time.sleep(3)
+    borjan = time.strftime("%Y-%m-%dT%H:%M:%S"); ny = lambda: (K.WBQ / "go.txt").read_text(encoding="utf-8-sig", errors="replace").strip().split("|")[-1] > borjan          # ett gammalt klartecken gäller inte
+    while not K.M.min_tur() or not ny() or upptaget(): time.sleep(3)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):

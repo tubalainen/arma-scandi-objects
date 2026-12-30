@@ -89,7 +89,7 @@ def fasad():
         for a, b, c, d in ((-7.29, -5.32, 2.63, 3.41), (-4.80, -2.83, 2.63, 3.41)): omfattning(-b, -a, c, d, w=.07, ut=.035)
         lada(-1.15, 1.55, .0, 1.05, 2.86, 2.93, S_, .01); [ror([(x, .01, 2.35), (x, .95, 2.86)], .018, S_, 8) for x in (-1.0, 1.4)]; vagglampa(1.25, 0, 2.45)
         lada(-1.52, -1.22, .0, .012, 1.45, 1.75, "stal", .002); bild("marke_ruta", -1.37, .0145, 1.6, .28, .28)
-    svarv([(.24, -4.4), (.24, -.02), (.20, .03), (0, .035)], "betong", 20, 50, 6.6, 9.2)                                 # flaggstångens fundament, djupt för lutande mark
+    svarv([(.24, -.70), (.24, -.02), (.20, .03), (0, .035)], "betong", 20, 50, 6.6, 9.2)                                 # flaggstångens fundament
     # rak takfot på baksidan utanför den gamla vågiga: takfotsbräda, undersida och hängränna
     lada(-7.92, 7.60, -7.90, -7.50, 4.075, 4.10, S_, .003, adr=0); lada(-7.93, 7.62, -7.935, -7.895, 4.07, 4.43, S_, .004, adr=0); ror([(-8.02, -7.965, 4.44), (7.74, -7.965, 4.44)], .078, S_, 14); [lada(x - .012, x + .012, -8.052, -7.93, 4.37, 4.385, S_, .001) for x in [-7.4 + k * 1.05 for k in range(15)]]
     if form.LOD == 0:                                                                    # svag jordstänk på teglet ovanför sockeln
@@ -150,17 +150,18 @@ def tillbygge():
     tegel(x0 + t, a0, y1 - t, y1 - .002, .35, H), tegel(a1, x1 - .2, y1 - t, y1 - .002, .35, H), tegel(a0, a1, y1 - t, y1 - .002, ph + .02, H)
     for q in ((x0 - .02, x0 + t, y0 - .02, y1 + .02), (x1 - .2, x1 + .012, y0 - .02, y1 + .02), (x0 + t, x1 - .2, y0 - .021, y0 + t), (x0 + t, a0, y1 - t, y1 + .021), (a1, x1 - .2, y1 - t, y1 + .021)): lada(*q, b, .35, "betong", .006, adr=0)
     lada(a0 - .01, a1 + .01, y1 - t, y1 + .019, b, .035, "betong", .004, adr=0); lada(x0 + .1, x1 - .1, y0 + .1, y1 - .12, -.35, .048, "betong", .0, adr=1)
-    i, V0, V1 = .012, (lambda p: (p[0] / 2, p[2] / 2)), (lambda p: (p[1] / 2, p[2] / 2))        # invändig puts, samma mönster över alla skarvar
-    for q in ((x0 + t - .01, x0 + t + i, y0 + t - .01, y1 - t + .01), (x1 - .2 - i, x1 - .19, y0 + t - .01, y1 - t + .01)): lada(*q, .05, 4.625, "puts", 0, adr=1, uv=V1)
-    for a, c, z0, z1 in ((x0 + t + .004, fo[0][0], .05, 4.625), (fo[0][1], fo[1][0], .05, 4.625), (fo[1][1], x1 - .204, .05, 4.625), (*fo[0], .05, 2.6), (*fo[1], .05, 2.6), (*fo[0], 3.4, 4.625), (*fo[1], 3.4, 4.625)): lada(a, c, y0 + t, y0 + t + i, z0, z1, "puts", 0, adr=0, uv=V0)
-    for a, c, z0 in ((x0 + t + .004, a0, .05), (a1, x1 - .204, .05), (a0, a1, ph + .02)): lada(a, c, y1 - t - i, y1 - t, z0, 4.625, "puts", 0, adr=0, uv=V0)
+    BR, i, V0, V1 = 1.38, .012, (lambda p: (p[0] / 2, p[2] / 2)), (lambda p: (p[1] / 2, p[2] / 2))        # invändig puts, samma mönster över alla skarvar
+    for q in ((x0 + t - .01, x0 + t + i, y0 + t - .01, y1 - t + .01), (x1 - .2 - i, x1 - .19, y0 + t - .01, y1 - t + .01)): s = .005 if q[0] < -13 else 0; lada(*q, .05, 4.625, "tputs", 0, adr=1, uv=V1); lada(q[0] - .005 + s, q[1] + s, q[2], q[3], .05, BR, "tband", 0, adr=1, uv=V1)
+    for a, c, z0, z1 in ((x0 + t + .004, fo[0][0], .05, 4.625), (fo[0][1], fo[1][0], .05, 4.625), (fo[1][1], x1 - .204, .05, 4.625), (*fo[0], .05, 2.6), (*fo[1], .05, 2.6), (*fo[0], 3.4, 4.625), (*fo[1], 3.4, 4.625)): lada(a, c, y0 + t, y0 + t + i, z0, z1, "tputs", 0, adr=0, uv=V0)
+    lada(x0 + t + .004, x1 - .204, y0 + t, y0 + t + i + .005, .05, BR, "tband", 0, adr=0, uv=V0)
+    for a, c, z0 in ((x0 + t + .004, a0, .05), (a1, x1 - .204, .05), (a0, a1, ph + .02)): lada(a, c, y1 - t - i, y1 - t, z0, 4.625, "tputs", 0, adr=0, uv=V0); z0 < BR and lada(a, c, y1 - t - i - .005, y1 - t, z0, BR, "tband", 0, adr=0, uv=V0)
     for a, c in fo:
         with at(0, y0 + .01, 0, rz=180):
             omfattning(-c + .012, -a - .012, 2.605, 3.395, w=.07, ut=.035); lada(-c, -a, -.20, -.15, 2.60, 2.65, "malat_ljus", .002), lada(-c, -a, -.20, -.15, 3.35, 3.40, "malat_ljus", .002)
             for k in range(4): x = -c + k * (c - a - .05) / 3; lada(x, x + .05, -.199, -.151, 2.65, 3.35, "malat_ljus", .002, adr=2)
             for s in (1, -1): P = [(-c, -.175 + s * .003, 2.62), (-a, -.175 + s * .003, 2.62), (-a, -.175 + s * .003, 3.38), (-c, -.175 + s * .003, 3.38)]; ruta(P, [(0, 0), (1, 0), (1, 1), (0, 1)], "glas", (0, s, 0))
     # tak: svagt lutande plåt bakom en krönplåt, takstolar inne
-    lada(x0 + .2, x1 - .1, y0 + .2, y1 - .2, 4.62, 4.70, "puts", 0); lada(x0 + .1, x1 - .05, y0 + .1, y1 - .1, 4.72, 4.86, S_, .004)
+    lada(x0 + .2, x1 - .1, y0 + .2, y1 - .2, 4.62, 4.70, "tputs", 0); lada(x0 + .1, x1 - .05, y0 + .1, y1 - .1, 4.72, 4.86, S_, .004)
     for n in range(12 if form.LOD < 2 else 0): x = x0 + .4 + n * (x1 - x0 - .7) / 11; lada(x - .012, x + .012, y0 + .15, y1 - .15, 4.86, 4.885, S_, .001)
     for q in ((x0 - .045, x0 + .33, y0 - .045, y1 + .045), (x1 - .23, x1 + .015, y0 - .045, y1 + .045), (x0 + .33, x1 - .23, y1 - .33, y1 + .0449), (x0 + .33, x1 - .23, y0 - .0449, y0 + .33)): lada(*q, H, H + .05, S_, .005)
     for q in ((x0 - .038, x0 - .004, y0 - .038, y1 + .038), (x0 - .004, x1 + .01, y1 + .004, y1 + .038), (x0 - .004, x1 + .01, y0 - .038, y0 - .004)): lada(*q, H - .42, H, R_, .003, adr=0)           # rött plåtband
@@ -185,9 +186,9 @@ def platta_nr(n, x, z, w=.32):
     lada(x - w / 2 - .01, x + w / 2 + .01, .002, .046, z - w / 2 - .01, z + w / 2 + .01, "stal", .003); bild(f"nr{n}", x, .0485, z, w, w)
 
 
-def platta_ramp(xm, y, w=4.7, L=6.0, d=4.4):
-    """Betongramp framför porten, som spelets: på plan mark ligger den nästan helt under jord, i lutning når den ner till marken."""
-    kon = [(0, -d), (L, -d), (L, -2.45), (0, .035)]
+def platta_ramp(xm, y, w=4.7, L=1.0, d=.45):
+    """Kort betongramp framför porten, från golvet ner till marken."""
+    kon = [(0, -d), (L, -d), (L, -.05), (0, .035)]
     with at(xm, y, 0): profil(kon, -w / 2, w / 2, "btrapp", .02, adr=0)
     if form.LOD == 0:
         q = [E(T[-1] @ Vector((xm + s * w / 2, y + a, b))) for s in (-1, 1) for a, b in kon]
