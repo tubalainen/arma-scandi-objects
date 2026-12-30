@@ -1,0 +1,152 @@
+$object "" {
+ #version 1.0
+ #tag MergeMeshes "1"
+ #tag Coords "XZY"
+ #tag Scale "1.000000"
+ #tag SrcFile_AppVendor "Blender Foundation"
+ #tag SrcFile_AppName "Blender (stable FBX IO)"
+ #tag SrcFile_AppVersion "4.5.18 LTS"
+ $materials {
+  $material "SO_Kyrka_Korglas" {
+   #UVset 0
+  }
+ }
+ $colliders {
+  $mesh "UTM_Kyrka_Korglas_H2" {
+   $frame {
+     1 0 0
+     0 1 0
+     0 -0 1
+     0 0 0
+    
+   }
+   #weight 0
+   #material "glass_3DC7C8A918E3F4A5"
+   #layers "GlassFire"
+   $faces {
+     0 3 0 1 2
+     0 3 0 2 3
+     0 3 4 5 6
+     0 3 6 5 7
+     0 3 3 2 7
+     0 3 3 7 5
+     0 3 0 5 4
+     0 3 5 0 3
+     0 3 4 6 1
+     0 3 4 1 0
+     0 3 2 1 6
+     0 3 6 7 2
+   }
+   $faceVerts {
+     0 -1
+     1 -1
+     2 -1
+     3 -1
+     4 -1
+     5 -1
+     6 -1
+     7 -1
+   }
+   $verts {
+     0.324 0.037 0.099 0
+     0.024 0.037 0.099 0
+     0.024 -0.324 0.099 0
+     0.324 -0.324 0.099 0
+     0.324 0.037 0.103 0
+     0.324 -0.324 0.103 0
+     0.024 0.037 0.103 0
+     0.024 -0.324 0.103 0
+   }
+  }
+ }
+ $lod 0 {
+  #lodFactor 0.5
+  $mesh "Kyrka_Korglas_H2" {
+   #texCoords 1
+   $faces {
+     0 4 0 1 2 3
+   }
+   $faceVerts {
+     3 0 0
+     2 0 1
+     1 0 2
+     0 0 3
+   }
+   $verts {
+     0.024 0.037 0.101 0
+     0.324 0.037 0.101 0
+     0.324 -0.324 0.101 0
+     0.024 -0.324 0.101 0
+   }
+   $texCoords {
+     0.54217 0.76516
+     0.99398 0.76516
+     0.99398 0.51058
+     0.54217 0.51058
+   }
+   $normals {
+     0 -0 1
+   }
+  }
+ }
+ $lod 1 {
+  #lodFactor 0.15
+  $mesh "Kyrka_Korglas_H2" {
+   #texCoords 1
+   $faces {
+     0 4 0 1 2 3
+   }
+   $faceVerts {
+     3 0 0
+     2 0 1
+     1 0 2
+     0 0 3
+   }
+   $verts {
+     0.024 0.037 0.101 0
+     0.324 0.037 0.101 0
+     0.324 -0.324 0.101 0
+     0.024 -0.324 0.101 0
+   }
+   $texCoords {
+     0.54217 0.76516
+     0.99398 0.76516
+     0.99398 0.51058
+     0.54217 0.51058
+   }
+   $normals {
+     0 -0 1
+   }
+  }
+ }
+ $lod 2 {
+  #lodFactor 0.02
+  $mesh "Kyrka_Korglas_H2" {
+   #texCoords 1
+   $faces {
+     0 4 0 1 2 3
+   }
+   $faceVerts {
+     3 0 0
+     2 0 1
+     1 0 2
+     0 0 3
+   }
+   $verts {
+     0.024 0.037 0.101 0
+     0.324 0.037 0.101 0
+     0.324 -0.324 0.101 0
+     0.024 -0.324 0.101 0
+   }
+   $texCoords {
+     0.54217 0.76516
+     0.99398 0.76516
+     0.99398 0.51058
+     0.54217 0.51058
+   }
+   $normals {
+     0 -0 1
+   }
+  }
+ }
+}

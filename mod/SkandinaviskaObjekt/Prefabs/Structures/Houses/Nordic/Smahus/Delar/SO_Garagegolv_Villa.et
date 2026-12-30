@@ -3,6 +3,8 @@ GenericEntity {
  components {
   MeshObject "{C3EE7C177D8C67B7}" {
    Object "{A29F29FCA1228234}Assets/Structures/Houses/Nordic/Smahus/Garagegolv/SO_Garagegolv_Villa.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
   }
   Hierarchy "{A160FF95D68DB492}" {
   }

@@ -86,7 +86,8 @@ def filer(delar=None):
                       for e, l in (("", "Building"), ("_FireGeo", "FireGeo")))
         skriv(xob + ".meta", meta(xob, "FBXResourceClass", "   MaterialAssigns {\n" + "".join(f'    MaterialAssignClass "{{{gid("mat" + n + (s if i else ""))}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{e}"\n    }}\n'
               for i, (s, e) in enumerate(mats)) + f'   }}\n   MeshParams {{\n    MeshParam {m} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if yta else "")))
-        skriv(et, f'GenericEntity {{\n ID "{gid("id" + n)}"\n components {{\n  MeshObject "{{{gid("mesh" + n)}}}" {{\n   Object "{{{gid(xob)}}}{xob}"\n  }}\n  Hierarchy "{{{gid("hier" + n)}}}" {{\n  }}\n'
+        occ = "   ClutterOccluder 1\n   ClutterOccluderClipPlane 1\n" if m.startswith("Garagegolv") else ""                                # inget gräs genom golvet
+        skriv(et, f'GenericEntity {{\n ID "{gid("id" + n)}"\n components {{\n  MeshObject "{{{gid("mesh" + n)}}}" {{\n   Object "{{{gid(xob)}}}{xob}"\n{occ}  }}\n  Hierarchy "{{{gid("hier" + n)}}}" {{\n  }}\n'
               + (f'  RigidBody "{{{gid("kropp" + n)}}}" {{\n   ModelGeometry 1\n   Static 1\n  }}\n' if yta else "") + " }\n}\n")
         skriv(et + ".meta", meta(et, "EntityPrefabResourceClass")); ut[n] = f"{{{gid(et)}}}{et}"
     return ut
