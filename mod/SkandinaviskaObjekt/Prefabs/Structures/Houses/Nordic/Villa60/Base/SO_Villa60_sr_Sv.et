@@ -280,5 +280,9 @@ SCR_DestructibleBuildingEntity : "{578B698AE1F03DE9}Prefabs/Structures/Houses/Vi
     coords 0 0 0
    }
   }
+  GenericEntity : "{E2DB8CF15AC924D7}Prefabs/Structures/Houses/Nordic/Villa60/Delar/SO_Snoras_Villa60_Lang.et" {
+   ID "7D53BE581D3A05E6"
+   coords 0 0 0
+  }
  }
 }

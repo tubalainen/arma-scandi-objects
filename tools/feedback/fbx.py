@@ -1,7 +1,7 @@
 r"""Kontroll av en byggd FBX före importen, utan Workbench (ärende 53).
     python tools\feedback\fbx.py plan <fil.fbx> [...]                                       ytor av olika material i samma plan (< 3 mm), per LOD, med normal
     python tools\feedback\fbx.py bild <ut.png> <fil.fbx> kamera=x,y,z mot=x,y,z [lod=0] [fov=50] [bild=1000x667] [dolj=del,av,materialnamn] [tra=<träbild.png>] [inne=1]
-Koordinaterna är spelets (x öst, y upp, z norr). Bilden är inte spegelvänd."""
+Koordinaterna är ritningens för hus som vrids 180 grader (tools/riktning); för övriga modeller är x och z omkastade mot spelets. Bilden är inte spegelvänd."""
 import math, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]

@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{FEABC9FC5FD62452}Assets/Structures/Houses/Nordic/Villa60/Delar/SO_Snoras_Villa60.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{D549636F5099FB48}" {
+     SourceMaterial "SO_Smaobjekt_Svart"
+     AssignedMaterial "{6D2BF14FFC8EF3F6}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Svart.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Snoras_Villa60 {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

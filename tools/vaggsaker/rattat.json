@@ -111,8 +111,8 @@
    "namn": "SO_Affisch_Norrland",
    "hus": "SO_Garage_Vit",
    "varfor": "satt inne i väggen",
-   "till": "0.902 1.559 -3.943",
-   "fran": "0.902 1.559 -3.958"
+   "till": "0.902 1.594 -3.943",
+   "fran": "0.902 1.594 -3.958"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et": {
@@ -120,8 +120,8 @@
    "namn": "SO_Affisch_Norrland",
    "hus": "SO_Garage_Vit",
    "varfor": "satt inne i väggen",
-   "till": "0.902 1.559 -3.943",
-   "fran": "0.902 1.559 -3.958"
+   "till": "0.902 1.594 -3.943",
+   "fran": "0.902 1.594 -3.958"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_04.et": {

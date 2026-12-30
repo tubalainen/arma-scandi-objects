@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "D6098FACBDE78925"
+ components {
+  MeshObject "{ED9BEFB1C40477DD}" {
+   Object "{419A4A764D360881}Assets/Structures/Houses/Nordic/Smahus/Garagegolv/SO_Garagegolv_Liten.xob"
+  }
+  Hierarchy "{FF5A26D466AC3BE6}" {
+  }
+  RigidBody "{A2DCF19667A89401}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

@@ -56,6 +56,8 @@ def meta(rel: str, guid: str, cls: str) -> str:
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "riktning"))
 import riktning  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parent))
+import garagegolv  # noqa: E402
 
 
 def write(rel: str, text: str, cls: str, guid: str | None = None) -> str:
@@ -605,6 +607,9 @@ def lively(room, base):
         wput(room, "Wheelbarrow_01", front, (room.x0 + room.x1) / 2 - 1.6, "vx:wb", out=0.9, along=True)
 
 
+HYLLA = 1.15        # ShelfOld_01_small är en vägghylla: underkanten så högt över golvet
+
+
 def child(ref: str, kid: str, pos, yaw: float) -> str:
     s = f'  GenericEntity : "{ref}" {{\n   ID "{gid("ent:" + kid)}"\n   coords {f3(pos)}\n'
     if yaw % 360:
@@ -676,11 +681,15 @@ def furnish() -> list[str]:
         van = vanilla(V["garage"]["furniture"])
         inner = van[van.index("{", van.index("ID")) + 1: van.rstrip().rfind("}")]
         inner = inner[: inner.rstrip().rfind("}")]
+        # eget betonggolv ovanför marken (garagegolv.py): allt på golvet höjs lika mycket
+        inner = re.sub(r"(\n\s*coords \S+ )(\S+)", lambda m: m[1] + num(float(m[2]) + garagegolv.HOJD), inner)
+        room.y += garagegolv.HOJD
         dw = door_wall(room)
         back = opposite(dw)
         s1, s2 = side_walls(dw)
         hang_poster(room, "Affisch_Norrland", back, mid(room, back) + 0.9, 1.55, "gar:p2")
         lively(room, "garage")
+        room.items.append(child(garagegolv.filer()["Liten"], "gar:golv", (0, 0, 0), 0))
         for key in ("garage_vit", "garage_gul"):
             furniture_prefab(key, room.items, inner)
         report += [(room.key, *c) for c in room.checks]
@@ -690,11 +699,11 @@ def furnish() -> list[str]:
         room = Room("forrad")
         dw = door_wall(room)
         back = opposite(dw)
-        # uppmätt: dörren på -x, fönster på +z. Låg hylla mot bakväggen (+x), gräsklipparen längs fönsterväggen
+        # uppmätt: dörren på -x, fönster på +z. Vägghylla på bakväggen (+x), gräsklipparen längs fönsterväggen
         # bort från dörren, arbetsbänken får inte plats (2.5 m) utan att täcka dörrsvepet.
         sb = bnd("ShelfOld_01_small")
-        if room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], room.x1 - (sb[5] - sb[2]) / 2 - 0.03,
-                    room.z0 + (sb[3] - sb[0]) / 2 + 0.05, 270, "frd:shelf"):
+        if room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], room.x1 - (sb[5] - sb[2]) / 2 + 0.008,
+                    room.z0 + (sb[3] - sb[0]) / 2 + 0.12, 270, "frd:shelf", on=HYLLA):
             room.tops["shelf"] = room.last
         lb = bnd("LawnMower_01")
         room.put("LawnMower_01", VPROPS["LawnMower_01"], room.x1 - 0.05 - (lb[5] - lb[2]) / 2,
@@ -777,11 +786,11 @@ def furnish() -> list[str]:
         pl, yaw = room.wall(back)
         b = bnd("ShelfOld_01_small")
         if b:
-            d = (b[5] - b[2]) / 2 + 0.02
+            d = (b[5] - b[2]) / 2 + 0.01
             if back in ("-z", "+z"):
-                room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], mid(room, back), pl + (d if back == "-z" else -d), yaw, "fr2:shelf")
+                room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], mid(room, back), pl + (d if back == "-z" else -d), yaw, "fr2:shelf", on=HYLLA)
             else:
-                room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], pl + (d if back == "-x" else -d), mid(room, back), yaw, "fr2:shelf")
+                room.put("ShelfOld_01_small", VPROPS["ShelfOld_01_small"], pl + (d if back == "-x" else -d), mid(room, back), yaw, "fr2:shelf", on=HYLLA)
         s1, s2 = side_walls(dw)
         hang_tavla(room, "Small_BonadEgenHard", s1, mid(room, s1), 1.55, "fr2:t1")
         lively(room, "forrad2")
