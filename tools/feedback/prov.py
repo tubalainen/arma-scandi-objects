@@ -32,4 +32,5 @@ UTE = (
     + [f"300 skottalla {h} DORR" for h in (R, V, S, B)] + [f"300 skottalla {h} Table 1" for h in (R, V)] + [f"300 dorrar {V} stangd -9", f"3500 dorrar {V} oppnar 1"] + kam(V, "villa_garage_oppen", "9 2.2 11", "6.5 .4 3") + kam(V, "villa_garage_nara", "3 1.2 7.5", "6.5 .05 4.7")
     + ["14000 tid 23"] + kam(B, "natt_mack", "3 1.9 20", "0 1.6 6") + kam(Y, "natt_kyrka", "14 5 24", "0 5 0"))
 LOD = kam("g1", "varm", "0 1.6 4", "0 .8 0", 6000) + [x for g in range(1, 6) for d in (5, 10, 15, 30, 60, 100) for x in kam(f"g{g}", f"g{g}_{d}m", f"0 1.6 {d}", "0 .8 0", 1500, 500)]
-STEG = {"ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}
+MP = ["Kyrka_Landsort", "Villa60_TegelRod", "Fabrik", "Polishus_SE", "Bensinstation_Butik"]
+STEG = {"mp": {"plats": [f"h{i} {h} 0 0 18" for i, h in enumerate(MP)], "plan": []}, "ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}

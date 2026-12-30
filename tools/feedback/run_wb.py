@@ -6,7 +6,7 @@ Stegens objekt och kameror ligger i prov.py. import tar .tmp/fb/imp.json = [fbx,
 import json, os, re, shutil, subprocess, sys, threading, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
-sys.path[:0] = [str(HERE), str(ROOT / "tools/miljo")]
+sys.path[:0] = [str(HERE), str(ROOT / "tools/miljo"), str(ROOT / "tools/nyahus")]
 import run_miljo as K  # noqa: E402
 import prov  # noqa: E402
 MOD, skriv, TMP = K.MOD, K.skriv, ROOT / ".tmp/fb/spel"
@@ -119,7 +119,7 @@ def bygg(steg):
         else: obj[n] = ref(E["SO_" + n].relative_to(MOD).as_posix())
     li = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
-    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", c)
+    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); import mp; skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp.gor(c) if steg == "mp" else c)
     gm = re.search(r'Parent "([^"]+)"', K.ren(DELAD))[1]
     k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     skriv(K.SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo_Layers/default.layer", "")
@@ -149,6 +149,10 @@ def importera():
     return not saknas
 
 
+def kor_mp():
+    import mp; bygg("mp"); return mp.kor(K, TMP)
+
+
 def spel(steg):
     bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return ok
 
@@ -160,7 +164,7 @@ def slot(steg, minuter):
             print("spelet eller Workbench kör redan, avbryter"); return 3
         with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for s in steg:
-                ok = importera() if s == "import" else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+                ok = importera() if s == "import" else kor_mp() if s == "mp" else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok and s == "import": return 1
         return 0
     finally:
