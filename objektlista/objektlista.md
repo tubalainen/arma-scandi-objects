@@ -90,8 +90,8 @@ Så läses tabellerna: x och z är prefabens egna axlar. Framsidan är den sida 
 | Flaggstång, utan flagga | `SO_Flaggstang_Tom` | 0.6 × 0.6, 10.2 | 0.5 | 0.0 | +Z | objekt | `man_made=flagpole`<br>`på villatomter` | Provkörd av skript i spelet |
 | Återvinningsstation | `SO_Atervinningsstation_01` | 13.3 × 2.9, 2.1 | 0.6 | 0.0 | +Z | objekt | `amenity=recycling + recycling_type=container` | Provkörd av skript i spelet |
 | Lekplats | `SO_Lekplats_01` | 11.9 × 8.5, 2.8 | 0.6 | 0.0 | +Z | objekt | `leisure=playground (minst cirka 12 × 9 m)` | Provkörd av skript i spelet |
-| Fontän, gjutjärn | `SO_Fontan_01` | 4.2 × 4.2, 2.4 | 1.1 | 0.0 | ? | objekt | `amenity=fountain` | Provad i spelet |
-| Fontän, avstängd med höstlöv | `SO_Fontan_01_Lov` | 4.2 × 4.2, 2.4 | 1.1 | 0.0 | ? | objekt | `amenity=fountain (höst och vinter)` | Provad i spelet |
+| Fontän, gjutjärn | `SO_Fontan_01` | 4.6 × 4.6, 2.4 | 1.1 | 0.0 | ? | objekt | `amenity=fountain` | Provad i spelet |
+| Fontän, avstängd med höstlöv | `SO_Fontan_01_Lov` | 4.6 × 4.6, 2.4 | 1.1 | 0.0 | ? | objekt | `amenity=fountain (höst och vinter)` | Provad i spelet |
 | Lommannen, staty på sten | `SO_Lommannen` | 3.1 × 1.7, 3.2 | 1.1 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
 | Lommannen, staty på sten, snö | `SO_Lommannen_Sno` | 3.1 × 1.7, 3.2 | 1.1 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |
 | Lommannen, staty på låg sten | `SO_Lommannen_Lag` | 3.1 × 1.7, 2.4 | 1.54 | 0.0 | +Z | objekt | `tourism=artwork + artwork_type=statue` | Provad i spelet |

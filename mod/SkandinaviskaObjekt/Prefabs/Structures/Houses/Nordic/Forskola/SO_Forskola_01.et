@@ -51,15 +51,6 @@ SCR_DestructibleBuildingEntity : "{2CB4D91249389DFD}Prefabs/Structures/Military/
    coords 0 0 -16.225
    angles 0 180 0
   }
-  GenericEntity : "{76946CFC5C37B305}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Fram.et" {
-   ID "0AD89E42AC1B4434"
-   coords 0 0 18
-  }
-  GenericEntity : "{4259C8728FC031E5}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Trappa_Bak.et" {
-   ID "7442322614BFFFCD"
-   coords 0 0 -19.405
-   angles 0 180 0
-  }
   GenericEntity : "{D05B224CC446A617}Prefabs/Structures/Houses/Nordic/Forskola/SO_Fsk_Rum.et" {
    ID "7B6BAA0AEBD84B13"
    coords 0 0 0
