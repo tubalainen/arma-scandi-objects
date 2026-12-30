@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 IN, UT = map(Path, sys.argv[1:3])
 ALG = len(sys.argv) > 3
-PRE, NAMN = {"nack": ("nack", "Nack"), "grund": ("grundst", "Grund"), "tant": ("tantst", "Tant")}.get(sys.argv[-1], ("alg", "Alg"))
+PRE, NAMN = {"nack": ("nack", "Nack"), "grund": ("grundst", "Grund"), "tant": ("tantst", "Tant"), "sv": ("svst", "Svard"), "svh": ("svhst", "SvardH")}.get(sys.argv[-1], ("alg", "Alg"))
 UT.mkdir(parents=True, exist_ok=True)
 sr = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 0, 1) ** (1 / 2.4) - .055)
 b8 = lambda a: (np.clip(a, 0, 1) * 255).round().astype("uint8")
@@ -22,14 +22,16 @@ def spara(namn, rgb, a, px=None):
 
 for d, namn in (("brons", NAMN + "Brons"), ("berg", NAMN + "Berg")) if ALG else (("brons", "LomBrons"), ("berg", "LomBerg")):
     L = lambda k: np.load(IN / f"{PRE if ALG else 'lom'}_{d}_{k}.npy").astype(np.float32)
+    if not (IN / f"{PRE if ALG else 'lom'}_{d}_ao.npy").exists():         # den höga sockeln har samma brons som den låga
+        continue
     ao, n = L("ao")[..., 0], L("normal")
-    if namn == "TantBrons":                                                  # Torgtanten har mer bar metall än Lommannen och såg orange ut i Workbench: dämpa den bara ytan mot patinan
+    if namn in ("TantBrons", "SvardBrons"):                                                  # Torgtanten har mer bar metall än Lommannen och såg orange ut i Workbench: dämpa den bara ytan mot patinan
         bar = np.clip((L("metall")[..., :1] - .05) / .70, 0, 1)
         k, L0_ = .42 * bar, L
         BL = {"farg": (np.array([.040, .058, .046], np.float32), k), "stravt": (.74, k), "metall": (.12, k * 1.15)}
         L = lambda q: L0_(q) * (1 - BL[q][1]) + BL[q][0] * BL[q][1] if q in BL else L0_(q)
-        if (IN / "tantst_brons_text.npy").exists():                        # bokstäverna på skylten: ljusare, nött metall (text_mask.py)
-            tx, L1 = np.clip(np.load(IN / "tantst_brons_text.npy")[..., :1].astype(np.float32), 0, 1) * .92, L
+        if (IN / f"{PRE}_brons_text.npy").exists():                        # bokstäverna på skylten: ljusare, nött metall (text_mask.py)
+            tx, L1 = np.clip(np.load(IN / f"{PRE}_brons_text.npy")[..., :1].astype(np.float32), 0, 1) * .92, L
             TX = {"farg": np.array([.40, .31, .185], np.float32), "stravt": .46, "metall": .70}
             L = lambda q: L1(q) * (1 - tx) + TX[q] * tx if q in TX else L1(q)
     for pre, slut, px in (("", "", 2048), ("sno_", "Sno", 1024))[:1 if ALG else 2]:

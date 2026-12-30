@@ -27,7 +27,7 @@ def baka(namn):
         N = LS.Nod(m)
         s = N.n.new("ShaderNodeSeparateXYZ")
         N.l.new(N.n.new("ShaderNodeNewGeometry").outputs["Position"], s.inputs[0])
-        v = N.ma("MULTIPLY", N.ma("LESS_THAN", s.outputs[1], float(fram + .0022)), N.ma("LESS_THAN", s.outputs[2], float(co[:, 2].min() + .10)))
+        v = N.ma("GREATER_THAN", N("Attribute", 2, _attr={"attribute_name": "del"}), 8.5) if LS.ARG[5] == "sv" else N.ma("MULTIPLY", N.ma("LESS_THAN", s.outputs[1], float(fram + .0022)), N.ma("LESS_THAN", s.outputs[2], float(co[:, 2].min() + .10)))
         return m, N, {"text": v}, {}, v
     LS.kanaler = kanaler
     ut = LS.OUT

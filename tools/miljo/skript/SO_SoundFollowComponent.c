@@ -3,16 +3,22 @@ class SO_SoundFollowComponentClass : ScriptComponentClass
 {
 }
 
-//! A StaticSoundComponent keeps the position it was created at. This one puts out a sound source on every machine that has
-//! sound, and puts out a new one when the object has been moved. Nothing is replicated.
+//! A StaticSoundComponent keeps the position it was created at, and the sound engine plays it on there even after it has been
+//! deleted. This one plays the sound itself on every machine that has sound, moves it along and stops it. Nothing is replicated.
 class SO_SoundFollowComponent : ScriptComponent
 {
-	[Attribute("", UIWidgets.ResourceNamePicker, "Prefab with a StaticSoundComponent", "et")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Sound project", "acp")]
 	protected ResourceName m_rSound;
 
-	protected static const int PERIOD = 1000;		// ms
-	protected static const float MOVED = 0.3;		// m
-	protected IEntity m_Sound;
+	[Attribute("SOUND_SO_FONTAN_LP", UIWidgets.EditBox, "Name of the looping sound in the sound project")]
+	protected string m_sEvent;
+
+	[Attribute("70", UIWidgets.EditBox, "The sound is stopped when the listener is farther away than this (m)")]
+	protected float m_fRange;
+
+	protected static const int PERIOD = 500;		// ms
+	protected static const float MOVED = 0.05;		// m
+	protected AudioHandle m_Handle = AudioHandle.Invalid;
 	protected vector m_vLast;
 
 	//------------------------------------------------------------------------------------------------
@@ -20,7 +26,6 @@ class SO_SoundFollowComponent : ScriptComponent
 	{
 		if (System.IsConsoleApp() || !GetGame().InPlayMode())
 			return;
-		GetGame().GetCallqueue().CallLater(Refresh, 100, false);
 		GetGame().GetCallqueue().CallLater(Refresh, PERIOD, true);
 	}
 
@@ -36,25 +41,35 @@ class SO_SoundFollowComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	protected void Silence()
 	{
-		if (m_Sound)
-			SCR_EntityHelper.DeleteEntityAndChildren(m_Sound);
-		m_Sound = null;
+		if (m_Handle != AudioHandle.Invalid)
+			AudioSystem.TerminateSoundFadeOut(m_Handle, true, 0.3);
+		m_Handle = AudioHandle.Invalid;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	protected void Refresh()
 	{
 		IEntity owner = GetOwner();
-		if (!owner || m_Sound && vector.Distance(owner.GetOrigin(), m_vLast) < MOVED)
+		if (!owner)
 			return;
-		Silence();
-		Resource res = Resource.Load(m_rSound);
-		if (!res.IsValid())
+		vector cam[4];
+		owner.GetWorld().GetCurrentCamera(cam);
+		if (vector.Distance(cam[3], owner.GetOrigin()) > m_fRange)
+		{
+			Silence();
 			return;
-		EntitySpawnParams params = new EntitySpawnParams();
-		params.TransformMode = ETransformMode.WORLD;
-		owner.GetWorldTransform(params.Transform);
-		m_vLast = owner.GetOrigin();
-		m_Sound = GetGame().SpawnEntityPrefabLocal(res, owner.GetWorld(), params);
+		}
+		vector mat[4];
+		owner.GetWorldTransform(mat);
+		if (m_Handle == AudioHandle.Invalid || !AudioSystem.IsSoundPlayed(m_Handle))
+		{
+			m_Handle = AudioSystem.PlayEvent(m_rSound, m_sEvent, mat);
+			m_vLast = mat[3];
+		}
+		else if (vector.Distance(mat[3], m_vLast) > MOVED)
+		{
+			AudioSystem.SetSoundTransformation(m_Handle, mat);
+			m_vLast = mat[3];
+		}
 	}
 }

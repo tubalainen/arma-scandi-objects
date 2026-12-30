@@ -16,8 +16,10 @@ VY = {"pav": ("4.5 3.2 11.5", "0 2.7 0"), "bro": ("3.6 2.2 5.4", "0 .4 0"), "nac
       "jarn": (".8 1.5 2.9", "0 .8 0"), "gravstak": ("1.8 2.2 3.6", "0 .6 0"), "vpost": ("1.2 1.5 2.7", "0 .55 .2"), "kannor": ("1.0 1.6 3.4", "0 .85 0"),
       "grund": ("1.8 2.0 5.6", "0 1.8 0"), "tant": ("1.0 1.5 3.3", "0 .95 0"), "torgkl": ("1.6 2.2 6.0", "0 2.0 0"), "stand": ("1.9 1.75 4.6", "0 1.2 0"), "standtom": ("-1.9 1.7 4.6", "0 1.2 0"), "standrod": ("1.9 1.75 4.6", "0 1.2 0"), "standbla": ("1.9 1.75 4.6", "0 1.2 0"), "cykel": ("2.0 1.7 3.6", "0 .5 .35"), "cykeltom": ("1.4 1.5 3.2", "0 .2 0"),
       "baut1": ("1.4 1.7 4.2", "0 1.0 0"), "baut2": ("1.2 1.6 3.6", "0 .8 0"), "dom": (".9 1.3 2.2", "0 .3 0"), "milst": (".8 1.4 2.9", "0 .65 0"), "bord": ("2.0 2.0 4.2", "0 .5 0"), "brunn": ("1.5 1.7 3.6", "0 .7 0"), "skydd": ("2.8 1.9 6.4", "0 1.0 0"), "eld": ("1.4 1.7 3.2", "0 .15 0"),
+      "lind": ("5 2.4 13", "0 3.2 0"), "stenb": ("1.2 1.5 3.2", "0 .3 0"), "vagb": ("3.4 2.4 7.0", "0 .3 0"), "kiosk": ("3.0 2.0 7.6", "0 1.8 0"), "pkorg": (".9 1.3 2.2", "0 .5 0"), "blomt": ("1.8 1.8 4.6", "0 1.4 0"), "tlykt": ("2.4 2.2 7.4", "0 2.3 0"), "tfont": ("5.0 3.4 10.0", "0 .3 0"),
+      "svard": ("1.9 1.9 4.6", "0 1.05 0"), "svardhog": ("2.6 2.0 6.6", "0 2.0 0"), "svardtorg": ("3.4 2.2 8.6", "0 2.0 0"), "golv": ("20 60 -90", "0 0 0"),
       "brygga": ("4.6 2.4 8.0", "0 .2 0"), "ankare": ("1.3 1.6 3.8", "0 .9 0"), "natst": ("2.0 1.7 5.0", "0 .95 0"), "bersa": ("2.0 2.2 7.6", "0 1.0 0")}
-vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav", "dom") if o.startswith(k))] if o in K.STAD else I_gm(o)
+vy = lambda o: VY.get(o) or VY[next(k for k in ("damm", "grav", "dom", "lind") if o.startswith(k))] if o in K.STAD else I_gm(o)
 I_gm = K.gmvy
 K.gmvy = vy
 LUTA = {"v": "pav", "b": "bro", "w": "dammros", "h": "hack", "g": "grav1", "k": "mur", "i": "kgrind", "t": "gravstak", "n": "minne", "p": "vpost", "r": "grund", "q": "tant", "y": "torgkl", "z": "stand", "c": "cykel"}
@@ -148,7 +150,12 @@ def klocka():
     K.PLATS_PARK, K.plan_park = [rad, "f1 granit 0.5 205"], lambda: ["12000 ut"]
     K.bygg("park")
     f = K.SRC / K.SKRIPT                                                       # bara i provet: skriv när ljudet sätts ut och tas bort
-    f.write_text(f.read_text(encoding="utf-8").replace("		m_vLast = owner.GetOrigin();\n", "		m_vLast = owner.GetOrigin();\n		Print(\"[SO] MI LJUDKALLA ny vid \" + m_vLast.ToString() + \" av \" + this.ToString());\n").replace("		if (m_Sound)\n", "		Print(\"[SO] MI LJUDKALLA bort \" + (m_Sound != null).ToString() + \" \" + this.ToString());\n		if (m_Sound)\n"), encoding="utf-8", newline="\n")
+    t = f.read_text(encoding="utf-8")
+    for a, b in (("			m_Handle = AudioSystem.PlayEvent(m_rSound, m_sEvent, mat);\n", "			Print(\"[SO] MI LJUD start \" + m_Handle.ToString() + \" vid \" + mat[3].ToString());\n"), ("			AudioSystem.SetSoundTransformation(m_Handle, mat);\n", "			Print(\"[SO] MI LJUD flyttat till \" + mat[3].ToString());\n"), ("			AudioSystem.TerminateSoundFadeOut(m_Handle, true, 0.3);\n", None)):
+        assert t.count(a) == 1
+        if b:
+            t = t.replace(a, a + b)
+    f.write_text(t, encoding="utf-8", newline="\n")
     xob = K.gref(f"{K.A}/SO_Torgklocka_Visare.xob", K.IN)
     meta = K.ren(K.IN / (K.prel("Torgklocka") + ".meta"))
     comp = """ components {
@@ -266,6 +273,48 @@ def byprov():
     return by() and K.spel(rensa=False)
 
 
+RESMOD = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torgfontan_Vatten", "Torglykta", "Torglykta_Glas", "Blomtrad", "Blomtrad_Blom", "Papperskorg", "Residens_Golv", "Svardsbryterskan", "Svardsbryterskan_Hog", "Syrenbersa")
+RESTEX = (*(f"Res{n}_{k}" for n in ("Bage", "Rod", "Mork") for k in ("BCR", "NMO")), "ResTorg_MCR", "LindLov_BCR", "LindLov_A", "Residens_MCR", "Residens_MASK", *(f"Svard{n}_{k}" for n in ("Brons", "Berg", "HBerg") for k in ("BCR", "NMO")))
+
+
+def res():
+    """Residensstadens torg: varje del för sig, torget utan sten på plan och lite ojämn mark, torget med sten på plan mark, flytt, natt och bildhastighet."""
+    torr()
+    NARA = {"lind1": ("1.5 1.7 4", "0 3.6 0"), "stenb": (".8 1.2 1.6", "0 .3 0"), "vagb": ("1.4 1.5 2.4", "0 .35 0"), "kiosk": ("1.6 1.7 3.4", "0 1.6 0"), "pkorg": (".5 1.4 1.1", "0 .7 0"), "blomt": ("1.0 1.7 2.2", "0 1.7 0"), "tlykt": (".8 3.6 1.6", "0 4.2 0"),
+            "tfont": ("1.6 1.6 3.2", ".2 .5 0"), "svard": (".9 1.9 2.2", "0 1.3 0"), "svardhog": ("1.0 2.4 2.6", "0 2.7 0"), "svardtorg": ("2.4 1.8 5.4", "0 2.0 0")}
+    P = [f"{'abcdegijklm'[i]}0 {o} 0.5 205" for i, o in enumerate(NARA)] + ["h0 lind2 0.5 205", "h1 lind3 0.5 205"] + ["r1 restorgsten 300 0", "r0 restorg 300 0", "r2 restorg 400 0", "f1 tfont 0.5 205", "f2 bersa 0.5 205"]
+    m = {p.split()[1]: p.split()[0] for p in reversed(P)}
+    L = ["12000 ut", "1500 tid 14.5"]
+    for o in NARA:
+        L += ["3000 kam %s %s %s" % (m[o], *vy(o)), f"700 bild gm_{o}"]
+    for o, (a, b) in NARA.items():
+        L += [f"2500 kam {m[o]} {a} {b}", f"600 bild res_{o}_nara"]
+    for o, h in (("lind1", 3), ("kiosk", 1.6), ("svardhog", 2), ("tfont", .5)):
+        L += [x for d in (15, 40, 80) for x in (f"2500 kam {m[o]} {d * .3:g} 1.9 {d * .954:g} 0 {h:g} 0", f"600 bild res_av_{o}_{d}")]
+    VYER = {"oga": ("3 1.7 -46", "0 3 -20"), "staty": ("-7 1.7 -20", "0 3 -32"), "skola": ("5 1.7 6", "0 1.5 50"), "rad": ("20 1.7 -14", "23 3 -50"), "vatten": ("6 1.7 27", "0 .5 33"), "golv": ("2 1.7 4", "0 0 8"), "kiosk": ("3 1.7 45", "10 1.8 55"), "uppe": ("0 70 -80", "0 0 0"), "plan": ("0 95 -4", "0 0 0")}
+    for t in ("r1", "r0", "r2"):
+        L += [f"300 delar {t}"]
+        for v, (a, b) in VYER.items():
+            L += [f"{4500 if v == 'oga' else 2800} kam {t} {a} {b}", f"600 bild restorg_{t}_{v}"]
+    for f in (2, 12):
+        L += [f"2500 vind {f}"] + [x for i in (0, 1) for x in ("1500 kam %s %s %s" % (m["lind1"], *NARA["lind1"]), f"700 bild res_vind_{f}_{i}")]
+    L += ["1500 flytta r0 6 4 25", "1500 delar r0", "3000 kam r0 3 1.7 -46 0 3 -20", "600 bild restorg_flyttat", "5000 tid 22.5", "3000 kam r1 3 1.7 -46 0 3 -20", "600 bild restorg_natt", "3000 kam r1 5 1.7 6 0 1.5 50", "600 bild restorg_natt_skola", "1500 tid 14.5"]
+    alla = [m[o] for o in NARA] + [m["lind2"], m["lind3"]]
+    L += [f"300 lista {n} ute" for n in alla] + ["300 kollision"] + [f"300 riv {n}" for n in alla] + ["6000 bild res_riven"] + [f"300 kvar {n} rivet" for n in alla]
+    L += [f"300 riv {t}" for t in ("r0", "r1", "r2")] + ["4000 bild res_torg_rivet"]
+    K.PLATS_PARK, K.plan_park = P, lambda: L
+    K.bygg("park")
+    return True
+
+
+def resimp():
+    return res() and K.imp(RESMOD, [K.SRC / K.A / f"Data/SO_Miljo_{t}.tif" for t in RESTEX])
+
+
+def resprov():
+    return res() and K.spel(rensa=False)
+
+
 def nat():
     """Server och två spelare, den ena ansluter sent."""
     torr()
@@ -313,7 +362,7 @@ def slot(steg):
             for f in (I.CONF, K.dampa.MINNE, K.ROOT / "tools/gm/matt.txt"):
                 shutil.copy2(f, kopia() / f.name)
             for s in steg:
-                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov}[s]()
+                ok = {"import": imp, "prov": prov, "kyrk": kyrk, "in": lagg, "mod": mod, "nat": nat, "klocka": klocka, "torg": torg, "byimport": byimp, "by": byprov, "resimport": resimp, "res": resprov}[s]()
                 print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok:
                     return 1

@@ -16,7 +16,7 @@ GRUPP = {                                                                   # gr
     "Vatten": (2048, ["Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa"]),
     "Torg2": (2048, ["Torgstand", "Torgstand_Tomt", "Torgklocka", "Cykelstall", "Cykelstall_Tomt"]),
     "Torg3": (2048, ["Torgstand_Rod", "Torgstand_Bla"]),
-    "Residens": (2048, ["Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan"]),
+    "Residens": (2048, ["Residens_Steg", "Stenbank", "Vagbank", "Torgkiosk", "Torgfontan", "Torglykta", "Blomtrad", "Papperskorg"]),
 }
 JARN = ("AnkarJarn", "ResPlat", "TorgJarn", "TorgJarnKant", "KannGron", "KannGronJarn", "KannVit", "TorgKedja", "PavTak", "FontJarn", "FontJarnKant", "TorgZink", "KlockVit", "CykelGron", "CykelBla", "CykelRod")
 TRA = ("BroTra", "ResVit", "BroRacke", "PavVit", "PavGron", "PavGolv", "SoffaTra", "SoffaTraSliten", "GardTra", "GardTraMork", "GardTraLjus", "GardVidja", "TorgTra", "LadTra", "DukGron", "DukVit", "Timmer", "TimmerMork", "BryggPale", "AlgPale")
@@ -343,8 +343,8 @@ def mala(IN, grupp):
         lav, mossa = lav * np.where(sten, .30, 1) * ~bet, mossa * np.where(sten, .35 - .15 * np.clip(up, 0, 1), 1)
         mul(s * .30 * np.clip(up, 0, 1) * sm(.45, .75, brus(.09, fro=41, okt=4)), (.66, .64, .58))      # spill och skospår där folk sitter och går
         f *= (1 + s * .22 * np.clip(1 - np.abs(up), 0, 1) * sm(.02, .0, topp[C] - y - .012))[:, None]      # nötta, ljusare kanter
-        mul(bet * .55 * sm(.58, .72, brus(.02, sy=.35, fro=42, okt=2)) * vagg, (.62, .60, .54))      # rinnmärken på betongens sidor
-        f *= (1 - .55 * bet * sm(.80, .84, brus(.018, fro=43, okt=1)) * vagg)[:, None]      # gjutblåsor
+        mul(bet * .45 * sm(.55, .75, brus(.05, sy=.07, fro=42, okt=2)) * np.exp(-np.maximum(ned, 0) / .30) * vagg, (.62, .60, .54))      # rinnmärken på betongens sidor
+        f *= (1 - .22 * bet * sm(.90, .94, brus(.012, fro=43, okt=1)) * vagg)[:, None]      # gjutblåsor
     # järn: matt, damm i vrårna, en antydan rost där delar möts och nertill
     j = jarn.astype("f4")
     mul(j * .75 * sm(.30, .75, 1 - stort), (.58, .57, .52))

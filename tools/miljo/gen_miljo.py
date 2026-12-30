@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline" / "tools"), str(HERE)]
 import rdb, wb  # noqa: E402
-from mil_mat import MAT, LYKTGLAS, VAXT, STYV, BAKAT  # noqa: E402
+from mil_mat import MAT, LYKTGLAS, VAXT, STYV, BAKAT, GOLV  # noqa: E402
 import slitage  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 MOD, T = ROOT / "mod/SkandinaviskaObjekt", ROOT / ".tmp/miljo"
@@ -23,18 +23,18 @@ gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
 egen = lambda r: f"{{{gid(r)}}}{r}"
 TEX = [f"Lom{n}_{k}" for n in ("Brons", "BronsSno", "Berg", "BergSno", "Skylt") for k in ("BCR", "NMO")] + ["Blom_BCR", "Blom_A", "FontRing_BCR", "Blom3_BCR", "Blom3_A", "Blom4_BCR", "Blom4_A", "Syren_BCR", "Syren_A", "LindLov_BCR", "LindLov_A", "ByVara_BCR", "ByVara_NMO", "Grav_BCR", "Grav_NMO", *(f"Nack{n}_{k}" for n in ("Brons", "Berg") for k in ("BCR", "NMO"))] + [f"{n}_{k}" for n in BAKAT for k in ("BCR", "NMO")]
 TEXMAT = {"Grav": "Grav", **{n: n for n in ("NackBrons", "NackBerg")}, "LomBrons": "LomBrons", "LomBronsSno": "LomBronsSno", "LomBerg": "LomBerg", "LomBergSno": "LomBergSno", "LomSkylt": "LomSkylt", **{n: n for n in BAKAT}}
+TEX += [f"{n}_{k}" for n in GOLV for k in ("BCR", "NMO")] + ["ResTorg_MCR"]
 SLIT = {f"{t}_{g}": (t, g) for g in slitage.GRUPP for t in [*MAT, "Grav"]}         # samma ytor med gruppens egen väderkarta
 TEX += [f"{g}_{k}" for g in slitage.GRUPP for k in ("MCR", "MASK")]
 mrel = lambda n: f"{A}/Data/SO_Miljo_{n}.emat"
 trel = lambda t: f"{A}/Data/SO_Miljo_{t}.edds"
-ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, LYKTGLAS, *(n + k for n in VAXT for k in STYV), *SLIT]
+ALLA = [*MAT, "FontVatten", "FontStrale", "FontFilm", *TEXMAT, *GOLV, LYKTGLAS, *(n + k for n in VAXT for k in STYV), *SLIT]
 PP = "Prefabs/Props/Nordic/Miljo"                                              # soffa och pollare: följer markens lutning i Game Master
 PROPS = ("Parksoffa", "Pollare", "Gardesgard", "Rabatt", "Hack_Rak", "Hack_Horn", "Langbord", "Eldstad", "Natstall", "Syrenbersa")
 mapp = lambda n: PP if n.startswith(PROPS) else P
 STORLEK, VARIANT = 1., {"b": 1.8, "c": 2.8}                                    # dropparnas storlek, och de som provas bredvid
 SLOT = {n: f"SO_Miljo_{n}_{gid(mrel(n))}" for n in ALLA}
-PTC2 = "Particles/Nordic/SO_Fontan_Granit.ptc"
-LJUDKALLA = "Prefabs/Structures/Cultural/Nordic/Miljo/SO_Ljud_Fontan.et"                          # sätts ut av SO_SoundFollowComponent, så att ljudet följer med när fontänen flyttas
+PTC2, PTC3 = "Particles/Nordic/SO_Fontan_Granit.ptc", "Particles/Nordic/SO_Torgfontan.ptc"
 PTC, ACP = "Particles/Nordic/SO_Fontan.ptc", "Sounds/Nordic/SO_Fontan.acp"
 R = rdb.parse_rdb(wb.Install().game_addons / "data" / "resourceDatabase.rdb")
 ref = lambda p: f"{{{R[p]}}}{p}"
@@ -54,6 +54,8 @@ def material():
            + (f" Roughness_1 {ro:g}\n" if ro != 1 else "") + f" Metalness_1 {me:g}\n}}\n", "EMATResourceClass")
     for n in TEXMAT:
         ut(mrel(n), f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n}}\n', "EMATResourceClass")
+    for n in GOLV:
+        ut(mrel(n), f'MatPBRMulti {{\n Color_1 1 1 1 1\n BCR_1 "{egen(trel(n + "_BCR"))}"\n NMO_1 "{egen(trel(n + "_NMO"))}"\n Roughness_1 1\n Metalness_1 0\n UVSrcGlobalMaps "UV set 2"\n GlobalMCRMap "{egen(trel("ResTorg_MCR"))}"\n OverlayBlackPower 1\n OverlayWhitePower 0\n}}\n', "EMATResourceClass")
     anv = {m for g in slitage.GRUPP for f in [F / f"ut_slit_{g}.json"] if f.exists() for v in json.loads(f.read_text()).values() for m in v}
     LAG = {"sten": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (1.15, 1.13, 1.0), 2, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.34, .42, .27), 2, 2.)),
            "grav": (("Assets/Rocks/Granite/Data/Granite_Lichen_DT_01", (2.3, 2.25, 1.75), 3, 2.), ("Assets/_SharedData/Moss/ST_Moss_Green_01", (.42, .50, .30), 3, 2.)),
@@ -160,19 +162,24 @@ def stad(bas, pr, barn, metall, tra, LATT):
     ut(pr("Kyrkogrind"), t.rstrip()[:-1] + f" {{\n{inre} }}\n}}\n", ET)
 
 
+RESID = (*(f"Lind_Klippt_0{i}" for i in (1, 2, 3)), "Stenbank", "Vagbank", "Torgkiosk", "Papperskorg", "Blomtrad", "Torglykta", "Torgfontan", "Residens_Golv", *(("Svardsbryterskan", "Svardsbryterskan_Hog") if (F / "ut_staty_svh.json").exists() else ()))
 STAD = (("Musikpaviljong",) * 2, ("Trabro",) * 2, ("Nacken",) * 2, ("Damm_Nackros", "Damm"), ("Damm_Nacken", "Damm"), *((f"Hack_{n}",) * 2 for n in ("Rak", "Horn", "Port")), *((f"Gravsten_0{i}",) * 2 for i in range(1, 7)),
-        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla", "Cykelstall", "Cykelstall_Tomt", "Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa")))
+        *((n,) * 2 for n in ("Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind", "Minneslund", "Jarnkors", "Gravstaket", "Vattenpost", "Kannstall", "Grundlaggaren", "Torgtanten", "Torgklocka", "Torgstand", "Torgstand_Tomt", "Torgstand_Rod", "Torgstand_Bla", "Cykelstall", "Cykelstall_Tomt", "Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten", "Langbord", "Brunn", "Vindskydd", "Eldstad", "Badbrygga", "Ankare", "Natstall", "Syrenbersa", *RESID)), *((("Svardsbryterskan_Torg", "Residens_Steg"),) if "Svardsbryterskan" in RESID else ()))
 
 
-YTOR = {"Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
+YTOR = {**{f"Lind_Klippt_0{i}": ("wood",) for i in (1, 2, 3)}, **{n: ("concrete",) for n in ("Residens_Steg", "Stenbank", "Vagbank", "Torgfontan", "Residens_Golv")}, "Torgkiosk": ("concrete", "wood", "metal"), **{n: ("metal",) for n in ("Torglykta", "Blomtrad", "Papperskorg")}, "Torglykta_Glas": ("glass",), **{n: ("concrete", "metal") for n in ("Svardsbryterskan", "Svardsbryterskan_Hog")},
+        "Fontan_Granit": ("concrete",), "Gatlykta_01": ("metal",), "Gatlykta_02": ("metal",), "Gatlykta_Glas": ("glass",), "Parksoffa": ("metal", "wood"), "Pollare": ("metal",), "Pollare_Kedja": ("metal",), "Dalahast": ("concrete", "wood"), "Runsten_01": ("concrete",), "Runsten_02": ("concrete",), "Runsten_03": ("concrete",),
         **{n: ("concrete", "wood") for n in ("Midsommarstang", "Midsommarstang_Kal")}, **{n: ("wood",) for n in ("Gardesgard_Rak", "Gardesgard_Horn", "Gardesgard_Grind", "Gardesgard_Grindblad", "Gardesgard_Ande_V", "Gardesgard_Ande_H", "Gardesgard_Kort")}, **{f"Rabatt_{n}": ("concrete",) for n in ("Rund", "Rak", "Horn", "Ande")},
         "Musikpaviljong": ("concrete", "wood", "metal"), "Damm": ("concrete",), "Trabro": ("concrete", "wood"), "Kannstall": ("wood", "metal"), "Kyrkogrind_Blad": ("metal",), "Torgklocka": ("metal",), "Cykelstall": ("metal",), "Cykelstall_Tomt": ("metal",), "Torgstand": ("metal", "wood"), "Torgstand_Tomt": ("metal", "wood"), "Torgstand_Rod": ("metal", "wood"), "Torgstand_Bla": ("metal", "wood"),
         **{n: ("concrete",) for n in ("Bautasten_01", "Bautasten_02", "Domarsten_01", "Domarsten_02", "Domarsten_03", "Milsten")}, "Langbord": ("wood",), "Brunn": ("concrete", "wood", "metal"), "Vindskydd": ("concrete", "wood"), "Eldstad": ("concrete", "wood"), "Badbrygga": ("wood", "metal"), "Natstall": ("wood", "metal"), "Syrenbersa": ("wood",),
         **{f"Hack_{n}": ("wood",) for n in ("Rak", "Horn", "Port")}, **{n: ("concrete",) for n in (*(f"Gravsten_0{i}" for i in range(1, 7)), "Kyrkogardsmur_Rak", "Kyrkogardsmur_Horn", "Kyrkogrind")}}
 
 
+RESUT = [f"ut_residens_delar_{x}.json" for x in ("lind", "steg", "stenbank", "vagbank", "kiosk", "fontan", "lykta", "blomtrad", "korg", "golv")] + [f"ut_staty_{x}.json" for x in ("sv", "svh") if (F / f"ut_staty_{x}.json").exists()]
+
+
 def modeller():
-    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json", "ut_torg2_visare.json", "ut_torg2_stand.json", "ut_torg2_cykel.json", *(f"ut_byn_{x}.json" for x in ("stenar", "milsten", "langbord", "brunn")), *(f"ut_vatten_{x}.json" for x in ("vindskydd", "eldstad", "brygga", "ankare", "nat", "bersa"))):
+    for f in ("ut.json", "ut_export.json", "ut_torget.json", "ut_alg.json", "ut_dala.json", "ut_park.json", "ut_ande.json", "ut_vaxter.json", *(f"ut_stadspark_{x}.json" for x in ("paviljong", "damm", "vaxter", "bro", "hack")), *(f"ut_kyrkogard_{x}.json" for x in ("sten", "mur", "grind", "jarn", "minne", "post")), "ut_nacken.json", "ut_staty_grund.json", "ut_staty_tant.json", "ut_torg2_klocka.json", "ut_torg2_visare.json", "ut_torg2_stand.json", "ut_torg2_cykel.json", *(f"ut_byn_{x}.json" for x in ("stenar", "milsten", "langbord", "brunn")), *(f"ut_vatten_{x}.json" for x in ("vindskydd", "eldstad", "brygga", "ankare", "nat", "bersa")), *RESUT):
         INFO.update(json.loads((F / f).read_text()))
     for g in slitage.GRUPP:
         for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
@@ -230,6 +237,20 @@ def partiklar():
                                  Lifetime=.20, LifetimeRND=.05, Alpha=kurva(0, .7, .7, .6, 1, 0))),
                  ("Ring", dict(platt, MaxNum=8, BirthRate=2.2, BirthRateRND=.4, Offset="0 .584 0", SizeMultiplier=1.05, SizeRND=.2, Lifetime=2.1, Alpha=kurva(0, 0, .1, .5, .5, .25, 1, 0), Size=kurva(0, .12, 1, 1)))])
 
+    # torgfontänen: en bubbla på var sten, små stänk och ringar där vattnet rinner ned i bassängen
+    q = json.loads((F / "torgfontan_lage.json").read_text())
+    E, y = [], q["yta"] + .006
+    for i, (x, z, r, h) in enumerate(q["kallor"]):
+        E.append((f"Bubbel_{i}", dict(ConeAngle="360 0 24", MaxNum=26, BirthRate=40, Offset=f"{x:.3f} {h + .02:.3f} {z:.3f}", LodMin=0, LodMax=0, Material=M_(droppe), SizeMultiplier=.012, SizeRND=.005, Velocity=.7, VelocityRND=.3, GravityMultiply=1,
+                                       Lifetime=.19, LifetimeRND=.05, Alpha=kurva(0, .7, .7, .6, 1, 0))))
+        nara = [p for p in q["rann"] if math.hypot(p[0] - x, p[1] - z) < r * 1.8 + .15]
+        for j, (px, pz, _) in enumerate(nara[::max(1, len(nara) // 6)][:6]):
+            p = f"{px:.3f} {y:.3f} {pz:.3f}"
+            E.append((f"Droppar_{i}_{j}", dict(ConeAngle="360 0 40", MaxNum=9, BirthRate=22, Offset=p, LodMin=0, LodMax=0, Material=M_(droppe), SizeMultiplier=.010, SizeRND=.005, Velocity=.6, VelocityRND=.3, GravityMultiply=1, Lifetime=.16, LifetimeRND=.05, Alpha=kurva(0, .7, .7, .6, 1, 0))))
+            if j % 2 == 0:
+                E.append((f"Ring_{i}_{j}", dict(platt, MaxNum=6, BirthRate=2.4, BirthRateRND=.5, Offset=p, SizeMultiplier=.42, SizeRND=.12, Lifetime=1.5, Alpha=kurva(0, 0, .12, .5, .5, .22, 1, 0), Size=kurva(0, .08, 1, 1))))
+    skriv(PTC3, E)
+
 
 def ljud():
     v = Path(sys.argv[sys.argv.index("--vanilla") + 1]) if "--vanilla" in sys.argv else None
@@ -250,7 +271,6 @@ def ljud():
     b("     X 30\n", "     X 15\n")
     b("     X 10\n", "     X 3\n", 2)
     ut(ACP, t, "AudioProjectResourceClass")
-    ut(LJUDKALLA, f'GenericEntity : "{ref("Prefabs/Sounds/Sources/SoundSource_Base.et")}" {{\n ID "{gid("id:ljudkalla")}"\n components {{\n  StaticSoundComponent "{{56B7086A4B90F246}}" {{\n   Filenames {{\n    "{egen(ACP)}"\n   }}\n  }}\n }}\n}}\n', "EntityPrefabResourceClass")
 
 
 LJUD = "Sounds/Environment/Ambients2D/Samples/Panned/Environment_River_Slow_LP.wav"
@@ -313,7 +333,7 @@ def prefabar():
         return f'  GenericEntity {{\n   ID "{gid(f"id:{n}:{k}")}"\n   components {{\n    MeshObject "{{{gid(f"mo:{n}:{k}")}}}" {{\n     Object "{egen(f"{A}/SO_{xob}.xob")}"\n    }}\n    Hierarchy "{{{gid(f"hi:{n}:{k}")}}}" {{\n    }}\n   }}\n   coords 0 {y:g} 0\n  }}\n'
     arv = lambda n, inre: f'StaticModelEntity : "{egen(pr("Fontan_01_Torr"))}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{inre} }}\n}}\n'
     effekt = (f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC)}"\n  }}\n'
-              f'  GenericEntity {{\n   ID "{gid("id:ljud")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud")}}}" {{\n     m_rSound "{egen(LJUDKALLA)}"\n    }}\n'
+              f'  GenericEntity {{\n   ID "{gid("id:ljud")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud")}}}" {{\n     m_rSound "{egen(ACP)}"\n    }}\n'
               f'    Hierarchy "{{{gid("hi:ljud")}}}" {{\n    }}\n   }}\n   coords 0 .8 0\n  }}\n')
     ut(pr("Fontan_01"), arv("Fontan_01", barn("Fontan_01", "Fontan_Vatten", "vatten") + effekt), "EntityPrefabResourceClass")
     ut(pr("Fontan_01_Lov"), arv("Fontan_01_Lov", barn("Fontan_01_Lov", "Fontan_Lov", "lov")), "EntityPrefabResourceClass")
@@ -324,6 +344,7 @@ def prefabar():
     torget(bas, pr, barn, skrap, metall, tra, LATT)
     park(bas, pr, barn, metall, tra, LATT)
     stad(bas, pr, barn, metall, tra, LATT)
+    residens(bas, pr, barn, metall, tra, LATT)
 
 
 def torget(bas, pr, barn, skrap, metall, tra, LATT):
@@ -335,7 +356,7 @@ def torget(bas, pr, barn, skrap, metall, tra, LATT):
     ut(pr("Fontan_02_Torr"), bas("Fontan_Granit", 6000, f'  SCR_MapDescriptorComponent "{{{gid("karta2")}}}" {{\n   MainType Fountain\n  }}\n'), ET)
     ut(pr("Fontan_02"), arv(pr("Fontan_02_Torr"), barn("Fontan_02", "Fontan_Granit_Vatten", "vatten")
        + f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt2")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC2)}"\n  }}\n'
-       + f'  GenericEntity {{\n   ID "{gid("id:ljud2")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud2")}}}" {{\n     m_rSound "{egen(LJUDKALLA)}"\n    }}\n'
+       + f'  GenericEntity {{\n   ID "{gid("id:ljud2")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud2")}}}" {{\n     m_rSound "{egen(ACP)}"\n    }}\n'
          f'    Hierarchy "{{{gid("hi:ljud2")}}}" {{\n    }}\n   }}\n   coords 0 .5 0\n  }}\n'), ET)
     # gatlyktan: spelets StreetLampComponent tänder glaset och ljuset när det blir mörkt
     ut(pr("Gatlykta_Glas"), f'''GenericEntity : "{ref("Prefabs/Structures/Core/DestructibleGlass_Base.et")}" {{
@@ -432,6 +453,58 @@ def park(bas, pr, barn, metall, tra, LATT):
             ut(pp(v), f'StaticModelEntity : "{egen(pp(f"Rabatt_{n}_Tom"))}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{barn(v, v, "vaxt")} }}\n}}\n', ET)
 
 
+def residens(bas, pr, barn, metall, tra, LATT):
+    """Residensstadens torg: klippta lindar, lykta, kiosk, fontän, bänkar, steg med statyn och det plana stengolvet."""
+    ET = "EntityPrefabResourceClass"
+    TRA = dict(bitar=tra, bitljud="WOOD_PLANK_SMALL", moln="Wood_Medium", brott="BREAK_WOOD_SOLID", zon=LATT)
+    JARN = dict(bitar=metall, bitljud="METAL_LIGHT", moln="Metal_Medium", brott="BREAK_METAL")
+    med_barn = lambda t: re.sub(r"(   m_eMaterialSoundType BREAK_\w+\n)", r"   m_bDestroyChildrenWhenDestroyed 1\n\1", t, count=1)
+    inuti = lambda t, inre: t.rstrip()[:-1] + f" {{\n{inre} }}\n}}\n"
+    foremal = lambda n, k, y: f'  GenericEntity : "{egen(pr(n))}" {{\n   ID "{gid(f"id:{k}")}"\n   coords 0 {y:g} 0\n  }}\n'
+    for i in (1, 2, 3):
+        ut(pr(f"Lind_Klippt_0{i}"), bas(f"Lind_Klippt_0{i}", 2500, **{**TRA, "moln": "Wood_Large"}), ET)
+    ut(pr("Stenbank"), bas("Stenbank", 5000, stor="MediumDestructible"), ET)
+    ut(pr("Vagbank"), bas("Vagbank", 8000), ET)
+    ut(pr("Torgkiosk"), bas("Torgkiosk", 6000, **{**TRA, "moln": "Wood_Large"}), ET)
+    ut(pr("Papperskorg"), bas("Papperskorg", 900, stor="MediumDestructible", **JARN), ET)
+    ut(pr("Blomtrad"), inuti(med_barn(bas("Blomtrad", 2500, stor="MediumDestructible", **JARN)), barn("Blomtrad", "Blomtrad_Blom", "blom")), ET)
+    g = (IN / pr("Gatlykta_Glas")).read_text(encoding="utf-8")
+    for a, c in ((egen(f"{A}/SO_Gatlykta_Glas.xob"), egen(f"{A}/SO_Torglykta_Glas.xob")), (gid("pmi:lykta"), gid("pmi:torglykta")), (gid("id:ljus"), gid("id:torgljus")), ("   Radius 14\n", "   Radius 11\n")):
+        assert g.count(a) == 1, a
+        g = g.replace(a, c)
+    ut(pr("Torglykta_Glas"), g, ET)
+    ut(pr("Torglykta"), inuti(med_barn(bas("Torglykta", 5000, **JARN)), foremal("Torglykta_Glas", "torglykta:glas", 4.27)), ET)
+    ljud = (f'  GenericEntity {{\n   ID "{gid("id:ljud3")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:ljud3")}}}" {{\n     m_rSound "{egen(ACP)}"\n    }}\n    Hierarchy "{{{gid("hi:ljud3")}}}" {{\n    }}\n   }}\n   coords 0 .6 0\n  }}\n')
+    effekt = f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:effekt3")}"\n   coords 0 0 0\n   UseFrameEvent 1\n   EffectPath "{egen(PTC3)}"\n  }}\n'
+    ut(pr("Torgfontan"), inuti(med_barn(bas("Torgfontan", 9000)), barn("Torgfontan", "Torgfontan_Vatten", "vatten") + effekt + ljud), ET)
+    # statyn: fristående på låg sten, och på torget med hög sockel på granitstegen (en enda prefab, så att den aldrig glider isär)
+    if "Svardsbryterskan" in INFO:
+        ut(pr("Svardsbryterskan"), bas("Svardsbryterskan", 6000), ET)
+        ut(pr("Svardsbryterskan_Hog"), bas("Svardsbryterskan_Hog", 6000), ET)
+        ut(pr("Svardsbryterskan_Torg"), inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP)), ET)
+    # golvet är bara mark att gå och köra på: går inte att spränga bort, men en Game Master kan ta bort det
+    ut(pr("Residens_Golv"), f'''StaticModelEntity {{
+ ID "56ACD1C4DB91DB10"
+ components {{
+  MeshObject "{{56ACD1C4DC78C87B}}" {{
+   Object "{egen(f"{A}/SO_Residens_Golv.xob")}"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }}
+  RigidBody "{{56ACD1C4D3E9DDF0}}" {{
+   ModelGeometry 1
+   Static 1
+  }}
+  Hierarchy "{{{gid("hi:golv")}}}" {{
+  }}
+  RplComponent "{{{gid("rpl:golv")}}}" {{
+  }}
+ }}
+}}
+''', ET)
+
+
+STEGTOPP = .335                                                             # stegens översta yta, residens_delar.py
 egen_dass = lambda d: re.search(r'\n   Object "([^"]+)"', d)[1]
 DORR = {"Building": "DoorFireView", "FireGeo": "DoorFireView"}
 

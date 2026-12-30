@@ -38,11 +38,16 @@ STAD = {"pav": "Musikpaviljong", "bro": "Trabro", "nack": "Nacken", "dammros": "
 BY = {"baut1": "Bautasten_01", "baut2": "Bautasten_02", **{f"dom{i}": f"Domarsten_0{i}" for i in (1, 2, 3)}, "milst": "Milsten", "bord": "Langbord", "brunn": "Brunn",
       "skydd": "Vindskydd", "eld": "Eldstad", "brygga": "Badbrygga", "ankare": "Ankare", "natst": "Natstall", "bersa": "Syrenbersa"}      # omgång 3 (stad_prov.py by)
 STAD.update(BY)
+RESID = {**{f"lind{i}": f"Lind_Klippt_0{i}" for i in (1, 2, 3)}, "stenb": "Stenbank", "vagb": "Vagbank", "kiosk": "Torgkiosk", "pkorg": "Papperskorg", "blomt": "Blomtrad", "tlykt": "Torglykta", "tfont": "Torgfontan"}      # Residensstadens torg (stad_prov.py residens)
+if (TMP / "fbx/ut_staty_svh.json").exists():
+    RESID.update(svard="Svardsbryterskan", svardhog="Svardsbryterskan_Hog", svardtorg="Svardsbryterskan_Torg", golv="Residens_Golv")
+STAD.update(RESID)
 OBJ.update(STAD)
 SKRIPT = "Scripts/Game/SkandinaviskaObjekt/SO_SoundFollowComponent.c"      # moddens eget skript till etapp 2
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
-prel = lambda n: f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt', 'Hack_Rak', 'Hack_Horn', 'Langbord', 'Eldstad', 'Natstall', 'Syrenbersa')) else P}/SO_{n}.et"
+import torgplats as _tp  # noqa: E402
+prel = lambda n: _tp.ANNAN[n] if n in _tp.ANNAN else f"{'Prefabs/Props/Nordic/Miljo' if n.startswith(('Parksoffa', 'Pollare', 'Gardesgard', 'Rabatt', 'Hack_Rak', 'Hack_Horn', 'Langbord', 'Eldstad', 'Natstall', 'Syrenbersa')) else P}/SO_{n}.et"
 erel = lambda n: "PrefabsEditable/Auto/" + prel(n)[8:].rsplit("/", 1)[0] + f"/E_SO_{n}.et"
 PLATS = ["f0 font 0.5 205", "v0 lov 0.5 20", "l0 lom 0.5 205", "g0 lag 0.5 205", "k0 flagg 0.5 60", "k8 flagg 8 60", "k15 flagg 15 60"]
 PLATS += [f"{k}{g} {o} {max(g, .5)} {(205 + 50 * g) % 360}" for k, o in (("n", "granit"), ("y", "lykt1"), ("z", "lykt2"), ("p", "soffa"), ("u", "urnpense"), ("q", "poll"), ("j", "kedja")) for g in (0, 8, 15)]
@@ -211,11 +216,14 @@ def bygg(del_="torget"):
     skriv(SRC / fe, gor_e.gor(fr, "Provstång", "401102", "", [-.32, -.5, -.32], [.32, 10.155, .32], 401100))
     skriv(SRC / (fe + ".meta"), ren(MOD / "PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et.meta").replace(gref("PrefabsEditable/Auto/Props/Nordic/Utemiljo/E_SO_Flaggstang_Flagga.et", MOD), flagg))
     import torgplats                                                         # torget som färdig plats, med samma delar
-    torgbas = lambda n: gref(prel(n), IN)
+    torgbas = lambda n: gref(prel(n), MOD if n in torgplats.ANNAN else IN)
+    epost = lambda n: gref(erel(n), MOD) if n in torgplats.ANNAN else f"{{{gid(erel(n))}}}{erel(n)}"
+    rader.update({r.split("|")[1]: r.split("|") for r in (ROOT / "tools/gm/matt.txt").read_text(encoding="utf-8").splitlines() if any(x + "|" in r for x in torgplats.ANNAN.values())})
     for namn, (_, delar, kortn) in torgplats.PLATSER.items():
+        delar = [d for d in delar if d[0] != "Residens_Golv"]                 # golvet ligger under alla
         te = torgplats.rel(namn)
         res[kortn] = f"{{{gid(te)}}}{te}"
-        skriv(SRC / te, torgplats.text(namn, gor_e, torgbas, lambda n: f"{{{gid(erel(n))}}}{erel(n)}", lambda k: gid(kortn.upper() + k)))
+        skriv(SRC / te, torgplats.text(namn, gor_e, torgbas, epost, lambda k: gid(kortn.upper() + k)))
         skriv(SRC / (te + ".meta"), re.sub(r'Name "[^"]+"', f'Name "{res[kortn]}"', ren(SRC / (erel("Fontan_02") + ".meta")), count=1))
         yta = {n: [float(x) for x in " ".join(rader[torgbas(n)][4:6]).split()] for n in {d[0] for d in delar}}
         assert not (kr := torgplats.krock(delar, lambda n: (yta[n][0], yta[n][2], yta[n][3], yta[n][5]))), kr

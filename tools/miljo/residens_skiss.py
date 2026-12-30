@@ -306,13 +306,13 @@ def statyn():
     return ut
 
 
-FORM = {"Torglykta": [lykta()], "Torgflagga": [flagga()], "Busskur": [kur()], "Blomtrad": [blomtrad(1), blomtrad(2)], "Trabank": [bank(TRA, 2.6, True)], "Papperskorg": [korg()], "Svardsbryterskan": [statyn()]}
-SPEL = {"Torgkiosk": ("Torgkiosk",), "Torgfontan": ("Torgfontan", "Torgfontan_Vatten"), "Vagbank": ("Vagbank",), "Stenbank": ("Stenbank",), "Svardsbryterskan": ("Residens_Steg",)}      # de riktiga spelmodellerna
+FORM = {"Torgflagga": [flagga()], "Busskur": [kur()], "Svardsbryterskan": [statyn()]}
+SPEL = {"Torglykta": ("Torglykta", "Torglykta_Glas"), "Blomtrad": ("Blomtrad", "Blomtrad_Blom"), "Papperskorg": ("Papperskorg",), "Trabank": ("Parksoffa",), "Torgkiosk": ("Torgkiosk",), "Torgfontan": ("Torgfontan", "Torgfontan_Vatten"), "Vagbank": ("Vagbank",), "Stenbank": ("Stenbank",), "Svardsbryterskan": ("Residens_Steg",)}      # de riktiga spelmodellerna
 
 
 def spel(n, x, z, v):
     o = T.hamta(n, 0).copy()
-    o.location, o.rotation_euler = (x, z, 0), (0, 0, -math.radians(v))
+    o.location, o.rotation_euler = (x, z, 4.27 if n == "Torglykta_Glas" else 0), (0, 0, -math.radians(v))
     C.objects.link(o)
 
 
@@ -339,31 +339,17 @@ for n, x, z, v in R.DELAR:
     rakna += 1
 # ------------------------------------------------------------------ stenläggningen
 bpy.data.objects.remove(bpy.data.objects["mark"])
-BAGE, ROD, MORK = sten("bage", 0), sten("rod", 0), sten("mork", 0)
-X, Z, ZS = R.BRED / 2, R.LANG / 2, -R.MITT                                  # ZS = statyns läge längs torget
-yta("bage", [(-X, -Z), (X, -Z), (X, Z), (-X, Z)], BAGE, 0)
+g_ = T.hamta("Residens_Golv", 0).copy()
+g_.location = (0, 0, -.10)
+C.objects.link(g_)
 ram = lambda x0, z0, x1, z1: [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
-rand = lambda x0, z0, x1, z1, lag: (yta("mork", ram(x0, z0, x1, z1), MORK, .002 + lag), yta("rod", ram(x0 + (.35 if x1 - x0 < z1 - z0 else 0), z0 + (0 if x1 - x0 < z1 - z0 else .35), x1 - (.35 if x1 - x0 < z1 - z0 else 0), z1 - (0 if x1 - x0 < z1 - z0 else .35)), ROD, .004 + lag))
-rand(-1.35, -Z, 1.35, 26.0, 0)                                              # mittaxeln, från rådhuset till fontänen
-rand(-1.35, 40.5, 1.35, Z, 0)
-for z in (-12.0, 12.0):                                                     # två tvärband delar golvet i fält
-    rand(-X, z - 1.1, X, z + 1.1, .001)
-rund = lambda r, n=72: [(math.cos(2 * math.pi * i / n) * r, ZS + math.sin(2 * math.pi * i / n) * r) for i in range(n)]
-yta("ringm", rund(8.3), MORK, .008), yta("ring", rund(7.95), BAGE, .010), yta("ring2", rund(4.4), MORK, .012), yta("ring3", rund(4.05), ROD, .014)
-K = M("kantsten", (.17, .165, .155), 0, .7)
-b = Bygg()
-for x in (-X - .15, X + .15):
-    b.lada((x, 0, -.04), (.3, R.LANG + .6, .10), K)
-for z in (-Z - .15, Z + .15):
-    b.lada((0, z, -.04), (R.BRED, .3, .10), K)
-C.objects.link(bpy.data.objects.new("kant", b.klar("kant")[0][0]))
-yta("mark", ram(-300, -300, 300, 300), M("asfalt", (.062, .062, .060), 0, .92), -.09)
+yta("mark", ram(-300, -300, 300, 300), M("asfalt", (.062, .062, .060), 0, .92), -.19)
 print("delar", rakna)
 k = S.camera.data
 k.clip_end = 900
 VY = {"uppe": ((70, 84, 88), (1, 9, 0), 36), "plan": ((0, .01, 200), (0, 0, 0), 50), "oga": ((3.0, -1.5, 1.7), (-.6, -40, 2.6), 27), "staty": ((5.6, -20.5, 1.65), (-.2, -32.5, 1.9), 30), "skola": ((-2.8, 11.5, 1.7), (.8, 44, 1.6), 27),
       "rad": ((13.8, -48, 1.7), (17.5, -8, 2.3), 28),
-      "vatten": ((-3.4, 24.5, 1.7), (.8, 34, .5), 28), "golv": ((1.2, -18.5, 1.7), (.4, -23.5, 0), 30), "kiosk": ((3.5, 45.5, 1.7), (8.5, 55.5, 1.7), 30)}
+      "vatten": ((-3.4, 24.5, 1.7), (.8, 34, .5), 28), "golv": ((1.2, -18.5, 1.7), (.4, -23.5, 0), 30), "blom": ((-3.5, 13.5, 1.7), (-8.4, 20, 1.6), 34), "kiosk": ((3.5, 45.5, 1.7), (8.5, 55.5, 1.7), 30)}
 for n, (fr, ti, li) in VY.items():
     if VAL and n not in VAL:
         continue

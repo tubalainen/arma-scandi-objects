@@ -306,7 +306,7 @@ def fontan():
             B_ = (FB - 2 * FK) / 2
             block(m, s * (FL / 2 - FK / 2), (i - .5) * B_, FK, B_ - .008, -.35, FH, .022, "ResGranit", 30 + i + s, 0)
         kollada(m, 0, s * (FB / 2 - FK / 2), FL, FK, -.35, FH), kollada(m, s * (FL / 2 - FK / 2), 0, FK, FB - 2 * FK, -.35, FH)
-    x1, z1 = FL / 2 - FK - .002, FB / 2 - FK - .002                         # insidan: mörk och våt
+    x1, z1 = FL / 2 - FK - .009, FB / 2 - FK - .009                         # insidan: mörk och våt
     for l in ALL:
         for P, N_ in (([(-x1, .04, -z1), (x1, .04, -z1), (x1, .04, z1), (-x1, .04, z1)], (0, 1, 0)), ([(-x1, .04, -z1), (x1, .04, -z1), (x1, .40, -z1), (-x1, .40, -z1)], (0, 0, 1)), ([(-x1, .04, z1), (x1, .04, z1), (x1, .40, z1), (-x1, .40, z1)], (0, 0, -1)),
                       ([(-x1, .04, -z1), (-x1, .04, z1), (-x1, .40, z1), (-x1, .40, -z1)], (1, 0, 0)), ([(x1, .04, -z1), (x1, .04, z1), (x1, .40, z1), (x1, .40, -z1)], (-1, 0, 0))):
@@ -363,7 +363,187 @@ def vatten_():
     Path(mo.INFO).with_name("torgfontan_lage.json").write_text(json.dumps({"yta": FY, "rann": LAG, "kallor": KALLOR}), encoding="utf-8")
 
 
-DELAR = {"lind": lambda: [lind(i) for i in (1, 2, 3)], "steg": steg, "stenbank": stenbank, "vagbank": vagbank, "kiosk": kiosk, "fontan": fontan}
+# ---------------------------------------------------------------- lykta, blomträd, papperskorg
+LG = (0, 4.27, 0)                                                           # glasets mitt i lyktan
+
+
+def lykta():
+    """Rak stolplykta med kägla av glas under en flat hatt. Glaset är ett eget föremål som tänds och går sönder för sig."""
+    F.VARV = (28, 16, 9)
+    m = ny("Torglykta")
+    J, K = "TorgJarn", "TorgJarnKant"
+    svarv(m, [[(.135, -.60), (.135, .012)], kurva([(.135, .012), (.128, .022), (.095, .026)], 2)], J)      # fotplåt
+    svarv(m, [kurva([(.095, .024), (.088, .05), (.084, .10), (.084, .60), (.080, .66), (.060, .70)], 3)], J)
+    svarv(m, [rund_ring(.058, .690, .030, .014)], K)
+    svarv(m, [[(.057, .72), (.046, 3.98)]], J)
+    svarv(m, [rund_ring(.045, 3.96, .034, .018)], K)
+    svarv(m, [kurva([(.045, 3.99), (.052, 4.02), (.075, 4.045), (.082, 4.062)], 3), [(.082, 4.062), (.03, 4.064)]], J)
+    for k in range(3):                                                      # tre smala stag håller hatten
+        a = 2 * pi * k / 3 + .5
+        ror(m, [(r_ * sin(a), y, r_ * cos(a)) for r_, y in ((.078, 4.055), (.165, 4.27), (.248, 4.485))], lambda t: .0065, K, ALL if k == 0 else L01, (6, 4, 3))
+    svarv(m, [[(.05, 4.482), (.272, 4.478)], kurva([(.272, 4.478), (.283, 4.486), (.278, 4.498)], 2), kurva([(.278, 4.498), (.20, 4.528), (.09, 4.552), (.001, 4.560)], 3)], J)
+    ror(m, [(0, .30, .082), (0, .30, .0865)], lambda t: .010, K, L0, (8, 5, 3))      # låsskruv på luckan
+    for y0, y1 in ((.16, .162), (.52, .522)):
+        svarv(m, [[(.0848, y0), (.0848, y1)]], K, lods=L0)
+    cylkol(m, .135, .12, -.60, .02, 8, "metal"), cylkol(m, .09, .085, .02, .70, 8, "metal"), cylkol(m, .06, .05, .70, 4.05, 8, "metal"), cylkol(m, .28, .10, 4.47, 4.56, 8, "metal")
+    m.build()
+    m = ny("Torglykta_Glas")
+    svarv(m, [[(.070, -.205), (.236, .203)]], "TorgGlas")
+    cylkol(m, .070, .236, -.205, .203, 8, "glass")
+    m.build()
+
+
+def blomtrad():
+    """Svart stolpe med tre korgar i olika höjd, planterade med pelargon, tagetes och hängande grönt."""
+    from vaxtbas import pelargon, tagetes, begonia, UPP, T_BLAD
+    J, K = "TorgJarn", "TorgJarnKant"
+    KOR = ((0, 0, 2.42, .36), (-.50, .06, 1.62, .31), (.47, -.08, 1.16, .31))
+    m = ny("Blomtrad")
+    F.VARV = (24, 14, 8)
+    svarv(m, [[(.30, -.30), (.30, .03)], kurva([(.30, .03), (.29, .045), (.10, .06)], 2)], J)
+    svarv(m, [kurva([(.10, .055), (.075, .09), (.058, .16), (.052, .30)], 3), [(.052, .30), (.040, 2.28)]], J)
+    for y in (.30, 1.02, 1.48, 2.22):
+        svarv(m, [rund_ring(.044 + .008 * (y < .5), y, .030, .012)], K)
+    for x, z, y, R_ in KOR:
+        svarv_vid(m, x, z, [kurva([(.02, y - .24), (R_ * .45, y - .225), (R_ * .80, y - .13), (R_ * .96, y)], 3)], "KorgVidja")
+        svarv_vid(m, x, z, [[(R_ * .95, y - .012), (.001, y - .012)]], "RabattJord")
+        svarv_vid(m, x, z, [rund_ring(R_ * .955, y - .012, .024, .012)], K)
+        svarv_vid(m, x, z, [rund_ring(R_ * .79, y - .14, .018, .010)], K, L01)
+        for k in range(12):
+            a = 2 * pi * k / 12
+            ror(m, [(x + r_ * sin(a), h, z + r_ * cos(a)) for r_, h in kurva([(.02, y - .248), (R_ * .46, y - .234), (R_ * .82, y - .135), (R_ * .985, y + .005)], 2)], lambda t: .0055, K, L01 if k % 2 == 0 else L0, (5, 4, 3))
+        if x:
+            s = 1 if x > 0 else -1
+            ror(m, kurva([(s * .03, y - .56, 0), (x * .45, y - .50, z * .4), (x * .92, y - .40, z * .9), (x, y - .235, z)], 5), lambda t: .020 - .005 * t, J, ALL, (8, 6, 4))
+        P = [[(x + r_ * sin(2 * pi * i / 8), h, z + r_ * cos(2 * pi * i / 8)) for i in range(8)] for r_, h in ((R_ * .35, y - .24), (R_, y + .02))]
+        m.col.append(([P[0], P[1]] + [[P[0][i], P[0][(i + 1) % 8], P[1][(i + 1) % 8], P[1][i]] for i in range(8)], mid(P[0] + P[1]), GM["metal"]))
+    cylkol(m, .30, .28, -.30, .05, 10, "metal"), cylkol(m, .055, .04, .05, 2.25, 8, "metal")
+    m.build()
+    m, rng = ny("Blomtrad_Blom"), random.Random(5)
+    m.usage = ()
+    for q, (x, z, y, R_) in enumerate(KOR):
+        n = 12 if q == 0 else 9
+        for j in range(n):
+            a, r_ = j * 2.39996, R_ * .86 * math.sqrt((j + .4) / n)
+            p = (x + r_ * sin(a), y - .03, z + r_ * cos(a))
+            (pelargon(m, p, rng.uniform(.95, 1.15), rng, ("rosa", "rod", "rosa")[q], blad=10, klot=2) if j % 3 != 2 else tagetes(m, p, 1.1, rng))
+        for j in range(26 if q == 0 else 20):                               # hängande grönt runt kanten
+            a = 2 * pi * j / (26 if q == 0 else 20) + rng.uniform(-.1, .1)
+            d = Vector((sin(a), 0, cos(a)))
+            f = Vector((x, y + .01, z)) + d * R_ * .93
+            for i in range(rng.choice((2, 3, 4))):
+                kort(m, f + d * (.03 + .012 * i) - UPP * (.075 * i), d * (.55 if i == 0 else .15) - UPP * (.35 if i == 0 else 1), d + UPP * .3, rng.uniform(.11, .16), rng.choice(T_BLAD), (.2 + .15 * i, .5 + .15 * i), ALL if i == 0 else L01 if i < 3 else L0, None, .2, 1, 0, .4)
+    m.build()
+
+
+def papperskorg():
+    """Rund papperskorg av målad plåt med ribbor, välvt lock och två inkast."""
+    F.VARV = (28, 16, 9)
+    m = ny("Papperskorg")
+    G_, K = "VagGron", "TorgJarnKant"
+    svarv(m, [[(.10, -.20), (.10, .06)]], "TorgJarn")
+    svarv(m, [kurva([(.10, .055), (.17, .06), (.198, .075), (.200, .10)], 3), [(.200, .10), (.205, .70)]], G_)
+    svarv(m, [rund_ring(.200, .085, .026, .010)], K), svarv(m, [rund_ring(.204, .690, .030, .013)], K)
+    for k in range(20):
+        a = 2 * pi * k / 20
+        ror(m, [(r_ * sin(a), y, r_ * cos(a)) for r_, y in ((.2045, .115), (.2095, .688))], lambda t: .0065, G_, L0 if k % 2 else L01, (5, 3, 3))
+    svarv(m, [[(.185, .70), (.185, .86)]], "ResRuta")                       # mörkt innanför inkasten
+    for l in ALL:                                                           # manteln med två öppningar, fram och bak
+        n = (32, 20, 12)[l]
+        for s in (0, 1):
+            A_ = [pi * s + pi / 2 - .62 + 1.24 * i / (n // 4) for i in range(n // 4 + 1)]
+            yta(m, [[(.205 * sin(a), y, .205 * cos(a)) for a in A_] for y in (.715, .865)], G_, l, -1, sluten=False)
+    svarv(m, [rund_ring(.203, .858, .026, .012)], K)
+    svarv(m, [kurva([(.212, .880), (.200, .925), (.150, .968), (.075, .990), (.001, .996)], 4)], G_)
+    svarv(m, [kurva([(.018, .99), (.020, 1.008), (.012, 1.018), (.001, 1.020)], 2)], K, lods=L01)
+    cylkol(m, .10, .10, -.20, .06, 8, "metal"), cylkol(m, .20, .215, .06, .88, 10, "metal"), cylkol(m, .21, .07, .88, 1.0, 10, "metal")
+    m.build()
+
+
+# ---------------------------------------------------------------- stenläggningen: ett plant golv, 128 x 52 m, 10 cm högt med kantsten
+class Golv(V):
+    def mesh(s, name, faces, mats):
+        ob = super().mesh(name, faces, mats)
+        me = ob.data
+        if me.uv_layers:                                                    # UV set 2: hela torget en gång, för fläckarna i SO_Miljo_ResTorg_MCR
+            u2 = me.uv_layers.new(name="UVMap2")
+            for q in me.loops:
+                c = me.vertices[q.vertex_index].co
+                u2.data[q.index].uv = (min(1, max(0, (c.x + 26) / 52)), min(1, max(0, (c.y + 64) / 128)))
+            me.uv_layers.active_index = 0
+        return ob
+
+
+def golv():
+    import residens as R
+    X, Z, ZS, H = R.BRED / 2, R.LANG / 2, -R.MITT, .10
+    m = Golv("Residens_Golv")
+    m.usage = M.usage
+    RY, RI, RM = 8.3, 7.95, 4.4
+    N_ = 96
+    ring = lambda r_, y=H: [(r_ * sin(2 * pi * i / N_), y, ZS + r_ * cos(2 * pi * i / N_)) for i in range(N_)]
+
+    def plan(P, mat, vrid=0):
+        c, s = cos(vrid), sin(vrid)
+        m.face(P, [((p[0] * c + p[2] * s) / 2.8, (-p[0] * s + p[2] * c) / 2.8) for p in P], (0, 1, 0), mat, ALL)
+
+    def rut(x0, z0, x1, z1, mat):
+        plan([(x0, H, z0), (x1, H, z0), (x1, H, z1), (x0, H, z1)], mat)
+    B1, M1 = 1.35, 1.0                                                      # mittbandets halva bredd med och utan mörk kant
+    TV = (-12.0, 12.0)
+    zr = [-Z, ZS - 9.0, ZS + 9.0, TV[0] - 1.1, TV[0] - .75, TV[0] + .75, TV[0] + 1.1, TV[1] - 1.1, TV[1] - .75, TV[1] + .75, TV[1] + 1.1, 26.0, 40.5, Z]
+    xr = [-X, -9.0, -B1, -M1, M1, B1, 9.0, X]
+    for z0, z1 in zip(zr, zr[1:]):
+        tv = next((("ResRod" if abs((z0 + z1) / 2 - t) < .7 else "ResMork") for t in TV if t - 1.1 <= (z0 + z1) / 2 <= t + 1.1), None)
+        for x0, x1 in zip(xr, xr[1:]):
+            mx = (x0 + x1) / 2
+            if abs(z0 - (ZS - 9.0)) < 1e-6 and abs(mx) < 9:
+                continue                                                    # fältet runt statyn, nedan
+            band = abs(mx) < B1 and not (26.0 <= (z0 + z1) / 2 <= 40.5)
+            mat = "ResRod" if band and abs(mx) < M1 else tv if tv and not band else "ResMork" if band else "ResBage"
+            for a in range(max(1, round((z1 - z0) / 16))):                  # långa fält delas så att ljuset räknas rätt
+                k = max(1, round((z1 - z0) / 16))
+                rut(x0, z0 + (z1 - z0) * a / k, x1, z0 + (z1 - z0) * (a + 1) / k, mat)
+    for l in ALL:
+        for (ra, rb, mat) in ((RI, RY, "ResMork"), (RM, RI, "ResBage"), (RM - .35, RM, "ResMork"), (0, RM - .35, "ResRod")):
+            A_, B_ = ring(ra), ring(rb)
+            for i in range(N_):
+                j = (i + 1) % N_
+                P = [A_[i], B_[i], B_[j], A_[j]] if ra else [(0, H, ZS), B_[i], B_[j]]
+                plan(P, mat) if l == 0 else None
+        break
+    # mellan ringen och rutan runt den: bågar, och mittbandet som går in till ringen
+    kant = []
+    for i in range(N_):
+        a = 2 * pi * i / N_
+        q = 9.0 / max(abs(sin(a)), abs(cos(a)))
+        kant.append((q * sin(a), H, ZS + q * cos(a)))
+    Y_ = ring(RY)
+    for i in range(N_):
+        j = (i + 1) % N_
+        a = 2 * pi * (i + .5) / N_
+        mx = 8.6 * sin(a)
+        plan([Y_[i], kant[i], kant[j], Y_[j]], "ResRod" if abs(mx) < M1 else "ResMork" if abs(mx) < B1 else "ResBage")
+    # kantsten: 30 cm bred granit i 1,6 m långa bitar, bara fogen mot nästa syns
+    for sida, L_, O_ in ((0, R.LANG, X), (1, R.LANG, X), (2, R.BRED + .6, Z), (3, R.BRED + .6, Z)):
+        n = round(L_ / 16)
+        for i in range(n):
+            a, c = -L_ / 2 + L_ * i / n, -L_ / 2 + L_ * (i + 1) / n
+            s = 1 if sida % 2 else -1
+            pr = [(0, H), (0, H + .006), (.27, H + .006), (.30, H - .02), (.32, -.60)]
+            for (o0, y0), (o1, y1) in zip(pr, pr[1:]):
+                P = [(s * (O_ + o), y, t) if sida < 2 else (t, y, s * (O_ + o)) for o, y, t in ((o0, y0, a), (o1, y1, a), (o1, y1, c), (o0, y0, c))]
+                L2_ = math.hypot(o1 - o0, y1 - y0)
+                no = ((y0 - y1) / L2_ * s, (o1 - o0) / L2_, 0) if sida < 2 else (0, (o1 - o0) / L2_, (y0 - y1) / L2_ * s)
+                if no[1] == 0 and o0 == o1 == 0:
+                    no = tuple(-q for q in ((s, 0, 0) if sida < 2 else (0, 0, s)))
+                m.face(P, [(t / TILE, (o + y) / TILE) for o, y, t in ((o0, y0, a), (o1, y1, a), (o1, y1, c), (o0, y0, c))], no, "ResGranit", ALL)
+    for i in range(8):                                                     # kollision: åtta flata lådor
+        kollada(m, 0, -Z + 16 * (i + .5), 2 * X + (.6), 16, -.60, H)
+    m.build()
+
+
+DELAR = {"lind": lambda: [lind(i) for i in (1, 2, 3)], "steg": steg, "stenbank": stenbank, "vagbank": vagbank, "kiosk": kiosk, "fontan": fontan, "lykta": lykta, "blomtrad": blomtrad, "korg": papperskorg, "golv": golv}
 if __name__ == "__main__":
     VAL = sys.argv[sys.argv.index("--") + 4:]
     for n, f in DELAR.items():

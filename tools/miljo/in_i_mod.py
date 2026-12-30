@@ -112,7 +112,7 @@ def installera():
         K.EGNA[namn] = res
     for plats, (_, delar, _) in torgplats.PLATSER.items() if DEL == "stad" else ():
         e, ny = torgplats.rel(plats), lambda k: gor_e.guid(plats, k)
-        epost = lambda n: (lambda rel: f'{{{gor_e.guid(rel, "META")}}}PrefabsEditable/Auto/{rel[8:].rsplit("/", 1)[0]}/E_SO_{n}.et')(K.prel(n))
+        epost = lambda n: K.gref(K.erel(n), MOD) if n in torgplats.ANNAN else (lambda rel: f'{{{gor_e.guid(rel, "META")}}}PrefabsEditable/Auto/{rel[8:].rsplit("/", 1)[0]}/E_SO_{n}.et')(K.prel(n))
         for n in {d[0] for d in delar}:
             assert f'"{epost(n)}"' in c + nya and (MOD / epost(n).split("}")[1]).exists(), epost(n)
         res = f'{{{ny("META")}}}{e}'

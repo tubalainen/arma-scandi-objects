@@ -2,7 +2,7 @@
 import bpy, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bild
-from mil_mat import MAT, BAKAT
+from mil_mat import MAT, BAKAT, GOLV
 import slitage
 IN, UT, *VAL = sys.argv[sys.argv.index("--") + 1:]
 S = os.environ.get("PEL", "")
@@ -221,7 +221,7 @@ def matr(k):
         m = tex(k, f"{IN}/Data/SO_Miljo_Blom_BCR.tif", f"{IN}/Data/SO_Miljo_Blom_A.tif")
     elif k == "Blom2":
         m = tex(k, f"{IN}/Data/SO_Miljo_Blom2_BCR.tif", f"{IN}/Data/SO_Miljo_Blom2_A.tif")
-    elif k in BAKAT or k == "Grav" or k.startswith("Lom"):
+    elif k in BAKAT or k in GOLV or k == "Grav" or k.startswith("Lom"):
         m = tex(k, f"{IN}/Data/SO_Miljo_{k}_BCR.tif", None)
         t, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
         i, se, co, no, inv = (t.nodes.new("ShaderNode" + n) for n in ("TexImage", "SeparateColor", "CombineColor", "NormalMap", "Math"))
@@ -231,6 +231,13 @@ def matr(k):
         L = t.links.new
         L(i.outputs[0], se.inputs[0]), L(se.outputs[0], co.inputs[0]), L(se.outputs[1], inv.inputs[1]), L(inv.outputs[0], co.inputs[1]), L(co.outputs[0], no.inputs[1]), L(no.outputs[0], p.inputs["Normal"]), L(se.outputs[2], p.inputs["Metallic"])
         L(next(n for n in t.nodes if n.type == "TEX_IMAGE" and n != i).outputs[1], p.inputs["Roughness"])
+        if k in GOLV:                                                       # fläckkartan över hela torget
+            u2, mc, ga, a, d = (t.nodes.new("ShaderNode" + n) for n in ("UVMap", "TexImage", "Gamma", "VectorMath", "VectorMath"))
+            u2.uv_map, mc.image = "UVMap2", bpy.data.images.load(f"{IN}/Data/SO_Miljo_ResTorg_MCR.tif")
+            mc.image.colorspace_settings.name, mc.image.alpha_mode = "Non-Color", "CHANNEL_PACKED"
+            ga.inputs[1].default_value, a.operation, d.operation, d.inputs[3].default_value = 2.2, "MULTIPLY", "SCALE", 2 ** 2.2
+            ut = p.inputs["Base Color"].links[0].from_socket
+            L(u2.outputs[0], mc.inputs[0]), L(mc.outputs[0], ga.inputs[0]), L(ga.outputs[0], a.inputs[1]), L(ut, a.inputs[0]), L(a.outputs[0], d.inputs[0]), L(d.outputs[0], p.inputs["Base Color"])
     elif k == "Pelargon":
         m = tex(k, S + "/pel_BCR.png", S + "/pel_A.png")
     elif k == "TorgGlas":

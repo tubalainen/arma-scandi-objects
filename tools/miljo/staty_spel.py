@@ -12,11 +12,12 @@ from mathutils import Matrix, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 import lom_spel as LS  # noqa: E402
 VEM = LS.ARG[5]
-NAMN, MODELL = {"grund": ("Grund", "Grundlaggaren"), "tant": ("Tant", "Torgtanten")}[VEM]
+NAMN, MODELL = {"grund": ("Grund", "Grundlaggaren"), "tant": ("Tant", "Torgtanten"), "sv": ("Svard", "Svardsbryterskan"), "svh": ("Svard", "Svardsbryterskan_Hog")}[VEM]
+SV, SKALA = VEM in ("sv", "svh"), 1.3 if VEM in ("sv", "svh") else 1.      # Svärdsbryterskan: 1,3 gånger naturlig storlek. svh = hög sockel till torget, samma figur och bronstextur
 LS.NAT, LS.PRE, LS.SNO = str(LS.OUT / f"{VEM}_nat.blend"), VEM + "st", 0
 LS.BUR = (.012, .03)
 TRI = {"grund": {"har": 9000, "skagg": 1800, "mustasch": 1200, "fjader": 3600, "kropp": 9000, "rock": 7000, "kappa": 4200, "skort": 3600, "byxor": 2600, "stovelH": 2600, "stovelV": 2600, "rulle": 1600, "hatt": 2200, "krage": 1600, "stang": 700},
-       "tant": {"har": 9000, "harknut": 1400, "kropp": 10000, "kappa": 6500, "skort": 6000, "kasse": 2600, "basker": 1600, "krage": 1700, "kangaH": 1900, "kangaV": 1900, "purjoblad": 2400, "halsduk": 1300}}[VEM]
+       "tant": {"har": 9000, "harknut": 1400, "kropp": 10000, "kappa": 6500, "skort": 6000, "kasse": 2600, "basker": 1600, "krage": 1700, "kangaH": 1900, "kangaV": 1900, "purjoblad": 2400, "halsduk": 1300}, "sv": (_t := {"har": 7000, "harknut": 1200, "knutkarna": 200, "los": 300, "kropp": 9000, "kjol": 7500, "blus": 4500, "sjal": 4200, "handV": 4800, "handH": 4800, "kangaV": 1700, "kangaH": 1700, "frans": 2600, "krage": 900, "trasa": 1800, "trasande": 600, "oga0": 120, "oga1": 120}), "svh": _t}[VEM]
 BARA_TAT = ("text",)                                                        # finns bara i den bakade kartan
 
 
@@ -90,14 +91,14 @@ def nat():
             delar.append((o.name, me))
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
-    berg = [d for d in delar if d[0].startswith(("sockel", "hall"))]
+    berg = [d for d in delar if d[0].startswith(("sockel", "hall", "block"))]
     me = berg[-1][1]
     ho = np.array([a.value for a in me.attributes["hojd"].data])
     z = np.array([v.co.z for v in me.vertices])
     i = int(np.argmin(z))
     mark = float(z[i] - ho[i])
     P = np.array([v.co for _, m in berg for v in m.vertices])
-    T = Matrix.Translation((-(P[:, 0].min() + P[:, 0].max()) / 2, -(P[:, 1].min() + P[:, 1].max()) / 2, -mark))
+    T = Matrix.Scale(SKALA, 4) @ Matrix.Translation((-(P[:, 0].min() + P[:, 0].max()) / 2, -(P[:, 1].min() + P[:, 1].max()) / 2, -mark))
     print("MARK", round(mark, 3), "DELAR", len(delar))
     oppet(delar)
     fig, bg = [], []
@@ -115,7 +116,7 @@ def nat():
         co = np.array([v.co for v in me.vertices])
         me.attributes.new("tyg", "FLOAT", "POINT")
         me.attributes.new("blank", "FLOAT", "POINT")
-        kod = 1 if n in ("har", "harknut", "hatt", "basker", "fjader", "band") else 4 if n.startswith(("kasse", "handtag", "purjo", "frukt", "limpa")) else 5 if n.startswith(("stang", "matt", "spets")) else 6 if n.startswith(BARA_TAT + ("skylt",)) else 8 if n == "platta" else 7 if n in ("rock", "kappa", "skort", "kropp") else 3
+        kod = 9 if SV and n.startswith(BARA_TAT) else 5 if SV and n.startswith(("klinga", "parer", "grepp", "knapp")) else 1 if n in ("har", "harknut", "hatt", "basker", "fjader", "band", "knutkarna", "los", "oga0", "oga1") else 4 if n.startswith(("kasse", "handtag", "purjo", "frukt", "limpa")) else 5 if n.startswith(("stang", "matt", "spets")) else 6 if n.startswith(BARA_TAT + ("skylt",)) else 8 if n == "platta" else 7 if n in ("rock", "kappa", "skort", "kropp", "kjol", "blus", "sjal") else 3
         me.attributes.new("del", "INT", "POINT").data.foreach_set("value", np.full(len(co), kod, np.int32))
         fig.append(o)
     LS.valj(*fig)
@@ -139,14 +140,20 @@ def nat():
     dl = np.array([a.value for a in b.data.attributes["del"].data])
     sk = co[dl == 6]
     a, c_ = Vector(sk.min(0)) - Vector((.01,) * 3), Vector(sk.max(0)) + Vector((.01,) * 3)
-    LS.uv(b, lambda c: 3.2 if all(a[i] < c[i] < c_[i] for i in range(3)) else 1.9 if (c - hu).length < .42 else 1.)
+    LS.uv(b, lambda c: 3.2 if all(a[i] < c[i] < c_[i] for i in range(3)) else 2.2 if SV and (c - hu).length < .36 else 1.9 if (c - hu).length < .42 else 1.)
+    if SV:                                                                  # blocket är en tät huggen yta: en gles kopia till spelet, den täta bakas in
+        tb = bg[0]
+        tb.name = tb.data.name = "berg_tat"
+        bg = [LS.ny("b", tb.data.copy())]
+        LS.gles(bg[0], 9000)
+        bpy.context.scene["T"] = [T.translation.x, T.translation.y, T.translation.z]
     LS.valj(*bg)
     if len(bg) > 1:
         bpy.ops.object.join()
     g = bpy.context.object
     g.name = g.data.name = "berg0"
     LS.uv(g)
-    for bas, tal in ((b, (13500, 7000 if VEM == "grund" else 5000)), (g, (400, 400))):
+    for bas, tal in ((b, (13500, 7000 if VEM == "grund" else 5000)), (g, (2600, 700) if SV else (400, 400))):
         for i, k in enumerate(tal, 1):
             o = LS.ny(bas.name[:-1] + str(i), bas.data.copy())
             if bas is g:
@@ -168,7 +175,7 @@ def nat():
             LS.gles(o, k)
             LS.valj(o, *delar[1:])
             bpy.ops.object.join()
-    for i in range(3 if VEM == "tant" else 0):
+    for i in range(3 if VEM == "tant" or SV else 0):
         egna_normaler(bpy.data.objects[f"brons{i}"].data)
     print("NAT", {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects})
     bpy.ops.wm.save_as_mainfile(filepath=LS.NAT)
@@ -188,14 +195,41 @@ def kanaler(brons):
 LS.kanaler = kanaler
 
 
+def hog_brons():
+    """Den höga sockeln: samma figur, UV och textur som den låga. Figuren lyfts, och skylten sätts på sin plats i blocket."""
+    dz = {k: [] for k in ("fig", "skylt")}
+    T1, h1 = Vector(bpy.context.scene["T"]), bpy.data.objects["brons0"].data
+    kod = lambda me: np.array([a.value for a in me.attributes["del"].data])
+    co = lambda me: np.array([v.co for v in me.vertices])
+    s1 = co(h1)[kod(h1) == 6].min(0)
+    for l in range(3):
+        bpy.data.objects.remove(bpy.data.objects[f"brons{l}"])
+    with bpy.data.libraries.load(str(LS.OUT / "sv_nat.blend")) as (_, m):
+        m.objects = [f"brons{l}" for l in range(3)]
+        m.scenes = ["Scene"]
+    T0 = Vector(m.scenes[0]["T"])
+    s0 = co(m.objects[0].data)[kod(m.objects[0].data) == 6].min(0)
+    for l, o in enumerate(m.objects):
+        o.name = f"brons{l}"
+        bpy.context.scene.collection.objects.link(o)
+        k6 = kod(o.data) == 6
+        P = co(o.data) + np.where(k6[:, None], s1 - s0, np.array(T1 - T0))
+        o.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
+        o.data.update()
+        egna_normaler(o.data)
+    print("HOG figur upp", tuple(round(x, 3) for x in T1 - T0), "skylt", (s1 - s0).round(3))
+
+
 def export():
     bpy.ops.wm.open_mainfile(filepath=LS.NAT)
+    if VEM == "svh":
+        hog_brons()
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "smaobjekt"))
     import modell as mo
     mo.coplanar = lambda *a, **k: []
     E = lambda p: (-p[0], p[2], -p[1])
     m = mo.M(MODELL)
-    for n, mat in (("brons", NAMN + "Brons"), ("berg", NAMN + "Berg")):
+    for n, mat in (("brons", NAMN + "Brons"), ("berg", NAMN + ("HBerg" if VEM == "svh" else "Berg"))):
         for l in range(3):
             me = bpy.data.objects[f"{n}{l}"].data
             U, C = me.uv_layers.active.data, me.corner_normals
@@ -222,7 +256,7 @@ def export():
             continue
         H, c = LS.hull(P[q], n)
         m.col.append((H, c, mo.GM["metal"]))
-    nivaer = [(-9, 9)] if VEM == "tant" else [(-9, .21), (.19, .41), (.39, fot - .10), (fot - .13, 9)]
+    nivaer = [(-9, 9)] if VEM in ("tant", "sv") else [(-9, .7), (.6, 1.4), (1.3, 9)] if VEM == "svh" else [(-9, .21), (.19, .41), (.39, fot - .10), (fot - .13, 9)]
     for a, b in nivaer:                                                     # sockeln: en låda per avsats
         q = be[(be[:, 1] > a) & (be[:, 1] < b)]
         if len(q) >= 8:

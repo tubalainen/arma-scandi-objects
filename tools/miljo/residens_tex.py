@@ -115,5 +115,5 @@ for _ in range(900):                                                         # t
     fl[y0:y0 + a.shape[0], x0:x0 + a.shape[1]] = np.maximum(fl[y0:y0 + a.shape[0], x0:x0 + a.shape[1]], np.exp(-((a - cy) ** 2 + (b - cx) ** 2) / r_ ** 2) * rng.uniform(.05, .22))
 v = np.clip(v - fl, .35, 1)
 ton = np.stack([v, v * (1 - .02 * g(7)), v * (1 - .05 * g(7))], -1)
-Image.fromarray(np.dstack([(ton * 128).round().astype("u1"), np.full((H_, B), 128, "u1")]), "RGBA").save(f"{UT}/fbx/Data/SO_Miljo_ResTorg_MCR.tif", compression=None)
+Image.fromarray(np.dstack([(ton ** (1 / 2.2) * 128).round().astype("u1"), np.full((H_, B), 128, "u1")]), "RGBA").save(f"{UT}/fbx/Data/SO_Miljo_ResTorg_MCR.tif", compression=None)
 print("RESTORG OK", round(float(v.mean()), 2))

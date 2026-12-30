@@ -44,6 +44,8 @@ class SO_MiljoProv
 		float hav = w.GetOceanBaseHeight();
 		if (vill < 0)
 			return LetaVatten(hav, pos, ned, grad);
+		if (vill >= 300)
+			return LetaStor(hav, pos, ned, grad, vill >= 400);
 		if (vill >= 200)
 			return LetaBy(hav, pos, ned, grad);
 		if (vill >= 100)
@@ -96,6 +98,68 @@ class SO_MiljoProv
 			return true;
 		}
 		return false;
+	}
+
+	// En fri yta på 128 x 52 m för det stora torget. ned blir torgets riktning. ojamn: vanlig lite ojämn mark, annars så plan som möjligt.
+	static bool LetaStor(float hav, out vector pos, out vector ned, out float grad, bool ojamn)
+	{
+		BaseWorld w = GetGame().GetWorld();
+		float bast = 100000;
+		for (int i = 0; i < 26000; i++)
+		{
+			int rad = i / 160;
+			float x = 500 + 20 * (i - rad * 160);
+			float z = 500 + 20 * rad;
+			float y = Y(x, z);
+			if (y < hav + 2)
+				continue;
+			bool nara = false;
+			foreach (vector q : s_aPos)
+			{
+				if (vector.DistanceXZ(q, Vector(x, y, z)) < 150)
+					nara = true;
+			}
+			if (nara)
+				continue;
+			for (int k = 0; k < 12; k++)
+			{
+				float a = k * Math.PI / 12;
+				vector fram = Vector(Math.Sin(a), 0, Math.Cos(a));
+				vector sida = Vector(fram[2], 0, -fram[0]);
+				float varst = 0;
+				for (int j = 0; j < 45; j++)
+				{
+					int rr = j / 9;
+					vector ps = Vector(x, 0, z) + fram * ((j - rr * 9) * 16 - 64) + sida * (rr * 13 - 26);
+					varst = Math.Max(varst, Math.AbsFloat(Y(ps[0], ps[2]) - y));
+					if (varst > 1.6)
+						break;
+				}
+				float betyg = varst;
+				if (ojamn)
+					betyg = Math.AbsFloat(varst - 0.9);
+				if (varst > 1.6 || betyg >= bast)
+					continue;
+				s_iHinder = 0;
+				for (int h = -2; h < 3; h++)
+				{
+					vector c = Vector(x, y, z) + fram * (h * 26);
+					w.QueryEntitiesBySphere(c, 28, RaknaHinder);
+				}
+				if (s_iHinder > 0)
+					continue;
+				bast = betyg;
+				pos = Vector(x, y, z);
+				ned = fram;
+				grad = varst;
+			}
+			if (bast < 0.12)
+				break;
+		}
+		if (bast > 99999)
+			return false;
+		Say("STOR yta: markens hojd skiljer " + grad.ToString(-1, 2) + " m plats " + V(pos));
+		return true;
 	}
 
 	static int s_iHus, s_iHinder;
@@ -333,7 +397,7 @@ class SO_MiljoProv
 				Say("FEL ingen plats " + s);
 				continue;
 			}
-			if (v[2].ToFloat() < 0)
+			if (v[2].ToFloat() < 0 || v[2].ToFloat() >= 300)
 				v[3] = (Math.Atan2(ned[0], ned[2]) * Math.RAD2DEG).ToString();
 			IEntity e = SomGameMaster(Res(v[1]), p, v[3].ToFloat());
 			s_aEnt.Insert(e);
@@ -617,7 +681,12 @@ class SO_MiljoProv
 		p[1] = Y(p[0], p[2]);
 		Math3D.AnglesToMatrix(a, t);
 		t[3] = p;
-		bool ok = ed.SetTransform(t, true);
+		bool ok = true;
+		SCR_EditorLinkComponent lk = SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent));
+		if (lk)
+			ed.SetTransformWithChildren(t);		// så flyttar Game Master en sammansatt plats: varje del ställs på marken igen
+		else
+			ok = ed.SetTransform(t, true);
 		s_aPos[i] = p;
 		Say("FLYTT " + PLATS[i] + " " + ok.ToString() + " till " + V(e.GetOrigin()) + " vridning " + e.GetYawPitchRoll()[0].ToString(-1, 1));
 		Lista("WB", "efter_flytt", e, PLATS[i]);
@@ -774,7 +843,10 @@ class SO_MiljoProv
 	static IEntity Hitta(int i, vector p)
 	{
 		s_aFunna.Clear();
-		GetGame().GetWorld().QueryEntitiesBySphere(p, 4, Samla);
+		float radie = 4;
+		if (OBJ[i].StartsWith("torg") || OBJ[i].StartsWith("restorg"))		// ett torg kan vara tomt i mitten: närmaste del står längre bort än 4 m
+			radie = Math.Max(4, TorgRadie(OBJ[i].Substring(0, OBJ[i].IndexOf(" "))));
+		GetGame().GetWorld().QueryEntitiesBySphere(p, radie, Samla);
 		foreach (IEntity e : s_aFunna)
 		{
 			if (!e.GetParent() && vector.DistanceXZ(e.GetOrigin(), p) < 0.5)
@@ -786,12 +858,54 @@ class SO_MiljoProv
 		return null;
 	}
 
+	// Hur stort torget är. 0 = inget torg.
+	static float TorgRadie(string k)
+	{
+		if (k == "torgstor")
+			return 19.5;
+		if (k == "torg" || k == "domring")
+			return 13;
+		if (k == "torglilla")
+			return 9;
+		if (k.StartsWith("restorg"))
+			return 75;
+		return 0;
+	}
+
+	// Ett torgs delar blir egna objekt när det ställs ut. Räkna därför alla våra modeller på torgets yta.
+	static void ListaTorg(string sida, string nar, int i, string k)
+	{
+		vector p = MpPlats(i);
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(p, TorgRadie(k), Samla);
+		int n;
+		foreach (IEntity e : s_aFunna)
+		{
+			if (FilePath.StripPath(e.GetVObject().GetResourceName()).StartsWith("SO_"))
+				n++;
+		}
+		string r = " delar " + n.ToString();
+		if (n == 0)
+			r = " saknas";
+		Say(sida + " " + nar + " " + k + r);
+	}
+
 	static vector MpPlats(int i)
 	{
 		int rad = i / 14;
-		if (OBJ[i].StartsWith("torg ") || OBJ[i].StartsWith("torgstor ") || OBJ[i].StartsWith("torglilla "))		// 12-30 meter breda: får en egen plats
+		if (OBJ[i].StartsWith("restorg"))		// 52 x 128 m: två egna platser, nära de andra så att spelarna har dem inom synhåll
+		{
+			vector s = "1340 0 2880";
+			if (OBJ[i].StartsWith("restorgsten "))
+				s = "1340 0 2720";
+			s[1] = Y(s[0], s[2]);
+			return s;
+		}
+		if (OBJ[i].StartsWith("torg ") || OBJ[i].StartsWith("torgstor ") || OBJ[i].StartsWith("torglilla ") || OBJ[i].StartsWith("domring "))		// 12-30 meter breda: får en egen plats
 		{
 			vector q = "1475 0 2850";
+			if (OBJ[i].StartsWith("domring "))
+				q = "1435 0 2885";
 			if (OBJ[i].StartsWith("torgstor "))
 				q = "1435 0 2850";
 			if (OBJ[i].StartsWith("torglilla "))
@@ -866,6 +980,11 @@ class SO_MiljoProv
 		foreach (int i, string s : OBJ)
 		{
 			string k = s.Substring(0, s.IndexOf(" "));
+			if (TorgRadie(k) > 0)
+			{
+				ListaTorg(sida, nar, i, k);
+				continue;
+			}
 			IEntity e = HittaMp(i);
 			Lista(sida, nar, e, k);
 			if (e && MPFLYTTAS.Contains(k))

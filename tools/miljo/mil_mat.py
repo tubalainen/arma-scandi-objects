@@ -133,6 +133,7 @@ MAT.update({                                                                 # r
     "ResPlat": (SD + "Metal/ST_Metal_Hammer_01", (.155, .185, .172), 2, 1.5, .10),            # tak av åldrad plåt
     "ResRuta": (SD + "Metal/ST_Metal_Hammer_01", (.030, .036, .038), 9, .35, .05),            # mörka fönster
 })
+GOLV = ("ResBage", "ResRod", "ResMork")                                    # residens_tex.py: egna stentexturer, fläckkartan ligger på UV set 2
 # Växtmaterialen ärver av spelets egna lövmaterial (genomsläppt ljus, vind). Se NOTES.md, Vind i växter.
 # namn: (spelets .emat eller None, egna rader). Grundformen står stilla vid roten oavsett höjd och fladdrar efter vertexfärgens röda kanal.
 _K = "Assets/Clutter/Vegetation/Plant/"
@@ -149,7 +150,7 @@ VAXT = {
  SSSColor 0.471 0.471 0.471 1
  SSSColorMultiply 1
 """),
-    "VxSyren": (None, """ Color 1.0 1.12 0.92 1
+    "VxSyren": (None, """ Color 1.62 1.72 1.45 1
  SpecularIBL 0.25 0.27 0.2 1
  SpecularMul 0.4
  RoughnessScale 1.1
@@ -218,7 +219,7 @@ VAXT = {
  SSSColorMultiply 1
 """),
     "VxGras": ("Assets/Clutter/Vegetation/Grass/Arrhenatherum_elatius/Data/c_Arrhenatherum_elatius_polyplane.emat", " Color 1.15 1.2 0.95 1\n CastShadow 1\n"),
-    **{b: (None, f""" Color 0.75 0.75 0.75 1
+    **{b: (None, f""" Color {"1.12 1.24 1.10" if b == "Syren" else "0.75 0.75 0.75"} 1
  SpecularMul {.12 if b in ("Blom4", "Syren") else .4}
  RoughnessScale {1.4 if b in ("Blom4", "Syren") else 1}
  BCRMap "#{b}_BCR"
@@ -238,8 +239,8 @@ VAXT = {
  SSSIndirectionIntensity {.9 if b == "LindLov" else .3}
  SSSColor 0.392 0.392 0.392 1
  SSSColorMultiply 1
-""") for b, f in (("LindLov", "1.12 0.95 1.05"), ("LindInne", "0.52 0.48 0.46"))},
+""") for b, f in (("LindLov", "1.70 1.45 1.60"), ("LindInne", "0.80 0.72 0.70"))},
 }
 # (WindStiffness, WindLocalBranchLength). WindStiffness 0 stänger av all rörelse. Upphöjda växter: nästan ingen böjning, bara fladder. Växter i marken ("Mark"): böjer sig från roten som gräset.
 STYV = {"": (.005, .12), "Mark": (.12, .02)}
-BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg", "TorgVara", "ByVara")                          # egna texturer BCR + NMO
+BAKAT = ("AlgBrons", "AlgBerg", "Dala", "Runsten", "GardSnitt", "GrundBrons", "GrundBerg", "TantBrons", "TantBerg", "SvardBrons", "SvardBerg", "SvardHBerg", "TorgVara", "ByVara")                          # egna texturer BCR + NMO
