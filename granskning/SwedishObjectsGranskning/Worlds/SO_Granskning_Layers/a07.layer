@@ -1,0 +1,324 @@
+SCR_DestructibleBuildingEntity SOG_044 : "{E34E1E3EF2549805}Prefabs/Structures/Infrastructure/Nordic/Telefonkiosk/SO_Telefonkiosk_01.et" {
+ coords 1545.792 0 2778.543
+ angles 0 344.5 0
+}
+GenericEntity SOG_045 : "{9185EFEBB5729543}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_01.et" {
+ coords 1549.692 39 2779.853
+ angles 0 344.5 0
+}
+GenericEntity SOG_046 : "{5AA6FD51185E23A2}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Landsbygd_01.et" {
+ coords 1554.937 39 2781.271
+ angles 0 344.5 0
+}
+GenericEntity SOG_047 : "{DC693014BD68C080}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01.et" {
+ coords 1560.324 39 2783.095
+ angles 0 344.5 0
+}
+GenericEntity SOG_048 : "{B82C6B7E1CBBB6BC}Prefabs/Props/Nordic/Smaobjekt/SO_Anslagstavla_Tatort_01_Sliten.et" {
+ coords 1565.032 39 2784.4
+ angles 0 344.5 0
+}
+GenericEntity SOG_049 : "{16F67398647AE148}Prefabs/Props/Nordic/Utemiljo/SO_Busskur_Glas_01.et" {
+ coords 1570.334 39 2784.991
+ angles 0 344.5 0
+}
+GenericEntity SOG_050 : "{9E38FB103CBA812B}Prefabs/Props/Nordic/Utemiljo/SO_Busskur_Tra_01.et" {
+ coords 1576.02 39 2786.389
+ angles 0 344.5 0
+}
+GenericEntity SOG_051 : "{BA09A5BC49F8049C}Prefabs/Props/Nordic/Utemiljo/SO_Hallplats_01.et" {
+ coords 1579.846 39 2788.501
+ angles 0 344.5 0
+}
+GenericEntity SOG_052 : "{78EF928BD2586A3B}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et" {
+ coords 1582.587 39 2789.095
+ angles 0 344.5 0
+}
+GenericEntity SOG_053 : "{0994139CC99681A7}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Vimpel.et" {
+ coords 1585.324 39 2789.854
+ angles 0 344.5 0
+}
+GenericEntity SOG_054 : "{5F38D262C2249DF6}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Tom.et" {
+ coords 1588.061 39 2790.613
+ angles 0 344.5 0
+}
+GenericEntity SOG_055 : "{F253346C691A9742}Prefabs/Props/Nordic/Utemiljo/SO_Atervinningsstation_01.et" {
+ coords 1596.634 39 2791.579
+ angles 0 344.5 0
+}
+GenericEntity SOG_056 : "{D373F930AC62B828}Prefabs/Props/Nordic/Utemiljo/SO_Lekplats_01.et" {
+ coords 1548.419 39 2789.254
+ angles 0 164.5 0
+}
+GenericEntity SOG_057 : "{860A2E2DCCD9CEC2}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et" {
+ coords 1557.625 39 2787.417
+ angles 0 164.5 0
+}
+GenericEntity SOG_058 : "{F7D42B755946EC88}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Gron.et" {
+ coords 1560.233 39 2788.14
+ angles 0 164.5 0
+}
+GenericEntity SOG_059 : "{6E914252B2E80ADF}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Vit.et" {
+ coords 1562.842 39 2788.863
+ angles 0 164.5 0
+}
+GenericEntity SOG_060 : "{41F7562CB076BBA1}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Rod.et" {
+ coords 1565.451 39 2789.587
+ angles 0 164.5 0
+}
+GenericEntity SOG_061 : "{71B0E525C2870FF6}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad3.et" {
+ coords 1568.411 39 2790.408
+ angles 0 164.5 0
+}
+GenericEntity SOG_062 : "{92CE8548C53422CF}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_Rad6.et" {
+ coords 1572.559 39 2791.767
+ angles 0 164.5 0
+}
+GenericEntity SOG_063 : "{15B93D459011D0D5}Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Gul.et" {
+ coords 1576.411 39 2792.607
+ angles 0 164.5 0
+}
+GenericEntity SOG_064 : "{52CC290E9741D2B8}Prefabs/Props/Nordic/Smaobjekt/SO_Postlada_Bla.et" {
+ coords 1579.017 39 2793.329
+ angles 0 164.5 0
+}
+GenericEntity SOG_065 : "{4E4369A6DB600D20}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01.et" {
+ coords 1582.199 39 2794.585
+ angles 0 164.5 0
+}
+GenericEntity SOG_066 : "{8010884D79B82536}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Kannor.et" {
+ coords 1587.113 39 2795.948
+ angles 0 164.5 0
+}
+GenericEntity SOG_067 : "{4AFA20652A5040DE}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod.et" {
+ coords 1592.028 39 2797.311
+ angles 0 164.5 0
+}
+GenericEntity SOG_068 : "{DC0592523F7E5288}Prefabs/Props/Nordic/Smaobjekt/SO_Mjolkpall_01_Rod_Kannor.et" {
+ coords 1596.942 39 2798.674
+ angles 0 164.5 0
+}
+GenericEntity SOG_069 : "{73FB212CDBC10A97}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Fargat.et" {
+ coords 1601.608 39 2800.148
+ angles 0 164.5 0
+}
+GenericEntity SOG_070 : "{AE9CAD4574B60368}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Glas_Ofargat.et" {
+ coords 1538.683 39 2804.494
+ angles 0 344.5 0
+}
+GenericEntity SOG_071 : "{E8DA23D6F9765F55}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Metall.et" {
+ coords 1542.342 39 2805.595
+ angles 0 344.5 0
+}
+GenericEntity SOG_072 : "{BC441A0E1DBE10C4}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Papper.et" {
+ coords 1546.158 39 2806.653
+ angles 0 344.5 0
+}
+GenericEntity SOG_073 : "{56DB7BB4500E4271}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Plank_3m.et" {
+ coords 1550.412 39 2808.452
+ angles 0 344.5 0
+}
+GenericEntity SOG_074 : "{971E5617BC2C1655}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Plast.et" {
+ coords 1554.985 39 2809.101
+ angles 0 344.5 0
+}
+GenericEntity SOG_075 : "{4528E6602D745660}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Skrap.et" {
+ coords 1558.263 39 2810.005
+ angles 0 344.5 0
+}
+GenericEntity SOG_076 : "{6038B5E852E679B6}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Tavla.et" {
+ coords 1561.471 39 2811.542
+ angles 0 344.5 0
+}
+GenericEntity SOG_077 : "{87F22F465FC2929E}Prefabs/Props/Nordic/Utemiljo/SO_Atervinning_Tidningar.et" {
+ coords 1565.23 39 2811.942
+ angles 0 344.5 0
+}
+GenericEntity SOG_078 : "{8457BE4A8684285B}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Alg.et" {
+ coords 1568.45 39 2812.742
+ angles 0 344.5 0
+}
+GenericEntity SOG_079 : "{C9B877FDCBC70B72}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Gungor.et" {
+ coords 1572.807 39 2813.572
+ angles 0 344.5 0
+}
+GenericEntity SOG_080 : "{1DD79A79B3C6FB92}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Sandlada.et" {
+ coords 1578.098 39 2814.888
+ angles 0 344.5 0
+}
+GenericEntity SOG_081 : "{8AA54014129361EB}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Skylt.et" {
+ coords 1581.377 39 2817.059
+ angles 0 344.5 0
+}
+GenericEntity SOG_082 : "{26A008B04521889D}Prefabs/Props/Nordic/Utemiljo/SO_Lek_Torn.et" {
+ coords 1585.521 39 2814.773
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_083 : "{27885ABD373262EA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Alg_Brons.et" {
+ coords 1589.717 0 2818.255
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_084 : "{7D4DAB3A2BC9A27A}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Ljung.et" {
+ coords 1593.513 0 2820.105
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_085 : "{96D3FD2E84869C83}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.et" {
+ coords 1536.819 0 2809.793
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_086 : "{60A86D4A81DD3042}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pense.et" {
+ coords 1539.633 0 2810.574
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_087 : "{4BA65A560D6E0960}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Dalahast.et" {
+ coords 1543.466 0 2812.012
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_088 : "{9CA0EC04C527EFE5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01.et" {
+ coords 1548.842 0 2815.134
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_089 : "{C31F0B8447CDB266}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_01_Lov.et" {
+ coords 1555.376 0 2816.946
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_090 : "{3CBDDEB2B849458E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02.et" {
+ coords 1561.344 0 2817.742
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_091 : "{85A30DF73C4F2A24}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Fontan_02_Torr.et" {
+ coords 1566.291 0 2819.114
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_092 : "{B90438E829F174B0}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.et" {
+ coords 1570.207 0 2819.483
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_093 : "{6C686FA563619B5F}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_02.et" {
+ coords 1573.425 0 2819.795
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_094 : "{A6DE25729FBE0509}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen.et" {
+ coords 1577.702 0 2821.504
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_095 : "{BB917331F63B0719}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag.et" {
+ coords 1582.78 0 2822.912
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_096 : "{FCB28FA1A88A5B28}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Lag_Sno.et" {
+ coords 1587.858 0 2824.32
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_097 : "{3DF5E91467FEC16C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Lommannen_Sno.et" {
+ coords 1592.937 0 2825.729
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_098 : "{554A49A65914E838}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang.et" {
+ coords 1532.73 0 2831.18
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_099 : "{91109EA06F77D961}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Midsommarstang_Kal.et" {
+ coords 1538.825 0 2832.87
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_100 : "{3022D3345EA9135E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_01.et" {
+ coords 1543.351 0 2834.396
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_101 : "{CB2CF937484CDE58}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_02.et" {
+ coords 1546.643 0 2835.307
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_102 : "{445E57396919A6B5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Runsten_03.et" {
+ coords 1549.919 0 2836.225
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_103 : "{3053BD865CEBA7A5}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_H.et" {
+ coords 1553.514 0 2837.249
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_104 : "{D267C58F516221C7}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Ande_V.et" {
+ coords 1558.676 0 2838.681
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_105 : "{BF5CBD10A745000C}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Grind.et" {
+ coords 1563.099 0 2839.949
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_106 : "{0A3637CB7B653437}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Horn.et" {
+ coords 1568.62 0 2839.728
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_107 : "{D69A51A3C31BF191}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Kort.et" {
+ coords 1571.414 0 2842.213
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_108 : "{2746568C8B71410F}Prefabs/Props/Nordic/Miljo/SO_Gardesgard_Rak.et" {
+ coords 1576.113 0 2843.517
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_109 : "{687810CE20773F8E}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01.et" {
+ coords 1580.793 0 2844.629
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_110 : "{C6CFEC70547568CE}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_01_Sliten.et" {
+ coords 1584.648 0 2845.698
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_111 : "{25CD8A022AD36E15}Prefabs/Props/Nordic/Miljo/SO_Pollare_01.et" {
+ coords 1587.696 0 2846.757
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_112 : "{A962450E6AF4B4D1}Prefabs/Props/Nordic/Miljo/SO_Pollare_01_Kedja.et" {
+ coords 1531.155 0 2835.996
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_113 : "{CDFC1DF62C0AE630}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Host.et" {
+ coords 1533.819 0 2837.154
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_114 : "{AABF3BC925EF5B41}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Sommar.et" {
+ coords 1536.477 0 2837.891
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_115 : "{CE104EF30B813214}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Ande_Var.et" {
+ coords 1539.135 0 2838.628
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_116 : "{2EB780ADFD3146D7}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Host.et" {
+ coords 1541.674 0 2839.722
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_117 : "{51CE6EBBF129818F}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Sommar.et" {
+ coords 1545.179 0 2840.694
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_118 : "{CFC59FF50A7DCD9B}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Horn_Var.et" {
+ coords 1548.685 0 2841.667
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_119 : "{C8B89A61F071A79C}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Host.et" {
+ coords 1552.727 0 2842.436
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_120 : "{C6ABA4DFF8747338}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Sommar.et" {
+ coords 1556.774 0 2843.558
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_121 : "{C010EE13AEE2D1F2}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rak_Var.et" {
+ coords 1560.821 0 2844.68
+ angles 0 164.5 0
+}
+StaticModelEntity SOG_122 : "{7B60C05D7D43EF90}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Host.et" {
+ coords 1564.9 0 2846.499
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_123 : "{D15A8E82AAD87DFC}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Sommar.et" {
+ coords 1569.374 0 2847.739
+ angles 0 344.5 0
+}
+StaticModelEntity SOG_124 : "{60173166B8C6FF6D}Prefabs/Props/Nordic/Miljo/SO_Rabatt_Rund_Var.et" {
+ coords 1573.847 0 2848.98
+ angles 0 344.5 0
+}

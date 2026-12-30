@@ -1,0 +1,28 @@
+SCR_DestructibleBuildingEntity SOG_373 : "{5CC38D41D61DBAE8}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01.et" {
+ coords 1072 0.44 3552
+ angles 0 150 0
+}
+SCR_DestructibleBuildingEntity SOG_374 : "{8A3209B001815528}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Bathus_01_Gra.et" {
+ coords 1168 0.78 3548
+ angles 0 170 0
+}
+GenericEntity SOG_375 : "{CC76508EEBB48F83}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Eka_01.et" {
+ coords 1058 0 3554
+ angles 0 40 0
+}
+SCR_DestructibleBuildingEntity SOG_376 : "{27C6B551D1388454}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01.et" {
+ coords 1048 0.291 3536
+ angles 0 180 0
+}
+SCR_DestructibleBuildingEntity SOG_377 : "{830B751A70973D59}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gra.et" {
+ coords 1132 0.34 3540
+ angles 0 175 0
+}
+SCR_DestructibleBuildingEntity SOG_378 : "{715375215A044190}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Gul.et" {
+ coords 1116 0.587 3548
+ angles 0 215 0
+}
+SCR_DestructibleBuildingEntity SOG_379 : "{49F3C7564C3634A6}Prefabs/Structures/Infrastructure/Nordic/Sjobod/SO_Sjobod_01_Vit.et" {
+ coords 1152 0.558 3540
+ angles 0 170 0
+}

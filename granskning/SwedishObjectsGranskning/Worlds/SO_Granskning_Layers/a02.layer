@@ -1,0 +1,32 @@
+SCR_DestructibleBuildingEntity SOG_008 : "{93E6A88CE0F9BFA4}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Vit.et" {
+ coords 1055.95 0 2649.097
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_009 : "{B27CDD3B44BE5CF1}Prefabs/Structures/Houses/Nordic/Smahus/SO_Garage_Gul.et" {
+ coords 1065.497 0 2651.745
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_010 : "{8E0972EA7C9F9901}Prefabs/Structures/Houses/Nordic/Smahus/SO_Carport_01.et" {
+ coords 1074.109 0 2656.419
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_011 : "{1B05FD65F1D04163}Prefabs/Structures/Houses/Nordic/Smahus/SO_Friggebod_Falu.et" {
+ coords 1053.122 0 2668.429
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_012 : "{B514AEC87CC1CFB2}Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Falu.et" {
+ coords 1062.444 0 2669.819
+ angles 0 254.5 0
+}
+SCR_DestructibleBuildingEntity SOG_013 : "{318B247608829855}Prefabs/Structures/Houses/Nordic/Smahus/SO_Forrad_Liten_Falu.et" {
+ coords 1042.59 0 2695.119
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_014 : "{3515DA87B3274E18}Prefabs/Structures/Houses/Nordic/Smahus/SO_Vedbod_Falu.et" {
+ coords 1051.924 0 2699.353
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_015 : "{A24C427DE1FF027F}Prefabs/Structures/Houses/Nordic/Dass/SO_Dass_01.et" {
+ coords 1061.578 0 2699.752
+ angles 0 164.5 0
+}

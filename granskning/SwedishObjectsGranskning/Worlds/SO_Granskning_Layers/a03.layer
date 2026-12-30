@@ -1,0 +1,24 @@
+SCR_DestructibleBuildingEntity SOG_016 : "{774F86EF952F39EB}Prefabs/Structures/Agriculture/Nordic/Ladugard/SO_Ladugard_01.et" {
+ coords 1095.525 0 2672.253
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_017 : "{249B16DA5CD44EE5}Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Falu.et" {
+ coords 1137.349 0 2680.013
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_018 : "{9A5B6402C5BE54E6}Prefabs/Structures/Industrial/Nordic/Maskinhall/SO_Maskinhall_Ljusgra.et" {
+ coords 1182.887 0 2692.641
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_019 : "{9E523441E4539C22}Prefabs/Structures/Industrial/Nordic/Fabrik/SO_Fabrik.et" {
+ coords 1107.608 39 2718.141
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_020 : "{BBF7B41DC920F06B}Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Svamp.et" {
+ coords 1145.776 0 2718.857
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_021 : "{1FB8B526DDDB4F8E}Prefabs/Structures/Industrial/Nordic/Vattentorn/SO_Vattentorn_Tegel.et" {
+ coords 1168.617 0 2718.893
+ angles 0 164.5 0
+}

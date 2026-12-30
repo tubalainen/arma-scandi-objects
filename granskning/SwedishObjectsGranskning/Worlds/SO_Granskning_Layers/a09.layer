@@ -1,0 +1,140 @@
+GenericEntity SOG_215 : "{A9FA92F1B8A01688}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_A.et" {
+ coords 1631.227 38.897 2795.651
+ angles 0 164.5 0
+}
+GenericEntity SOG_216 : "{F08C6B65513A130C}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Fruktdisk_B.et" {
+ coords 1633.54 38.899 2796.293
+ angles 0 164.5 0
+}
+GenericEntity SOG_217 : "{72D69542AC43B6A0}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_A.et" {
+ coords 1636.038 38.869 2796.417
+ angles 0 164.5 0
+}
+GenericEntity SOG_218 : "{615181F57E6C85A4}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_B.et" {
+ coords 1638.427 38.856 2797.08
+ angles 0 164.5 0
+}
+GenericEntity SOG_219 : "{7154CF3117CB5192}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_C.et" {
+ coords 1629.328 39 2802.65
+ angles 0 164.5 0
+}
+GenericEntity SOG_220 : "{64636F702522AA5F}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gondol_D.et" {
+ coords 1631.717 39 2803.313
+ angles 0 164.5 0
+}
+GenericEntity SOG_221 : "{D04D19273101E0A6}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_H.et" {
+ coords 1634.771 39 2804.127
+ angles 0 164.5 0
+}
+GenericEntity SOG_222 : "{72DC0A1498828991}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kassa_V.et" {
+ coords 1627.907 39 2810.318
+ angles 0 164.5 0
+}
+GenericEntity SOG_223 : "{B67D3251B928EA52}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Kioskhylla.et" {
+ coords 1630.863 39 2811.034
+ angles 0 164.5 0
+}
+GenericEntity SOG_224 : "{D3874C7A156C9393}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Mejerikyl.et" {
+ coords 1633.57 39 2812.386
+ angles 0 164.5 0
+}
+GenericEntity SOG_225 : "{1EC18865DA446EBA}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_A.et" {
+ coords 1625.145 39 2817.731
+ angles 0 164.5 0
+}
+GenericEntity SOG_226 : "{3234A0C30DFFAF35}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_B.et" {
+ coords 1627.535 39 2818.394
+ angles 0 164.5 0
+}
+GenericEntity SOG_227 : "{BF6C56CAEEFD0BDB}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Vagghylla_C.et" {
+ coords 1629.925 39 2819.057
+ angles 0 164.5 0
+}
+GenericEntity SOG_228 : "{00B0B26200402E9F}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Broschyrstall.et" {
+ coords 1632.174 39 2819.321
+ angles 0 164.5 0
+}
+GenericEntity SOG_229 : "{44827FA3C313EDD1}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Flak.et" {
+ coords 1622.805 39 2825.279
+ angles 0 164.5 0
+}
+GenericEntity SOG_230 : "{0042C7413C783C47}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Ol.et" {
+ coords 1625.006 39 2825.725
+ angles 0 164.5 0
+}
+GenericEntity SOG_231 : "{A27E28C402015AA3}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Gondol_Vin.et" {
+ coords 1627.392 39 2826.386
+ angles 0 164.5 0
+}
+GenericEntity SOG_232 : "{53A6378289DC7253}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_H.et" {
+ coords 1621.647 39 2832.877
+ angles 0 164.5 0
+}
+GenericEntity SOG_233 : "{001E28EECECB0A45}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Kassa_V.et" {
+ coords 1625.349 39 2833.904
+ angles 0 164.5 0
+}
+GenericEntity SOG_234 : "{2717967E3CD9DBBD}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Ronddisk.et" {
+ coords 1618.944 39 2840.569
+ angles 0 164.5 0
+}
+GenericEntity SOG_235 : "{6E218E01447CE977}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Skyltpelare.et" {
+ coords 1621.652 39 2840.784
+ angles 0 164.5 0
+}
+GenericEntity SOG_236 : "{2CDB70ABD85A715B}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Alkoholfritt.et" {
+ coords 1624.037 39 2841.688
+ angles 0 164.5 0
+}
+GenericEntity SOG_237 : "{95D95DC51A9AB1B3}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Bubbel.et" {
+ coords 1616.812 39 2847.779
+ angles 0 164.5 0
+}
+GenericEntity SOG_238 : "{601DBBDE28D562D5}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Ol.et" {
+ coords 1619.202 39 2848.442
+ angles 0 164.5 0
+}
+GenericEntity SOG_239 : "{DE8DFCF998065198}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Rott.et" {
+ coords 1621.592 39 2849.105
+ angles 0 164.5 0
+}
+GenericEntity SOG_240 : "{E5EF471D593DA63D}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Sprit.et" {
+ coords 1623.982 39 2849.767
+ angles 0 164.5 0
+}
+GenericEntity SOG_241 : "{C8C17ACC15366F98}Prefabs/Structures/Services/Nordic/Inredning/SO_Bolag_Vagghylla_Vitt.et" {
+ coords 1614.728 39 2855.295
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a09_1 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1620.786 0 2864.733
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a09_2 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1617.895 0 2863.931
+ angles 0 164.5 0
+}
+SCR_DestructibleEntity SOG_X_a09_3 : "{6BD5C8E1D79AF064}Prefabs/Structures/Walls/Concrete/ConcreteWall_01/ConcreteWall_01_3m_white.et" {
+ coords 1615.004 0 2863.129
+ angles 0 164.5 0
+}
+GenericEntity SOG_242 : "{68821DB9E24B64C1}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Falukorv.et" {
+ coords 1614.113 39 2862.825
+ angles 0 164.5 0
+}
+GenericEntity SOG_243 : "{76343DA7CA599597}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Glass.et" {
+ coords 1615.289 39 2863.151
+ angles 0 164.5 0
+}
+GenericEntity SOG_244 : "{5A08D6B76C07585E}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Kaffe.et" {
+ coords 1616.465 39 2863.477
+ angles 0 164.5 0
+}
+GenericEntity SOG_245 : "{0BEE88D34D998934}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Knacke.et" {
+ coords 1617.64 39 2863.803
+ angles 0 164.5 0
+}
+GenericEntity SOG_246 : "{B45231E28E7B58C8}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Butik_Gavel_Sill.et" {
+ coords 1618.816 39 2864.129
+ angles 0 164.5 0
+}

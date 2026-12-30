@@ -1,0 +1,32 @@
+SCR_DestructibleBuildingEntity SOG_030 : "{1987DCCD622E0AC2}Prefabs/Structures/Commercial/Nordic/SO_Lanthandel_01.et" {
+ coords 1402.796 0 2753.991
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_031 : "{8C8EFD55DDC2E0B9}Prefabs/Structures/Services/Nordic/SO_Systembolaget_01.et" {
+ coords 1430.191 0 2763.352
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_032 : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et" {
+ coords 1452.814 0 2771.286
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_033 : "{D2C2903BE8533077}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Skarmtak.et" {
+ coords 1391.824 0 2780.118
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_034 : "{3563739CB818DE80}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Prisskylt.et" {
+ coords 1407.772 0 2780.536
+ angles 0 344.5 0
+}
+GenericEntity SOG_035 : "{AC677FDA8A9378C4}Prefabs/Structures/Commercial/Nordic/SO_Bensinpump_01.et" {
+ coords 1415.842 0 2782.426
+ angles 0 344.5 0
+}
+SCR_DestructibleBuildingEntity SOG_036 : "{43B183B7A4F5C96C}Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Mackapar.et" {
+ coords 1430.1 0 2808.988
+ angles 0 164.5 0
+}
+SCR_DestructibleBuildingEntity SOG_037 : "{CDE788908E08EECF}Prefabs/Structures/Commercial/Nordic/SO_Korvkiosk_01.et" {
+ coords 1457.008 0 2796.318
+ angles 0 164.5 0
+}

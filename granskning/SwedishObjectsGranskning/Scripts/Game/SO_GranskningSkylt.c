@@ -1,0 +1,467 @@
+// Genererad av tools\granskning\granskning.py ur tools\granskning\SO_GranskningSkylt.c. Visar numret på närmaste objekt överst på skärmen, bara hos spelaren själv.
+class SO_GranskningSkylt
+{
+	protected static ref array<int> s_aNr = {};
+	protected static ref array<vector> s_aPos = {};	// x, storlek, z
+	protected static ref array<string> s_aNamn = {};
+	protected TextWidget m_wText;
+	protected float m_fTid;
+	protected int m_iSist = -2;
+
+	protected static void L(int nr, float x, float z, float r, string namn)
+	{
+		s_aNr.Insert(nr);
+		s_aPos.Insert(Vector(x, r, z));
+		s_aNamn.Insert(namn);
+	}
+
+	protected static void Fyll()
+	{
+		L(1, 947.9, 2633.2, 4.5, "Trähus, falurött (wooden house, red)");
+		L(2, 988.0, 2637.8, 8.1, "Bondgård, falurött (farmhouse, red)");
+		L(3, 1007.0, 2649.3, 6.5, "Villa, rött tegel (1960s house, brick)");
+		L(4, 1033.1, 2656.6, 6.5, "Villa, brun panel (1960s house, brown)");
+		L(5, 945.9, 2657.7, 6.5, "Villa, gul panel (1960s house, yellow)");
+		L(6, 973.7, 2666.1, 6.8, "Lamellhus (apartment block)");
+		L(7, 1004.2, 2676.6, 10.4, "Radhuslänga (terraced houses)");
+		L(8, 1056.0, 2649.1, 2.5, "Garage, vitt (garage, white)");
+		L(9, 1065.5, 2651.7, 2.5, "Garage, gult (garage, yellow)");
+		L(10, 1074.1, 2656.4, 2.1, "Carport");
+		L(11, 1053.1, 2668.4, 2.4, "Friggebod (garden cabin)");
+		L(12, 1062.4, 2669.8, 1.7, "Förråd (shed)");
+		L(13, 1042.6, 2695.1, 1.7, "Litet förråd (small shed)");
+		L(14, 1051.9, 2699.4, 2.7, "Vedbod (woodshed)");
+		L(15, 1061.6, 2699.8, 1.0, "Dass (outhouse)");
+		L(16, 1095.5, 2672.3, 9.1, "Ladugård (barn)");
+		L(17, 1137.3, 2680.0, 9.6, "Maskinhall, röd (machine shed, red)");
+		L(18, 1182.9, 2692.6, 9.6, "Maskinhall, ljusgrå (machine shed, grey)");
+		L(19, 1107.6, 2718.1, 14.3, "Fabrik (factory)");
+		L(20, 1145.8, 2718.9, 10.9, "Vattentorn, svamp (water tower)");
+		L(21, 1168.6, 2718.9, 5.2, "Vattentorn, tegel (water tower, brick)");
+		L(22, 1239.4, 2709.8, 7.7, "Kyrka (church)");
+		L(23, 1278.4, 2720.2, 8.8, "Skola (school)");
+		L(24, 1335.9, 2736.1, 8.8, "Skola utan klotter (school, no graffiti)");
+		L(25, 1218.5, 2735.6, 8.0, "Förskolan Älgkalven (preschool)");
+		L(26, 1254.7, 2747.7, 8.6, "Polishus, Sverige (police station, Sweden)");
+		L(27, 1278.6, 2754.1, 7.3, "Polisstation med arrest, Sverige (police station with cell, Sweden)");
+		L(28, 1327.0, 2771.4, 13.6, "Förskolan Älgkalven med gård (preschool with yard)");
+		L(29, 1349.9, 2784.7, 10.3, "Förskolegård med staket (preschool yard, no house)");
+		L(30, 1402.8, 2754.0, 9.8, "Livsmedelsbutik CIPCA (grocery store)");
+		L(31, 1430.2, 2763.4, 8.4, "Systembolaget (Swedish liquor store)");
+		L(32, 1452.8, 2771.3, 7.2, "Bensinstation, butik (petrol station shop)");
+		L(33, 1391.8, 2780.1, 4.5, "Bensinstation, skärmtak (canopy)");
+		L(34, 1407.8, 2780.5, 0.6, "Bensinstation, prisskylt (price sign)");
+		L(35, 1415.8, 2782.4, 0.3, "Bensinpump (petrol pump)");
+		L(36, 1430.1, 2809.0, 14.1, "Bensinstation MACKAPÄR (petrol station)");
+		L(37, 1457.0, 2796.3, 2.1, "Korvkiosk (hot dog stand)");
+		L(38, 1502.9, 2771.4, 8.3, "Järnvägsstation, ljus (railway station)");
+		L(39, 1489.4, 2793.8, 8.3, "Järnvägsstation, röd (railway station)");
+		L(40, 1473.8, 2812.7, 2.0, "Perrong, 20 m (platform)");
+		L(41, 1493.1, 2818.0, 2.0, "Perrongramp (platform ramp)");
+		L(42, 1507.0, 2823.8, 1.9, "Järnvägsspår, 20 m (track)");
+		L(43, 1523.1, 2826.8, 1.0, "Stoppbock (buffer stop)");
+		L(44, 1545.8, 2778.5, 0.3, "Telefonkiosk (phone booth)");
+		L(45, 1549.7, 2779.9, 0.3, "Anslagstavla (notice board)");
+		L(46, 1554.9, 2781.3, 0.3, "Anslagstavla, landsbygd (notice board, village)");
+		L(47, 1560.3, 2783.1, 0.3, "Anslagstavla, tätort (notice board, town)");
+		L(48, 1565.0, 2784.4, 0.3, "Anslagstavla, tätort, sliten (notice board, town, worn)");
+		L(49, 1570.3, 2785.0, 0.3, "Busskur, glas (bus shelter, glass)");
+		L(50, 1576.0, 2786.4, 0.3, "Busskur, trä (bus shelter, wood)");
+		L(51, 1579.8, 2788.5, 0.3, "Hållplats (bus stop)");
+		L(52, 1582.6, 2789.1, 0.3, "Flaggstång med flagga (flagpole, flag)");
+		L(53, 1585.3, 2789.9, 0.3, "Flaggstång med vimpel (flagpole, pennant)");
+		L(54, 1588.1, 2790.6, 0.3, "Flaggstång, tom (flagpole, bare)");
+		L(55, 1596.6, 2791.6, 0.3, "Återvinningsstation (recycling station)");
+		L(56, 1548.4, 2789.3, 0.3, "Lekplats (playground)");
+		L(57, 1557.6, 2787.4, 0.3, "Brevlåda, svart (mailbox, black)");
+		L(58, 1560.2, 2788.1, 0.3, "Brevlåda, grön (mailbox, green)");
+		L(59, 1562.8, 2788.9, 0.3, "Brevlåda, vit (mailbox, white)");
+		L(60, 1565.5, 2789.6, 0.3, "Brevlåda, röd (mailbox, red)");
+		L(61, 1568.4, 2790.4, 0.3, "Brevlådor, 3 i rad (3 mailboxes)");
+		L(62, 1572.6, 2791.8, 0.3, "Brevlådor, 6 i rad (6 mailboxes)");
+		L(63, 1576.4, 2792.6, 0.3, "Postlåda, gul (post box, yellow)");
+		L(64, 1579.0, 2793.3, 0.3, "Postlåda, blå (post box, blue)");
+		L(65, 1582.2, 2794.6, 0.3, "Mjölkpall (milk churn stand)");
+		L(66, 1587.1, 2795.9, 0.3, "Mjölkpall med kannor (with churns)");
+		L(67, 1592.0, 2797.3, 0.3, "Mjölkpall, röd (milk churn stand, red)");
+		L(68, 1596.9, 2798.7, 0.3, "Mjölkpall, röd med kannor (red, with churns)");
+		L(69, 1601.6, 2800.1, 0.3, "Återvinning, färgat glas (recycling, coloured glass)");
+		L(70, 1538.7, 2804.5, 0.3, "Återvinning, ofärgat glas (recycling, clear glass)");
+		L(71, 1542.3, 2805.6, 0.3, "Återvinning, metall (recycling, metal)");
+		L(72, 1546.2, 2806.7, 0.3, "Återvinning, papper (recycling, paper)");
+		L(73, 1550.4, 2808.5, 0.3, "Återvinning, plank 3 m (recycling, fence)");
+		L(74, 1555.0, 2809.1, 0.3, "Återvinning, plast (recycling, plastic)");
+		L(75, 1558.3, 2810.0, 0.3, "Återvinning, skräp (recycling, litter)");
+		L(76, 1561.5, 2811.5, 0.3, "Återvinning, tavla (recycling, sign)");
+		L(77, 1565.2, 2811.9, 0.3, "Återvinning, tidningar (recycling, newspapers)");
+		L(78, 1568.4, 2812.7, 0.3, "Lekplats, gungälg (playground, spring moose)");
+		L(79, 1572.8, 2813.6, 0.3, "Lekplats, gungor (playground, swings)");
+		L(80, 1578.1, 2814.9, 0.3, "Lekplats, sandlåda (playground, sandbox)");
+		L(81, 1581.4, 2817.1, 0.3, "Lekplats, skylt (playground, sign)");
+		L(82, 1585.5, 2814.8, 0.3, "Lekplats, torn (playground, tower)");
+		L(83, 1589.7, 2818.3, 0.3, "Älg i brons, staty (statue, bronze moose)");
+		L(84, 1593.5, 2820.1, 0.3, "Blomurna, ljung (flower urn, heather)");
+		L(85, 1536.8, 2809.8, 0.3, "Blomurna, pelargoner (flower urn, geraniums)");
+		L(86, 1539.6, 2810.6, 0.3, "Blomurna, penséer (flower urn, pansies)");
+		L(87, 1543.5, 2812.0, 0.3, "Dalahäst, 3 m (Dala horse, 3 m)");
+		L(88, 1548.8, 2815.1, 0.3, "Fontän, gjutjärn (fountain, cast iron)");
+		L(89, 1555.4, 2816.9, 0.3, "Fontän, avstängd med höstlöv (fountain, off, autumn leaves)");
+		L(90, 1561.3, 2817.7, 0.3, "Fontän, granit (fountain, granite)");
+		L(91, 1566.3, 2819.1, 0.3, "Fontän, granit, avstängd (fountain, granite, off)");
+		L(92, 1570.2, 2819.5, 0.3, "Gatlykta i gjutjärn, en arm (street lamp, one arm)");
+		L(93, 1573.4, 2819.8, 0.3, "Gatlykta i gjutjärn, två armar (street lamp, two arms)");
+		L(94, 1577.7, 2821.5, 0.3, "Lommannen, staty (statue, the Loon Man)");
+		L(95, 1582.8, 2822.9, 0.3, "Lommannen, låg sten (statue, the Loon Man, low rock)");
+		L(96, 1587.9, 2824.3, 0.3, "Lommannen, låg sten med snö (statue, the Loon Man, low rock, snow)");
+		L(97, 1592.9, 2825.7, 0.3, "Lommannen, staty med snö (statue, the Loon Man, snow)");
+		L(98, 1532.7, 2831.2, 0.3, "Midsommarstång (maypole)");
+		L(99, 1538.8, 2832.9, 0.3, "Midsommarstång utan löv (maypole, bare)");
+		L(100, 1543.4, 2834.4, 0.3, "Runsten, Ulvs sten (runestone, Ulv)");
+		L(101, 1546.6, 2835.3, 0.3, "Runsten, Gunnhilds sten (runestone, Gunnhild)");
+		L(102, 1549.9, 2836.2, 0.3, "Runsten, Håkans sten (runestone, Håkan)");
+		L(103, 1553.5, 2837.2, 0.3, "Gärdesgård, höger ände 2 m (wooden fence, right end, 2 m)");
+		L(104, 1558.7, 2838.7, 0.3, "Gärdesgård, vänster ände 2 m (wooden fence, left end, 2 m)");
+		L(105, 1563.1, 2839.9, 0.3, "Gärdesgård, grind (wooden fence, gate)");
+		L(106, 1568.6, 2839.7, 0.3, "Gärdesgård, hörn (wooden fence, corner)");
+		L(107, 1571.4, 2842.2, 0.3, "Gärdesgård, fristående 2 m (wooden fence, single, 2 m)");
+		L(108, 1576.1, 2843.5, 0.3, "Gärdesgård, mittdel 2 m (wooden fence, middle, 2 m)");
+		L(109, 1580.8, 2844.6, 0.3, "Parksoffa (park bench)");
+		L(110, 1584.6, 2845.7, 0.3, "Parksoffa, lite sliten (park bench, worn)");
+		L(111, 1587.7, 2846.8, 0.3, "Pollare (bollard)");
+		L(112, 1531.2, 2836.0, 0.3, "Pollare med kedja, 2 m (bollard with chain, 2 m)");
+		L(113, 1533.8, 2837.2, 0.3, "Rabatt, ände, höst (flower bed, end, autumn)");
+		L(114, 1536.5, 2837.9, 0.3, "Rabatt, ände, sommar (flower bed, end, summer)");
+		L(115, 1539.1, 2838.6, 0.3, "Rabatt, ände, vår (flower bed, end, spring)");
+		L(116, 1541.7, 2839.7, 0.3, "Rabatt, hörn, höst (flower bed, corner, autumn)");
+		L(117, 1545.2, 2840.7, 0.3, "Rabatt, hörn, sommar (flower bed, corner, summer)");
+		L(118, 1548.7, 2841.7, 0.3, "Rabatt, hörn, vår (flower bed, corner, spring)");
+		L(119, 1552.7, 2842.4, 0.3, "Rabatt, rak del, höst (flower bed, straight, autumn)");
+		L(120, 1556.8, 2843.6, 0.3, "Rabatt, rak del, sommar (flower bed, straight, summer)");
+		L(121, 1560.8, 2844.7, 0.3, "Rabatt, rak del, vår (flower bed, straight, spring)");
+		L(122, 1564.9, 2846.5, 0.3, "Rabatt, rund, höst (flower bed, round, autumn)");
+		L(123, 1569.4, 2847.7, 0.3, "Rabatt, rund, sommar (flower bed, round, summer)");
+		L(124, 1573.8, 2849.0, 0.3, "Rabatt, rund, vår (flower bed, round, spring)");
+		L(125, 1612.8, 2789.6, 0.3, "Moraklocka, blå (Mora clock, blue)");
+		L(126, 1614.5, 2790.0, 0.3, "Moraklocka, grå (Mora clock, grey)");
+		L(127, 1616.1, 2790.5, 0.3, "Moraklocka, röd (Mora clock, red)");
+		L(128, 1617.7, 2792.0, 0.3, "Kakelugn, rak, blommig (tiled stove, floral)");
+		L(129, 1619.9, 2792.6, 0.3, "Kakelugn, rak, vit (tiled stove, white)");
+		L(130, 1621.9, 2793.4, 0.3, "Kakelugn, rund, grön (tiled stove, round, green)");
+		L(131, 1610.6, 2798.3, 0.3, "Kakelugn, rund, vit (tiled stove, round, white)");
+		L(132, 1613.7, 2799.0, 0.3, "Matta, blåvit (rug)");
+		L(133, 1618.0, 2800.2, 0.3, "Matta, röd och grå (rug)");
+		L(134, 1609.0, 2804.8, 0.3, "Grep (pitchfork)");
+		L(135, 1609.5, 2804.9, 0.3, "Högaffel (hay fork)");
+		L(136, 1610.0, 2805.1, 0.3, "Skyffel (shovel)");
+		L(137, 1610.6, 2805.2, 0.3, "Spade");
+		L(138, 1611.2, 2805.4, 0.3, "Altartavla (altarpiece)");
+		L(139, 1612.1, 2805.7, 0.3, "Kyrkbonad, barnen (church tapestry)");
+		L(140, 1613.0, 2805.9, 0.3, "Kyrkbonad, frid (church tapestry)");
+		L(141, 1613.8, 2806.1, 0.3, "Kyrkbonad, Gud är kärlek (church tapestry)");
+		L(142, 1614.9, 2806.4, 0.3, "Kyrkbonad, herden (church tapestry)");
+		L(143, 1616.2, 2806.8, 0.3, "Kyrkbonad, kommen (church tapestry)");
+		L(144, 1617.2, 2807.1, 0.3, "Kyrkbonad, välkommen (church tapestry)");
+		L(145, 1618.1, 2807.3, 0.3, "Psalmtavla (hymn board)");
+		L(146, 1618.8, 2807.5, 0.3, "Skylt, skyddsglasögon (sign, eye protection)");
+		L(147, 1619.4, 2807.7, 0.3, "Skylt, rökning förbjuden (sign, no smoking)");
+		L(148, 1607.1, 2812.3, 0.3, "Reklam, Älgkaffe (advert)");
+		L(149, 1608.0, 2812.5, 0.3, "Reklam, Bävertand (advert)");
+		L(150, 1608.8, 2812.8, 0.3, "Reklam, Bergvall (advert)");
+		L(151, 1609.7, 2813.0, 0.3, "Reklam, Krasch (advert)");
+		L(152, 1610.5, 2813.2, 0.3, "Reklam, Lingona (advert)");
+		L(153, 1611.4, 2813.5, 0.3, "Reklam, Myggfritt (advert)");
+		L(154, 1612.3, 2813.7, 0.3, "Reklam, Plaskens (advert)");
+		L(155, 1613.1, 2813.9, 0.3, "Reklam, Polarglass (advert)");
+		L(156, 1614.0, 2814.2, 0.3, "Reklam, Skogsnet (advert)");
+		L(157, 1614.8, 2814.4, 0.3, "Reklam, Tallfon (advert)");
+		L(158, 1615.7, 2814.7, 0.3, "Reklam, Timmer-Tage (advert)");
+		L(159, 1616.6, 2814.9, 0.3, "Reklam, Tuffsing (advert)");
+		L(160, 1617.3, 2815.1, 0.3, "Affisch, Allemansrätten (poster)");
+		L(161, 1604.9, 2819.8, 0.3, "Affisch, Arvikafestivalen 2004 (poster)");
+		L(162, 1605.7, 2820.0, 0.3, "Polisen, bältet på (seat belt, Swedish)");
+		L(163, 1606.6, 2820.2, 0.3, "Affisch, Dansband (poster)");
+		L(164, 1607.3, 2820.4, 0.3, "Affisch, Fika (poster)");
+		L(165, 1608.0, 2820.6, 0.3, "Polisen, grannsamverkan (burglary, Swedish)");
+		L(166, 1608.7, 2820.8, 0.3, "Affisch, Kräftskiva (poster)");
+		L(167, 1609.5, 2821.0, 0.3, "Systembolaget, köp inte ut (no sale to minors)");
+		L(168, 1610.2, 2821.2, 0.3, "Affisch, Loppis (poster)");
+		L(169, 1610.9, 2821.4, 0.3, "Affisch, Midsommar (poster)");
+		L(170, 1611.8, 2821.7, 0.3, "Systembolaget, glad midsommar (midsummer)");
+		L(171, 1612.6, 2821.9, 0.3, "Affisch, Nationaldagen (poster)");
+		L(172, 1613.5, 2822.1, 0.3, "Affisch, Norrland (poster)");
+		L(173, 1614.3, 2822.4, 0.3, "Affisch, Socialmoderaterna (poster)");
+		L(174, 1615.2, 2822.6, 0.3, "Polisen, tipsa oss (tip line, Swedish)");
+		L(175, 1603.0, 2827.4, 0.3, "Systembolaget, vinprovning (wine tasting)");
+		L(176, 1603.7, 2827.5, 0.3, "Fotoram, Älgen (photo frame)");
+		L(177, 1604.1, 2827.6, 0.3, "Fotoram, Björkar (photo frame)");
+		L(178, 1604.6, 2827.8, 0.3, "Fotoram, Blåbär (photo frame)");
+		L(179, 1605.0, 2827.9, 0.3, "Fotoram, Dalarna (photo frame)");
+		L(180, 1605.4, 2828.0, 0.3, "Fotoram, Ekan (photo frame)");
+		L(181, 1605.9, 2828.1, 0.3, "Fotoram, Fjället (photo frame)");
+		L(182, 1606.3, 2828.2, 0.3, "Fotoram, Fyren (photo frame)");
+		L(183, 1606.8, 2828.4, 0.3, "Fotoram, God jul (photo frame)");
+		L(184, 1607.2, 2828.5, 0.3, "Fotoram, Lucia (photo frame)");
+		L(185, 1607.7, 2828.6, 0.3, "Fotoram, Midsommar (photo frame)");
+		L(186, 1608.1, 2828.7, 0.3, "Fotoram, Norrsken (photo frame)");
+		L(187, 1608.6, 2828.9, 0.3, "Fotoram, Skärgården (photo frame)");
+		L(188, 1609.0, 2829.0, 0.3, "Fotoram, Sommarstugan (photo frame)");
+		L(189, 1609.6, 2829.2, 0.3, "Inramad affisch, Arvikafestivalen 2004 (framed poster)");
+		L(190, 1610.4, 2829.4, 0.3, "Inramad affisch, Dansband (framed poster)");
+		L(191, 1611.3, 2829.6, 0.3, "Inramad affisch, Midsommar (framed poster)");
+		L(192, 1612.1, 2829.8, 0.3, "Inramad affisch, Nationaldagen (framed poster)");
+		L(193, 1612.9, 2830.1, 0.3, "Inramad affisch, Norrland (framed poster)");
+		L(194, 1600.9, 2834.8, 0.3, "Inramad affisch, Socialmoderaterna (framed poster)");
+		L(195, 1601.9, 2835.2, 0.3, "Tavla, Älgar i vinterskog (picture)");
+		L(196, 1603.2, 2835.5, 0.3, "Bonad, borta bra (picture)");
+		L(197, 1604.4, 2835.9, 0.3, "Bonad, håll truten (picture)");
+		L(198, 1605.7, 2836.2, 0.3, "Bonad, håll truten 2 (picture)");
+		L(199, 1606.9, 2836.6, 0.3, "Bonad, hjärterum (picture)");
+		L(200, 1608.0, 2836.8, 0.3, "Bonad, vantar (picture)");
+		L(201, 1608.8, 2837.0, 0.3, "Tavla, Molnet (picture)");
+		L(202, 1609.8, 2837.4, 0.3, "Tavla, Stadshuset (picture)");
+		L(203, 1610.8, 2837.6, 0.3, "Tavla, Tuvstarr (picture)");
+		L(204, 1598.5, 2842.3, 0.3, "Inramad affisch, liten, Allemansrätten (framed poster, small)");
+		L(205, 1599.1, 2842.5, 0.3, "Inramad affisch, liten, Fika (framed poster, small)");
+		L(206, 1599.8, 2842.7, 0.3, "Inramad affisch, liten, Kräftskiva (framed poster, small)");
+		L(207, 1600.5, 2842.9, 0.3, "Inramad affisch, liten, Loppis (framed poster, small)");
+		L(208, 1601.3, 2843.1, 0.3, "Tavla, liten, Älg i skogsbryn (picture, small)");
+		L(209, 1602.2, 2843.3, 0.3, "Bonad, egen härd (picture, small)");
+		L(210, 1603.1, 2843.6, 0.3, "Bonad, morgonstund (picture, small)");
+		L(211, 1603.9, 2843.8, 0.3, "Bonad, en svensk tiger (picture, small)");
+		L(212, 1604.6, 2844.0, 0.3, "Tavla, liten, Dalahäst (picture, small)");
+		L(213, 1605.3, 2844.2, 0.3, "Tavla, liten, Midsommardans (picture, small)");
+		L(214, 1606.1, 2844.4, 0.3, "Tavla, liten, Rött hus (picture, small)");
+		L(215, 1631.2, 2795.7, 0.3, "Fruktdisk A (fruit stand)");
+		L(216, 1633.5, 2796.3, 0.3, "Fruktdisk B (fruit stand)");
+		L(217, 1636.0, 2796.4, 0.3, "Butikshylla A (shop shelf)");
+		L(218, 1638.4, 2797.1, 0.3, "Butikshylla B (shop shelf)");
+		L(219, 1629.3, 2802.7, 0.3, "Butikshylla C (shop shelf)");
+		L(220, 1631.7, 2803.3, 0.3, "Butikshylla D (shop shelf)");
+		L(221, 1634.8, 2804.1, 0.3, "Kassadisk, höger (checkout, right)");
+		L(222, 1627.9, 2810.3, 0.3, "Kassadisk, vänster (checkout, left)");
+		L(223, 1630.9, 2811.0, 0.3, "Kioskhylla (magazine shelf)");
+		L(224, 1633.6, 2812.4, 0.3, "Mejerikyl (dairy fridge)");
+		L(225, 1625.1, 2817.7, 0.3, "Butik, vägghylla A (shop wall shelf)");
+		L(226, 1627.5, 2818.4, 0.3, "Butik, vägghylla B (shop wall shelf)");
+		L(227, 1629.9, 2819.1, 0.3, "Butik, vägghylla C (shop wall shelf)");
+		L(228, 1632.2, 2819.3, 0.3, "Systembolaget, broschyrställ (brochure rack)");
+		L(229, 1622.8, 2825.3, 0.3, "Systembolaget, ölflak på pall (beer trays)");
+		L(230, 1625.0, 2825.7, 0.3, "Systembolaget, golvhylla, öl (floor shelf, beer)");
+		L(231, 1627.4, 2826.4, 0.3, "Systembolaget, golvhylla, vin (floor shelf, wine)");
+		L(232, 1621.6, 2832.9, 0.3, "Systembolaget, kassadisk, höger (checkout, right)");
+		L(233, 1625.3, 2833.9, 0.3, "Systembolaget, kassadisk, vänster (checkout, left)");
+		L(234, 1618.9, 2840.6, 0.3, "Systembolaget, runt vinbord (round wine table)");
+		L(235, 1621.7, 2840.8, 0.3, "Systembolaget, skyltpelare (sign pylon)");
+		L(236, 1624.0, 2841.7, 0.3, "Systembolaget, vägghylla, alkoholfritt (wall shelf, alcohol-free)");
+		L(237, 1616.8, 2847.8, 0.3, "Systembolaget, vägghylla, bubbel (wall shelf, sparkling)");
+		L(238, 1619.2, 2848.4, 0.3, "Systembolaget, vägghylla, öl (wall shelf, beer)");
+		L(239, 1621.6, 2849.1, 0.3, "Systembolaget, vägghylla, rött vin (wall shelf, red wine)");
+		L(240, 1624.0, 2849.8, 0.3, "Systembolaget, vägghylla, sprit (wall shelf, spirits)");
+		L(241, 1614.7, 2855.3, 0.3, "Systembolaget, vägghylla, vitt vin (wall shelf, white wine)");
+		L(242, 1614.1, 2862.8, 0.3, "Butiksgavel, falukorv (shop display, sausage)");
+		L(243, 1615.3, 2863.2, 0.3, "Butiksgavel, glass (shop display, ice cream)");
+		L(244, 1616.5, 2863.5, 0.3, "Butiksgavel, kaffe (shop display, coffee)");
+		L(245, 1617.6, 2863.8, 0.3, "Butiksgavel, knäckebröd (shop display, crispbread)");
+		L(246, 1618.8, 2864.1, 0.3, "Butiksgavel, sill (shop display, herring)");
+		L(247, 1647.2, 2799.4, 0.3, "Polis Sverige, avspärrning (barrier)");
+		L(248, 1650.2, 2800.6, 0.3, "Polis, cellbrits (cell bunk)");
+		L(249, 1652.6, 2801.2, 0.3, "Polis, celltoalett (cell toilet)");
+		L(250, 1645.1, 2806.9, 0.3, "Polis Sverige, receptionsdisk (front desk)");
+		L(251, 1647.6, 2807.6, 0.3, "Polis Sverige, flagga (flag)");
+		L(252, 1649.7, 2808.2, 0.3, "Polis, förhörsbord (interview table)");
+		L(253, 1651.9, 2809.0, 0.3, "Polis, klädskåp (lockers)");
+		L(254, 1642.3, 2814.1, 0.3, "Polis, trafikkon (traffic cone)");
+		L(255, 1644.2, 2815.2, 0.3, "Polis Sverige, radiobord (radio desk)");
+		L(256, 1646.7, 2815.4, 0.3, "Polis Sverige, skyltstolpe (sign post)");
+		L(257, 1649.1, 2816.3, 0.3, "Polis, väntbänk (waiting bench)");
+		L(258, 1640.4, 2821.9, 0.3, "Polis, vapenskåp (gun locker)");
+		L(259, 1638.9, 2830.0, 0.3, "Polis Sverige, anslagstavla (notice board)");
+		L(260, 1640.0, 2830.3, 0.3, "Polis Sverige, flaggskylt (projecting sign)");
+		L(261, 1640.8, 2830.5, 0.3, "Polis Sverige, fotovägg (mugshot wall)");
+		L(262, 1642.8, 2831.0, 0.3, "Polis Sverige, väggskylt (wall sign)");
+		L(263, 1645.2, 2831.7, 0.3, "Polis Sverige, whiteboard");
+		L(264, 1662.6, 2804.6, 0.3, "Förskola, nött gräs (preschool, worn grass)");
+		L(265, 1665.3, 2804.7, 0.3, "Förskola, barncykel, röd (preschool, child's bike, red)");
+		L(266, 1666.9, 2805.1, 0.3, "Förskola, barncykel, turkos (preschool, child's bike, turquoise)");
+		L(267, 1668.6, 2805.1, 0.3, "Förskola, barnstol, blå (preschool, child's chair, blue)");
+		L(268, 1670.0, 2805.5, 0.3, "Förskola, barnstol, grön (preschool, child's chair, green)");
+		L(269, 1671.5, 2805.9, 0.3, "Förskola, barnstol, gul (preschool, child's chair, yellow)");
+		L(270, 1673.0, 2806.4, 0.3, "Förskola, barnstol, röd (preschool, child's chair, red)");
+		L(271, 1674.5, 2807.1, 0.3, "Förskola, barnvagn, blå (preschool, pram, blue)");
+		L(272, 1676.1, 2807.5, 0.3, "Förskola, barnvagn, grön (preschool, pram, green)");
+		L(273, 1678.1, 2808.0, 0.3, "Förskola, barnbokhylla (preschool, children's bookshelf)");
+		L(274, 1680.4, 2808.7, 0.3, "Förskola, lågt bord (preschool, low table)");
+		L(275, 1682.7, 2809.3, 0.3, "Förskola, bord med mellanmål (preschool, snack table)");
+		L(276, 1685.0, 2810.0, 0.3, "Förskola, ritbord med kritor (preschool, drawing table)");
+		L(277, 1660.1, 2811.3, 0.3, "Förskola, lågt bord, runt (preschool, low round table)");
+		L(278, 1662.9, 2811.7, 0.3, "Förskola, cykelställ (preschool, bike rack)");
+		L(279, 1665.4, 2812.5, 0.3, "Förskola, docksäng (preschool, doll's bed)");
+		L(280, 1667.0, 2812.9, 0.3, "Förskola, dockvagn med nalle (preschool, doll's pram with teddy)");
+		L(281, 1668.7, 2813.5, 0.3, "Förskola, leksaker på golvet 1 (preschool, toys on the floor 1)");
+		L(282, 1670.8, 2814.2, 0.3, "Förskola, leksaker på golvet 2 (preschool, toys on the floor 2)");
+		L(283, 1674.1, 2816.8, 0.3, "Klippt gräsmatta 4 m (mown lawn 4 m)");
+		L(284, 1679.4, 2818.3, 0.3, "Sliten gräsmatta 4 m (worn lawn 4 m)");
+		L(285, 1659.1, 2820.8, 0.3, "Kortklippt gräsmatta utan strån 4 m (close-mown lawn 4 m)");
+		L(286, 1663.7, 2819.9, 0.3, "Förskola, grind med barnsäker regel (preschool, gate, childproof latch)");
+		L(287, 1665.9, 2820.6, 0.3, "Förskola, gunghäst (preschool, rocking horse)");
+		L(288, 1668.0, 2821.4, 0.3, "Förskola, leksakshylla (preschool, toy shelf)");
+		L(289, 1670.3, 2822.1, 0.3, "Förskola, leksakshylla 2 (preschool, toy shelf 2)");
+		L(290, 1672.7, 2822.7, 0.3, "Förskola, leksakshylla 3 (preschool, toy shelf 3)");
+		L(291, 1675.0, 2823.3, 0.3, "Förskola, leksakshylla 4 (preschool, toy shelf 4)");
+		L(292, 1677.3, 2824.0, 0.3, "Förskola, leksakshylla 5 (preschool, toy shelf 5)");
+		L(293, 1679.7, 2824.6, 0.3, "Förskola, leksakshylla 6 (preschool, toy shelf 6)");
+		L(294, 1681.9, 2825.3, 0.3, "Förskola, nallekalas på filt (preschool, teddy bears' picnic)");
+		L(295, 1656.1, 2826.2, 0.3, "Förskola, kapprad 1 (preschool, coat hooks 1)");
+		L(296, 1658.8, 2826.9, 0.3, "Förskola, kapprad 2 (preschool, coat hooks 2)");
+		L(297, 1661.4, 2827.7, 0.3, "Förskola, kapprad 3 (preschool, coat hooks 3)");
+		L(298, 1663.7, 2828.3, 0.3, "Förskola, byggklossar (preschool, building blocks)");
+		L(299, 1665.8, 2829.0, 0.3, "Förskola, lekkoja (preschool, play tent)");
+		L(300, 1668.7, 2830.0, 0.3, "Förskola, läshörna (preschool, reading corner)");
+		L(301, 1671.0, 2830.3, 0.3, "Förskola, lekspis (preschool, toy kitchen)");
+		L(302, 1672.9, 2831.1, 0.3, "Förskola, vilmadrass 1 (preschool, rest mattress 1)");
+		L(303, 1674.7, 2831.6, 0.3, "Förskola, vilmadrass 2 (preschool, rest mattress 2)");
+		L(304, 1676.5, 2832.1, 0.3, "Förskola, vilmadrass 3 (preschool, rest mattress 3)");
+		L(305, 1678.6, 2832.7, 0.3, "Förskola, madrasstapel (preschool, stacked mattresses)");
+		L(306, 1654.3, 2834.3, 0.3, "Förskola, bilmatta (preschool, road rug)");
+		L(307, 1657.6, 2835.3, 0.3, "Förskola, rund matta (preschool, round rug)");
+		L(308, 1661.4, 2835.8, 0.3, "Förskola, trasmatta (preschool, rag rug)");
+		L(309, 1664.7, 2837.1, 0.3, "Förskola, lågt picknickbord (preschool, low picnic table)");
+		L(310, 1667.4, 2837.7, 0.3, "Förskola, pusselmatta med leksaker (preschool, foam play mat with toys)");
+		L(311, 1669.8, 2838.2, 0.3, "Förskola, sandleksaker (preschool, sand toys)");
+		L(312, 1671.9, 2838.6, 0.3, "Förskola, serveringsvagn (preschool, serving trolley)");
+		L(313, 1674.3, 2840.1, 0.3, "Förskola, sittkuddar i ring (preschool, floor cushions)");
+		L(314, 1676.6, 2840.7, 0.3, "Förskola, låg skärmvägg (preschool, low partition)");
+		L(315, 1651.5, 2841.6, 0.3, "Förskola, skötbord (preschool, changing table)");
+		L(316, 1653.6, 2841.6, 0.3, "Förskola, staffli (preschool, easel)");
+		L(317, 1655.3, 2842.1, 0.3, "Förskola, staffli 2 (preschool, easel 2)");
+		L(318, 1657.4, 2842.7, 0.3, "Förskola, stövelhylla (preschool, boot shelf)");
+		L(319, 1659.5, 2843.3, 0.3, "Förskola, tågbana av trä (preschool, wooden train set)");
+		L(320, 1661.5, 2844.1, 0.3, "Förskola, barntoalett (preschool, child's toilet)");
+		L(321, 1663.1, 2844.6, 0.3, "Förskola, torkskåp (preschool, drying cabinet)");
+		L(322, 1664.8, 2844.8, 0.3, "Förskola, trehjuling, gul (preschool, tricycle, yellow)");
+		L(323, 1666.4, 2845.3, 0.3, "Förskola, trehjuling, röd (preschool, tricycle, red)");
+		L(324, 1668.6, 2845.9, 0.3, "Förskola, lågt tvättställ (preschool, low washbasins)");
+		L(325, 1671.1, 2846.3, 0.3, "Förskola, utklädningskläder (preschool, dressing-up rail)");
+		L(326, 1673.9, 2848.1, 0.3, "Förskola, lekförråd (preschool, toy shed)");
+		L(327, 1650.6, 2849.8, 0.3, "Förskola, tak för barnvagnar (preschool, pram shelter)");
+		L(328, 1654.5, 2849.9, 0.3, "Förskola, affisch, tvätta händerna (preschool, poster, wash your hands)");
+		L(329, 1655.0, 2850.1, 0.3, "Förskola, affisch, ta av skorna (preschool, poster, shoes off)");
+		L(330, 1657.1, 2850.7, 0.3, "Förskola, alfabetet (preschool, alphabet frieze)");
+		L(331, 1659.9, 2851.4, 0.3, "Förskola, anslagstavla för föräldrar (preschool, parents' notice board)");
+		L(332, 1661.4, 2851.9, 0.3, "Förskola, födelsedagar (preschool, birthday chart)");
+		L(333, 1662.8, 2852.2, 0.3, "Förskola, handdukar på krokar (preschool, towel hooks)");
+		L(334, 1664.1, 2852.6, 0.3, "Förskola, hyllplan på vägg (preschool, wall shelf)");
+		L(335, 1648.3, 2856.1, 0.3, "Förskola, väggmålning 1 (preschool, wall painting 1)");
+		L(336, 1650.1, 2856.6, 0.3, "Förskola, väggmålning 2 (preschool, wall painting 2)");
+		L(337, 1651.8, 2857.1, 0.3, "Förskola, väggmålning 3 (preschool, wall painting 3)");
+		L(338, 1653.6, 2857.6, 0.3, "Förskola, väggmålning 4 (preschool, wall painting 4)");
+		L(339, 1654.8, 2857.9, 0.3, "Förskola, matsedel (preschool, food menu)");
+		L(340, 1656.1, 2858.2, 0.3, "Förskola, siffrorna (preschool, number frieze)");
+		L(341, 1657.3, 2858.6, 0.3, "Förskola, skylt Ateljé (preschool, sign, studio)");
+		L(342, 1658.0, 2858.8, 0.3, "Förskola, skylt Blåbäret (preschool, sign, Blåbäret)");
+		L(343, 1660.8, 2859.6, 0.3, "Förskola, skylt Kök (preschool, sign, kitchen)");
+		L(344, 1661.5, 2859.8, 0.3, "Förskola, skylt Lingonet (preschool, sign, Lingonet)");
+		L(345, 1662.2, 2860.0, 0.3, "Förskola, skylt Personal (preschool, sign, staff)");
+		L(346, 1662.9, 2860.2, 0.3, "Förskola, skylt Skötrum (preschool, sign, changing room)");
+		L(347, 1663.6, 2860.4, 0.3, "Förskola, skylt Välkommen (preschool, sign, welcome)");
+		L(348, 1664.3, 2860.6, 0.3, "Förskola, skylt Vilrum (preschool, sign, rest room)");
+		L(349, 1665.2, 2860.8, 0.3, "Förskola, staket, 1 m (preschool, fence, 1 m)");
+		L(350, 1667.0, 2861.3, 0.3, "Förskola, staket, 2 m (preschool, fence, 2 m)");
+		L(351, 1669.3, 2861.9, 0.3, "Förskola, staket med färgade ribbor, 2 m (preschool, fence, coloured slats, 2 m)");
+		L(352, 1670.6, 2862.3, 0.3, "Förskola, staketstolpe, hörn och slut (preschool, fence post, corner and end)");
+		L(353, 1646.9, 2863.8, 0.3, "Förskola, barnteckningar 1 (preschool, children's drawings 1)");
+		L(354, 1649.5, 2864.5, 0.3, "Förskola, barnteckningar 2 (preschool, children's drawings 2)");
+		L(355, 1652.1, 2865.3, 0.3, "Förskola, barnteckningar 3 (preschool, children's drawings 3)");
+		L(356, 1654.8, 2866.0, 0.3, "Förskola, barnteckningar 4 (preschool, children's drawings 4)");
+		L(357, 1659.5, 2867.3, 0.3, "Förskola, barnteckningar 5 (preschool, children's drawings 5)");
+		L(358, 1662.1, 2868.1, 0.3, "Förskola, barnteckningar 6 (preschool, children's drawings 6)");
+		L(359, 1664.0, 2868.6, 0.3, "Förskola, veckoschema (preschool, weekly schedule)");
+		L(360, 1665.3, 2869.0, 0.3, "Förskola, skrivtavla (preschool, whiteboard)");
+		L(361, 1667.8, 2870.1, 0.3, "Förskola, ampellilja i målad kruka (preschool, spider plant, painted pot)");
+		L(362, 1668.2, 2870.2, 0.3, "Förskola, ampellilja i blå kruka (preschool, spider plant, blue pot)");
+		L(363, 1668.7, 2870.4, 0.3, "Förskola, krasse i form (preschool, garden cress)");
+		L(364, 1643.1, 2871.4, 0.3, "Förskola, nalle (preschool, teddy bear)");
+		L(365, 1643.6, 2871.5, 0.3, "Förskola, nalle, ljus (preschool, teddy bear, light)");
+		L(366, 1644.1, 2871.6, 0.3, "Förskola, nalle, mörkbrun (preschool, teddy bear, dark brown)");
+		L(367, 1645.8, 2872.1, 0.3, "Förskola, pelargon, röd (preschool, geranium, red)");
+		L(368, 1646.3, 2872.3, 0.3, "Förskola, pelargon, rosa i målad kruka (preschool, geranium, pink, painted pot)");
+		L(369, 1646.8, 2872.4, 0.3, "Förskola, Saint Paulia (preschool, African violet)");
+		L(370, 1648.5, 2872.9, 0.3, "Förskola, Saint Paulia i målad kruka (preschool, African violet, painted pot)");
+		L(371, 1649.0, 2873.0, 0.3, "Förskola, solrosplantor i tre mjölkkartonger (preschool, sunflower seedlings, three cartons)");
+		L(372, 1649.5, 2873.1, 0.3, "Förskola, solrosplantor i två mjölkkartonger (preschool, sunflower seedlings, two cartons)");
+		L(373, 1072.0, 3552.0, 7.6, "Båthus, rött (boathouse, red)");
+		L(374, 1168.0, 3548.0, 7.6, "Båthus, grått (boathouse, grey)");
+		L(375, 1058.0, 3554.0, 0.3, "Eka (rowing boat)");
+		L(376, 1048.0, 3536.0, 6.8, "Sjöbod, röd (fishing shed, red)");
+		L(377, 1132.0, 3540.0, 6.8, "Sjöbod, grå (fishing shed, grey)");
+		L(378, 1116.0, 3548.0, 6.8, "Sjöbod, gul (fishing shed, yellow)");
+		L(379, 1152.0, 3540.0, 6.8, "Sjöbod, vit (fishing shed, white)");
+	}
+
+	void Uppdatera(float dt)
+	{
+		m_fTid += dt;
+		if (m_fTid < 0.4)
+			return;
+		m_fTid = 0;
+		if (s_aNr.IsEmpty())
+			Fyll();
+		WorkspaceWidget ws = GetGame().GetWorkspace();
+		if (!ws)
+			return;
+		if (!m_wText)
+		{
+			m_wText = TextWidget.Cast(ws.CreateWidget(WidgetType.TextWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR, new Color(1, 1, 1, 0.9), 0, ws));
+			if (!m_wText)
+				return;
+			m_wText.SetFont("{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt");
+			m_wText.SetExactFontSize(22);
+			FrameSlot.SetAnchorMin(m_wText, 0.5, 0);
+			FrameSlot.SetAnchorMax(m_wText, 0.5, 0);
+			FrameSlot.SetAlignment(m_wText, 0.5, 0);
+			FrameSlot.SetSizeToContent(m_wText, true);
+			FrameSlot.SetPos(m_wText, 0, 14);
+			m_iSist = -2;
+		}
+		IEntity e = SCR_PlayerController.GetLocalControlledEntity();
+		int bast = -1;
+		if (e)
+		{
+			vector p = e.GetOrigin();
+			float narmast = 9;
+			for (int i = 0; i < s_aPos.Count(); i++)
+			{
+				float dx = p[0] - s_aPos[i][0];
+				float dz = p[2] - s_aPos[i][2];
+				float d = Math.Sqrt(dx * dx + dz * dz) - s_aPos[i][1];
+				if (d < narmast)
+				{
+					narmast = d;
+					bast = i;
+				}
+			}
+		}
+		if (bast == m_iSist)
+			return;
+		m_iSist = bast;
+		string t = "";
+		if (bast >= 0)
+			t = "Nr " + s_aNr[bast].ToString() + "  " + s_aNamn[bast];
+		m_wText.SetText(t);
+	}
+}
+
+modded class SCR_PlayerController
+{
+	protected ref SO_GranskningSkylt m_SO_Skylt;
+
+	override void OnUpdate(float timeSlice)
+	{
+		super.OnUpdate(timeSlice);
+		if (System.IsConsoleApp() || GetGame().GetPlayerController() != this)
+			return;
+		if (!m_SO_Skylt)
+			m_SO_Skylt = new SO_GranskningSkylt();
+		m_SO_Skylt.Uppdatera(timeSlice);
+	}
+}
