@@ -30,7 +30,7 @@ for f in ("inne", "kap", "ute", "ute2", "alla"):
         INFO.update(json.loads((F / f"{f}.json").read_text()))
 for f in sorted(F.glob("d*.json")):
     INFO.update(json.loads(f.read_text()))
-INFO = {k: v for k, v in INFO.items() if (F / f"SO_{k}.fbx").exists()}
+INFO = {k: v for k, v in INFO.items() if (F / f"SO_{k}.fbx").exists() and not k.startswith("Fsk_Trappa_")}      # trapporna för backe är borttagna (#45), men deras gamla .fbx ligger kvar i .tmp
 mrel, trel = lambda n: f"{A}/Data/SO_Fsk_{n}.emat", lambda t: f"{A}/Data/SO_Fsk_{t}.edds"
 SLOT = json.loads((F / "mats.json").read_text())
 EP = "EntityPrefabResourceClass"
