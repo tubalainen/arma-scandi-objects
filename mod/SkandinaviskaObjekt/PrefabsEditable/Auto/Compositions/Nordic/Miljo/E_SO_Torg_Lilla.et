@@ -1,0 +1,226 @@
+GenericEntity {
+ ID "924A2CF28FCF6486"
+ components {
+  SCR_EditableEntityComponent "{5CE5AD04C9C8AD55}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Lilla torget: liten fontän och Lommannen (12 x 10 m)"
+    m_Image "{5CBBD7B3320199B4}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torg_Lilla.edds"
+    m_aAuthoredLabels {
+     401100 401102
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_COMPOSITION SIZE_L
+    }
+    m_EntityChildrenBudgetCost {
+     SCR_EntityBudgetValue "{1DBB5757D2B1A966}" {
+      m_BudgetType PROPS
+      m_Value 8
+     }
+    }
+   }
+   m_Flags 1793
+  }
+  SCR_EditorLinkComponent "{BFCE6351EE659749}" {
+   m_aEntries {
+    SCR_EditorLinkEntry "{E46FD198AAAA2119}" {
+     m_Prefab "{E98CAD1A642CB3B4}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Fontan_02.et"
+     m_vPosition 1.5 0 0.9
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{BBE097C4A19B8255}" {
+     m_Prefab "{749C9A916428F9EE}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Lommannen.et"
+     m_vPosition -2.7 0 -2.9
+     m_vAngles 0 28 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{560951FCB50086B1}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition 1.9 0 -2.6
+     m_vAngles 0 352 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{2653B5715CC1CF2D}" {
+     m_Prefab "{9DA313C37CD4B0AC}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Parksoffa_01.et"
+     m_vPosition 4.6 0 1.5
+     m_vAngles 0 262 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{108798A4B1A70DCC}" {
+     m_Prefab "{A24E75F4B8D540CE}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomurna_Pelargon.et"
+     m_vPosition 3.6 0 -2.5
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{E0609DBA0364E13E}" {
+     m_Prefab "{A24E75F4B8D540CE}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomurna_Pelargon.et"
+     m_vPosition 4.7 0 3.2
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{3EF6EE8C53C8EED0}" {
+     m_Prefab "{A24E75F4B8D540CE}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Blomurna_Pelargon.et"
+     m_vPosition -2.6 0 3.1
+     m_vAngles 0 0 0
+     m_fScale 1
+    }
+    SCR_EditorLinkEntry "{79CC480DF9818F11}" {
+     m_Prefab "{19AC5B9D26C4D0DB}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Gatlykta_01.et"
+     m_vPosition 5.1 0 -3.6
+     m_vAngles 0 312 0
+     m_fScale 1
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B29ABB4277D9145E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{55F6C7FF63EBF766}" {
+     m_iParentID -1
+     m_Mesh ""
+     m_Flags 258
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F2E8562C77EBDC0B}" {
+     m_iParentID 0
+     m_Mesh "{CE957D1F52DF26ED}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Granit.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.5 0 0.9
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{024EA8CE577E7306}" {
+     m_iParentID 1
+     m_Mesh "{429C0EF5B05D38F9}Assets/Structures/Cultural/Nordic/Miljo/SO_Fontan_Granit_Vatten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2C35E5FB71DA1489}" {
+     m_iParentID 0
+     m_Mesh "{C04DDAF2554293B5}Assets/Structures/Cultural/Nordic/Miljo/SO_Lommannen.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.7 0 -2.9
+     m_vAngles 0 28 0
+    }
+    SCR_BasePreviewEntry "{E60CC18A0373A357}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.9 0 -2.6
+     m_vAngles 0 352 0
+    }
+    SCR_BasePreviewEntry "{2278CE6CB8C1DEB0}" {
+     m_iParentID 0
+     m_Mesh "{7741EA169CBD433C}Assets/Structures/Cultural/Nordic/Miljo/SO_Parksoffa.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.6 0 1.5
+     m_vAngles 0 262 0
+    }
+    SCR_BasePreviewEntry "{A7275B830A3659DD}" {
+     m_iParentID 0
+     m_Mesh "{EA9898D72626BC53}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 3.6 0 -2.5
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F571FB941F3F9E30}" {
+     m_iParentID 6
+     m_Mesh "{C490F41B0CE61195}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.8 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{094C9297F6A9BB7E}" {
+     m_iParentID 0
+     m_Mesh "{EA9898D72626BC53}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 4.7 0 3.2
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{235E09CD8A8DDFE5}" {
+     m_iParentID 8
+     m_Mesh "{C490F41B0CE61195}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.8 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A3375838319AA4AD}" {
+     m_iParentID 0
+     m_Mesh "{EA9898D72626BC53}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -2.6 0 3.1
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F6850A3EAE7AACB8}" {
+     m_iParentID 10
+     m_Mesh "{C490F41B0CE61195}Assets/Structures/Cultural/Nordic/Miljo/SO_Blomurna_Pelargon.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.8 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{21FC895DC51E031A}" {
+     m_iParentID 0
+     m_Mesh "{F109EE9CAA6803B7}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 5.1 0 -3.6
+     m_vAngles 0 312 0
+    }
+    SCR_BasePreviewEntry "{7193442F7B11EC37}" {
+     m_iParentID 12
+     m_Mesh "{F2AA42EE2D91DCD0}Assets/Structures/Cultural/Nordic/Miljo/SO_Gatlykta_Glas.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 2.9115 0.56
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  Hierarchy "{006D32A7AA7C8D50}" {
+  }
+  RplComponent "{398CC2C88D7C3F12}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+ Flags 0x403 0
+}

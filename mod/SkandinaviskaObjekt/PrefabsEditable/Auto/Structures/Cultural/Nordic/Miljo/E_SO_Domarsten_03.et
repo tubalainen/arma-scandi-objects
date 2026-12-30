@@ -1,0 +1,33 @@
+StaticModelEntity : "{87D5D95FC8835982}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Domarsten_03.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{3B9DFBC4C156CC55}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Domarsten 3 (stone circle, single stone 3)"
+    m_Image "{C8D15F18F696E70E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Domarsten_03.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C92649FD7BC29B93}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{B9655C282FB0D224}" {
+     m_iParentID -1
+     m_Mesh "{EA14FCF5C57AF7C5}Assets/Structures/Cultural/Nordic/Miljo/SO_Domarsten_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

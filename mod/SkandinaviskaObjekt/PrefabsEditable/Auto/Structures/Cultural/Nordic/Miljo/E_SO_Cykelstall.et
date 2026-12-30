@@ -1,0 +1,33 @@
+StaticModelEntity : "{50777768F94957E2}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Cykelstall.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{7D57E7EEDE1F76E3}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Cykelställ med cyklar (bicycle rack with bicycles)"
+    m_Image "{3984A8A089A0B3ED}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Cykelstall.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{BDB1E67B8893058D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{246B099C28180A42}" {
+     m_iParentID -1
+     m_Mesh "{BE57F6AD4552872E}Assets/Structures/Cultural/Nordic/Miljo/SO_Cykelstall.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

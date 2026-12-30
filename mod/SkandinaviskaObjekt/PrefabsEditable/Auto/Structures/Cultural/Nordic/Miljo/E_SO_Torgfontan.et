@@ -1,0 +1,43 @@
+StaticModelEntity : "{52325C5D3F3BC5D5}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Torgfontan.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{3FF196CF420BEFED}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Torgfontän, avlång (square fountain, oblong)"
+    m_Image "{939F65F367873D50}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Torgfontan.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{A346EDA0B8FD44E2}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{7E42E1513F737186}" {
+     m_iParentID -1
+     m_Mesh "{E015CBFA66654433}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgfontan.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{932B2AFF49D0AF4D}" {
+     m_iParentID 0
+     m_Mesh "{0A325916D864273D}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgfontan_Vatten.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

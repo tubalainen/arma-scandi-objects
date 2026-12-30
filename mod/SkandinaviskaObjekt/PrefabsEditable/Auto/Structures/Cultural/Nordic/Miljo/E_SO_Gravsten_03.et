@@ -1,0 +1,33 @@
+StaticModelEntity : "{B9A178ED09ABD604}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gravsten_03.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{0F2C6F57009D5EDB}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravsten, röd granit (headstone, red granite)"
+    m_Image "{F6A9F742E3AC5964}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravsten_03.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{98F7DCFA05DA20D4}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{92CCB95F3CFF4461}" {
+     m_iParentID -1
+     m_Mesh "{BBB50302ACF643B5}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_03.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

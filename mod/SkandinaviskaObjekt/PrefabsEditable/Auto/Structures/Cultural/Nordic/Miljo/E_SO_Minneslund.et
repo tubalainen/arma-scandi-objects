@@ -1,0 +1,33 @@
+StaticModelEntity : "{3D3B771DFB068F9D}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Minneslund.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{34B31142749CCE36}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Minneslund (memorial garden)"
+    m_Image "{BE0FC7B485311E4B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Minneslund.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{46AB5EEC383833EC}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9D17E3A67C5557A4}" {
+     m_iParentID -1
+     m_Mesh "{6A5B128064C693F3}Assets/Structures/Cultural/Nordic/Miljo/SO_Minneslund.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

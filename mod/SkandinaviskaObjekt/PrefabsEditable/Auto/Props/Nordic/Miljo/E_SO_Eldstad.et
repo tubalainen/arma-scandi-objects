@@ -1,0 +1,33 @@
+StaticModelEntity : "{348CB1023086C925}Prefabs/Props/Nordic/Miljo/SO_Eldstad.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{A2A4AD1FCE819F64}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Eldstad med stockar (fire pit with logs)"
+    m_Image "{6D447C9B474BED4D}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Eldstad.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5C22DCAF369CFB4F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{F50000EFAB5DEE74}" {
+     m_iParentID -1
+     m_Mesh "{5EE58CD7B77788C6}Assets/Structures/Cultural/Nordic/Miljo/SO_Eldstad.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

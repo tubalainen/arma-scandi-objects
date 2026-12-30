@@ -1,0 +1,33 @@
+StaticModelEntity : "{986A2340D7FD73FA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kyrkogardsmur_Horn.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1E359F2CD4BFFF05}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kyrkogårdsmur, hörn (churchyard wall, corner)"
+    m_Image "{479D210FA230DBBE}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kyrkogardsmur_Horn.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{E35CD5F115ABA1E9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{B81EF5D975751DDE}" {
+     m_iParentID -1
+     m_Mesh "{EFABBEC83C609BDF}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogardsmur_Horn.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BC0B3286189A231D}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Gravsten_01.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

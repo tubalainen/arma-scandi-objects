@@ -1,0 +1,33 @@
+StaticModelEntity : "{87B34201BEAD43F1}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Vagbank.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{8CCAE39B2A845A6D}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Vågformad bänk, betong (wave-shaped bench, concrete)"
+    m_Image "{6A912BFF4ECB6313}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Vagbank.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B34676FBF6F2E231}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{0A71A379B84CBA70}" {
+     m_iParentID -1
+     m_Mesh "{A7DB59744BF3CD30}Assets/Structures/Cultural/Nordic/Miljo/SO_Vagbank.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

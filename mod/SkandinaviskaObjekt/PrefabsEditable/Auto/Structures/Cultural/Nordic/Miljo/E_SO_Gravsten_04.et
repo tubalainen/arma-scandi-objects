@@ -1,0 +1,33 @@
+StaticModelEntity : "{AABC0768B0615235}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gravsten_04.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{1C56B39D1D4AF2DB}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravsten, gammal kalksten (headstone, old limestone)"
+    m_Image "{458951F1AB137D6A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravsten_04.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{DB6E549EBBF2C8FB}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{4C2DFF6B1CFADC66}" {
+     m_iParentID -1
+     m_Mesh "{2A26EC4765E5F914}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_04.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

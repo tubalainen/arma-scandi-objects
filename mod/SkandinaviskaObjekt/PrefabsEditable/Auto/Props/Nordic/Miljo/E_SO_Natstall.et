@@ -1,0 +1,33 @@
+StaticModelEntity : "{FA5FE48E442092A5}Prefabs/Props/Nordic/Miljo/SO_Natstall.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{A81E843F88DE0821}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Nätställ med fiskenät (net drying rack)"
+    m_Image "{5EA41EC4A7C68CE8}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Natstall.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F1F54E0EE27EF66B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{2F970770C6299A91}" {
+     m_iParentID -1
+     m_Mesh "{C13AF86059CFD124}Assets/Structures/Cultural/Nordic/Miljo/SO_Natstall.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

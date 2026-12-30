@@ -1,0 +1,33 @@
+StaticModelEntity : "{22C046917E1A6045}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gravsten_05.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{7EC4901B76D52B92}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravsten, natursten (headstone, natural stone)"
+    m_Image "{6F215DC6EE379614}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravsten_05.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B403D0CEA4FC68F1}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D081AFA8A2499147}" {
+     m_iParentID -1
+     m_Mesh "{B41143A78D5E323C}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_05.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

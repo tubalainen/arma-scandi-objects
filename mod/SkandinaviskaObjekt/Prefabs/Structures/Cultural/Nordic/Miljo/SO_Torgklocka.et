@@ -1,0 +1,102 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{7B9547E8F685B278}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default : "{53034A066A6C7989}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_BrickWall.conf" {
+     "Kinetic multiplier" 1
+    }
+   }
+   m_fBaseHealth 3000
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{B2735F0FD03F70B7}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob" "{D9678156553F87C7}Assets/Props/Debris/Metal/FragmentMetal_dbr_02.xob" "{AE6DE9DEA19D68B7}Assets/Props/Debris/Metal/FragmentMetal_dbr_03.xob" "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType METAL_LIGHT
+    }
+    SCR_ParticleSpawnable "{DFC6256ADC6CBE3D}" {
+     m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_METAL
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity {
+   ID "5333F0448D90B9DA"
+   components {
+    SignalsManagerComponent "{303CCC2DA271F3D9}" {
+    }
+    MeshObject "{AE16EF94C4163221}" {
+     Object "{7F276C4365CD0205}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka_Visare.xob"
+    }
+    RigidBody "{270FA03C997F7B54}" {
+     ModelGeometry 1
+     Static 1
+    }
+    Hierarchy "{0CD060A48F296723}" {
+    }
+    ProcAnimComponent "{74F99741A3DCECE6}" {
+     Parameters {
+      ProcAnimParams "{621EA068AD664AEE}" {
+       ResourceName "{8874E8B89A7D57F1}anims/proc/Clock_hands.pap"
+       BoneNames {
+        "HourHand" "MinuteHand" ""
+       }
+       SimulateOnDedicatedServer 0
+      }
+     }
+    }
+   }
+   coords 0 3.47 0
+  }
+  GenericEntity {
+   ID "C8A212141B35F5EC"
+   components {
+    SignalsManagerComponent "{19C80523F117C16B}" {
+    }
+    MeshObject "{F8AA2B1A29BA79E5}" {
+     Object "{7F276C4365CD0205}Assets/Structures/Cultural/Nordic/Miljo/SO_Torgklocka_Visare.xob"
+    }
+    RigidBody "{C453D33ECED1DE25}" {
+     ModelGeometry 1
+     Static 1
+    }
+    Hierarchy "{572B6F4FB059189E}" {
+    }
+    ProcAnimComponent "{6E41AD9DF42C4C96}" {
+     Parameters {
+      ProcAnimParams "{9DA99133918FCE10}" {
+       ResourceName "{8874E8B89A7D57F1}anims/proc/Clock_hands.pap"
+       BoneNames {
+        "HourHand" "MinuteHand" ""
+       }
+       SimulateOnDedicatedServer 0
+      }
+     }
+    }
+   }
+   coords 0 3.47 0
+   angles 0 180 0
+  }
+ }
+}

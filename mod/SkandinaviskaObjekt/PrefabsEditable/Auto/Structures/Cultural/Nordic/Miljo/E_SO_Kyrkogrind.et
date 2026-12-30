@@ -1,0 +1,53 @@
+StaticModelEntity : "{119CF4A94E68C9BF}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{3DA06CF1CC7D7C27}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kyrkogrind med stolpar (churchyard gate)"
+    m_Image "{B423DC27BCAAE0DC}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kyrkogrind.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7A2A321B8224DAC9}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{884427DA10F5CAD5}" {
+     m_iParentID -1
+     m_Mesh "{7885FDDD42474C4D}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{415B2B671BAAA42B}" {
+     m_iParentID 0
+     m_Mesh "{F9FB52DDC60057A7}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind_Blad.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.3 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AAB5A990FEF02698}" {
+     m_iParentID 0
+     m_Mesh "{F9FB52DDC60057A7}Assets/Structures/Cultural/Nordic/Miljo/SO_Kyrkogrind_Blad.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.3 0 0
+     m_vAngles 0 180 0
+    }
+   }
+  }
+ }
+ placement none
+}

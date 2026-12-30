@@ -1,0 +1,18 @@
+StaticModelEntity {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{D0DD227463C3B555}Assets/Structures/Cultural/Nordic/Miljo/SO_Residens_Golv.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{F85D22B1BF3DE6B6}" {
+  }
+  RplComponent "{166A46939CC69658}" {
+  }
+ }
+}

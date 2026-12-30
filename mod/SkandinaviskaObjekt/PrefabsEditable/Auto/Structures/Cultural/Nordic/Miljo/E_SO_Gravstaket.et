@@ -1,0 +1,33 @@
+StaticModelEntity : "{1999E7294461E81B}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gravstaket.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{427FBE4B1D9ED23F}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Grav med järnstaket (grave with iron fence)"
+    m_Image "{20789BAB46952B7C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravstaket.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D3934A87BDF81845}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D8ADD031F665E72A}" {
+     m_iParentID -1
+     m_Mesh "{AE76E2136ABE124A}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravstaket.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

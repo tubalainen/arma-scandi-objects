@@ -1,0 +1,33 @@
+StaticModelEntity : "{EF115A7F6BFCBDAC}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Gravsten_06.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{EA1F9C8BC901F38B}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravsten, liggande (headstone, flat)"
+    m_Image "{860A14EF984E5C41}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravsten_06.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{21BA90E64AC226EE}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{FF965E1C0C776832}" {
+     m_iParentID -1
+     m_Mesh "{E88A332A5228690F}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravsten_06.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

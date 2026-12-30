@@ -1,0 +1,33 @@
+StaticModelEntity : "{F0FBE295B251A6CF}Prefabs/Props/Nordic/Miljo/SO_Hack_Horn.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{EACA556C24B24F55}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Häck, hörn (hedge, corner)"
+    m_Image "{3B879A10297B3408}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Hack_Horn.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{F151482341D91D9D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{39DBFE3C66DA5A3E}" {
+     m_iParentID -1
+     m_Mesh "{DC75F91EF0425E7F}Assets/Structures/Cultural/Nordic/Miljo/SO_Hack_Horn.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}
