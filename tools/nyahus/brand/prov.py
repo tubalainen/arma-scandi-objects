@@ -36,6 +36,6 @@ def plan(steg):
     if steg == "lut":
         L = []
         for g in ("h8", "h15", "h9"): L += vy(g, {f"l_{g}_fram": ("-15 5 30", "-3 1 0"), f"l_{g}_bak": ("16 4 -26", "-2 1 0"), f"l_{g}_vast": ("-32 5 2", "-8 1 -1"), f"l_{g}_flagga": ("11 2 15", "6.6 .5 9.2")}, 3500) + [f"300 yta {g} fram -.2 12 -.2 -10 5"]
-        return L + ["2500 flytta h9 9 -7 35"] + vy("h9", {"l_flytt": ("-15 5 30", "-3 1 0"), "l_flytt_in": INNE["i_hall"]}, 5000)
+        return L + ["2500 flytta h9 9 -7 35"] + vy("h9", {"l_flytt": ("-15 5 30", "-3 1 0"), "l_flytt_in": INNE["i_hall"], "l_flytt_till": INNE["i_till"]}, 5000)
     L = vy("h0", {"r_fore": UTE["u_fram"]}, 6000) + [f"300 kvar {n} fore" for n in ("h0", "h8")] + [f"300 riv {n}" for n in ("h0", "h8")] + ["6000 bild r_strax", "14000 bild r_efter"] + [f"300 kvar {n} rivet" for n in ("h0", "h8")]
     return L + vy("h0", {"r_hoger": UTE["u_hoger"], "r_bak": UTE["u_bak"], "r_till": ("-19 4 10", "-10 .6 -1"), "r_in": ("-5 1.8 9", "-3 .6 0")}) + vy("h8", {"r_8": UTE["u_fram"], "r_8bak": UTE["u_bak"]}, 4000)

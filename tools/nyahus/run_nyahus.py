@@ -1,7 +1,7 @@
 r"""De nya hustyperna: prov i ett eget litet addon (könamn nordic-nyahus). mod\ rörs inte.
 
     python tools\nyahus\run_nyahus.py brand torr                bygger provaddonet (ingen Workbench)
-    python tools\nyahus\run_nyahus.py brand slot import,ute,... väntar på turen och kör stegen under ett lås
+    python tools\nyahus\run_nyahus.py brand slot import,ute,... [stad import,ute ...]    väntar på turen och kör stegen under ett lås, sedan fler hus
 Stegen (kameror, gångvägar, rivning) ligger i <hus>\prov.py. Bygger på förskolans och fontänens provkit."""
 import hashlib, importlib, json, os, re, shutil, sys, time
 from pathlib import Path
@@ -131,21 +131,28 @@ def spel(steg):
     bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); fel = re.findall(r"\[SO\] MI (FEL .*)", (TMP / f"{steg}.log").read_text(encoding="utf-8", errors="replace")); print(steg, len(fel), "fel", fel[:5], flush=True); return ok and not fel
 
 
-def slot(steg):
+def inne(steg):
+    """Kör stegen; låset hålls redan."""
+    for s in steg:
+        ok = importera() if s == "import" else spel(s); print("STEG", NAMN, s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+        if not ok: return 1
+    return 0
+
+
+def slot(steg, sedan=()):
     import subprocess
     upptaget = lambda: "ArmaReforgerWorkbench" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout          # kön är inget klartecken om någon annan (Garphyttan) har Workbench öppet
     while not K.M.min_tur() or upptaget(): time.sleep(3)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
-            for s in steg:
-                ok = importera() if s == "import" else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
-                if not ok: return 1
-        return 0
+            r = inne(steg)
+            for h, st in sedan: print("HUS", h, flush=True); r |= subprocess.run([sys.executable, __file__, h, "inne", st]).returncode          # fler hus under samma lås
+        return r
     finally:
         q = K.WBQ / "queue.txt"; q.write_bytes(b"".join(r for r in q.read_bytes().splitlines(keepends=True) if r.split(b"|")[0].strip() != K.SESSION.encode())); print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace"); a = sys.argv[2:]
-    raise SystemExit(slot(a[1].split(",")) if a[0] == "slot" else not all(bygg(s) for s in prov.PLATS))
+    raise SystemExit(slot(a[1].split(","), list(zip(a[2::2], a[3::2]))) if a[0] == "slot" else inne(a[1].split(",")) if a[0] == "inne" else not all(bygg(s) for s in prov.PLATS))

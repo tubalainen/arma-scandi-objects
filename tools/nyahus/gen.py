@@ -45,6 +45,8 @@ def dov(c, tx):
 
 
 UTE = ("Fasad", "Gavel", "Port_", "Tillbygge", "Ruin_")                            # modeller som sitter utomhus
+UTSLIT = ("Bst_pputs", "Bst_pputsl", "Bst_pplat", "Bst_pmur", "Bst_pute", "Bst_ptegel", "Bst_ptegell")      # slitage som bara läggs på utsidan
+utslit = lambda n, m: "Slit" in n and ((k := m[3:].rsplit("_", 1)[0]) in UTSLIT or k == "Bst_pdekal" and ("_EXT_" in n and "Inne" not in n or "Slit_Port_" in n))
 
 
 @lru_cache(None)
@@ -121,8 +123,8 @@ class Hus:
     def ute(s, slot):
         """Materialet för en yta utomhus. DisableInteriorProbes: annars lyses den av rummets mörka ljus och blir svart så fort den hamnar i skugga."""
         k, r = slot.rsplit("_", 1)[0][3:], s.matref(slot)
-        if k.endswith(("_glas", "_lyse")) or k in INOMHUS or k in getattr(s.c, "INNEYTOR", ()) or k.split("_")[1][0] == "p" and s.arslit(k): return r
-        klass = re.match(r"\ufeff?(\w+)", (MOD / r.split("}")[1]).read_text(encoding="utf-8"))[1] if k.startswith("Fsk_") else "MatPBRMulti" if (YTOR[k][0] or "").startswith("Assets/") else "MatPBRBasic"
+        if k.endswith(("_glas", "_lyse")) or k in INOMHUS or k in getattr(s.c, "INNEYTOR", ()) or k.split("_")[1][0] == "p" and s.arslit(k) and k[:5] != "Bst_p": return r
+        klass = "MatPBRDecal" if not k.startswith("Fsk_") and s.arslit(k) else re.match(r"\ufeff?(\w+)", (MOD / r.split("}")[1]).read_text(encoding="utf-8"))[1] if k.startswith("Fsk_") else "MatPBRMulti" if (YTOR[k][0] or "").startswith("Assets/") else "MatPBRBasic"
         return s.ut(f"{s.A}/Data/SO_{s.pre}_Ute_{k}.emat", f'{klass} : "{r}" {{\n DisableInteriorProbes 1\n}}\n', "EMATResourceClass")
 
     def arslit(s, k): return bool(YTOR[k][0]) and (TEX / f"SO_{YTOR[k][0]}_A.tif").exists()
@@ -149,7 +151,7 @@ class Hus:
     def modeller(s):
         for n, v in s.INFO.items():
             k = f"{s.pre}_{n}"; rel = f"{s.A}/SO_{k}.xob"; (s.IN / s.A).mkdir(parents=True, exist_ok=True); shutil.copyfile(F / f"SO_{k}.fbx", s.IN / s.A / f"SO_{k}.fbx")
-            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
+            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE) or utslit(n, m) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
             ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in v["yta"])
             geo = "".join(f'    GeometryParam UTM_{k}{a} {{\n     LayerPreset "{l}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for a, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
             t = f'MetaFileClass {{\n Name "{s.egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {k} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
