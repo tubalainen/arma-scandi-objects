@@ -40,6 +40,11 @@ R = rdb.parse_rdb(wb.Install().game_addons / "data" / "resourceDatabase.rdb")
 ref = lambda p: f"{{{R[p]}}}{p}"
 
 
+def folj(t):
+    """Ger varje barn som är en egen prefab ett Hierarchy om det saknar components. Utan det blir barnet kvar i luften när föräldern tas bort."""
+    return re.sub(r'(  (?:GenericEntity|StaticModelEntity) : "[^"]+" \{\n   ID "(\w+)"\n)(?!   components)', lambda m: f'{m[1]}   components {{\n    Hierarchy "{{{gid("hi:" + m[2])}}}" {{\n    }}\n   }}\n', t)
+
+
 def ut(rel, text, klass):
     f = IN / rel
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +119,7 @@ def stad(bas, pr, barn, metall, tra, LATT):
     inre = barn("Damm_Nackros", "Damm_Vatten", "vatten") + barn("Damm_Nackros", "Damm_Vaxter", "vaxt")
     arv = lambda rel, inre: f'StaticModelEntity : "{egen(rel)}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{inre} }}\n}}\n'
     ut(pr("Damm_Nackros"), arv(pr("Damm_Tom"), inre), ET)
-    ut(pr("Damm_Nacken"), arv(pr("Damm_Nackros"), f'  StaticModelEntity : "{egen(pr("Nacken"))}" {{\n   ID "{gid("id:dammnacken")}"\n   coords 0 .33 -.35\n  }}\n'), ET)
+    ut(pr("Damm_Nacken"), folj(arv(pr("Damm_Nackros"), f'  StaticModelEntity : "{egen(pr("Nacken"))}" {{\n   ID "{gid("id:dammnacken")}"\n   coords 0 .33 -.35\n  }}\n')), ET)
     for n, f in (("Rak", pp), ("Horn", pp), ("Port", pr)):
         ut(f("Hack_" + n), bas("Hack_" + n, 900, stor="MediumDestructible", **TRA), ET)
     for i in range(1, 7):
@@ -499,8 +504,8 @@ def residens(bas, pr, barn, metall, tra, LATT):
     if "Svardsbryterskan" in INFO:
         ut(pr("Svardsbryterskan"), bas("Svardsbryterskan", 6000), ET)
         ut(pr("Svardsbryterskan_Hog"), bas("Svardsbryterskan_Hog", 6000), ET)
-        ut(pr("Svardsbryterskan_Torg"), inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP) + "".join(
-            f'  GenericEntity : "{egen(pr("Stralkastare"))}" {{\n   ID "{gid(f"id:steg:ljus{i}")}"\n   coords {x:g} 0 2.62\n   angles 0 {v:g} 0\n  }}\n' for i, (x, v) in enumerate(((-1.7, 147), (1.7, 213))))), ET)
+        ut(pr("Svardsbryterskan_Torg"), folj(inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP) + "".join(
+            f'  GenericEntity : "{egen(pr("Stralkastare"))}" {{\n   ID "{gid(f"id:steg:ljus{i}")}"\n   coords {x:g} 0 2.62\n   angles 0 {v:g} 0\n  }}\n' for i, (x, v) in enumerate(((-1.7, 147), (1.7, 213)))))), ET)
     # golvet är bara mark att gå och köra på: går inte att spränga bort, men en Game Master kan ta bort det
     ut(pr("Residens_Golv"), f'''StaticModelEntity {{
  ID "56ACD1C4DB91DB10"
