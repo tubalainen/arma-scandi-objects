@@ -1,4 +1,4 @@
-// Serverprov inför release: hela det nya innehållet och tidigare hus på en server med två klienter. Aldrig i modden.
+// Serverprov inför release: hela det nya innehållet och tidigare hus på en server med en klient i taget, två varv. Aldrig i modden.
 class SO_Slapp
 {
 	static const ResourceName GUBBE = "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et";
@@ -262,7 +262,7 @@ class SO_Slapp
 		Say("RIV " + namn);
 	}
 
-	// 1 = står när klienten ansluter, 2 = dörrar öppnas, 3 = flytt, 4 = nya exemplar medan båda är med, 5 = rivning, 6 = allt tas bort
+	// 1 = står när klienten ansluter, 2 = dörrar öppnas, 3 = flytt, 4 = nya exemplar medan spelaren är med, 5 = rivning, 6 = allt tas bort
 	static void Gor(int fas)
 	{
 		Say("FAS " + fas.ToString());
@@ -356,7 +356,7 @@ class SO_Slapp
 				core.GetEditorManager(id).Close(true, false);
 			Say("SERVER gav spelare " + id.ToString() + " en figur " + (g != null).ToString());
 		}
-		if (klara < 2)
+		if (klara < 1)		// en spelare per varv, aldrig två spelfönster samtidigt
 			return;
 		s_iSek++;
 		int inne = s_iSek - (s_iFas - 1) * 30;		// 30 s per fas

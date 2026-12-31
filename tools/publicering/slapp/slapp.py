@@ -95,6 +95,25 @@ def gm():
     t = r.stdout; f = R / ".tmp/gmmeny/spel_console.log"; c = f.read_text(encoding="utf-8", errors="replace") if f.exists() else "SCRIPT    (E)"; m = re.search(r"GMT resultat (\d+) av (\d+)", t)
     ok = bool(m and m[1] == m[2] and "GMT tab count OK" in t and "BEROENDE OK" in t and "SPEL KLART" in t and "SCRIPT    (E)" not in c); print("GM", "GODKANT" if ok else "FOLL", m and m[0]); return ok
 
+def spelfonster():
+    """Spelklienter som ar oppna pa datorn, aven agarens och andra tradars. Workbench och den dedikerade servern raknas inte."""
+    ut = subprocess.run(["tasklist", "/NH", "/FO", "CSV"], capture_output=True, text=True, errors="replace", check=True).stdout
+    return [r for r in ut.splitlines() if re.match(r'"ArmaReforger(?!Workbench|Server)', r, re.I)]
+
+def vanta_fonster(tid=600):
+    """Hogst ett spelfonster at gangen (agaren 2026-12-31): vanta tills inget ar oppet. Stanger aldrig nagon annans."""
+    t0 = time.time()
+    while f := spelfonster():
+        if time.time() - t0 > tid: print("ett annat spelfonster ar oppet, avstar:", f, flush=True); return False
+        time.sleep(2)
+    return True
+
+SIDOR = {"server": "SERVER", "klient1": "KLIENT1", "server2": "SERVER2", "klient2": "KLIENT2"}
+def las(bas, n):
+    """Loggen med varvets egna sidnamn: spelaren ar nummer 1 i bada varven."""
+    t = wb.console_log(bas / n)
+    return re.sub(r"(SL (?:BILD|DEL|BILDKLAR) )(?:SERVER|KLIENT\d+)", lambda m: m[1] + SIDOR[n], t)
+
 def nat():
     import run_mpprov as M
     h0 = sha(); ut = P / "packad/SO_Slapp"; shutil.rmtree(ut, ignore_errors=True); ut.parent.mkdir(parents=True, exist_ok=True); torr()
@@ -112,19 +131,21 @@ def nat():
         return bool(re.search(ok, logg(n)))
     fel = []
     try:
-        start("server", M.SRV, ["-server", "Worlds/SO_Slapp.ent", "-maxFPS", "60"])
-        if not vanta("server", r"\[SO\] SL start server", 180): print("servern startade inte\n", logg("server")[-3000:]); return False
-        time.sleep(10)
-        for n in ("klient1", "klient2"):
+        for srv, n in (("server", "klient1"), ("server2", "klient2")):          # ett varv per spelare med egen server: aldrig tva spelfonster samtidigt
+            start(srv, M.SRV, ["-server", "Worlds/SO_Slapp.ent", "-maxFPS", "60"])
+            if not vanta(srv, r"\[SO\] SL start server", 180): print("servern startade inte\n", logg(srv)[-3000:]); return False
+            time.sleep(10)
+            if not vanta_fonster(): fel.append(n + " startades inte: ett annat spelfonster var oppet"); break
             start(n, M.SPEL, ["-client", "-window", "-screenwidth", "960", "-screenheight", "540", "-noSound", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n])
             if not vanta(n, "SL KLIENT redo|Client event Disconnected|RplCreationError", 480) or "KLIENT redo" not in logg(n): fel.append(n + " blev inte redo"); break
-        if not fel and not vanta("server", "SL SERVER ALLT KLART", 420): fel.append("faserna blev inte klara")
-        time.sleep(5); fel += [n + " avslutades" for n, p in procs.items() if p.poll() is not None]
+            if not vanta(srv, "SL SERVER ALLT KLART", 420): fel.append("faserna blev inte klara for " + n); break
+            time.sleep(5); fel += [m + " avslutades" for m, p in procs.items() if p.poll() is not None]
+            for m in (n, srv): procs[m].kill(); procs[m].wait(); del procs[m]
     finally:
         for p in list(procs.values())[::-1]:
             if p.poll() is None: p.kill(); p.wait()
     fel += doma(bas); fel += [] if sha() == h0 else ["paketet andrades"]
-    print("NAT", "FEL " + "; ".join(fel)[:3000] if fel else "GODKANT", "sha256", h0, bas.name, flush=True); return not fel
+    print("NAT", "FEL " + "; ".join(fel)[:3000] if fel else "GODKANT", "sha256", h0, bas.name, flush=True); print("NAT GODKANT innehall " + innehall() if not fel else "", flush=True); return not fel
 
 # Forklarade skillnader (2026-12-29), allt annat ar fortfarande fel:
 # ruinen: spelets ruin av baracken saknar tva av husets materialplatser, spelet hoppar over bytet
@@ -135,24 +156,25 @@ RUIN = re.compile(r"Can't remap '\S+(Barracks_01_Ruin\.xob' material from 'Barra
 OFARLIG = re.compile(r"/ParticleEffectEntity/\S+\.ptc$|^/GenericEntity/ToolRack_01_Tool_02\.xob$")   # partiklar ritas inte av en server utan skarm; ett verktyg i spelets eget stall
 FONTAN = {"SO_Torg_Lilla", "SO_Torg_Residensstaden_Sten", "SO_Torg_Stortorget"}           # torg med en fontan, delarna raknas inte upp: exakt en partikel
 def kand(o, x, D):
-    """Skillnaden godtas bara om klienterna ar lika, dorrarna ar lika och antalet stammer exakt med de upprakade ofarliga delarna."""
-    k1, k2, s = (re.findall(r"-?\d+\.?\d*", x[n]) for n in ("KLIENT1", "KLIENT2", "SERVER"))
-    if k1 != k2 or k1[2:4] != s[2:4]: return False
+    """Skillnaden godtas bara om klienterna ar lika, servrarna ar lika, dorrarna ar lika och antalet stammer exakt med de upprakade ofarliga delarna."""
+    k1, k2, s, s2 = (re.findall(r"-?\d+\.?\d*", x[n]) for n in ("KLIENT1", "KLIENT2", "SERVER", "SERVER2"))
+    if k1 != k2 or s != s2 or k1[2:4] != s[2:4]: return False
     if o in FONTAN: return int(k1[0]) - int(s[0]) == 1 and k1[1] == s[1]
     d = {k: v.get("KLIENT1", 0) - v.get("SERVER", 0) for (h, k), v in D.items() if h == o and v.get("KLIENT1", 0) != v.get("SERVER", 0)}
     return bool(d) and all(OFARLIG.search(k) for k in d) and int(k1[0]) - int(s[0]) == sum(d.values())
 def doma(bas):
     fel, B = [], {}
-    for n in ("server", "klient1", "klient2"):
+    for n in SIDOR:
         if not (bas / n).exists(): continue
-        t = wb.console_log(bas / n); fel += [f"{n}: {x}" for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t] + [f"{n}: {x[:160]}" for x in sorted(set(re.findall(r"SL (FEL .*)", t)))]
+        t = las(bas, n); fel += [f"{n}: {x}" for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t] + [f"{n}: {x[:160]}" for x in sorted(set(re.findall(r"SL (FEL .*)", t)))]
         v = sorted({x.split("  ", 1)[-1][:230] for x in t.splitlines() if "(E)" in x and re.search(r"SO_|Nordic|4011137F1A614505", x) and not RUIN.search(x)}); print("LOGG", n, len(v), v[:8]); fel += [f"{n}: {len(v)} loggfel"] if v else []
         for s, f, o, r in re.findall(r"SL BILD (\S+) (\d) (\S+) (saknas|delar.*)", t): B.setdefault((int(f), o), {})[s] = r
-    sid = sorted({s for x in B.values() for s in x}); print("sidor", sid, "rader", len(B)); fel += [] if len(sid) == 3 else ["inte tre sidor i jamforelsen"]
+    sid = sorted({s for x in B.values() for s in x}); print("sidor", sid, "rader", len(B))
+    if len(sid) != 4: return fel + ["inte fyra sidor i jamforelsen"]
     D = {}
-    for n in ("server", "klient1", "klient2"):
+    for n in SIDOR:
         if (bas / n).exists():
-            for s, o, a, k in re.findall(r"SL DEL (\S+) (\S+) (\d+) (\S+)", wb.console_log(bas / n)): D.setdefault((o, k), {})[s] = int(a)
+            for s, o, a, k in re.findall(r"SL DEL (\S+) (\S+) (\d+) (\S+)", las(bas, n)): D.setdefault((o, k), {})[s] = int(a)
     for (o, k), x in sorted(D.items()):
         if len({x.get(s, 0) for s in sid}) > 1: print("DELSKILLNAD", o, k, x)
     tal = lambda r: None if r == "saknas" else [float(x) for x in re.findall(r"-?\d+\.?\d*", r)]
@@ -167,10 +189,19 @@ def doma(bas):
             if any(abs(y[i] - a[0][i]) > .11 for i in (0, 2, 3, 4, 5, 6)): fel.append(f"fas {f} {o} olika: {x}"); break
     return fel
 
+def innehall():
+    """Summa av filernas innehall i paketet. Uppladdningen packar om projektet, sa data.pak far en ny summa fast innehallet ar detsamma."""
+    import hashlib
+    m, o = pak.entries(str(PACK / "data.pak"))
+    return hashlib.sha256("\n".join(sorted(e[0].replace("\\", "/").lower() + " " + hashlib.sha256(pak.read(m, *e[1:4])).hexdigest() for e in o)).encode()).hexdigest()
+
 def publicera():
     import run_provpack as RP
-    d = re.findall(r"^NAT GODKANT sha256 (\w+)", "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in L.glob("slot*.log")), re.M)
-    if sha() not in d: print("paketet ar inte det provade"); return False
+    d = re.findall(r"^NAT GODKANT (?:sha256|innehall) (\w+)", "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in L.glob("slot*.log")), re.M)
+    if sha() not in d and innehall() not in d: print("paketet ar inte det provade"); return False
+    import urllib.request, random                                  # syns versionen redan behovs inget nytt forsok
+    h = urllib.request.urlopen(urllib.request.Request(f"https://reforger.armaplatform.com/workshop/4011137F1A614505?x={random.randint(1, 10**8)}", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
+    if f'"version":"{VER}"' in h: print("versionen syns redan pa sidan"); return True
     if not jamfor(): return False
     RP.UT, RP.PACK = UT, PACK; return RP.publicera(VER, str(R / f"publicering_{VER}/andringar.txt")) == 0
 
