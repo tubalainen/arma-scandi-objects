@@ -442,7 +442,7 @@ MOBLER = {
     **{f"Bank_{c}": (bank, i) for i, c in enumerate(("A", "B", "C", "NO"))}, "Kateder": (kateder,),
     "Matbord_A": (matbord, 3, 1.8, .8, 1), "Matbord_B": (matbord, 3, 1.8, .8, 0), "Grupprumsbord": (matbord, 2, 1.2, .8, 2),
     "Bokhylla_A": (bokhylla, 0), "Bokhylla_B": (bokhylla, 1), "Bokhylla_Lag": (bokhylla, 2, .98, 1.02, .30, 3),
-    **{f"Slitage_{f}": (slitage, f) for f in range(3)}, **{f"Dorrslit_{s}_{q}": (dorrslit, v, i) for s, v in (("V", 1), ("H", -1)) for i, q in enumerate("AB")}, "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
+    **{f"Slitage_{f}": (slitage, f) for f in range(3)}, "Dorrslit_V_A": (dorrslit, 1, 0), "Dorrslit_H_B": (dorrslit, -1, 1), "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
     "Krokrad_A": (krokrad, 0), "Krokrad_B": (krokrad, 1),
     **{"Tavla_" + n.capitalize(): (skrivtavla, n) for n in ("matte", "svenska", "engelska", "natur", "sverige", "slojd")},
     **{"Skylt_" + k[6:].capitalize(): (skylt, k[6:]) for k in form.R if k.startswith("skylt_")},

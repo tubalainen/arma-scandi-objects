@@ -404,15 +404,16 @@ for rel, text in utat.innerdorr().items():
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True); (MOD / rel).write_text(text, encoding="utf-8", newline="\n")
 bt = utat.skola(bt)
 # Slitage på innerdörrarna: ett barn till dörrbladet, som på brandstationen. Bladet själv är spelets och rörs inte, så alla dörrar av samma sort är lika.
+# Bara EN sorts slitage per dörrblad: blandas två får klienterna den första på alla dörrar (serverprovet 2026-12-31).
 nd = 0
-for sats, blad, s_ in (("DoorSet_Village_E_01_L_INT_COV_B", "5668D20503330112", "V"), ("DoorSet_Village_E_01_R_INT_COV_B", "55649319921183B4", "H")):
-    if f"SO_Skola_Dorrslit_{s_}_A" not in inredning.EGNA:
+for sats, blad, s_ in (("DoorSet_Village_E_01_L_INT_COV_B", "5668D20503330112", "V_A"), ("DoorSet_Village_E_01_R_INT_COV_B", "55649319921183B4", "H_B")):
+    if f"SO_Skola_Dorrslit_{s_}" not in inredning.EGNA:
         continue
     a = bt.index(f"/{sats}.et\" {{\n"); e = bt.index("\n  }\n", a); delar = bt[a:e].split("\n    coords 0 0 0\n   }")
     for i in range(len(delar) - 1):
         did = re.findall(r'^    ID "(\w+)"', delar[i], re.M)[-1]
         delar[i] += ('\n    coords 0 0 0\n    {\n     GenericEntity {\n      ID "%s"\n      {\n       GenericEntity : "%s" {\n        ID "%s"\n        coords 0 0 0\n       }\n      }\n     }\n    }\n   }'
-                     % (blad, inne.ref(f"SO_Skola_Dorrslit_{s_}_{'AB'[i % 2]}"), gid("id:dorrslit:" + did)))
+                     % (blad, inne.ref(f"SO_Skola_Dorrslit_{s_}"), gid("id:dorrslit:" + did)))
         nd += 1
     bt = bt[:a] + "".join(delar) + bt[e:]
 report.append(f"slitage på {nd} innerdörrar")

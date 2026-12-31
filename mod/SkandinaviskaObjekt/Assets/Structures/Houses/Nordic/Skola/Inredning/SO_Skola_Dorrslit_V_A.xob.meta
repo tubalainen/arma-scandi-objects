@@ -12,6 +12,9 @@ MetaFileClass {
     MeshParam Skola_Dorrslit_V_A {
     }
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }
