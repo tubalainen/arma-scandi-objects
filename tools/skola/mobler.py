@@ -51,6 +51,12 @@ def slitage(f):
         P[ax], P[i], P[j], U[i], V[j], n[ax] = z, u0, w0, u1 - u0, w1 - w0, sida; P[2] -= g; skolslit(namn, P, U, V, tuple(n), a0, a1, b0, b1)
 
 
+def dorrslit(sida, k):
+    """Slitage på ett av spelets dörrblad (Door_Village_E_A_LEFT/RIGHT_INT_COV_B), båda sidor. Blir barn till bladet i huset och följer med när dörren öppnas."""
+    for y, x0, x1, h, n in ((-.009, .009, 1.300, 2.41, "ab"[k]), (.049, .028, 1.280, 2.39, "ba"[k])):
+        o = 0. if sida > 0 else .004; y *= sida; skolslit("dorr" + n, (x0 + o, y, 0), (x1 - x0, 0, 0), (0, 0, h), (0, -sida if n == "ab"[k] else sida, 0))
+
+
 def ryggsack(x, y, z, f, rz=0):
     with at(x, y, z, rz=rz):
         loft([(0, 0, 0, .13, .075), (0, .005, .05, .155, .095), (0, .005, .27, .15, .085), (0, 0, .36, .105, .055)], K_ + f, 14), loft([(0, -.085, .04, .10, .035), (0, -.092, .10, .105, .045), (0, -.085, .19, .095, .03)], K_ + f, 12)
@@ -436,7 +442,7 @@ MOBLER = {
     **{f"Bank_{c}": (bank, i) for i, c in enumerate(("A", "B", "C", "NO"))}, "Kateder": (kateder,),
     "Matbord_A": (matbord, 3, 1.8, .8, 1), "Matbord_B": (matbord, 3, 1.8, .8, 0), "Grupprumsbord": (matbord, 2, 1.2, .8, 2),
     "Bokhylla_A": (bokhylla, 0), "Bokhylla_B": (bokhylla, 1), "Bokhylla_Lag": (bokhylla, 2, .98, 1.02, .30, 3),
-    **{f"Slitage_{f}": (slitage, f) for f in range(3)}, "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
+    **{f"Slitage_{f}": (slitage, f) for f in range(3)}, **{f"Dorrslit_{s}_{q}": (dorrslit, v, i) for s, v in (("V", 1), ("H", -1)) for i, q in enumerate("AB")}, "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
     "Krokrad_A": (krokrad, 0), "Krokrad_B": (krokrad, 1),
     **{"Tavla_" + n.capitalize(): (skrivtavla, n) for n in ("matte", "svenska", "engelska", "natur", "sverige", "slojd")},
     **{"Skylt_" + k[6:].capitalize(): (skylt, k[6:]) for k in form.R if k.startswith("skylt_")},

@@ -373,6 +373,12 @@ for key, ref, x, y, z, yaw, vinklar in inne.ut:
     put("inne:" + key, ref, x, y, z, yaw)
     if vinklar:
         added[-1][2][:] = [l for l in added[-1][2] if "angles" not in l] + [f"   angles {vinklar}"]
+# Skåpet (Cupboard_01_F) med tydligare nötta kanter: spelets material, där lagret för nötning (lager 2) breddas. Bara skolans exemplar
+SKAP = emat("Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Skap.emat", "MatPBRMulti", "{5C072E586A80136B}Assets/Props/Furniture/Cupboard_01/data/Cupboard_01_F.emat",
+            {"Color_2": "0.70 0.50 0.29 1", "MaskOffset_2": "0.16", "Color_1": "0.40 0.185 0.062 1"})
+for _, ref, body in added:
+    if name_of(ref) == "Cupboard_01_F":
+        body[1:1] = ["   components {", '    MeshObject "{5872F0EB7FA40561}" {'] + ["  " + l for l in assigns([("Cupboard_01_F", SKAP)], body[0]).rstrip("\n").split("\n")] + ["    }", "   }"]
 report.append(f"inredning: {len(inne.ut)} nya, {sum(inne.borta.values())} av spelets saker borta; platser {inne.platser}")
 report.append("golv som nås med 90 cm fri gång (våning, rum, längd m, yta m2): " + " ".join(f"{f}{r} {l}/{n}" for f, r, l, n in inne.rap))
 print("\n".join(fel) if fel else "KONTROLL OK: allt inne i rummen, inga överlapp, dörrarna fria, 90 cm innanför varje dörr")
@@ -397,6 +403,19 @@ import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[1] 
 for rel, text in utat.innerdorr().items():
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True); (MOD / rel).write_text(text, encoding="utf-8", newline="\n")
 bt = utat.skola(bt)
+# Slitage på innerdörrarna: ett barn till dörrbladet, som på brandstationen. Bladet själv är spelets och rörs inte, så alla dörrar av samma sort är lika.
+nd = 0
+for sats, blad, s_ in (("DoorSet_Village_E_01_L_INT_COV_B", "5668D20503330112", "V"), ("DoorSet_Village_E_01_R_INT_COV_B", "55649319921183B4", "H")):
+    if f"SO_Skola_Dorrslit_{s_}_A" not in inredning.EGNA:
+        continue
+    a = bt.index(f"/{sats}.et\" {{\n"); e = bt.index("\n  }\n", a); delar = bt[a:e].split("\n    coords 0 0 0\n   }")
+    for i in range(len(delar) - 1):
+        did = re.findall(r'^    ID "(\w+)"', delar[i], re.M)[-1]
+        delar[i] += ('\n    coords 0 0 0\n    {\n     GenericEntity {\n      ID "%s"\n      {\n       GenericEntity : "%s" {\n        ID "%s"\n        coords 0 0 0\n       }\n      }\n     }\n    }\n   }'
+                     % (blad, inne.ref(f"SO_Skola_Dorrslit_{s_}_{'AB'[i % 2]}"), gid("id:dorrslit:" + did)))
+        nd += 1
+    bt = bt[:a] + "".join(delar) + bt[e:]
+report.append(f"slitage på {nd} innerdörrar")
 SKOLA = write(P + "SO_Skola_Tegel.et", bt, "EntityPrefabResourceClass")
 
 # Samma skola utan klotter (ägaren 2026-12-23): egen möblering utan textdekalerna, men skylten SKOLA sitter kvar.

@@ -915,6 +915,7 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - `tools\vaggsaker\rattat.json` flyttar klotter EFTER att möblerna är placerade, så `kontroll()` ser inte de slutliga lägena. Räkna om skymda texter på den färdiga prefaben när möbler flyttas.
 - Importerat och provat i Workbench 2026-12-31: 158 av 158 dörrar öppnas, en figur går i korridoren och genom fyra dörrar, flytt och rivning med och utan klotter. Server och två klienter: samma delar, dörrar och rivningsrester.
 - **Högst ett spelfönster åt gången** (ägaren 2026-12-31). `tools\nyahus\mp.py` kör servern utan fönster och klienterna efter varandra, med den gemensamma spärren `tools\mpprov\fonster.py`. Figurernas egna kläder räknas inte i jämförelsen.
+- Innerdörrarna är spelets blad (`Door_Village_E_A_LEFT/RIGHT_INT_COV_B`) och rörs inte. Slitaget är ett barn till bladet (`SO_Skola_Dorrslit_V/H_A/B`), samma sätt som på brandstationen, så dörrvarianter blandas inte. Skåpet `Cupboard_01_F` har skolans eget material som ärver spelets. Byggt 2026-12-31, ännu inte sett i Workbench.
 - Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan`, sedan generatorn igen.
 
 ## Ett spelfönster åt gången (ägarens regel 2026-12-31)

@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{A0975C79E07C7B7A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0921ADD171EE7554}" {
+     SourceMaterial "SO_Skola_Slit_E68780344845EC20"
+     AssignedMaterial "{E68780344845EC20}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Dorrslit_V_B {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

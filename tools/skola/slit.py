@@ -12,8 +12,8 @@ import numpy as np
 from scipy.ndimage import gaussian_filter as G
 HERE = Path(__file__).resolve().parent; N = 2048
 UT = HERE.parents[1] / "mod/SkandinaviskaObjekt/Assets/Structures/Houses/Nordic/Skola/Inredning/Data"
-STYRKA = dict(strak=.95, band=1., sockel=1., stol=1., hand=.80, krit=.80, klotter=.85, trask=1., gul=.55, karm=1., flack=.75)
-LYFT = dict(strak=.62, band=.55, sockel=.58, stol=.55, trask=.58, karm=.70, krit=.80)          # täckning ** LYFT: de svaga tonerna syns annars inte i spelets ljus
+STYRKA = dict(strak=.95, band=1., sockel=1., stol=1., hand=.80, krit=.80, klotter=.85, trask=1., gul=.55, karm=1., flack=.75, dorra=1., dorrb=1.)
+LYFT = dict(strak=.62, band=.55, sockel=.58, stol=.55, trask=.58, karm=.70, krit=.80, dorra=.72, dorrb=.72)          # täckning ** LYFT: de svaga tonerna syns annars inte i spelets ljus
 
 
 def atlas(bild=None):
@@ -82,6 +82,21 @@ def atlas(bild=None):
     ux = np.linspace(0, 1, w, dtype=np.float32)[None]; vy = np.linspace(-1, 1, c, dtype=np.float32)[:, None]; lagg("karm", 1024, y0, ton((168, 158, 138), (84, 70, 52), 1 - np.clip(s * 1.5, 0, 1), np.float32(1)), (np.exp(-ux / .30) * np.exp(-(vy / .55) ** 2) * (.62 + .12 * b(w, c, 9, 14)) + G(s, 1) * .55 * np.exp(-ux / .5)) * sm(1 - np.abs(vy), 0, .2) * sm(1 - ux, 0, .3))
     s = rit(w, c, lambda d, k: [d.ellipse([(x - r) * k, (y - r * e) * k, (x + r) * k, (y + r * e) * k], fill=int(q.integers(50, 150))) for x, y, r, e in zip(q.normal(128, 40, 16), q.normal(256, 105, 16), q.lognormal(2.5, .6, 16), q.uniform(.6, 1.3, 16))])
     lagg("flack", 1280, y0, np.array((92, 78, 58), np.float32), G(s, 3.5) * .55 * kant(w, c))
+    # dörrblad 1,3 x 2,4 m, gångjärnen till vänster: gulnad färg, handsmuts kring trycket, sparkmärken nertill, nött kant på handtagssidan. Två sorter
+    w, h = 254, 510; x, z = np.linspace(0, 1.3, w, dtype=np.float32)[None], np.linspace(2.4, 0, h, dtype=np.float32)[:, None]
+    for i, n in enumerate(("dorra", "dorrb")):
+        F_, T_ = np.zeros((h, w, 3), np.float32) + (150, 118, 62), np.zeros((h, w), np.float32)
+        for farg, a in (((150, 118, 62), .17 + .03 * b(w, h, (160, 70), 40 + i)),                                                              # gulnat, ojämnt
+                        ((84, 68, 46), .50 * np.exp(-((x - 1.17) / .13) ** 2 - ((z - 1.10 + .03 * i) / .22) ** 2) * (.85 + .13 * b(w, h, 5, 42 + i))),          # händer
+                        ((78, 66, 48), .22 * np.exp(-((x - 1.12) / .26) ** 2 - ((z - 1.2) / .45) ** 2) * (.85 + .15 * b(w, h, (18, 9), 44 + i))),
+                        ((74, 62, 46), .55 * sm(.30 + .035 * b(w, h, (40, 12), 46 + i) - z, 0, .32) * (.85 + .15 * b(w, h, 4, 48 + i))),                          # moppvatten och skor
+                        ((38, 33, 28), .95 * G(rit(w, h, lambda d, k: streck(d, k, w, h, 36, 10, (1., 4.2), .55, 60, 230, band=(.91, .04))), 1.0)),                    # sparkmärken
+                        ((176, 160, 128), .55 * G(rit(w, h, lambda d, k: streck(d, k, w, h, 24, 9, (.7, 1.8), .5, band=(.88, .05))), .7)),
+                        ((70, 58, 42), .40 * G(rit(w, h, lambda d, k: streck(d, k, w, h, 14, 12, (.6, 1.4), .25, band=(.60, .10))), .8)),                      # väskor och ryggsäckar
+                        ((112, 84, 54), .80 * sm(.024 + .008 * b(w, h, 2.5, 50 + i) - (1.3 - x), 0, .012) * sm(b(w, h, (24, 5), 52 + i), -.2, .7) * sm(1.75 - z, 0, .5)),     # nött kant
+                        ((112, 84, 54), .70 * sm(.022 + .008 * b(w, h, 2.5, 54 + i) - z, 0, .012) * sm(b(w, h, (4, 20), 56 + i), -.1, .7))):
+            a = np.clip(a, 0, 1); ny = a + T_ * (1 - a); F_ = (np.array(farg, np.float32) * a[..., None] + F_ * (T_ * (1 - a))[..., None]) / np.maximum(ny, 1e-6)[..., None]; T_ = ny
+        lagg(n, 1536 + 256 * i, y0, F_, T_)
     UT.mkdir(parents=True, exist_ok=True)
     Image.fromarray(np.dstack([C.clip(0, 255), np.full((N, N), 225, np.float32)]).astype("uint8"), "RGBA").save(UT / "SO_Skola_Slit_BCR.tif", compression=None)
     Image.fromarray((A * 255).astype("uint8"), "L").convert("RGB").save(UT / "SO_Skola_Slit_A.tif", compression=None); (HERE / "slit.json").write_text(json.dumps(R, indent=1))

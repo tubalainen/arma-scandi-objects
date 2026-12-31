@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "3D17137DD02E0F12"
+ components {
+  MeshObject "{7176B9EABD7EF887}" {
+   Object "{006483EC5F6F62DC}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_A.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{1F14393C59793CF3}" {
+  }
+ }
+}

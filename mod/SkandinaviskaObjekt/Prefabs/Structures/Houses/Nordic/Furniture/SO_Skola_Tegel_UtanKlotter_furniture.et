@@ -3082,6 +3082,16 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et" {
    ID "A23613BB2AC117FC"
+   components {
+    MeshObject "{5872F0EB7FA40561}" {
+     Materials {
+      MaterialAssignClass "{C753D01E98E4D277}" {
+       SourceMaterial "Cupboard_01_F"
+       AssignedMaterial "{392238DA3C2480D3}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Skap.emat"
+      }
+     }
+    }
+   }
    coords 10.676 4.320 1.254
   }
   GenericEntity : "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et" {
@@ -3739,6 +3749,16 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{23EDC2B8CDEE124F}Prefabs/Props/Furniture/Cupboard_01/Cupboard_01_F.et" {
    ID "80AFF6C318728561"
+   components {
+    MeshObject "{5872F0EB7FA40561}" {
+     Materials {
+      MaterialAssignClass "{B1729F5547A9AEB5}" {
+       SourceMaterial "Cupboard_01_F"
+       AssignedMaterial "{392238DA3C2480D3}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Skap.emat"
+      }
+     }
+    }
+   }
    coords 12.376 7.750 1.254
   }
   GenericEntity : "{1C0C215DA22920B7}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Slojd.et" {
