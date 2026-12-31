@@ -31,6 +31,10 @@ MetaFileClass {
      SourceMaterial "SO_Skola_Plagg_F36DB1F3F673D057"
      AssignedMaterial "{F36DB1F3F673D057}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Plagg.emat"
     }
+    MaterialAssignClass "{2B4E4A78A194747B}" {
+     SourceMaterial "SO_Skola_Verkstad_4DF26015326AC8B2"
+     AssignedMaterial "{4DF26015326AC8B2}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Verkstad.emat"
+    }
    }
    MeshParams {
     MeshParam Skola_Sybord_A {
@@ -54,9 +58,6 @@ MetaFileClass {
      Margin 0
     }
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }
