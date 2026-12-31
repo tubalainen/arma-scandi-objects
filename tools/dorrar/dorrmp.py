@@ -12,7 +12,7 @@ import collections, math, re, shutil, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "tools/mpprov")]; ARG = sys.argv[1:]; sys.argv = sys.argv[:1]
-import run_mpprov as M  # noqa: E402
+import run_mpprov as M, fonster  # noqa: E402,E401
 wb, KIT, PY, WBQ, MOD = M.wb, M.KIT, M.PY, M.WBQ, M.MOD
 SESSION = M.SESSION = "nordic-dorrmp2" if "jamfor" in ARG else "nordic-dorrfix" if "fix" in ARG else "nordic-dorrmp"; TMP = ROOT / ".tmp/dorrmp"; GUID, VARLD = "5A07E57A11D1DC10", "5A07E57A11D1DC11"
 Y = 39.0
@@ -90,7 +90,7 @@ def kor(modmapp):
 
     def start(n, exe, extra):
         prof[n] = bas / n; prof[n].mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True); return p
+        p = fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True); return p
 
     def vanta(p, n, ok, tid):
         t0 = time.time()

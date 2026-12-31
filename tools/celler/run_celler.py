@@ -9,8 +9,8 @@ Var för sig utan kö: ingen, allt kräver Workbench-låset."""
 import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; KIT = ROOT.parent / "workbench-api-baseline/tools"
-sys.path[:0] = [str(ROOT / "tools/sexhus"), str(KIT), str(ROOT / "tools/utstallning"), str(ROOT / "tools/speltest")]
-import wb, capture as cap, run_sexhus as R  # noqa: E401,E402
+sys.path[:0] = [str(ROOT / "tools/sexhus"), str(KIT), str(ROOT / "tools/utstallning"), str(ROOT / "tools/speltest"), str(ROOT / "tools/mpprov")]
+import fonster, wb, capture as cap, run_sexhus as R  # noqa: E401,E402
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 SESSION = R.SESSION = "nordic-celler"; os.environ["SO_SLOT"] = SESSION
 MOD, TMP, PY, WBQ = R.MOD, ROOT / ".tmp/celler", sys.executable, R.WBQ
@@ -102,17 +102,18 @@ def mp():
     skriv(src / "Worlds/SO_CellMp.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n'); skriv(src / "Worlds/SO_CellMp.ent.meta", f'MetaFileClass {{\n Name "{{{MPVARLD}}}Worlds/SO_CellMp.ent"\n Configurations {{\n{klasser} }}\n}}\n')
     skriv(src / "Worlds/SO_CellMp_Layers/default.layer", "".join(f'GenericEntity SO_D{i} : "{dorr_ref()}" {{\n coords {x + 4 * i:g} {U.mark(x + 4 * i, z):.3f} {z:g}\n}}\n' for i in (0, 1)))
     R.must([PY, KIT / "wb.py", "pack", src, ut, "--session", SESSION])
-    # samma program på båda sidor: den dedikerade serverns exe nekar spelets Diag-klient (isDevBinary)
+    # Diag på båda sidor: den vanliga servern nekar spelets Diag-klient (isDevBinary). Serverns eget program har inget fönster.
     spel = Path(r"Q:\Program Files (x86)\Steam\steamapps\common\Arma Reforger") / "ArmaReforgerSteamDiag.exe"
+    srv = spel.parents[1] / "Arma Reforger Server/ArmaReforgerServerDiag.exe"
     gem = ["-addonsDir", str(ut.parent), "-addons", MPGUID, "-soCellMp"]; procs, logg = [], {}
 
     def start(namn, exe, extra):
         prof = TMP / f"mp/{namn}"; prof.mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof), *gem], cwd=Path(exe).parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); logg[namn] = prof; print(namn, "pid", p.pid, flush=True); return p
+        p = fonster.starta([str(exe), *extra, "-profile", str(prof), *gem], cwd=Path(exe).parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); logg[namn] = prof; print(namn, "pid", p.pid, flush=True); return p
 
     las = lambda n: wb.console_log(logg[n]) if n in logg else ""
     try:
-        s = start("server", spel, ["-server", "Worlds/SO_CellMp.ent", "-maxFPS", "60", "-noSound"]); t0 = time.time()
+        s = start("server", srv, ["-server", "Worlds/SO_CellMp.ent", "-maxFPS", "60"]); t0 = time.time()
         while "d0=last1" not in las("server") and "d0=lasttrue" not in las("server"):
             if time.time() - t0 > 120 or s.poll() is not None:
                 raise RuntimeError("servern kom inte igång:\n" + "\n".join(x for x in las("server").splitlines() if "[SO]" in x or "(F)" in x)[-1500:])

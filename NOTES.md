@@ -891,13 +891,6 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - `tools\miljo\grafik.py` väljer OptiX, stänger av processorn som räkneenhet och tar bort brus på kortet. Mätt i ett tungt prov: kortet oftast 90-100 %, cirka 95 W, 4-5,5 GB, en processortråd av tolv.
 - Modellbygget (numpy, voxel-remesh, Python) går på processorn. Gör småsten med grövre nät (`saga_delar.sten(..., fin=.38)`) och återanvänd ett fyrtiotal olika stenar i stället för hundratals: gravljusen gick från 43 till 4 s.
 
-## Ett spelfönster åt gången (ägarens regel 2026-12-31)
-
-- "Nu kör du flera Arma reforger spelfönster samtidigt. Gör inte det." Aldrig mer än ett fönster öppet på hela datorn, räknat över alla trådar: spelklient eller Workbench. Den dedikerade servern har inget fönster och räknas inte.
-- Kontrollera före varje start och vänta om ett redan är öppet: `ett_fonster()` i `tools\miljo\run_miljo.py`. Stäng fönstret innan nästa öppnas. Rör aldrig andras processer.
-- Prov på server görs med en klient i taget (`nat`): spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent och på natten, och river.
-  Det som inte provas är två spelare inne samtidigt. Äldre provskript med två klienter ska inte köras som de är.
-
 ## Miljöobjekt etapp 3 (#17): läget vid pausen 2026-12-30
 
 - **Klart:** alla åtta objekten i Blender, med rättningarna på vårdkasen, glasskiosken, lyktorna utan stolpar och sjöjungfruns sten. Bilderna ligger på bildsidan. Inget av etapp 3 är importerat i Workbench eller ligger i `mod\`.
@@ -948,3 +941,11 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Provets kamera och figurer:** hus som provas ska stå på plan mark (`plan_plats` i `tools\nyahus\run_nyahus.py`), annars syns gräs i garagen som inte finns på en rak tomt. Spelets egna prefab saknar GM-fil och måste skapas direkt (prefix `v_` i `prov.py`). En figur i taget i en dörr.
 - `tools\gm\run_gm.py nu uppdatera` byter inte modellen i förhandsbildens poster (`SCR_BasePreviewEntry`): kontrollera dem när en modell i ett hus bytts ut.
 - **Rendering på grafikkortet** (`tools\miljo\grafik.py`): fem äldre skript i `butik`, `bolag` och `kioskinrede` använder den nu. Jämfört före och efter 2026-12-31: samma bilder (skillnad under 1 av 255), butiksbilderna 15 s i stället för 5 min, kiosken 7 s i stället för 25 s. Systembolagets atlas packas olika vid varje bakning, så bilden och `enheter.npz` hör ihop.
+
+## Ett spelfönster åt gången (ägarens regel 2026-12-31)
+
+- "Nu kör du flera Arma reforger spelfönster samtidigt. Gör inte det." Aldrig mer än ett fönster öppet på hela datorn, räknat över alla trådar: spelklient eller Workbench. Den dedikerade servern körs utan fönster och räknas inte.
+- `tools\mpprov\fonster.py` är spärren. Starta aldrig spelet med `subprocess.Popen`, använd `fonster.starta([...])`. Öppnar ett annat program (`wb.py`) Workbench: `with fonster.ensam():` runt anropet.
+  Spärren väntar i högst tio minuter och ger sedan felet `Upptaget`, som säger vilken process som är öppen. Den stänger aldrig någon annans fönster. Prov utan spelet: `tools\mpprov\prov_fonster.py`.
+- Servern startas alltid med `ArmaReforgerServerDiag.exe`. Spelets eget program med `-server` öppnar ett fönster och nekas.
+- Prov på server görs med en klient i taget: spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent, och river. Två spelare inne samtidigt provas alltså inte längre.

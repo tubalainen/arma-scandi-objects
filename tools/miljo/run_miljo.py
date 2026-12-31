@@ -10,7 +10,7 @@ ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "tools" / m) for m in ("mpprov", "gm", "ljus")]
 _a, sys.argv = sys.argv, sys.argv[:1]
-import run_mpprov as M, gor_e, dampa  # noqa: E401,E402
+import run_mpprov as M, fonster, gor_e, dampa  # noqa: E401,E402
 sys.argv = _a
 wb, KIT, PY, WBQ, MOD, skriv = M.wb, M.KIT, M.PY, M.WBQ, M.MOD, M.skriv
 SESSION = M.SESSION = "nordic-miljo"
@@ -295,8 +295,8 @@ def imp(modeller=MODELLER, texturer=None):
     threading.Thread(target=stampla, daemon=True).start()
     try:
         for varv in (1, 2):
-            ett_fonster()
-            r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", SESSION, "--timeout", "1200"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            with fonster.ensam():
+                r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", SESSION, "--timeout", "1200"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
             fel = [x.strip() for x in r.stdout.partition("PROBLEMS:")[2].splitlines() if x.strip()]
             if not (varv == 1 and r.returncode == 3 and fel and all(x.startswith("log:") and "Wrong GUID" in x for x in fel)):
                 break
@@ -368,19 +368,6 @@ def grip(pid, start, ut):
         capture.grab(hw[0], ut)
 
 
-def ett_fonster(minuter=10):
-    """Ägaren 2026-12-31: aldrig mer än ett spelfönster (spel eller Workbench) på hela datorn. Väntar tills inget är öppet. Servern har inget fönster och räknas inte."""
-    t0 = time.time()
-    while True:
-        r = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, errors="replace").stdout
-        oppna = [x for x in r.splitlines() if "armareforger" in x.lower() and "server" not in x.lower().split(",")[0]]
-        if r and not oppna:
-            return
-        if time.time() - t0 > 60 * minuter:
-            raise RuntimeError(f"ett spelfönster är redan öppet, startar inget: {oppna}")
-        time.sleep(3)
-
-
 def dod(pid):
     if wb.pid_alive(pid):                                                    # bara den process som provet startade
         subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
@@ -432,8 +419,8 @@ def spel_park():
 
 
 def spel(rensa=True):
-    ett_fonster()
-    r = subprocess.run([PY, str(KIT / "wb.py"), "run", "--plugin", "SO_SpeltestPlugin", "--source", str(ROOT / "tools/speltest/SO_SpeltestPlugin.c"), "--project", str(SRC), "--world", f"{{{VARLD}}}Worlds/SO_Miljo.ent", "--addons-dir", str(PACKAD),
+    with fonster.ensam():
+        r = subprocess.run([PY, str(KIT / "wb.py"), "run", "--plugin", "SO_SpeltestPlugin", "--source", str(ROOT / "tools/speltest/SO_SpeltestPlugin.c"), "--project", str(SRC), "--world", f"{{{VARLD}}}Worlds/SO_Miljo.ent", "--addons-dir", str(PACKAD),
                         "--input", str(TMP / "plan.txt"), "--work", str(TMP / "wb"), "--tag", "[SO]", "--session", SESSION, "--timeout", "400", "--stay-open"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
     m = re.search(r"^pid (\d+)", r.stdout, re.M)
     print(r.stdout[-1500:], r.stderr[-800:], flush=True)
@@ -473,7 +460,7 @@ def nat():
     def start(n, exe, extra):
         prof[n] = bas / n
         prof[n].mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        p = fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         procs.append(p)
         print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True)
         return p
@@ -495,7 +482,7 @@ def nat():
                 sett[n] = len(rader)
             if all(re.search(m, loggar[n]) for n, m in villkor.items()):
                 return True
-            ute = [n for n in prof if n in inne and not wb.pid_alive(pid[n]) or n in inne and n != "server" and re.search(UTKAST, loggar[n])]
+            ute = [n for n in prof if n in pid and n not in stangda and (not wb.pid_alive(pid[n]) or n != "server" and re.search(UTKAST, loggar[n]))]
             if ute:
                 print("AVBRUTET:", ute, flush=True)
                 return False
@@ -503,25 +490,25 @@ def nat():
         print("TIDEN GICK UT", villkor, flush=True)
         return False
     UTKAST = r"RplCreationError|Client event Disconnected|Client L2 connection destroyed"
-    pid, bra, inne = {}, False, {"server", "klient1", "klient2"}
+    pid, bra, stangda = {}, False, set()
     try:
         pid["server"] = start("server", M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"]).pid
         if not vanta({"server": r"MI start server true"}, 150):
             print("servern startade inte\n" + "\n".join(wb.console_log(prof["server"]).splitlines()[-25:])[:3000])
             return False
         time.sleep(5)
-        # En klient i taget (ägaren 2026-12-31: aldrig två spelfönster). Besök 1: allt sätts ut och flyttas medan spelaren är inne. Besök 2: samma spelare ansluter sent, på natten, och river.
+        # En klient i taget, aldrig två spelfönster. Besök 1: allt sätts ut och flyttas medan spelaren är inne. Besök 2: samma spelare ansluter sent, på natten, och river.
         for n, extra in (("klient1", []), ("klient2", ["-soRiv"])):
-            ett_fonster()
             k = start(n, M.SPEL, ["-client", "-window", "-username", "SO_klient", *extra])
             pid[n] = k.pid
-            subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(k.pid), str(TMP / f"niva_mp_{n}.txt"), "600"])      # ljudnivån, slutar själv
+            subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(k.pid), str(TMP / f"niva_mp_{n}.txt"), "600"], creationflags=subprocess.CREATE_NO_WINDOW)      # ljudnivån, slutar själv
             bra = vanta({n: r"MI KLIENT klar"}, 420)
             k.kill()                                                       # fönstret stängs innan nästa öppnas
             k.wait()
-            inne.discard(n)
-            if not bra or n == "klient1" and not vanta({"server": r"SERVER tom efter besok 1"}, 120):
-                bra = False
+            stangda.add(n)
+            if bra and n == "klient1":
+                bra = vanta({"server": r"SERVER tom efter besok 1"}, 120)
+            if not bra:
                 break
     finally:
         for p in procs[::-1]:

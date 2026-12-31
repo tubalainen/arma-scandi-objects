@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
 sys.path[:0] = [str(ROOT / "tools" / m) for m in ("mpprov", "gm", "speltest")]
 _a, sys.argv = sys.argv, sys.argv[:1]
-import run_mpprov as M, gm_objekt, gor_e, speltest  # noqa: E401,E402
+import run_mpprov as M, fonster, gm_objekt, gor_e, speltest  # noqa: E401,E402
 sys.argv = _a
 wb, KIT, PY, WBQ, MOD, skriv = M.wb, M.KIT, M.PY, M.WBQ, M.MOD, M.skriv
 SESSION = M.SESSION = "nordic-flagga"; TMP = ROOT / ".tmp/flagga"; SRC = TMP / "SO_FlaggProv"; PACKAD = ROOT / ".tmp/publik_packad"
@@ -116,7 +116,8 @@ def grip(pid, titelstart, ut):
 
 
 def workbench():
-    r = subprocess.run([PY, str(KIT / "wb.py"), "run", "--plugin", "SO_SpeltestPlugin", "--source", str(ROOT / "tools/speltest/SO_SpeltestPlugin.c"), "--project", str(SRC), "--world", f"{{{VARLD}}}Worlds/SO_Flagg.ent", "--addons-dir", str(PACKAD),
+    with fonster.ensam():
+        r = subprocess.run([PY, str(KIT / "wb.py"), "run", "--plugin", "SO_SpeltestPlugin", "--source", str(ROOT / "tools/speltest/SO_SpeltestPlugin.c"), "--project", str(SRC), "--world", f"{{{VARLD}}}Worlds/SO_Flagg.ent", "--addons-dir", str(PACKAD),
                         "--input", str(TMP / "plan.txt"), "--work", str(TMP / "wb"), "--tag", "[SO]", "--session", SESSION, "--timeout", "400", "--stay-open"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
     m = re.search(r"^pid (\d+)", r.stdout, re.M); print(r.stdout[-1500:], r.stderr[-800:], flush=True)
     if r.returncode or not m:
@@ -152,7 +153,7 @@ def natverk():
 
     def start(n, exe, extra):
         prof[n] = bas / n; prof[n].mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True); return p
+        p = fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True); return p
 
     def vanta(p, n, ok, tid):
         t0, sett = time.time(), 0
