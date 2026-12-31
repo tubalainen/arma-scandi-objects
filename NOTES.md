@@ -949,3 +949,11 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
   Spärren väntar i högst tio minuter och ger sedan felet `Upptaget`, som säger vilken process som är öppen. Den stänger aldrig någon annans fönster. Prov utan spelet: `tools\mpprov\prov_fonster.py`.
 - Servern startas alltid med `ArmaReforgerServerDiag.exe`. Spelets eget program med `-server` öppnar ett fönster och nekas.
 - Prov på server görs med en klient i taget: spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent, och river. Två spelare inne samtidigt provas alltså inte längre.
+
+## Miljöobjekt etapp 3: fel som bilderna från Blender inte visar (ärende 17, 2026-12-31)
+
+- **Spegelvända delar försvinner.** `Matrix.Diagonal((1, 1, -1, 1))` vänder ytorna inåt. Blender ritar båda sidorna, spelet bara framsidan, och `synliga()` i `saga_spel.py` tar dessutom bort dem som dolda. Glasskioskens disk saknades därför helt i spelet. Vänd med `me.flip_normals()` efter en spegling.
+- **Tunt papper och plåt kan försvinna i den enklaste avståndsnivån.** Tre papperslyktor hade 7-8 % av ytan kvar i nivå 2, och små saker byter till den nivån redan på ett par meter. `tools/miljo/lod_yta.py` mäter hur stor del som syns i varje nivå och skriver FEL under 70 %. Steget `niva` i `saga_spel.py` gör om nivåerna utan ny bakning.
+- **Ett barn som är en egen prefab måste få `Hierarchy` i föräldern.** `StaticObject_base.et` har ingen. Utan den hänger barnet kvar i luften när objektet byts ut eller tas bort. `gen_e3.py in` stoppar nu sådana barn, och `e3_prov.py kvar` provar det i spelet.
+- **Granska på 1-2 meters håll i spelet** (`e3_prov.py nara`), inte bara listbilden: alla tre felen fanns i pass 1 och 2 och syntes först i närbilderna.
+- Varor och etiketter i kiosken har en egen texturbild (`Glassvaror`), stora släta ytor i den har låg vikt så att etiketterna får bildpunkterna.
