@@ -16,7 +16,7 @@ def uv(x, z, del_):
 
 
 # dova färger ur verkliga skoljackor, något urblekta (sRGB): tyg, foder, detaljer
-FARG = {"Parkas": ((52, 62, 50), (92, 72, 52), (38, 42, 36)), "Tackjacka": (((34, 41, 56)), (28, 30, 34), (24, 27, 34)), "Skaljacka": ((104, 38, 42), (58, 60, 62), (44, 44, 47)), "Huvtroja": ((118, 119, 120), (128, 129, 130), (96, 97, 99)), "Ullrock": ((112, 92, 68), (62, 50, 44), (70, 56, 42))}
+FARG = {"Parkas": ((58, 64, 52), (92, 72, 52), (38, 42, 36)), "Tackjacka": (((34, 41, 56)), (28, 30, 34), (24, 27, 34)), "Skaljacka": ((98, 44, 45), (58, 60, 62), (44, 44, 47)), "Huvtroja": ((118, 119, 120), (128, 129, 130), (96, 97, 99)), "Ullrock": ((112, 92, 68), (62, 50, 44), (70, 56, 42))}
 
 
 class Duk:
@@ -48,11 +48,11 @@ class Duk:
                     rest = k - L
             m = s.mask(rita, .5); s.H += m * .7 - gaussian_filter(m, 3) * .55; s.C = s.C * (1 - m[..., None] * .5) + np.array(s.f[0], np.float32) * 1.25 * m[..., None] * .5
 
-    def dragkedja(s, x, z0, z1, d=0, br=.011):
+    def dragkedja(s, x, z0, z1, d=0, br=.0062):
         a, b = s.P(x, z0, d), s.P(x, z1, d); w = br * SKALA; band = s.mask(lambda t: t.rectangle([a[0] - w * 1.5, a[1], a[0] + w * 1.5, b[1]], fill=255), .8); s.C = s.C * (1 - band[..., None]) + np.array((30, 30, 32)) * band[..., None]; s.H = s.H * (1 - band) - .8 * band
         def tand(t):
-            for k, y in enumerate(np.arange(a[1], b[1], 3.0)): t.rectangle([a[0] - w * .45 + (2 if k % 2 else -2), y, a[0] + w * .45 + (2 if k % 2 else -2), y + 1.6], fill=255)
-        m = s.mask(tand, .4); s.H += m * 2.6; s.C = s.C * (1 - m[..., None]) + np.array((88, 88, 90)) * m[..., None]; s.M = s.M * (1 - m) + .42 * m; s.M = s.M * (1 - band) + .7 * band
+            for k, y in enumerate(np.arange(a[1], b[1], 2.4)): t.rectangle([a[0] - w * .45 + (2 if k % 2 else -2), y, a[0] + w * .45 + (2 if k % 2 else -2), y + 1.2], fill=255)
+        m = s.mask(tand, .4); s.H += m * 1.1; s.C = s.C * (1 - m[..., None]) + np.array((88, 88, 90)) * m[..., None]; s.M = s.M * (1 - m) + .42 * m; s.M = s.M * (1 - band) + .7 * band
 
     def ficka(s, x, z, w, h, lock=True, d=0, sned=0.):
         pts = [(x - w / 2, z), (x + w / 2, z - sned), (x + w / 2, z - h - sned), (x - w / 2, z - h), (x - w / 2, z)]; m = s.mask(lambda t: t.polygon([s.P(*q, d) for q in pts], fill=255), 2.); s.H += m * 2.6; s.som(pts, d, False)
@@ -75,14 +75,15 @@ def gor(n):
     s = Duk(n); p = s.p; X, Z, D = s.faltet(); K = MO.kontur(p); yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); v = np.radians(p["vinkel"]); dr = np.array([np.cos(v), -np.sin(v)]); axel = np.array([p["bredd"] * .86, -.055]); langs = (np.abs(X) - axel[0]) * dr[0] + (Z - axel[1]) * dr[1]; tvars = (np.abs(X) - axel[0]) * dr[1] - (Z - axel[1]) * dr[0]
     arm = (D < 2) & (np.abs(X) > np.interp(-Z, [.05, .055 + 2 * p["avidd"] + .035, p["langd"]], [p["bredd"] * .84, p["bredd"], p["fall"] + .006])); hojdband = D < 2
     # tyget: väv eller stickning, svag färgskiftning, noppor
-    if n == "Huvtroja": s.H += (np.cos(xx * np.pi / 1.6) * .30 + np.cos((yy + np.abs(((xx / 3.2) % 1) - .5) * 3) * np.pi / 1.7) * .22); s.C *= (1 + .085 * s.brus(.8, 1) + .05 * s.brus(2.2, 2))[..., None]
+    if n == "Huvtroja": s.H += (np.cos(xx * np.pi / 1.6) * .30 + np.cos((yy + np.abs(((xx / 3.2) % 1) - .5) * 3) * np.pi / 1.7) * .22) * .45; s.C *= (1 + .085 * s.brus(.8, 1) + .05 * s.brus(2.2, 2))[..., None]
     elif n == "Ullrock": s.H += s.brus(1.1, 1) * .55 + np.cos((xx + yy) * np.pi / 3.2) * .35; s.C *= (1 + .09 * s.brus(1.0, 1) + .055 * np.cos((xx + yy) * np.pi / 3.2) + .04 * s.brus(5, 2))[..., None]
     elif n == "Tackjacka": s.H += s.brus(1.5, 1) * .10; s.C *= (1 + .012 * s.brus(1.2, 1))[..., None]; s.M += -.24 + .03 * s.brus(20, 3)
-    else: s.H += (np.cos(xx * np.pi / 1.5) + np.cos(yy * np.pi / 1.5)) * .16 + s.brus(1.3, 1) * .16; s.C *= (1 + .03 * s.brus(.9, 1) + .02 * s.brus(3, 2))[..., None]
+    else: s.H += s.brus(.9, 1) * .05 + s.brus(4, 5) * .10; s.C *= (1 + .03 * s.brus(.9, 1) + .02 * s.brus(3, 2))[..., None]
     # skrynklor av användning: små veck som går åt slumpvisa håll, tätast vid armveck
     skr = s.brus(9, 11) * s.brus(26, 12); arv = np.exp(-((langs - p["arm"] * .45) / .07) ** 2) * arm; s.H += np.clip(skr, -2, 2) * 1.1 + arv * np.clip(s.brus(7, 13), -2, 2) * 1.6
+    fallz_ = p["langd"]
     if n == "Tackjacka":                                                                       # kanaler med dun: buktar mellan sömmarna och rynkar mot dem
-        t = np.where(arm, langs, -Z + (D == 2) * .4) / .052; q = np.abs(np.sin(np.pi * t)); s.H += np.sqrt(q) * 17 - 8; nara = np.exp(-(q / .28) ** 2); rynk = gaussian_filter(np.random.default_rng(3).normal(size=(S, S)).astype(np.float32), (9, 2.2)); rynk /= rynk.std(); s.H += nara * rynk * 2.4; lin = np.exp(-(q / .035) ** 2); s.C *= (1 - lin * .45)[..., None]
+        t = np.where(arm, langs, -Z + (D == 2) * .4) / .052; q = np.abs(np.sin(np.pi * t)); dun = np.where(D == 2, .28, 1.) * np.clip((fallz_ + Z) / .03, 0, 1) ** .5; s.H += (np.sqrt(q) * 12 - 6) * dun; nara = np.exp(-(q / .28) ** 2); rynk = gaussian_filter(np.random.default_rng(3).normal(size=(S, S)).astype(np.float32), (9, 2.2)); rynk /= rynk.std(); s.H += nara * rynk * 2.4; lin = np.exp(-(q / .035) ** 2); s.C *= (1 - lin * .45)[..., None]
     halsb = p["hals"]; u0 = -.075
     for d in (0, 1):
         for g in (1, -1):
@@ -98,12 +99,13 @@ def gor(n):
         m = s.mask(lambda t: t.rectangle([*s.P(-.006, u0 - .0), *s.P(.040, fallz + .012)], fill=255), 1.2); s.C *= 1 - (np.clip(gaussian_filter(m, 5) - m, 0, 1) * .6)[..., None]; s.H += m * 2.6; s.som([(.040, u0), (.040, fallz + .012)], 0); [s.knapp(.030, z) for z in np.arange(-.12, fallz + .05, -.088)]
         [s.ficka(g * .135, -.37, .135, .155) for g in (1, -1)]; s.ficka(-.115, -.155, .095, .10); s.som([(-.23, -.30), (.23, -.30)], 1); s.som([(-.23, -.30), (-.02, -.302)], 0, False)
     if n == "Skaljacka":
-        s.dragkedja(0, u0, fallz + .02); s.som([(-.21, -.175), (.21, -.175)], 0); s.som([(-.21, -.165), (.21, -.165)], 1)
+        s.som([(-.21, -.175), (.21, -.175)], 0); s.som([(-.21, -.165), (.21, -.165)], 1)
         ok = (D < 2) & (Z > -.170) & ~arm; s.C = np.where((ok)[..., None], s.C * (np.array(s.f[2]) / np.array(s.f[0])), s.C)                              # mörkare ok
-        for g in (1, -1): s.dragkedja(g * .125, -.36, -.52, br=.007)
+        s.dragkedja(0, u0, fallz + .02)
+        for g in (1, -1): s.dragkedja(g * .125, -.36, -.52, br=.0045)
         band = np.clip(1 - np.abs((langs - p["arm"] * .62) / .0125) ** 12, 0, 1) * arm + np.clip(1 - np.abs((Z + .43) / .0125) ** 12, 0, 1) * ((D == 1) & ~arm)                       # reflexband
         band = gaussian_filter(band.astype(np.float32), .7); s.H += band * 1.5; s.C = s.C * (1 - band[..., None]) + (np.array((150, 152, 150)) * (1 + .05 * np.cos(xx * np.pi / 3) * np.cos(yy * np.pi / 3) - .10 * np.clip(s.brus(6, 21), 0, 2))[..., None]) * band[..., None]; s.M = s.M * (1 - band) + .40 * band
-    if n == "Tackjacka": s.dragkedja(0, u0, fallz + .03); [s.dragkedja(g * .15, -.34, -.45, br=.006) for g in (1, -1)]
+    if n == "Tackjacka": s.dragkedja(0, u0, fallz + .03); [s.dragkedja(g * .15, -.34, -.45, br=.0045) for g in (1, -1)]
     if n == "Huvtroja":
         s.dragkedja(0, u0, fallz + .055)
         for g in (1, -1): pts = [(g * .03, -.33), (g * .115, -.33), (g * .185, -.42), (g * .185, -.50), (g * .03, -.50), (g * .03, -.33)]; m = s.mask(lambda t: t.polygon([s.P(*q) for q in pts], fill=255), 1.5); s.H += m * 2.6; s.som(pts, 0, False)

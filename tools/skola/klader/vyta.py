@@ -24,7 +24,7 @@ class Duk(Y.Duk):
 
 def gor(n):
     s = Duk(n); yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); p = s.p; mork = np.array(s.f[1], np.float32)
-    s.H += (np.sign(np.sin(xx * np.pi / 2.6)) * np.sign(np.sin(yy * np.pi / 2.6))) * .22 + s.brus(1.2, 1) * .15; s.C *= (1 + .035 * np.sign(np.sin(xx * np.pi / 2.6)) * np.sign(np.sin(yy * np.pi / 2.6)) + .025 * s.brus(2, 2))[..., None]
+    s.H += (np.sign(np.sin(xx * np.pi / 2.6)) * np.sign(np.sin(yy * np.pi / 2.6))) * .07 + s.brus(1.2, 1) * .15; s.C *= (1 + .035 * np.sign(np.sin(xx * np.pi / 2.6)) * np.sign(np.sin(yy * np.pi / 2.6)) + .025 * s.brus(2, 2))[..., None]
     s.H += np.clip(s.brus(12, 9) * s.brus(30, 10), -2, 2) * 1.1
     # rygg och remmar i svart nät/skum
     a, b = ORG[1]; r = ((xx > a - 245) & (xx < a + 245) & (yy < 690)).astype(np.float32); rem = ((yy > 1110) & (yy < 1370)).astype(np.float32); nat = np.clip(np.sin(xx * np.pi / 4.2) * np.sin((yy + (xx // 8.4) * 4) * np.pi / 4.2), 0, 1)
@@ -35,7 +35,7 @@ def gor(n):
         m = s.linje(ram, d, 13); m = np.clip(m, 0, 1); s.C = s.C * (1 - m[..., None]) + mork * 1.1 * m[..., None]; s.H += Y.gaussian_filter(m, 2.2) * 3.4; s.som([(q[0] * .955, (q[1] + p["h"] / 2) * .97 - p["h"] / 2) for q in ram], d, False)
     # kilen: dragkedja över överdelen, två löpare, band i kanterna
     n0 = L * .33; w = p["d"]
-    def dk(x0, x1, z, d, br=.010):
+    def dk(x0, x1, z, d, br=.006):
         a, b = s.P(x0, z, d), s.P(x1, z, d); y = a[1]; q = br * SK; band = s.mask(lambda t: t.rectangle([a[0], y - q, b[0], y + q], fill=255), .8); s.C = s.C * (1 - band[..., None]) + mork * .9 * band[..., None]; s.H = s.H * (1 - band) - .8 * band; m = s.mask(lambda t: [t.rectangle([k, y - q * .34 + (2 if j % 2 else -2), k + 1.8, y + q * .34 + (2 if j % 2 else -2)], fill=255) for j, k in enumerate(np.arange(a[0], b[0], 3.4))], .4); s.H += m * 2.6; s.C = s.C * (1 - m[..., None]) + np.array((94, 94, 96)) * m[..., None]; s.M = s.M * (1 - m) + .4 * m
         for g in (-1, 1): s.som([(x0, z + g * br * 1.35), (x1, z + g * br * 1.35)], d, False)
     dk(0, n0, w * .60, 3), dk(L - n0, L, w * .60, 3)

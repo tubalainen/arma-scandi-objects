@@ -16,6 +16,7 @@ egen = lambda r: f"{{{gid(r)}}}{r}"
 PLAT = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")
 MATERIAL, TEX = f"{A}/Data/SO_Skola_Grafik.emat", f"{A}/Data/SO_Skola_Grafik_BCR.edds"
 SLIT = f"{A}/Data/SO_Skola_Slit"
+PBR = {k: f"{A}/Data/SO_Skola_{k[4:].capitalize()}" for k in ("skolbok", "skolplagg")}            # egna atlaser med färg, matthet och normaler (klader\\)
 
 
 def ut(rel, text, klass):
@@ -36,6 +37,7 @@ def fsk():
 if sys.argv[1] == "mats":
     M = {re.match(r"SO_Fsk_(.+)_[0-9A-F]{16}$", s)[1]: s for s in fsk() if s.startswith("SO_Fsk_")}
     M["skolgrafik"], M["skolslit"] = "SO_Skola_Grafik_" + gid(MATERIAL), "SO_Skola_Slit_" + gid(SLIT + ".emat")
+    M.update({k: f"{Path(v).name}_{gid(v + '.emat')}" for k, v in PBR.items()})
     Path(sys.argv[2]).write_text(json.dumps(M)); print(len(M), "material"); GF.write_text(json.dumps(G, indent=1, sort_keys=True)); sys.exit()
 
 INFO, F = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[1]).parent

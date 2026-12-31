@@ -13,6 +13,7 @@ from form import *  # noqa: E402,F401,F403
 from inne import smuts, skruvar, tomt  # noqa: E402,F401
 HERE = Path(__file__).resolve().parent
 form.R.update(json.loads((HERE / "grafik.json").read_text())), form.R.update(json.loads((HERE / "slit.json").read_text()))
+BOK = json.loads((HERE / "klader/bok.json").read_text())
 form.HELA += ("a_Slitage",)
 K_, B_, STAL = "farg:", "bjork", "stal"
 rnd = lambda: form.MOD.rnd.random()
@@ -57,18 +58,31 @@ def dorrslit(sida, k):
         o = 0. if sida > 0 else .004; y *= sida; skolslit("dorr" + n, (x0 + o, y, 0), (x1 - x0, 0, 0), (0, 0, h), (0, -sida if n == "ab"[k] else sida, 0))
 
 
-def ryggsack(x, y, z, f, rz=0):
-    with at(x, y, z, rz=rz):
-        loft([(0, 0, 0, .13, .075), (0, .005, .05, .155, .095), (0, .005, .27, .15, .085), (0, 0, .36, .105, .055)], K_ + f, 14), loft([(0, -.085, .04, .10, .035), (0, -.092, .10, .105, .045), (0, -.085, .19, .095, .03)], K_ + f, 12)
-        ror([(-.05, .03, .35), (0, .03, .405), (.05, .03, .35)], .007, K_ + "svart", 6, .03)
-        for s in (-1, 1): ror([(s * .07, .085, .33), (s * .08, .125, .20), (s * .075, .08, .04)], .010, K_ + "svart", 6, .05)
+def plagg(namn, x, y, z, rz=0, s=1., spegla=False, lod=None):
+    """Tygsimulerat plagg eller väska ur klader\\plagg.npz (näten är bakade, atlasen är SO_Skola_Plagg). Origo = punkten där det hänger."""
+    global PLAGG
+    if PLAGG is None: import numpy as np; PLAGG = dict(np.load(HERE / "klader/plagg.npz"))
+    l = form.LOD if lod is None else lod; P, U, N = (PLAGG[f"{namn}|{k}{l}"].astype(float) for k in "PUN"); m = -1 if spegla else 1
+    with at(x, y, z, rz=rz, s=s):
+        X = T[-1]; R3 = X.to_3x3().normalized()
+        for p, u, n in zip(P.tolist(), U.tolist(), N.tolist()):
+            if spegla: p, u, n = p[::-1], u[::-1], n[::-1]
+            q = [X @ Vector((m * a, b_, c)) for a, b_, c in p]; g = (q[1] - q[0]).cross(q[2] - q[0])
+            if g.length < 1e-10: continue
+            form.MOD.fardiga.append(([form.E(v) for v in q], [tuple(k) for k in u], form.E(g.normalized()), form.MN("skolplagg"), (form.LOD,), [form.E(R3 @ Vector((m * a, b_, c))) for a, b_, c in n]))
 
 
-def troja(x, y, f):
-    """En tröja slängd över stolsryggen."""
-    with at(x, y, 0):
-        loft([(0, -.222, .47, .165, .022), (.006, -.224, .54, .185, .030), (-.004, -.222, .66, .182, .026), (0, -.226, .79, .190, .025), (0, -.226, .828, .176, .017), (0, -.226, .838, .15, .008)], K_ + f, 16)
-        for s in (-1, 1): ror([(s * .165, -.225, .79), (s * .205, -.235, .62), (s * .19, -.215, .44)], .034, K_ + f, 8, .1, 4, r1=.026)
+PLAGG = None
+
+
+def ryggsack(x, y, z, nr=0, rz=0, lut=-9):
+    """Ryggsäck som står på golvet och lutar sig bakåt."""
+    with at(x, y, z + .405, rz=rz, rx=lut): plagg(("Ryggsack", "Ryggsack2")[nr], 0, 0, 0)
+
+
+def troja(x, y, namn, rz=0):
+    """Tröja eller jacka hängd över stolsryggen, axlarna vilar på brickan (simulerad där)."""
+    with at(x, y, .82, rz=rz): plagg(namn + "@stol", 0, -.222, 0, 180)
 
 
 def korg(x, y):
@@ -100,25 +114,75 @@ def ben(w, d, h, f="morkgra"):
     lada(-w / 2 + .06, w / 2 - .06, d / 2 - .062, d / 2 - .038, h - .055, h - .026, K_ + f, .003)
 
 
-def bocker(x, y, z, n=3, rz=0):
-    F = ("bla", "rod", "gron", "brun", "lila", "morkgra", "senap")
+def bokyta(P, ruta_, UV=((0, 0), (1, 0), (1, 1), (0, 1)), ut=None):
+    """Yta ur bokatlasen. P lokalt, ut = en punkt som ytan vänder sig bort från."""
+    a, b, c, d = BOK["rutor"][ruta_]; P = [Vector(p) for p in P]; n = (P[1] - P[0]).cross(P[2] - P[0]).normalized(); m = sum(P, Vector()) / len(P)
+    form.ruta([tuple(p) for p in P], [(a + u * (c - a), b + v * (d - b)) for u, v in UV], "skolbok", tuple(n if n.dot(m - Vector(ut)) > 0 else -n))
+
+
+def bokrygg(i, x, y, z, b, lut=0., liten=False):
+    """En stående bok med ryggen mot +y i y; x = vänster nederkant. lut = lutning åt vänster i radianer. Ger bredden längs hyllan."""
+    t, h = BOK["matt"][f"rygg{i}"]; h = min(h, .245) if liten else h; ca, sa = cos(lut), sin(lut); f = f"rygg{i}"; x += h * sa       # överkanten vilar mot grannen till vänster
+    q = lambda u, v, w: (x + u * ca - v * sa, y - w, z + u * sa + v * ca); m = q(t / 2, h / 2, b / 2)     # noqa: E731
+    if form.LOD == 2: bokyta([q(0, 0, 0), q(t, 0, 0), q(t, h, 0), q(0, h, 0)], f, ut=m)
+    else:
+        for u0, u1, w0, w1 in ((0, .22, .0035, .0006), (.22, .78, .0006, .0006), (.78, 1, .0006, .0035)): bokyta([q(u0 * t, 0, w0), q(u1 * t, 0, w1), q(u1 * t, h, w1), q(u0 * t, h, w0)], f, ((u0, 0), (u1, 0), (u1, 1), (u0, 1)), m)
+    bokyta([q(0, 0, .003), q(0, 0, b), q(0, h, b), q(0, h, .003)], f, ((.10, .02), (.16, .02), (.16, .98), (.10, .98)), m), bokyta([q(t, 0, .003), q(t, 0, b), q(t, h, b), q(t, h, .003)], f, ((.90, .02), (.84, .02), (.84, .98), (.90, .98)), m)
+    if form.LOD == 0:                                                                # pärmarnas kanter och bladen, 3 mm nedsänkta
+        k = .0022; bokyta([q(k, h - .0035, .006), q(t - k, h - .0035, .006), q(t - k, h - .0035, b - .004), q(k, h - .0035, b - .004)], "bladkant", ((0, 0), (0, 1), (1, 1), (1, 0)), m)
+        for u0, u1, w0, w1 in ((0, k, .003, b), (t - k, t, .003, b), (k, t - k, .001, .006)): bokyta([q(u0, h, w0), q(u1, h, w0), q(u1, h, w1), q(u0, h, w1)], f, ((.12, .5), (.16, .5), (.16, .52), (.12, .52)), m)
+    return t * ca + h * sa
+
+
+def larobok(i, x=0, y=0, z=0, rz=0, t=.014, w=.200, h=.281):
+    """Lärobok som ligger, framsidan uppåt och ryggen mot -x: två pärmar, rundad rygg, blad som sitter innanför."""
+    o, k = f"omslag{i}", .0018; c = (0, 0, t / 2); W, H = w / 2, h / 2
     with at(x, y, z, rz=rz):
-        q = 0.
+        bokyta([(-W, -H, t), (W, -H, t), (W, H, t), (-W, H, t)], o, ut=c)
+        kant = ((.02, .955), (.98, .955), (.98, .975), (.02, .975))
+        for z0, z1 in ((t - k, t), (0, k)) if form.LOD < 2 else ((0, t),):
+            for P in (((-W, -H), (W, -H)), ((W, -H), (W, H)), ((W, H), (-W, H))): bokyta([(*P[0], z0), (*P[1], z0), (*P[1], z1), (*P[0], z1)], o, kant, c)
+        R_ = [(-W, 0), (-W - .0022, t * .25), (-W - .0022, t * .75), (-W, t)]
+        for (x0, z0), (x1, z1) in zip(R_, R_[1:]) if form.LOD < 2 else ((R_[0], R_[3]),): bokyta([(x0, -H, z0), (x0, H, z0), (x1, H, z1), (x1, -H, z1)], o, kant, c)
+        if form.LOD < 2:
+            d = .0032
+            for P in (((-W + .001, -H + d), (W - d, -H + d)), ((W - d, -H + d), (W - d, H - d)), ((W - d, H - d), (-W + .001, H - d))): bokyta([(*P[0], k), (*P[1], k), (*P[1], t - k), (*P[0], t - k)], "bladkant", ((0, 0), (1, 0), (1, 1), (0, 1)), c)
+    return t
+
+
+def ark(ruta_, x, y, z, rz=0, w=.205, h=.29, bukt=.012, hjorn=0, tjock=0.):
+    """Papper eller häfte med lyfta hörn, inte en platta."""
+    n = (6, 3, 1)[form.LOD]; f = lambda u, v: bukt * max(0, ((u if hjorn % 2 else 1 - u) + (v if hjorn < 2 else 1 - v) - 1.25) / .75) ** 2 + .0012 * sin(u * 5 + v * 3) ** 2                                # noqa: E731
+    with at(x, y, z, rz=rz):
+        q = lambda u, v, e=0.: ((u - .5) * w, (v - .5) * h, .0006 + tjock + e + f(u, v))     # noqa: E731
         for i in range(n):
-            t = .012 + .014 * rnd()
-            with at((rnd() - .5) * .02, (rnd() - .5) * .02, q, rz=(rnd() - .5) * 24):
-                f = F[int(rnd() * 6)]
-                lada(-.105, .105, -.148, .148, 0, t, K_ + f, .001), lada(-.09, .1085, -.140, .140, .004, t - .004, K_ + "creme", 0)
-            q += t
+            for j in range(n): u0, u1, v0, v1 = i / n, (i + 1) / n, j / n, (j + 1) / n; bokyta([q(u0, v0), q(u1, v0), q(u1, v1), q(u0, v1)], ruta_, ((u0, v0), (u1, v0), (u1, v1), (u0, v1)), (0, 0, -1))
+        if tjock:
+            for i in range(n):
+                e0, e1 = i / n, (i + 1) / n
+                for A_, B__ in (((e0, 0), (e1, 0)), ((e0, 1), (e1, 1)), ((0, e0), (0, e1)), ((1, e0), (1, e1))): bokyta([q(*A_, -tjock), q(*B__, -tjock), q(*B__), q(*A_)], "bladkant", ((0, 0), (1, 0), (1, 1), (0, 1)), (0, 0, 0))
+
+
+def blyerts(x, y, z, rz=0, f="gul", l=.165):
+    """Sexkantig blyertspenna med vässad spets och suddgummi."""
+    with at(x, y, z + .0036, rz=rz):
+        ror([(0, -l / 2, 0), (0, l / 2, 0)], .0036, K_ + f, 6)
+        if form.LOD < 2: ror([(0, l / 2, 0), (0, l / 2 + .016, 0)], .0035, "bjork", 6, r1=.0011), ror([(0, l / 2 + .0155, 0), (0, l / 2 + .0195, 0)], .0011, K_ + "svart", 5, r1=.0003), ror([(0, -l / 2 - .011, 0), (0, -l / 2, 0)], .0037, STAL, 8), ror([(0, -l / 2 - .019, 0), (0, -l / 2 - .011, 0)], .0034, K_ + "rod", 8)
+
+
+def bocker(x, y, z, n=3, rz=0):
+    """En liten trave läroböcker, olika tjocka, lite förskjutna."""
+    with at(x, y, z, rz=rz):
+        q, i = 0., int(rnd() * 12)
+        for k in range(n): q += larobok((i + k * 5) % 12, (rnd() - .5) * .03, (rnd() - .5) * .03, q, (rnd() - .5) * 26, .010 + .010 * rnd()) + .0004
+        if n > 2: ark(f"hafte{i % 4}", (rnd() - .5) * .03, .01, q, 18 * (rnd() - .5), .165, .21, .006, i % 4, .0022)
 
 
 def papper(x, y, z, rz=0, penna=True):
+    """Skrivet blad och ett skrivhäfte."""
     with at(x, y, z, rz=rz):
-        lada(-.105, .105, -.148, .148, 0, .0025, K_ + "creme", 0)
-        if form.LOD == 0:
-            smuts("tusch", (-.09, -.13, .0029), (.18, 0, 0), (0, .26, 0), (0, 0, 1), .1, .6, .1, .8)
-        if penna:
-            ror([(.13, -.08, .005), (.12, .09, .005)], .0042, K_ + "gul", 6)
+        k = int(rnd() * 4); ark("skrivet", 0, 0, 0, 0, bukt=.014, hjorn=k), ark(f"hafte{k}", -.02, -.03, .0022, 11, .165, .21, .007, (k + 1) % 4, .0022) if rnd() < .55 else None
+        if penna: blyerts(.128, .0, 0, 8, ("gul", "rod", "gron", "bla")[k])
 
 
 def bank(v=0, w=1.1, d=.5, h=.72):
@@ -137,15 +201,15 @@ def bank(v=0, w=1.1, d=.5, h=.72):
         x, a, k = ((-.12, .40, 0), (.02, .44, 1), (-.42, .42, 0), (.10, .40, 1))[v]
         skolslit("klotter", (x + a * k, -.23, h + .0012), (a * (1 - 2 * k), 0, 0), (0, a, 0), (0, 0, 1)) if k == 0 else skolslit("klotter", (x, -.23, h + .0012), (a, 0, 0), (0, a, 0), (0, 0, 1), .25, 1, 0, .75)
     if v in (0, 1):
-        ryggsack((.27, -.25)[v], .03, 0, ("bla", "rod")[v], (14, -20)[v])
+        ryggsack((.27, -.25)[v], .03, 0, v, (14, -20)[v])
     if v in (1, 2):
-        i = v - 1; troja((-1, 1)[i] * .265, -d / 2 - .17 + dy[i], ("brun", "morkgra")[i])
+        i = v - 1; troja((-1, 1)[i] * .265, -d / 2 - .17 + dy[i], ("Huvtroja2", "Skaljacka")[i])
     if v == 0:
         bocker(-.32, .04, h, 3, 8), papper(.24, -.04, h, -9)
     elif v == 1:
-        papper(-.25, -.03, h, 6), papper(.30, .0, h, 14, False), pennfodral(.05, .12, h, "rod")
+        papper(-.25, -.03, h, 6), papper(.30, .0, h, 14, False), pennfodral(.05, .12, h)
     elif v == 2:
-        bocker(.33, .05, h, 2, -12), pennfodral(-.30, .10, h, "bla")
+        bocker(.33, .05, h, 2, -12), pennfodral(-.30, .10, h, -20)
     else:                                                                            # NO: stativ, bägare, brännare
         with at(-.28, .06, h):
             lada(-.07, .07, -.05, .05, 0, .012, K_ + "svart", .002), cyl(0, .035, .012, .36, .005, STAL, 8), ror([(0, .035, .24), (0, -.05, .24)], .004, STAL, 6)
@@ -155,10 +219,9 @@ def bank(v=0, w=1.1, d=.5, h=.72):
         papper(.36, -.05, h, 5)
 
 
-def pennfodral(x, y, z, f):
-    with at(x, y, z, rz=12):
-        loft([(-.0, 0, 0, .10, .032), (0, 0, .018, .104, .036), (0, 0, .036, .095, .028)], K_ + f, 12)
-        ror([(-.09, 0, .037), (.09, 0, .037)], .002, STAL, 5)
+def pennfodral(x, y, z, rz=12):
+    """Mjukt pennfodral av tyg med dragkedja, och en penna bredvid."""
+    plagg("Pennfodral", x, y, z, rz), blyerts(x + .02, y - .075, z, rz + 74, "gron")
 
 
 def skapbank(w=1.92, d=.42, H=.98, n=4):
@@ -243,24 +306,12 @@ def bokhylla(v=0, w=.98, H=1.86, d=.30, plan=6):
         lada(-w / 2 + .02, w / 2 - .02, .012, d - .004, z, z + .020, B_, .002, adr=0)
         if p == plan:
             break
-        x, slut = -w / 2 + .03, w / 2 - .04 - rnd() * .34
-        f0 = int(rnd() * 12)
-        form.MOD.slit = False                                                        # böckerna behöver inga nötta kanter
-        while x < slut:
-            t, h, b = .016 + .026 * rnd(), min(dz - .05, .19 + .07 * rnd()), .15 + .06 * rnd()
-            if rnd() < .05:
-                x += .05
-            f = F[(f0 + int(rnd() * 5)) % 12]
-            if form.LOD < 2:
-                lada(x, x + t, d - .03 - b, d - .03 - .008 * rnd(), z + .020, z + .020 + h, K_ + f, 0)
-                if form.LOD == 0:
-                    lada(x + .0045, x + t - .0045, d - .026 - b, d - .044, z + .021 + h - .004, z + .020 + h + .0022, K_ + "creme", 0)
-            x += t + .0012
-        form.MOD.slit = True
-        if form.LOD == 2:
-            lada(-w / 2 + .03, slut, .06, d - .034, z + .020, z + .24, K_ + F[f0], 0)
-        elif slut < w / 2 - .33:                                                     # några böcker ligger
-            bocker(slut + .17, .15, z + .020, 2, 90)
+        x, slut = -w / 2 + .024, w / 2 - .03 - rnd() * .34; i, y0, b0 = int(rnd() * 80), d - .035, .15 + .03 * rnd()
+        while x < slut - .05:
+            i = (i + 1 + int(rnd() * 3)) % 80; r1, r2, r3 = rnd(), rnd(), rnd(); x += bokrygg(i, x, y0 - .012 * r2, z + .020, b0 + .03 * r3, .10 + .12 * r2 if r1 < .05 and x < slut - .15 else 0., True) + .0006 + .0014 * r3
+        a_ = .14 + .14 * rnd()
+        if x + .245 * sin(a_) + .045 < w / 2 - .025: x += bokrygg((i + 7) % 80, x, y0 - .006, z + .020, b0, a_, True)                  # sista boken lutar mot raden
+        if x < w / 2 - .30: q = larobok(i % 12, w / 2 - .155, d / 2, z + .020, 90 + 5 * rnd(), .016, .19, .235); larobok((i + 5) % 12, w / 2 - .161, d / 2, z + .0205 + q, 84, .012, .185, .225)
     kol(-w / 2, w / 2, 0, d, 0, H)
 
 
@@ -415,18 +466,12 @@ def krokrad(v=0):
         ror([(s, .01, 1.52), (s, .25, 1.70)], .008, K_ + "morkgra", 6)
     for i in range(4):
         ror([(-.8, .05 + i * .065, 1.70), (.8, .05 + i * .065, 1.70)], .008, K_ + "morkgra", 8)
-    F = (("bla", "morkgra", "rod", "gron"), ("svart", "orange", "bla", "lila"))[v]
+    H_ = ((("Parkas", 0), ("Skaljacka2", 2), ("Ryggsack", 4), ("Huvtroja", 6)), (("Ullrock", 0), ("Gympapase", 2), ("Tackjacka2", 4), ("Parkas2", 6)))[v]     # några krokar är alltid tomma
     for i in range(8):
-        x = -.70 + i * .2
-        ror([(x, .02, 1.50), (x, .075, 1.485), (x, .085, 1.53)], .0055, STAL, 6, .02)
-        if i in ((0, 2, 5, 6), (1, 3, 4, 7))[v]:
-            k = i % 4
-            loft([(x, .10, 1.47, .035, .025), (x, .10, 1.42, .15, .055), (x, .11, 1.25, .155, .065), (x, .11, 1.02, .16, .07), (x, .11, .84, .165, .072)], K_ + F[k], 14)
-            for s in (-1, 1):
-                ror([(x + s * .135, .11, 1.40), (x + s * .17, .125, 1.18), (x + s * .165, .14, .95)], .042, K_ + F[k], 8, .1, 4, r1=.034)
-            ror([(x, .176, 1.42), (x, .186, .85)], .003, STAL, 5)
-    x = (-.30, .30)[v]
-    loft([(x, .11, .98, .13, .065), (x, .12, 1.04, .15, .09), (x, .12, 1.28, .145, .085), (x, .11, 1.36, .10, .05)], K_ + ("turkos", "rod")[v], 14), ror([(x - .05, .09, 1.35), (x, .085, 1.50), (x + .05, .09, 1.35)], .008, K_ + "svart", 6, .03)
+        x = -.70 + i * .2; ror([(x, .02, 1.50), (x, .062, 1.485), (x, .075, 1.505), (x, .072, 1.525)], .0045, STAL, 6, .015)
+    for n, i in H_:
+        x, z = -.70 + i * .2, 1.497; plagg(n, x, .02, z, rz=(i * 37 % 7) - 3)
+        if n.startswith(("Rygg", "Gymp")) and form.LOD < 2: [ror([(x - .02, .045, z - .012), (x - .012 + e, .066, z + .004), (x + .012 + e, .066, z + .004), (x + .02, .045, z - .012)], .0032, K_ + "svart", 5, .01) for e in (-.003, .003)]
     lada(-.8, .8, .03, .33, .40, .425, B_, .004, adr=0)                               # sittbänk med skohylla
     for s in (-.76, 0, .76):
         lada(s - .012, s + .012, .05, .31, 0, .40, K_ + "morkgra", .003)
