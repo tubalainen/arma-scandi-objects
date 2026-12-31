@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color .92 .92 .91 1
+ BCRMap "{5212D83D56342D1E}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{91A966B59E9C5039}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok_NMO.edds"
+}

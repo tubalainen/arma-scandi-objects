@@ -36,4 +36,24 @@ GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Pro
    Enabled 1
   }
  }
+ {
+  GenericEntity {
+   ID "3CD8BD58E820E864"
+   components {
+    MeshObject "{FC0AB59C1ADD79C5}" {
+     Object "{21D4DB3CA0B5913F}Assets/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_item.xob"
+     Materials {
+      MaterialAssignClass "{64207128BC09CD4F}" {
+       SourceMaterial "Hat_Knitted_01_item"
+       AssignedMaterial "{BD8F9DE2660F5639}Assets/Characters/HeadGear/Hat_Knitted_01/Data/Hat_Knitted_01_brown.emat"
+      }
+     }
+    }
+    Hierarchy "{93A0C34FCB20F83E}" {
+    }
+   }
+   coords 0.41 1.709 0.14
+   angleY 160
+  }
+ }
 }

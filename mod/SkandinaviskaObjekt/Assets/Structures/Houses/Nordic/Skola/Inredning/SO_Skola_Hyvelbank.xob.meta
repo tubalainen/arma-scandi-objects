@@ -23,10 +23,6 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
      AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
     }
-    MaterialAssignClass "{45B1CEF6222E31B8}" {
-     SourceMaterial "SO_Fsk_tra_ED8EF24787E38290"
-     AssignedMaterial "{ED8EF24787E38290}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tra.emat"
-    }
    }
    MeshParams {
     MeshParam Skola_Hyvelbank {
@@ -50,9 +46,6 @@ MetaFileClass {
      Margin 0
     }
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }

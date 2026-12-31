@@ -7,13 +7,13 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
      AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
     }
-    MaterialAssignClass "{694908F3712C3188}" {
-     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
-     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
-    }
     MaterialAssignClass "{9EE5B65FED3631ED}" {
      SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
      AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{5E28389BCE22A15F}" {
+     SourceMaterial "SO_Skola_Bok_90E32D3CA056957B"
+     AssignedMaterial "{90E32D3CA056957B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok.emat"
     }
    }
    MeshParams {
@@ -38,9 +38,6 @@ MetaFileClass {
      Margin 0
     }
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }

@@ -19,6 +19,10 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
      AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
     }
+    MaterialAssignClass "{FAA5BB0DD07E7AE4}" {
+     SourceMaterial "SO_Skola_Plagg_F36DB1F3F673D057"
+     AssignedMaterial "{F36DB1F3F673D057}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Plagg.emat"
+    }
    }
    MeshParams {
     MeshParam Skola_Krokrad_B {
@@ -42,9 +46,6 @@ MetaFileClass {
      Margin 0
     }
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }

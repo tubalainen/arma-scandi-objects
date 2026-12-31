@@ -4,7 +4,7 @@ import numpy as np
 import form
 from form import *  # noqa: F401,F403
 S_ = 4096
-RUTOR = {"lack": (2540, 3450, 340, 200), "gummi": (2540, 3670, 160, 90), "krom": (2720, 3670, 160, 90), "duk": (2720, 3920, 140, 140), "etikett": (2540, 3780, 160, 90), "kemi": (2720, 3780, 160, 90), **{f"sko{i}": (2900, 3440 + i * 218, 1186, 206) for i in range(3)}}
+RUTOR = {"lack": (2540, 3450, 340, 200), "gummi": (2540, 3670, 160, 90), "krom": (2720, 3670, 160, 90), "duk": (2720, 3920, 140, 140), "etikett": (2540, 3780, 160, 90), "kemi": (2720, 3780, 160, 90), "penn": (2100, 1400, 480, 260), **{f"sko{i}": (2900, 3440 + i * 218, 1186, 206) for i in range(3)}}
 
 
 def nat(P, UV, r, ut=None, sluten=False, mat="skolplagg"):
@@ -156,3 +156,18 @@ def kemflaska(x, y, z, k=0, s=1.):
     with at(x, y, z, s=s, rz=20 - 45 * k):
         svarv([(0, .001), (.027, 0), (.0295, .004), (.0295, .088), (.026, .101), (.0125, .112), (.0125, .120)], "farg:brun", 26), cyl(0, 0, .117, .138, .0158, "farg:svart", 22, .002)
         nat([[(.0299 * np.sin(a), -.0299 * np.cos(a), q) for a in np.linspace(-1.05, 1.05, (10, 6, 3)[form.LOD])] for q in (.022, .074)], lambda a, b: (b, a), "kemi", (0, 0, .05))
+
+
+def pennfodral(x, y, z, rz=0):
+    """Mjukt pennfodral av nylon: rund säck som sjunkit ihop, platta sydda ändar, dragkedja längs ryggen med löpare och tamp."""
+    n, m = ((22, 26), (12, 14), (6, 8))[form.LOD]; f = form.MOD.rnd.random() * 6
+    with at(x, y, z, rz=rz):
+        G = []
+        for i in range(n + 1):
+            s = i / n; e = max(0., 1 - abs(2 * s - 1) ** 5) ** .5; b, h = .034 * (.72 + .28 * e) * (1 + .05 * np.sin(s * 9 + f)), .0225 * (.10 + .90 * e) * (1 + .09 * np.sin(s * 13 + f * 2)); rad = []
+            for j in range(m + 1):
+                a = 2 * np.pi * j / m - np.pi / 2; c_, s_ = np.cos(a), np.sin(a); v = b * np.sign(c_) * abs(c_) ** .85; q = h * (1 + np.sign(s_) * abs(s_) ** .8); q += .0016 * np.sin(s * 31 + 2 * a + f) * e * (s_ > -.6) - .0035 * e * np.exp(-((v - .004) / .010) ** 2) * (s_ > 0) * (np.sin(s * 6 + f) > .2); rad.append(((s - .5) * .215, v + .004 * np.sin(s * 5 + f), max(.0004, q)))
+            G.append(rad)
+        nat(G, lambda a, b: (a, b), "penn", None, True)
+        for g in (G[0], G[-1]): c = np.mean(g[:-1], 0); nat([[c] * len(g), g], lambda a, b: (.02 + .02 * a, .2 + .1 * b), "penn", (0, 0, .015), True)
+        if form.LOD < 2: k = int(n * .82); t = G[k][m // 2]; ror([tuple(np.array(t) + (0, 0, .0005)), tuple(np.array(t) + (.012, .002, .0035)), tuple(np.array(t) + (.027, .005, .001))], .0017, "stal", 6, .3)

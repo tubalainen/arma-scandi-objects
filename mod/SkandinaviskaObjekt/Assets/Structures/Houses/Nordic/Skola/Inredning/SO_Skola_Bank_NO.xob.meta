@@ -19,13 +19,17 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
      AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
     }
-    MaterialAssignClass "{309CF72D053D0785}" {
-     SourceMaterial "SO_Fsk_spegel_BB9A175C190CECB3"
-     AssignedMaterial "{BB9A175C190CECB3}Assets/Props/Nordic/Forskola/Data/SO_Fsk_spegel.emat"
-    }
     MaterialAssignClass "{A44964BED6473895}" {
      SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
      AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{BA89D216B3D44E4C}" {
+     SourceMaterial "SO_Skola_Bok_90E32D3CA056957B"
+     AssignedMaterial "{90E32D3CA056957B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok.emat"
+    }
+    MaterialAssignClass "{FA5DE135C7373562}" {
+     SourceMaterial "SO_Skola_Plagg_F36DB1F3F673D057"
+     AssignedMaterial "{F36DB1F3F673D057}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Plagg.emat"
     }
     MaterialAssignClass "{2CAA2557BC9AB9EF}" {
      SourceMaterial "SO_Skola_Slit_E68780344845EC20"
@@ -54,9 +58,6 @@ MetaFileClass {
      Margin 0
     }
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }

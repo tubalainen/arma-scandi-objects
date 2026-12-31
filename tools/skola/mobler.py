@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE.parent / "forskola"))
 import form  # noqa: E402
 from form import *  # noqa: E402,F401,F403
 from inne import smuts, skruvar, tomt  # noqa: E402,F401
-sys.path.insert(0, str(Path(__file__).resolve().parent)); from ting import brannare, hammare, handsag, kantinlock, kemflaska, klubba, pappersboll, saxar, skopar, symaskin, trefot  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from ting import brannare, hammare, handsag, kantinlock, kemflaska, klubba, pappersboll, pennfodral as pennvaska, saxar, skopar, symaskin, trefot  # noqa: E402
 HERE = Path(__file__).resolve().parent
 form.R.update(json.loads((HERE / "grafik.json").read_text())), form.R.update(json.loads((HERE / "slit.json").read_text()))
 BOK = json.loads((HERE / "klader/bok.json").read_text())
@@ -79,11 +79,6 @@ PLAGG = None
 def ryggsack(x, y, z, nr=0, rz=0, lut=-9):
     """Ryggsäck som står på golvet och lutar sig bakåt."""
     with at(x, y, z + .405, rz=rz, rx=lut): plagg(("Ryggsack", "Ryggsack2")[nr], 0, 0, 0)
-
-
-def troja(x, y, namn, rz=0):
-    """Tröja eller jacka hängd över stolsryggen, axlarna vilar på brickan (simulerad där)."""
-    with at(x, y, .82, rz=rz): plagg(namn + "@stol", 0, -.222, 0, 180)
 
 
 def korg(x, y):
@@ -202,8 +197,6 @@ def bank(v=0, w=1.1, d=.5, h=.72):
         skolslit("klotter", (x + a * k, -.23, h + .0012), (a * (1 - 2 * k), 0, 0), (0, a, 0), (0, 0, 1)) if k == 0 else skolslit("klotter", (x, -.23, h + .0012), (a, 0, 0), (0, a, 0), (0, 0, 1), .25, 1, 0, .75)
     if v in (0, 1):
         ryggsack((.27, -.25)[v], .03, 0, v, (14, -20)[v])
-    if v in (1, 2):
-        i = v - 1; troja((-1, 1)[i] * .265, -d / 2 - .17 + dy[i], ("Huvtroja2", "Skaljacka")[i])
     if v == 0:
         bocker(-.32, .04, h, 3, 8), papper(.24, -.04, h, -9)
     elif v == 1:
@@ -217,7 +210,7 @@ def bank(v=0, w=1.1, d=.5, h=.72):
 
 def pennfodral(x, y, z, rz=12):
     """Mjukt pennfodral av tyg med dragkedja, och en penna bredvid."""
-    plagg("Pennfodral", x, y, z, rz), blyerts(x + .02, y - .075, z, rz + 74, "gron")
+    pennvaska(x, y, z, rz), blyerts(x + .02, y - .075, z, rz + 74, "gron")
 
 
 def skapbank(w=1.92, d=.42, H=.98, n=4):
