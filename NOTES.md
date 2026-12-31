@@ -898,3 +898,8 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - Kyrkans korfönster: `kyrka\korfonster.py`, tio rutor som går sönder var för sig. Långhusets fönster är spelets, där hela nedre delen är EN ruta.
 - Rundade prismor med hörnradie 0 ger lock som korsar sig själva; bygget i `bensin.py` stoppar på det.
 - Enforce Script: variabelnamnet `st` ger kompileringsfel (se även Småhus).
+- **`LODFactors`: högre tal = byter till enklare LOD TIDIGARE.** `5 2 1.5 1 1 1` gav bäst resultat för hus och kiosker.
+- **Lutning, första talet i `angles`: plus lyfter framsidan (+Z).** `angles 78` på en gitarr ger halsen uppåt; `-90` vänder en dekal nedåt. `vaggsaker\platt.py` hade fel tecken till 2026-12-31. Lita inte på en egen beräkning av lutning förrän den är jämförd med en bild ur spelet.
+- **Trädörrar inomhus:** `SO_Innerdorr_Tra` ersätter spelets ståldörr `Door_Metal_02` i Radhus_4 och Station_01. Dörrbladets lager är `DoorFireView` och ytmaterialet spelets trä, så kulor går igenom.
+- **Provets kamera och figurer:** hus som provas ska stå på plan mark (`plan_plats` i `tools\nyahus\run_nyahus.py`), annars syns gräs i garagen som inte finns på en rak tomt. Spelets egna prefab saknar GM-fil och måste skapas direkt (prefix `v_` i `prov.py`). En figur i taget i en dörr.
+- `tools\gm\run_gm.py nu uppdatera` byter inte modellen i förhandsbildens poster (`SCR_BasePreviewEntry`): kontrollera dem när en modell i ett hus bytts ut.
