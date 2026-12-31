@@ -307,8 +307,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
    ID "C7F97E304D47D0BC"
-   coords -1.768 3.664 -2.182
-   angles 0 194 0
+   coords -1 3.74 3.205
+   angles 78 0 0
   }
   GenericEntity : "{E5EED95AE7D32F58}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_orange.et" {
    ID "5A1DADF2BBDCA1F1"
@@ -320,14 +320,14 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -1.851 3.665 1.237
    angles 0 185 0
   }
-  GenericEntity : "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et" {
-   ID "67A497B460C64E89"
-   coords -2.191 3.16 -0.3
+  GenericEntity : "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et" {
+   ID "C233F3AD1BC19950"
+   coords -2.205 3.16 -0.3
    angles 0 90 0
   }
   GenericEntity : "{8EB2B3B2F3572805}Prefabs/Props/Civilian/AlarmClock_01/AlarmClock_01_red_V1.et" {
    ID "75A3129447D2657C"
-   coords -2.073 4.026 -0.3
+   coords -2.076 3.913 -0.3
    angles 0 90 0
   }
   GenericEntity : "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et" {
@@ -337,7 +337,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{CE763848F6F720AF}Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et" {
    ID "B27B0BB0B85BC75B"
-   coords -1 3.16 2.918
+   coords -0.42 3.16 2.948
    angles 0 180 0
    scale 0.8
   }
@@ -398,18 +398,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 1.35 4.71 3.295
    angles 0 180 0
   }
-  GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
-   ID "8F4D92898F4D8381"
-   coords 1.25 4.61 -3.295
-   angles 0 0 0
-  }
   GenericEntity : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
    ID "A003835FBCEE8754"
    components {
     Hierarchy "{05F8905DE4366864}" {
     }
    }
-   coords -2.268 4.026 -0.416
+   coords -2.27 3.913 -0.416
    angles 0 70 0
   }
   GenericEntity : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {
@@ -418,7 +413,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{1B76F22E53D31A46}" {
     }
    }
-   coords -2.286 4.026 -0.199
+   coords -2.288 3.913 -0.199
    angles 0 105 0
   }
   GenericEntity : "{996DC070C5A96B7B}Prefabs/Props/Naval/NetHanger_01_short.et" {

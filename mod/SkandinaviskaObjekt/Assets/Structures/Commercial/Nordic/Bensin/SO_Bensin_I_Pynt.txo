@@ -46,7 +46,7 @@ $object "" {
    }
    #weight 0
    #material "metal_CE9253778DD8FBDE"
-   #layers "Building"
+   #layers "BuildingFireView"
    $faces {
      0 3 0 1 2
      0 3 0 2 3

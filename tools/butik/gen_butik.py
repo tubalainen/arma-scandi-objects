@@ -17,8 +17,8 @@ AD = "Assets/Structures/Commercial/Nordic/Lanthandel"
 PD = "Prefabs/Structures/Commercial/Nordic"
 INFO = json.loads((HERE / "lanthandel.json").read_text(encoding="utf-8"))
 MATT = json.loads((HERE / "matt.json").read_text(encoding="utf-8"))
-_l = Path(r"Q:\Claude\wb\wb.lock")        # skriv aldrig i mod\ medan någon annan har Workbench öppet
-if _l.exists() and "nordic-butik" not in _l.read_text(encoding="utf-8", errors="replace"):
+_l = Path(r"Q:\Claude\wb\wb.lock")        # skriv aldrig i den delade mod\ medan någon annan har Workbench öppet (en egen arbetskopia är fri, som i gen_bensin.py)
+if ROOT == Path(r"Q:\Claude\skandinaviska objekt") and _l.exists() and "nordic-butik" not in _l.read_text(encoding="utf-8", errors="replace"):
     sys.exit("wb.lock hålls av någon annan, skriver inget: " + _l.read_text(encoding="utf-8", errors="replace")[:80])
 GF = HERE / "guids.json"
 guids = json.loads(GF.read_text()) if GF.exists() else {}
@@ -68,6 +68,8 @@ def rot(lx, lz, yaw):
 BND = {n: v["b"] for n, v in MATT.items()} | {n: b for n, b in INFO["props"].items()}
 BND["A1"] = [-.297, -.421, 0, .297, .421, .002]
 BND["A3"] = [-.1485, -.21, 0, .1485, .21, .002]
+import kundkorg  # noqa: E402
+BND |= kundkorg.MATT
 AFF = {"Midsommar": "A1", "Dansband": "A1", "Norrland": "A1", "Loppis": "A3", "Fika": "A3", "Kraftskiva": "A3", "Allemansratten": "A3"}
 # stationstrådens reklam (A1): platserna är reserverade och kontrolleras, men delarna hängs upp först när prefaben finns på disk
 STN = {"stn:" + n: f"Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_{n}.et" for n in ("Algkaffe", "Lingona", "Polarglass")}
@@ -106,8 +108,8 @@ add("butik", "FireExtinguisher_01", 10.5, 1.2, 270)
 add("butik", S + "Kassa_V", 3.0, -3.9, 0); add("butik", S + "Kassa_H", -.2, -3.9, 0)
 add("butik", "ChairOld_01", 3.74, -4.0, 270); add("butik", "ChairOld_01", -.94, -4.0, 90)
 add("butik", S + "Kioskhylla", 4.95, -3.9, 270, "wall")
-for h in (0, .06, .12):
-    add("butik", "ShoppingBasket_01_red", 7.25, -6.42, 0, h=h)
+add("butik", "SO_Kundkorg_Stall_Rod", 7.36, ZI0 + .012, 0, "wall")      # korgställ mot väggen intill entrén; spelets staplade korgar flimrade (ärende 53)
+add("butik", "-", 0, 0, 0); add("butik", "-", 0, 0, 0)                 # två borttagna korgar: möblernas ID följer ordningen
 add("butik", "NewspaperStand_01", 1.95, -6.48, 0); add("butik", "NewspaperStand_01", 2.6, -6.48, 0)
 add("butik", "Pallet_01", 7.0, -1.2, 0); add("butik", "CardboardBoxStack_01", 7.0, -1.5, 0, h=.142); add("butik", "CardboardBox_03", 7.0, -.82, 90, h=.142)
 for n, z in (("Midsommar", -4.6), ("Dansband", -2.2)):
@@ -166,6 +168,8 @@ for x in (7.0995, 9.0995):       # varorna i kyldiskarna, samma origo som disken
 
 OUTP = []
 for i, (rum, item, x, z, yaw, mode, h) in enumerate(PLAN):
+    if item == "-":
+        continue
     b = BND[AFF[item[4:]] if item.startswith("aff:") else item]
     x0, y0, z0, x1, y1, z1 = b
     if mode == "fridge":                 # dörren är lokal +X
@@ -188,7 +192,7 @@ for i, (rum, item, x, z, yaw, mode, h) in enumerate(PLAN):
         oy = base + h - y0
     pts = [rot(a, c, yaw) for a in (x0, x1) for c in (z0, z1)]
     fp = [ox + min(p[0] for p in pts), ox + max(p[0] for p in pts), oz + min(p[1] for p in pts), oz + max(p[1] for p in pts)]
-    OUTP.append(dict(rum=rum, item=item, pos=[ox, oy, oz], yaw=yaw % 360, fp=fp, y=[oy + y0, oy + y1], b=b))
+    OUTP.append(dict(i=i, rum=rum, item=item, pos=[ox, oy, oz], yaw=yaw % 360, fp=fp, y=[oy + y0, oy + y1], b=b))
 (HERE / "layout.json").write_text(json.dumps(OUTP, indent=0), encoding="utf-8")
 
 # ================================================================== kontroller
@@ -353,7 +357,7 @@ def child(cls, prefab, key, pos, yaw, hier=False):
     return s + (f"   angles 0 {yaw:g} 0\n" if yaw % 360 else "") + "  }\n"
 
 
-REF = {n: v["ref"] for n, v in MATT.items()}
+REF = {n: v["ref"] for n, v in MATT.items()} | {n: kundkorg.ref(n) for n in kundkorg.MATT}
 for n in INFO["props"]:
     rel = f"{PD}/Inredning/{n}.et"
     REF[n] = write(rel, f'''GenericEntity : "{{4CC2C69DE1AEF103}}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {{
@@ -381,7 +385,7 @@ for n in FOTO:
 assert all(o["item"] in REF or "stn:" in o["item"] for o in OUTP)
 LOS = {o["item"]: hier.loose(REF[o["item"]]) for o in OUTP if o["item"] in REF}
 print("egen Hierarchy på:", ", ".join(sorted(k for k, v in LOS.items() if v)))
-furn = "".join(child("GenericEntity", REF[o["item"]], f"furn:{i}", o["pos"], o["yaw"], LOS[o["item"]]) for i, o in enumerate(OUTP) if o["item"] in REF)
+furn = "".join(child("GenericEntity", REF[o["item"]], f"furn:{o['i']}", o["pos"], o["yaw"], LOS[o["item"]]) for o in OUTP if o["item"] in REF)
 rel = f"{PD}/Furniture/SO_Lanthandel_01_furniture_01.et"
 fref = write(rel, 'GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {\n ID "%s"\n components {\n  Hierarchy "{%s}" {\n  }\n }\n {\n%s }\n}\n' % (gid("ent:furnroot"), gid("hier:furnroot"), furn),
              gid("res:" + rel), "EntityPrefabResourceClass")

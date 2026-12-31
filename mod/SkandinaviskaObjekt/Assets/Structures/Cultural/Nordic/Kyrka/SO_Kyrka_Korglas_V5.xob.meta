@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{EB694BF0FBB9AD79}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V5.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1A955128FA156F98}" {
+     SourceMaterial "SO_Kyrka_Korglas"
+     AssignedMaterial "{06D0640F7065E2A2}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Korglas.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kyrka_Korglas_V5 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kyrka_Korglas_V5 {
+     LayerPreset "GlassFire"
+     SurfaceProperties {
+      "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

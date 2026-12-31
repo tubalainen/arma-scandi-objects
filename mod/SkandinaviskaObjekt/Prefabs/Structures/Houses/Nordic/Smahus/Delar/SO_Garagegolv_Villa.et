@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "10A316894B590FE4"
+ components {
+  MeshObject "{C3EE7C177D8C67B7}" {
+   Object "{A29F29FCA1228234}Assets/Structures/Houses/Nordic/Smahus/Garagegolv/SO_Garagegolv_Villa.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{A160FF95D68DB492}" {
+  }
+  RigidBody "{F20C332F9D55981D}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

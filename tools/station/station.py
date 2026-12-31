@@ -9,6 +9,7 @@ import collections, json, math, random, sys
 from pathlib import Path
 import bmesh, bpy
 from mathutils import Euler, Vector
+sys.path.append(str(Path(__file__).resolve().parents[1] / "riktning")); import virke  # noqa: E401,E402,E702
 
 HERE = Path(__file__).resolve().parent
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -429,6 +430,12 @@ for x in (-2.1, 2.1):
 box(-2.04, 2.04, 3.20, 3.36, -6.30, -6.22, "Trim", "01", None, "canopy")
 
 
+# godsmottagningen på gatusidan: vilplan i nivå med golvet så att båda portbladen kan slå ut, två steg ned
+box(11.10, 13.90, -BURY, PT, -4.75, -GZ, ["Plinth", "Plinth", "Plinth", "Edge", "Plinth", None], col="concrete", tag="porch")
+for k in range(2):
+    box(11.10, 13.90, -BURY, PT - (k + 1) * PT / 3, -4.75 - (k + 1) * 0.34, -4.75 - k * 0.34, ["Plinth", "Plinth", "Plinth", "Edge", "Plinth", None], col="concrete", tag="porch")
+
+
 # ------------------------------------------------------------------ perrong
 def platform(x0, x1, z0=Z1, ends=(True, True), z1=PZ1):
     e = [("Plinth" if v else None) for v in ends]
@@ -459,7 +466,7 @@ for x in PX_:
     box(x - 0.13, x + 0.13, PT, PT + 0.05, 7.57, 7.83, "Steel", "01", None, "post")
     prism("x", x - 0.045, x + 0.045, [(Z1 + 0.05, CY(Z1 + 0.05) - 0.14), (8.3, CY(8.3) - 0.14), (8.3, CY(8.3) - 0.001), (Z1 + 0.05, CY(Z1 + 0.05) - 0.001)], "Steel", col=None, tag="canopy")
     for s in (-1, 1):
-        prism("x", x - 0.03, x + 0.03, [(7.7 + s * 0.06, 2.95), (7.7 + s * 0.06, 3.09), (7.7 + s * 0.56, CY(7.7 + s * 0.56) - 0.142), (7.7 + s * 0.44, CY(7.7 + s * 0.44) - 0.142)], "Steel", "01", None, "canopy")
+        prism("x", x - 0.03, x + 0.03, [(7.7 + s * 0.06, 2.95), (7.7 + s * 0.06, 3.09), (7.7 + s * 0.44, CY(7.7 + s * 0.44) - 0.142), (7.7 + s * 0.56, CY(7.7 + s * 0.56) - 0.142)], "Steel", "01", None, "canopy")
 box(X0 + 0.1, X1 - 0.1, CY(7.7) - 0.15 + 0.012, CY(7.76) - 0.002, 7.66, 7.74, "Steel", col=None, tag="canopy")
 
 # ------------------------------------------------------------------ skyltar och klocka
@@ -533,6 +540,9 @@ def B(p):
     return (p[0], p[2], p[1])
 
 
+TRA = {M + k for k in ("Wood", "Panel")}
+
+
 def uvs(pts, n, mat, cell):
     if cell:                                                       # ruta i atlasen: u åt betraktarens höger
         x, y, w, h = ATLAS["cells"][cell]
@@ -569,7 +579,8 @@ def build(name, items, mats, gm=False):
             face.normal_update()
             face.material_index = mats.index(GM[s.col] if gm else m)
             n, loops = face.normal, list(face.loops)
-            for l, uv in zip(loops, uvs([(l.vert.co.x, l.vert.co.z, l.vert.co.y) for l in loops], (n.x, n.z, n.y), m, None if gm else c)):
+            P, N = [(l.vert.co.x, l.vert.co.z, l.vert.co.y) for l in loops], (n.x, n.z, n.y)
+            for l, uv in zip(loops, (virke.uv(s.pts, P, N, UVM[m]) if m in TRA and not c else None) or uvs(P, N, m, None if gm else c)):
                 l[uvl].uv = uv
     bm.to_mesh(me)
     bm.free()

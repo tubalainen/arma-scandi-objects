@@ -90,7 +90,7 @@ class Tool:
         x1, y1, z1 = hi
         c = [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1), (x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)]
         ob(f"UTM_{s.name}", [([c[i] for i in q], "wood_EA270CE454C419FD", None) for q in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (0, 3, 7, 4), (1, 2, 6, 5))],
-           ["wood_EA270CE454C419FD"])["usage"] = "Building"
+           ["wood_EA270CE454C419FD"])["usage"] = "BuildingFireView"
         for o in bpy.data.objects:
             o.select_set(True)
         bpy.ops.export_scene.fbx(filepath=f"{OUT}/SO_{s.name}.fbx", use_selection=True, object_types={"MESH"}, use_custom_props=True, add_leaf_bones=False,

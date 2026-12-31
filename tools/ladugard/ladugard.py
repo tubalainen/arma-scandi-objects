@@ -132,7 +132,7 @@ for wall, yaw in (("left", 90), ("right", 270)):
     add("window", "w72", wall, 0.0, 7.85, 1.30, 0.72, yaw)
 # dörrar: DoorSet öppnar mot sin lokala +Z (yaw = kompassriktning): ytterdörrar och portar slår utåt
 add("door_ext", "door", "front", -8.35, F0, 1.42, 2.45, 180)
-add("door_ext", "door", "left", 0.0, F0, 1.42, 2.45, 270)
+add("door_ext", "dgate", "left", 0.0, F0, 2.02, 2.45, 270)       # djurens port: två meter bred pardörr (ärende 53)
 GATE_X = 8.0
 add("door_ext", "gate", "front", GATE_X, F0, 4.30, 3.98, 180)
 add("door_ext", "gate", "back", GATE_X, F0, 4.30, 3.98, 0)
@@ -197,10 +197,10 @@ box(XI0, XI1, F0 - 0.5, F0, ZI0, ZI1, FLOOR, col="concrete", tag="golv")
 box(XI0, XP + XPT / 2 + 0.02, CEIL, LOFT, ZI0, ZI1, [RAW, RAW, PLASTER, LOFTM, RAW, RAW], col="floor", tag="golv")
 wall("z", XP, XPT, ZI0, ZI1, F0, CEIL, ops("x3.0"), RAW, PLASTER, 1, edge=BEAM)
 XR = -9.3
-wall("z", XR, 0.12, ZI0, -0.84, F0, CEIL, ops("x-9.3"), PLASTER, PLASTER, 1, col="concrete")
-wall("z", XR, 0.12, 0.84, ZI1, F0, CEIL, ops("x-9.3"), PLASTER, PLASTER, 1, col="concrete")
+wall("z", XR, 0.12, ZI0, -1.06, F0, CEIL, ops("x-9.3"), PLASTER, PLASTER, 1, col="concrete")
+wall("z", XR, 0.12, 1.06, ZI1, F0, CEIL, ops("x-9.3"), PLASTER, PLASTER, 1, col="concrete")
 for s in (-1, 1):
-    a, b = sorted((s * 0.84, s * 0.96))
+    a, b = sorted((s * 1.06, s * 1.18))
     box(XI0, XR - 0.06, F0, CEIL, a, b, PLASTER, col="concrete", tag="vagg")
 
 # ---------------------------------------------------------------- bås
@@ -210,6 +210,10 @@ for s in (-1, 1):
     zz = lambda a, b: sorted((s * a, s * b))              # noqa: E731
     box(SX0, SX1, F0, F0 + 0.06, *zz(1.66, 3.35), FLOOR, 1, "concrete", "bas")
     box(SX0, SX1, F0, F0 + 0.012, *zz(3.40, 3.76), METAL, 1, None)                       # gödselgaller
+    # foderbord i golvnivå framför båsen: gjuten platta, låg kant mot gången och högre mot djuren (ärende 53, i stället för hoar på ben)
+    box(SX0, SX1, F0, F0 + 0.05, *zz(1.08, 1.54), FLOOR, 1, "concrete", "bas")
+    box(SX0, SX1, F0, F0 + 0.10, *zz(1.00, 1.08), FLOOR, 1, "concrete", "bas")
+    box(SX0, SX1, F0, F0 + 0.22, *zz(1.54, 1.63), FLOOR, 1, "concrete", "bas")
     box(-9.2, XP - XPT / 2, CEIL - 0.18, CEIL, *zz(1.62, 1.78), BEAM, 1, None)           # bärlina
     for k in range(NB + 1):
         x = SX0 + k * BW

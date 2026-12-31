@@ -393,7 +393,7 @@ GenericEntity {
   }
   GenericEntity : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
    ID "A2A0C7CB9E65E3BF"
-   coords 4.5 0.129 -0.05
+   coords 4.15 0.121 -0.8
    angles 0 200 0
   }
   GenericEntity : "{B2394E2999BA7062}Prefabs/Props/Nordic/Forskola/SO_Fsk_Bord_Runt.et" {

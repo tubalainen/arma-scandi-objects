@@ -232,7 +232,7 @@ for i, F in enumerate(LEVELS[:-1]):
         rise = (FH / 2) / STEP_N
         for k in range(STEP_N):
             z_a, z_b = sorted((za + k * run, za + (k + 1) * run))
-            box((xa, ya + k * rise - 0.15, z_a), (xb, ya + (k + 1) * rise, z_b),
+            box((xa, ya + k * rise - 0.03, z_a), (xb, ya + (k + 1) * rise, z_b),
                 ["SO_Lamell_Stair"] * 6, lod1=False, col=False)
         ramps.append((xa, xb, za, zb, ya, ya + FH / 2))
 
@@ -249,6 +249,14 @@ def prism(x0, x1, z0, z1, lo0, lo1, hi0, hi1):
 
 
 rail_vis = []
+# trapploppens undersida: slät putsad platta under stegen, 1 cm innanför stegens kant mot trappögat (ärende 53)
+# Går 2 cm in i väggen och bjälklagen, så att inga ytor hamnar i samma plan.
+STAIRP = []
+for xa, xb, za, zb, ya, yb in ramps:
+    e = 0.02 if zb > za else -0.02
+    k = (yb - ya) / (zb - za) * e
+    STAIRP += [(f, "SO_Lamell_IntWall") for f in prism(xa + (0.01 if xa > 0 else -0.02), xb - (0.01 if xb < 0 else -0.02), za - e, zb + e,
+                                                       ya - k - 0.21, yb + k - 0.21, ya - k - 0.02, yb + k - 0.02)]
 # Räcket står i trappögat (x -0.05..0.05), helt fritt från stegen (de slutar vid ±0.05): inga
 # sammanfallande ytor (speltest 2026-12-21: den massiva skivan flimrade mot stegen).
 # Synligt: lodräta balusterpinnar var 12 cm, en lutande underliggare och en handledare på 0.9 m.
@@ -286,6 +294,8 @@ for s_ in (-1, 1):
     for k, h in enumerate((F0 - 0.15, F0 - 0.30)):
         box((sa, -BURY, Z1 + 1.5 + 0.3 * k), (sb, h, Z1 + 1.8 + 0.3 * k), ["SO_Lamell_Plinth"] * 6)
 box((-1.4, -BURY, Z0 - 1.4), (1.4, F0, Z0), ["SO_Lamell_Plinth"] * 6)
+for k, h in enumerate((F0 - 0.15, F0 - 0.30)):                                  # två steg ned till marken (ärende 53)
+    box((-1.4, -BURY, Z0 - 1.72 - 0.32 * k), (1.4, h, Z0 - 1.4 - 0.32 * k), ["SO_Lamell_Plinth"] * 6)
 for F in LEVELS[1:]:
     for s in (-1, 1):
         a, b = sorted((s * 3.0, s * 5.4))
@@ -358,8 +368,9 @@ def build_mesh(name, items, material_names, extra_polys=(), double=True):
             vs = [bm.verts.new(B(*p)) for p in seq]
             f = bm.faces.new(vs)
             f.material_index = material_names.index(mname)
+            s = -1 if mname == "SO_Lamell_Roof" and max(p[2] for p in pts) > 0.01 else 1      # norra takfallet: v pekar uppför taket även där (ärende 53)
             for loop, p in zip(f.loops, seq):
-                loop[uvl].uv = (p[0] / TILE, (p[1] + p[2]) / TILE)
+                loop[uvl].uv = (s * p[0] / TILE, (p[1] + s * p[2]) / TILE)
     bm.normal_update()
     bm.to_mesh(me)
     bm.free()
@@ -534,7 +545,7 @@ ROOFX += CHIM
 roof_extra_col = [(pts, GM["metal"]) for pts, _ in ROOFX]
 print("TAKDETALJER", len(ROOFX) // 6, "lådor; lock topp y", round(max(p[1] for p in _LP), 2))
 
-lod0 = build_mesh("Lamell_LOD0", boxes_lod0, VIS, roof_polys() + RAILP + ROOFX)
+lod0 = build_mesh("Lamell_LOD0", boxes_lod0, VIS, roof_polys() + STAIRP + RAILP + ROOFX)
 _hits = coplanar_report(lod0)
 import collections as _c
 print("COPLANAR", len(_hits), dict(_c.Counter((a, b) for a, b, _ in _hits)))
@@ -573,7 +584,7 @@ for o in openings:
 # LOD1 = som LOD0 men utan trappräckets pinnar: riktiga hål och interiör, så att man ser in genom
 # fönstren även på avstånd (ägaren 2026-12-21: "se igenom fönsterrutor ... precis som på de andra husen").
 # De mörka rutorna (far1) används inte längre; LOD2 (mycket långt bort) behåller karm + mörk ruta.
-lod1 = build_mesh("Lamell_LOD1", boxes_lod0, VIS, roof_polys() + ROOFX)
+lod1 = build_mesh("Lamell_LOD1", boxes_lod0, VIS, roof_polys() + STAIRP + ROOFX)
 shell = [((X0, -BURY, Z0), (X1, F0, Z1), ["SO_Lamell_Plinth"] * 6),
          ((X0, F0, Z0), (X1, TOP, Z1), ["SO_Lamell_Facade"] * 6)]
 # balkongplattor syns också på avstånd
@@ -582,7 +593,7 @@ shell += [b for b in boxes_lod1 if b[0][2] >= Z1 - 1e-6 or b[1][2] <= Z0 + 1e-6]
 # med mörka rutor UTANPÅ fasaden. Fönstren är barn-prefabs som sitter i väggens hål; i LOD2 fanns inga hål,
 # så glaset låg inbäddat i skalet och täcktes av rutan. Nu har LOD2 samma väggar med hål som LOD0 och inga
 # rutor: vanilla-fönstren (barnen, med eget glas och egna LOD:er) syns på alla avstånd, som på vanilla-husen.
-lod2 = build_mesh("Lamell_LOD2", boxes_lod0, VIS, roof_polys() + CHIM)
+lod2 = build_mesh("Lamell_LOD2", boxes_lod0, VIS, roof_polys() + STAIRP + CHIM)
 # Kontroll: ingen yta i någon LOD får ligga i ett fönster- eller dörrhål (då döljs barnfönstrets glas).
 def _blocked(lst):
     n = 0
@@ -607,7 +618,7 @@ print("FARLOD", len(far1), len(far2), "COPLANAR LOD1", len(coplanar_report(lod1)
 col_items = [(mn, mx, GM[c]) for mn, mx, c in boxes_col]
 ramp_polys = []
 for xa, xb, za, zb, ya, yb in ramps:
-    t = 0.15
+    t = 0.21
     p = [(xa, ya, za), (xb, ya, za), (xb, yb, zb), (xa, yb, zb)]
     if zb < za:
         p = p[::-1]

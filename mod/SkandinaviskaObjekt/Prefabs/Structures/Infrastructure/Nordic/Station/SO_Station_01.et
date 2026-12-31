@@ -374,5 +374,15 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    ID "FDA219417013FF18"
    coords 0 0 0
   }
+  GenericEntity : "{4DF93AE3D63F4969}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Visare.et" {
+   ID "7110813D45E2FCE2"
+   coords -3.02 3.18 -6
+   angles 0 270 0
+  }
+  GenericEntity : "{4DF93AE3D63F4969}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Visare.et" {
+   ID "462ECAFD8B1746FE"
+   coords -3.02 3.18 -6
+   angles 0 90 0
+  }
  }
 }

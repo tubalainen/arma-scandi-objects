@@ -1099,6 +1099,17 @@
   ],
   "ref": "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et"
  },
+ "Nightstand_02": {
+  "b": [
+   -0.306,
+   0.0,
+   -0.185,
+   0.306,
+   0.753,
+   0.209
+  ],
+  "ref": "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et"
+ },
  "NoticeBoardCork_01": {
   "b": [
    -0.891,

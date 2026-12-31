@@ -783,7 +783,7 @@ SCR_DestructibleBuildingEntity : "{DA523AC5B35E822C}Prefabs/Structures/Houses/No
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 1.15 0.5 1.9
+     m_vPosition 1.15 0.5 1.52
      m_vAngles 0 30 0
     }
     SCR_BasePreviewEntry "{81FFAB66E2A3303A}" {

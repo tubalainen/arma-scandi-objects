@@ -1,0 +1,45 @@
+MetaFileClass {
+ Name "{A29F29FCA1228234}Assets/Structures/Houses/Nordic/Smahus/Garagegolv/SO_Garagegolv_Villa.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7C19B1AB70F17F3D}" {
+     SourceMaterial "SO_Carport_Slab"
+     AssignedMaterial "{59A06200914B79AD}Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Slab.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Garagegolv_Villa {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Garagegolv_Villa {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Garagegolv_Villa_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

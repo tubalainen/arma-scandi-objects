@@ -1,2 +1,2 @@
-SO_Systembolaget_01: 4303 kontroller, 0 fel, 120 delar
+SO_Systembolaget_01: 4120 kontroller, 0 fel, 118 delar
 SO_Polishus_SE: 6718 kontroller, 0 fel, 150 delar

@@ -1,0 +1,20 @@
+MatPBRBasicGlass {
+ DiffuseIBL 0.9 0.9 0.9 1
+ SpecularIBL 0.6 0.6 0.6 1
+ Cull none
+ Sort translucent
+ SurfaceProperties "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+ SpecularMul 0.11
+ WetnessScale 0
+ BlendMode AlphaBlend
+ CrossFade 0
+ MetalnessScale 0
+ DielectricReflectance 0.076
+ BCRMap "{109CC93DB56A415C}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Korglas_BCR.edds"
+ OpacityMap "{1A67133A5785B477}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Korglas_A.edds"
+ ManualCascadesShadows 1
+ FrontFaceInterior 1
+ FresnelPower 3.04
+ FresnelBias 0.07
+ Backscatterig 0.6
+}

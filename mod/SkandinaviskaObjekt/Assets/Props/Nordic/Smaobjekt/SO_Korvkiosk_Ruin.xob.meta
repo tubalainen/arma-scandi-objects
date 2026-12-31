@@ -11,10 +11,6 @@ MetaFileClass {
      SourceMaterial "SO_Smaobjekt_Golv_2BBF347316F9BD9D"
      AssignedMaterial "{2BBF347316F9BD9D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Golv.emat"
     }
-    MaterialAssignClass "{6B2C95626BE8BEAC}" {
-     SourceMaterial "SO_Smaobjekt_Trim_5894A3FDA4BC5C7F"
-     AssignedMaterial "{5894A3FDA4BC5C7F}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Trim.emat"
-    }
     MaterialAssignClass "{6B2C95626BE8BEAF}" {
      SourceMaterial "SO_Smaobjekt_Panel_A6A6012C3D5F0EDC"
      AssignedMaterial "{A6A6012C3D5F0EDC}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Panel.emat"

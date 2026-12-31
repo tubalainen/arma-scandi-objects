@@ -242,7 +242,7 @@ NEW = {
     "ChairOld_01": "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et",
     "TVSet_01": "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et",
     "Dresser_01": "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et",
-    "Nightstand_01": "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et",
+    "Nightstand_02": "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et",
     "Carpet_01": "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et",
     "PaintingBig_01_V3": "{E0A5A913B93AC7AA}Prefabs/Props/Decorations/Paintings/PaintingBig_01_V3.et",
     "PaintingBig_02_V5": "{32A8909F76A32A71}Prefabs/Props/Decorations/Paintings/PaintingBig_02_V5.et",
@@ -297,8 +297,8 @@ LAYOUT = [
     ("PaintingBig_01_V3", 1.75, 0.45, 90, "wall", ("center", 1.6)),     # bonad vid matplatsen
     # sovrum: dubbelsäng med huvudänden mot gaveln, nattduksbord på båda sidor, garderob, byrå
     ("BedDouble_01", 11.7, -2.5, 270, "wall", "floor"),
-    ("Nightstand_01", 11.7, -4.05, 270, "wall", "floor"),
-    ("Nightstand_01", 11.7, -0.95, 270, "wall", "floor"),
+    ("Nightstand_02", 11.7, -4.05, 270, "wall", "floor"),
+    ("Nightstand_02", 11.7, -0.95, 270, "wall", "floor"),
     ("Carpet_01", 8.9, -2.5, 0, "free", "floor"),
     ("Wardrobe_01", 7.375, 3.0, 90, "wall", "floor"),
     ("Dresser_01", 11.0, 4.7, 180, "wall", "floor"),
@@ -306,8 +306,8 @@ LAYOUT = [
     ("PaintingSmall_02_V7", 11.0, 4.7, 180, "wall", ("center", 1.75)),   # över byrån, inte på fönstret (x 8.75..10.05)
     # småsaker: lampor (bordslampa på sängborden eller golvlampa vid soffan, efter uppmätt höjd),
     # pelargoner på matbordet och byrån, böcker på soffbordet
-    ("LampInterior_01", 11.7, -4.05, 270, "wall", ("on", "Nightstand_01")),
-    ("LampInterior_01", 11.7, -0.95, 270, "wall", ("on", "Nightstand_01")),
+    ("LampInterior_01", 11.7, -4.05, 270, "wall", ("on", "Nightstand_02")),
+    ("LampInterior_01", 11.7, -0.95, 270, "wall", ("on", "Nightstand_02")),
     ("LampInterior_01", 1.75, 4.45, 90, "wall", "floorlamp"),
     # (pelargonerna är balkonglådor 1.37 m breda: inte på borden)
     ("Notebook_01_Stack", 3.5, 2.5, 20, "free", ("on", "TableCoffee_01")),
@@ -315,7 +315,7 @@ LAYOUT = [
     # affisch A1 i sovrummet (mittemot sängen), affisch A3 mellan fönstren i vardagsrummet
     ("Carpet_03_base", 4.1, -1.2, 90, "free", "rug"),
     ("TablePhotoFrame_01_base", 10.7, 4.7, 200, "wall", ("on", "Dresser_01")),
-    ("TablePhotoFrame_01_base", 11.7, -0.95, 250, "wall", ("on", "Nightstand_01")),
+    ("TablePhotoFrame_01_base", 11.7, -0.95, 250, "wall", ("on", "Nightstand_02")),
     ("PosterSingle_A1", 7.375, -2.5, 90, "wall", ("center", 1.55)),
     ("PosterSingle_A3", 4.1, -4.7, 0, "wall", ("center", 1.5)),
 ]
@@ -350,7 +350,7 @@ REKV = {   # vanilla-förälder -> egna varianter per lägenhet
                                 "Foto_Algen", "Foto_Skargarden", "Foto_Lucia", "Foto_GodJul", "Foto_Blabar",
                                 "Foto_Bjorkar", "Foto_Fjall", "Foto_Eka"],          # omgång 3 (bordstavlor) 2026-12-22
     "PosterSingle_A1": ["Affisch_Midsommar", "Affisch_Norrland", "Affisch_Dansband", "Affisch_Nationaldag",
-                        "Affisch_Socialmoderaterna", "Affisch_Arvikafestivalen2004"],
+                        "Affisch_Midsommar", "Affisch_Arvikafestivalen2004"],
     "PosterSingle_A3": ["Affisch_Kraftskiva", "Affisch_Allemansratten", "Affisch_Loppis", "Affisch_Fika",
                         "Affisch_Kraftskiva", "Affisch_Loppis"],
 }
@@ -361,6 +361,8 @@ skipped = set()
 for li, F in enumerate(INFO["levels"]):
     for s in (1, -1):
         for i, (item, x, z, yaw, mode, h) in enumerate(LAYOUT):
+            if item == "PosterSingle_A1" and (li * 2 + (s > 0)) % 3:      # affisch i vart tredje sovrum (ärende 53: för många)
+                continue
             if item not in FURN:
                 skipped.add(item)
                 continue

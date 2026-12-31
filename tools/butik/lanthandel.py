@@ -424,7 +424,7 @@ for _ in range(150):       # tegel och betongbitar
     tilt(ru, (x, y, z), (s, s * .5, s * .7), R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.5, .5), BRICK if R.random() < .75 else CONC)
 tilt(ru, (5.0, .75, -8.7), (5.6, 1.15, .12), .12, 1.1, .05, GREEN)       # nedfallen skylt
 rl = [mesh(f"{N}_Ruin_LOD0", ru)]
-ut = mesh(f"UTM_{N}_Ruin", ru, gm); ut["usage"] = "Building"
+ut = mesh(f"UTM_{N}_Ruin", ru, gm); ut["usage"] = "BuildingFireView"
 report(rl)
 export(N + "_Ruin.fbx", rl + [ut])
 ALL[N + "_Ruin"] = rl[0]

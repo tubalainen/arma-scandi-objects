@@ -26,7 +26,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_Snurra {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }

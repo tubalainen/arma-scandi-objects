@@ -1,11 +1,11 @@
 {
  "tris": {
-  "Station_01_LOD0": 18106,
-  "Station_01_LOD1": 7670,
-  "Station_01_LOD2": 3452,
-  "Station_01_Ruin_LOD0": 7942,
-  "Station_01_Ruin_LOD1": 5338,
-  "Station_01_Ruin_LOD2": 3586,
+  "Station_01_LOD0": 18136,
+  "Station_01_LOD1": 7700,
+  "Station_01_LOD2": 3482,
+  "Station_01_Ruin_LOD0": 7972,
+  "Station_01_Ruin_LOD1": 5368,
+  "Station_01_Ruin_LOD2": 3616,
   "Perrong_20m_LOD0": 2082,
   "Perrong_20m_LOD1": 114,
   "Perrong_20m_LOD2": 64,
@@ -2925,6 +2925,33 @@
    3.42,
    -6.2,
    "post"
+  ],
+  [
+   11.1,
+   -0.8,
+   -4.75,
+   13.9,
+   0.53,
+   -3.4,
+   "porch"
+  ],
+  [
+   11.1,
+   -0.8,
+   -5.09,
+   13.9,
+   0.353,
+   -4.75,
+   "porch"
+  ],
+  [
+   11.1,
+   -0.8,
+   -5.43,
+   13.9,
+   0.177,
+   -5.09,
+   "porch"
   ],
   [
    -20.0,

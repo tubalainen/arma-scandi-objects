@@ -32,15 +32,15 @@ class Mobel(Former):
         w, h = i["m"]
         k = n[:2]
         if "prof" in i:
-            f = lambda l: svarv(i, w, h, ((7, 5)[s.bak], 3, 0)[l], hel and l == 0)
+            f = lambda l: svarv(i, w, h, ((7, 5)[s.bak], 3, 0)[l], hel)
         elif "kont" in i:
-            f = lambda l: kanna(i, w, h, d or {"o_10w40": .11, "o_5w30": .11, "spolar": .13, "doft": .003, "skrapa": .012}.get(n, .062), l)
+            f = lambda l: kanna(i, w, h, d or {"o_10w40": .11, "o_5w30": .11, "spolar": .13, "doft": .003, "skrapa": .012}.get(n, .062), l, n, hel)
         elif n.startswith("ch_") or k == "g_":
-            f = lambda l: kudde(i, w, h, d or (.075 if k == "ch" else .035), ((4, 5), (2, 2), None)[l], 2.2)
+            f = lambda l: kudde(i, w, h, d or (.075 if k == "ch" else .035), ((4, 5), (2, 2), None)[l], 2.2, hel)
         elif k in ("k_", "x_", "t_", "i_") and n != "i_puck":
-            f = lambda l: kudde(i, w, h, d or min(w, h) * .55, ((4, 3), (2, 2), None)[l], 3)
+            f = lambda l: kudde(i, w, h, d or min(w, h) * .55, ((4, 3), (2, 2), None)[l], 3, hel)
         elif n in ("grillkol", "brikett", "ved"):
-            f = lambda l: kudde(i, w, h, d or .15, ((5, 6), (3, 3), None)[l], 4)
+            f = lambda l: kudde(i, w, h, d or .15, ((5, 6), (3, 3), None)[l], 4, hel)
         elif k in ("n_", "m_") and n not in ("m_macka", "m_bag_ost", "m_bag_rak", "m_korv", "m_brat", "m_brod", "m_dammsug", "m_tunn") or n == "i_puck":
             hj = {"n": .022, "i": .018}.get(n[0], {"m_boll": .055, "m_muffin": .055, "m_sallad": .05}.get(n, .035))
             f = lambda l: skiva(i, w, h, hj, (14, 8, 6)[l], n[0] == "m" and n != "m_sallad")
@@ -51,11 +51,11 @@ class Mobel(Former):
         elif n in ("m_macka",):
             f = lambda l: lada(i, w, h, .06, l)
         elif n in ("m_korv", "m_brat", "m_brod", "m_bag_ost", "m_bag_rak", "m_dammsug", "m_tunn"):
-            f = lambda l: kudde(i, w, h, h * .8, ((6, 4), (3, 2), None)[l], 2.5)
+            f = lambda l: kudde(i, w, h, h * .8, ((6, 4), (3, 2), None)[l], 2.5, hel)
         elif k == "s_":
             f = lambda l: strut(i, w, h, (7, 4, 0)[l])
         else:                                                                 # tidningar, kort på krok, lotter
-            f = lambda l: lada(i, w, h, d or .006, l if l else 0)
+            f = lambda l: lada(i, w, h, d or .006, l if l else 0, hel=hel)
         for l in s.lods:
             p, fa, uv = f(l)
             s.lagg((x, y, z), p, fa, uv, mat, (l,), pitch, yaw, roll)
@@ -120,6 +120,7 @@ class Mobel(Former):
     def bygg(s):
         for o in list(bpy.context.scene.objects):
             bpy.data.objects.remove(o)
+        s.isar()
         tri = []
         for l in range(3):
             v, f, u, no, mi, namn = [], [], [], [], [], sorted(s.g[l])
@@ -147,7 +148,7 @@ class Mobel(Former):
             ob = bpy.data.objects.new(me.name, me)
             bpy.context.scene.collection.objects.link(ob)
             tri.append(sum(len(p.vertices) - 2 for p in me.polygons))
-        for nm, us in ((f"UTM_{s.namn}", "Building"),):
+        for nm, us in ((f"UTM_{s.namn}", "BuildingFireView"),):
             v, f, mi = [], [], []
             namn = sorted({c[6] for c in s.col})
             for x0, y0, z0, x1, y1, z1, g in s.col:
@@ -197,24 +198,33 @@ def svarv(i, w, h, seg, hel):
     if seg == 0:
         a = [(r * w, t * h, 0) for t, r in pr] + [(-r * w, t * h, 0) for t, r in reversed(pr)]
         return a, [tuple(range(len(a)))], [U(i, .5 + p[0] / w, p[1] / h) for p in a]
-    n = seg * 2 if hel else seg
+    n = seg
     P, F, T = [], [], []
     for t, r in pr:
-        for k in range(n + (0 if hel else 1)):
+        for k in range(n + 1):
             a = -math.pi / 2 + math.pi * k / seg
             P.append((r * w * S(a), t * h, r * w * C(a)))
             T.append(U(i, .5 + r * S(a) * .985, t))
-    m = n if hel else n + 1
+    m = n + 1
     for j in range(len(pr) - 1):
         for k in range(n):
-            a, b = j * m + k, j * m + (k + 1) % m
+            a, b = j * m + k, j * m + k + 1
             F.append((a, b, b + m, a + m))
-    c = len(P)                                                                 # locket
+    if hel:                                                                    # baksidan: kantens färg fortsätter runt, utan spegelvänd text
+        c = len(P)
+        for t, r in pr:
+            for k in range(m):
+                a = math.pi / 2 + math.pi * k / seg
+                P.append((r * w * S(a), t * h, r * w * C(a)))
+                T.append(U(i, .5 + r * (.86 + .125 * abs(S(a))) * (1 if k * 2 <= seg else -1), t))
+        F += [tuple(c + e for e in f) for f in F[:]]
+    c = len(P)                                                                 # locket: hela varvet, även på varor utan baksida
     t, r = pr[-1]
-    for k in range(m):
-        P.append(P[(len(pr) - 1) * m + k])
-        T.append(U(i, .5 + r * .8 * S(-math.pi / 2 + math.pi * k / seg), .985))
-    F.append(tuple(range(c, c + m)))
+    for k in range(2 * seg):
+        a = -math.pi / 2 + math.pi * k / seg
+        P.append((r * w * S(a), t * h, r * w * C(a)))
+        T.append(U(i, .5 + r * .8 * S(a), .985))
+    F.append(tuple(range(c, c + 2 * seg)))
     return P, F, T
 
 
@@ -224,9 +234,10 @@ def strut(i, w, h, seg):
     return svarv({**i, "prof": [[0, .02], [.93, .47], [1, .5]]}, w, h, seg, False)
 
 
-def kudde(i, w, h, d, nät, p):
+def kudde(i, w, h, d, nät, p, hel=False):
     if nät is None:
-        return ruta(i, w, h, d * .4)
+        a, f, u = ruta(i, w, h, d * .4)
+        return (a + a, f + [(7, 6, 5, 4)], u + [u[1], u[0], u[3], u[2]]) if hel else (a, f, u)
     a, b = nät
     P, F, T = [], [], []
     for j in range(b + 1):
@@ -238,10 +249,10 @@ def kudde(i, w, h, d, nät, p):
             T.append(U(i, (x + 1) / 2 * .98 + .01, (y + 1) / 2 * .99 + .005))
     m = a + 1
     F = [(j * m + k, j * m + k + 1, (j + 1) * m + k + 1, (j + 1) * m + k) for j in range(b) for k in range(a)]
-    n = len(P)                                                                 # baksidan: plattare, speglad kontur
-    if a > 2:
+    n = len(P)                                                                 # baksidan: plattare, samma tryck men rättvänt sett bakifrån
+    if a > 2 or hel:
         P += [(q[0], q[1], -q[2] * .8) for q in P]
-        T += [U(i, .5, .04)] * n if False else T[:n]
+        T += [T[j * m + a - k] for j in range(b + 1) for k in range(m)]
         F += [tuple(n + e for e in reversed(f)) for f in F]
     return P, F, T
 
@@ -267,9 +278,10 @@ def skiva(i, w, h, d, seg, kupol):
     return P, F, T
 
 
-def lada(i, w, h, d, l, nock=0.):
+def lada(i, w, h, d, l, nock=0., hel=False):
     if l == 2:
-        return ruta(i, w, h, d)
+        a, f, u = ruta(i, w, h, d)
+        return (a + a, f + [(7, 6, 5, 4)], u + [u[1], u[0], u[3], u[2]]) if hel else (a, f, u)
     P, F, T = [], [], []
     e = .03
 
@@ -283,6 +295,8 @@ def lada(i, w, h, d, l, nock=0.):
     y4([(-a, 0, d), (a, 0, d), (a, hk, d), (-a, hk, d)], [(0, 0), (1, 0), (1, v), (0, v)])
     y4([(a, 0, d), (a, 0, 0), (a, hk, 0), (a, hk, d)], [(1 - e, .0), (1, 0), (1, v), (1 - e, v)])
     y4([(-a, 0, 0), (-a, 0, d), (-a, hk, d), (-a, hk, 0)], [(0, 0), (e, 0), (e, v), (0, v)])
+    if hel:                                                                    # baksidan, rättvänt tryck
+        y4([(a, 0, 0), (-a, 0, 0), (-a, hk, 0), (a, hk, 0)], [(0, 0), (1, 0), (1, v), (0, v)])
     if nock:                                                                   # mjölkpaketets lutande topp
         y4([(-a, hk, d), (a, hk, d), (a, h, d / 2), (-a, h, d / 2)], [(0, v), (1, v), (1, 1), (0, 1)])
     else:
@@ -290,15 +304,117 @@ def lada(i, w, h, d, l, nock=0.):
     return P, F, T
 
 
-def kanna(i, w, h, d, l):
-    """Dunk med riktig kontur och handtagshål: framsida, fasad kant och sidor."""
+# dunkar med rund kork: korkens bredd (x0, x1), höjden där den börjar, och hur djupet avtar uppåt [(höjd, andel av djupet)]
+DUNK = {"spolar": ((.062, .258), .916, [(.757, 1), (.846, .36), (1, .30)]),
+        **dict.fromkeys(("o_10w40", "o_5w30"), ((.045, .245), .903, [(.66, 1), (1, .46)])),
+        **dict.fromkeys(("o_2takt", "o_15w40"), ((.062, .440), .892, [(.60, 1), (1, .62)]))}
+
+
+def dunk(i, w, h, d, l, namn):
+    """Dunk där skuldran smalnar mot handtaget, korken är rund och baksidan finns."""
+    (c0, c1), yc, djup = DUNK[namn]
+    K = [([(x * w - w / 2, y * h) for x, y in c["p"] if c["hal"] or not (x < c1 + .02 and y > yc + .003)], c["hal"]) for c in i["kont"]]
+    if l:
+        K = [(glesa(p, 5 if hal else 14), hal) for p, hal in K if not hal or w > .15]
+    P, F, T = [], [], []
+    uv = lambda x, y: U(i, x / w + .5, y / h)
+    G = [(0, 1), *djup]
+    Y = [y * h for y, _ in djup[:-1]]
+
+    def dj(y):                                                                 # halva djupet på höjden y
+        for (a, p), (b, q) in zip(G, G[1:]):
+            if y <= b * h + 1e-9:
+                return d / 2 * (p + (q - p) * (y / h - a) / (b - a))
+        return d / 2 * G[-1][1]
+
+    def dela(p):                                                               # nya hörn där djupet bryter
+        ut = []
+        for a, b in zip(p, p[1:] + p[:1]):
+            ut.append(a)
+            for y in sorted((y for y in Y if min(a[1], b[1]) + 1e-6 < y < max(a[1], b[1]) - 1e-6), reverse=a[1] > b[1]):
+                ut.append((a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y))
+        return ut
+
+    def band(p, lo, hi):                                                       # delen av konturen mellan två höjder
+        for y, s in ((lo, 1), (hi, -1)):
+            q = []
+            for a, b in zip(p, p[1:] + p[:1]):
+                da, db = s * (a[1] - y), s * (b[1] - y)
+                if da >= -1e-7:
+                    q.append(a)
+                if da * db < 0 and min(abs(da), abs(db)) > 1e-7:
+                    q.append((a[0] + (b[0] - a[0]) * da / (da - db), y))
+            p = q
+        return p
+    f = .009 if l == 0 else 0
+    fram = []
+    for p, hal in K:
+        o = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))
+        p = dela(p[::-1] if (o < 0) != hal else p)
+        n, inn = len(p), []
+        for k in range(n):
+            (ax, ay), (bx, by), (cx, cy) = p[k - 1], p[k], p[(k + 1) % n]
+            d1, d2 = math.hypot(bx - ax, by - ay) or 1, math.hypot(cx - bx, cy - by) or 1
+            nx, ny = -(by - ay) / d1 - (cy - by) / d2, (bx - ax) / d1 + (cx - bx) / d2
+            q = max(.6, (nx * nx + ny * ny) / 2) or 1
+            g = f * (.45 if hal else 1)
+            inn.append((bx + nx / q * g, by if any(abs(by - y) < 1e-6 for y in Y) else by + ny / q * g))
+        s0 = len(P)
+        lager = [(inn, -1, 0), (p, -1, f), (p, 1, f), (inn, 1, 0)] if f else [(p, -1, 0), (p, 1, 0)]
+        for q, sg, inne in lager:
+            for (x, y), (_, y0) in zip(q, p):
+                P.append((x, y, d / 2 + sg * (dj(y) - inne)))
+                T.append(uv(x, y))
+        for j in range(len(lager) - 1):
+            for k in range(n):
+                a, b = s0 + j * n + k, s0 + j * n + (k + 1) % n
+                F.append((a, b, b + n, a + n))
+        fram.append((inn if f else p, hal))
+    G2 = [0, *Y, h]
+    for lo, hi in zip(G2, G2[1:]):
+        pl = [q if not hal else q for q, hal in ((band(p, lo, hi) if not hal else p, hal) for p, hal in fram if not hal or lo < p[0][1] < hi) if len(q) > 2]
+        for sg in (1, -1):
+            n = len(P)
+            for q in pl:
+                for x, y in q:
+                    P.append((x, y, d / 2 + sg * dj(y)))
+                    T.append(uv(x, y) if sg > 0 else uv(-x if lo == 0 else x, y))                       # baksidan: samma etikett, rättvänd
+            for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in q] for q in pl]):
+                a, b, c = (P[n + k] for k in t)
+                o = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+                if abs(o) > 1e-9:
+                    F.append(tuple(n + k for k in (t if (o > 0) == (sg > 0) else t[::-1])))
+    seg, xm, r = (14, 7)[l], ((c0 + c1) / 2 - .5) * w, (c1 - c0) / 2 * w      # korken
+    ring = [(yc * h - .012, 1.10), (yc * h - .001, 1.10), (yc * h, 1.0), (h - .004, 1.0), (h - .0005, .90)][0 if l == 0 else 2:]
+    s0 = len(P)
+    for y, q in ring:
+        for k in range(seg + 1):
+            a = 2 * math.pi * k / seg
+            P.append((xm + r * q * S(a), y, d / 2 + r * q * C(a)))
+            T.append(uv(xm + r * .92 * S(a), max(y, (yc + .012) * h) if q <= 1 else (yc - .008) * h))
+    for j in range(len(ring) - 1):
+        F += [(s0 + j * (seg + 1) + k, s0 + j * (seg + 1) + k + 1, s0 + (j + 1) * (seg + 1) + k + 1, s0 + (j + 1) * (seg + 1) + k) for k in range(seg)]
+    n = len(P)
+    for k in range(seg):
+        P.append(P[s0 + (len(ring) - 1) * (seg + 1) + k])
+        T.append(uv(xm + r * .5 * S(2 * math.pi * k / seg), .975 * h))
+    F.append(tuple(range(n, n + seg)))
+    return P, F, T
+
+
+def glesa(p, n):
+    p = list(p)
+    while len(p) > n:
+        p.pop(min(range(len(p)), key=lambda k: abs((p[k][0] - p[k - 1][0]) * (p[(k + 1) % len(p)][1] - p[k - 1][1]) - (p[(k + 1) % len(p)][0] - p[k - 1][0]) * (p[k][1] - p[k - 1][1]))))
+    return p
+
+
+def kanna(i, w, h, d, l, namn="", hel=False):
+    """Sak med riktig kontur och handtagshål: framsida, fasad kant och sidor."""
+    if namn in DUNK and l < 2:
+        return dunk(i, w, h, d, l, namn)
     K = [([(x * w - w / 2, y * h) for x, y in c["p"]], c["hal"]) for c in i["kont"]]
     if l:                                                                     # färre hörn på håll
-        def glesa(p, n):
-            p = list(p)
-            while len(p) > n:
-                p.pop(min(range(len(p)), key=lambda k: abs((p[k][0] - p[k - 1][0]) * (p[(k + 1) % len(p)][1] - p[k - 1][1]) - (p[(k + 1) % len(p)][0] - p[k - 1][0]) * (p[k][1] - p[k - 1][1]))))
-            return p
         K = [(glesa(p, (0, 14, 8)[l] if not hal else 5), hal) for p, hal in K if not hal or l == 1 and w > .15]
     f = min(.18 * d, .012) if l == 0 and d > .02 else 0
     P, F, T = [], [], []
@@ -341,6 +457,11 @@ def kanna(i, w, h, d, l):
         o = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
         if abs(o) > 1e-9:
             F.append(tuple(n + k for k in (t if o > 0 else t[::-1])))
+    if hel:                                                                    # baksidan: trycket rättvänt, konturen är ungefär liksidig
+        m = len(P)
+        P += [(x, y, 0) for x, y, _ in P[n:m]]
+        T += [uv(-x, y) for x, y, _ in P[n:m]]
+        F += [tuple(m + k - n for k in reversed(f)) for f in F if min(f) >= n]
     return P, F, T
 
 
@@ -1096,7 +1217,7 @@ def snurra():
                     if q == 0 and m.R.random() < .12:
                         continue
                     lager, m.lods = m.lods, (0, 1, 2) if q == 1 else (0,)
-                    m.vara(i, x + m.R.uniform(-.004, .004), y + .003, .176 - q * .008, m.R.uniform(-2, 2), 5)
+                    m.vara(i, x + m.R.uniform(-.004, .004), y + .003, .176 - q * .008, m.R.uniform(-2, 2), 5, hel=True)
                     m.lods = lager
     m.t = (0, 0, 0)
     m.kol(-.20, .20, 0, 1.65, -.20, .20)

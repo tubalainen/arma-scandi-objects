@@ -288,11 +288,18 @@ P["RakVit"] = stove("SO_Kakelugn_Rak_Vit", "Kakelugn_Rak", {"KakelBand": "Kakel"
 glas = write(f"{PB2}/SO_Telefonkiosk_Glas.et", f'''GenericEntity : "{ref("Prefabs/Structures/Core/DestructibleGlass_Base.et")}" {{
  ID "51C4DA20FAD8904E"
  components {{
-''' + mesh("51C4DA208DB0E200", "Telefonkiosk_Glas", None) + '''  RigidBody "{51C4DA2091875CD5}" {
+''' + mesh("51C4DA208DB0E200", "Telefonkiosk_Glas", None) + f'''  RigidBody "{{51C4DA2091875CD5}}" {{
    ResponseIndex "TinyDestructible"
-  }
- }
-}
+  }}
+  SCR_DestructionMultiPhaseComponent "{{51C4DA20F6C21A24}}" {{
+   m_aDamagePhases {{
+    SCR_DamagePhaseData "{{52B6E4A66D596523}}" {{
+     m_PhaseModel "{refof(f"{A}/SO_Telefonkiosk_Glas_Trasig.xob")}"
+    }}
+   }}
+  }}
+ }}
+}}
 ''', E)
 # egen dörr: gångjärn till vänster sett utifrån, bladet åt +x, öppnas utåt mot -z (vanillas -90 vrider mot +z)
 LJUD = "".join(f'''    SoundPointEventInfo "{{{gid("ljud:" + e)}}}" {{

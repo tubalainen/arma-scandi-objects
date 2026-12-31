@@ -22,7 +22,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_UteSpolar {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
      }

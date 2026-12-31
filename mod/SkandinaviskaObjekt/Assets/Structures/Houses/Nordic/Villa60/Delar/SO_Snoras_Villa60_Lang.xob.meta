@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{35822C90CD43340D}Assets/Structures/Houses/Nordic/Villa60/Delar/SO_Snoras_Villa60_Lang.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{AA7A504186D2EB16}" {
+     SourceMaterial "SO_Smaobjekt_Svart"
+     AssignedMaterial "{6D2BF14FFC8EF3F6}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Svart.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Snoras_Villa60_Lang {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

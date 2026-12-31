@@ -802,17 +802,17 @@
   ]
  ],
  "counts": {
-  "lod0_boxes": 365,
-  "lod1_boxes": 140,
-  "col_boxes": 169,
+  "lod0_boxes": 367,
+  "lod1_boxes": 142,
+  "col_boxes": 171,
   "portals": 57
  },
  "tris": {
-  "Lamell_LOD0": 5352,
-  "Lamell_LOD1": 5040,
-  "Lamell_LOD2": 4752,
-  "UTM_Lamell": 2840,
-  "UTM_Lamell_FireGeo": 2112,
+  "Lamell_LOD0": 5472,
+  "Lamell_LOD1": 5160,
+  "Lamell_LOD2": 4872,
+  "UTM_Lamell": 2864,
+  "UTM_Lamell_FireGeo": 2136,
   "BOXVOL_01": 12,
   "BOXVOL_02": 12,
   "BOXVOL_03": 12,

@@ -61,10 +61,8 @@ def kor(ALLA, natet, kolla, IN, UT, val, lod):
             l = bpy.data.objects.new("l", bpy.data.lights.new("l", "AREA")); l.data.energy, l.data.shape, l.data.size, l.data.size_y, l.data.color, l.location = 46, "RECTANGLE", 1.2, .3, (1, .96, .88), (x, y, H - .05); sc.collection.objects.link(l)
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.6, .7, .9, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .15
     cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.clip_start = .02
-    sc.render.engine = "CYCLES"; p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices()
-    for q in p.devices:
-        q.use = q.type == "OPTIX"
-    sc.cycles.device = "GPU"; sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.transparent_max_bounces = 48, True, 12
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "miljo")); import grafik; grafik.grafikkort(sc)  # noqa: E401,E402,E702
+    sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.transparent_max_bounces = 48, True, 12
     sc.view_settings.view_transform, sc.view_settings.exposure = "Standard", .55
     sc.render.resolution_x, sc.render.resolution_y, sc.render.image_settings.file_format, sc.render.image_settings.quality = 1600, 1000, "JPEG", 93
     UT.mkdir(parents=True, exist_ok=True)

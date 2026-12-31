@@ -298,7 +298,7 @@ SCR_DestructibleBuildingEntity : "{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/
     }
     SCR_BasePreviewEntry "{4AFFD1888F028763}" {
      m_iParentID 27
-     m_Mesh "{326E8B4C5BF46C4B}Assets/Structures/BuildingsParts/Windows/Glass_ChurchSmall_E_74x159/Glass_ChurchSmall_E_74x159_04.xob"
+     m_Mesh "{C041062DED8FE81F}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V1.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -308,7 +308,7 @@ SCR_DestructibleBuildingEntity : "{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/
     }
     SCR_BasePreviewEntry "{EC49CF2420090816}" {
      m_iParentID 27
-     m_Mesh "{F37EE82281D1EA82}Assets/Structures/BuildingsParts/Windows/Glass_ChurchSmall_E_74x159/Glass_ChurchSmall_E_74x159_01.xob"
+     m_Mesh "{E57E04A12E33529E}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V2.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -318,7 +318,7 @@ SCR_DestructibleBuildingEntity : "{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/
     }
     SCR_BasePreviewEntry "{B8D487C94A47FA35}" {
      m_iParentID 27
-     m_Mesh "{B38EC90737CD68C5}Assets/Structures/BuildingsParts/Windows/Glass_ChurchSmall_E_74x159/Glass_ChurchSmall_E_74x159_02.xob"
+     m_Mesh "{85E9933C49E8F20C}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V3.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -328,7 +328,7 @@ SCR_DestructibleBuildingEntity : "{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/
     }
     SCR_BasePreviewEntry "{04EA3CDED212D770}" {
      m_iParentID 27
-     m_Mesh "{4D8E8942C29F0489}Assets/Structures/BuildingsParts/Windows/Glass_ChurchSmall_E_74x159/Glass_ChurchSmall_E_74x159_03.xob"
+     m_Mesh "{72C910FE20112A0F}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V4.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -337,6 +337,66 @@ SCR_DestructibleBuildingEntity : "{CB21B3CCDE70A55C}Prefabs/Structures/Cultural/
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{086AF374A99C02FA}" {
+     m_iParentID 27
+     m_Mesh "{EB694BF0FBB9AD79}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V5.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{41167E599819000D}" {
+     m_iParentID 27
+     m_Mesh "{047AA5CC3083A72C}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_H1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2B4ACCDE3FBDA8A0}" {
+     m_iParentID 27
+     m_Mesh "{78061E7D01F36D6C}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_H2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{3B0C96F0DD41F96A}" {
+     m_iParentID 27
+     m_Mesh "{066131DD01B2F417}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_H3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{275F7F4283CF1FAD}" {
+     m_iParentID 27
+     m_Mesh "{6834A7F703EEAED2}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_H4.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E7793019D558AB78}" {
+     m_iParentID 27
+     m_Mesh "{D9DC73232DECCCD7}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_H5.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E52FA38E718D8C31}" {
      m_iParentID 0
      m_Mesh "{59D0970C09967D48}Assets/Structures/BuildingsParts/Doors/Door_ChurchSmall_01/ChurchSmall_door_right_E.xob"
      m_Flags 0

@@ -179,11 +179,7 @@ for k in range(60):
     a = math.radians(k * 6)
     r0, wd = (108, 13) if k % 5 == 0 else (128, 5)
     d.line((cx + r0 * math.sin(a), cy - r0 * math.cos(a), cx + 144 * math.sin(a), cy - 144 * math.cos(a)), fill=DARK, width=wd)
-for deg, ln, wd in ((63.5, 86, 18), (42, 128, 12)):
-    a = math.radians(deg)
-    d.line((cx - 26 * math.sin(a), cy + 26 * math.cos(a), cx + ln * math.sin(a), cy - ln * math.cos(a)), fill=DARK, width=wd)
-d.line((cx, cy, cx + 100 * math.sin(4.2), cy - 100 * math.cos(4.2)), fill=(200, 30, 30), width=5)
-d.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=(200, 30, 30))
+# visarna är en egen modell som visar speltiden (visare.py)
 for nm, xx, s in (("spar1", 1114, "1"), ("spar2", 1222, "2")):
     x, y, w, h = cell(nm, xx, 1718, 100, 100, BLUE)
     text(x, y, w, h, s, WHITE, 84)

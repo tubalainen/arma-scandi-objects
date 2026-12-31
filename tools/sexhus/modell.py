@@ -248,7 +248,7 @@ def hus(namn):
         x, z = (R.uniform(-X - .8, X + .8), R.choice((-1, 1)) * R.uniform(Z - 1.8, Z + .9)) if R.random() < .6 else (R.uniform(-X + .5, X - .5), R.uniform(-Z + .5, Z - .5))
         tilt(ru, (x, (F0 if abs(z) < zi and abs(x) < xi else 0) + s * .15, z), (s, s * .5, s * .7), R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.5, .5), fas if R.random() < .7 else BET)
     tilt(ru, (ex, .72, -Z - 1.7), (3.8, .8, .12), .12, 1.1, .05, M(BAL[h["land"]]))
-    rl = [mesh(f"{namn}_Ruin_LOD0", ru)]; ut = mesh(f"UTM_{namn}_Ruin", ru, gm); ut["usage"] = "Building"
+    rl = [mesh(f"{namn}_Ruin_LOD0", ru)]; ut = mesh(f"UTM_{namn}_Ruin", ru, gm); ut["usage"] = "BuildingFireView"
     klart(namn + "_Ruin", rl, [ut], namn)
 
 
@@ -614,7 +614,7 @@ def delar():
             bx(-1, .60, -.03, 1, 1.02, .03, m=VIT); bx(-.88, 0, -.3, -.82, .6, .3); bx(.82, 0, -.3, .88, .6, .3)
         else:
             bx(*lo, *hi, m=BET if "Brits" in namn else MSKAP)
-        u = mesh("UTM_" + namn, c, gm); u["usage"] = "Building"
+        u = mesh("UTM_" + namn, c, gm); u["usage"] = "BuildingFireView"
         klart(namn, obs, [u], namn)
         INFO["props"][namn] = [round(v, 3) for v in lo + hi]
 

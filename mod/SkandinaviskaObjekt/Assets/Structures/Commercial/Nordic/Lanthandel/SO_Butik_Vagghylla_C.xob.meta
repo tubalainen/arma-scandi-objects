@@ -3,6 +3,10 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{6B2C9455658B1CD2}" {
+     SourceMaterial "SO_Butik_Skylt"
+     AssignedMaterial "{3A8FAE3805EF8FD2}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Skylt.emat"
+    }
     MaterialAssignClass "{6B2C94556433B612}" {
      SourceMaterial "SO_Butik_Hylla"
      AssignedMaterial "{AED8127684745C40}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Hylla.emat"
@@ -22,7 +26,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Butik_Vagghylla_C {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }

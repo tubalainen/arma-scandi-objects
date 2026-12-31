@@ -79,7 +79,7 @@ lampor(-4.5, 7.6)
 r = Rum(1, -1.4, -1.364, 5.518)
 r.syd("Hylla_Leksaker", 1.35), r.syd("Bokhylla", 2.75), r.syd("Alfabet", 2.45, 1.62)
 r.norr("Lekspis", 1.15), r.norr("Docksang", 2.10), r.norr("Malningar_01", 2.6, 1.55), r.inner("Lashorna", 5.75), r.inner("Veckoschema", 1.28, 1.40)
-r("Hylla_Leksaker_02", 1.0, 3.62, 180), r("Pusselmatta", 3.45, 4.55, 90, .002), r("Dockvagn", 3.05, 6.35, 215), itak("Vimplar", 3.3, 2.2, 90), r.norr("klocka", 3.75, 2.05), r.inner("Hyllplan", 5.75, 1.55), r("Koja", 4.40, .82, 20), r("Tagbana", 3.55, 2.75, 40, .004), r.element(5.32), r("Matta_Bilar", 2.0, 2.0, 90), r("Klossar", 1.75, 2.2, 60, .008), r("Nalle", 2.6, 1.35, 200, .008)
+r("Hylla_Leksaker_02", 1.0, 3.62, 180), r("Pusselmatta", 3.45, 4.55, 90, .002), r("Dockvagn", 3.05, 6.35, 215), itak("Vimplar", 3.3, 2.2, 90), r.norr("klocka", 3.75, 2.05), r.inner("Hyllplan", 5.75, 1.55), r("Koja", 4.40, .82, 20), r("Tagbana", 3.55, 2.75, 40, .004), r.element(5.32), r("Matta_Bilar", 2.0, 2.0, 90), r("Klossar", 1.75, 2.2, 60, .008), r("Nalle", 2.95, .60, 200)
 r.grupp("Bord_Runt", 1.55, 4.75, F4, .30, .62), r.element(1.83), lampor(4.5, .6, 3.8)
 # ---- ateljé
 r = Rum(1, -8.7, -8.682, -1.568)
