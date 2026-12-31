@@ -203,7 +203,7 @@ def fps():
     return K.spel(rensa=False)
 
 
-HART = (1475, 2865)                                                         # flygfältets betong i sydväst, samma yta som serverprovet
+HART = (1475, 2885)                                                         # flygfältets betong i sydväst, samma yta som serverprovet
 
 
 def ljus():
@@ -237,6 +237,16 @@ def nara():
     return K.spel(rensa=False)
 
 
+def kvar():
+    """Blir delar kvar i luften när ett sammansatt objekt tas bort? Byter ut det mot en mursten i taget och listar vad som finns inom 5 m."""
+    A2 = "Prefabs/Structures/Cultural/Nordic/Miljo/SO_"
+    L = ["12000 ut", "1500 tid 14.5", "300 plats T1 %d %d" % HART, f"300 stall T1 205 {K.gref(rel('Gravljus_Vitt'), K.IN)}", "2500 kvar T1 tomt"]
+    for n, r in {**{k: K.gref(rel(KORT[k]), K.IN) for k in ("kraft", "kraftl", "kiosk", "sjo", "jarnt", "vardeld")}, **{k: K.gref(A2 + k + ".et", K.MOD) for k in ("Damm_Nacken", "Svardsbryterskan_Torg")}}.items():
+        L += [f"300 stall T1 205 {r}", f"3500 kvar T1 med_{n}", f"300 bild k_{n}", f"900 stall T1 205 {K.gref(rel('Gravljus_Vitt'), K.IN)}", f"3000 kvar T1 efter_{n}"]
+    bygg(L, ["T1 kiosk 0.6 205"])
+    return K.spel(rensa=False)
+
+
 def foto():
     """Listbilder: ett objekt i taget på samma hårda, plana underlag i klart väder; sjöjungfrun i vattnet."""
     PL = ["T1 kiosk 0.6 205", "V1 sjo -1 0"]
@@ -263,7 +273,7 @@ def nat():
     return K.nat()
 
 
-STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "foto": foto, "nat": nat}
+STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "kvar": kvar, "foto": foto, "nat": nat}
 
 
 def slot(steg, minuter):

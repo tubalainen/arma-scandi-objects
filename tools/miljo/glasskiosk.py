@@ -442,7 +442,10 @@ def luckan(STANGD):
         halva(ram(Vector((xl, YF - .035, OZ1 - .01)) + d * hU, (1, 0, 0), -d), hU)
         for x in (OX0 + .06, OX1 - .06):                                        # stag
             bom((x, YF - .02, OZ1 - .30), Vector((x, YF - .035, OZ1 - .03)) + d * (hU - .06), .012, .012, JARN)
+        fore_d = set(bpy.data.objects)
         halva(ram((xl, YF - .035 - hN, OZ0 - .012), (1, 0, 0), (0, 1, 0)) @ Matrix.Diagonal((1, 1, -1, 1)), hN, DISK)
+        for o in set(bpy.data.objects) - fore_d:                                # speglingen vänder ytorna inåt, och spelet ritar bara framsidor
+            o.data.flip_normals()
         for x in (OX0 + .14, OX1 - .14):
             konsol(ram((x, YF - .03, OZ0 - .052), (0, -1, 0), (0, 0, 1)), .36)
     for o in set(bpy.data.objects) - fore:
@@ -472,6 +475,7 @@ from form import brus3  # noqa: E402
 from glasskiosk_tryck import RUTOR  # noqa: E402
 fore_v = set(bpy.data.objects)
 BANK = enkel("bank", (.27, .23, .165), (.36, .31, .225), .6)
+lada(-BX + .05, BX - .05, YB - .046, YB - .036, GO, VT, INNE, None, 0)        # tät skiva bakom spåren
 for i in range(24):                                                         # bakväggens och sidornas pärlspont, insidan
     x = -BX + .06 + i * .0945
     lada(x, x + .0925, YB - .052, YB - .040, GO, VT, INNE, None, .004)

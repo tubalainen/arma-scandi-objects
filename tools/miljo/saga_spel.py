@@ -84,10 +84,10 @@ KARTA = {
         "GlasL": G(vid(*QL["Lykta"][:2], "glas", ej=()), (48, 48, 48), "glas", M=flytt(*QL["Lykta"]), sot=(.046, .216)), "GlasR": G(vid(*QL["Rund"][:2], "glas", ej=()), (700, 220, 60), "glas", M=flytt(*QL["Rund"]), sot=(.034, .122))},
         modeller={"Gravlykta_Jarn": (("Lykta", "GlasL"), skal("Lykta", 30)), "Gravljus_Vitt": (("Vit",), skal("Vit", 26)), "Gravljus_Rott": (("Rod",), skal("Rod", 26)), "Gravlykta_Rund": (("Rund", "GlasR"), skal("Rund", 28))}),
     "Kraftlyktor": dict(blend="kraftlyktor.blend", px=4096, grupper={
-        **{f"L{i}": G(nara(i), ((3600, 1100, 260) if i in (0, 4) else (4200, 1300, 300)), lage="tat", bur=.006, M=Matrix.Translation((-LX[i], 0, -lina(LX[i]))), ihalig=True, vikt=2.1, lys=lambda P, m: np.where(np.char.startswith(m, "papper"), .55 + .45 * np.exp(-((P[:, 2] + .30) / .11) ** 2), np.where(np.char.startswith(m, "lampa"), 1., 0))) for i in range(5)},
+        **{f"L{i}": G(nara(i), ((3600, 1100, 260) if i in (0, 4) else (4200, 1300, 800)), lage="tat", bur=.006, M=Matrix.Translation((-LX[i], 0, -lina(LX[i]))), ihalig=True, vikt=2.1, lys=lambda P, m: np.where(np.char.startswith(m, "papper"), .55 + .45 * np.exp(-((P[:, 2] + .30) / .11) ** 2), np.where(np.char.startswith(m, "lampa"), 1., 0))) for i in range(5)},
         "Stolpar": G(lambda o, m: m == "stolpe" or m == "rep" and abs(mitt(o).x) > 2.35 or m == "trad" and abs(mitt(o).x) > 2.4, (3600, 1200, 260), M=Matrix.Identity(4), vikt=.6),
         "Lina": G(lambda o, m: matt(o).x > 4 and m in ("rep", "sladd") or m == "rep" and abs(mitt(o).x) < 2.3, (3600, 900, 160), M=Matrix.Identity(4), helt=True, vikt=.3),
-        "Andar": G(lambda o, m: m in ("rep", "trad") and abs(mitt(o).x) > 2.4, (1500, 500, 80), M=Matrix.Identity(4), blend="kraftlyktor_lina.blend", vikt=.3)},
+        "Andar": G(lambda o, m: m in ("rep", "trad") and abs(mitt(o).x) > 2.4, (1500, 500, 220), M=Matrix.Identity(4), blend="kraftlyktor_lina.blend", vikt=.3)},
         modeller={**{f"Kraftlykta_{i + 1}": ((f"L{i}",), None) for i in range(5)}, **{f"Kraftkrok_{i + 1}": ((), krok(f"L{i}")) for i in range(5)}, "Kraftlina_Stolpar": (("Stolpar",), lambda P: [(P["Stolpar"][(P["Stolpar"][:, 0] * s > 2.4) & (abs(P["Stolpar"][:, 0]) < 2.72) & (abs(P["Stolpar"][:, 2]) < .072)], 20, "wood") for s in (1, -1)]),
                   "Kraftlina": (("Lina",), None), "Kraftlina_Andar": (("Andar",), lambda P: [(P["Andar"][P["Andar"][:, 0] * s > 0], 20, "wood") for s in (1, -1)])}),
     "Kummel": dict(blend="kummel.blend", px=4096, grupper={
@@ -118,8 +118,8 @@ KARTA = {
                   "Glasskiosk_Oppen": (("Oppen",), lambda P: [(P["Oppen"][P["Oppen"][:, 1] > 1.3], 24, "wood"), (P["Oppen"][(P["Oppen"][:, 1] < 1.10)], 24, "wood")]), "Glasskiosk_Stangd": (("Stangd",), skal("Stangd", 24, "wood"))}),
 }
 KARTA["Glassvaror"] = dict(blend="glasskiosk_spel.blend", px=2048, grupper={      # allt inne i kiosken: egen texturbild, så att etiketterna går att läsa. Kollisionen för hyllor och frys ligger i huset
-    "Stort": G(lambda o, m: o.name.startswith("varor") and m in ("inne", "bank", "frys", "gra", "tyg"), (3600, 1500, 420), rak=True, vikt=.40, vass=42),
-    "Varor": G(lambda o, m: o.name.startswith("varor") and m not in ("inne", "bank", "frys", "gra", "tyg", "tryck"), (29000, 8000, 1100), vass=42), "Tryck": G(lambda o, m: o.name.startswith("varor") and m == "tryck", (5200, 1700, 420), vikt=1.7, helt=True, vass=42)},
+    "Stort": G(lambda o, m: o.name.startswith("varor") and m in ("inne", "bank", "frys", "gra", "tyg"), (6600, 2400, 420), rak=True, vikt=.40, vass=42),
+    "Varor": G(lambda o, m: o.name.startswith("varor") and m not in ("inne", "bank", "frys", "gra", "tyg", "tryck"), (26000, 7600, 1100), vass=42), "Tryck": G(lambda o, m: o.name.startswith("varor") and m == "tryck", (5200, 1700, 420), vikt=1.7, helt=True, vass=42)},
     modeller={"Glasskiosk_Varor": (("Stort", "Varor", "Tryck"), None)})
 KARTA["Sjojungfru"]["modeller"] = {"Sjojungfru_Figur": (("Kropp", "Har"), None)}
 KARTA["Sjosten"]["modeller"] = {"Sjojungfru": (("Sten", "Tang"), None)}      # kollisionen läggs i export
@@ -343,6 +343,18 @@ def nat():
     print("NAT KLAR", round(time.time() - t0), "s", flush=True)
 
 
+def niva():
+    """Gör om avståndsnivå 1 och 2 från det färdiga nätet: samma UV, så ingen ny bakning behövs."""
+    bpy.ops.wm.open_mainfile(filepath=NAT)
+    for n, g in K["grupper"].items():
+        for l in (1, 2):
+            o = bpy.data.objects[f"{n}_{l}"]
+            o.data = bpy.data.objects[f"{n}_0"].data.copy()
+            LS.gles(o, g["tri"][l])
+            print("LOD", n, l, tri(o), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=NAT, compress=True)
+
+
 def baka():
     bpy.ops.wm.open_mainfile(filepath=NAT)
     S = bpy.context.scene
@@ -482,4 +494,4 @@ def export():
 
 
 for s in STEG:
-    {"nat": nat, "baka": baka, "export": export}[s]()
+    {"nat": nat, "niva": niva, "baka": baka, "export": export}[s]()

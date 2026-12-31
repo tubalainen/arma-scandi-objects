@@ -32,10 +32,10 @@ def material():
     basmat = lambda n, extra="": f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n{extra}}}\n'
     lys = lambda n, lv: f' Emissive 1 1 1 1\n EmissiveLV {lv:g}\n EmissiveMap "{egen(trel(n + "_EM"))}"\n'
     for k in BARA:
-        ut(mrel("Sg" + k), basmat("Sg" + k, lys("Sg" + k, 2) if k == "Kraftlyktor" else ""), EM)
+        ut(mrel("Sg" + k), basmat("Sg" + k, lys("Sg" + k, -.5) if k == "Kraftlyktor" else ""), EM)
     genomskin = f' ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n BlendMode AlphaBlend\n'
     if "Gravljus" in BARA:
-        ut(mrel("SgGravljusTand"), basmat("SgGravljus", lys("SgGravljus", 3)), EM)
+        ut(mrel("SgGravljusTand"), basmat("SgGravljus", lys("SgGravljus", -1)), EM)
         ut(mrel("SgSotglas"), f'MatPBRBasic {{\n{genomskin} OpacityMap "{egen(trel("SgSotglas_A"))}"\n BCRMap "{egen(trel("SgSotglas_BCR"))}"\n RoughnessScale 1\n MetalnessScale 0\n}}\n', EM)
     if "Glasskiosk" in BARA:
         ut(mrel("SgGlas"), f'MatPBRBasic {{\n{genomskin} AlphaMul .20\n Color .085 .098 .094 1\n RoughnessScale .16\n MetalnessScale 0\n}}\n', EM)
@@ -82,7 +82,7 @@ def prefabar():
                 f'   coords {" ".join(f"{x:g}" for x in plats)}\n  }}\n')
 
     def foremal(k, rel, plats, vrid=0):
-        return f'  StaticModelEntity : "{egen(rel)}" {{\n   ID "{gid("id:" + k)}"\n   coords {" ".join(f"{x:g}" for x in plats)}\n' + (f"   angles 0 {vrid:g} 0\n" if vrid else "") + "  }\n"
+        return f'  StaticModelEntity : "{egen(rel)}" {{\n   ID "{gid("id:" + k)}"\n   components {{\n    Hierarchy "{{{gid("hi:" + k)}}}" {{\n    }}\n   }}\n   coords {" ".join(f"{x:g}" for x in plats)}\n' + (f"   angles 0 {vrid:g} 0\n" if vrid else "") + "  }\n"
 
     def effekt(k, ptc, plats):
         return f'  ParticleEffectEntity : "{ref("Prefabs/Particles/EnvironmentParticle_Base.et")}" {{\n   ID "{gid("id:" + k)}"\n   coords {" ".join(f"{x:g}" for x in plats)}\n   UseFrameEvent 1\n   EffectPath "{ref(ptc)}"\n  }}\n'
@@ -103,12 +103,12 @@ def prefabar():
             byt = f'   Materials {{\n    MaterialAssignClass "{{{gid("tand:" + n)}}}" {{\n     SourceMaterial "{g.SLOT["SgGravljus"]}"\n     AssignedMaterial "{egen(mrel("SgGravljusTand"))}"\n    }}\n   }}\n'
             obj = f'   Object "{egen(f"{A}/SO_{n}.xob")}"\n'
             assert b.count(obj) == 1
-            ut(pp(n + "_Tand"), med(b.replace(obj, obj + byt), effekt("laga:" + n, "Particles/Enviroment/Lamp_fire_small.ptc", (0, h, 0)) + ljus("ljus:" + n, (0, h + .03, 0), 3, 2.2, VARM), rackvidd(n, RACKVIDD)), ET)
+            ut(pp(n + "_Tand"), med(b.replace(obj, obj + byt), effekt("laga:" + n, "Particles/Enviroment/Lamp_fire_small.ptc", (0, h, 0)) + ljus("ljus:" + n, (0, h + .03, 0), .5, 2.2, VARM), rackvidd(n, RACKVIDD)), ET)
     if har("Kraftlyktor"):
         for i in range(1, 6):
             gunga = f'    SO_LanternSwayComponent "{{{gid(f"sw:{i}")}}}" {{\n    }}\n'
             n = f"Kraftlykta_{i}"
-            ut(pr(n), med(bas(f"Kraftkrok_{i}", 40, **PAPPER), modell("papp:" + n, n, (0, KROKH, 0), komp=gunga) + ljus("ljus:" + n, (0, KROKH - .30, 0), 3, 3, "1 0.70 0.42"), rackvidd(n, RACKVIDD)), ET)
+            ut(pr(n), med(bas(f"Kraftkrok_{i}", 40, **PAPPER), modell("papp:" + n, n, (0, KROKH, 0), komp=gunga) + ljus("ljus:" + n, (0, KROKH - .30, 0), 1, 3, "1 0.70 0.42"), rackvidd(n, RACKVIDD)), ET)
         hang = lambda k: "".join(foremal(f"{k}:l{i}", pr(f"Kraftlykta_{i + 1}"), (-x, HO - SAG * (1 - (x / LL) ** 2) - KROKH, 0)) for i, x in enumerate(LX))
         ut(pr("Kraftlyktor"), med(bas("Kraftlina_Stolpar", 900, **TRA_), modell("lina:stolpar", "Kraftlina") + hang("stolpar")), ET)
         ut(pr("Kraftlyktor_Lina"), med(bas("Kraftlina_Andar", 200, **{**TRA_, "moln": "Wood_Small", "stor": "MediumDestructible"}), modell("lina:fri", "Kraftlina") + hang("fri")), ET)
@@ -144,6 +144,8 @@ def kontroll():
         ids = re.findall(r'\bID "([0-9A-F]{16})"', t)
         if len(ids) != len(set(ids)):
             fel.append(f"{f.name}: samma ID två gånger")
+        if f.suffix == ".et":                                               # ett barn utan Hierarchy blir kvar i luften när objektet flyttas eller tas bort (grundobjekten har ingen)
+            fel += [f"{f.name}: barn utan Hierarchy" for b in re.findall(r"\n  (?=\w).*?\{\n(.*?)\n  \}", t[t.find("\n {\n"):] if "\n {\n" in t else "", re.S) if "Hierarchy" not in b and "EffectPath" not in b]
         for q, p in re.findall(r'"\{([0-9A-F]{16})\}([^"]+)"', t):
             finns = lambda rot: (rot / p).exists() or p.endswith((".edds", ".xob")) and (rot / (p + ".meta")).exists()
             if not (g.R[p] == q if p in g.R else egna.get(p) == q and (finns(g.IN) or finns(g.MOD))):
