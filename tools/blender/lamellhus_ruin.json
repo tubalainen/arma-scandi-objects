@@ -74,11 +74,11 @@
    "h": 1.66
   }
  ],
- "boxes": 344,
+ "boxes": 351,
  "tris": {
-  "LamellRuin_LOD0": 4272,
-  "LamellRuin_LOD1": 4128,
-  "UTM_LamellRuin": 4236,
-  "UTM_LamellRuin_FireGeo": 4236
+  "LamellRuin_LOD0": 4356,
+  "LamellRuin_LOD1": 4212,
+  "UTM_LamellRuin": 4332,
+  "UTM_LamellRuin_FireGeo": 4332
  }
 }

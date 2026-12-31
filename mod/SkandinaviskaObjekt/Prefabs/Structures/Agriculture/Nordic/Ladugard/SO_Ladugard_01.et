@@ -215,7 +215,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords 8.35 0.15 4.9
    angles 0 0 0
   }
-  GenericEntity : "{E7EC6671E87FDFBC}Prefabs/Structures/BuildingParts/Doors/DoorSet_Cowshed_R_EXT_B.et" {
+  GenericEntity : "{D17921489D14C0DA}Prefabs/Structures/Infrastructure/Nordic/Station/SO_Station_Ytterdorr.et" {
    ID "C02E24780D0ED9BE"
    coords 12.9 0.15 0
    angles 0 90 0

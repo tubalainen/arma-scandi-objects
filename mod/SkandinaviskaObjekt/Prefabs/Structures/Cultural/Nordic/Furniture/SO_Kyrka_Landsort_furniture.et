@@ -249,6 +249,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{47F1001F1E64E923}Prefabs/Props/Furniture/ChairDecorative_01/ChairDecorative_01.et" {
    ID "5069481E37AF54DD"
    coords 1.7 0.192 -9.3
+   angles 0 224 0
   }
   GenericEntity : "{47F1001F1E64E923}Prefabs/Props/Furniture/ChairDecorative_01/ChairDecorative_01.et" {
    ID "C6D0DFB65CAAB7F6"

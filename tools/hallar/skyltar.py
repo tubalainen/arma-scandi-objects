@@ -155,6 +155,15 @@ def kors(d, cx, cy):
     d.rectangle((cx - 420, cy - 130, cx + 420, cy + 130), fill=VIT)
 
 
+def gubbe(d, x, y, s=1):
+    d.ellipse((x - 290 * s, y - 290 * s, x + 290 * s, y + 290 * s), fill=VIT, outline=RO, width=int(48 * s))
+    d.ellipse((x - 38 * s, y - 210 * s, x + 38 * s, y - 134 * s), fill=SV)
+    d.line((x, y - 120 * s, x, y + 40 * s), fill=SV, width=int(76 * s))
+    for a, b in (((0, 30), (-70, 200)), ((0, 30), (80, 200)), ((0, -90), (-110, 10)), ((0, -90), (110, 0))):
+        d.line((x + a[0] * s, y + a[1] * s, x + b[0] * s, y + b[1] * s), fill=SV, width=int(40 * s))
+    d.line((x - 190 * s, y - 190 * s, x + 190 * s, y + 190 * s), fill=RO, width=int(48 * s))
+
+
 bilder = [
     staende("El", VIT, GUL, ["LIVSFARLIG", "SPÄNNING"], blixt, SV),
     staende("Utgang", GRON, GRON, ["UTGÅNG"], lambda d, x, y: pil(d, x, y, 430, VIT, -1), VIT),
@@ -166,6 +175,7 @@ bilder = [
     staende("Rokning", VIT, RO, ["RÖKNING OCH", "ÖPPEN ELD", "FÖRBJUDEN"], ejrok, VIT),
     staende("Horselskydd", BLA, BLA, ["ANVÄND", "HÖRSELSKYDD"], kapor, VIT),
     staende("ForstaHjalpen", GRON, GRON, ["FÖRSTA", "HJÄLPEN"], kors, VIT),
+    staende("Obehoriga", VIT, RO, ["TILLTRÄDE", "FÖRBJUDET FÖR", "OBEHÖRIGA"], lambda d, x, y: gubbe(d, x, y, 1.9), VIT),
 ]
 
 
@@ -178,15 +188,6 @@ def liggande(namn, ovre, undre):
         bild(d, 350, (y0 + y1) / 2)
         text(d, (770, y0 + 60, S - 80, y1 - 60), rader, VIT)
     return spara(im, namn, 512, len(namn))
-
-
-def gubbe(d, x, y):
-    d.ellipse((x - 290, y - 290, x + 290, y + 290), fill=VIT, outline=RO, width=48)
-    d.ellipse((x - 38, y - 210, x + 38, y - 134), fill=SV)
-    d.line((x, y - 120, x, y + 40), fill=SV, width=76)
-    for a, b in (((0, 30), (-70, 200)), ((0, 30), (80, 200)), ((0, -90), (-110, 10)), ((0, -90), (110, 0))):
-        d.line((x + a[0], y + a[1], x + b[0], y + b[1]), fill=SV, width=40)
-    d.line((x - 190, y - 190, x + 190, y + 190), fill=RO, width=48)
 
 
 bilder += [

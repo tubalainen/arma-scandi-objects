@@ -311,6 +311,11 @@ def moblering(rel: str) -> tuple[str, list[str]]:
                  + (f'   components {{\n    Hierarchy "{{{gid("hier:inred:" + key)}}}" {{\n    }}\n   }}\n' if a.get("hierarchy") else "")
                  + '  }\n')
     log.append(f'inredning: {len(ADDS)} tillagda')
+    # eget betonggolv i garagedelen (tools\\smahus\\garagegolv.py): allt som står där höjs lika mycket
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parent / "smahus")); import garagegolv  # noqa: E401,E702
+    upp = lambda m: m[0] if float(m[2]) < garagegolv.GOLV["Villa"][0][0] else f"{m[1]}{m[2]} {float(m[3]) + garagegolv.HOJD:g} {m[4]}"  # noqa: E731
+    text, kids = (re.sub(r"(\n\s*coords )(\S+) (\S+) (\S+)", upp, q) for q in (text, kids))
+    kids += f'  GenericEntity : "{garagegolv.filer()["Villa"]}" {{\n   ID "{gid("id:garagegolv")}"\n   coords 0 0 0\n  }}\n'
     t = text.rstrip()
     i = t.rfind("}")
     j = t[:i].rstrip().rfind("}")
@@ -322,6 +327,9 @@ FURN, FLOG = moblering(P + "Furniture/SO_Villa60_furniture_sv.et")
 
 # ------------------------------------------------------------------ hus
 bases = {}
+sys.path.append(str(Path(__file__).resolve().parent / "smahus"))
+import snorasskydd  # noqa: E402
+SNO = snorasskydd.filer()
 for model, src in MODELS.items():
     t = vanilla(src)
     assert OLD_FURN in t, src
@@ -332,6 +340,10 @@ for model, src in MODELS.items():
         d = t.split(vref)
         t = d[0] + "".join((vref if re.search(r'PivotID "(socket_\w+)"', x)[1].startswith("socket_door_internal") else new) + x for x in d[1:])
     t = re.sub(r"AngleRange (-?)1[01]0\b", r"AngleRange \g<1>90", t)          # ägaren 2026-12-28: alla dörrar öppnar 90 grader
+    # rören i snörasskydden: spelets tak har bara fästena (tools\\smahus\\snorasskydd.py)
+    ref = SNO["Snoras_Villa60_Lang" if model == "sr" else "Snoras_Villa60"]
+    i = t.rstrip().rfind("\n }\n}")
+    t = t[:i] + f'\n  GenericEntity : "{ref}" {{\n   ID "{gid("id:snoras:" + model)}"\n   coords 0 0 0\n  }}' + t[i:]
     bases[model] = write(P + f"Base/SO_Villa60_{model}_Sv.et", t, "EntityPrefabResourceClass")
 
 

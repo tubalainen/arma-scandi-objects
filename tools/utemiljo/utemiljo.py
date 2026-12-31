@@ -39,6 +39,9 @@ m.col.append(([[(x, y, z) for x, y in ((-GW / 2, -GH / 2), (GW / 2, -GH / 2), (G
               + [[(x, -GH / 2, -.004), (x, GH / 2, -.004), (x, GH / 2, .004), (x, -GH / 2, .004)] for x in (-GW / 2, GW / 2)]
               + [[(-GW / 2, y, -.004), (GW / 2, y, -.004), (GW / 2, y, .004), (-GW / 2, y, .004)] for y in (-GH / 2, GH / 2)], (0, 0, 0), GM["glass"]))
 m.build()
+m = M("Busskur_Ruta_Trasig")                                               # krossad ruta: bara skärvor kvar i ramen
+m.skarvor(Plan(0, 0, 0, 0), GW, GH, .012, "Glas", "klarglas", fro=5)
+m.build()
 
 # ================================================================== BUSSKUR I GLAS (öppen framsida +Z, ryggen i z = -0,7)
 m = M("Busskur_Glas")
@@ -205,7 +208,7 @@ def igloo(namn, ruta, farg):
         m.ring(p2, .17, .17, .0849, .035, -.04, .100, "Mork")
         m.ruta(p2, .17, .17, .0849, None, .084, "Svart")
     ry = lambda y: .72 + .02 * (y - .10) / .45 if y < .55 else .74 - .02 * (y - .55) / .40      # kroppens radie på höjden y
-    for w, h, ut, inn, mat, rt in ((.78, .478, .005, .035, "Metall", None), (.77, .468, .0075, None, G, ruta)):     # etiketten följer formen
+    for w, h, ut, inn, mat, rt in ((.78, .478, .005, .035, "Metall", None), (.77, .468, .0110, None, G, ruta)):     # etiketten följer formen
         m.valvd(0, 0, [(ry(y) + ut, y) for y in (.70 - h / 2, .55, .70 + h / 2)], 0, -w / 2, w / 2, inn, mat, rt)
     m.build()
 
@@ -316,14 +319,14 @@ for a, b, c, d in ((-xi, hx - hk - .0005, BZ0 - .02, ZB), (hx + hk + .0005, xi, 
 m.box(-xi, xi, BY - .03, BY, BZ0 - .02, ZB, "Tra", (), "wood")
 
 
-def halplatta(pt, r, k, n, z, mat, l, vand):
+def halplatta(pt, r, k, n, z, mat, l, vand, sta=False):
     """Kvadrat med hål: r(t) = hålets radie, k = halva sidan; pt(u, v, d) ger 3D-punkten, vand = normalen utåt."""
     V = [2 * pi * i / n for i in range(n + 1)]
     for a, b in zip(V, V[1:]):
         H = [(r(t) * cos(t), r(t) * sin(t)) for t in (a, b)]
         Y = [(k * cos(t) / max(abs(cos(t)), abs(sin(t))), k * sin(t) / max(abs(cos(t)), abs(sin(t)))) for t in (a, b)]
         P = [H[0], H[1], Y[1], Y[0]]
-        m.face([pt(*p, z) for p in P], [(p[0] / 2, p[1] / 2) for p in P], vand, mat, (l,))
+        m.face([pt(*p, z) for p in P], [(p[sta] / 2, p[not sta] / 2) for p in P], vand, mat, (l,))
     return [(r(t) * cos(t), r(t) * sin(t)) for t in V]
 
 
@@ -361,8 +364,8 @@ for a, b, c, d in ((0, cx - hk, 0, BH), (cx + hk, BW, 0, BH), (cx - hk, cx + hk,
     m.box(a, b, c, d, 0, tj, {"*": "Tra", "-z": "TraRod"}, col="wood")
 for l, n in ((0, 48), (1, 24), (2, 16)):
     pt = lambda u, v, d: (cx + u, cy + v, d)
-    halplatta(pt, hjarta, hk, n, 0, "TraRod", l, (0, 0, -1))
-    H = halplatta(pt, hjarta, hk, n, tj, "Tra", l, (0, 0, 1))
+    halplatta(pt, hjarta, hk, n, 0, "TraRod", l, (0, 0, -1), True)
+    H = halplatta(pt, hjarta, hk, n, tj, "Tra", l, (0, 0, 1), True)
     for p, q in zip(H, H[1:]):
         e = (q[1] - p[1], p[0] - q[0])
         if math.hypot(*e) > 1e-5:                                            # moturs runt hålet: normalen in mot hålets mitt

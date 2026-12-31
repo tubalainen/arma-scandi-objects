@@ -7,5 +7,12 @@ GenericEntity : "{86834A0D5920F32F}Prefabs/Structures/Core/DestructibleGlass_Bas
   RigidBody "{51C4DA2091875CD5}" {
    ResponseIndex "TinyDestructible"
   }
+  SCR_DestructionMultiPhaseComponent "{51C4DA20F6C21A24}" {
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{52B6E4A66D596523}" {
+     m_PhaseModel "{26D23C42AE7D5FCC}Assets/Props/Nordic/Smaobjekt/SO_Telefonkiosk_Glas_Trasig.xob"
+    }
+   }
+  }
  }
 }

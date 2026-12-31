@@ -330,7 +330,7 @@ if VAD == "fbx":
             me.materials.append(bpy.data.materials.get(G[mt]) or bpy.data.materials.new(G[mt]))
         me.polygons.foreach_set("material_index", Mi)
         u = bpy.data.objects.new("UTM_" + m.namn, me)
-        u["usage"] = "Building"
+        u["usage"] = "BuildingFireView"
         bpy.context.scene.collection.objects.link(u)
         for o in bpy.context.scene.objects:
             o.select_set(o in obs + [u])

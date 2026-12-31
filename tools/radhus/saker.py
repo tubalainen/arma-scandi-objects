@@ -30,6 +30,7 @@ W, D, UT, ALT = P.W, P.D, -P.T_EXT, P.D + P.T_EXT
 MID = P.A_U + P.P2                                      # rummens vägg mot hallen
 ON = lambda m, *h: ("on", m, *h)
 # i alla fyra husen
+TAK = 2.86                                             # 20 cm upp i taket: lampan hänger annars i ansiktshöjd (1,87 m)
 BAS = [
     ("PlantRoom_02", 0, 5.95, 6.17, N_, "free", 0),
     ("PotOld_01", 0, 5.68, 3.33, 200, "free", ON("Stove_01")),
@@ -40,13 +41,13 @@ BAS = [
     # dusch över badkaret: väggfäste som i vanilla (origo i väggytan, 0.93 m över golvet), stång längs karet och draperi
     ("Shower", 1, 5.835, 4.22 + 0.30, N_, "free", 0.877), ("Rod", 1, 5.36, 5.25, E_, "free", 2.05),
     # taklampor
-    ("CeilOn", 0, 5.10, 0.95, N_, "free", 2.66), ("Ceil", 0, 1.95, 8.15, N_, "free", 2.66), ("Ceil", 1, 4.90, 8.20, N_, "free", 2.66),
-    ("Ceil", 1, 5.30, 1.80, N_, "free", 2.66), ("Ceil", 1, 0.75, 1.20, N_, "free", 2.66),
+    ("CeilOn", 0, 5.10, 0.95, N_, "free", 2.66), ("Ceil", 0, 1.95, 8.15, N_, "free", TAK), ("Ceil", 1, 4.90, 8.20, N_, "free", TAK),
+    ("Ceil", 1, 5.30, 1.80, N_, "free", TAK), ("Ceil", 1, 0.75, 1.20, N_, "free", TAK),
     ("PaintingSmall", 0, W, 0.95, V_, "wall", ("mid", 1.60)), ("PaintingSmall", 0, 3.35, 5.82, N_, "wall", ("mid", 1.60)),
     ("PaintingSmall", 0, 0.0, 4.60, E_, "wall", ("mid", 3.45)),
     ("BasketLaundry_01", 1, 2.95, 6.28, S_, "wall", 0),
     ("Suitcase_01", 1, 0.40, 8.20, E_, "free", ON("Wardrobe_01", 2.3)),
-    ("Notebook_01_Double", 1, 6.10, 9.60, 250, "free", ON("Nightstand_01", 1.0)),
+    ("Notebook_01_Double", 1, 6.10, 9.58, 250, "free", ON("Nightstand_02", 1.0)),
 ]
 # ett lager per hushåll
 HUS = [
@@ -77,7 +78,7 @@ HUS = [
         ("BreadSlicer_01_blue", 0, 4.95, 3.35, S_, "free", ON("Kitchen_02", 1.25)), ("BeerSet", 0, 5.10, 1.10, 10, "free", ON("TableKitchen_01")),
         ("Speaker", 0, 4.45, 6.05, N_, "free", ON("Bookshelf_01")), ("Speaker", 0, 5.35, 6.05, N_, "free", ON("Bookshelf_01")),
         ("Tape", 0, 4.90, 6.05, N_, "free", ON("Bookshelf_01")), ("SheetMusicBook_E_01_open_V1", 0, 1.95, 7.85, 80, "free", ON("TableCoffee_01")),
-        ("Guitar", 0, 0.52, 7.40, 10, "free", ON("Sofa_01", 0.75)), ("Hide", 1, 4.45, 2.60, E_, "free", 0.01),
+        ("Guitar", 0, 3.95, 5.915, N_, "free", 0.58), ("Hide", 1, 4.45, 2.60, E_, "free", 0.01),
         ("Notebook_01_Open", 1, 2.95, 0.75, 95, "free", ON("Desk_01_short")), ("Dart", 1, 3.40, 4.10, S_, "wall", ("mid", 1.60)),
         ("BlanketO", 1, 0.56, 1.80, N_, "free", ON("Bed_02", 0.75)), ("Shade", 2, 3.05, ALT + 0.30, N_, "free", 0),
         ("Lounger", -1, 1.70, ALT + 4.7, 170, "free", 0), ("WoodKindling_Crate_01", 2, 5.80, ALT + 0.35, N_, "free", 0),
@@ -96,3 +97,4 @@ HUS = [
 GOLV = {"PlantRoom_02", "BasketLaundry_01", "Shade"}   # står på golvet och räknas som hinder
 for _i in range(4):                                      # draperiet ihopdraget vid duschänden
     HUS[_i] += [("CurtainBlue" if _i % 2 == 0 else "CurtainOrange", 1, 5.36, _v, E_, "free", 1.21) for _v in (4.36, 4.55, 4.74)]
+    HUS[_i] += [("Blandare", 0, W - 0.01, 5.05, V_, "wall", 1.068), ("Blandare", 1, 3.92, 6.27, S_, "wall", 1.068)]

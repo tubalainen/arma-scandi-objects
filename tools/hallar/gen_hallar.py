@@ -288,7 +288,7 @@ def pab_mats():
 SI = "Prefabs/Props/Signs/Industrial/SignIndustrial_"
 SK30, SK10, SK02 = "SignIndustrial_01_Vertical_46BD5E84F69AAB12", "SignIndustrial_01_4002D253584655EF", "SignIndustrial_02"
 SVENSKA = {**{"30x20_1_" + a: (SK30, b) for a, b in (("Electricity", "El"), ("ExitLeft", "Utgang"), ("FireHazard", "Brand"), ("Glasses", "Glasogon"), ("Gloves", "Handskar"),
-                                                     ("Helmet", "Hjalm"), ("NoExtinguish", "EjVatten"), ("NoSmoking", "Rokning"), ("Headset", "Horselskydd"), ("Infirmary", "ForstaHjalpen"))},
+                                                     ("Helmet", "Hjalm"), ("NoExtinguish", "EjVatten"), ("NoSmoking", "Rokning"), ("Headset", "Horselskydd"), ("Infirmary", "ForstaHjalpen"), ("NoEntry", "Obehoriga"))},
            "10x30_1_ExitLeft": (SK10, "UtgangLang"), "10x30_1_NoEntry": (SK10, "Tilltrade"),
            **{a: (SK02, "Text") for a in ("20x20_1_WC", "25x40_1_Alcohol", "25x40_1_Cleanliness", "30x100_1_NoParking", "30x100_1_Weight", "50x70_1_Energy", "50x70_1_NoClimbing", "50x70_1_Security")}}
 
@@ -489,6 +489,8 @@ def inred_maskinhall(roots, rays) -> str:
             ("Rokforbud", (svensk_skylt("30x20_1_NoSmoking"), "SKYLT"), "-z", steg(x0 + 5, x1 - .5), 2.0),
             ("Skyddsglasogon", (svensk_skylt("30x20_1_Glasses"), "SKYLT"), "+z", steg(x1 - 6, x0 + .5), 1.9),
             ("Klocka", (inred.MATT["ClockWall_01"]["ref"], "KLOCKA"), "+z", steg(x1 - 2.5, x0 + .5), 2.35)):
+        if n in ("Dansband", "Loppis", "Midsommar", "Fika", "Nationaldag"):      # för många affischer (ärende 53)
+            continue
         any(r.hang(ref, fr, w, us, h, "mhf:bild:" + n, n, flat=0.07) for h in (yc, yc + .15, yc - .15, yc + .3))      # väggarna är korrugerad plåt med reglar
     KONTROLL.extend(r.log)
     KONTROLL.extend(f"  {f[4]:26} x {f[0]:6.2f}..{f[1]:6.2f} z {f[2]:6.2f}..{f[3]:6.2f}" for f in r.foot)
@@ -522,7 +524,16 @@ if PROBED:
 FURN = inred_maskinhall(ROOTS, RAYS) if PROBED else ""
 FA_KIDS = ""
 if (HERE / "fabrik_plac.json").exists():      # [namn, x, y, z, yaw] ur mätningen
+    # borttaget 2026-12-30 (ärende 53): för många affischer, och det som stängde trapphuset och två kontor. [namn, x, z]; GUID:erna följer numret i listan
+    FA_BORT = [("Affisch_Dansband", 13.5, 9.172), ("Affisch_Midsommar", -5.5, 9.403), ("Affisch_Fika", 15, -6.496), ("Affisch_Loppis", 12.995, 15), ("Affisch_Kraftskiva", 12.996, 14.25),
+               ("WoodenPalletBox_01", 12, 8.462), ("WoodenPalletBox_01", 11.999, 8.465), ("TableWorkshop_01", 6, 7.89), ("CarrierFood_01", 5.55, 7.79), ("SodaBottle_01", 6.15, 7.99),
+               ("Ashtray_01_Full_clear", 5.9, 8.09), ("GlassBeer_01", 6.35, 8.09), ("Foto_Norrsken", 6.1, 7.64), ("Stool_02", 6.1, 8.69), ("Pallet_01", -7.5, 2.328), ("CardboardBoxStack_01", -7.492, 2.316),
+               ("Pallet_01", 1.5, 10.831), ("CardboardBoxStack_01", 1.508, 10.819)]
+    FA_FLYTT = {("PalletJack_01", 10.266): (-5.5, .1, 10.9)}      # skaftet stod inne i lastkajen
     for n, (nm, x, y, z, yaw, *sk) in enumerate(json.loads((HERE / "fabrik_plac.json").read_text(encoding="utf-8"))):
+        if any(nm == a and abs(x - bx) < .01 and abs(z - bz) < .01 for a, bx, bz in FA_BORT):
+            continue
+        x, y, z = FA_FLYTT.get((nm, z), (x, y, z))
         ref = pab(nm) if nm.startswith("SO_Fabrik_") else inred.MATT[nm]["ref"] if nm in inred.MATT else own("Tavlor" if nm.startswith("Tavla_") else "Rekvisita", nm)
         if ref:
             FA_KIDS += child(ref, f"fa:kid{n}:{nm}", (x, y, z), yaw, skala=sk[0] if sk else 1)
@@ -538,7 +549,7 @@ if (HERE / "fabrik_dorr.json").exists():      # [typ, nr] för dörrar som slår
         FA_KIDS += (f'  GenericEntity {{\n   ID "{ids[nr]}"\n   {{\n' + "".join(
             f'    GenericEntity {{\n     ID "{b}"\n     components {{\n{dorr(-a, "      ")}     }}\n    }}\n' for b, a in blad) + "   }\n  }\n")
 import sys as _sd; _sd.path.insert(0, str(HERE.parent / "dorrar")); import utat  # noqa: E401,E402,E702
-assert utat.FABRIK_TAK in FA_KIDS; FA_KIDS = FA_KIDS.replace(utat.FABRIK_TAK, utat.FABRIK_TAK_VARV) + utat.FABRIK_VARV          # avsatsen vid trappan, spärrade gången. Aldrig olika AngleRange på samma blad i ett hus (issue #1)
+assert utat.FABRIK_TAK in FA_KIDS; FA_KIDS += utat.FABRIK_VARV          # avsatsen vid trappan, spärrade gången. Aldrig olika AngleRange på samma blad i ett hus (issue #1)
 # Hissdörrarna: spelet slår på dörrkomponenten per dörrsats (nere på, uppe av), och då räknar server och klient olika: klienten kastas ut
 # (RplCreationError) när fabriken sätts ut. Alla fyra bladen måste ha SAMMA läge (nere 1, uppe 0 faller också). Av, för uppe är schaktet tomt.
 # Provat med tools\mpprov.
@@ -548,6 +559,8 @@ for sats, lage in HISS:
         f'    GenericEntity {{\n     ID "{b}"\n     components {{\n      DoorComponent "{{221C667A9F7D4B69}}" {{\n       Enabled {lage}\n      }}\n     }}\n    }}\n'
         for b in ("568C838F54E32476", "568C838F54E3245F")) + "   }\n  }\n"
 FA_KIDS += fabriksskyltar()
+_m = '   ID "57132DCB5DE81741"\n   {\n'; assert FA_KIDS.count(_m) == 1      # spelets askkopp på taket flyttas till entrén i väster
+FA_KIDS = FA_KIDS.replace(_m, _m + '    GenericEntity {\n     ID "55547DC596BFE49A"\n     coords -19.2 0 2.35\n     angles 0 0 0\n    }\n')
 WD = "Maskinhall/Data/SO_Maskinhall_"
 PREFABS: dict[str, str] = {}
 for col in W_COL:

@@ -19,9 +19,10 @@ GenericEntity : "{87CADB5ADC989993}Prefabs/Structures/BuildingParts/Doors/DoorSe
      SoundFilename "{20BF71F689270E57}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
     }
     MeshObject "{309366462BDAFB24}" {
+     Object "{024E8D68DFC4D954}Assets/Structures/BuildingParts/Nordic/Dorrar/SO_Innerdorr_Tra.xob"
      Materials {
  MaterialAssignClass "{AFFDDCBECAF715A0}" {
-  SourceMaterial "Door_Metal_B"
+  SourceMaterial "SO_Innerdorr_Vit"
   AssignedMaterial "{AF9C975F0CCF0348}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Innerdorr.emat"
  }
 }

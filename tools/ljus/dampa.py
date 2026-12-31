@@ -51,6 +51,9 @@ ARVFARG = {"SO_Maskinhall_Betong": .72}     # sockeln: samma färg som spelets m
 # Med detta 0.325 mot 0.319 från solsidan och 0.167 mot 0.172 från andra sidan (12 bilder 2026-12-25).
 FAST = {"SO_Maskinhall_Ljusgra_Detaljer": {"Color_3": "0.671 0.671 0.671 1", "Roughness_3": "2", "Metalness_3": "0.3"}}
 FAST["SO_Maskinhall_Falu_Detaljer"] = FAST["SO_Maskinhall_Ljusgra_Detaljer"]
+# Omålat trä utomhus såg bränt ut (ärende 53): åldrat grått och brunt i nivå med lekplatsens trä (0.11) i stället för 0.05 till 0.06
+FAST["SO_Smaobjekt_Tra"] = {"Color_1": "0.225 0.209 0.176 1"}
+FAST["SO_Sjo_Raw"] = {"Color_1": "0.60 0.52 0.42 1"}
 LUM = np.array([.2126, .7152, .0722])
 
 

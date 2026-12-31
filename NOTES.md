@@ -668,8 +668,8 @@ Skript i `tools\utemiljo\`; byggsatsen `modell.py` och de flesta materialen lån
 - **Regel: aldrig olika `AngleRange` på samma bladprefab i ett hus.** Klienten ger alla blad av samma prefab samma värde. Den avvikande dörren får eget blad i egen dörrsats
   (`Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_*_Ut.et`, texten i `tools\dorrar\utat.py`) eller vrids ett halvt varv i karmen. Jämför regeln om `Enabled` på hissdörrarna.
 - Fälla: skriv inte `AutoTransform 0` på en dörrsats i ett ärvt hus, den hamnar i världens origo.
-- Undantag från "ytterdörrar utåt": båthuset och röda trähuset slår inåt, eftersom trappan börjar vid tröskeln. Fabrikens takdörr och ena toalettdörr är vridna ett halvt varv.
-  Den andra toalettdörren (A_07) får inte vridas, då stänger den och tvättrummets dörr vägen in dit. Mät alltid med alla dörrar öppna på en gång.
+- Undantag från "ytterdörrar utåt": båthuset och röda trähuset slår inåt, eftersom trappan börjar vid tröskeln. Fabrikens båda toalettdörrar är vridna ett halvt varv (ärende 53).
+  Står A_07 och tvättrummets dörr öppna samtidigt är det 0,7 m emellan. Takdörren slår utåt utan vridning: vriden gick bladet genom räcket innanför. Mät alltid med alla dörrar öppna på en gång.
 - Anmärkningar i `bedom.py` som är falska: "TRAPPA" på ladugården (säckpall) och radhusen (låga saker vid dörren), "slår i" i skolans källare (väggnisch), "TRÅNGT" på stationen och korvkiosken (smal öppning).
 - Prov: `tools\dorrar\dorrmp.py fix mod bara=<hus,hus> <mapp med packad mod>` (könamn nordic-dorrfix): server, två klienter, sen anslutning, öppningshåll för varje dörr och radering.
   Kör det för varje nytt hus med dörrar.
@@ -881,3 +881,26 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - `SO_LampComponent` skriver över ljusets färg när spelet körs. Svaga skyltlampor med egen färg ska vara utan den.
 - Ett stort hus ligger kvar i serverns lista en stund efter rivningen. Vänta 40 s innan servern jämförs med klienten.
 - Lillbergas ruin har ingen blå sockel: den skulle kräva en egen ruinmodell (#25).
+
+## Rättningar efter testservern (ärende 53, 2026-12-30)
+
+Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och våra modeller utan Workbench), `fbx.py` (bild av en FBX, `plan` = ytor i samma plan), `rita.py` (bild av ett helt hus), `lock.py` (lock som korsar sig själva), `ivagen.py` (låga saker som bryter en 90 cm bred gång), `kor.sh` (kör en generator och städar), `run_wb.py` + `prov.py` (import i grenens egen kopia, bilder, krossat glas, skottprov, avståndsprov).
+
+- Småhusen: `ARG="--layer" bash tools/feedback/kor.sh tools/smahus/gen_smahus.py`. Utan `--layer` skrivs lagret om.
+- Barnens ID räknas av nyckel eller ordningsnummer. Ta aldrig bort en rad mitt i en möbellista; skriv `add(rum, "-", 0, 0, 0)`.
+- Framsidan på stolar och soffor är +Z i spelets modeller; mät med `matt_alla.py` innan en ny modell används.
+- Kollisionslager: "Building" tar inga kulor, "BuildingFireView" tar både personer och kulor, glas ska ha "GlassFire".
+- Glas som ska gå sönder behöver `m_PhaseModel` i `SCR_DestructionMultiPhaseComponent`, annars försvinner rutan helt eller står kvar.
+- Träfibrerna i trämaterialen löper längs U: brädans längd ska ligga på U.
+- Spelets garagegolv ligger i plan med marken, så gräs lyser igenom. Våra garage har en egen platta (`smahus\garagegolv.py`), och allt som står på den höjs lika mycket.
+- Kundkorgarna är egna (`butik\kundkorg.py`), i ställ vid entrén; spelets korghög flimrar.
+- Perrongklockans visare: `station\visare.py`, samma rörelse som torgklockan (`Clock_hands.pap`, benen HourHand och MinuteHand).
+- Kyrkans korfönster: `kyrka\korfonster.py`, tio rutor som går sönder var för sig. Långhusets fönster är spelets, där hela nedre delen är EN ruta.
+- Rundade prismor med hörnradie 0 ger lock som korsar sig själva; bygget i `bensin.py` stoppar på det.
+- Enforce Script: variabelnamnet `st` ger kompileringsfel (se även Småhus).
+- **`LODFactors`: högre tal = byter till enklare LOD TIDIGARE.** `5 2 1.5 1 1 1` gav bäst resultat för hus och kiosker.
+- **Lutning, första talet i `angles`: plus lyfter framsidan (+Z).** `angles 78` på en gitarr ger halsen uppåt; `-90` vänder en dekal nedåt. `vaggsaker\platt.py` hade fel tecken till 2026-12-31. Lita inte på en egen beräkning av lutning förrän den är jämförd med en bild ur spelet.
+- **Trädörrar inomhus:** `SO_Innerdorr_Tra` ersätter spelets ståldörr `Door_Metal_02` i Radhus_4 och Station_01. Dörrbladets lager är `DoorFireView` och ytmaterialet spelets trä, så kulor går igenom.
+- **Provets kamera och figurer:** hus som provas ska stå på plan mark (`plan_plats` i `tools\nyahus\run_nyahus.py`), annars syns gräs i garagen som inte finns på en rak tomt. Spelets egna prefab saknar GM-fil och måste skapas direkt (prefix `v_` i `prov.py`). En figur i taget i en dörr.
+- `tools\gm\run_gm.py nu uppdatera` byter inte modellen i förhandsbildens poster (`SCR_BasePreviewEntry`): kontrollera dem när en modell i ett hus bytts ut.
+- **Rendering på grafikkortet** (`tools\miljo\grafik.py`): fem äldre skript i `butik`, `bolag` och `kioskinrede` använder den nu. Jämfört före och efter 2026-12-31: samma bilder (skillnad under 1 av 255), butiksbilderna 15 s i stället för 5 min, kiosken 7 s i stället för 25 s. Systembolagets atlas packas olika vid varje bakning, så bilden och `enheter.npz` hör ihop.

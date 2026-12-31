@@ -1,0 +1,14 @@
+GenericEntity {
+ ID "369A5629C39AEA18"
+ components {
+  MeshObject "{1CA08A7ED2744F5E}" {
+   Object "{1D953E253ECAAE7E}Assets/Structures/Commercial/Nordic/Kundkorg/SO_Kundkorg_Rod.xob"
+  }
+  Hierarchy "{681C210845C8A670}" {
+  }
+  RigidBody "{682A36E6449F537E}" {
+   ModelGeometry 1
+   Static 1
+  }
+ }
+}

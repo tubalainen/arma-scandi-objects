@@ -2454,7 +2454,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_iPivotID "Socket_Door_ext_245x140_01"
      m_vScale 1 1 1
      m_vPosition 0 0 0
-     m_vAngles 0 180 0
+     m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{E5D79B4CD8B5B0F8}" {
      m_iParentID 243
@@ -2884,7 +2884,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_iPivotID "Socket_Door_int_A_07"
      m_vScale 1 1 1
      m_vPosition 0 0 0
-     m_vAngles 0 0 0
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{955C32946C3EE682}" {
      m_iParentID 286
@@ -5598,32 +5598,32 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
     }
     SCR_BasePreviewEntry "{5E796E3884972121}" {
      m_iParentID 0
-     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
+     m_Mesh "{56546629AD592566}Assets/Props/Decorations/PaintingBig_01_620x1000/PaintingBig_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 13.5 7.79 9.172
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{1A02FB6493089214}" {
-     m_iParentID 0
-     m_Mesh "{79889BAC2AE00D9F}Assets/Props/Commercial/Posters/PosterSingle_A1.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition -9.1038 1.74 6.15
+     m_vPosition -9.1048 2.68 1.95
      m_vAngles 0 90.000 0
     }
-    SCR_BasePreviewEntry "{A47034C4E6FBDD29}" {
+    SCR_BasePreviewEntry "{1A02FB6493089214}" {
      m_iParentID 0
      m_Mesh "{56546629AD592566}Assets/Props/Decorations/PaintingBig_01_620x1000/PaintingBig_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -9.1048 1.74 1.35
+     m_vPosition -9.105 2.68 3.75
+     m_vAngles 0 90 0
+    }
+    SCR_BasePreviewEntry "{A47034C4E6FBDD29}" {
+     m_iParentID 0
+     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -9.1038 2.68 5.2
      m_vAngles 0 90.000 0
     }
     SCR_BasePreviewEntry "{00DBA6B6F0F75BD1}" {
@@ -5633,70 +5633,20 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -9.105 1.74 3.75
-     m_vAngles 0 90 0
-    }
-    SCR_BasePreviewEntry "{E6FCAB0A5435F2AD}" {
-     m_iParentID 0
-     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition -9.1038 1.7 4.95
-     m_vAngles 0 90.000 0
-    }
-    SCR_BasePreviewEntry "{EB3E53770296293B}" {
-     m_iParentID 0
-     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 14.7 1.7 -6.496
-     m_vAngles 0 0 0
-    }
-    SCR_BasePreviewEntry "{3F0F8C7BF00805FB}" {
-     m_iParentID 0
-     m_Mesh "{56546629AD592566}Assets/Props/Decorations/PaintingBig_01_620x1000/PaintingBig_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
      m_vPosition -9.081 7.83 10.1
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7D6CF7529DE50FFA}" {
+    SCR_BasePreviewEntry "{E6FCAB0A5435F2AD}" {
      m_iParentID 0
      m_Mesh "{476276BB781C0569}Assets/Props/Decorations/PaintingSmall_01_400x600/PaintingSmall_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -9.082 1.7 8.95
+     m_vPosition -9.082 2.68 8.95
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{938501359940F1CB}" {
-     m_iParentID 0
-     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition -9.1038 1.7 2.55
-     m_vAngles 0 90.000 0
-    }
-    SCR_BasePreviewEntry "{12EF491717BDCA54}" {
-     m_iParentID 0
-     m_Mesh "{979C4ABDC3A5D37F}Assets/Props/Commercial/Posters/PosterSingle_A3.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 12.996 7.79 14.25
-     m_vAngles 0 270 0
-    }
-    SCR_BasePreviewEntry "{2839641BD418BA0B}" {
+    SCR_BasePreviewEntry "{EB3E53770296293B}" {
      m_iParentID 0
      m_Mesh "{93805DF1EFA4F212}Assets/Props/Civilian/BeerBottle_01/BeerBottle_01_Empty.xob"
      m_Flags 0
@@ -5706,7 +5656,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 7.879 1.248 5.193
      m_vAngles 0 272.6 0
     }
-    SCR_BasePreviewEntry "{E6F6BA55775483B7}" {
+    SCR_BasePreviewEntry "{3F0F8C7BF00805FB}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -5716,7 +5666,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 8.183 1.265 5.616
      m_vAngles 0 202.2 0
     }
-    SCR_BasePreviewEntry "{B696C0B5810AD1DF}" {
+    SCR_BasePreviewEntry "{7D6CF7529DE50FFA}" {
      m_iParentID 0
      m_Mesh "{CEC8A3DF893B9C96}Assets/Props/Crates/BoxWooden_01.xob"
      m_Flags 0
@@ -5726,7 +5676,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 8.271 1.248 3.518
      m_vAngles 0 352.1 0
     }
-    SCR_BasePreviewEntry "{1FF3877615C00E19}" {
+    SCR_BasePreviewEntry "{938501359940F1CB}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -5736,7 +5686,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 7.884 1.266 3.708
      m_vAngles 0 60.2 0
     }
-    SCR_BasePreviewEntry "{9A6B71581C4E46CD}" {
+    SCR_BasePreviewEntry "{12EF491717BDCA54}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -5746,7 +5696,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 7.808 1.248 3.802
      m_vAngles 0 216.4 0
     }
-    SCR_BasePreviewEntry "{068D560FA6DB6697}" {
+    SCR_BasePreviewEntry "{2839641BD418BA0B}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -5756,7 +5706,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 8.283 1.249 4.205
      m_vAngles 0 88.9 0
     }
-    SCR_BasePreviewEntry "{61B282600D138AD2}" {
+    SCR_BasePreviewEntry "{E6F6BA55775483B7}" {
      m_iParentID 0
      m_Mesh "{CEC8A3DF893B9C96}Assets/Props/Crates/BoxWooden_01.xob"
      m_Flags 0
@@ -5766,7 +5716,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -9.94 1.104 -5.918
      m_vAngles 0 29.2 0
     }
-    SCR_BasePreviewEntry "{7FDFFB9AA274469A}" {
+    SCR_BasePreviewEntry "{B696C0B5810AD1DF}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -5776,7 +5726,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -9.607 1.122 -5.758
      m_vAngles 0 270.7 0
     }
-    SCR_BasePreviewEntry "{FF6B320566F7EB00}" {
+    SCR_BasePreviewEntry "{1FF3877615C00E19}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5786,7 +5736,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -13.547 7.095 -5.07
      m_vAngles 0 78 0
     }
-    SCR_BasePreviewEntry "{3C58986BAB895760}" {
+    SCR_BasePreviewEntry "{9A6B71581C4E46CD}" {
      m_iParentID 0
      m_Mesh "{74A0A675F1DD4092}Assets/Props/Civilian/Ashtray_01/Ashtray_01_Full.xob"
      m_Flags 0
@@ -5796,7 +5746,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -13.126 7.095 -6.072
      m_vAngles 0 157.2 0
     }
-    SCR_BasePreviewEntry "{C45DDCA252443AA6}" {
+    SCR_BasePreviewEntry "{068D560FA6DB6697}" {
      m_iParentID 0
      m_Mesh "{18C18306E74F0F50}Assets/Props/Civilian/Notebook_01/Notebook_01_Stack.xob"
      m_Flags 0
@@ -5806,7 +5756,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -13.111 7.095 -4.535
      m_vAngles 0 93.1 0
     }
-    SCR_BasePreviewEntry "{DE806C53B0C6D711}" {
+    SCR_BasePreviewEntry "{61B282600D138AD2}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5816,7 +5766,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -13.537 7.096 -3.669
      m_vAngles 0 102 0
     }
-    SCR_BasePreviewEntry "{DEFFC88C52C3D984}" {
+    SCR_BasePreviewEntry "{7FDFFB9AA274469A}" {
      m_iParentID 0
      m_Mesh "{95560BAA1C54BC9C}Assets/Props/Civilian/FileOffice_01/FileOffice_01_Stack.xob"
      m_Flags 0
@@ -5826,7 +5776,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -13.169 7.097 -2.531
      m_vAngles 0 16.5 0
     }
-    SCR_BasePreviewEntry "{D10EA446A98C76CE}" {
+    SCR_BasePreviewEntry "{FF6B320566F7EB00}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5836,7 +5786,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 14.722 7.095 -4.203
      m_vAngles 0 168 0
     }
-    SCR_BasePreviewEntry "{CF84D6C2EE5DD148}" {
+    SCR_BasePreviewEntry "{3C58986BAB895760}" {
      m_iParentID 0
      m_Mesh "{74A0A675F1DD4092}Assets/Props/Civilian/Ashtray_01/Ashtray_01_Full.xob"
      m_Flags 0
@@ -5846,7 +5796,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 13.795 7.095 -4.333
      m_vAngles 0 139.9 0
     }
-    SCR_BasePreviewEntry "{B810574A711D6420}" {
+    SCR_BasePreviewEntry "{C45DDCA252443AA6}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5856,7 +5806,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -18.174 7.095 -2.649
      m_vAngles 0 78 0
     }
-    SCR_BasePreviewEntry "{000B57CA9645E6C5}" {
+    SCR_BasePreviewEntry "{DE806C53B0C6D711}" {
      m_iParentID 0
      m_Mesh "{95560BAA1C54BC9C}Assets/Props/Civilian/FileOffice_01/FileOffice_01_Stack.xob"
      m_Flags 0
@@ -5866,7 +5816,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -17.732 7.096 -2.406
      m_vAngles 0 243.1 0
     }
-    SCR_BasePreviewEntry "{1CE42229E44B2AF2}" {
+    SCR_BasePreviewEntry "{DEFFC88C52C3D984}" {
      m_iParentID 0
      m_Mesh "{74A0A675F1DD4092}Assets/Props/Civilian/Ashtray_01/Ashtray_01_Full.xob"
      m_Flags 0
@@ -5876,7 +5826,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -17.75 7.095 -3.972
      m_vAngles 0 67.8 0
     }
-    SCR_BasePreviewEntry "{DDA3D9D6C5CD3DE1}" {
+    SCR_BasePreviewEntry "{D10EA446A98C76CE}" {
      m_iParentID 0
      m_Mesh "{FC930E77AC4BF984}Assets/Props/Civilian/CarrierFood_01/CarrierFood_01.xob"
      m_Flags 0
@@ -5886,7 +5836,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -18.07 7.095 -3.267
      m_vAngles 0 248.4 0
     }
-    SCR_BasePreviewEntry "{0104C16A89AD4EE2}" {
+    SCR_BasePreviewEntry "{CF84D6C2EE5DD148}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5896,7 +5846,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 17.32 7.096 -3.405
      m_vAngles 0 282 0
     }
-    SCR_BasePreviewEntry "{BC9EED0EAC66EC56}" {
+    SCR_BasePreviewEntry "{B810574A711D6420}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5906,7 +5856,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -18.141 7.097 -4.613
      m_vAngles 0 78 0
     }
-    SCR_BasePreviewEntry "{55FE5740A65EB1FD}" {
+    SCR_BasePreviewEntry "{000B57CA9645E6C5}" {
      m_iParentID 0
      m_Mesh "{18C18306E74F0F50}Assets/Props/Civilian/Notebook_01/Notebook_01_Stack.xob"
      m_Flags 0
@@ -5916,7 +5866,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -17.83 7.097 -4.433
      m_vAngles 0 86.1 0
     }
-    SCR_BasePreviewEntry "{4F63345ECD24D10A}" {
+    SCR_BasePreviewEntry "{1CE42229E44B2AF2}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -5926,7 +5876,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -17.627 7.097 -5.582
      m_vAngles 0 68.5 0
     }
-    SCR_BasePreviewEntry "{F05A64B844F2D793}" {
+    SCR_BasePreviewEntry "{DDA3D9D6C5CD3DE1}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -5936,7 +5886,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -14.583 7.096 -4.23
      m_vAngles 0 102 0
     }
-    SCR_BasePreviewEntry "{BD0D59C20E4FD583}" {
+    SCR_BasePreviewEntry "{0104C16A89AD4EE2}" {
      m_iParentID 0
      m_Mesh "{95560BAA1C54BC9C}Assets/Props/Civilian/FileOffice_01/FileOffice_01_Stack.xob"
      m_Flags 0
@@ -5946,7 +5896,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -14.023 7.097 -3.919
      m_vAngles 0 254.5 0
     }
-    SCR_BasePreviewEntry "{D496ADB6F8FCB352}" {
+    SCR_BasePreviewEntry "{BC9EED0EAC66EC56}" {
      m_iParentID 0
      m_Mesh "{FC930E77AC4BF984}Assets/Props/Civilian/CarrierFood_01/CarrierFood_01.xob"
      m_Flags 0
@@ -5956,7 +5906,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -14.226 7.096 -4.465
      m_vAngles 0 119.9 0
     }
-    SCR_BasePreviewEntry "{506C20763DEBD617}" {
+    SCR_BasePreviewEntry "{55FE5740A65EB1FD}" {
      m_iParentID 0
      m_Mesh "{1E7E855124A9C21B}Assets/Props/Civilian/Notebook_01/Notebook_01_Open.xob"
      m_Flags 0
@@ -5966,7 +5916,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -14.289 7.097 -3.366
      m_vAngles 0 100.8 0
     }
-    SCR_BasePreviewEntry "{47C95B4F2DB402C9}" {
+    SCR_BasePreviewEntry "{4F63345ECD24D10A}" {
      m_iParentID 0
      m_Mesh "{93805DF1EFA4F212}Assets/Props/Civilian/BeerBottle_01/BeerBottle_01_Empty.xob"
      m_Flags 0
@@ -5976,7 +5926,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.176 7.198 -0.121
      m_vAngles 0 276.4 0
     }
-    SCR_BasePreviewEntry "{A482F8EB2C7087EC}" {
+    SCR_BasePreviewEntry "{F05A64B844F2D793}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -5986,7 +5936,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.383 7.197 -1.44
      m_vAngles 0 126.1 0
     }
-    SCR_BasePreviewEntry "{3B0F822F19DE0CB1}" {
+    SCR_BasePreviewEntry "{BD0D59C20E4FD583}" {
      m_iParentID 0
      m_Mesh "{01D3DD5E5B983C18}Assets/Props/Industrial/ToolBox_02/ToolBox_02.xob"
      m_Flags 0
@@ -5996,7 +5946,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.204 7.197 -0.969
      m_vAngles 0 327 0
     }
-    SCR_BasePreviewEntry "{0F2B4A314BEB1E62}" {
+    SCR_BasePreviewEntry "{D496ADB6F8FCB352}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -6006,7 +5956,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.255 7.215 -0.506
      m_vAngles 0 203.5 0
     }
-    SCR_BasePreviewEntry "{CC23469CB315D384}" {
+    SCR_BasePreviewEntry "{506C20763DEBD617}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -6016,7 +5966,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.764 7.197 9.307
      m_vAngles 0 282 0
     }
-    SCR_BasePreviewEntry "{8054F799E95E8527}" {
+    SCR_BasePreviewEntry "{47C95B4F2DB402C9}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -6026,7 +5976,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.633 7.197 9.769
      m_vAngles 0 159.9 0
     }
-    SCR_BasePreviewEntry "{963F330BF709132D}" {
+    SCR_BasePreviewEntry "{A482F8EB2C7087EC}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6036,7 +5986,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.544 7.198 10.507
      m_vAngles 0 20.5 0
     }
-    SCR_BasePreviewEntry "{2455A29D2E644FD1}" {
+    SCR_BasePreviewEntry "{3B0F822F19DE0CB1}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -6046,7 +5996,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.071 7.198 9.648
      m_vAngles 0 346.4 0
     }
-    SCR_BasePreviewEntry "{A3C1A7DE705FFEF7}" {
+    SCR_BasePreviewEntry "{0F2B4A314BEB1E62}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -6056,7 +6006,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -5.747 7.212 -5.837
      m_vAngles 0 301.4 0
     }
-    SCR_BasePreviewEntry "{62D16FCB1AE3E62F}" {
+    SCR_BasePreviewEntry "{CC23469CB315D384}" {
      m_iParentID 0
      m_Mesh "{93805DF1EFA4F212}Assets/Props/Civilian/BeerBottle_01/BeerBottle_01_Empty.xob"
      m_Flags 0
@@ -6066,7 +6016,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -5.435 7.195 -5.822
      m_vAngles 0 243.4 0
     }
-    SCR_BasePreviewEntry "{C331A65D7BEA8444}" {
+    SCR_BasePreviewEntry "{8054F799E95E8527}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -6076,7 +6026,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -6.299 7.194 -5.806
      m_vAngles 0 290.7 0
     }
-    SCR_BasePreviewEntry "{8700FDF7C3130C7C}" {
+    SCR_BasePreviewEntry "{963F330BF709132D}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -6086,7 +6036,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -7.29 7.194 -5.975
      m_vAngles 0 164 0
     }
-    SCR_BasePreviewEntry "{2CE504613D3B4DF2}" {
+    SCR_BasePreviewEntry "{2455A29D2E644FD1}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -6096,7 +6046,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -6.757 7.193 -6.12
      m_vAngles 0 35 0
     }
-    SCR_BasePreviewEntry "{4E79BBF863227C84}" {
+    SCR_BasePreviewEntry "{A3C1A7DE705FFEF7}" {
      m_iParentID 0
      m_Mesh "{93805DF1EFA4F212}Assets/Props/Civilian/BeerBottle_01/BeerBottle_01_Empty.xob"
      m_Flags 0
@@ -6106,7 +6056,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -6.78 7.194 -5.864
      m_vAngles 0 64.9 0
     }
-    SCR_BasePreviewEntry "{797353299B2538A0}" {
+    SCR_BasePreviewEntry "{62D16FCB1AE3E62F}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -6116,7 +6066,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -7.268 7.211 -5.754
      m_vAngles 0 83.8 0
     }
-    SCR_BasePreviewEntry "{37D188A92E61CE2C}" {
+    SCR_BasePreviewEntry "{C331A65D7BEA8444}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -6126,7 +6076,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.329 7.196 6.34
      m_vAngles 0 105.2 0
     }
-    SCR_BasePreviewEntry "{0EF15F60F34E5F92}" {
+    SCR_BasePreviewEntry "{8700FDF7C3130C7C}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -6136,7 +6086,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.065 7.195 6.762
      m_vAngles 0 350.5 0
     }
-    SCR_BasePreviewEntry "{05E1C3BA96B24508}" {
+    SCR_BasePreviewEntry "{2CE504613D3B4DF2}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -6146,7 +6096,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.298 7.213 6.3
      m_vAngles 0 118.3 0
     }
-    SCR_BasePreviewEntry "{AB4C75E782467B84}" {
+    SCR_BasePreviewEntry "{4E79BBF863227C84}" {
      m_iParentID 0
      m_Mesh "{A37FF2A869C56461}Assets/Props/Industrial/Workbench_02/Workbench_02.xob"
      m_Flags 0
@@ -6156,7 +6106,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.5 0.1 -6.295
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{5F492C1555B6B80E}" {
+    SCR_BasePreviewEntry "{797353299B2538A0}" {
      m_iParentID 0
      m_Mesh "{3AD9663D7E918C86}Assets/Props/Industrial/Workbench_01/Workbench_Vice_01.xob"
      m_Flags 0
@@ -6166,7 +6116,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 2.449 1.2 -6.155
      m_vAngles 0 -5.182 0
     }
-    SCR_BasePreviewEntry "{94E1A52DCA10C365}" {
+    SCR_BasePreviewEntry "{37D188A92E61CE2C}" {
      m_iParentID 0
      m_Mesh "{DBEAA3CD4B3B08DF}Assets/Props/Industrial/ToolBox_01/ToolBox_01.xob"
      m_Flags 0
@@ -6176,7 +6126,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.799 1.1 -6.275
      m_vAngles 0 4 0
     }
-    SCR_BasePreviewEntry "{0ED2D67C4000B8F0}" {
+    SCR_BasePreviewEntry "{0EF15F60F34E5F92}" {
      m_iParentID 0
      m_Mesh "{1E7E855124A9C21B}Assets/Props/Civilian/Notebook_01/Notebook_01_Open.xob"
      m_Flags 0
@@ -6186,7 +6136,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.499 1.101 -6.175
      m_vAngles 0 12 0
     }
-    SCR_BasePreviewEntry "{48E2EC74BCCB4CB5}" {
+    SCR_BasePreviewEntry "{05E1C3BA96B24508}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6196,7 +6146,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.299 1.101 -6.425
      m_vAngles 0 20 0
     }
-    SCR_BasePreviewEntry "{FD234C2F684C1F51}" {
+    SCR_BasePreviewEntry "{AB4C75E782467B84}" {
      m_iParentID 0
      m_Mesh "{192057E03F1DBA59}Assets/Props/Civilian/ScrubBrush_01/ScrubBrush_01.xob"
      m_Flags 0
@@ -6206,7 +6156,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.849 1.118 -6.095
      m_vAngles 0 65 0
     }
-    SCR_BasePreviewEntry "{2BF7BC2B101A2D81}" {
+    SCR_BasePreviewEntry "{5F492C1555B6B80E}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -6216,7 +6166,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.919 1.1 -6.425
      m_vAngles 0 40 0
     }
-    SCR_BasePreviewEntry "{2046A7F222D8C2D8}" {
+    SCR_BasePreviewEntry "{94E1A52DCA10C365}" {
      m_iParentID 0
      m_Mesh "{B147B404AA12FC85}Assets/Props/Furniture/Stool_01/Stool_01.xob"
      m_Flags 0
@@ -6226,7 +6176,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.2 0.1 -5.495
      m_vAngles 0 25 0
     }
-    SCR_BasePreviewEntry "{FE6376D0C85B7BFB}" {
+    SCR_BasePreviewEntry "{0ED2D67C4000B8F0}" {
      m_iParentID 0
      m_Mesh "{F7FD05C66386DAC9}Assets/Props/Industrial/BenchDrill_01/BenchDrill_01_table.xob"
      m_Flags 0
@@ -6236,8 +6186,8 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -2.5 0.1 0.17
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{F5B12C9A901BDBA0}" {
-     m_iParentID 621
+    SCR_BasePreviewEntry "{48E2EC74BCCB4CB5}" {
+     m_iParentID 616
      m_Mesh "{D83CA877ADEF48C9}Assets/Props/Industrial/BenchDrill_01/BenchDrill_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6246,7 +6196,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0 1.003 0.14
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{A39A07C6998BE3FA}" {
+    SCR_BasePreviewEntry "{FD234C2F684C1F51}" {
      m_iParentID 0
      m_Mesh "{8DD364EC8FD4D2E3}Assets/Props/Industrial/AirCompressor_01/AirCompressor_01.xob"
      m_Flags 0
@@ -6256,7 +6206,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 14.5 0.102 -5.873
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{633E87C5D22D9BBA}" {
+    SCR_BasePreviewEntry "{2BF7BC2B101A2D81}" {
      m_iParentID 0
      m_Mesh "{79EE1F126728BF6C}Assets/Props/Industrial/Repair/GasWelder_01/GasWelder_01.xob"
      m_Flags 0
@@ -6266,7 +6216,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 13 0.101 -6.021
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{55A4A9AF49DB76B8}" {
+    SCR_BasePreviewEntry "{2046A7F222D8C2D8}" {
      m_iParentID 0
      m_Mesh "{DE25324ABB45848E}Assets/Props/Furniture/TableWorkshop_01/TableWorkshop_01.xob"
      m_Flags 0
@@ -6276,7 +6226,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.189 0.101 2.5
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{28D2B31468068902}" {
+    SCR_BasePreviewEntry "{FE6376D0C85B7BFB}" {
      m_iParentID 0
      m_Mesh "{16B8DF2B48A440A2}Assets/Props/Civilian/RadioSmall_01/RadioSmall_01.xob"
      m_Flags 0
@@ -6286,7 +6236,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.189 1.103 2.2
      m_vAngles 0 84 0
     }
-    SCR_BasePreviewEntry "{79417BE7C5A6352B}" {
+    SCR_BasePreviewEntry "{F5B12C9A901BDBA0}" {
      m_iParentID 0
      m_Mesh "{01D3DD5E5B983C18}Assets/Props/Industrial/ToolBox_02/ToolBox_02.xob"
      m_Flags 0
@@ -6296,7 +6246,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.189 1.103 2.8
      m_vAngles 0 95 0
     }
-    SCR_BasePreviewEntry "{31D181D1D3CD9F6C}" {
+    SCR_BasePreviewEntry "{A39A07C6998BE3FA}" {
      m_iParentID 0
      m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
      m_Flags 0
@@ -6306,7 +6256,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.449 1.104 2.5
      m_vAngles 0 82 0
     }
-    SCR_BasePreviewEntry "{4563E735E978FD4B}" {
+    SCR_BasePreviewEntry "{633E87C5D22D9BBA}" {
      m_iParentID 0
      m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
      m_Flags 0
@@ -6316,7 +6266,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.011 1.104 2.55
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{1212DE78E301F281}" {
+    SCR_BasePreviewEntry "{55A4A9AF49DB76B8}" {
      m_iParentID 0
      m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
      m_Flags 0
@@ -6326,7 +6276,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 15.5 0.1 -6.201
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B3B9DEF771042BE6}" {
+    SCR_BasePreviewEntry "{28D2B31468068902}" {
      m_iParentID 0
      m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
      m_Flags 0
@@ -6336,7 +6286,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 9 0.1 2.21
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0BCAE3A95C00D8CA}" {
+    SCR_BasePreviewEntry "{79417BE7C5A6352B}" {
      m_iParentID 0
      m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
      m_Flags 0
@@ -6346,7 +6296,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -8.857 0.109 -0.5
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{F91887B8613AAE2F}" {
+    SCR_BasePreviewEntry "{31D181D1D3CD9F6C}" {
      m_iParentID 0
      m_Mesh "{359DFD46DDE3450A}Assets/Props/Services/Fire/FireExtinguisherBox_01/FireExtinguisherBox_01.xob"
      m_Flags 0
@@ -6356,8 +6306,8 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 17.255 0.104 -5
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{CF2DE5342630FABF}" {
-     m_iParentID 633
+    SCR_BasePreviewEntry "{4563E735E978FD4B}" {
+     m_iParentID 628
      m_Mesh "{DD5A93FBA0216BEA}Assets/Props/Services/Fire/FireExtinguisherBox_01/FireExtinguisherBox_01_Shovel.xob"
      m_Flags 0
      m_Shape MESH
@@ -6366,8 +6316,8 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.195 1.135 -0.267
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FB51B15FC4FE78E7}" {
-     m_iParentID 633
+    SCR_BasePreviewEntry "{1212DE78E301F281}" {
+     m_iParentID 628
      m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6376,27 +6326,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.183 1.012 -0.172
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{6F7855E8215B58A2}" {
-     m_iParentID 0
-     m_Mesh "{0CE0D7F17F50BAB7}Assets/Props/Industrial/Pallets/WoodenPalletBox_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 12 0.121 8.462
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{AEB84720AD6A6D56}" {
-     m_iParentID 0
-     m_Mesh "{0CE0D7F17F50BAB7}Assets/Props/Industrial/Pallets/WoodenPalletBox_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 11.999 1.121 8.465
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{ECA8969BAFF656DD}" {
+    SCR_BasePreviewEntry "{B3B9DEF771042BE6}" {
      m_iParentID 0
      m_Mesh "{0CE0D7F17F50BAB7}Assets/Props/Industrial/Pallets/WoodenPalletBox_01.xob"
      m_Flags 0
@@ -6406,7 +6336,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 5.5 0.121 16.035
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0F82A0919A3AF04A}" {
+    SCR_BasePreviewEntry "{0BCAE3A95C00D8CA}" {
      m_iParentID 0
      m_Mesh "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
      m_Flags 0
@@ -6416,7 +6346,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 15.848 0.102 10.5
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{09B5B41722520A7B}" {
+    SCR_BasePreviewEntry "{F91887B8613AAE2F}" {
      m_iParentID 0
      m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
      m_Flags 0
@@ -6426,17 +6356,17 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 15.836 0.241 10.492
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{72CBB7E4EF32AC6B}" {
+    SCR_BasePreviewEntry "{CF2DE5342630FABF}" {
      m_iParentID 0
      m_Mesh "{781903E977E6C870}Assets/Props/Construction/PalletJack_01/PalletJack_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition -5.5 0.1 10.266
+     m_vPosition -5.5 0.1 10.9
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{43F4994DEBB92D34}" {
+    SCR_BasePreviewEntry "{FB51B15FC4FE78E7}" {
      m_iParentID 0
      m_Mesh "{0362A91A995E18ED}Assets/Props/Civilian/SackTruck_01/SackTruck_01.xob"
      m_Flags 0
@@ -6446,7 +6376,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -6.644 0.1 13
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{7A4D27F82FCA7635}" {
+    SCR_BasePreviewEntry "{6F7855E8215B58A2}" {
      m_iParentID 0
      m_Mesh "{A37FF2A869C56461}Assets/Props/Industrial/Workbench_02/Workbench_02.xob"
      m_Flags 0
@@ -6456,7 +6386,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 10.5 6.19 -6.298
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{170188DEF53EC95F}" {
+    SCR_BasePreviewEntry "{AEB84720AD6A6D56}" {
      m_iParentID 0
      m_Mesh "{3AD9663D7E918C86}Assets/Props/Industrial/Workbench_01/Workbench_Vice_01.xob"
      m_Flags 0
@@ -6466,7 +6396,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 9.549 7.29 -6.157
      m_vAngles 0 -5.182 0
     }
-    SCR_BasePreviewEntry "{9867BC007B492C75}" {
+    SCR_BasePreviewEntry "{ECA8969BAFF656DD}" {
      m_iParentID 0
      m_Mesh "{01D3DD5E5B983C18}Assets/Props/Industrial/ToolBox_02/ToolBox_02.xob"
      m_Flags 0
@@ -6476,7 +6406,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 11.099 7.189 -6.277
      m_vAngles 0 352 0
     }
-    SCR_BasePreviewEntry "{2FD82A7F731125B7}" {
+    SCR_BasePreviewEntry "{0F82A0919A3AF04A}" {
      m_iParentID 0
      m_Mesh "{18C18306E74F0F50}Assets/Props/Civilian/Notebook_01/Notebook_01_Stack.xob"
      m_Flags 0
@@ -6486,7 +6416,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 10.549 7.19 -6.177
      m_vAngles 0 340 0
     }
-    SCR_BasePreviewEntry "{EC030F7891941618}" {
+    SCR_BasePreviewEntry "{09B5B41722520A7B}" {
      m_iParentID 0
      m_Mesh "{93805DF1EFA4F212}Assets/Props/Civilian/BeerBottle_01/BeerBottle_01_Empty.xob"
      m_Flags 0
@@ -6496,7 +6426,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 10.199 7.191 -6.477
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7E3B06465BA4DC9B}" {
+    SCR_BasePreviewEntry "{72CBB7E4EF32AC6B}" {
      m_iParentID 0
      m_Mesh "{B147B404AA12FC85}Assets/Props/Furniture/Stool_01/Stool_01.xob"
      m_Flags 0
@@ -6506,77 +6436,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 10.8 6.19 -5.498
      m_vAngles 0 340 0
     }
-    SCR_BasePreviewEntry "{A3E6531ECBA5E18D}" {
-     m_iParentID 0
-     m_Mesh "{DE25324ABB45848E}Assets/Props/Furniture/TableWorkshop_01/TableWorkshop_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 6 6.191 7.89
-     m_vAngles 0 0 0
-    }
-    SCR_BasePreviewEntry "{D7BF86177CF4956B}" {
-     m_iParentID 0
-     m_Mesh "{FC930E77AC4BF984}Assets/Props/Civilian/CarrierFood_01/CarrierFood_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 5.55 7.194 7.79
-     m_vAngles 0 0 0
-    }
-    SCR_BasePreviewEntry "{53D3CEBA210E5AE6}" {
-     m_iParentID 0
-     m_Mesh "{1B98D6F1E0135F12}Assets/Props/Civilian/SodaBottle_01/SodaBottle_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 6.15 7.194 7.99
-     m_vAngles 0 30 0
-    }
-    SCR_BasePreviewEntry "{D2DB98215E792D98}" {
-     m_iParentID 0
-     m_Mesh "{74A0A675F1DD4092}Assets/Props/Civilian/Ashtray_01/Ashtray_01_Full.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 5.9 7.194 8.09
-     m_vAngles 0 68 0
-    }
-    SCR_BasePreviewEntry "{CD4135A1605CEFF3}" {
-     m_iParentID 0
-     m_Mesh "{2120556A9E0BA9D5}Assets/Props/Civilian/GlassBeer_01/GlassBeer_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 6.35 7.194 8.09
-     m_vAngles 0 60 0
-    }
-    SCR_BasePreviewEntry "{DBBF1EED932CB913}" {
-     m_iParentID 0
-     m_Mesh "{3FDA2FD082675554}Assets/Props/Civilian/TablePhotoFrame_01/TablePhotoFrame_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 6.1 7.194 7.64
-     m_vAngles 0 8 0
-    }
-    SCR_BasePreviewEntry "{EB8A654072CFBEF6}" {
-     m_iParentID 0
-     m_Mesh "{53EEA9B2486AEB3A}Assets/Props/Furniture/Stool_02/Stool_02.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 6.1 6.191 8.69
-     m_vAngles 0 15 0
-    }
-    SCR_BasePreviewEntry "{96C08BD3781669C1}" {
+    SCR_BasePreviewEntry "{43F4994DEBB92D34}" {
      m_iParentID 0
      m_Mesh "{70387CC3F62CFAC9}Assets/Props/Furniture/Rack_03/Rack_03.xob"
      m_Flags 0
@@ -6586,7 +6446,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.909 6.19 1
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{4756B5AA83AAB246}" {
+    SCR_BasePreviewEntry "{7A4D27F82FCA7635}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -6596,7 +6456,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.331 4.222
      m_vAngles 0 94 0
     }
-    SCR_BasePreviewEntry "{38BF015E5BEB3591}" {
+    SCR_BasePreviewEntry "{170188DEF53EC95F}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6606,7 +6466,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.329 3.572
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{1F262CF0D3A3ED68}" {
+    SCR_BasePreviewEntry "{9867BC007B492C75}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6616,7 +6476,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.329 3.222
      m_vAngles 0 160 0
     }
-    SCR_BasePreviewEntry "{D1126D807DB2B728}" {
+    SCR_BasePreviewEntry "{2FD82A7F731125B7}" {
      m_iParentID 0
      m_Mesh "{8D4E2E836BBABBDD}Assets/Props/Civilian/Bucket_01/Bucket_01.xob"
      m_Flags 0
@@ -6626,7 +6486,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.329 2.672
      m_vAngles 0 90 0
     }
-    SCR_BasePreviewEntry "{B8971D6C294FE8E6}" {
+    SCR_BasePreviewEntry "{EC030F7891941618}" {
      m_iParentID 0
      m_Mesh "{FEC338E88366A268}Assets/Items/Fuel/Jerrycan_01/Jerrycan_01.xob"
      m_Flags 0
@@ -6636,7 +6496,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.328 2.122
      m_vAngles 0 175 0
     }
-    SCR_BasePreviewEntry "{8386BBC72337F2F1}" {
+    SCR_BasePreviewEntry "{7E3B06465BA4DC9B}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -6646,7 +6506,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.331 1.422
      m_vAngles 0 85 0
     }
-    SCR_BasePreviewEntry "{872DEE43DBDCB05C}" {
+    SCR_BasePreviewEntry "{A3E6531ECBA5E18D}" {
      m_iParentID 0
      m_Mesh "{CEC8A3DF893B9C96}Assets/Props/Crates/BoxWooden_01.xob"
      m_Flags 0
@@ -6656,7 +6516,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.837 4.172
      m_vAngles 0 96 0
     }
-    SCR_BasePreviewEntry "{F6352F617460ED9F}" {
+    SCR_BasePreviewEntry "{D7BF86177CF4956B}" {
      m_iParentID 0
      m_Mesh "{2C2903391E74AAC9}Assets/Props/Crates/CardboardBox_01.xob"
      m_Flags 0
@@ -6666,7 +6526,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.837 3.522
      m_vAngles 0 182 0
     }
-    SCR_BasePreviewEntry "{34828ACD34DD8CE7}" {
+    SCR_BasePreviewEntry "{53D3CEBA210E5AE6}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -6676,7 +6536,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.84 2.772
      m_vAngles 0 93 0
     }
-    SCR_BasePreviewEntry "{849106F354C07CAB}" {
+    SCR_BasePreviewEntry "{D2DB98215E792D98}" {
      m_iParentID 0
      m_Mesh "{C23DD228F7317429}Assets/Props/Crates/CardboardBox_03.xob"
      m_Flags 0
@@ -6686,7 +6546,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 6.837 1.472
      m_vAngles 0 176 0
     }
-    SCR_BasePreviewEntry "{AB47587F4FD4995F}" {
+    SCR_BasePreviewEntry "{CD4135A1605CEFF3}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6696,7 +6556,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 7.348 3.372
      m_vAngles 0 105 0
     }
-    SCR_BasePreviewEntry "{B7AD3946CD7F4F0F}" {
+    SCR_BasePreviewEntry "{DBBF1EED932CB913}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6706,7 +6566,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 7.348 2.972
      m_vAngles 0 290 0
     }
-    SCR_BasePreviewEntry "{30E7173588E88C27}" {
+    SCR_BasePreviewEntry "{EB8A654072CFBEF6}" {
      m_iParentID 0
      m_Mesh "{55991E1823C60AB3}Assets/Props/Crates/Crate_01.xob"
      m_Flags 0
@@ -6716,7 +6576,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 7.35 2.172
      m_vAngles 0 98 0
     }
-    SCR_BasePreviewEntry "{486C4D7761120653}" {
+    SCR_BasePreviewEntry "{96C08BD3781669C1}" {
      m_iParentID 0
      m_Mesh "{F552AD57783AD277}Assets/Props/Civilian/PaintCan_01/PaintCan_01.xob"
      m_Flags 0
@@ -6726,7 +6586,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 7.348 1.322
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{CB6CC3EEB32314AD}" {
+    SCR_BasePreviewEntry "{4756B5AA83AAB246}" {
      m_iParentID 0
      m_Mesh "{B2F040F16515219A}Assets/Props/Crates/CardboardBox_05.xob"
      m_Flags 0
@@ -6736,7 +6596,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 7.855 3.972
      m_vAngles 0 185 0
     }
-    SCR_BasePreviewEntry "{4582445B89BBA019}" {
+    SCR_BasePreviewEntry "{38BF015E5BEB3591}" {
      m_iParentID 0
      m_Mesh "{5CE491E08C50FF7A}Assets/Props/Crates/CardboardBox_07.xob"
      m_Flags 0
@@ -6746,47 +6606,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -4.571 7.855 2.572
      m_vAngles 0 174 0
     }
-    SCR_BasePreviewEntry "{09C2FC1FB4399F90}" {
-     m_iParentID 0
-     m_Mesh "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition -7.5 6.192 2.328
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{6FBFD0F21D573E3E}" {
-     m_iParentID 0
-     m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition -7.492 6.331 2.316
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{D367B13E13CC42DC}" {
-     m_iParentID 0
-     m_Mesh "{A37F3027FD5051FD}Assets/Props/Industrial/Pallets/Pallet_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 1.5 6.192 10.831
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{A3AC9F1799A2EB1F}" {
-     m_iParentID 0
-     m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID ""
-     m_vScale 1 1 1
-     m_vPosition 1.508 6.331 10.819
-     m_vAngles 0 180 0
-    }
-    SCR_BasePreviewEntry "{58E19A3153AADF5B}" {
+    SCR_BasePreviewEntry "{1F262CF0D3A3ED68}" {
      m_iParentID 0
      m_Mesh "{45A94A9599EDDFF3}Assets/Props/Construction/CableReelWooden_01/CableReelWooden_01.xob"
      m_Flags 0
@@ -6796,7 +6616,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 1.5 6.202 16.103
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{8C4273200CC75B8F}" {
+    SCR_BasePreviewEntry "{D1126D807DB2B728}" {
      m_iParentID 0
      m_Mesh "{138FB8A2D71B1603}Assets/Props/Furniture/CabinetMetal_01/CabinetMetal_01.xob"
      m_Flags 0
@@ -6806,7 +6626,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 6.684 6.19 9.5
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{13D28F4D0A10CB1C}" {
+    SCR_BasePreviewEntry "{B8971D6C294FE8E6}" {
      m_iParentID 0
      m_Mesh "{359DFD46DDE3450A}Assets/Props/Services/Fire/FireExtinguisherBox_01/FireExtinguisherBox_01.xob"
      m_Flags 0
@@ -6816,8 +6636,8 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 12 6.194 8.749
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A8B65D3CD1E7039C}" {
-     m_iParentID 679
+    SCR_BasePreviewEntry "{8386BBC72337F2F1}" {
+     m_iParentID 661
      m_Mesh "{DD5A93FBA0216BEA}Assets/Props/Services/Fire/FireExtinguisherBox_01/FireExtinguisherBox_01_Shovel.xob"
      m_Flags 0
      m_Shape MESH
@@ -6826,8 +6646,8 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.195 1.135 -0.267
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{DC9015CBFE7F2A8D}" {
-     m_iParentID 679
+    SCR_BasePreviewEntry "{872DEE43DBDCB05C}" {
+     m_iParentID 661
      m_Mesh "{8AD43219DA4EDB80}Assets/Props/Civilian/FireExtinguisher_01/FireExtinguisher_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6836,7 +6656,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 0.183 1.012 -0.172
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{09B64CC4B540EE49}" {
+    SCR_BasePreviewEntry "{F6352F617460ED9F}" {
      m_iParentID 0
      m_Mesh "{916B10FC162E505B}Assets/Props/Civilian/StepladderWooden_01/StepladderWooden_01.xob"
      m_Flags 0
@@ -6846,7 +6666,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -0.607 6.19 12
      m_vAngles 0 270 0
     }
-    SCR_BasePreviewEntry "{BBCE4B77536F7E2D}" {
+    SCR_BasePreviewEntry "{34828ACD34DD8CE7}" {
      m_iParentID 0
      m_Mesh "{0362A91A995E18ED}Assets/Props/Civilian/SackTruck_01/SackTruck_01.xob"
      m_Flags 0
@@ -6856,7 +6676,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -3 6.19 16.354
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0A6A4B06BA737503}" {
+    SCR_BasePreviewEntry "{849106F354C07CAB}" {
      m_iParentID 0
      m_Mesh "{8371CC92840C1EFA}Assets/Props/Garbage/Bins/BinInterior_01/BinInterior_01.xob"
      m_Flags 0
@@ -6866,7 +6686,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -6.5 6.199 16.501
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{94106C14EEA386CE}" {
+    SCR_BasePreviewEntry "{AB47587F4FD4995F}" {
      m_iParentID 0
      m_Mesh "{1012CD8635D9487A}Assets/Props/Civilian/Broom_01/Broom_01.xob"
      m_Flags 0
@@ -6876,7 +6696,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition -5 6.19 16.37
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{376A60B6D109AC9E}" {
+    SCR_BasePreviewEntry "{B7AD3946CD7F4F0F}" {
      m_iParentID 0
      m_Mesh "{0CE0D7F17F50BAB7}Assets/Props/Industrial/Pallets/WoodenPalletBox_01.xob"
      m_Flags 0
@@ -6886,7 +6706,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_vPosition 3 6.211 16.039
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{CB677D756AC06731}" {
+    SCR_BasePreviewEntry "{30E7173588E88C27}" {
      m_iParentID 0
      m_Mesh "{48D7C217AEEB8389}Assets/Props/Crates/CardboardBoxStack_01.xob"
      m_Flags 0
@@ -9498,20 +9318,6 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
    }
   }
   GenericEntity {
-   ID "97F1C58D8EFE0E5B"
-   components {
-    Hierarchy "{07662BC4B8705A94}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "FD903E348D9C9C21"
-   components {
-    Hierarchy "{519655B9DB8F77E7}" {
-    }
-   }
-  }
-  GenericEntity {
    ID "B09729740986BC2C"
    components {
     Hierarchy "{A3B3A4CDC2DE61D8}" {
@@ -9578,48 +9384,6 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
    ID "C8168C483A6E9500"
    components {
     Hierarchy "{FA75235192189404}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "8969457E9CBE4E33"
-   components {
-    Hierarchy "{9C3CA694559B3653}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "38EDD868D800AC8E"
-   components {
-    Hierarchy "{B0B75C8195483037}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "30A20300B1B88AE7"
-   components {
-    Hierarchy "{677D4B6A4368FDEC}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "E1409D2A62CE8145"
-   components {
-    Hierarchy "{3B6B108EFFAE068E}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "ADF43F9AB60511E5"
-   components {
-    Hierarchy "{9F7D5ABA5F238724}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "E7B71A60E8BB39AD"
-   components {
-    Hierarchy "{47FB7F6CAE1338AC}" {
     }
    }
   }
@@ -9739,34 +9503,6 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
    ID "FD87673FBF6433EE"
    components {
     Hierarchy "{93F4E46DC438CA0A}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "4FD25CC9FDBE4B10"
-   components {
-    Hierarchy "{9EB18BBE462FE87B}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "58DDA567F3B04E1B"
-   components {
-    Hierarchy "{50365C920F07A4A5}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "AAE098C3A7F5AEEF"
-   components {
-    Hierarchy "{F71E6E5D62C46460}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "CFC161A9C5E17D20"
-   components {
-    Hierarchy "{4708F6ECF4CE3470}" {
     }
    }
   }

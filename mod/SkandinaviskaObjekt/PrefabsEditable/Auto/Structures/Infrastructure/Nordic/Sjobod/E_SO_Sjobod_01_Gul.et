@@ -608,9 +608,9 @@ SCR_DestructibleBuildingEntity : "{715375215A044190}Prefabs/Structures/Infrastru
      }
     }
     GenericEntity {
-     ID "67A497B460C64E89"
+     ID "C233F3AD1BC19950"
      components {
-      Hierarchy "{7D456157B472D705}" {
+      Hierarchy "{6C09B2C0198BCFF1}" {
       }
      }
     }

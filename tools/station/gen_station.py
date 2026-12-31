@@ -95,7 +95,7 @@ HE = "Prefabs/Structures/BuildingParts/Heating/RadiatorCastIron_01/"
 ITEM = {n: FU + n + ".et" for n in (
     "BenchWooden_02_Painted Desk_01_short ChairOffice_01 Wardrobe_01 Wardrobe_02 Fridge_01 Toilet_01 Sink_01 MirrorBathroom_01 Bathtub_02 "
     "Sofa_01 TableCoffee_01 Armchair_01 Dresser_01 TVSet_01 TableKitchen_01 ChairOld_01 Kitchen_02 Stove_01 KitchenHood_01 Bed_02 BedDouble_01 "
-    "Nightstand_01 ShoeCabinet_01 LampInterior_01 Carpet_01 Carpet_02 Carpet_03_base Safe_01 PlantRoom_01 PlantRoom_02 PlantRoom_04 ClockWall_01 "
+    "Nightstand_02 ShoeCabinet_01 LampInterior_01 Carpet_01 Carpet_02 Carpet_03_base Safe_01 PlantRoom_01 PlantRoom_02 PlantRoom_04 ClockWall_01 "
     "LightCeiling_01_on").split()}
 ITEM |= {
     "Bookshelf_01": FU + "Bookshelf_01/Bookshelf_01.et", "BenchOffice": FU + "BenchOffice_01/BenchOffice_01_Green.et",
@@ -137,6 +137,8 @@ for k, p in ITEM.items():
 FREE = {"Carpet_01", "Carpet_02", "Carpet_03_base", "Curtain", "CoatHook_01", "Computer_E_01", "Radio", "Photo", "Begonia", "Books", "PaintingBig",
         "PaintingSmall", "PosterA1", "PosterA3", "TVSet_01", "KitchenHood_01", "MirrorBathroom_01", "Lysror", "ClockWall_01", "Phone",
         "Slackare", "LightCeiling_01_on"} | D.FREE               # tar ingen golvyta
+BND["Sink_01"] = [*BND["Sink_01"][:2], 0.0, *BND["Sink_01"][3:]]      # fatets baksida mot väggen: avloppsröret går in i den
+BND["Blandare"] = [*BND["Blandare"][:2], 0.034, *BND["Blandare"][3:]]
 FACE_X = {"Fridge_01"}                                  # framsidan är lokal +X
 HANG = ("Painting", "Poster", "Clock", "Mirror", "CoatHook", "Phone", "Slackare") + D.HANG
 N_, E_, S_, V_ = 0, 90, 180, 270
@@ -160,7 +162,7 @@ L = [
     ("Rad130", 0, 3.70, S + .013, N_, "wall", ("mid", 0.42)), ("Lysror", 0, 3.70, -3.50, N_, "free", "tak"),
     ("Toilet_01", 0, 7.85, -1.235, S_, "wall", 0), ("Sink_01", 0, 6.45, -1.235, S_, "wall", 0),
     ("MirrorBathroom_01", 0, 6.45, -1.235, S_, "wall", ("mid", 1.60)), ("Rad95", 0, 7.0, S + .013, N_, "wall", ("mid", 0.42)),
-    ("Bin", 0, 5.35, -1.235, S_, "wall", 0), ("Lysror", 0, 6.60, -2.70, N_, "free", "tak"),
+    ("BinInterior", 0, 5.35, -1.235, S_, "wall", 0), ("Lysror", 0, 6.60, -2.70, N_, "free", "tak"),
     # förvaring
     ("BenchOffice", 0, XC + P2, 1.05, E_, "wall", 0), ("Suitcase_01", 0, 5.02, 0.02, 20, "free", 0),
     ("Rad130", 0, 7.0, N, S_, "wall", ("mid", 0.42)), ("Rad130", 0, 3.70, N, S_, "wall", ("mid", 0.42)),
@@ -199,7 +201,7 @@ L = [
     ("Rad130", 1, -7.0, N, S_, "wall", ("mid", 0.42)), ("PosterA1", 1, -5.35, N, S_, "wall", ("mid", 1.60)), ("PosterA3", 1, W, 0.75, E_, "wall", ("mid", 1.55)),
     ("Carpet_01", 1, -6.0, 2.4, N_, "free", 0.002), *[("Curtain", 1, x, N, S_, "wall", "window") for x in (-7.0, -3.70)],
     # sovrum
-    ("BedDouble_01", 1, 7.52, N - .14, S_, "wall", 0), ("Nightstand_01", 1, 6.12, N, S_, "wall", 0), ("Photo", 1, 6.12, N - .1, S_, "wall", ("on", "Nightstand_01")),
+    ("BedDouble_01", 1, 7.52, N - .14, S_, "wall", 0), ("Nightstand_02", 1, 6.06, N, S_, "wall", 0), ("Photo", 1, 6.06, N - .1, S_, "wall", ("on", "Nightstand_02")),
     ("Wardrobe_01", 1, 7.60, -0.78, N_, "wall", 0), ("Curtain", 1, 7.0, N, S_, "wall", "window"), ("PaintingSmall", 1, XE + P2, 2.45, E_, "wall", ("mid", 1.55)),
     # badrum
     ("Bathtub_02", 1, 8.22, -3.10, N_, "free", 0), ("Toilet_01", 1, 7.95, -0.915, S_, "wall", 0), ("Sink_01", 1, 6.75, -0.915, S_, "wall", 0),
@@ -257,6 +259,8 @@ for n, (item, lev, x, z, f, mode, h) in enumerate(L):
     b, F = BND[item], FLOOR[lev]
     if h == "window":
         y = F + 0.85 + 0.71
+    elif item == "Sink_01":
+        y = F - 0.08                         # överkanten 86 cm över golvet
     elif h == "tak":
         y = CEIL[lev] - b[4]
     elif isinstance(h, tuple) and h[0] == "mid":
@@ -273,7 +277,10 @@ for n, (item, lev, x, z, f, mode, h) in enumerate(L):
         used[item] += 1
     if item.startswith("Rek_"):
         r = f'{{{gid("res:rek:" + item[4:])}}}{REK[item[4:]]}'
-    furn.append(child("GenericEntity", r, f"furn:{item}:{lev}:{x:.2f}:{z:.2f}:{f}:{h if isinstance(h, tuple) else ''}", (X, y, Z), yaw, hier=loose(ITEM[item] if item.startswith("Rek_") else re.sub(r"^\{\w+\}", "", r))))
+    s = child("GenericEntity", r, f"furn:{item}:{lev}:{x:.2f}:{z:.2f}:{f}:{h if isinstance(h, tuple) else ''}", (X, y, Z), yaw, hier=loose(ITEM[item] if item.startswith("Rek_") else re.sub(r"^\{\w+\}", "", r)))
+    if item == "Guitar" and h == D.LUTAD:      # lutad mot väggen bakom sig: halsen uppåt, strängarna mot rummet
+        s = re.sub(r"\n   (?:angles [^\n]+\n   )?}\n$|\n   angles [^\n]+\n  }\n$|\n  }\n$", f"\n   angles 78 {(yaw + 180) % 360:g} 0\n  }}\n", s)
+    furn.append(s)
     LOOSE.update([item] if "Hierarchy" in furn[-1] else [])
     placed.append((lev, item, foot(item, X, Z, yaw), y + b[1], y + b[4]))
 
@@ -410,7 +417,7 @@ def emat(t, col, key):
             f' UVTransform_1 MatUVTransform "{{{gid("uvt:" + key)}}}" {{\n  TilingU 1\n  TilingV 1\n }}\n Metalness_1 0\n}}\n')
 
 
-XOBS = {n: f"{DIR}/SO_{n}.xob" for n in ("Station_01", "Station_01_Ruin", "Perrong_20m", "Perrong_Ramp", "Spar_20m", "Stoppbock")}
+XOBS = {n: f"{DIR}/SO_{n}.xob" for n in ("Station_01", "Station_01_Ruin", "Perrong_20m", "Perrong_Ramp", "Spar_20m", "Stoppbock", "Station_Visare")}
 XG, EG = {}, {}
 for n, x in XOBS.items():
     t = (MOD / (x + ".meta")).read_text(encoding="utf-8")
@@ -450,7 +457,8 @@ for n in D.REKLAM:                                      # reklamaffischer: egna 
 }}
 ''', gid("res:rek:" + n), "EntityPrefabResourceClass")
 
-# ------------------------------------------------------------------ innerdörr: vanilla Door_Metal_02 (0.93 m blad) i vit träfärg
+# ------------------------------------------------------------------ innerdörr: karm och funktion från spelets Door_Metal_02, eget blad i trä (tools\dorrar\tradorr.py), ståldörren stoppade kulor
+import sys as _s; _s.path.append(str(ROOT / "tools/dorrar")); from tradorr import XOB as TRADORR  # noqa: E401,E402,E702
 dm = write(f"{DIR}/Data/SO_Station_Innerdorr.emat", emat(METAL, "0.9 0.9 0.87 1", "Innerdorr"), gid("res:innerdorr.emat"), "EMATResourceClass")
 DP = "Prefabs/Structures/BuildingParts/Doors/"
 
@@ -475,7 +483,8 @@ idoor = write(f"{PDIR}/SO_Station_Innerdorr.et", f'''GenericEntity : "{ref(DP + 
      SoundFilename "{{20BF71F689270E57}}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
     }}
     MeshObject "{{309366462BDAFB24}}" {{
-     {assign("ma:idoor2", "Door_Metal_B", dm)}
+     Object "{TRADORR}"
+     {assign("ma:idoor2", "SO_Innerdorr_Vit", dm)}
     }}
     Hierarchy "{{7642683606C70747}}" {{
      PivotID "socket_door_LEFT"
@@ -515,6 +524,36 @@ FR = write(f"{PDIR}/Furniture/SO_Station_01_furniture_01.et",
            f'GenericEntity : "{ref("Prefabs/Structures/Core/BuildingFurniture_base.et")}" {{\n ID "{gid("ent:furnroot")}"\n components {{\n  Hierarchy "{{{gid("hier:furnroot")}}}" {{\n  }}\n }}\n {{\n' + "".join(furn) + " }\n}\n",
            gid("res:furn"), "EntityPrefabResourceClass")
 kids.append(child("GenericEntity", FR, "furnchild", (0, 0, 0), 0))
+VIS = write(f"{PDIR}/SO_Station_Visare.et", f'''GenericEntity {{
+ ID "{gid("ent:visare")}"
+ components {{
+  SignalsManagerComponent "{{{gid("sm:visare")}}}" {{
+  }}
+  MeshObject "{{{gid("mo:visare")}}}" {{
+   Object "{XG["Station_Visare"]}"
+  }}
+  RigidBody "{{{gid("rb:visare")}}}" {{
+   ModelGeometry 1
+   Static 1
+  }}
+  Hierarchy "{{{gid("hi:visare")}}}" {{
+  }}
+  ProcAnimComponent "{{{gid("pa:visare")}}}" {{
+   Parameters {{
+    ProcAnimParams "{{{gid("pp:visare")}}}" {{
+     ResourceName "{ref("anims/proc/Clock_hands.pap")}"
+     BoneNames {{
+      "HourHand" "MinuteHand" ""
+     }}
+     SimulateOnDedicatedServer 0
+    }}
+   }}
+  }}
+ }}
+}}
+''', gid("res:visare"), "EntityPrefabResourceClass")
+for k, yw in (("ost", 90), ("vast", 270)):                              # perrongklockans två tavlor, mitten som CLK i station.py
+    kids.append(child("GenericEntity", VIS, "visare:" + k, (3.02, 3.18, 6.0), yw))
 ruin = write(f"{PDIR}/Dst/SO_Station_01_Ruin.et", f'''StaticModelEntity : "{ref("Prefabs/Structures/Core/BuildingRuin_base.et")}" {{
  ID "{gid("ent:ruin")}"
  components {{

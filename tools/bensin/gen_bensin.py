@@ -129,7 +129,9 @@ if not DRY:
     materials(refof(f"{A}/Data/SO_Bensin_Grafik_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Reklam_BCR.edds"), refof(f"{A}/Data/SO_Bensin_Varor_BCR.edds"))
 INFO = json.loads((TMP / "bensin.json").read_text())
 MATT = json.loads((HERE / "matt.json").read_text(encoding="utf-8"))
-OWN = {}
+sys.path.append(str(HERE.parent / "butik"))
+import kundkorg  # noqa: E402
+OWN = {n: kundkorg.ref(n) for n in kundkorg.MATT}
 for d in ("Tavlor", "Rekvisita"):
     for f in (MOD / "Prefabs/Props/Decorations" / d).glob("SO_*.et.meta"):
         OWN[f.name[:-8]] = refof(f"Prefabs/Props/Decorations/{d}/{f.name[:-5]}")
@@ -243,12 +245,12 @@ _D = plats.INNE["Disk"]
 MOB = [
     # butiken
     ("TableSmall_01_LightWood", 3.80, -4.24, 0, "free", 0), ("TableSmall_01_LightWood", 5.35, -4.24, 0, "free", 0),      # fikabord vid fönstret
-    ("Chair_03_red", 3.80, -4.89, 180, "free", 0), ("Chair_03_red", 3.84, -3.53, 8, "free", 0), ("Chair_03_red", 5.35, -4.88, 180, "free", 0), ("Chair_03_red", 5.30, -3.52, -8, "free", 0),
+    ("Chair_03_red", 3.80, -4.89, 0, "free", 0), ("Chair_03_red", 3.84, -3.53, 188, "free", 0), ("Chair_03_red", 5.35, -4.88, 0, "free", 0), ("Chair_03_red", 5.30, -3.52, 172, "free", 0),   # stolarnas framsida är +Z
     ("PlantRoom_03", 3.80, -4.24, 40, "free", .70), ("PlantRoom_03", 5.35, -4.24, 200, "free", .70), ("PlantRoom_02", 2.90, -4.88, 0, "free", 0),
     ("TableCoffee_01", -2.30, -4.88, 0, "free", 0), ("FlowerpotPelargonia_01_red", -2.30, -4.88, 0, "free", .60),               # blommor till salu under fönstret
     ("FlowerpotFlowers_01_begonia_red", -3.28, -4.92, 0, "free", 0), ("FlowerpotFlowers_01_tagetes_yellow", -3.68, -4.90, 50, "free", 0), ("BasketWicker_01", -4.26, -4.87, 0, "free", 0),
     ("BinInterior_01_red", 6.95, -4.92, 270, "wall?", 0),
-    ("ShoppingBasket_01_pile", -.75, -4.75, 0, "free", 0),
+    ("SO_Kundkorg_Stall_Teal", -.60, -5.188, 0, "wall", 0),                  # korgställ mot väggen intill entrén (ärende 53)
     ("PlantRoom_01", 6.88, 1.09, 0, "free", 0),
     ("FireExtinguisher_01", 6.9, 1.84, 180, "wall", .5),
     ("SO_Affisch_Arvikafestivalen2004", -2.70, 1.84, 180, "wall", ("c", 1.55)),
@@ -328,12 +330,17 @@ for _x0 in (-3.75, -2.29):                # per hylla en kartong (0,67 bred) och
         MOB.append((B + str((5, 7, 1, 6, 8, 2)[_k - 1]), _x0 - .325 * _s, 5.2 - .25, 90, "shelf", _h))
         if _k != 4:
             MOB.append((("Crate_01_yellow", "Crate_01_green", "Crate_01_red")[_k % 3], _x0 + .345 * _s, 5.2 - .25, (_k * 37) % 5 - 2, "shelf", _h))
+MOB += [("Faucet_01", 7.2, 3.95, 270, "wall", .914)]          # blandaren, 1.148 över handfatets origo som i spelets ladugård
+# borttagna 2026-12-30 (ärende 53): stod i gången, eller hörde inte hemma i en mack. Raderna står kvar ovan, GUID:erna följer numret i listan.
+BORT = {"BasketWicker_01", "ShoppingBasket_01_red", "SO_Affisch_Socialmoderaterna"}
 FRONT_NEG = {"Sink_01": False}
 FLAT = {"FireExtinguisher_01"}
 placed = []
 
 
 def bounds(n):
+    if n in kundkorg.MATT:
+        return kundkorg.MATT[n]
     if n.startswith("SO_Foto"):
         return MATT["TablePhotoFrame_01_V2"]["b"]
     if n.startswith("SO_"):
@@ -344,7 +351,11 @@ def bounds(n):
 
 
 for i, (n, x, z, yaw, mode, h) in enumerate(MOB):
+    if n in BORT:
+        continue
     x0, y0, z0, x1, y1, z1 = bounds(n)
+    if n in ("Sink_01", "Faucet_01"):         # väggen vid z 0: avloppsröret går in i den. Överkanten 86 cm över golvet
+        z0, y0, h = (0, .08, 0) if n == "Sink_01" else (.034, y0, h)
     ref = OWN[n] if n.startswith("SO_") else (MATT[n]["ref"] if n in MATT else "{%s}Prefabs/Props/Garbage/Bins/BinInterior_01_white.et" % "0")
     ax, az = (x0 + x1) / 2, z0 if mode == "wall" else z1 if mode == "neg" else (z0 + z1) / 2
     if n.startswith("SO_Affisch"):

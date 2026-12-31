@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{A57F1CDB030D5301}Assets/Structures/Commercial/Nordic/Kundkorg/SO_Kundkorg_Stall_Rod.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{7570376FFAA65FB9}" {
+     SourceMaterial "SO_Butik_Rod"
+     AssignedMaterial "{5481F6CFBBD9972D}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Rod.emat"
+    }
+    MaterialAssignClass "{A878CF25DEB3E52D}" {
+     SourceMaterial "SO_Butik_Stal"
+     AssignedMaterial "{69529FAD2C444E3A}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Stal.emat"
+    }
+    MaterialAssignClass "{DB9863A8B1971365}" {
+     SourceMaterial "SO_Butik_Mork"
+     AssignedMaterial "{CED301213E7CD806}Assets/Structures/Commercial/Nordic/Lanthandel/Data/SO_Butik_Mork.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kundkorg_Stall_Rod {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kundkorg_Stall_Rod {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{C17486F3DA1510F6}Common/Materials/Game/Plastic/plastic_3mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kundkorg_Stall_Rod_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C17486F3DA1510F6}Common/Materials/Game/Plastic/plastic_3mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

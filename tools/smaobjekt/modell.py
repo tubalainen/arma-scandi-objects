@@ -2,7 +2,7 @@ r"""Byggsats för småobjekten: plana kroppar, svarvade kroppar, grafik, LOD, ko
 
 Enfusion-koordinater (x öst, y upp, z norr, meter). Workbench speglar z vid import: (x, y, z) -> Blender (x, z, y).
 """
-import collections, json, math, sys
+import collections, json, math, random, sys
 from pathlib import Path
 import bmesh, bpy
 from mathutils import Vector
@@ -29,6 +29,13 @@ def sub(a, b):
 
 def mid(P):
     return [sum(p[i] for p in P) / len(P) for i in range(3)]
+
+
+def fiber(P):
+    """Virkets längdriktning: längsta måttet, men en väggskiva har stående bräder. Trätexturernas fibrer går längs U."""
+    d = [max(p[i] for p in P) - min(p[i] for p in P) for i in range(3)]
+    k = 1 if d[1] > .6 and max(d[0], d[2]) > .4 else d.index(max(d))
+    return Vector([float(i == k) for i in range(3)])
 
 
 def tile(m):
@@ -69,9 +76,10 @@ class M:
     def face(s, P, uv, n, mat, lods=ALL, smooth=None):
         s.f.append((P, uv, n, mat, lods, smooth))
 
-    def solid(s, faces, mat, lods=ALL, col="metal"):
+    def solid(s, faces, mat, lods=ALL, col="metal", langs=None):
         """Konvex kropp av plana ytor; normal bort från mitten, UV i meter längs ytans huvudaxlar."""
         c = mid([p for f in faces for p in f])
+        langs = Vector(langs) if langs else fiber([p for f in faces for p in f])
         for i, P in enumerate(faces):
             m = mat if isinstance(mat, str) else mat.get(i, mat["*"])
             if m is None:                      # ytan kommer färdigbakad (fardiga), här behövs bara kollisionen
@@ -85,7 +93,13 @@ class M:
             ax = max(range(3), key=lambda k: abs(n[k]))
             u, v = ((2, 1), (0, 2), (0, 1))[ax]
             t = tile(m)
-            s.face(P, [(p[u] / t, p[v] / t) for p in P], tuple(n.normalized()), m, lods)
+            n = n.normalized()
+            if m.startswith("Tra") and abs(n.dot(langs)) < .9:           # trä: fibrerna längs virket
+                a = (langs - n * n.dot(langs)).normalized()
+                b = n.cross(a)
+                s.face(P, [(a.dot(Vector(p)) / t, b.dot(Vector(p)) / t) for p in P], tuple(n), m, lods)
+                continue
+            s.face(P, [(p[u] / t, p[v] / t) for p in P], tuple(n), m, lods)
         if col:
             s.col.append((faces, c, GM[col]))
 
@@ -115,7 +129,7 @@ class M:
         r = Vector((1, 0, 0)) if r.length < 1e-3 else r.normalized()
         u = r.cross(d).normalized()
         P = [[tuple(o + r * (i * w / 2) + u * (j * h / 2)) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for o in (a, b)]
-        s.solid([P[0], P[1]] + [[P[0][i], P[0][(i + 1) % 4], P[1][(i + 1) % 4], P[1][i]] for i in range(4)], mat, lods, col)
+        s.solid([P[0], P[1]] + [[P[0][i], P[0][(i + 1) % 4], P[1][(i + 1) % 4], P[1][i]] for i in range(4)], mat, lods, col, d)
 
     def lathe(s, prof, mat, seg=(28, 16, 10), axis="y", at=(0, 0, 0), lods=ALL, col=None, uv=None, caps=True):
         """Svarvad kropp, prof = [(r, h)...] med stigande h: mjukt runt om, skarpt mellan profilbitarna.
@@ -216,6 +230,38 @@ class M:
         if t0 is not None:
             s.face([pl(u, v, t0) for u, v in U], uv, tuple(-x for x in pl.W), mat, lods)
             s.kant(pl, U, t0, t1, mat, 1, lods, (cu, cv))
+
+    def skarvor(s, pl, w, h, r, mat, uvr, lods=ALL, fro=3):
+        """Skärvor som sitter kvar i listen när rutan är krossad: taggar längs kanten, sedda från båda håll."""
+        a, b, c, d = UVR[uvr]
+        s.skarvor_i(pl, rund(w, h, r), lambda u, v: (a + (c - a) * (u / w + .5), b + (d - b) * (v / h + .5)), mat, lods, fro)
+
+    def skarvor_i(s, pl, K, uvf, mat, lods=ALL, fro=3, djup=.19):
+        """Samma längs en fri form K [(u, v)] kring origo; uvf(u, v) ger texturens läge."""
+        R = random.Random(fro)
+        L = [math.dist(p, q) for p, q in zip(K, K[1:] + K[:1])]
+        O = sum(L)
+
+        def kant(t):
+            t %= O
+            for p, q, l in zip(K, K[1:] + K[:1], L):
+                if t <= l and l > 0:
+                    return tuple(p[i] + (q[i] - p[i]) * t / l for i in (0, 1))
+                t -= l
+            return K[0]
+
+        t = 0
+        while t < O - .05:
+            bredd = min(R.uniform(.05, .16), O - t)
+            if R.random() < .72:
+                P = [kant(t + bredd * i / 3) for i in range(4)]
+                mu, mv = kant(t + bredd * R.uniform(.25, .75))
+                dj = R.uniform(.25, 1) * min(djup, bredd * 1.5) / max(math.hypot(mu, mv), .05)
+                P.append((mu * (1 - dj), mv * (1 - dj)))
+                uv = [uvf(u, v) for u, v in P]
+                for sg in (1, -1):
+                    s.face([pl(u, v, sg * .0015) for u, v in P], uv, tuple(sg * x for x in pl.W), mat, lods)
+            t += bredd
 
     def kant(s, pl, U, t0, t1, mat, sg, lods, c):
         for a, b in zip(U, U[1:] + U[:1]):

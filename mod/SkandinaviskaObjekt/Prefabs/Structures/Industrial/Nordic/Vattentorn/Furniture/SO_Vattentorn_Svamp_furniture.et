@@ -125,7 +125,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 1.951 2.35 7.425
    angles 0 0 0
   }
-  GenericEntity : "{58195412A5EB24B0}Prefabs/Props/Signs/Industrial/SignIndustrial_30x20_1_NoEntry.et" {
+  GenericEntity : "{2041AA969B6FF354}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et" {
    ID "AF0CDC498FFCCB6D"
    coords -0.1 1.75 7.41
    angles 0 0 0
@@ -353,20 +353,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 2.543 28.2 0.826
    angles 0 252 0
   }
-  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
-   ID "9AC8818C30358C33"
-   coords 2.654 28.2 -0.326
-   angles 0 277 0
-  }
-  GenericEntity : "{EB84371FDFD58A14}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AffischLoppis.et" {
-   ID "5844446DC16D7A17"
-   components {
-    Hierarchy "{D61FB7FA5A10EA1C}" {
-    }
-   }
-   coords 2.39 28.1 -1.218
-   angles 0 297 0
-  }
   GenericEntity : "{7D60451951115596}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischMidsommar.et" {
    ID "C64A5B7D12DDACF0"
    components {
@@ -436,9 +422,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 2.58 17.583 -0.691
    angles 0 285 0
   }
-  GenericEntity : "{698EDD5C2791CE61}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Socialmoderaterna.et" {
-   ID "73A57C7B59DC9234"
-   coords -0.692 19.622 -2.583
+  GenericEntity : "{632F2134B59CDABB}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadMorgonstund.et" {
+   ID "831FA84E5E1570C3"
+   components {
+    Hierarchy "{AF2FB680F66CF3B4}" {
+    }
+   }
+   coords -0.691 19.622 -2.58
    angles 0 15 0
   }
   GenericEntity : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
@@ -460,9 +450,9 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    angles 0 285 0
   }
   DecalEntity : "{438BFAD516A0E18F}Prefabs/Decals/Fluids/Decal_Puddle_01_medium.et" {
-   ID "7FEE8E2F74F7C13C"
+   ID "B7A40EFC9FCCED9D"
    components {
-    Hierarchy "{CBCEFDE56E5C292D}" {
+    Hierarchy "{2F077A739D232144}" {
     }
    }
    coords -0.1 26.67 1.75
@@ -481,12 +471,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    scale 0.35
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
-   ID "21FD70036DE291FE"
+   ID "F99DB5DF2AC91B39"
    coords 1.898 26.056 9.75
    angles 0 180 0
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
-   ID "77413495F556BA0C"
+   ID "B4D8C671E51E24E0"
    coords 1.719 26.054 9.802
    angles 0 240 0
   }
@@ -514,11 +504,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "A155E4DE4DFC04CD"
    coords 2.194 1.72 3.2
-   angles 0 270 0
-  }
-  GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
-   ID "9C8221CB464DD66B"
-   coords 2.194 1.68 2.8
    angles 0 270 0
   }
   GenericEntity : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {

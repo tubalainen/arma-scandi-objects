@@ -572,7 +572,7 @@ def cmd_speltest() -> None:
                 s_, e_ = ((cx, cz - 0.9), (cx, cz + inner)) if cz < 0 else ((cx, cz - inner), (cx, cz + 0.9))
             out.append(f"W dorr{len(seen)} {s_[0]:.2f} {y:.2f} {s_[1]:.2f} {e_[0]:.2f} {y:.2f} {e_[1]:.2f}")
         out.append(f"W hall -3.98 {FLOOR + 1.2:.2f} 3.20 -3.98 {FLOOR + 1.2:.2f} -3.20")  # hallens mitt, utanför ytterdörrarnas öppna blad
-        for n in ("I_vardagsrum", "I_tonarsrum", "I_kok", "I_sovrum", "I_hall", "I_garage"):
+        for n in ("I_vardagsrum", "I_groventre", "I_kok", "I_sovrum", "I_hall", "I_garage"):
             if n in shots:
                 x, y, z, dx, dy, dz = shots[n]
                 out.append(f"C {n[2:]} {x} {y} {z} {dx} {dy} {dz}")

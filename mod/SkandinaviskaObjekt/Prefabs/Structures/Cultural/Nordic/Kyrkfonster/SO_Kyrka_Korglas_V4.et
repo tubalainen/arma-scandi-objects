@@ -1,0 +1,18 @@
+GenericEntity : "{86834A0D5920F32F}Prefabs/Structures/Core/DestructibleGlass_Base.et" {
+ ID "51C4DA20FAD8904E"
+ components {
+  MeshObject "{51C4DA208DB0E200}" {
+   Object "{72C910FE20112A0F}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V4.xob"
+  }
+  RigidBody "{51C4DA2091875CD5}" {
+   ResponseIndex "TinyDestructible"
+  }
+  SCR_DestructionMultiPhaseComponent "{51C4DA20F6C21A24}" {
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{52B6E4A66D596523}" {
+     m_PhaseModel "{56B2C3D6977114F8}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_V4_Trasig.xob"
+    }
+   }
+  }
+ }
+}

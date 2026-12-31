@@ -239,7 +239,7 @@ GenericEntity {
     Hierarchy "{D5FFD5CCBC3AA72C}" {
     }
    }
-   coords 1.15 0.5 1.9
+   coords 1.15 0.5 1.52
    angles 0 30 0
   }
   GenericEntity : "{E8D2CF83E0BCA436}Prefabs/Structures/Houses/Nordic/Nat/Delar/SO_Nat_Bord.et" {

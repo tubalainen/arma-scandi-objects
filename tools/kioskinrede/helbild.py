@@ -69,13 +69,8 @@ cam.data.angle = math.radians(58)
 for o in (sol, cam):
     sc.collection.objects.link(o)
 sc.camera = cam
-sc.render.engine = "CYCLES"
-p = bpy.context.preferences.addons["cycles"].preferences
-p.compute_device_type = "OPTIX"
-p.get_devices()
-for q in p.devices:
-    q.use = q.type == "OPTIX"
-sc.cycles.device, sc.cycles.samples, sc.cycles.use_denoising = "GPU", 48, True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "miljo")); import grafik; grafik.grafikkort(sc)  # noqa: E401,E402,E702
+sc.cycles.samples, sc.cycles.use_denoising = 48, True
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.exposure = .3
 sc.render.resolution_x, sc.render.resolution_y = 1280, 800
