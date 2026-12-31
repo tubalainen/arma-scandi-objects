@@ -12,6 +12,7 @@ from ctypes import wintypes
 FONSTER = r"ArmaReforger(?!\w*Server)\w*\.exe"      # klienten, spelets Diag och Workbench
 SPARR = r"Global\SO_ett_spelfonster"
 VANTA = 600                                           # sekunder
+SVARSTID = 20                                         # sekunder som tasklist får på sig
 _k = ctypes.WinDLL("kernel32", use_last_error=True)
 _k.CreateMutexW.restype, _k.CreateMutexW.argtypes = wintypes.HANDLE, (wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR)
 _k.WaitForSingleObject.restype, _k.WaitForSingleObject.argtypes = wintypes.DWORD, (wintypes.HANDLE, wintypes.DWORD)
@@ -24,7 +25,10 @@ class Upptaget(RuntimeError):
 
 def oppna():
     """[(namn, process-id)] för varje öppet spelfönster."""
-    r = subprocess.run(["tasklist", "/NH", "/FO", "CSV"], capture_output=True, text=True, errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
+    try:
+        r = subprocess.run(["tasklist", "/NH", "/FO", "CSV"], capture_output=True, text=True, errors="replace", timeout=SVARSTID, creationflags=subprocess.CREATE_NO_WINDOW)
+    except subprocess.TimeoutExpired:
+        raise OSError(f"tasklist svarade inte på {SVARSTID} s") from None
     rader = [x for x in csv.reader(r.stdout.splitlines()) if len(x) > 1 and x[1].isdigit()]
     if r.returncode or len(rader) < 5:
         raise OSError("tasklist gav inget svar")
@@ -38,9 +42,11 @@ def ensam(tid=None):
     h = _k.CreateMutexW(None, False, SPARR)
     if not h:
         raise ctypes.WinError(ctypes.get_last_error())
+    haller = False                                                           # håller vi spärren? Då släpps den i finally, vilket fel det än blir
     try:
         while True:
-            if _k.WaitForSingleObject(h, 0) in (0, 0x80):                    # 0x80: den förra ägaren dog
+            haller = _k.WaitForSingleObject(h, 0) in (0, 0x80)               # 0x80: den förra ägaren dog
+            if haller:
                 try:
                     f = oppna()
                     vem = ", ".join(f"{n} (process-id {p})" for n, p in f)
@@ -49,17 +55,17 @@ def ensam(tid=None):
                 if not f:
                     break
                 _k.ReleaseMutex(h)
+                haller = False
             if time.monotonic() > slut:
                 raise Upptaget(f"startar inget nytt spelfönster: {vem}")
             if not sagt:
                 sagt = True
                 print("väntar med att öppna spelfönstret:", vem, flush=True)
             time.sleep(1)
-        try:
-            yield
-        finally:
-            _k.ReleaseMutex(h)
+        yield
     finally:
+        if haller:
+            _k.ReleaseMutex(h)
         _k.CloseHandle(h)
 
 
