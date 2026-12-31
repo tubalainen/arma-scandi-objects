@@ -80,6 +80,26 @@ def main():
             ok("spärren hålls medan ett annat skript startar", bool(nekas(1, halla)))
             h.kill(), h.wait()
             ok("spärren släpps när ett skript dör", not nekas(5, halla))
+            oppet = F._k.CreateMutexW(None, False, F.SPARR)                 # som ett skript som redan väntar: annars försvinner låset med handtaget och felet syns inte
+            for vad, trasig in (("ett oväntat fel i kontrollen", "F.oppna = lambda: int('x')"), ("Ctrl+C i kontrollen", "F.oppna = lambda: (_ for _ in ()).throw(KeyboardInterrupt())"), ("ett fel i blocket", "F.oppna = lambda: []")):
+                kod = f"import sys,time\nsys.path.insert(0,{str(HERE)!r})\nimport fonster as F\nF.SPARR={F.SPARR!r}\n{trasig}\ntry:\n with F.ensam(5):\n  raise ValueError\nexcept (ValueError, KeyboardInterrupt):\n print('fel',flush=True)\ntime.sleep(60)"
+                h = subprocess.Popen([sys.executable, "-c", kod], stdout=subprocess.PIPE, text=True)
+                egna.append(h)
+                ok(f"spärren släpps efter {vad}, fast skriptet lever", h.stdout.readline().strip() == "fel" and not nekas(3, halla) and h.poll() is None)
+                h.kill(), h.wait()
+            F._k.CloseHandle(oppet)
+            kor, tider = subprocess.run, []
+
+            def hanger(cmd, **kw):                                          # tasklist som inte svarar: en riktig process som kör för länge
+                tider.append(kw.get("timeout"))
+                return kor([str(srv), "-n", "8", "127.0.0.1"], **{**kw, "timeout": kw.get("timeout") and 1})
+            subprocess.run = hanger
+            try:
+                e = nekas(2, halla)
+            finally:
+                subprocess.run = kor
+            ok(f"tasklist som hänger sig avbryts och räknas som upptaget: {e}", all(tider) and "svarade inte" in e)
+            ok("spärren är ledig igen efteråt", not nekas(3, halla))
         finally:
             for p in egna:
                 if p.poll() is None:
