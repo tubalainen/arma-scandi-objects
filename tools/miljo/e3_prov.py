@@ -247,6 +247,16 @@ def kvar():
     return K.spel(rensa=False)
 
 
+def kvall():
+    """Det som lyser, ett i taget på betongen i mörker: på nära håll och på 6 m."""
+    L = ["12000 ut", "3000 vader Clear", "300 plats T1 %d %d" % HART, "8000 tid 22.5"]
+    for o in ("kraft", "lykta2", "jarnt", "rundt", "vittt", "rottt", "vardeld"):
+        stor = o in ("kraft", "vardeld")
+        L += [f"300 stall T1 205 {K.gref(rel(KORT[o]), K.IN)}", f"4500 kam T1 {'1.2 1.8 3.4 0 1.7 0' if stor else '.15 .45 .95 0 .2 0'}", f"1500 bild q_{o}_nara", f"3000 kam T1 {'2.5 1.7 9 0 1.6 0' if stor else '.6 1.7 5 0 .2 0'}", f"1500 bild q_{o}_hall"]
+    bygg(L, ["T1 kiosk 0.6 205"])
+    return K.spel(rensa=False)
+
+
 def foto():
     """Listbilder: ett objekt i taget på samma hårda, plana underlag i klart väder; sjöjungfrun i vattnet."""
     PL = ["T1 kiosk 0.6 205", "V1 sjo -1 0"]
@@ -273,7 +283,7 @@ def nat():
     return K.nat()
 
 
-STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "kvar": kvar, "foto": foto, "nat": nat}
+STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "kvar": kvar, "kvall": kvall, "foto": foto, "nat": nat}
 
 
 def slot(steg, minuter):
