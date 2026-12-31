@@ -349,7 +349,7 @@ def importera():
     a = [K.PY, str(K.KIT / "import_asset.py"), "--project", str(MOD)]
     for t in tif: a += ["--texture", str(ROOT / t)]
     for m in fbx: a += ["--model", str(ROOT / m)]
-    r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", K.SESSION, "--timeout", "1500"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    with K.fonster.ensam(): r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", K.SESSION, "--timeout", "1500"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     skriv(TMP / "import.txt", r.stdout + "\n" + r.stderr); saknas = [f for f in fbx + tif if not klar(f).exists() or klar(f).stat().st_mtime < nu - 5]
     print(r.stdout.partition("PROBLEMS:")[2][-3000:] or r.stdout[-800:], r.stderr[-1200:], "import exit", r.returncode, "inte nybyggda", len(saknas), saknas[:12], flush=True)
     return not saknas

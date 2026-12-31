@@ -1,4 +1,4 @@
-r"""Server utan fönster och två klienter EFTER VARANDRA för de nya hustyperna: aldrig mer än ett spelfönster öppet (ägaren 2026-12-31). Steget heter mp i run_nyahus.py och startar själva spelet, inte Workbench.
+r"""Server utan fönster och två klienter EFTER VARANDRA för de nya hustyperna: aldrig mer än ett spelfönster öppet (ägaren 2026-12-31), med den gemensamma spärren i tools\mpprov\fonster.py. Steget heter mp i run_nyahus.py och startar själva spelet, inte Workbench.
 
 Klient 1 är inne när dörrarna öppnas och stängs sedan. Klient 2 ansluter därefter som sen spelare, möter öppna dörrar och river husen.
 Två spelare samtidigt provas alltså inte. Servern och båda klienterna
@@ -111,30 +111,15 @@ def gor(c):
     return byt(c, "(delar < 60 || delar != s_iDelar)", "(delar == 0 || delar != s_iDelar)")
 
 
-def spelfonster():
-    """Spelklienter som är öppna på datorn, även ägarens och andra trådars. Workbench och den dedikerade servern räknas inte."""
-    ut = subprocess.run(["tasklist", "/NH", "/FO", "CSV"], capture_output=True, text=True, errors="replace").stdout
-    return [r for r in ut.splitlines() if re.match(r'"ArmaReforger(?!Workbench|Server)', r, re.I)]
-
-
-def vanta_fonster(tid=600):
-    """Vänta tills inget spelfönster är öppet. Stänger aldrig någon annans."""
-    t0 = time.time()
-    while f := spelfonster():
-        if time.time() - t0 > tid: print("ett annat spelfönster är öppet, avstår:", f, flush=True); return False
-        time.sleep(2)
-    return True
-
-
 def kor(K, TMP):
     ut = TMP / "packad/SO_MiljoProv"; shutil.rmtree(ut, ignore_errors=True); ut.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "pack", str(K.SRC), str(ut), "--session", K.SESSION, "--addons-dir", str(K.PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace"); print((r.stdout + r.stderr)[-500:], flush=True)
+    with K.fonster.ensam(): r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "pack", str(K.SRC), str(ut), "--session", K.SESSION, "--addons-dir", str(K.PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace"); print((r.stdout + r.stderr)[-500:], flush=True)
     if r.returncode: return False
     bas, procs, prof, sett, fel = TMP / "kor" / time.strftime("%m%d_%H%M%S"), {}, {}, {}, []; gem = ["-addonsDir", f"{TMP / 'packad'},{K.PACKAD}", "-addons", K.GUID, "-soMiljoMp"]; logg = lambda n: K.wb.console_log(prof[n])
 
     def start(n, exe, extra):
         prof[n], sett[n] = bas / n, 0; prof[n].mkdir(parents=True)
-        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW if n == "server" else 0); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
+        procs[n] = K.fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
 
     def vanta(n, ok, tid):
         t0 = time.time()
@@ -151,7 +136,6 @@ def kor(K, TMP):
         start("server", K.M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"])
         if not vanta("server", "MI SERVER satt objekt", 150): print("servern startade inte\n" + "\n".join(logg("server").splitlines()[-25:])[:3000]); return False
         for n in ("klient1", "klient2"):
-            if not vanta_fonster(): fel.append(n + " startades inte: ett annat spelfönster var öppet"); break
             start(n, K.M.SPEL, ["-client", "-window", *(["-screenwidth", "1920", "-screenheight", "1080"] if n == "klient1" else ["-screenwidth", "1280", "-screenheight", "720"]), "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
             if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n): fel.append(n + " blev inte klar"); break
             if n == "klient1": time.sleep(2); procs[n].kill(); procs[n].wait(); sett[n] = len(logg(n).splitlines()); print(time.strftime("%H:%M:%S"), "klient1 stängd", flush=True)          # före klient 2
