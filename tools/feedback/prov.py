@@ -40,6 +40,8 @@ DORR = (kam("h0", "varm", "10 4 18", "3 1.5 0", 9000) + ["300 dorrar h0 stangd -
            (f"2600 kamdel {h} SO_Innerdorr_Tra 0.46 1.3 1.9 0.46 1 0", f"600 bild {m}_dorr_a", f"1500 kamdel {h} SO_Innerdorr_Tra 0.46 1.3 -1.9 0.46 1 0", f"600 bild {m}_dorr_b", f"1500 kamdel {h} SO_Innerdorr_Tra 0.6 1.35 0.7 0.82 1 0", f"600 bild {m}_handtag",
             f"3500 dorrar {h} oppnar 1", f"1500 kamdel {h} SO_Innerdorr_Tra 0.46 1.3 1.6 0.2 1 0", f"600 bild {m}_oppen")])
 MP = ["Kyrka_Landsort", "Villa60_TegelRod", "Fabrik", "Polishus_SE", "Bensinstation_Butik", "Radhus_4", "Station_01", "Bensinstation_Mackapar"]
+import os  # noqa: E402
+MP = os.environ["MP_HUS"].split(",") if os.environ.get("MP_HUS") else MP             # högst sex hus ryms på provplatsen
 # riktiga kulor: vår dörr mot spelets dörrar i trä och stål, spelets bord med och utan duk (duken är spelets egen), ett skott utan hinder som kontroll
 SKJUT_D = ["d_SO_Radhus_Innerdorr", "d_SO_Radhus_Innerdorr_H", "d_SO_Station_Innerdorr", "v_Dorr_tra", "v_Dorr_stal"]; SKJUT_B = ["v_Bord_duk", "v_Bord_tra"]
 SKJUT = ([f"700 skjut b0 fritt 3 .35 0 3 1.4 0"] + [f"700 skjut t{i} {n} {x} 1.2 3 {x} 1.2 -.5" for i, n in enumerate(SKJUT_D) for x in ("-.1", ".1")]
