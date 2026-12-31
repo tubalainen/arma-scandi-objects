@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E68780344845EC20}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Slit.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,72 @@
+MetaFileClass {
+ Name "{695B34AB5DECF245}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Sybord_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{A1C3C83C3FA9F76E}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{DC71D04EEED400A1}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{F8884A11F99F6D77}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
+    MaterialAssignClass "{33EBF67D3E014177}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{3236806B9545A463}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{9525BE651BC980D2}" {
+     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
+     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
+    }
+    MaterialAssignClass "{8019CBFB0FA9FF18}" {
+     SourceMaterial "SO_Skola_Plagg_F36DB1F3F673D057"
+     AssignedMaterial "{F36DB1F3F673D057}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Plagg.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Sybord_B {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skola_Sybord_B {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skola_Sybord_B_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

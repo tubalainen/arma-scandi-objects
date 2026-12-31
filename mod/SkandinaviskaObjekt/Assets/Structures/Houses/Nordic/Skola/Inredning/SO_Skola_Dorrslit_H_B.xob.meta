@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{937DD06E82516AFC}" {
+     SourceMaterial "SO_Skola_Slit_E68780344845EC20"
+     AssignedMaterial "{E68780344845EC20}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Dorrslit_H_B {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

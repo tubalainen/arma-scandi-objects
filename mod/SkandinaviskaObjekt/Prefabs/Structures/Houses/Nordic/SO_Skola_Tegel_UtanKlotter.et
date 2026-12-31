@@ -1157,39 +1157,6 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
     coords 0 0 0
    }
   }
-  GenericEntity : "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et" {
-   ID "662AC235E50E4F5B"
-   components {
-    Hierarchy "{612AE78C85563E26}" {
-     Enabled 1
-     PivotID "socket_Door_Int_Right_25"
-     AutoTransform 1
-    }
-   }
-   coords 0 0 0
-  }
-  GenericEntity : "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et" {
-   ID "662AC235E50E4FC7"
-   components {
-    Hierarchy "{612AE78C85563E26}" {
-     Enabled 1
-     PivotID "socket_Door_Int_Right_18"
-     AutoTransform 1
-    }
-   }
-   coords 0 0 0
-  }
-  GenericEntity : "{5A07E1D0CC000002}Prefabs/Structures/Houses/Nordic/Doors/SO_Innerdorr_COV_Ut.et" {
-   ID "662AC235E50E4FBC"
-   components {
-    Hierarchy "{612AE78C85563E26}" {
-     Enabled 1
-     PivotID "socket_Door_Int_Right_09"
-     AutoTransform 1
-    }
-   }
-   coords 0 0 0
-  }
   $grp GenericEntity : "{3001595FE0D14B45}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_R_INT_COV_B.et" {
    {
     ID "662AC235E50E4E0F"
@@ -1201,6 +1168,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "6E47772525467176"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E13"
@@ -1212,6 +1190,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "C56F72DE9B698BEB"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E21"
@@ -1223,6 +1212,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "F9EB99803081CF1C"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E42"
@@ -1234,6 +1234,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "E4D9217F0812A382"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E51"
@@ -1245,6 +1256,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "92A632D285A4BA22"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E67"
@@ -1256,6 +1278,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "65DF128E2EF0D5BB"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E74"
@@ -1267,6 +1300,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "7763BECB3FCD5543"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E7B"
@@ -1278,6 +1322,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "1527B463375E7161"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F0C"
@@ -1289,6 +1344,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "8AF216CF1C968A53"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F1C"
@@ -1300,6 +1366,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "49EE1B31497C6EE8"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F22"
@@ -1311,6 +1388,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "CC8F71F5566F3483"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F30"
@@ -1322,6 +1410,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "C8B1EF1F07641FAE"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F41"
@@ -1333,6 +1432,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "0AD8735998AB868A"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F56"
@@ -1344,6 +1454,39 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "549A93A0F5D5AF86"
+        coords 0 0 0
+       }
+      }
+     }
+    }
+   }
+   {
+    ID "662AC235E50E4F5B"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_25"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "AF9D8DA2A39BB1B6"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F6A"
@@ -1355,6 +1498,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "28CCC7EC0E9F949B"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F7F"
@@ -1366,6 +1520,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "621C1F5A3D7B0929"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F86"
@@ -1377,6 +1542,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "656DB4A907C0E0E4"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F8B"
@@ -1388,6 +1564,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "78B71D9806DFED39"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4F9F"
@@ -1399,6 +1586,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "C0990F9630C290BE"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FAD"
@@ -1410,6 +1608,61 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "C981D48DFD321D78"
+        coords 0 0 0
+       }
+      }
+     }
+    }
+   }
+   {
+    ID "662AC235E50E4FBC"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_09"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "E55FACC0EE24F10C"
+        coords 0 0 0
+       }
+      }
+     }
+    }
+   }
+   {
+    ID "662AC235E50E4FC7"
+    components {
+     Hierarchy "{612AE78C85563E26}" {
+      Enabled 1
+      PivotID "socket_Door_Int_Right_18"
+      AutoTransform 1
+     }
+    }
+    coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "F655D16B141AD024"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FCB"
@@ -1421,6 +1674,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "B1E8F56B50BCADFD"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FD8"
@@ -1432,6 +1696,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "B82EE5698E6B9755"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FED"
@@ -1443,6 +1718,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "D6D7EA0C804CB0D9"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4FF2"
@@ -1454,6 +1740,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "55649319921183B4"
+      {
+       GenericEntity : "{F4F3CB8CBBE7C855}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_H_B.et" {
+        ID "7F9330C2C66F6684"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
   }
   GenericEntity : "{238134E377F4E1C1}Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et" {
@@ -1489,6 +1786,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "3A832B741F0CBE42"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D10"
@@ -1500,6 +1808,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "4DA816A99B9E99B7"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D26"
@@ -1511,6 +1830,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "5311E43FC946B15C"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D37"
@@ -1522,6 +1852,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "10622CED81057B34"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D4F"
@@ -1533,6 +1874,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "08C084471DD03066"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D5D"
@@ -1544,6 +1896,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "1AFEF33119D4FC82"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D6D"
@@ -1555,6 +1918,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "A040C7D10132AE16"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4D7C"
@@ -1566,6 +1940,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "54391F8CF72D83E7"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4DC4"
@@ -1577,6 +1962,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "411328FFF2F70CC7"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4DCA"
@@ -1588,6 +1984,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "0D14E2D031ABC192"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E36"
@@ -1599,6 +2006,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "B85EA68969F35E41"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E3A"
@@ -1610,6 +2028,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "FE88296DBC8F071E"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E87"
@@ -1621,6 +2050,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "F30FC91E446DAC90"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E94"
@@ -1632,6 +2072,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "38F83E5239A9771D"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4E9B"
@@ -1643,6 +2094,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "E91A698962602DDA"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4EAA"
@@ -1654,6 +2116,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "1C52E9A6E4B0E0B9"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4EBA"
@@ -1665,6 +2138,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "23B082EDB566CC12"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4EC9"
@@ -1676,6 +2160,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "FD4F01A02713A9C0"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4EDE"
@@ -1687,6 +2182,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "D4D806811568BA75"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4EED"
@@ -1698,6 +2204,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "82D1D38AEA50FA64"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
    {
     ID "662AC235E50E4EF2"
@@ -1709,6 +2226,17 @@ SCR_DestructibleBuildingEntity : "{B3CF3681D04A5246}Prefabs/Structures/Military/
      }
     }
     coords 0 0 0
+    {
+     GenericEntity {
+      ID "5668D20503330112"
+      {
+       GenericEntity : "{5551F3EA76978B9B}Prefabs/Props/Nordic/Skola/SO_Skola_Dorrslit_V_A.et" {
+        ID "60F5BA8FAE136920"
+        coords 0 0 0
+       }
+      }
+     }
+    }
    }
   }
   $grp GenericEntity : "{7376D9FB3E343A9C}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_EXT_COV_B.et" {

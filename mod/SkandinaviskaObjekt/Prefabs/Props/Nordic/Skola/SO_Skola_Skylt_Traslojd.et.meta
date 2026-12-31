@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D295E75FAB2BE13C}Prefabs/Props/Nordic/Skola/SO_Skola_Skylt_Traslojd.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

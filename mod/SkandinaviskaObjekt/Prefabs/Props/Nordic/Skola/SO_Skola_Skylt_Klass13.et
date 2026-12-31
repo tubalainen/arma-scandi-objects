@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "3B8A784386C066AE"
+ components {
+  MeshObject "{9018FB20EA49DCF8}" {
+   Object "{3EE8ACD8D3324920}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Skylt_Klass13.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{B898AD8A9D73201F}" {
+  }
+ }
+}

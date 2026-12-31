@@ -1,0 +1,56 @@
+MetaFileClass {
+ Name "{431EF2C1CCF8941C}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Bokhylla_A.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{0AD85B0A0E90E7AF}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{9EE5B65FED3631ED}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{5E28389BCE22A15F}" {
+     SourceMaterial "SO_Skola_Bok_90E32D3CA056957B"
+     AssignedMaterial "{90E32D3CA056957B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Bokhylla_A {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skola_Bokhylla_A {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skola_Bokhylla_A_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

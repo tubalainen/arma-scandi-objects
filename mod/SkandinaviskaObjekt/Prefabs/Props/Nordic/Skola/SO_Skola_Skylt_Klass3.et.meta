@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{CC0F2959F25AB9A7}Prefabs/Props/Nordic/Skola/SO_Skola_Skylt_Klass3.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

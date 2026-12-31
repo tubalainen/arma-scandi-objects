@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "085790BD426B60DB"
+ components {
+  MeshObject "{6548100D1A413388}" {
+   Object "{DDC5496A20FF3EC7}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Skylt_Toaletter.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{FFCAF07150AF0948}" {
+  }
+ }
+}
