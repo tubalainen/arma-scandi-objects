@@ -261,6 +261,8 @@ def bygg(steg):
     a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c)
     if "skola" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
+    if "skola" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
+        a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
@@ -355,12 +357,35 @@ def importera():
     return not saknas
 
 
+DSLIT = """
+\t\t\tfor (IEntity sl = x.GetChildren(); sl; sl = sl.GetSibling())
+\t\t\t{
+\t\t\t\tif (!sl.GetVObject() || !sl.GetVObject().GetResourceName().Contains("Dorrslit"))
+\t\t\t\t\tcontinue;
+\t\t\t\tfloat av = vector.Distance(sl.CoordToParent("1.2 1 0"), x.CoordToParent("1.2 1 0"));
+\t\t\t\tSay("DSLIT " + nar + " " + V(e.CoordToLocal(x.GetOrigin())) + " avvik " + av.ToString(-1, 4) + " lage " + d.GetControlValue().ToString(-1, 2) + " " + FilePath.StripPath(sl.GetVObject().GetResourceName()));
+\t\t\t}
+"""
+
+
+def dorrslit(filer):
+    """Slitaget på skolans dörrblad ska finnas i alla loggar, ligga högst 2 mm från bladets läge och vara uppmätt även på öppna dörrar."""
+    ok = True
+    for f in filer:
+        R = re.findall(r"MI DSLIT (.+?) avvik (\S+) lage (\S+)", (TMP / f).read_text(encoding="utf-8", errors="replace")); D = {}
+        for var, av, lage in R: D.setdefault(" ".join(var.split()), []).append((float(av), float(lage)))
+        L = [v for q in D.values() for v in q]; bra = bool(L) and max(a for a, _ in L) <= .002 and any(abs(s) > .5 for _, s in L); ok &= bra
+        print("DORRSLIT", f, len(D), "lägen", len(L), "mätningar, störst avvik", max((a for a, _ in L), default=None), "öppna", sum(abs(s) > .5 for _, s in L), "OK" if bra else "FEL", flush=True)
+    return ok
+
+
 def kor_mp(steg="mp"):
-    import mp; bygg(steg); return mp.kor(K, TMP)
+    import mp; bygg(steg); ok = mp.kor(K, TMP)
+    return dorrslit(["mp_server.log", "mp_klient1.log", "mp_klient2.log"]) and ok if steg == "mpskola" else ok
 
 
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return ok
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return dorrslit(["skola.log"]) and ok if steg == "skola" else ok
 
 
 def slot(steg, minuter):
