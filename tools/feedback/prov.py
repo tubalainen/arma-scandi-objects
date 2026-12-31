@@ -1,7 +1,8 @@
 """Vad provet för ärende 53 sätter ut och fotograferar. Husens egna koordinater, framsidan mot +z. Se run_wb.py och SO_ForskProv.c."""
-SPELET = {"Bord_duk": "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et", "Bord_tra": "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et",
+SPELET = {"Affisch_spel": "{B653EB7C7BEA285D}Prefabs/Props/Commercial/Posters/PosterSingle_A1_Moto_V2.et", "Bord_duk": "{53506DCB398C7EBE}Prefabs/Props/Furniture/Table_01.et", "Bord_tra": "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et",
           "Dorr_stal": "{EA47C7B9C65402F8}Prefabs/Structures/BuildingParts/Doors/DoorSet_Metal_02_L_INT_COV_B.et", "Dorr_tra": "{66A908B66DC3277A}Prefabs/Structures/BuildingParts/Doors/DoorSet_Village_E_01_L_INT_COV_B.et"}
 VARIANT = {"d_g1": ("SO_Butik_Gondol_A", "5 2 1.5 1 1 1"), "d_g2": ("SO_Butik_Gondol_A", "20 8 4 1 1 1"), "d_g3": ("SO_Butik_Gondol_A", "80 15 10 1 1"), "d_g4": ("SO_Butik_Gondol_A", "160 30 6 1 1"), "d_g5": ("SO_Butik_Gondol_A", "500 75 3")}
+AFFISCH = {"Affisch_A0": "{195B9C73A17B132F}Assets/Props/Decorations/Rekvisita/Data/SO_Affisch_Norrland.emat"}
 HUS = ["Station_01", "Kyrka_Landsort", "Villa60_TegelRod", "Radhus_4", "Bensinstation_Butik", "Lanthandel_01", "Korvkiosk_01", "Systembolaget_01"]
 SMA = ["Telefonkiosk_01", "Busskur_Glas_01", "Gardesgard_Rak", "Lekplats_01"]
 
@@ -45,4 +46,18 @@ SKJUT = ([f"700 skjut b0 fritt 3 .35 0 3 1.4 0"] + [f"700 skjut t{i} {n} {x} 1.2
          + [f"700 skjut b{i} {n}_{v} {s}" for i, n in enumerate(SKJUT_B) for v, s in (("rakt_a", ".2 .35 0 .2 1.4 0"), ("rakt_b", "-.25 .35 .1 -.25 1.4 .1"), ("snett", "0 .3 .3 0 1.4 -.5"), ("fran_ovan", ".2 2 0 .2 .5 0"), ("fran_ovan_snett", "0 1.7 -1.2 0 .45 .1"))]
          + [f"300 skottalla b{i} Table 1" for i in range(2)] + kam("b0", "bord_duk", "1.6 1.7 1.8", "0 .7 0") + kam("b1", "bord_tra", "1.6 1.7 1.8", "0 .7 0"))
 LANGT = [x for d in (5, 15, 30) for x in kam("t0", f"dorr_{d}m", f"0 1.6 {d}", "0 1 0", 1500, 500)]
-STEG = {"dorr": {"plats": ["h0 Villa60_TegelRod 0.5 205 18", "h1 Radhus_4 0.5 205 18", "h2 Station_01 0.5 205 24"] + [f"t{i} {n} 0.5 205 5" for i, n in enumerate(SKJUT_D)] + [f"b{i} {n} 0.5 205 5" for i, n in enumerate(SKJUT_B)], "plan": DORR + LANGT + SKJUT}, "mp": {"plats": [f"h{i} {h} 0 0 18" for i, h in enumerate(MP)], "plan": []}, "ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}
+# ägarens och testspelarens vinklar: macken, badrummen, vardagsrummet, godsmagasinets trappa (en figur går den)
+NARA = (kam("m0", "varm", "0 1.8 11", "0 1.5 5", 9000)
+        + kam("m0", "gangbana", "4 1.75 10", "0 .1 6") + kam("m0", "gangbana_nara", "-2.5 1.7 8", "-4.5 .1 5.8") + kam("m0", "stupror_gavel", "-9 1.3 6.1", "-7.6 .5 4.7") + kam("m0", "stupror_gavel_b", "9 1.3 6.1", "7.6 .5 4.7")
+        + kam("m0", "stupror_lager", "3 1.7 -8", "4.2 .8 -5.5") + kam("m0", "stupror_hornet", "-5.4 1.5 -7.6", "-7 .5 -5.5")
+        + ["200 kamdel m0 SO_Bensin_Skarmtak 7.9 1.6 1.9 6.15 .9 0", "2600 kamdel m0 SO_Bensin_Skarmtak 7.9 1.6 1.9 6.15 .9 0", "600 bild pelarfot", "2600 kamdel m0 SO_Bensin_Skarmtak 4.6 1.4 -1.5 6.15 .9 0", "600 bild pelarfot_b"]
+        + kam("m0", "luftvatten", "-10.1 1.65 11", "-10.1 1.1 8.7") + kam("m0", "luftvatten_b", "-12 1.65 7", "-10.1 1.1 8.7") + kam("m0", "fika", "-2.2 1.8 2.2", "-5 .7 4.3")
+        + kam("m0", "handfat_mack", "-5.7 1.75 -3.4", "-7.2 1.0 -3.95")
+        + [x for d, cx, cz in (("4m", 3.4, -4.7), ("2m", 5.4, -4.2), ("1m", 6.2, -3.6)) for x in kam("m0", f"aff_lager_{d}", f"{cx} 1.75 {cz}", "7.2 1.65 -3.6", 1200, 5000) + [f"600 bild aff_lager_{d}_sen"]] + kam("m0", "aff_timmer", "5.6 1.75 -4", "5.6 1.7 -1.97")
+        + [x for d in (1, 2, 4, 8) for i in range(3) for x in kam(f"a{i}", f"aff{i}_{d}m", f"0 .2 {d}", "0 .2 0", 1200, 4000 if d in (2, 4) else 600) + ([f"600 bild aff{i}_{d}m_sen"] if d in (2, 4) else [])]
+        + [x for h, m in (("h1", "radhus"), ("h2", "station")) for x in (f"2600 kamdel {h} Sink_01 .5 1.8 1.5 0 1 0", f"600 bild handfat_{m}")]
+        + kam("h1", "vardagsrum", "-6 1.95 -4", "-3 1.1 -.4") + kam("h1", "vardagsrum_b", "-4.4 1.95 -3.9", "-.8 1.2 .3") + kam("h1", "gitarr", "-4.6 1.7 -1.9", "-4.1 1 -.4") + kam("h1", "lampa", "-3.6 1.95 -4.2", "-2.1 2.3 -2.6") + kam("h1", "trappa", "-1.9 1.95 -1.2", "-.6 1.4 1.6")
+        + kam("h2", "magasin", "-9.5 1.8 9", "-12.5 .6 4.4") + ["300 dorrar h2 oppnar 1"] + kam("h2", "magasin_oppen", "-15 1.8 8", "-12.5 .8 4", 3500)
+        + ["300 yta h2 magasin -12.5 7 -12.5 3 2", "300 folk h2 magasin_upp -12.5 .1 7.2 -12.5 .55 2", "300 folk h2 magasin_ner -11.9 .6 2 -11.9 .1 7.2", "300 folk h2 entre_upp -.78 .1 8.6 -.78 .55 3", "2500 kam h2 -9 1.8 8 -12.5 .8 4.4", "300 bild folk_a", "1500 bild folk_b", "1500 bild folk_c", "11000 tid 14.5"])
+HUSPROV = ["h0 Villa60_TegelRod 0.5 205 18", "h1 Radhus_4 0.5 205 18", "h2 Station_01 0.5 205 24"]
+STEG = {"nara": {"plats": HUSPROV[1:] + ["m0 Bensinstation_Mackapar 0.5 205 30", "a0 d_SO_Affisch_Norrland 0.5 205 5", "a1 Affisch_spel 0.5 205 5", "a2 Affisch_A0 0.5 205 5"], "plan": NARA}, "dorr": {"plats": ["h0 Villa60_TegelRod 0.5 205 18", "h1 Radhus_4 0.5 205 18", "h2 Station_01 0.5 205 24"] + [f"t{i} {n} 0.5 205 5" for i, n in enumerate(SKJUT_D)] + [f"b{i} {n} 0.5 205 5" for i, n in enumerate(SKJUT_B)], "plan": DORR + LANGT + SKJUT}, "mp": {"plats": [f"h{i} {h} 0 0 18" for i, h in enumerate(MP)], "plan": []}, "ute": {"plats": P_UTE, "plan": UTE}, "lod": {"plats": [f"g{i} d_g{i} 0 30 3" for i in range(1, 6)], "plan": LOD}}

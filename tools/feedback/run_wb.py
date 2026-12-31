@@ -76,6 +76,79 @@ KULA = r"""
 			SCR_EntityHelper.DeleteEntityAndChildren(s_Kula);
 	}
 
+	// en figur utan AI går rakt från a mot b; loggar väg och höjd
+	static ref array<IEntity> s_aFolk = {};
+	static ref array<vector> s_aFmal = {};
+	static ref array<string> s_aFnamn = {};
+	static ref array<float> s_aFtid = {};
+	static ref array<string> s_aFspar = {};
+
+	static void Folk(IEntity hus, string vad, vector fa, vector fb)
+	{
+		EntitySpawnParams fsp = new EntitySpawnParams();
+		fsp.TransformMode = ETransformMode.WORLD;
+		vector fm[4];
+		vector fva = hus.CoordToParent(fa);
+		vector fvb = hus.CoordToParent(fb);
+		vector fd = fvb - fva;
+		fd[1] = 0;
+		Math3D.DirectionAndUpMatrix(fd.Normalized(), "0 1 0", fm);
+		fm[3] = fva;
+		fsp.Transform = fm;
+		IEntity fe = GetGame().SpawnEntityPrefab(Resource.Load("{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"), GetGame().GetWorld(), fsp);
+		if (!fe)
+		{
+			Say("FEL ingen figur");
+			return;
+		}
+		if (s_aFolk.IsEmpty())
+			GetGame().GetCallqueue().CallLater(FolkSteg, 1, true);
+		s_aFolk.Insert(fe);
+		s_aFmal.Insert(fvb);
+		s_aFnamn.Insert(vad);
+		s_aFtid.Insert(0);
+		s_aFspar.Insert("");
+	}
+
+	static void FolkSteg()
+	{
+		for (int fi = s_aFolk.Count() - 1; fi >= 0; fi--)
+		{
+			ChimeraCharacter fc = ChimeraCharacter.Cast(s_aFolk[fi]);
+			s_aFtid[fi] = s_aFtid[fi] + GetGame().GetWorld().GetTimeSlice();
+			float ftk = s_aFtid[fi];
+			if (!fc || ftk < 1.5)
+				continue;
+			vector fo = fc.GetOrigin();
+			vector fr = s_aFmal[fi] - fo;
+			fr[1] = 0;
+			float fl = fr.Length();
+			CharacterControllerComponent fcc = fc.GetCharacterController();
+			int fant = s_aFspar[fi].Length() / 6;
+			if (ftk > 1.5 + fant * 0.4 && fant < 40)
+				s_aFspar[fi] = s_aFspar[fi] + (fo[1] - s_aFmal[fi][1] + 10).ToString(5, 2) + " ";
+			if (fl > 0.3 && ftk < 14)
+			{
+				fcc.SetHeadingAngle(Math.Atan2(fr[0], fr[2]), true);
+				fcc.SetMovement(1, "0 0 1");
+				continue;
+			}
+			fcc.SetMovement(0, "0 0 1");
+			string fu = "FRAM";
+			if (fl > 0.3)
+				fu = "FAST";
+			Say("FOLK " + s_aFnamn[fi] + " " + fu + " kvar " + fl.ToString(-1, 2) + " m, tid " + (ftk - 1.5).ToString(-1, 1) + " s, hojd-malhojd+10: " + s_aFspar[fi]);
+			SCR_EntityHelper.DeleteEntityAndChildren(fc);
+			s_aFolk.Remove(fi);
+			s_aFmal.Remove(fi);
+			s_aFnamn.Remove(fi);
+			s_aFtid.Remove(fi);
+			s_aFspar.Remove(fi);
+		}
+		if (s_aFolk.IsEmpty())
+			GetGame().GetCallqueue().Remove(FolkSteg);
+	}
+
 	// allt en kula möter på vägen, med ytans material
 	static void Kula(IEntity hus, vector sa, vector sb, string vad)
 	{
@@ -165,6 +238,8 @@ EXTRA = r"""
 		}
 		else if (v[1] == "skjut" && i >= 0 && s_aEnt[i])		// skjut <namn> <vad> x y z x y z: en riktig kula, startar i första punkten och ska förbi den andra
 			Skjut(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
+		else if (v[1] == "folk" && i >= 0 && s_aEnt[i])		// folk <namn> <vad> x y z x y z: en figur går från första till andra punkten
+			Folk(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
 		else if (v[1] == "skott" && i >= 0 && s_aEnt[i])		// skott <namn> <vad> x y z x y z
 			Kula(s_aEnt[i], s_aEnt[i].CoordToParent(Vec(v, 4)), s_aEnt[i].CoordToParent(Vec(v, 7)), v[2] + " " + v[3]);
 """
@@ -178,6 +253,7 @@ def bygg(steg):
         n = r.split()[1]
         if n in prov.SPELET: obj[n] = prov.SPELET[n]
         elif n in prov.VARIANT: obj[n] = variant(n)
+        elif n in prov.AFFISCH: obj[n] = affisch(n)
         elif n.startswith("d_"): f = next((MOD / "Prefabs").rglob(n[2:] + ".et")); obj[n] = ref(f.relative_to(MOD).as_posix())
         else: obj[n] = ref(E["SO_" + n].relative_to(MOD).as_posix())
     li = lambda L: ", ".join(f'"{x}"' for x in L)
@@ -195,6 +271,15 @@ def variant(n):
     bas, lod = prov.VARIANT[n]; f = next((MOD / "Prefabs").rglob(bas + ".et")); r = re.search(r'Name "([^"]+)"', K.ren(MOD / (f.relative_to(MOD).as_posix() + ".meta")))[1]; t = K.ren(f)
     mo = re.search(r'MeshObject "(\{\w+\})"', t)[1]; g = hashlib.sha256(n.encode()).hexdigest()[:16].upper(); rel = f"Prefabs/Prov/{n}.et"
     skriv(K.SRC / rel, f'{t.split(" ")[0]} : "{r}" {{\n ID "{re.search(chr(34) + "([0-9A-F]{16})" + chr(34), t)[1]}"\n components {{\n  MeshObject "{mo}" {{\n   LODFactors {{\n    {lod}\n   }}\n  }}\n }}\n}}\n')
+    k = "".join(f"  EntityPrefabResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); skriv(K.SRC / (rel + ".meta"), f'MetaFileClass {{\n Name "{{{g}}}{rel}"\n Configurations {{\n{k} }}\n}}\n')
+    return f"{{{g}}}{rel}"
+
+
+def affisch(n):
+    """En affisch med spelets A0-modell i skala 0,706: samma storlek som A1 men annan uppgift om texturtäthet i modellen."""
+    import hashlib
+    emat = prov.AFFISCH[n]; g = hashlib.sha256(n.encode()).hexdigest()[:16].upper(); rel = f"Prefabs/Prov/{n}.et"
+    skriv(K.SRC / rel, f'GenericEntity : "{{D6C170EB16143178}}Prefabs/Props/Commercial/Posters/PosterSingle_A0.et" {{\n ID "F0DBA538AC2A0552"\n components {{\n  MeshObject "{{5872F0EB7FA40561}}" {{\n   Materials {{\n    MaterialAssignClass "{{CA64B3E8CCEB9108}}" {{\n     SourceMaterial "Poster_A0_mat"\n     AssignedMaterial "{emat}"\n    }}\n   }}\n  }}\n }}\n scale 0.706\n}}\n')
     k = "".join(f"  EntityPrefabResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); skriv(K.SRC / (rel + ".meta"), f'MetaFileClass {{\n Name "{{{g}}}{rel}"\n Configurations {{\n{k} }}\n}}\n')
     return f"{{{g}}}{rel}"
 
