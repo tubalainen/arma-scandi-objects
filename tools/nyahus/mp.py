@@ -1,6 +1,7 @@
-r"""Server med två klienter för de nya hustyperna. Steget heter mp i run_nyahus.py och startar själva spelet, inte Workbench.
+r"""Server utan fönster och två klienter EFTER VARANDRA för de nya hustyperna: aldrig mer än ett spelfönster öppet (ägaren 2026-12-31), med den gemensamma spärren i tools\mpprov\fonster.py. Steget heter mp i run_nyahus.py och startar själva spelet, inte Workbench.
 
-Klient 1 är inne när dörrarna öppnas, klient 2 ansluter sent, möter öppna dörrar och river husen. Servern och båda klienterna
+Klient 1 är inne när dörrarna öppnas och stängs sedan. Klient 2 ansluter därefter som sen spelare, möter öppna dörrar och river husen.
+Två spelare samtidigt provas alltså inte. Servern och båda klienterna
 skriver vad som finns vid varje hus, och jamfor() visar skillnaderna."""
 import collections, re, shutil, subprocess, time
 
@@ -112,13 +113,13 @@ def gor(c):
 
 def kor(K, TMP):
     ut = TMP / "packad/SO_MiljoProv"; shutil.rmtree(ut, ignore_errors=True); ut.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "pack", str(K.SRC), str(ut), "--session", K.SESSION, "--addons-dir", str(K.PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace"); print((r.stdout + r.stderr)[-500:], flush=True)
+    with K.fonster.ensam(): r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "pack", str(K.SRC), str(ut), "--session", K.SESSION, "--addons-dir", str(K.PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace"); print((r.stdout + r.stderr)[-500:], flush=True)
     if r.returncode: return False
     bas, procs, prof, sett, fel = TMP / "kor" / time.strftime("%m%d_%H%M%S"), {}, {}, {}, []; gem = ["-addonsDir", f"{TMP / 'packad'},{K.PACKAD}", "-addons", K.GUID, "-soMiljoMp"]; logg = lambda n: K.wb.console_log(prof[n])
 
     def start(n, exe, extra):
         prof[n], sett[n] = bas / n, 0; prof[n].mkdir(parents=True)
-        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
+        procs[n] = K.fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
 
     def vanta(n, ok, tid):
         t0 = time.time()
@@ -137,8 +138,9 @@ def kor(K, TMP):
         for n in ("klient1", "klient2"):
             start(n, K.M.SPEL, ["-client", "-window", *(["-screenwidth", "1920", "-screenheight", "1080"] if n == "klient1" else ["-screenwidth", "1280", "-screenheight", "720"]), "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
             if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n): fel.append(n + " blev inte klar"); break
+            if n == "klient1": time.sleep(2); procs[n].kill(); procs[n].wait(); sett[n] = len(logg(n).splitlines()); print(time.strftime("%H:%M:%S"), "klient1 stängd", flush=True)          # före klient 2
         if not fel and not vanta("server", f"MI NARA SERVER rivet {re.findall(r'MI NARA SERVER ute (.+) slut', logg('server'))[-1]} slut", 90): fel.append("servern skrev inte listan efter rivningen")
-        time.sleep(2); fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
+        time.sleep(2); fel += [f"{n} avslutades" for n, p in procs.items() if n != "klient1" and p.poll() is not None]
     finally:
         for p in list(procs.values())[::-1]:
             if p.poll() is None: p.kill(); p.wait()
@@ -146,15 +148,19 @@ def kor(K, TMP):
     return jamfor(T, fel)
 
 
+# figurernas kläder och packning hamnar i husets radie och skiljer sig alltid mellan server och klient
+UTRUSTNING = re.compile(r"(Bayonet_M9|Canteen_US|CombatBoots_US|Dogtags|FlashHider_M16|Flashlight_MX991|Head_|Helmet_PASGT|Jacket_BDU|M16A2_|Magazine_30rnd_STANAG|Pants_BDU|Papers_Personal|Pictures_Personal|Pouch_ALICE|Scabbard_M9|Vest_ALICE|Vest_PASGT)")
+
+
 def jamfor(T, fel=()):
-    fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer", "PLATS SAKNAS") if x in t]; N, D = collections.defaultdict(collections.Counter), {}
+    fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer", "PLATS SAKNAS") if x in t and not (n == "server" and "Disconnected" in x)]; N, D = collections.defaultdict(collections.Counter), {}
     for n, t in T.items():
         oppen = set()
         for nar, hus, rad in re.findall(r"MI NARA \S+ (\S+) (\S+) (.*)", t):          # servern skriver listan en gång per spelare: den sista gäller
             if (nar, hus) not in oppen: N[n, nar, hus].clear(); oppen.add((nar, hus))
             rad = rad.strip("' ").split()
             if rad == ["slut"]: oppen.discard((nar, hus)); continue
-            N[n, nar, hus].update(x for x in rad if x.endswith(".xob") and x not in ("Apis.xob",))          # rök och insekter finns bara där det finns en bild
+            N[n, nar, hus].update(x for x in rad if x.endswith(".xob") and x not in ("Apis.xob",) and not UTRUSTNING.match(x))          # rök och insekter finns bara där det finns en bild
         for hus, plats, spets, lage, d in re.findall(r"MI DORR \S+ (\S+) (.+?) spets (.+?) lage (\S+) ?([^\s']*)", t):
             p = [float(x) for x in plats.split()]; k = next((k for k in D if k[0] == hus and all(abs(a - b) < .03 for a, b in zip(k[1], p))), (hus, tuple(p)))          # samma dörr kan skilja en millimeter
             D.setdefault(k, {})[n] = (spets, float(lage), d)          # sista raden gäller

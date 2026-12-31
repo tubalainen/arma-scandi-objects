@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{0D9CABB8FD8F3992}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Slojd.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

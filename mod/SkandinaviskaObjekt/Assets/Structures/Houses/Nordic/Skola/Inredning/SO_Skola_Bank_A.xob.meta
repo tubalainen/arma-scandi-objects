@@ -1,0 +1,76 @@
+MetaFileClass {
+ Name "{1035878F4D2F212C}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Bank_A.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{427BC44F35FFAADF}" {
+     SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
+     AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
+    }
+    MaterialAssignClass "{40333267CF74A1BF}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{855CDDED13C0FDBC}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
+    MaterialAssignClass "{A3F79E51C6FCAFF7}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{809718049B27E88E}" {
+     SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
+     AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
+    }
+    MaterialAssignClass "{4788AA3E5E4FF768}" {
+     SourceMaterial "SO_Skola_Bok_90E32D3CA056957B"
+     AssignedMaterial "{90E32D3CA056957B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok.emat"
+    }
+    MaterialAssignClass "{734C0C195B79A43A}" {
+     SourceMaterial "SO_Skola_Plagg_F36DB1F3F673D057"
+     AssignedMaterial "{F36DB1F3F673D057}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Plagg.emat"
+    }
+    MaterialAssignClass "{24B33A4971D52AD3}" {
+     SourceMaterial "SO_Skola_Slit_E68780344845EC20"
+     AssignedMaterial "{E68780344845EC20}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Bank_A {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skola_Bank_A {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skola_Bank_A_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}
