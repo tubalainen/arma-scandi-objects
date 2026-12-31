@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
 HEM = next(p for p in HERE.parents if (p.parent / "workbench-api-baseline").is_dir())      # projektmappen, även när filen ligger i en worktree
 KIT = HEM.parent / "workbench-api-baseline/tools"; sys.path[:0] = [str(KIT), str(ROOT / "tools/mpprov")]
-import run_mpprov as M  # noqa: E402
+import run_mpprov as M, fonster  # noqa: E402,E401
 wb, PY, WBQ, skriv = M.wb, sys.executable, M.WBQ, M.skriv
 SESSION = M.SESSION = "nordic-tankning"; TMP = HEM / ".tmp/tankning"; MOD = ROOT / "mod/SkandinaviskaObjekt"
 GUID, VARLD, ZON = "5A07E57A11D1DE10", "5A07E57A11D1DE11", "{5A07E57A11D1DE12}Prefabs/SO_TankPump_Zon.et"
@@ -63,7 +63,7 @@ def kor(mod):
 
     def start(n, exe, extra):
         prof[n] = bas / n; prof[n].mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True); return p
+        p = fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); print(time.strftime("%H:%M:%S"), n, "pid", p.pid, flush=True); return p
 
     def vanta(p, n, ok, tid):
         t0 = time.time()

@@ -2,7 +2,7 @@ r"""Förskolan: prov i ett eget litet addon (könamn nordic-forskola). mod\ rör
 
     python tools\forskola\run_forskola.py torr                    bygger provaddonet i .tmp\forskola\addons (ingen Workbench)
     python tools\forskola\run_forskola.py slot import,spel1,...   väntar på turen och kör stegen under ett lås
-Steg: ljus = lampornas styrka; import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server och två klienter
+Steg: ljus = lampornas styrka; import = ändrade modeller och texturer byggs; spel1 = huset och gården på plan mark; spel2 = lutande mark, staket, rivning; spel3 = bild av varje föremål; nat = server utan fönster och en klient i taget
 Allt sätts ut som Game Master gör det. Bygger på fontänens provkit i tools\miljo."""
 import hashlib, json, re, shutil, subprocess, sys, time
 from pathlib import Path
@@ -307,7 +307,7 @@ def spel(steg):
 
 
 def nat(packa_om=True):
-    """Dedikerad server med två klienter samtidigt: klient 2 ansluter sent och river allt medan klient 1 ser på och lamporna lyser."""
+    """Dedikerad server och en klient i taget: klient 1 ser allt och stängs, sedan ansluter klient 2 sent och river allt medan lamporna lyser."""
     if packa_om:
         bygg("spel1")
     ut = TMP / "packad/SO_MiljoProv"
@@ -324,7 +324,7 @@ def nat(packa_om=True):
     def start(n, exe, extra):
         prof[n], sett[n] = bas / n, 0
         prof[n].mkdir(parents=True)
-        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        procs[n] = K.fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
 
     def vanta(n, ok, tid):
@@ -351,8 +351,11 @@ def nat(packa_om=True):
             if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n):
                 fel.append(n + " blev inte klar")
                 break
+            if n == "klient1":                                                      # aldrig två spelfönster samtidigt
+                procs[n].kill()
+                procs[n].wait()
         time.sleep(30)                                                              # lampans tidtagare hinner gå ett varv efter rivningen
-        fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
+        fel += [f"{n} avslutades" for n, p in procs.items() if n != "klient1" and p.poll() is not None]
     finally:
         for p in list(procs.values())[::-1]:
             if p.poll() is None:
@@ -369,7 +372,7 @@ def nat(packa_om=True):
             fel += ["servern kör lampskriptet"] if any(x[2] > -99 for x in med) else []
         else:
             fel += [f"{n}: inga lampor lästa"] if not med else [f"{n}: lampa utan styrka"] if med[-1][1] < 0 else []
-            fel += [f"{n}: lampor kvar efter rivningen"] if L and L[-1][0] else []
+            fel += [f"{n}: lampor kvar efter rivningen"] if n == "klient2" and L and L[-1][0] else []
         for l in t.splitlines():
             if re.search(K.VISA, l) and "LAMPOR" not in l:
                 print(n, l[-420:])
