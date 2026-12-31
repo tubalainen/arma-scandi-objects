@@ -3,14 +3,17 @@ r"""Skolans slitage: dekalatlas 2048 x 2048 (färg + täckning) och var den sitt
     python tools\skola\slit.py atlas [bild.jpg]     -> SO_Skola_Slit_{BCR,A}.tif, slit.json
     python tools\skola\slit.py plan <hus.npz>       -> slitplan.json: rutor per våning, klippta mot husets egna ytor
 Skalet är spelets kasern och ändras inte. Rutorna blir en modell per våning (SO_Skola_Slitage_0-2 i mobler.py) som följer huset och försvinner med det.
-Motorn visar dekaler ungefär hälften så starkt som Blender: ändra STYRKA efter bilder ur Workbench."""
+Väggarna är målade i grönt, rött eller gult upp till 1,45 m och golven i de små rummen är mörka: mörk smuts syns inte där. Slitaget på dem är därför
+ljust (nött färg, damm) med mörka märken i, så att det syns både på mörk färg och på ljus parkett.
+Motorn visar dekaler ungefär hälften så starkt som Blender: ändra STYRKA och LYFT efter bilder ur Workbench."""
 import json, math, random, sys
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter as G
 HERE = Path(__file__).resolve().parent; N = 2048
 UT = HERE.parents[1] / "mod/SkandinaviskaObjekt/Assets/Structures/Houses/Nordic/Skola/Inredning/Data"
-STYRKA = dict(strak=.80, band=.95, sockel=.95, stol=.90, hand=.80, krit=.80, klotter=.85, trask=.90, gul=.55, karm=.90, flack=.75)
+STYRKA = dict(strak=.95, band=1., sockel=1., stol=1., hand=.80, krit=.80, klotter=.85, trask=1., gul=.55, karm=1., flack=.75)
+LYFT = dict(strak=.62, band=.55, sockel=.58, stol=.55, trask=.58, karm=.70, krit=.80)          # täckning ** LYFT: de svaga tonerna syns annars inte i spelets ljus
 
 
 def atlas(bild=None):
@@ -25,32 +28,34 @@ def atlas(bild=None):
         im = Image.new("L", (w * sk, h * sk), 0); fn(ImageDraw.Draw(im), sk); return np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255
 
     def lagg(n, x, y, f, a):
-        h, w = a.shape; C[y:y + h, x:x + w], A[y:y + h, x:x + w] = f, np.clip(a, 0, 1) * STYRKA[n]
+        h, w = a.shape; C[y:y + h, x:x + w], A[y:y + h, x:x + w] = f, np.clip(a, 0, 1) ** LYFT.get(n, 1) * STYRKA[n]
         R["skolslit_" + n] = [(x + 1) / N, 1 - (y + h - 1) / N, (x + w - 1) / N, 1 - (y + 1) / N]
 
     def streck(d, s, w, h, n, langd, tjock, lut, lo=40, hi=210, band=None):
         for _ in range(n):
             x, y = q.uniform(0, w), (q.uniform(.06, .94) if band is None else np.clip(q.normal(*band), .05, .95)) * h; L, r = q.lognormal(math.log(langd), .7), q.normal(0, lut)
             p = [((x + L * t) * s, (y + L * t * math.tan(r) + math.sin(t * 3) * L * .03) * s) for t in np.linspace(0, 1, 6)]; d.line(p, fill=int(q.integers(lo, hi)), width=max(1, round(q.uniform(*tjock) * s)))
+    def ton(ljus, mork, s, m):                                                                                     # ljus nötning med mörka märken i: s = streckens täckning, m = andel mörka
+        return np.array(ljus, np.float32) * (1 - (s * m)[..., None]) + np.array(mork, np.float32) * (s * m)[..., None]
     # upptrampat stråk, 4 x 1 m: smuts som gnuggats in, mattare mitt, svarta sulmärken
     w, h = 2048, 512; v = np.linspace(0, 1, h, dtype=np.float32)[:, None]; kl = np.exp(-(((v - .5 + b(w, h, (60, 240), 1) * .035) / .24) ** 2))
-    a = kl * np.clip(.25 + .035 * b(w, h, (40, 160), 2) + .045 * b(w, h, 4, 3), .05, .9); s = rit(w, h, lambda d, k: streck(d, k, w, h, 420, 24, (.6, 2.4), .5, band=(.5, .19)))
-    lagg("strak", 0, 0, np.array((92, 80, 62), np.float32) * (1 - .5 * s)[..., None], a + G(s, .7) * .42 * np.sqrt(kl))
+    a = kl * np.clip(.25 + .035 * b(w, h, (40, 160), 2) + .045 * b(w, h, 4, 3), .05, .9); s = rit(w, h, lambda d, k: streck(d, k, w, h, 420, 30, (1.2, 4.5), .5, band=(.5, .19)))
+    lagg("strak", 0, 0, ton((128, 116, 98), (44, 38, 32), np.clip(s * 1.4, 0, 1), sm(b(w, h, 30, 21), -.8, .2)), a * .9 + G(s, .7) * .70 * np.sqrt(kl))
     # märken efter ryggstöd och väskor, 4 x 0,32 m
-    h = 160; v = np.linspace(0, 1, h, dtype=np.float32)[:, None]; kl = np.exp(-(((v - .5) / .27) ** 2)); s = rit(w, h, lambda d, k: streck(d, k, w, h, 230, 34, (.6, 3.2), .09, band=(.5, .19)))
-    m = sm(b(w, h, (14, 90), 4), -.1, 1.5); lagg("band", 0, 512, np.array((72, 64, 54), np.float32) * (1 - .35 * s)[..., None], (kl * m * .20 + G(s, .8) * .55 * m) * np.minimum(1, kl * 1.6))
+    h = 160; v = np.linspace(0, 1, h, dtype=np.float32)[:, None]; kl = np.exp(-(((v - .5) / .27) ** 2)); s = rit(w, h, lambda d, k: streck(d, k, w, h, 260, 46, (1.4, 6.), .07, band=(.5, .19)))
+    m = sm(b(w, h, (14, 90), 4), -.1, 1.5); lagg("band", 0, 512, ton((170, 162, 144), (48, 42, 36), np.clip(s * 1.4, 0, 1), sm(b(w, h, (10, 60), 22), .3, .9)), (kl * m * .12 + G(s, .7) * .95 * m) * np.minimum(1, kl * 1.6))
     # smutsrand vid golvlisten, 4 x 0,42 m: damm och moppstänk nertill, skomärken högre upp
-    h = 352; v = np.linspace(1, 0, h, dtype=np.float32)[:, None]; s = rit(w, h, lambda d, k: streck(d, k, w, h, 230, 26, (.8, 4.0), .45, band=(.62, .17)))
+    h = 352; v = np.linspace(1, 0, h, dtype=np.float32)[:, None]; s = rit(w, h, lambda d, k: streck(d, k, w, h, 210, 34, (1.4, 6.5), .40, band=(.62, .17)))
     a = np.exp(-v / (.17 + .035 * b(w, h, (400, 90), 5))) * (.50 + .09 * b(w, h, 5, 6)) + (1 - sm(v, .2, 1)) * .10
-    lagg("sockel", 0, 672, np.array((80, 70, 54), np.float32) * (1 - .5 * s)[..., None], a + G(s, .8) * .62 * sm(1 - v, .02, .3))
+    lagg("sockel", 0, 672, ton((136, 126, 106), (46, 40, 34), np.clip(s * 1.4, 0, 1), sm(b(w, h, (20, 50), 23), -.3, .5)), a * .62 + G(s, .8) * .95 * sm(1 - v, .02, .3))
     kant = lambda w, h: np.minimum.reduce([sm(x, 0, .16) for g in np.mgrid[0:1:h * 1j, 0:1:w * 1j].astype(np.float32) for x in (g, 1 - g)])          # noqa: E731
     y0, c = 1024, 512; g, u = np.mgrid[-1:1:c * 1j, -1:1:c * 1j].astype(np.float32); rad = np.hypot(g, u); K = kant(c, c)
 
     def bagar(d, k):                                                                                               # stolsben som dragits ut och in
         for _ in range(64):
             x, y, L, r = q.uniform(60, 450), q.uniform(90, 420), q.lognormal(4.1, .45), q.normal(math.pi / 2, .28); kr = q.normal(0, .3)
-            d.line([((x + L * t * math.cos(r + kr * t)) * k, (y + (L * t - L / 2) * math.sin(r + kr * t)) * k) for t in np.linspace(0, 1, 8)], fill=int(q.integers(70, 230)), width=round(q.uniform(.8, 2.8) * k))
-    s = rit(c, c, bagar); lagg("stol", 0, y0, np.array((62, 55, 46), np.float32), (np.clip(1 - rad, 0, 1) * (.18 + .05 * b(c, c, 14, 7)) + G(s, .6) * .52) * K)
+            d.line([((x + L * t * math.cos(r + kr * t)) * k, (y + (L * t - L / 2) * math.sin(r + kr * t)) * k) for t in np.linspace(0, 1, 8)], fill=int(q.integers(70, 230)), width=round(q.uniform(1.4, 4.6) * k))
+    s = rit(c, c, bagar); lagg("stol", 0, y0, ton((158, 147, 128), (40, 35, 30), np.clip(s * 1.4, 0, 1), sm(b(c, c, 34, 24), -.15, .15)), (np.clip(1 - rad, 0, 1) * (.20 + .06 * b(c, c, 14, 7)) + G(s, .6) * .95) * K)
     def tummar(d, k):
         for _ in range(90):
             x, y, r = q.normal(256, 80), q.normal(256, 85), q.uniform(6, 15); d.ellipse([(x - r * .7) * k, (y - r) * k, (x + r * .7) * k, (y + r) * k], fill=int(q.integers(40, 150)))
@@ -71,10 +76,10 @@ def atlas(bild=None):
     def grus(d, k):
         for _ in range(900):
             x, y, r = q.normal(256, 105), q.normal(256, 100), q.uniform(.6, 2.4); d.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=int(q.integers(60, 220)))
-    s = rit(c, c, grus); t_ = rit(c, c, lambda d, k: streck(d, k, c, c, 120, 40, (.8, 3), .9)); lagg("trask", 0, y0, np.array((90, 78, 60), np.float32), (np.exp(-(rad / .62) ** 2.4) * (.25 + .05 * b(c, c, 26, 11)) + s * .28 + G(t_, .7) * .30) * K)
+    s = rit(c, c, grus); t_ = rit(c, c, lambda d, k: streck(d, k, c, c, 90, 46, (1.4, 4.6), .9)); lagg("trask", 0, y0, ton((142, 130, 110), (46, 40, 34), np.clip(t_ * 1.4, 0, 1), sm(b(c, c, 30, 25), -.2, .2)), (np.exp(-(rad / .62) ** 2.4) * (.20 + .06 * b(c, c, 26, 11)) + s * .30 + G(t_, .7) * .70) * K)
     lagg("gul", 512, y0, np.array((150, 122, 70), np.float32), sm(1 - rad, 0, .75) * np.clip(.30 + .05 * b(c, c, 60, 12) + .02 * b(c, c, 12, 13), 0, 1) * K)
     w = 256; s = rit(w, c, lambda d, k: [d.ellipse([(x - r * .5) * k, (y - r * 1.4) * k, (x + r * .5) * k, (y + r * 1.4) * k], fill=int(q.integers(90, 230))) for x, y, r in zip(np.abs(q.normal(0, 60, 80)), q.normal(256, 100, 80), q.uniform(2, 11, 80))])
-    ux = np.linspace(0, 1, w, dtype=np.float32)[None]; vy = np.linspace(-1, 1, c, dtype=np.float32)[:, None]; lagg("karm", 1024, y0, np.array((82, 68, 50), np.float32), (np.exp(-ux / .30) * np.exp(-(vy / .55) ** 2) * (.62 + .12 * b(w, c, 9, 14)) + G(s, 1) * .55 * np.exp(-ux / .5)) * sm(1 - np.abs(vy), 0, .2) * sm(1 - ux, 0, .3))
+    ux = np.linspace(0, 1, w, dtype=np.float32)[None]; vy = np.linspace(-1, 1, c, dtype=np.float32)[:, None]; lagg("karm", 1024, y0, ton((168, 158, 138), (84, 70, 52), 1 - np.clip(s * 1.5, 0, 1), np.float32(1)), (np.exp(-ux / .30) * np.exp(-(vy / .55) ** 2) * (.62 + .12 * b(w, c, 9, 14)) + G(s, 1) * .55 * np.exp(-ux / .5)) * sm(1 - np.abs(vy), 0, .2) * sm(1 - ux, 0, .3))
     s = rit(w, c, lambda d, k: [d.ellipse([(x - r) * k, (y - r * e) * k, (x + r) * k, (y + r * e) * k], fill=int(q.integers(50, 150))) for x, y, r, e in zip(q.normal(128, 40, 16), q.normal(256, 105, 16), q.lognormal(2.5, .6, 16), q.uniform(.6, 1.3, 16))])
     lagg("flack", 1280, y0, np.array((92, 78, 58), np.float32), G(s, 3.5) * .55 * kant(w, c))
     UT.mkdir(parents=True, exist_ok=True)
