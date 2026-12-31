@@ -963,6 +963,12 @@ class SO_MiljoProv
 			b[1] = Y(b[0], b[2]) + v[7].ToFloat();
 			Kam(a, b);
 		}
+		else if (v[1] == "plats" && i >= 0)		// bestämd plats i världen i stället för den som söktes fram (flygfältets hårda, plana yta); ställ dit något med stall eller modell
+		{
+			s_aPos[i] = Vector(v[3].ToFloat(), 0, v[4].ToFloat());
+			s_aPos[i][1] = Y(s_aPos[i][0], s_aPos[i][2]);
+			Say("PLATSBYTE " + v[2] + " till " + V(s_aPos[i]));
+		}
 		else if (v[1] == "bild")
 			Say("shot " + v[2]);
 		else if (v[1] == "lista" && i >= 0)
@@ -1225,6 +1231,8 @@ class SO_MiljoProv
 				LightEntity l = LightEntity.Cast(x);
 				if (l)
 					Say("EXTRA " + sida + " " + k + " lampa tand " + l.IsEnabled().ToString());
+				if (x.FindComponent(SO_LanternSwayComponent))		// olika vinklar vid olika tider = den vajar hos spelaren
+					Say("EXTRA " + sida + " " + k + " vinkel " + V(x.GetLocalAngles()));
 			}
 		}
 	}

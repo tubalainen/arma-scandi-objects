@@ -146,7 +146,6 @@ def platser():
 def plan_spel():
     PL = platser()
     m = {p.split()[1]: p.split()[0] for p in PL}
-    PL.append("T1 kiosks 0.6 205")                                          # hårt, plant underlag: ljusprovet syns utan gräs
     B = lambda n, a, b, namn, t=2800: [f"{t} kam {n} {a} {b}", f"1100 bild {namn}"]
     L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear"]
     for o, n in m.items():
@@ -170,11 +169,6 @@ def plan_spel():
     for o in ("kraft", "kraftl", "lykta2", "lykta3", "jarnt", "rundt", "vittt", "rottt", "jarn"):
         L += B(m[o], *vy(o), f"natt_{o}", 3500) + [f"300 lampor nara_{o}"]
     L += B(m["kraft"], "4 1.7 14", "0 1.8 0", "natt_kraft_15") + B(m["jarnt"], ".6 1.6 2.4", "0 .2 0", "natt_jarnt_3") + B(m["jarnt"], "3 1.7 14", "0 .2 0", "natt_jarnt_15")
-    for j, o in enumerate(SVEP):
-        L += [f"60 modell T1 {(2 - i) * .7:.2f} {4 + 3 * j} {sref(o, i)}" for i in range(5)]
-    for j, o in enumerate(SVEP):
-        z = 4 + 3 * j
-        L += [f"5000 kam T1 0 .75 {z + 1.75:g} 0 .3 {z}", f"1100 bild svep_{o}_nara", f"3500 kam T1 1.2 1.6 {z + 5:g} 0 .3 {z}", f"1100 bild svep_{o}_6m"]
     n = m["jarnt"]
     for d in (30, 38, 46, 60, 30):                                          # räckvidden 40 m: tänt, släckt och tänt igen
         L += [f"3000 kam {n} 0 1.7 {d} 0 .2 0", f"300 lampor avst_{d}"]
@@ -209,13 +203,30 @@ def fps():
     return K.spel(rensa=False)
 
 
+HART = (1475, 2865)                                                         # flygfältets betong i sydväst, samma yta som serverprovet
+
+
+def ljus():
+    """Lyktor och gravljus med fem ljusstyrkor bredvid varandra (svagast till vänster), dag och natt, på flygfältets betong."""
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "500 plats T1 %d %d" % HART]
+    for j, o in enumerate(SVEP):
+        L += [f"60 modell T1 {(2 - i) * .7:.2f} {3 * j} {sref(o, i)}" for i in range(5)]
+    for t, h in (("dag", None), ("natt", 22.5)):
+        L += [f"8000 tid {h}"] if h else []
+        for j, o in enumerate(SVEP):
+            z = 3 * j
+            L += [f"5000 mark T1 0 .7 {z + 1.9:g} 0 .2 {z}", f"1100 bild svep_{t}_{o}_nara", f"3500 mark T1 1.2 1.6 {z + 6:g} 0 .3 {z}", f"1100 bild svep_{t}_{o}_6m"]
+    bygg(L, ["T1 kiosk 0.6 205"])
+    return K.spel(rensa=False)
+
+
 def foto():
     """Listbilder: ett objekt i taget på samma hårda, plana underlag i klart väder; sjöjungfrun i vattnet."""
     PL = ["T1 kiosk 0.6 205", "V1 sjo -1 0"]
-    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "3000 kam V1 %s %s" % vy("sjo"), "700 bild gm_sjo"]
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "3000 kam V1 %s %s" % vy("sjo"), "1500 bild gm_sjo", "300 plats T1 %d %d" % HART]
     for o, n in KORT.items():
         if o != "sjo":
-            L += [f"300 stall T1 205 {K.gref(rel(n), K.IN)}", "3500 kam T1 %s %s" % vy(o), f"700 bild gm_{o}"]
+            L += [f"300 stall T1 205 {K.gref(rel(n), K.IN)}", "4500 kam T1 %s %s" % vy(o), f"1500 bild gm_{o}"]
     bygg(L, PL)
     return K.spel(rensa=False)
 
@@ -235,7 +246,7 @@ def nat():
     return K.nat()
 
 
-STEG = {"import": imp, "spel": spel, "fps": fps, "foto": foto, "nat": nat}
+STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "foto": foto, "nat": nat}
 
 
 def slot(steg, minuter):
