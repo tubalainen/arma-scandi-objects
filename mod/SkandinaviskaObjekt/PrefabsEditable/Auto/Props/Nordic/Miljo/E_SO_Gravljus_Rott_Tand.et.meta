@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1F1E0A8A90309E4B}PrefabsEditable/Auto/Props/Nordic/Miljo/E_SO_Gravljus_Rott_Tand.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

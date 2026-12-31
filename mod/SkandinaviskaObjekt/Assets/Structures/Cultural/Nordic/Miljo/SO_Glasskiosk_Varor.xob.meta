@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{196495ADA03CDDF5}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Varor.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B41BC71FC4F77D67}" {
+     SourceMaterial "SO_Miljo_SgGlassvaror_83BA50D7B39347B3"
+     AssignedMaterial "{83BA50D7B39347B3}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgGlassvaror.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Glasskiosk_Varor {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

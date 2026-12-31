@@ -1,0 +1,107 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{47AFA6811E1E402D}Assets/Structures/Cultural/Nordic/Miljo/SO_Vardkas.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "LargeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     DamageReduction 10
+     DamageThreshold 10
+    }
+   }
+   m_fBaseHealth 2500
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{F79C44F73A0CA9BA}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{7DE34BCFD465357E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_01.xob" "{E4FDF256C98204EE}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_02.xob" "{93F79ADE3D20EB9E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_03.xob" "{760154FF8371D233}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_04.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{524D520F8F9DCEAB}" {
+     m_Particle "{3648A5EB119BD17C}Particles/Props/Dest_Prop_Wood_Large.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+  SO_LightRangeComponent "{E880DE8E15ED9B38}" {
+   m_fRange 260
+  }
+ }
+ {
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "B8E2527CCD07C9AC"
+   coords 0.75 0.25 0.55
+   UseFrameEvent 1
+   EffectPath "{C0E2E7DC28B71E2C}Particles/Enviroment/Campfire_medium_normal.ptc"
+  }
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "1210ADB72EB4F23D"
+   coords -0.8 0.25 0.45
+   UseFrameEvent 1
+   EffectPath "{C0E2E7DC28B71E2C}Particles/Enviroment/Campfire_medium_normal.ptc"
+  }
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "ECC6E69D07131D2E"
+   coords 0.05 0.25 -0.9
+   UseFrameEvent 1
+   EffectPath "{C0E2E7DC28B71E2C}Particles/Enviroment/Campfire_medium_normal.ptc"
+  }
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "EA860E0DEFBFD24D"
+   coords 0 1.2 0
+   UseFrameEvent 1
+   EffectPath "{B073169BAA0BDD62}Particles/Logistics/Fire/Ammunition_Fire/Ammunition_Fire_Medium.ptc"
+  }
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "7BE8A30DE4703B2C"
+   coords 0 4.4 0
+   UseFrameEvent 1
+   EffectPath "{059E612718472C0A}Particles/Enviroment/Smoke_Smokestack_Medium.ptc"
+  }
+  GenericEntity {
+   ID "F0CF6997BCDB6EC8"
+   components {
+    SO_SoundFollowComponent "{CF007724E41B747A}" {
+     m_rSound "{ADF9249D6654328B}Sounds/Compositions/Misc/Campfire/Compositions_Campfire.acp"
+     m_sEvent "SOUND_CAMPFIRE_LP"
+    }
+    Hierarchy "{27CC0688F42DFADD}" {
+    }
+   }
+   coords 0 1 0
+  }
+  LightEntity {
+   ID "E504F7078865598A"
+   components {
+    Hierarchy "{0977C8E510390948}" {
+    }
+   }
+   coords 0 3.2 0
+   Color 1 0.50 0.20 1
+   LV 6
+   CastShadow 0
+   ClipEV -10
+   Type Point
+   Radius 22
+   NearPlane 0.02
+   LensFlareType Disabled
+  }
+ }
+}

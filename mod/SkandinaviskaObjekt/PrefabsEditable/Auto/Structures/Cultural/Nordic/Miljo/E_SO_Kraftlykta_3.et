@@ -1,0 +1,43 @@
+StaticModelEntity : "{822B704C2976B27C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_3.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{F973DEF7D1219E66}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kräftskivelykta, måne som blinkar (crayfish party lantern, winking moon)"
+    m_Image "{1A21AFAEE7EA7875}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kraftlykta_3.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B231DBBA55C591CA}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{A356D1E7072268D6}" {
+     m_iParentID -1
+     m_Mesh "{B50F46B4D486DAF4}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_3.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{235E73E1DC6249D2}" {
+     m_iParentID 0
+     m_Mesh "{D24141B06057A84A}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

@@ -43,15 +43,27 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
  {
   GenericEntity : "{E6CB2A41DE606BAA}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Svardsbryterskan_Hog.et" {
    ID "C6C71694E77E301C"
+   components {
+    Hierarchy "{33E0394BBEDCDDF5}" {
+    }
+   }
    coords 0 0.335 0
   }
   GenericEntity : "{C710B9A985DAC5B9}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Stralkastare.et" {
    ID "412217D2EB661871"
+   components {
+    Hierarchy "{5C009B6093D93D67}" {
+    }
+   }
    coords -1.7 0 2.62
    angles 0 147 0
   }
   GenericEntity : "{C710B9A985DAC5B9}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Stralkastare.et" {
    ID "269F5BC40B21BF3B"
+   components {
+    Hierarchy "{55E858465BCE8E19}" {
+    }
+   }
    coords 1.7 0 2.62
    angles 0 213 0
   }

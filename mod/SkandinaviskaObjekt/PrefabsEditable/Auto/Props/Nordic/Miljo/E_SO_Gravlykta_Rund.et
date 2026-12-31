@@ -1,0 +1,33 @@
+StaticModelEntity : "{3372D177DFD585E1}Prefabs/Props/Nordic/Miljo/SO_Gravlykta_Rund.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{5AEEC2320B4E0550}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravlykta i mässing, släckt (grave lantern, brass, unlit)"
+    m_Image "{33D99E3A9F5C3FD7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravlykta_Rund.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{167D502E6BB559CB}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{56DC0FC4887DC470}" {
+     m_iParentID -1
+     m_Mesh "{023131A723B116E4}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravlykta_Rund.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}
