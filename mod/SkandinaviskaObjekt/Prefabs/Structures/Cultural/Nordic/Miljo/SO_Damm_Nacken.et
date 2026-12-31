@@ -3,6 +3,10 @@ StaticModelEntity : "{448608B5B34DFCD9}Prefabs/Structures/Cultural/Nordic/Miljo/
  {
   StaticModelEntity : "{4502FC388323F85E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Nacken.et" {
    ID "43A84749D27409E0"
+   components {
+    Hierarchy "{4AAD353BE5C6EC02}" {
+    }
+   }
    coords 0 .33 -.35
   }
  }
