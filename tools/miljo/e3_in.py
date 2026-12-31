@@ -34,7 +34,7 @@ def main(rot, torr):
     lan = {f"{T.A}/Data/SO_Miljo_{n}{s}" for n in T.LAN for s in (".emat", ".emat.meta")}
     for f in kalla:
         r = f.relative_to(K.SRC).as_posix()
-        if r in lan or r.startswith("Assets/") and not (K.IN / r).exists() and f.suffix not in (".xob", ".edds"):       # lånat från etapp 2, finns redan i modden
+        if r in lan or r.startswith("Prefabs/Prov/") or r.startswith("Assets/") and not (K.IN / r).exists() and f.suffix not in (".xob", ".edds"):       # lånat från etapp 2, finns redan i modden
             continue
         if f.suffix in (".xob", ".edds") and not r.startswith("UI/") and not (K.IN / (r + ".meta")).exists():
             if not (mod / r).exists():

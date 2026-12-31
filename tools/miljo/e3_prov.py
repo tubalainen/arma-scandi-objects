@@ -13,9 +13,13 @@ import e3_texter as X  # noqa: E402
 import gen_e3 as E  # noqa: E402
 A, P, PP = K.A, "Prefabs/Structures/Cultural/Nordic/Miljo", "Prefabs/Props/Nordic/Miljo"
 K.IN, K.SRC = K.TMP / "in3", K.TMP / "addons3/SO_MiljoProv"
-LAN = ("VxGras", "TorgJarn")                                                # material från etapp 2
+LAN = ("VxGras", "VxGrasMark", "TorgJarn")                                                # material från etapp 2
 KORT = {"vardeld": "Vardkas_Brinner", "kraft": "Kraftlyktor", "jarnt": "Gravlykta_Jarn_Tand", "vard": "Vardkas", "kiosk": "Glasskiosk", "kiosks": "Glasskiosk_Stangd", "kraftl": "Kraftlyktor_Lina", **{f"lykta{i}": f"Kraftlykta_{i}" for i in range(1, 6)},
         "troll": "Skogstroll", "sjo": "Sjojungfru", "minne": "Sjomansminne", "kummel": "Kummel", "jarn": "Gravlykta_Jarn", "rund": "Gravlykta_Rund", "rundt": "Gravlykta_Rund_Tand", "vitt": "Gravljus_Vitt", "vittt": "Gravljus_Vitt_Tand", "rott": "Gravljus_Rott", "rottt": "Gravljus_Rott_Tand"}
+# ljusprov: lyktor och gravljus med olika styrka bredvid varandra (papprets EmissiveLV, ljuskällans LV), bara i provet
+_LY, _GR = ((-1.5, .5), (-.5, 1), (.5, 1.5), (1.25, 2), (2, 3)), ((-1, 0), (0, .5), (1, 1), (2, 2), (3, 3))
+SVEP = {"Kraftlykta_2": ("SgKraftlyktor", _LY), "Kraftlykta_3": ("SgKraftlyktor", _LY), "Gravljus_Vitt_Tand": ("SgGravljusTand", _GR), "Gravljus_Rott_Tand": ("SgGravljusTand", _GR), "Gravlykta_Jarn_Tand": ("SgGravljusTand", _GR)}
+sref = lambda n, i: (lambda r: f"{{{K.gid(r)}}}{r}")(f"Prefabs/Prov/SO_Svep_{n}_{i}.et")
 rel = lambda n: f"{PP if 'SO_' + n in X.PROPS else P}/SO_{n}.et"
 erel = lambda n: "PrefabsEditable/Auto/" + rel(n)[8:].rsplit("/", 1)[0] + f"/E_SO_{n}.et"
 # kamera och mål i objektets egna koordinater (framsidan +Z)
@@ -100,6 +104,7 @@ def bygg(plan, plats, mp=False):
     K.skriv(K.SRC / "Scripts/Game/SO_MiljoProv.c", c)
     for q in K.SKRIPTEN:
         K.skriv(K.SRC / q, (K.HERE / "skript" / Path(q).name).read_text(encoding="utf-8"))
+    svep()
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     gm = re.search(r'Parent "([^"]+)"', K.ren(K.MOD / "Worlds/SO_Test_GM.ent"))[1]
     K.skriv(K.SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n')
@@ -111,6 +116,29 @@ def bygg(plan, plats, mp=False):
     return True
 
 
+def svep():
+    """Provprefabs med andra ljusstyrkor: kopior av de riktiga med ett annat material och en annan ljuskälla."""
+    for n, (mat, L) in SVEP.items():
+        t0, m0 = K.ren(K.IN / rel(n)), K.ren(K.IN / (rel(n) + ".meta"))
+        er = f"{A}/Data/SO_Miljo_{mat}.emat"
+        e0, em0, gammal = K.ren(K.IN / er), K.ren(K.IN / (er + ".meta")), K.gref(er, K.IN)
+        for i, (em, lv) in enumerate(L):
+            r = f"{A}/Data/SO_Prov_{mat}_{i}.emat"
+            ny = f"{{{K.gid(r)}}}{r}"
+            K.skriv(K.SRC / r, re.sub(r"EmissiveLV \S+", f"EmissiveLV {em:g}", e0))
+            K.skriv(K.SRC / (r + ".meta"), em0.replace(gammal, ny))
+            u = re.sub(r"\n   LV \S+", f"\n   LV {lv:g}", t0)
+            if "Tand" in n:
+                assert u.count(gammal) == 1
+                u = u.replace(gammal, ny)
+            else:
+                o = re.search(r'     Object "[^"]+SO_Kraftlykta_\d\.xob"\n', u)[0]
+                u = u.replace(o, o + f'     Materials {{\n      MaterialAssignClass "{{{K.gid("svep:" + n + str(i))}}}" {{\n       SourceMaterial "{E.g.SLOT[mat]}"\n       AssignedMaterial "{ny}"\n      }}\n     }}\n')
+            s = sref(n, i)
+            K.skriv(K.SRC / s[18:], u)
+            K.skriv(K.SRC / (s[18:] + ".meta"), m0.replace(K.gref(rel(n), K.IN), s))
+
+
 def platser():
     return [f"{'abcdegh'[i // 9]}{i % 9} {o} {'-1 0' if o == 'sjo' else '0.5 205'}" for i, o in enumerate(KORT)]
 
@@ -118,7 +146,8 @@ def platser():
 def plan_spel():
     PL = platser()
     m = {p.split()[1]: p.split()[0] for p in PL}
-    B = lambda n, a, b, namn, t=2800: [f"{t} kam {n} {a} {b}", f"700 bild {namn}"]
+    PL.append("T1 kiosks 0.6 205")                                          # hårt, plant underlag: ljusprovet syns utan gräs
+    B = lambda n, a, b, namn, t=2800: [f"{t} kam {n} {a} {b}", f"1100 bild {namn}"]
     L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear"]
     for o, n in m.items():
         L += B(n, *vy(o), f"gm_{o}")
@@ -141,6 +170,11 @@ def plan_spel():
     for o in ("kraft", "kraftl", "lykta2", "lykta3", "jarnt", "rundt", "vittt", "rottt", "jarn"):
         L += B(m[o], *vy(o), f"natt_{o}", 3500) + [f"300 lampor nara_{o}"]
     L += B(m["kraft"], "4 1.7 14", "0 1.8 0", "natt_kraft_15") + B(m["jarnt"], ".6 1.6 2.4", "0 .2 0", "natt_jarnt_3") + B(m["jarnt"], "3 1.7 14", "0 .2 0", "natt_jarnt_15")
+    for j, o in enumerate(SVEP):
+        L += [f"60 modell T1 {(2 - i) * .7:.2f} {4 + 3 * j} {sref(o, i)}" for i in range(5)]
+    for j, o in enumerate(SVEP):
+        z = 4 + 3 * j
+        L += [f"5000 kam T1 0 .75 {z + 1.75:g} 0 .3 {z}", f"1100 bild svep_{o}_nara", f"3500 kam T1 1.2 1.6 {z + 5:g} 0 .3 {z}", f"1100 bild svep_{o}_6m"]
     n = m["jarnt"]
     for d in (30, 38, 46, 60, 30):                                          # räckvidden 40 m: tänt, släckt och tänt igen
         L += [f"3000 kam {n} 0 1.7 {d} 0 .2 0", f"300 lampor avst_{d}"]
