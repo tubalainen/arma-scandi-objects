@@ -904,3 +904,11 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Provets kamera och figurer:** hus som provas ska stå på plan mark (`plan_plats` i `tools\nyahus\run_nyahus.py`), annars syns gräs i garagen som inte finns på en rak tomt. Spelets egna prefab saknar GM-fil och måste skapas direkt (prefix `v_` i `prov.py`). En figur i taget i en dörr.
 - `tools\gm\run_gm.py nu uppdatera` byter inte modellen i förhandsbildens poster (`SCR_BasePreviewEntry`): kontrollera dem när en modell i ett hus bytts ut.
 - **Rendering på grafikkortet** (`tools\miljo\grafik.py`): fem äldre skript i `butik`, `bolag` och `kioskinrede` använder den nu. Jämfört före och efter 2026-12-31: samma bilder (skillnad under 1 av 255), butiksbilderna 15 s i stället för 5 min, kiosken 7 s i stället för 25 s. Systembolagets atlas packas olika vid varje bakning, så bilden och `enheter.npz` hör ihop.
+
+## Ett spelfönster åt gången (ägarens regel 2026-12-31)
+
+- "Nu kör du flera Arma reforger spelfönster samtidigt. Gör inte det." Aldrig mer än ett fönster öppet på hela datorn, räknat över alla trådar: spelklient eller Workbench. Den dedikerade servern körs utan fönster och räknas inte.
+- `tools\mpprov\fonster.py` är spärren. Starta aldrig spelet med `subprocess.Popen`, använd `fonster.starta([...])`. Öppnar ett annat program (`wb.py`) Workbench: `with fonster.ensam():` runt anropet.
+  Spärren väntar i högst tio minuter och ger sedan felet `Upptaget`, som säger vilken process som är öppen. Den stänger aldrig någon annans fönster. Prov utan spelet: `tools\mpprov\prov_fonster.py`.
+- Servern startas alltid med `ArmaReforgerServerDiag.exe`. Spelets eget program med `-server` öppnar ett fönster och nekas.
+- Prov på server görs med en klient i taget: spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent, och river. Två spelare inne samtidigt provas alltså inte längre.

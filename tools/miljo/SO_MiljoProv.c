@@ -11,7 +11,7 @@ class SO_MiljoProv
 	static ref array<IEntity> s_aEnt = {};
 	static ref array<IEntity> s_aFunna = {};
 	static ref array<string> s_aPlan = {};
-	static ref map<int, int> s_mFas = new map<int, int>();
+	protected static int s_iFas, s_iBesok;		// sekunder i det här besöket, och vilket besök i ordningen
 	static bool s_bStart, s_bKlar;
 	static int s_iSteg, s_iNasta, s_iId;
 
@@ -1233,20 +1233,27 @@ class SO_MiljoProv
 	{
 		array<int> sp = {};
 		GetGame().GetPlayerManager().GetPlayers(sp);
+		if (sp.IsEmpty() && s_iFas > 0)		// spelaren har kopplat från: nästa är ett nytt besök. Bara en spelare åt gången (ägaren 2026-12-31: ett spelfönster)
+		{
+			s_iFas = 0;
+			Say("SERVER tom efter besok " + s_iBesok.ToString());
+		}
 		foreach (int id : sp)
 		{
-			int f = s_mFas.Get(id) + 1;
-			s_mFas.Set(id, f);
-			if (id == 1 && f == 5)		// medan spelare 1 är inne, som när en Game Master sätter ut dem
+			if (s_iFas == 0)
+				s_iBesok++;
+			s_iFas++;
+			int f = s_iFas;
+			if (s_iBesok == 1 && f == 5)		// medan spelaren är inne, som när en Game Master sätter ut dem
 				MpUt();
-			if (id == 2 && f == 45)
+			if (s_iBesok == 1 && f == 90)
 			{
 				MpFlytta();
 				GetGame().GetCallqueue().CallLater(MpLista, 3000, false, "SERVER", "flyttat");
 			}
 			if (f != 12)
 				continue;
-			vector p = MpPlats(0) + Vector(-7, 0, -3 - 1.5 * id);
+			vector p = MpPlats(0) + Vector(-7, 0, -3 - 1.5 * s_iBesok);
 			p[1] = Y(p[0], p[2]) + 0.1;
 			EntitySpawnParams ep = new EntitySpawnParams();
 			ep.TransformMode = ETransformMode.WORLD;
@@ -1261,7 +1268,7 @@ class SO_MiljoProv
 				core.GetEditorManager(id).Close(true, false);
 			Say("SERVER gav spelare " + id.ToString() + " en figur " + (g != null).ToString());
 			MpLista("SERVER", "ute");
-			if (id > 1)
+			if (s_iBesok > 1)
 				Tid(22.5);
 			MpExtra("SERVER", true);
 		}
@@ -1284,7 +1291,9 @@ class SO_MiljoProv
 			s_iNasta = nu + 10000;
 			return;
 		}
-		string jag = "KLIENT" + s_iId.ToString();
+		string jag = "KLIENT1";
+		if (System.IsCLIParam("soRiv"))
+			jag = "KLIENT2";		// samma spelare, sen anslutning
 		s_iSteg++;
 		s_iNasta = nu + 3000;
 		array<string> vyer = {"dammros 2.6 1.6 3.4 0 .1 0", "torgkl .5 3.3 2.2 0 3.45 0", "torgkl -.5 3.3 -2.2 0 3.45 0", "kgrind 1.4 1.8 5.4 0 .9 0", "stand 1.9 1.75 4.6 0 1.2 0", "lykt1 2.5 1.8 6 0 1.7 0"};
@@ -1337,8 +1346,8 @@ class SO_MiljoProv
 			MpLista(jag, "flyttat");
 			MpExtra(jag, false);
 			s_iNasta = nu + 12000;
-			if (!System.IsCLIParam("soRiv"))
-				s_iNasta = nu + 24000;
+			if (!System.IsCLIParam("soRiv"))		// första besöket slutar här, det andra river
+				s_iSteg = 200;
 		}
 		else if (s_iSteg == 102)
 		{
