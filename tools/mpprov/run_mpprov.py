@@ -3,12 +3,13 @@ r"""Server- och klientprov: sätt ut hus under spelet och se om klienten klarar 
     python tools\mpprov\run_mpprov.py bygg            provaddon med varianter, packas (Workbench)
     python tools\mpprov\run_mpprov.py slot a,b,v1   väntar på kön, bygger och kör; "slot ratta" valde och provade rättningen av fabriken
     python tools\mpprov\run_mpprov.py kor a,b,v1      ett fall i taget: klient med vid utsättningen, sedan en ny klient som ansluter efteråt
-Kräver Workbench-kön. Modden läses från mappen i MODDIR (.tmp\mpprov\mod, en packad kopia). Rör bara processer som provet startat."""
+Kräver Workbench-kön. Modden läses från mappen i MODDIR (.tmp\mpprov\mod, en packad kopia). Rör bara processer som provet startat.
+Aldrig mer än ett spelfönster på datorn: fonster.py väntar tills inget är öppet innan en klient startas. Servern har inget fönster."""
 import hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; KIT = ROOT.parent / "workbench-api-baseline/tools"
-sys.path[:0] = [str(KIT), str(ROOT / "tools/utstallning")]
-import wb  # noqa: E402
+sys.path[:0] = [str(HERE), str(KIT), str(ROOT / "tools/utstallning")]
+import wb, fonster  # noqa: E402,E401
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 LAGEN = {"v1": (1, 1), "v0": (0, 0), "v2": (1, 0)}      # hissdörrarna nere, uppe
 MODDIR = [None]
@@ -85,13 +86,13 @@ def bygg():
     print((r.stdout + r.stderr)[-3500:]); return r.returncode
 
 
-def prov(namn, hus, dedikerad=True):
+def prov(namn, hus):
     bas = TMP / "kor" / f"{time.strftime('%H%M%S')}_{namn}"; procs, prof = [], {}
     gem = ["-addonsDir", f"{TMP / 'packad'},{MODDIR[0] or TMP / 'mod'}", "-addons", GUID, "-soMpProv"]
 
     def start(n, exe, extra):
         prof[n] = bas / n; prof[n].mkdir(parents=True)
-        p = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); return p
+        p = fonster.starta([str(exe), *extra, "-profile", str(prof[n]), *gem], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); procs.append(p); return p
 
     las = lambda n: wb.console_log(prof[n])
 
@@ -102,7 +103,7 @@ def prov(namn, hus, dedikerad=True):
         return bool(re.search(ok, las(n)))
     res = {}
     try:
-        s = start("server", SRV if dedikerad else SPEL, ["-server", "Worlds/SO_MpProv.ent", "-maxFPS", "60", *([] if dedikerad else ["-noSound"]), "-soMpHus", hus])
+        s = start("server", SRV, ["-server", "Worlds/SO_MpProv.ent", "-maxFPS", "60", "-soMpHus", hus])
         if not vanta(s, "server", r"\[SO\] MP start server", 150):
             print(f"{namn}: servern startade inte\n" + "\n".join(las("server").splitlines()[-25:])[:3000]); return None
         time.sleep(5)
@@ -180,11 +181,9 @@ def slot(namn, med_bygg):
                 print("bygget föll"); return 1
             if namn == ["ratta"]:
                 return 0 if ratt_och_prov() else 4
-            lista, ded = fall(), True
+            lista = fall()
             for n in namn:
-                r = prov(n, lista[n], ded)
-                if r is None and ded:
-                    ded = False; print("byter till spelets Diag som server"); r = prov(n, lista[n], ded)
+                r = prov(n, lista[n])
                 if r is None or (n == "a" and not any(r[k]["fel"] for k in ("klient1", "klient2"))):
                     print(f"{n}: felet återskapades inte, avbryter"); return 3
         return 0
