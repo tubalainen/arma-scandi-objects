@@ -9,11 +9,11 @@ from matplotlib.path import Path as Stig
 
 # bredd = halva bröstvidden, langd = nacke till fåll, arm = ärmens längd, avidd/mudd = halva ärmvidden upptill och nertill, hals = halva halsvidden, oppen = hur långt ned dragkedjan är öppen
 PLAGG = {
-    "Parkas":   dict(bredd=.245, langd=.66, arm=.47, avidd=.095, mudd=.062, hals=.085, vinkel=62, oppen=.16, luva=.27, krage=0, tjock=.030, fall=.262, hang="luva"),
-    "Tackjacka": dict(bredd=.240, langd=.55, arm=.46, avidd=.092, mudd=.052, hals=.080, vinkel=60, oppen=.10, luva=0, krage=.065, tjock=.040, fall=.225, hang="hank"),
-    "Skaljacka": dict(bredd=.235, langd=.60, arm=.47, avidd=.088, mudd=.056, hals=.080, vinkel=63, oppen=.26, luva=0, krage=.075, tjock=.022, fall=.240, hang="hank"),
-    "Huvtroja": dict(bredd=.225, langd=.56, arm=.46, avidd=.082, mudd=.042, hals=.085, vinkel=64, oppen=.60, luva=.26, krage=0, tjock=.018, fall=.200, hang="luva"),
-    "Ullrock":  dict(bredd=.235, langd=.74, arm=.48, avidd=.088, mudd=.066, hals=.080, vinkel=65, oppen=.30, luva=0, krage=.075, tjock=.024, fall=.275, hang="hank"),
+    "Parkas":   dict(bredd=.245, langd=.66, arm=.47, avidd=.095, mudd=0.052, hals=.085, vinkel=62, oppen=.16, luva=.27, krage=0, tjock=.030, fall=.262, hang="luva"),
+    "Tackjacka": dict(bredd=.240, langd=.55, arm=.46, avidd=.092, mudd=0.044, hals=.080, vinkel=60, oppen=.10, luva=0, krage=.065, tjock=.040, fall=.225, hang="hank"),
+    "Skaljacka": dict(bredd=.235, langd=.60, arm=.47, avidd=.088, mudd=0.049, hals=.080, vinkel=63, oppen=.26, luva=0, krage=.075, tjock=.022, fall=.240, hang="hank"),
+    "Huvtroja": dict(bredd=.225, langd=.56, arm=.46, avidd=.082, mudd=0.036, hals=.085, vinkel=64, oppen=.60, luva=.26, krage=0, tjock=.018, fall=.200, hang="luva"),
+    "Ullrock":  dict(bredd=.235, langd=.74, arm=.48, avidd=.088, mudd=0.055, hals=.080, vinkel=65, oppen=.30, luva=0, krage=.075, tjock=.024, fall=.275, hang="hank"),
 }
 STEG = .0105
 
@@ -34,7 +34,7 @@ def kontur(p):
     v = np.radians(p["vinkel"]); d = np.array([np.cos(v), -np.sin(v)]); nn = np.array([np.sin(v), np.cos(v)])
     hals, axel = np.array([p["hals"], -.004]), np.array([p["bredd"] * .86, -.055]); mudd_o = axel + d * p["arm"]; mudd_i = mudd_o - nn * 2 * p["mudd"]
     arm = np.array([p["bredd"], -.055 - 2 * p["avidd"] - .035]); fall = np.array([p["fall"], -p["langd"]])
-    D = dict(axel=np.vstack([bez(hals, (hals + axel) / 2 + [0, .008], axel, 14), bez(axel, axel + d * .06 + nn * .012, axel + d * .14, 12)[1:], [mudd_o]]), mudd=np.array([mudd_o, mudd_i]), sida=np.vstack([bez(mudd_i, arm + d * .10 - nn * .004, arm + [.004, -.012], 16), [fall]]), fall=np.array([fall, [0, -p["langd"] - .006]]))
+    D = dict(axel=np.vstack([bez(hals, (hals + axel) / 2 + [0, .008], axel, 14), bez(axel, axel + d * .06 + nn * .012, axel + d * .14, 12)[1:], [mudd_o]]), mudd=np.array([mudd_o, mudd_i]), sida=np.vstack([bez(mudd_i, axel + d * (2 * p["avidd"] + .06) - nn * (2 * p["avidd"] + .012), arm + [.002, -.006], 20), [fall]]), fall=np.array([fall, [0, -p["langd"] - .006]]))
     return {k: tata(np.asarray(q, float), STEG) for k, q in D.items()}
 
 
