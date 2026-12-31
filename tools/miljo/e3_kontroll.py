@@ -39,6 +39,7 @@ if __name__ == "__main__":
         os.environ["GM_SPEL"] = ETAPP3
 
         def kontroll():
+            R.TMP, R.KOPIA = T, T / "mod/SkandinaviskaObjekt"               # steget "lista" byter dem
             with E.K.fonster.ensam():
                 R.spel()
             t = (T / "spel_console.log").read_text(encoding="utf-8", errors="replace")

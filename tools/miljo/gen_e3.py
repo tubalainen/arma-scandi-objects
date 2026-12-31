@@ -128,7 +128,7 @@ def prefabar():
         eld += effekt("eld:mitt", AMM + "Medium.ptc", (0, 1.2, 0)) + effekt("eld:rok", E + "Smoke_Smokestack_Medium.ptc", (0, 4.4, 0))      # storlekarna väljs bredvid varandra i Workbench
         ljud = (f'  GenericEntity {{\n   ID "{gid("id:eld:ljud")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:eld")}}}" {{\n     m_rSound "{ref("Sounds/Compositions/Misc/Campfire/Compositions_Campfire.acp")}"\n     m_sEvent "SOUND_CAMPFIRE_LP"\n    }}\n'
                 f'    Hierarchy "{{{gid("hi:eld:ljud")}}}" {{\n    }}\n   }}\n   coords 0 1 0\n  }}\n')
-        ut(pr("Vardkas_Brinner"), med(ved, eld + ljud + ljus("eld:ljus", (0, 3.2, 0), 9, 22, "1 0.50 0.20"), rackvidd("eld", RACKVIDD_ELD)), ET)
+        ut(pr("Vardkas_Brinner"), med(ved, eld + ljud + ljus("eld:ljus", (0, 3.2, 0), 6, 22, "1 0.50 0.20"), rackvidd("eld", RACKVIDD_ELD)), ET)
     if har("Glasskiosk", "Glassvaror"):
         for n, lucka in (("Glasskiosk", "Glasskiosk_Oppen"), ("Glasskiosk_Stangd", "Glasskiosk_Stangd")):
             ut(pr(n), med(bas("Glasskiosk", 6000, **{**TRA_, "moln": "Wood_Large"}), modell("kiosk:" + n, lucka, kropp=True) + modell("varor:" + n, "Glasskiosk_Varor")), ET)
