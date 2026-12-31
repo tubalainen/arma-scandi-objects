@@ -475,7 +475,9 @@ BANK = enkel("bank", (.27, .23, .165), (.36, .31, .225), .6)
 for i in range(24):                                                         # bakväggens och sidornas pärlspont, insidan
     x = -BX + .06 + i * .0945
     lada(x, x + .0925, YB - .052, YB - .040, GO, VT, INNE, None, .004)
-lada(-1.02, .30, -.42, .10, GO, .955, FRYS, None, .02)                      # frysdisken
+lada(-1.02, .30, -.42, .10, GO, .865, FRYS, None, .004)                     # frysdisken: låda med öppen överdel, annars sticker locket upp genom glassen
+for q in ((-1.02, .30, -.42, -.402), (-1.02, .30, .082, .10), (-1.02, -1.002, -.402, .082), (.282, .30, -.402, .082)):
+    lada(*q, .86, .957, FRYS, None, .002)
 STAL = enkel("stal", (.36, .36, .35), (.48, .48, .47), .32, .9, sk=20, d=.0006)
 GLASR = s.Nod("burk")
 GLASR.p.inputs["Transmission Weight"].default_value = 1
@@ -597,7 +599,7 @@ for i, (x0, x1) in enumerate(KX):                                           # ka
     lada(-.050, .050, -.0008, .0008, -.030, .030, PLAST[3], M, .0005), lada(-.004, .004, -.0008, .0008, -.085, -.028, PLAST[3], M, 0)
     o = lapp((-.049, -.0014, -.029), (.098, 0, 0), (0, 0, .058), RUTOR[f"kort{i}"])
     o.data.transform(M)
-bom((-.395, -.225, .985), (-.44, -.418, 1.050), .016, .010, STAL), svarvad([(.012, 0), (.024, .008), (.027, .022), (.025, .022), (.001, .010)], -.390, -.200, .955, STAL, 20)      # skopan ligger kvar i chokladen
+bom((-.395, -.225, .985), (-.44, -.418, 1.050), .016, .010, STAL), svarvad([(.012, 0), (.024, .008), (.027, .022), (.025, .022), (.001, .010)], -.390, -.200, .955, STAL, 20)      # skopan ligger kvar i glassen
 V, F, kk = [], [], 9                                                        # nysskydd: böjt glas på två stag mellan disken och kunden
 for j in range(kk + 1):
     t = j / kk
