@@ -212,7 +212,7 @@ Vardkas | Vårdkas av resta stockar, cirka 4,6 m hög. Otänd. | Beacon pyre of 
 Vardkas_Brinner | Samma vårdkas som brinner, med rök, ljus och ljud. | The same beacon pyre burning, with smoke, light and sound.
 Badbrygga | Badbrygga med stege och livboj. Ställ den vid strandkanten. | Swimming jetty with a ladder and lifebuoy. Place it at the shoreline.
 Ankare | Gammalt ankare på stenar. | Old anchor on stones.
-Kummel | Vitkalkat stenröse som sjömärke, drygt 2 m högt. | Whitewashed stone cairn used as a sea mark, just over 2 m high.
+Kummel | Stenröse med väderbiten vit kalk, använt som sjömärke. Drygt 2 m högt. | Stone cairn with weathered whitewash, used as a sea mark. Just over 2 m high.
 Natstall | Ställ med fiskenät på tork. | Rack with fishing nets hung to dry.
 == Blomurnor och rabatter | Flower urns and flower beds
 Blomurna_Pense | Grön gjutjärnsurna med penséer, för våren. | Green cast-iron urn with pansies, for spring.
