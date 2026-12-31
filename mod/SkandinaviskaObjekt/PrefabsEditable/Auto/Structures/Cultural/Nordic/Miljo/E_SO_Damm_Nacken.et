@@ -60,13 +60,4 @@ StaticModelEntity : "{0F4B855CC7695278}Prefabs/Structures/Cultural/Nordic/Miljo/
   }
  }
  placement none
- {
-  StaticModelEntity {
-   ID "43A84749D27409E0"
-   components {
-    Hierarchy "{1A3BA8EF037AF1E0}" {
-    }
-   }
-  }
- }
 }
