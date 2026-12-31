@@ -904,3 +904,12 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Provets kamera och figurer:** hus som provas ska stå på plan mark (`plan_plats` i `tools\nyahus\run_nyahus.py`), annars syns gräs i garagen som inte finns på en rak tomt. Spelets egna prefab saknar GM-fil och måste skapas direkt (prefix `v_` i `prov.py`). En figur i taget i en dörr.
 - `tools\gm\run_gm.py nu uppdatera` byter inte modellen i förhandsbildens poster (`SCR_BasePreviewEntry`): kontrollera dem när en modell i ett hus bytts ut.
 - **Rendering på grafikkortet** (`tools\miljo\grafik.py`): fem äldre skript i `butik`, `bolag` och `kioskinrede` använder den nu. Jämfört före och efter 2026-12-31: samma bilder (skillnad under 1 av 255), butiksbilderna 15 s i stället för 5 min, kiosken 7 s i stället för 25 s. Systembolagets atlas packas olika vid varje bakning, så bilden och `enheter.npz` hör ihop.
+
+## Skolans insida (ärende 53, B39 och B40, 2026-12-31)
+
+- Planen är `tools\skola\plan\skola_A.png`: spelets skal och innerväggar är kvar, bara möbleringen är ny. `inredning.py` placerar, `gen_mobler.py` och `mobler.py` bygger modellerna, `gen_skola.py` skriver prefaberna.
+- Avvikelser från planen: bänkarna är 1,1 m breda, tavlan sitter på väggen närmast dörren, två klassrum är spegelvända och serveringen är ett eget rum.
+- Klassrumsdörrarna slår in i rummen. Blanda inte avstängda och påslagna dörrar av samma ärvda bladprefab.
+- Slitaget (`slit.py`): `atlas` ritar bilden, `plan` räknar ut rutorna ur husets geometri till `slitplan.json`. En modell per våning (`SO_Skola_Slitage_0/1/2`) med ett dekalmaterial, så att allt följer huset i Game Master och försvinner vid rivning.
+- Ägarens mått på slitage: fräscht men inte nymålat. Första atlasen såg smutsig ut i spelets ljus och dämpades.
+- Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan`, sedan generatorn igen.
