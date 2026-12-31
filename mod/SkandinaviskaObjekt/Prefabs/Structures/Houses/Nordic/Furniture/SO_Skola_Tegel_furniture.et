@@ -1856,7 +1856,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{A047CF77580263FE}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_KungAlvin.et" {
    ID "6955915A58F0EC8F"
-   coords 12.992 9.0404 2.9084
+   coords 12.992 9.1000 3.9800
    angles 0 270 6.7
    scale 0.625
   }
