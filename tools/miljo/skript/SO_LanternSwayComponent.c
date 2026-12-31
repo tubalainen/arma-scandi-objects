@@ -7,7 +7,7 @@ class SO_LanternSwayComponentClass : ScriptComponentClass
 //! Runs only near the camera, on each player's machine. Nothing is replicated.
 class SO_LanternSwayComponent : ScriptComponent
 {
-	[Attribute("4", UIWidgets.EditBox, "Largest swing in degrees in a fresh breeze")]
+	[Attribute("10", UIWidgets.EditBox, "Largest swing in degrees in a fresh breeze")]
 	protected float m_fSwing;
 
 	[Attribute("60", UIWidgets.EditBox, "Hangs still when the camera is farther away than this (m)")]

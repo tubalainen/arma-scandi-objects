@@ -2,7 +2,9 @@ r"""Etapp 3 (ärende 17): lägger de provade objekten i modden i ett arbetsträd
 
     python tools\miljo\e3_in.py <arbetsträd> [torr]     torr = kontrollerar och räknar, skriver inget
 Körs efter proven och listbilderna: provaddonet måste ha .xob, .edds och bilder. Kan köras om; raderna läggs bara till en gång."""
+import io
 import json, re, shutil, sys
+from PIL import Image
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import e3_prov as T  # noqa: E402
@@ -26,6 +28,15 @@ def en(t, a, b):
     return t.replace(a, b)
 
 
+def lzw(f):
+    """Samma bildpunkter, mindre fil. LZW ligger redan i över hundra av moddens texturer, så Workbench läser den."""
+    im, u = Image.open(f), io.BytesIO()
+    im.save(u, "TIFF", compression="tiff_lzw")
+    ny = Image.open(io.BytesIO(u.getvalue()))
+    assert ny.mode == im.mode and ny.tobytes() == im.tobytes(), f.name
+    return min(u.getvalue(), f.read_bytes(), key=len)
+
+
 def main(rot, torr):
     rot = Path(rot).resolve()
     assert (rot / ".git").exists() and rot != K.ROOT, "ska vara ett arbetsträd, inte den delade mappen"
@@ -40,7 +51,7 @@ def main(rot, torr):
             if not (mod / r).exists():
                 fel.append(f"okänd byggd fil {r}")
             continue
-        b = f.read_bytes()
+        b = lzw(f) if f.suffix == ".tif" else f.read_bytes()
         if (mod / r).exists() and (mod / r).read_bytes() != b and "SO_Miljo_" not in r and f.stem.split(".")[0] not in namn and not r.startswith("Assets/"):
             fel.append(f"skriver över {r}")
         ut[r] = b
@@ -100,7 +111,7 @@ def main(rot, torr):
             rader += f'    "{so}": dict(OBJ, namn={json.dumps(titel.rsplit(" (", 1)[0], ensure_ascii=False)}, osm=[{json.dumps(osm, ensure_ascii=False)}], front=0, {"ingen_front=True, " if rund else ""}status="skript", bevis=MILJO3, anm={json.dumps(anm, ensure_ascii=False)}),\n'
         t = en(t, "    # sex hustyper (ärende 14, tools/nyahus)\n", rader + "    # sex hustyper (ärende 14, tools/nyahus)\n")
         i = t.index("NYH = dict(")
-        return t[:i] + 'MILJO3 = "Provad av skript i Workbench och med server och två klienter 2026-12-31."\n' + t[i:]
+        return t[:i] + 'MILJO3 = "Provad av skript i Workbench och med server och en klient i taget 2026-12-31."\n' + t[i:]
     delat["tools/objektlista/katalog.py"] = textfil(rot / "tools/objektlista/katalog.py", kat)
     for p in ("tools/gm/gm_objekt.py", "tools/objektlista/katalog.py"):
         compile(delat[p], p, "exec")
