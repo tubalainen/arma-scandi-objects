@@ -119,15 +119,15 @@ class Skola:
     # ------------------------------------------------------------------ rummen
     def klass(self, f, r, nr, motiv, extra, bank=("Bank_A", "Bank_B", "Bank_C")):
         a, b, c, d = self.ruta(f, r); stor = r == "KL"; x0 = DORR[r][0]; s = 1 if stor or x0 - a < b - x0 else -1; vagg, bak = ("V", "Ö") if s > 0 else ("Ö", "V"); t = a if s > 0 else b; yaw_e = 270 if s > 0 else 90
-        zt = -4.15 if stor else 3.55; q = self.v(f, r, f"Tavla_{motiv}", vagg, zt, 1.5, prova=True); self.bort_vid(f, (q[0] - .1, q[1] + .1, q[2], q[3] + .45, q[4], q[5])); self.v(f, r, f"Tavla_{motiv}", vagg, zt, 1.5)
+        zt = -3.58 if stor else 3.55; q = self.v(f, r, f"Tavla_{motiv}", vagg, zt, 1.5, prova=True); self.bort_vid(f, (q[0] - .1, q[1] + .1, q[2], q[3] + .45, q[4], q[5])); self.v(f, r, f"Tavla_{motiv}", vagg, zt, 1.5)
         self.v(f, r, "ClockWall_01", vagg, zt, 2.4 if f == 0 else 2.38)
         if stor:
-            self.v(f, r, "Skapbank", "V", -5.85); self.o(f, r, "Kateder", 14.75, -5.65, 90); kol = [(-6.05, (16.0, 17.3, 18.6, 19.9)), (-4.05, (16.0, 17.3, 18.6, 19.9)), (-2.05, (15.35, 16.4, 19.25, 20.35))]
+            self.v(f, r, "Skapbank", "V", -5.85); self.o(f, r, "Kateder", 14.75, -5.65, 90); kol = [(-6.17, (16.0, 17.3, 18.6, 19.9)), (-4.11, (16.0, 17.3, 18.6, 19.9)), (-2.05, (15.35, 16.4, 19.25, 20.35))]
         else:
             self.o(f, r, "Kateder", t + s * 1.15, 4.05, 90 if s > 0 else 270); rader = [t + s * (2.65 + 1.2 * i) for i in range(3)]; kol = [(4.2, rader), (1.95, rader)]
         for z, xs in kol:
             for x in xs:
-                self.o(f, r, self.r.choice(bank), x, z, yaw_e)
+                self.o(f, r, self.r.choice(bank), x + self.r.uniform(-.035, .035) * (1 - .7 * stor), z + self.r.uniform(-.05, .05) * (not stor), yaw_e + self.r.uniform(-3.5, 3.5) * (1 - .6 * stor))          # raderna är aldrig helt raka
         self.platser[nr] = 2 * sum(len(x) for z, x in kol)
         zb = -5.0 if stor else 3.07; self.v(f, r, "Bokhylla_Lag", bak, zb); hy = EGNA["SO_Skola_Bokhylla_Lag"][4]
         self.v(f, r, extra, bak, zb + self.r.choice((-.25, .25)), hy, luft=.03)
@@ -137,7 +137,7 @@ class Skola:
         else:
             self.tavla(f, r, ("SO_Fsk_Teckningar_01", "SO_Fsk_Teckningar_03", "SO_Fsk_Malningar_02", "SO_Fsk_Teckningar_05")[nr // 2 % 4], "N" if stor else "S", 21.4 if stor else x0 + s * 3.6, 1.55, krav=False)
         if not stor and f == 0:                                                    # lågt handfat innanför dörren
-            m = t + s * .415; self.v(f, r, "Sink_01", "S", m, -.12); self.v(f, r, "Faucet_01", "S", m, .98)
+            m = t + s * .415; self.v(f, r, "Sink_01", "S", m, -.12); self.v(f, r, "Faucet_01", "S", m, 1.028)
         self.gang.append((f, r, (x0 + (.45 if DORR[r][2] > 0 else -.45), c + .5 if not stor else d - .5), [((t + s * .62), (-4.6 if stor else 3.0)), (t + s * (5.6 if not stor else 8.9), -3.05 if stor else 3.07 if False else 2.95)]))
 
     def grupprum(self, f, r, blad):
@@ -159,7 +159,7 @@ class Skola:
         for r, x in (("N5", 1.7), ("MATSAL", 5.1), ("MATSAL", 8.3)):                 # spelet har inget ljus här
             S.o(f, r, "LampFluorescent_01", x, 3.15, 0, 3.0)
         r = "S1"; S.m(f, r, "BedMedical_01", -9.08, -5.55, 0); S.v(f, r, "Desk_01_short", "S", -7.5, bak=True); S.m(f, r, "ChairOffice_01", -7.5, -5.7, 0); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -4.6)
-        S.v(f, r, "Sink_01", "Ö", -3.55); S.v(f, r, "Faucet_01", "Ö", -3.55, 1.1); S.tavla(f, r, "FirstAidBox_01", "V", -3.6, 1.3); S.tavla(f, r, "SO_Fsk_Affisch_Hander", "Ö", -2.75, 1.55)
+        S.v(f, r, "Sink_01", "Ö", -3.55); S.v(f, r, "Faucet_01", "Ö", -3.55, 1.148); S.tavla(f, r, "FirstAidBox_01", "V", -3.6, 1.3); S.tavla(f, r, "SO_Fsk_Affisch_Hander", "Ö", -2.75, 1.55)
         r = "S2"; S.v(f, r, "Rack_01_Long", "V", -5.2); S.v(f, r, "Rack_01_Short", "Ö", -5.6); S.v(f, r, "CardboardBoxStack_01", "V", -3.4)
         r = "S3"; S.v(f, r, "Dresser_01", "V", -5.6); S.v(f, r, "CabinetMetal_02", "Ö", -5.3); S.v(f, r, "CardboardBox_06", "V", -4.45); S.tavla(f, r, "Blad_Schema", "Ö", -3.7)
         r = "S4"; S.v(f, r, "Sofa_02_green", "V", -5.0); S.m(f, r, "TableSmall_01_LightWood", 1.62, -5.0); S.v(f, r, "Armchair_01", "Ö", -5.4); S.v(f, r, "Armchair_01", "Ö", -4.45); S.m(f, r, "PlantRoom_02", .5, -6.45); S.tavla(f, r, "SO_Tavla_Small_AffischFika", "V", -5.0, 1.65, krav=False)
@@ -191,11 +191,11 @@ class Skola:
         for x in (-10.2, -8.9):
             for z in (2.45, 3.12, 3.79, 4.46):
                 S.o(f, r, "Musikplats", x, z, 270)
-        S.o(f, r, "Guitar_01", -10.35, 1.37, 0, .575, vinklar="-78 0 0"); S.o(f, r, "Guitar_01", -9.75, 1.37, 0, .575, vinklar="-78 0 0"); S.tavla(f, r, "SO_Affisch_Dansband", "Ö", 3.3, 1.5, krav=False)
+        S.o(f, r, "Guitar_01", -10.35, 1.37, 0, .575, vinklar="78 0 0"); S.o(f, r, "Guitar_01", -9.75, 1.37, 0, .575, vinklar="78 0 0"); S.tavla(f, r, "SO_Affisch_Dansband", "Ö", 3.3, 1.5, krav=False)
         r = "N4"
         for x in (-4.35, -2.6, -.85):
             S.m(f, r, "Grupprumsbord", x, 4.02)
-        S.v(f, r, "SO_Fsk_Staffli", "V", 2.4); S.v(f, r, "SO_Fsk_Staffli_02", "S", -1.95); S.v(f, r, "Sink_01", "S", -.55, -.12); S.v(f, r, "Faucet_01", "S", -.55, .98); S.tavla(f, r, "Blad_Fargcirkel", "Ö", 2.4); S.tavla(f, r, "SO_Fsk_Malningar_01", "Ö", 3.6, 1.55); S.tavla(f, r, "SO_Fsk_Malningar_03", "V", 3.9, 1.55); S.tavla(f, r, "SO_Fsk_Teckningar_02", "S", -3.2, 1.55, krav=False)
+        S.v(f, r, "SO_Fsk_Staffli", "V", 2.4); S.v(f, r, "SO_Fsk_Staffli_02", "S", -1.95); S.v(f, r, "Sink_01", "S", -.55, -.12); S.v(f, r, "Faucet_01", "S", -.55, 1.028); S.tavla(f, r, "Blad_Fargcirkel", "Ö", 2.4); S.tavla(f, r, "SO_Fsk_Malningar_01", "Ö", 3.6, 1.55); S.tavla(f, r, "SO_Fsk_Malningar_03", "V", 3.9, 1.55); S.tavla(f, r, "SO_Fsk_Teckningar_02", "S", -3.2, 1.55, krav=False)
         r = "N5"
         for x in (1.4, 2.85, 4.3):
             S.m(f, r, "Hyvelbank", x, 4.0, 90)

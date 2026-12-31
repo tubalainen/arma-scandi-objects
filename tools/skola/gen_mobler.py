@@ -15,6 +15,7 @@ gid = lambda k: G.setdefault(k, secrets.token_hex(8).upper())
 egen = lambda r: f"{{{gid(r)}}}{r}"
 PLAT = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")
 MATERIAL, TEX = f"{A}/Data/SO_Skola_Grafik.emat", f"{A}/Data/SO_Skola_Grafik_BCR.edds"
+SLIT = f"{A}/Data/SO_Skola_Slit"
 
 
 def ut(rel, text, klass):
@@ -34,14 +35,18 @@ def fsk():
 
 if sys.argv[1] == "mats":
     M = {re.match(r"SO_Fsk_(.+)_[0-9A-F]{16}$", s)[1]: s for s in fsk() if s.startswith("SO_Fsk_")}
-    M["skolgrafik"] = "SO_Skola_Grafik_" + gid(MATERIAL)
+    M["skolgrafik"], M["skolslit"] = "SO_Skola_Grafik_" + gid(MATERIAL), "SO_Skola_Slit_" + gid(SLIT + ".emat")
     Path(sys.argv[2]).write_text(json.dumps(M)); print(len(M), "material"); GF.write_text(json.dumps(G, indent=1, sort_keys=True)); sys.exit()
 
 INFO, F = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[1]).parent
-SLOT = {**fsk(), "SO_Skola_Grafik_" + gid(MATERIAL): egen(MATERIAL)}
+SLOT = {**fsk(), "SO_Skola_Grafik_" + gid(MATERIAL): egen(MATERIAL), "SO_Skola_Slit_" + gid(SLIT + ".emat"): egen(SLIT + ".emat")}
 ut(MATERIAL, f'MatPBRBasic {{\n Color .62 .62 .61 1\n BCRMap "{egen(TEX)}"\n RoughnessScale 1\n MetalnessScale 0\n}}\n', "EMATResourceClass")
 m = (MOD / FA / "Data/SO_Fsk_Grafik_BCR.edds.meta").read_text(encoding="utf-8")
 (MOD / (TEX + ".meta")).write_text(re.sub(r'Name "[^"]+"', f'Name "{egen(TEX)}"', m, count=1), encoding="utf-8", newline="\n")
+s = (MOD / FA / "Data/SO_Fsk_slit.emat").read_text(encoding="utf-8-sig")                 # samma sorts dekal som förskolans
+ut(SLIT + ".emat", re.sub(r'OpacityMap "[^"]+"', f'OpacityMap "{egen(SLIT + "_A.edds")}"', re.sub(r'BCRMap "[^"]+"', f'BCRMap "{egen(SLIT + "_BCR.edds")}"', s)).replace("\r", ""), "EMATResourceClass")
+for x in ("BCR", "A"):
+    m = (MOD / FA / f"Data/SO_Fsk_Slit_{x}.edds.meta").read_text(encoding="utf-8"); (MOD / f"{SLIT}_{x}.edds.meta").write_text(re.sub(r'Name "[^"]+"', f'Name "{egen(f"{SLIT}_{x}.edds")}"', m, count=1), encoding="utf-8", newline="\n")
 LADA = (MOD / FP / "SO_Fsk_Bord.et").read_text(encoding="utf-8")
 GM = {y: re.search(r'"(\{\w+\}Common/Materials/Game/%s\.gamemat)"' % y, (MOD / FA / "SO_Fsk_Bord.xob.meta").read_text(encoding="utf-8"))[1] for y in ("wood",)}
 for n, v in INFO.items():

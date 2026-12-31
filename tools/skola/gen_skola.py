@@ -364,6 +364,11 @@ for cls, ref, body in added:                             # klotter och anslag up
 inne.alla()
 fel = inne.kontroll()
 kept = [e for e in inne.kvar if e is not None]
+import slit  # noqa: E402
+slit.spara(inne, None)
+for f in range(3):                                       # slitaget på väggar och golv, en modell per våning
+    if f"SO_Skola_Slitage_{f}" in inredning.EGNA:
+        inne.ut.append((f"{f}:slit", inne.ref(f"SO_Skola_Slitage_{f}"), 0., inredning.GOLV[f], 0., 0., None))
 for key, ref, x, y, z, yaw, vinklar in inne.ut:
     put("inne:" + key, ref, x, y, z, yaw)
     if vinklar:

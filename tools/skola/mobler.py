@@ -12,7 +12,8 @@ import form  # noqa: E402
 from form import *  # noqa: E402,F401,F403
 from inne import smuts, skruvar, tomt  # noqa: E402,F401
 HERE = Path(__file__).resolve().parent
-form.R.update(json.loads((HERE / "grafik.json").read_text()))
+form.R.update(json.loads((HERE / "grafik.json").read_text())), form.R.update(json.loads((HERE / "slit.json").read_text()))
+form.HELA += ("a_Slitage",)
 K_, B_, STAL = "farg:", "bjork", "stal"
 rnd = lambda: form.MOD.rnd.random()
 
@@ -34,6 +35,41 @@ def stol(x, y, rz=0., f="morkgra"):
         if form.LOD == 0:                                                            # sitsen blanknött
             smuts("lack", (-.18, -.18, .4497), (.36, 0, 0), (0, .34, 0), (0, 0, 1), .02, .98, .02, .98)
     kol(x - .20, x + .20, y - .24, y + .18, 0, .45), kol(x - .19, x + .19, y - .25, y - .20, .45, .82)
+
+
+def skolslit(namn, P, U, V, n, u0=0., u1=1., v0=0., v1=1.):
+    """Som smuts, ur skolans egen atlas (slit.py)."""
+    a, b, c, d = form.R["skolslit_" + namn]; l = lambda s, t: tuple(P[i] + s * U[i] + t * V[i] for i in range(3)); q = lambda s, t: (a + s * (c - a), b + t * (d - b))
+    form.ruta([l(0, 0), l(1, 0), l(1, 1), l(0, 1)], [q(u0, v0), q(u1, v0), q(u1, v1), q(u0, v1)], "skolslit", n)
+
+
+def slitage(f):
+    """Allt slitage på en vånings väggar och golv (slitplan.json), i husets koordinater med golvet i z = 0."""
+    g = (.90, 4.32, 7.75)[f]
+    for namn, ax, sida, z, u0, u1, w0, w1, a0, a1, b0, b1 in json.loads((HERE / "slitplan.json").read_text())[f]:
+        i, j = [k for k in range(3) if k != ax]; P, U, V, n = [0., 0., 0.], [0., 0., 0.], [0., 0., 0.], [0, 0, 0]
+        P[ax], P[i], P[j], U[i], V[j], n[ax] = z, u0, w0, u1 - u0, w1 - w0, sida; P[2] -= g; skolslit(namn, P, U, V, tuple(n), a0, a1, b0, b1)
+
+
+def ryggsack(x, y, z, f, rz=0):
+    with at(x, y, z, rz=rz):
+        loft([(0, 0, 0, .13, .075), (0, .005, .05, .155, .095), (0, .005, .27, .15, .085), (0, 0, .36, .105, .055)], K_ + f, 14), loft([(0, -.085, .04, .10, .035), (0, -.092, .10, .105, .045), (0, -.085, .19, .095, .03)], K_ + f, 12)
+        ror([(-.05, .03, .35), (0, .03, .405), (.05, .03, .35)], .007, K_ + "svart", 6, .03)
+        for s in (-1, 1): ror([(s * .07, .085, .33), (s * .08, .125, .20), (s * .075, .08, .04)], .010, K_ + "svart", 6, .05)
+
+
+def troja(x, y, f):
+    """En tröja slängd över stolsryggen."""
+    with at(x, y, 0):
+        loft([(0, -.222, .47, .165, .022), (.006, -.224, .54, .185, .030), (-.004, -.222, .66, .182, .026), (0, -.226, .79, .190, .025), (0, -.226, .828, .176, .017), (0, -.226, .838, .15, .008)], K_ + f, 16)
+        for s in (-1, 1): ror([(s * .165, -.225, .79), (s * .205, -.235, .62), (s * .19, -.215, .44)], .034, K_ + f, 8, .1, 4, r1=.026)
+
+
+def korg(x, y):
+    """Papperskorg av plåt med skrynkligt papper."""
+    svarv([(.115, 0), (.145, .33), (.150, .335), (.140, .33), (.112, .012), (0, .012)], K_ + "morkgra", 20, x=x, y=y, z=0)
+    for i in range(6):
+        a = i * 2.4; loft([(x + .06 * cos(a), y + .06 * sin(a), .20 + .015 * i, .030, .026), (x + .06 * cos(a) + .01, y + .06 * sin(a), .235 + .015 * i, .042, .036), (x + .06 * cos(a), y + .06 * sin(a), .27 + .015 * i, .022, .024)], K_ + ("creme", "ljusgra")[i % 2], 7, vinkel=20)
 
 
 def skiva(w, d, h, kant=.024, slit=True):
@@ -91,6 +127,13 @@ def bank(v=0, w=1.1, d=.5, h=.72):
     dy = ((.0, -.06), (-.05, .02), (.01, -.02), (-.02, .0))[v]
     for i, s in enumerate((-1, 1)):
         stol(s * .265, -d / 2 - .17 + dy[i], (0, 9, -7, 4, 0, -5, 8, 0)[v * 2 + i])
+    if form.LOD == 0:                                                                # klotter och ristat, olika på varje sort
+        x, a, k = ((-.12, .40, 0), (.02, .44, 1), (-.42, .42, 0), (.10, .40, 1))[v]
+        skolslit("klotter", (x + a * k, -.23, h + .0012), (a * (1 - 2 * k), 0, 0), (0, a, 0), (0, 0, 1)) if k == 0 else skolslit("klotter", (x, -.23, h + .0012), (a, 0, 0), (0, a, 0), (0, 0, 1), .25, 1, 0, .75)
+    if v in (0, 1):
+        ryggsack((.27, -.25)[v], .03, 0, ("bla", "rod")[v], (14, -20)[v])
+    if v in (1, 2):
+        i = v - 1; troja((-1, 1)[i] * .265, -d / 2 - .17 + dy[i], ("brun", "morkgra")[i])
     if v == 0:
         bocker(-.32, .04, h, 3, 8), papper(.24, -.04, h, -9)
     elif v == 1:
@@ -139,7 +182,9 @@ def kateder():
         ror([(w / 2 - .35, -d / 2 + .03, h - .10 - i * .16), (w / 2 - .24, -d / 2 + .03, h - .10 - i * .16)], .005, STAL, 6)
     lada(w / 2 - .505, w / 2 - .085, -d / 2 + .06, d / 2 - .09, h - .53, h - .03, K_ + "ljusgra", .002)
     kol(-w / 2, w / 2, -d / 2, d / 2, h - .03, h), kol(w / 2 - .5, w / 2 - .06, -d / 2 + .03, d / 2 - .06, 0, h - .03), kol(-w / 2 + .04, w / 2 - .06, d / 2 - .08, d / 2 - .04, 0, h - .03)
-    stol(-.12, -d / 2 - .22, 11)
+    stol(-.12, -d / 2 - .22, 11), korg(-w / 2 - .02, -d / 2 - .02)
+    if form.LOD == 0:
+        skolslit("hand", (-.35, -d / 2 + .02, h + .0012), (.6, 0, 0), (0, .5, 0), (0, 0, 1))
     bocker(.45, .08, h, 5, 6), papper(-.10, -.06, h, -5), bocker(-.50, .14, h, 2, 20)
     svarv([(.036, 0), (.040, .09), (.037, .09), (.033, .006), (0, .006)], K_ + "gron", 14, x=.16, y=.20, z=h)
     for i in range(5):
@@ -391,7 +436,7 @@ MOBLER = {
     **{f"Bank_{c}": (bank, i) for i, c in enumerate(("A", "B", "C", "NO"))}, "Kateder": (kateder,),
     "Matbord_A": (matbord, 3, 1.8, .8, 1), "Matbord_B": (matbord, 3, 1.8, .8, 0), "Grupprumsbord": (matbord, 2, 1.2, .8, 2),
     "Bokhylla_A": (bokhylla, 0), "Bokhylla_B": (bokhylla, 1), "Bokhylla_Lag": (bokhylla, 2, .98, 1.02, .30, 3),
-    "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
+    **{f"Slitage_{f}": (slitage, f) for f in range(3)}, "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
     "Krokrad_A": (krokrad, 0), "Krokrad_B": (krokrad, 1),
     **{"Tavla_" + n.capitalize(): (skrivtavla, n) for n in ("matte", "svenska", "engelska", "natur", "sverige", "slojd")},
     **{"Skylt_" + k[6:].capitalize(): (skylt, k[6:]) for k in form.R if k.startswith("skylt_")},

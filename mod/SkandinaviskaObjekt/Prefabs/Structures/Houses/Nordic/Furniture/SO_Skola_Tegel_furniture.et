@@ -517,6 +517,11 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -16.35 7.923 -1.47
    angles 0 -180 0
   }
+  GenericEntity : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
+   ID "65FCB1E3830EC39F"
+   coords 13.2301 6.18 -2.863
+   angles 0 90 0
+  }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
    ID "65FCB1E383440A17"
    coords 15.764 9.811 1.244
@@ -2223,33 +2228,33 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "4A8791CB58E1382C"
-   coords -22.360 0.900 4.200
-   angles 0 90 0
+   coords -22.388 0.900 4.225
+   angles 0 88.6013 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "637962D556769372"
-   coords -23.560 0.900 4.200
-   angles 0 90 0
+   coords -23.588 0.900 4.167
+   angles 0 87.6014 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "27E0AAF77B8D3629"
-   coords -24.760 0.900 4.200
-   angles 0 90 0
+   coords -24.750 0.900 4.203
+   angles 0 88.9865 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "2D4E4660B139D508"
+   coords -22.358 0.900 1.983
+   angles 0 90.3444 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "C9D7D6A3439A2FF1"
+   coords -23.587 0.900 1.952
+   angles 0 90.2977 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "230EEEC5C80547F7"
-   coords -22.360 0.900 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "79BB480DEC897BD5"
-   coords -23.560 0.900 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "9BF897EE4B90F297"
-   coords -24.760 0.900 1.950
-   angles 0 90 0
+   coords -24.740 0.900 1.929
+   angles 0 90.3137 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "F091DFA8ABE5B6F8"
@@ -2276,7 +2281,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "2D1C20FD3C49FDE5"
-   coords -20.125 1.880 1.335
+   coords -20.125 1.928 1.335
   }
   GenericEntity : "{19EC05FEBB57A20D}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Matte.et" {
    ID "DDE77E42E4DE1509"
@@ -2293,35 +2298,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -18.360 0.900 4.050
    angles 0 90 0
   }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "5C80093B5A87D0CB"
-   coords -16.860 0.900 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "6BB981CF11B46AF1"
-   coords -15.660 0.900 4.200
-   angles 0 270 0
-  }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "2DB6EF7E3E77F2F7"
-   coords -14.460 0.900 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "3BA3C758A3A9DAA6"
-   coords -16.860 0.900 1.950
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "749062039F5D9372"
-   coords -15.660 0.900 1.950
-   angles 0 270 0
+   coords -16.890 0.900 4.173
+   angles 0 272.883 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "3606D8FAE72159D2"
-   coords -14.460 0.900 1.950
-   angles 0 270 0
+   coords -15.632 0.900 4.221
+   angles 0 266.604 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "5C80093B5A87D0CB"
+   coords -14.471 0.900 4.221
+   angles 0 271.942 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "222BA890BDFA1BAD"
+   coords -16.843 0.900 1.912
+   angles 0 270.648 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "134917E0B9067239"
+   coords -15.630 0.900 1.963
+   angles 0 269.471 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "749062039F5D9372"
+   coords -14.434 0.900 1.911
+   angles 0 269.622 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "35C8E9AE70077A51"
@@ -2347,7 +2352,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "ED71E7CD7F618D09"
-   coords -19.095 1.880 1.335
+   coords -19.095 1.928 1.335
   }
   GenericEntity : "{3E64F39BFBB452D8}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Sverige.et" {
    ID "073E52E9411FBAF3"
@@ -2366,33 +2371,33 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "49FE695010740EDD"
-   coords -9.270 0.900 4.200
-   angles 0 90 0
+   coords -9.286 0.900 4.189
+   angles 0 89.7559 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "270CCE5F88144C83"
-   coords -10.470 0.900 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "ABF16C40C6E212BE"
-   coords -11.670 0.900 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "FCE98CEFAFB9C6C0"
-   coords -9.270 0.900 1.950
-   angles 0 90 0
+   coords -10.496 0.900 4.236
+   angles 0 87.1905 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "42C07F908ECA34AA"
-   coords -10.470 0.900 1.950
-   angles 0 90 0
+   coords -11.658 0.900 4.231
+   angles 0 86.7545 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "37B9FB3B8857B3DC"
-   coords -11.670 0.900 1.950
-   angles 0 90 0
+   ID "FCE98CEFAFB9C6C0"
+   coords -9.285 0.900 1.960
+   angles 0 92.7779 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "ABF16C40C6E212BE"
+   coords -10.473 0.900 1.966
+   angles 0 86.5452 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "4921762F767B540F"
+   coords -11.700 0.900 1.915
+   angles 0 92.7233 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "4C902A3273769FAD"
@@ -2401,7 +2406,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{33882C61BA9F0F90}Prefabs/Props/Civilian/Globe_01.et" {
    ID "6FD38F5E4CE5EF82"
-   coords -13.069 1.918 3.320
+   coords -13.069 1.918 2.820
    angles 0 90 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -2419,7 +2424,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "95E15A7740591F35"
-   coords -7.035 1.880 1.335
+   coords -7.035 1.928 1.335
   }
   GenericEntity : "{D75E215BFBAD8CB7}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Engelska.et" {
    ID "F78B57EF6EA47278"
@@ -2436,35 +2441,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 18.420 0.900 4.050
    angles 0 270 0
   }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "0D286D74AAD49FF5"
+   coords 16.889 0.900 4.203
+   angles 0 87.2748 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "AE4EC599DEE2AD27"
+   coords 15.754 0.900 4.222
+   angles 0 92.5109 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "A5A3F9BCEC68A6E4"
+   coords 14.520 0.900 4.197
+   angles 0 88.937 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "026AA7BDA159540F"
+   coords 16.941 0.900 1.976
+   angles 0 87.3974 0
+  }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "C7FA14C692CEDEA2"
-   coords 16.920 0.900 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "5B8A663A5AE6AABD"
-   coords 15.720 0.900 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "836A9CDE2DC24CD6"
-   coords 14.520 0.900 4.200
-   angles 0 90 0
+   coords 15.704 0.900 1.927
+   angles 0 92.2751 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "60F1C3F44951616A"
-   coords 16.920 0.900 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "0304D348420B5486"
-   coords 15.720 0.900 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "D95DAA775A34FFB5"
-   coords 14.520 0.900 1.950
-   angles 0 90 0
+   coords 14.541 0.900 1.949
+   angles 0 89.3154 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "41AB0157755ADB21"
@@ -2491,7 +2496,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "C2CEDD46A70B8222"
-   coords 19.155 1.880 1.335
+   coords 19.155 1.928 1.335
   }
   GenericEntity : "{83CB2B4D1BB70BC2}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Natur.et" {
    ID "5AD6D45618793ACC"
@@ -2508,35 +2513,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 20.920 0.900 4.050
    angles 0 90 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "A3A9B34F0F2A1D75"
-   coords 22.420 0.900 4.200
-   angles 0 270 0
-  }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "9B2AFF1B58CE145E"
-   coords 23.620 0.900 4.200
-   angles 0 270 0
+   coords 22.415 0.900 4.181
+   angles 0 271.865 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "A3A9B34F0F2A1D75"
+   coords 23.621 0.900 4.235
+   angles 0 268.961 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "B65683EBC1E77096"
-   coords 24.820 0.900 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "66028429710F1617"
-   coords 22.420 0.900 1.950
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "AC543EA8B6D40434"
-   coords 23.620 0.900 1.950
-   angles 0 270 0
+   coords 24.847 0.900 4.203
+   angles 0 271.756 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "BA5011472284DB6D"
-   coords 24.820 0.900 1.950
-   angles 0 270 0
+   coords 22.398 0.900 1.949
+   angles 0 267.113 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "66028429710F1617"
+   coords 23.595 0.900 1.932
+   angles 0 268.842 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "FBF82ABE68C63D08"
+   coords 24.846 0.900 2.000
+   angles 0 269.055 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "A88ED3A33C9C9673"
@@ -2545,7 +2550,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{33882C61BA9F0F90}Prefabs/Props/Civilian/Globe_01.et" {
    ID "B2AE50EAC73B1959"
-   coords 25.989 1.918 3.320
+   coords 25.989 1.918 2.820
    angles 0 270 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -2562,16 +2567,16 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "CDB6EE1333E0F542"
-   coords 20.185 1.880 1.335
+   coords 20.185 1.928 1.335
   }
   GenericEntity : "{4FC9E48D2316341D}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Svenska.et" {
    ID "6F80179F4E80614B"
-   coords 13.232 2.400 -4.150
+   coords 13.232 2.400 -3.580
    angles 0 90 0
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "29300BDA05CB4B07"
-   coords 13.232 3.300 -4.153
+   coords 13.232 3.300 -3.583
    angles 0 90 0
   }
   GenericEntity : "{C2DADC31B142B820}Prefabs/Props/Nordic/Skola/SO_Skola_Skapbank.et" {
@@ -2584,65 +2589,65 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 14.750 0.900 -5.650
    angles 0 90 0
   }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "AEC41AAF4C10C930"
-   coords 16.000 0.900 -6.050
-   angles 0 270 0
-  }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "1F6312A1E5F9E867"
-   coords 17.300 0.900 -6.050
-   angles 0 270 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "91B0B0F4B7B1CCAD"
-   coords 18.600 0.900 -6.050
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "43B44BEEA3132FB7"
-   coords 19.900 0.900 -6.050
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "F672E8AF58CB8CA7"
-   coords 16.000 0.900 -4.050
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "CB3411DA9228BCD3"
-   coords 17.300 0.900 -4.050
-   angles 0 270 0
+   coords 15.997 0.900 -6.170
+   angles 0 269.16 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "02CC946D29D8927A"
-   coords 18.600 0.900 -4.050
-   angles 0 270 0
+   coords 17.304 0.900 -6.170
+   angles 0 269.206 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "344173A6745D0C78"
-   coords 19.900 0.900 -4.050
-   angles 0 270 0
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "AEC41AAF4C10C930"
+   coords 18.599 0.900 -6.170
+   angles 0 270.149 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "43B44BEEA3132FB7"
+   coords 19.896 0.900 -6.170
+   angles 0 270.214 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "91B0B0F4B7B1CCAD"
+   coords 16.001 0.900 -4.110
+   angles 0 270.654 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "CC0870F6DB256648"
-   coords 15.350 0.900 -2.050
-   angles 0 270 0
+   coords 17.310 0.900 -4.110
+   angles 0 269.473 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "F672E8AF58CB8CA7"
+   coords 18.590 0.900 -4.110
+   angles 0 270.675 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "CB3411DA9228BCD3"
+   coords 19.900 0.900 -4.110
+   angles 0 270.226 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "344173A6745D0C78"
+   coords 15.343 0.900 -2.050
+   angles 0 270.581 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "C9951C97FC0CD382"
-   coords 16.400 0.900 -2.050
-   angles 0 270 0
+   coords 16.391 0.900 -2.050
+   angles 0 269.195 0
   }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "2B2DDB9EFD53F635"
-   coords 19.250 0.900 -2.050
-   angles 0 270 0
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "2A69982123BC2798"
+   coords 19.260 0.900 -2.050
+   angles 0 270.073 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "25DE5C13FCFFE880"
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "E5058D6E6124C515"
    coords 20.350 0.900 -2.050
-   angles 0 270 0
+   angles 0 270.982 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "CD7DE18F855BF8F8"
@@ -2651,7 +2656,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{33882C61BA9F0F90}Prefabs/Props/Civilian/Globe_01.et" {
    ID "DECE03E4169C8A6B"
-   coords 22.689 1.918 -5.250
+   coords 22.689 1.918 -4.750
    angles 0 270 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -2813,7 +2818,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "D2872BBF45845633"
-   coords -6.715 2.000 -3.550
+   coords -6.715 2.048 -3.550
    angles 0 270 0
   }
   GenericEntity : "{DD07AE4E1B3E5EE2}Prefabs/Props/Furniture/FirstAidBox_01.et" {
@@ -2972,35 +2977,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -20.860 4.320 4.050
    angles 0 270 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "C96DD98FE4D9D142"
-   coords -22.360 4.320 4.200
-   angles 0 90 0
-  }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "D8097B57FE9CCD51"
-   coords -23.560 4.320 4.200
-   angles 0 90 0
+   coords -22.361 4.320 4.190
+   angles 0 87.3615 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "A496C31600538D04"
-   coords -24.760 4.320 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "94FF5139F28DB22D"
-   coords -22.360 4.320 1.950
-   angles 0 90 0
+   coords -23.558 4.320 4.159
+   angles 0 93.3505 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "71C35EB7DD66A114"
-   coords -23.560 4.320 1.950
-   angles 0 90 0
+   coords -24.750 4.320 4.243
+   angles 0 87.002 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "C96DD98FE4D9D142"
+   coords -22.336 4.320 1.979
+   angles 0 90.5939 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "023B6D42206F8F75"
-   coords -24.760 4.320 1.950
-   angles 0 90 0
+   coords -23.563 4.320 1.944
+   angles 0 88.098 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "A8DD7EBFD8249F23"
+   coords -24.774 4.320 1.913
+   angles 0 91.5124 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "9F987D5A4D2EC406"
@@ -3036,35 +3041,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -18.360 4.320 4.050
    angles 0 90 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "357A50F8E0A03545"
-   coords -16.860 4.320 4.200
-   angles 0 270 0
-  }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "1ABF68CE3B38BDCB"
-   coords -15.660 4.320 4.200
-   angles 0 270 0
+   coords -16.889 4.320 4.212
+   angles 0 270.042 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "02AD4F0F8A934D53"
+   coords -15.685 4.320 4.214
+   angles 0 271.133 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "6D39DF7B1A7296B5"
-   coords -14.460 4.320 4.200
-   angles 0 270 0
+   coords -14.452 4.320 4.169
+   angles 0 272.672 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "C6898056B6E9582C"
-   coords -16.860 4.320 1.950
-   angles 0 270 0
+   ID "357A50F8E0A03545"
+   coords -16.852 4.320 1.940
+   angles 0 267.533 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "C1DBA867A9E72573"
-   coords -15.660 4.320 1.950
-   angles 0 270 0
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "5DB8E33A2C5D4001"
+   coords -15.682 4.320 1.935
+   angles 0 271.696 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "A42DAFC6A7FEDDE6"
-   coords -14.460 4.320 1.950
-   angles 0 270 0
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "C895887ECCD069EF"
+   coords -14.433 4.320 1.957
+   angles 0 268.73 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "C34F973123D699D3"
@@ -3073,7 +3078,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{33882C61BA9F0F90}Prefabs/Props/Civilian/Globe_01.et" {
    ID "9105FC8023E8990F"
-   coords -13.581 5.338 2.820
+   coords -13.581 5.338 3.320
    angles 0 270 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -3099,35 +3104,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -7.770 4.320 4.050
    angles 0 270 0
   }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "0A2B18F15B89237E"
+   coords -9.262 4.320 4.198
+   angles 0 93.3134 0
+  }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "F3B1811963315EF3"
-   coords -9.270 4.320 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "D2A288D6EA863A97"
-   coords -10.470 4.320 4.200
-   angles 0 90 0
+   coords -10.477 4.320 4.182
+   angles 0 88.2509 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "F3FA35340DC40031"
-   coords -11.670 4.320 4.200
-   angles 0 90 0
+   coords -11.682 4.320 4.239
+   angles 0 90.1082 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "0A2B18F15B89237E"
-   coords -9.270 4.320 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "517CFAD98340D75F"
-   coords -10.470 4.320 1.950
-   angles 0 90 0
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "D2A288D6EA863A97"
+   coords -9.243 4.320 1.910
+   angles 0 92.9902 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "221A7CD255A0772C"
-   coords -11.670 4.320 1.950
-   angles 0 90 0
+   coords -10.478 4.320 1.913
+   angles 0 90.3692 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "5555B0CEE40D61D8"
+   coords -11.694 4.320 1.940
+   angles 0 90.5194 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "16B5A3B6BB36E0F1"
@@ -3136,7 +3141,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
    ID "7744AA49225D3ABE"
-   coords -13.038 5.338 3.325
+   coords -13.038 5.338 2.825
    angles 0 90 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -3163,35 +3168,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 18.420 4.320 4.050
    angles 0 270 0
   }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "228BF684B0323EB8"
+   coords 16.910 4.320 4.170
+   angles 0 89.5233 0
+  }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "07F6B5640D7BD152"
-   coords 16.920 4.320 4.200
-   angles 0 90 0
+   coords 15.749 4.320 4.171
+   angles 0 89.3157 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "3005AC4F88CFE731"
+   coords 14.540 4.320 4.153
+   angles 0 90.9128 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "33B75C5A4A4F5588"
+   coords 16.934 4.320 1.915
+   angles 0 88.8562 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "69F20068370CDA28"
-   coords 15.720 4.320 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "B46CD309BE3DC75D"
-   coords 14.520 4.320 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "8A33C08B95D548D5"
-   coords 16.920 4.320 1.950
-   angles 0 90 0
+   coords 15.747 4.320 1.920
+   angles 0 86.7664 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "228BF684B0323EB8"
-   coords 15.720 4.320 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "4A3E2E1FABB0978C"
-   coords 14.520 4.320 1.950
-   angles 0 90 0
+   ID "E67CE7AE3776557B"
+   coords 14.539 4.320 1.989
+   angles 0 88.6807 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "B9635863BFF83B0E"
@@ -3200,7 +3205,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{33882C61BA9F0F90}Prefabs/Props/Civilian/Globe_01.et" {
    ID "7EDD688DA8C4D33A"
-   coords 13.371 5.338 2.820
+   coords 13.371 5.338 3.320
    angles 0 90 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -3226,35 +3231,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 20.920 4.320 4.050
    angles 0 90 0
   }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "B0693A7AF4E956C3"
+   coords 22.403 4.320 4.208
+   angles 0 270.686 0
+  }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "D45D7CDE647470B9"
-   coords 22.420 4.320 4.200
-   angles 0 270 0
+   coords 23.647 4.320 4.207
+   angles 0 267.828 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "C2771909D4463EDC"
-   coords 23.620 4.320 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "41267E6EA4DD08C7"
-   coords 24.820 4.320 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "B0693A7AF4E956C3"
-   coords 22.420 4.320 1.950
-   angles 0 270 0
+   coords 24.849 4.320 4.179
+   angles 0 272.521 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "9E2777CA08A75244"
-   coords 23.620 4.320 1.950
-   angles 0 270 0
+   coords 22.440 4.320 1.998
+   angles 0 267.456 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "41267E6EA4DD08C7"
+   coords 23.648 4.320 1.934
+   angles 0 268.565 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "D5F2F19D0B8925CC"
-   coords 24.820 4.320 1.950
-   angles 0 270 0
+   coords 24.852 4.320 1.968
+   angles 0 268.772 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "7BFBBF733E9777EE"
@@ -3277,12 +3282,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{19EC05FEBB57A20D}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Matte.et" {
    ID "E1DC661B3DF299EE"
-   coords 13.232 5.820 -4.150
+   coords 13.232 5.820 -3.580
    angles 0 90 0
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "B0DE4A06ACB660CC"
-   coords 13.232 6.700 -4.153
+   coords 13.232 6.700 -3.583
    angles 0 90 0
   }
   GenericEntity : "{C2DADC31B142B820}Prefabs/Props/Nordic/Skola/SO_Skola_Skapbank.et" {
@@ -3295,65 +3300,65 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 14.750 4.320 -5.650
    angles 0 90 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "55004684F6AF44AD"
-   coords 16.000 4.320 -6.050
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "21AC20AC1D7DE837"
-   coords 17.300 4.320 -6.050
-   angles 0 270 0
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "C85845A1D27114ED"
+   coords 16.006 4.320 -6.170
+   angles 0 270.338 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "6341043B68E92B9F"
-   coords 18.600 4.320 -6.050
-   angles 0 270 0
+   coords 17.295 4.320 -6.170
+   angles 0 269.329 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "E1E8C14EC903D880"
-   coords 19.900 4.320 -6.050
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "CC595B2E6A652645"
-   coords 16.000 4.320 -4.050
-   angles 0 270 0
+   coords 18.608 4.320 -6.170
+   angles 0 270.624 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "E1E0E36A2A6E8451"
-   coords 17.300 4.320 -4.050
-   angles 0 270 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "C85845A1D27114ED"
-   coords 18.600 4.320 -4.050
-   angles 0 270 0
+   coords 19.908 4.320 -6.170
+   angles 0 271.28 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "831F7EC32B11FDD4"
-   coords 19.900 4.320 -4.050
-   angles 0 270 0
+   ID "55004684F6AF44AD"
+   coords 16.006 4.320 -4.110
+   angles 0 269.706 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "B9C9659917D1CBEA"
-   coords 15.350 4.320 -2.050
-   angles 0 270 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "C7253B3C27CD62AF"
-   coords 16.400 4.320 -2.050
-   angles 0 270 0
+   coords 17.294 4.320 -4.110
+   angles 0 268.758 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "B94A86033F14518E"
-   coords 19.250 4.320 -2.050
-   angles 0 270 0
+   coords 18.592 4.320 -4.110
+   angles 0 269.732 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "C7253B3C27CD62AF"
+   coords 19.902 4.320 -4.110
+   angles 0 269.926 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "BF1B6C85B8F49B13"
-   coords 20.350 4.320 -2.050
-   angles 0 270 0
+   coords 15.341 4.320 -2.050
+   angles 0 269.266 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "CCE95652EAC7731F"
+   coords 16.390 4.320 -2.050
+   angles 0 270.347 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "21AC20AC1D7DE837"
+   coords 19.252 4.320 -2.050
+   angles 0 269.74 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "BA17B09E69243F22"
+   coords 20.351 4.320 -2.050
+   angles 0 270.455 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "BB1CFE896BC4ADED"
@@ -3651,35 +3656,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -20.860 7.750 4.050
    angles 0 270 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "573484ECED6F949C"
-   coords -22.360 7.750 4.200
-   angles 0 90 0
-  }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "74553129B6DFF3A5"
-   coords -23.560 7.750 4.200
-   angles 0 90 0
+   coords -22.383 7.750 4.187
+   angles 0 92.1819 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "573484ECED6F949C"
+   coords -23.588 7.750 4.170
+   angles 0 92.0164 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "78FAC8D16C0F3799"
-   coords -24.760 7.750 4.200
-   angles 0 90 0
+   coords -24.788 7.750 4.186
+   angles 0 90.4526 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "0F50C38A041E7520"
+   coords -22.380 7.750 1.972
+   angles 0 89.3779 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "1838D7CFF5657DA5"
-   coords -22.360 7.750 1.950
-   angles 0 90 0
-  }
-  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
-   ID "30B30F2D7C95E462"
-   coords -23.560 7.750 1.950
-   angles 0 90 0
+   coords -23.569 7.750 1.994
+   angles 0 91.2808 0
   }
   GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
    ID "3F75B75F9BDA5540"
-   coords -24.760 7.750 1.950
-   angles 0 90 0
+   coords -24.752 7.750 1.962
+   angles 0 89.9673 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "D4AE1EDC762A77D6"
@@ -3715,35 +3720,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -18.360 7.750 4.050
    angles 0 90 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "0FCEFE7E69A17961"
-   coords -16.860 7.750 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "6BAC0CB0B83AE8F6"
-   coords -15.660 7.750 4.200
-   angles 0 270 0
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "A263AE46C3F3A4CF"
+   coords -16.878 7.750 4.163
+   angles 0 272.571 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "3755FDEA0F0F54DF"
-   coords -14.460 7.750 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "A263AE46C3F3A4CF"
-   coords -16.860 7.750 1.950
-   angles 0 270 0
+   coords -15.653 7.750 4.215
+   angles 0 266.617 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "CA022B699551717E"
-   coords -15.660 7.750 1.950
-   angles 0 270 0
+   coords -14.494 7.750 4.239
+   angles 0 267.363 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "BDCA3414AF91D7CC"
-   coords -14.460 7.750 1.950
-   angles 0 270 0
+   coords -16.895 7.750 1.955
+   angles 0 272.144 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "63E881B18C6A4659"
+   coords -15.643 7.750 1.971
+   angles 0 270.979 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "F5CE3EFC3A4BECE9"
+   coords -14.486 7.750 1.998
+   angles 0 268.547 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "E074C0B5C7D56B2B"
@@ -3752,7 +3757,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
    ID "CDDB95773D8CB489"
-   coords -13.612 8.768 3.315
+   coords -13.612 8.768 2.815
    angles 0 270 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -3778,35 +3783,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 18.420 7.750 4.050
    angles 0 270 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "9AC150AD8E823347"
-   coords 16.920 7.750 4.200
-   angles 0 90 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "24D00C900FEAF408"
-   coords 15.720 7.750 4.200
-   angles 0 90 0
-  }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "E485D3A7783ABAE0"
-   coords 14.520 7.750 4.200
-   angles 0 90 0
+   coords 16.913 7.750 4.158
+   angles 0 88.1156 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "F99974A74094CCC2"
+   coords 15.711 7.750 4.186
+   angles 0 88.6296 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "58DB18DB725BED8A"
-   coords 16.920 7.750 1.950
-   angles 0 90 0
+   coords 14.554 7.750 4.167
+   angles 0 88.8187 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "E941D522179FB9B8"
-   coords 15.720 7.750 1.950
-   angles 0 90 0
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "9AC150AD8E823347"
+   coords 16.915 7.750 1.999
+   angles 0 90.4674 0
   }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "B63FAD539A000457"
-   coords 14.520 7.750 1.950
-   angles 0 90 0
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "24D00C900FEAF408"
+   coords 15.691 7.750 1.986
+   angles 0 90.1333 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "EA76FA848A1F19A0"
+   coords 14.508 7.750 1.952
+   angles 0 88.4451 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "104C84EAE0AD571D"
@@ -3815,7 +3820,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{29BA0E995E24468D}Prefabs/Props/Furniture/PlantRoom_03.et" {
    ID "D72AE27BE476DDD2"
-   coords 13.402 8.768 3.325
+   coords 13.402 8.768 2.825
    angles 0 90 0
   }
   GenericEntity : "{C8B4771AE2778E61}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Regler.et" {
@@ -3842,35 +3847,35 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 20.920 7.750 4.050
    angles 0 90 0
   }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "6A4460C599FD12D5"
-   coords 22.420 7.750 4.200
-   angles 0 270 0
-  }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "E898B22D68C7F240"
-   coords 23.620 7.750 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
-   ID "E81069AE2391809F"
-   coords 24.820 7.750 4.200
-   angles 0 270 0
-  }
-  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
-   ID "1BDC180CB4A5C11F"
-   coords 22.420 7.750 1.950
-   angles 0 270 0
+   coords 22.407 7.750 4.221
+   angles 0 271.471 0
   }
   GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
    ID "92A35EBCFC15F94E"
-   coords 23.620 7.750 1.950
-   angles 0 270 0
+   coords 23.643 7.750 4.170
+   angles 0 271.79 0
+  }
+  GenericEntity : "{48EB66E881270F65}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_C.et" {
+   ID "6A4460C599FD12D5"
+   coords 24.847 7.750 4.242
+   angles 0 273.368 0
+  }
+  GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
+   ID "1BDC180CB4A5C11F"
+   coords 22.419 7.750 1.932
+   angles 0 269.488 0
   }
   GenericEntity : "{251242E3843130F2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_B.et" {
    ID "2215206EC523CB78"
-   coords 24.820 7.750 1.950
-   angles 0 270 0
+   coords 23.644 7.750 1.919
+   angles 0 271.729 0
+  }
+  GenericEntity : "{260281A9E807C4B2}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_A.et" {
+   ID "18335A60A50C1514"
+   coords 24.789 7.750 1.923
+   angles 0 271.055 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "A7337D15C6895A5E"
@@ -3892,12 +3897,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{83CB2B4D1BB70BC2}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Natur.et" {
    ID "E7EEC6477F7854B5"
-   coords 13.232 9.250 -4.150
+   coords 13.232 9.250 -3.580
    angles 0 90 0
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "F30E639FA601A0A2"
-   coords 13.232 10.130 -4.153
+   coords 13.232 10.130 -3.583
    angles 0 90 0
   }
   GenericEntity : "{C2DADC31B142B820}Prefabs/Props/Nordic/Skola/SO_Skola_Skapbank.et" {
@@ -3912,63 +3917,63 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "CC2125D716E68453"
-   coords 16.000 7.750 -6.050
-   angles 0 270 0
+   coords 16.004 7.750 -6.170
+   angles 0 271.048 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "A0EC1228CF75EF9C"
-   coords 17.300 7.750 -6.050
-   angles 0 270 0
+   coords 17.300 7.750 -6.170
+   angles 0 268.621 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "1FE6FEAB176A48B1"
-   coords 18.600 7.750 -6.050
-   angles 0 270 0
+   coords 18.593 7.750 -6.170
+   angles 0 270.874 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "45F3A9F252EC2E6D"
-   coords 19.900 7.750 -6.050
-   angles 0 270 0
+   coords 19.901 7.750 -6.170
+   angles 0 270.252 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "880625B0CCDCF35B"
-   coords 16.000 7.750 -4.050
-   angles 0 270 0
+   coords 15.993 7.750 -4.110
+   angles 0 271.161 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "016B0A9122BBDE7F"
-   coords 17.300 7.750 -4.050
-   angles 0 270 0
+   coords 17.306 7.750 -4.110
+   angles 0 270.117 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "33B51BBF65DA55FA"
-   coords 18.600 7.750 -4.050
-   angles 0 270 0
+   coords 18.596 7.750 -4.110
+   angles 0 268.875 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "6933CECE7C84FB1F"
-   coords 19.900 7.750 -4.050
-   angles 0 270 0
+   coords 19.908 7.750 -4.110
+   angles 0 271.347 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "AA0EEA9ED728A152"
-   coords 15.350 7.750 -2.050
-   angles 0 270 0
+   coords 15.347 7.750 -2.050
+   angles 0 270.998 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "F947C84DEC1FC447"
-   coords 16.400 7.750 -2.050
-   angles 0 270 0
+   coords 16.396 7.750 -2.050
+   angles 0 270.806 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "8B4E3AD65040D444"
-   coords 19.250 7.750 -2.050
-   angles 0 270 0
+   coords 19.251 7.750 -2.050
+   angles 0 270.947 0
   }
   GenericEntity : "{6D78BBDFECC7EDC6}Prefabs/Props/Nordic/Skola/SO_Skola_Bank_NO.et" {
    ID "C986A6DA0BC55D34"
-   coords 20.350 7.750 -2.050
-   angles 0 270 0
+   coords 20.343 7.750 -2.050
+   angles 0 269.343 0
   }
   GenericEntity : "{1A6EEA559F45027B}Prefabs/Props/Nordic/Skola/SO_Skola_Bokhylla_Lag.et" {
    ID "EA1526719F09420A"
@@ -4052,12 +4057,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
    ID "54DCD7BE502E532D"
    coords -10.350 8.325 1.370
-   angles -78 0 0
+   angles 78 0 0
   }
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
    ID "FD18038A0863C61C"
    coords -9.750 8.325 1.370
-   angles -78 0 0
+   angles 78 0 0
   }
   GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
    ID "9C5BB94AB2263E35"
@@ -4091,7 +4096,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
    ID "4875CEA3045608AA"
-   coords -0.550 8.730 1.335
+   coords -0.550 8.778 1.335
   }
   GenericEntity : "{8D61C19B0E515DB0}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Fargcirkel.et" {
    ID "BA3E165862FBEACB"
@@ -4525,6 +4530,18 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{3D7E16802C36FFCD}Prefabs/Props/Nordic/Skola/SO_Skola_Krokrad_A.et" {
    ID "F2EFBDC4F064F415"
    coords 24.051 7.750 -1.242
+  }
+  GenericEntity : "{467EFDD0042730F3}Prefabs/Props/Nordic/Skola/SO_Skola_Slitage_0.et" {
+   ID "23265B340BA8F2ED"
+   coords 0.000 0.900 0.000
+  }
+  GenericEntity : "{191751DF4B2223A6}Prefabs/Props/Nordic/Skola/SO_Skola_Slitage_1.et" {
+   ID "EA7DB07CE566DACE"
+   coords 0.000 4.320 0.000
+  }
+  GenericEntity : "{EDEF64FF8C28A513}Prefabs/Props/Nordic/Skola/SO_Skola_Slitage_2.et" {
+   ID "ED4499A0C68BABF6"
+   coords 0.000 7.750 0.000
   }
  }
 }
