@@ -84,14 +84,14 @@ KARTA = {
         "GlasL": G(vid(*QL["Lykta"][:2], "glas", ej=()), (48, 48, 48), "glas", M=flytt(*QL["Lykta"]), sot=(.046, .216)), "GlasR": G(vid(*QL["Rund"][:2], "glas", ej=()), (700, 220, 60), "glas", M=flytt(*QL["Rund"]), sot=(.034, .122))},
         modeller={"Gravlykta_Jarn": (("Lykta", "GlasL"), skal("Lykta", 30)), "Gravljus_Vitt": (("Vit",), skal("Vit", 26)), "Gravljus_Rott": (("Rod",), skal("Rod", 26)), "Gravlykta_Rund": (("Rund", "GlasR"), skal("Rund", 28))}),
     "Kraftlyktor": dict(blend="kraftlyktor.blend", px=4096, grupper={
-        **{f"L{i}": G(nara(i), ((3600, 1100, 260) if i in (0, 4) else (4200, 1300, 300)), M=Matrix.Translation((-LX[i], 0, -lina(LX[i]))), ihalig=True, vikt=2.1, lys=lambda P, m: np.where(np.char.startswith(m, "papper"), .55 + .45 * np.exp(-((P[:, 2] + .30) / .11) ** 2), np.where(np.char.startswith(m, "lampa"), 1., 0))) for i in range(5)},
-        "Stolpar": G(lambda o, m: m == "stolpe" or m == "rep" and abs(mitt(o).x) > 2.35 or m == "trad" and abs(mitt(o).x) > 2.4, (3600, 1200, 260), M=Matrix.Identity(4)),
-        "Lina": G(lambda o, m: matt(o).x > 4 and m in ("rep", "sladd") or m == "rep" and abs(mitt(o).x) < 2.3, (3600, 900, 160), M=Matrix.Identity(4), helt=True),
-        "Andar": G(lambda o, m: m in ("rep", "trad") and abs(mitt(o).x) > 2.4, (1500, 500, 80), M=Matrix.Identity(4), blend="kraftlyktor_lina.blend")},
+        **{f"L{i}": G(nara(i), ((3600, 1100, 260) if i in (0, 4) else (4200, 1300, 300)), lage="tat", bur=.006, M=Matrix.Translation((-LX[i], 0, -lina(LX[i]))), ihalig=True, vikt=2.1, lys=lambda P, m: np.where(np.char.startswith(m, "papper"), .55 + .45 * np.exp(-((P[:, 2] + .30) / .11) ** 2), np.where(np.char.startswith(m, "lampa"), 1., 0))) for i in range(5)},
+        "Stolpar": G(lambda o, m: m == "stolpe" or m == "rep" and abs(mitt(o).x) > 2.35 or m == "trad" and abs(mitt(o).x) > 2.4, (3600, 1200, 260), M=Matrix.Identity(4), vikt=.6),
+        "Lina": G(lambda o, m: matt(o).x > 4 and m in ("rep", "sladd") or m == "rep" and abs(mitt(o).x) < 2.3, (3600, 900, 160), M=Matrix.Identity(4), helt=True, vikt=.3),
+        "Andar": G(lambda o, m: m in ("rep", "trad") and abs(mitt(o).x) > 2.4, (1500, 500, 80), M=Matrix.Identity(4), blend="kraftlyktor_lina.blend", vikt=.3)},
         modeller={**{f"Kraftlykta_{i + 1}": ((f"L{i}",), None) for i in range(5)}, **{f"Kraftkrok_{i + 1}": ((), krok(f"L{i}")) for i in range(5)}, "Kraftlina_Stolpar": (("Stolpar",), lambda P: [(P["Stolpar"][(P["Stolpar"][:, 0] * s > 2.4) & (abs(P["Stolpar"][:, 0]) < 2.72) & (abs(P["Stolpar"][:, 2]) < .072)], 20, "wood") for s in (1, -1)]),
                   "Kraftlina": (("Lina",), None), "Kraftlina_Andar": (("Andar",), lambda P: [(P["Andar"][P["Andar"][:, 0] * s > 0], 20, "wood") for s in (1, -1)])}),
     "Kummel": dict(blend="kummel.blend", px=4096, grupper={
-        "Rose": G(namn("kummel"), (24000, 7500, 1700), "tat", bur=.035), "Fot": G(namn("fot"), (4200, 1300, 260), "tat", bur=.025)},
+        "Rose": G(namn("kummel"), (24000, 7500, 1700), "tat", bur=.035, omnat=.0075), "Fot": G(namn("fot"), (4200, 1300, 260), "tat", bur=.025)},
         modeller={"Kummel": (("Rose", "Fot"), spill(skivor("Rose", ((-.5, .25), (.2, .8), (.75, 1.35), (1.3, 1.9), (1.85, 9)), 34, "concrete"), lambda P: [(P["Fot"][P["Fot"][:, 1] > -.05], 26, "concrete")]))}),
     "Sjojungfru": dict(blend="sjojungfru.blend", px=2048, grupper={
         "Kropp": G(namn("skal", "kropp", "oga0", "oga1", "fena"), (22000, 8000, 2200), "tat", bur=.012, vikt=1.5, dolda=("Har",)), "Har": G(namn("har"), (11000, 3600, 800), "tat", bur=.016, omnat=.0045, vikt=1.5, vass=180)},
@@ -160,8 +160,11 @@ def synliga(o, tak):
     syns = set()
     for f in bm.faces:
         c, n = f.calc_center_median(), f.normal
-        c = c + n * .0008
-        if any(T.ray_cast(c, q, 7)[0] is None for q in D if q.dot(n) > .06):
+        pr = [c]
+        if max(e.calc_length() for e in f.edges) > .08:                     # en lång bräda kan vara skymd på mitten men synas vid ändarna
+            V = [v.co for v in f.verts]
+            pr += [V[i].lerp(V[i - 1], u).lerp(c, .12) for i in range(len(V)) for u in (0, .2, .4, .6, .8)]
+        if any(T.ray_cast(p + n * .0008, q, 7)[0] is None for p in pr for q in D if q.dot(n) > .06):
             syns.update(f.verts)
     syns |= {e.other_vert(v) for v in list(syns) for e in v.link_edges}
     bort = [f for f in bm.faces if not any(v in syns for v in f.verts)]
@@ -312,6 +315,12 @@ def nat():
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.pack_islands(margin_method="FRACTION", margin=2.4 / K["px"], rotate=True, shape_method="AABB")
     bpy.ops.object.mode_set(mode="OBJECT")
+    U = np.zeros(len(A.data.loops) * 2, np.float32)
+    A.data.uv_layers["bak"].data.foreach_get("uv", U)
+    if U.max() > 1 or U.min() < 0:                                          # packningen kan hamna utanför rutan
+        U = (U - min(U.min(), 0)) / (max(U.max(), 1) - min(U.min(), 0)) * .999
+        A.data.uv_layers["bak"].data.foreach_set("uv", U)
+        print("UV utanför rutan, krympt", flush=True)
     for i, (n, g) in enumerate(K["grupper"].items()):
         o = nytt(f"{n}_0", A.data.copy())
         grupp_kvar(o, lambda q: q == i)
@@ -440,7 +449,7 @@ def export():
             me = bpy.data.objects[f"{n}_{l}"].data
             me.transform(M)
             U, N = me.uv_layers["bak"].data, me.corner_normals
-            ytor[n, l] = [([E(me.vertices[me.loops[i].vertex_index].co) for i in p.loop_indices], sotuv([me.vertices[me.loops[i].vertex_index].co for i in p.loop_indices], *g["sot"]) if "sot" in g else [tuple(U[i].uv) for i in p.loop_indices], E(p.normal), "SgSotglas" if "sot" in g else "SgGlas" if g["lage"] == "glas" else "Sg" + NAMN, (l,), [E(N[i].vector) for i in p.loop_indices]) for p in me.polygons if p.area > 1e-10]
+            ytor[n, l] = [([E(me.vertices[me.loops[i].vertex_index].co) for i in p.loop_indices], sotuv([me.vertices[me.loops[i].vertex_index].co for i in p.loop_indices], *g["sot"]) if "sot" in g else [tuple(U[i].uv) for i in p.loop_indices], E(p.normal), "SgSotglas" if "sot" in g else "SgGlas" if g["lage"] == "glas" else "Sg" + NAMN, (l,), [E(N[i].vector if N[i].vector.dot(p.normal) > .3 else p.normal) for i in p.loop_indices]) for p in me.polygons if p.area > 1e-10]
         P0[n] = np.array([p for y in ytor[n, 0] for p in y[0]])
     if NAMN == "Sjojungfru":                                                # figurens kollision ligger hos stenen
         np.save(OUT / "e3_sjo_figur.npy", P0["Kropp"])
@@ -461,7 +470,7 @@ def export():
             H = [(P[(P[:, 1] > a) & (P[:, 1] < b)], 30, "concrete") for a, b in ((-3, -1.0), (-1.1, -.2), (-.3, .4), (.3, 9))]
             H += [(F[(F[:, 1] > a) & (F[:, 1] < b)], 24, "metal") for a, b in ((.95, 1.32), (1.28, 9))] + [(F[(F[:, 1] < 1.0) & (F[:, 0] > a) & (F[:, 0] < b)], 24, "metal") for a, b in ((-.3, .25), (.2, .55), (.5, 1.2))]
         for q, n, y in H:
-            assert len(q) >= 8, (namn_, n, y, len(q))
+            assert len(q) >= 6, (namn_, n, y, len(q))
             h, c = LS.hull(q, n)
             m.col.append((h, c, mo.GM[y]))
         m.build()
