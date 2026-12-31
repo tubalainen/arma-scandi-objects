@@ -895,7 +895,7 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 
 - Åtta objekt, 23 rader i Game Master (menyn går från 460 till 483). Allt ligger i `mod\` på grenen `miljoobjekt-etapp3`, PR 59. Inte på Workshop.
 - `e3_in.py <arbetsträd>` installerar, `e3_kontroll.py` provar hela modden från grenen i menyn, `e3_prov.py slot <steg>` kör proven och `lista` bygger listbilderna.
-- Näcken i dammen (`SO_Damm_Nacken`) och statyn med strålkastarna på torget (`SO_Svardsbryterskan_Torg`) blev kvar i luften när de togs bort i Game Master. Provat före och efter rättningen (`e3_prov.py kvar`); felet finns i versionen före den här.
+- Näcken i dammen (`SO_Damm_Nacken`) och statyn med strålkastarna på torget (`SO_Svardsbryterskan_Torg`) lämnade delar kvar i luften när grundfilen (`Prefabs\...\SO_*.et`) ställdes ut och togs bort av ett skript. Det gäller alltså egen karta eller skript. Provat före och efter rättningen (`e3_prov.py kvar`), utan flytt. I Game Master (E_-filerna) togs de bort hela redan före rättningen, även i 1.0.12.
 
 ### Läget vid pausen 2026-12-30 (historik)
 
