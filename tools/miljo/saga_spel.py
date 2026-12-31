@@ -66,6 +66,17 @@ def spill(*K):
     return lambda P: [x for k in K for x in k(P)]
 
 
+KROKH = .60                                                                  # lyktan gungar i ett eget barn. Kroken med kollisionen står still, med fästet så här högt över marken
+
+
+def krok(g):
+    def f(P):
+        q = P[g][P[g][:, 1] < -.10] + (0, KROKH, 0)
+        assert -.005 < q[:, 1].min() < .30, (g, "lyktans underkant över marken", q[:, 1].min())
+        return [(q, 20, "wood")]
+    return f
+
+
 SKRAP = lambda tri: G(namn("skrap"), tri, ihalig=True, vikt=1.4)            # löv och barr
 KARTA = {
     "Gravljus": dict(blend="gravljus.blend", px=2048, grupper={
@@ -75,10 +86,10 @@ KARTA = {
     "Kraftlyktor": dict(blend="kraftlyktor.blend", px=4096, grupper={
         **{f"L{i}": G(nara(i), ((3600, 1100, 260) if i in (0, 4) else (4200, 1300, 300)), M=Matrix.Translation((-LX[i], 0, -lina(LX[i]))), ihalig=True, vikt=2.1, lys=lambda P, m: np.where(np.char.startswith(m, "papper"), .55 + .45 * np.exp(-((P[:, 2] + .30) / .11) ** 2), np.where(np.char.startswith(m, "lampa"), 1., 0))) for i in range(5)},
         "Stolpar": G(lambda o, m: m == "stolpe" or m == "rep" and abs(mitt(o).x) > 2.35 or m == "trad" and abs(mitt(o).x) > 2.4, (3600, 1200, 260), M=Matrix.Identity(4)),
-        "Lina": G(lambda o, m: matt(o).x > 4 and m in ("rep", "sladd") or m == "rep" and abs(mitt(o).x) < 2.3, (3600, 900, 160), M=Matrix.Translation((0, 0, -HO)), helt=True),
-        "Andar": G(lambda o, m: m in ("rep", "trad") and abs(mitt(o).x) > 2.4, (1500, 500, 80), M=Matrix.Translation((0, 0, -HO)), blend="kraftlyktor_lina.blend")},
-        modeller={**{f"Kraftlykta_{i + 1}": ((f"L{i}",), skal(f"L{i}", 20, "wood", lambda P: P[:, 1] < -.10)) for i in range(5)}, "Kraftlina_Stolpar": (("Stolpar",), lambda P: [(P["Stolpar"][(P["Stolpar"][:, 0] * s > 2.4) & (abs(P["Stolpar"][:, 0]) < 2.72) & (abs(P["Stolpar"][:, 2]) < .072)], 20, "wood") for s in (1, -1)]),
-                  "Kraftlina": (("Lina",), None), "Kraftlina_Andar": (("Andar",), None)}),
+        "Lina": G(lambda o, m: matt(o).x > 4 and m in ("rep", "sladd") or m == "rep" and abs(mitt(o).x) < 2.3, (3600, 900, 160), M=Matrix.Identity(4), helt=True),
+        "Andar": G(lambda o, m: m in ("rep", "trad") and abs(mitt(o).x) > 2.4, (1500, 500, 80), M=Matrix.Identity(4), blend="kraftlyktor_lina.blend")},
+        modeller={**{f"Kraftlykta_{i + 1}": ((f"L{i}",), None) for i in range(5)}, **{f"Kraftkrok_{i + 1}": ((), krok(f"L{i}")) for i in range(5)}, "Kraftlina_Stolpar": (("Stolpar",), lambda P: [(P["Stolpar"][(P["Stolpar"][:, 0] * s > 2.4) & (abs(P["Stolpar"][:, 0]) < 2.72) & (abs(P["Stolpar"][:, 2]) < .072)], 20, "wood") for s in (1, -1)]),
+                  "Kraftlina": (("Lina",), None), "Kraftlina_Andar": (("Andar",), lambda P: [(P["Andar"][P["Andar"][:, 0] * s > 0], 20, "wood") for s in (1, -1)])}),
     "Kummel": dict(blend="kummel.blend", px=4096, grupper={
         "Rose": G(namn("kummel"), (24000, 7500, 1700), "tat", bur=.035), "Fot": G(namn("fot"), (4200, 1300, 260), "tat", bur=.025)},
         modeller={"Kummel": (("Rose", "Fot"), spill(skivor("Rose", ((-.5, .25), (.2, .8), (.75, 1.35), (1.3, 1.9), (1.85, 9)), 34, "concrete"), lambda P: [(P["Fot"][P["Fot"][:, 1] > -.05], 26, "concrete")]))}),
@@ -439,6 +450,8 @@ def export():
         for n in gr:
             for l in range(3):
                 m.f += ytor[n, l]
+        if namn_.startswith("Kraftkrok"):                                   # en liten järnögla: spelet vill ha något att rita
+            m.box(-.004, .004, KROKH - .012, KROKH + .006, -.004, .004, "TorgJarn", col=None)
         rn = random.Random(namn_)
         for i in range(0, len(rot), 3):
             vb.gras(m, Vector(E(rot[i:i + 3])), rn.uniform(*hojd) * 1.25, rn)

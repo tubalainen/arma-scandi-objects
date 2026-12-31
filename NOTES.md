@@ -913,4 +913,8 @@ Allt nedan är skrivet men **oprovat i Blender och i spelet**. Ägaren 2026-12-3
 - **`saga_tex.py`:** .npy till .tif (BCR, NMO, EM), tomrum fyllt från närmaste bildpunkt, och sotglasets texturer. Provad med små påhittade kartor.
 - **`skript/SO_LightRangeComponent.c`:** släcker ljuset när kameran är långt bort (40 m). `run_miljo.py` och `in_i_mod.py` tar nu flera skript (`SKRIPTEN`). Inte kompilerat i Workbench.
 - **`e3_texter.py`:** namn till Game Masters lista och text till katalogen, 23 objekt. Läggs in i `gm_objekt.py` först i vår kötur.
-- **Kvar att skriva:** `gen_e3.py` (material, modeller och prefabs för bara etapp 3) med en riktig `mats.json`. `SgSotglas`, `SgGlas`, `VxGras` och alla `Sg<karta>` måste finnas där.
+- **`gen_e3.py`** (`pre`, sedan `in`): material, texturkort, modellkort och 23 prefabs för bara etapp 3, till `.tmp\miljo\in3`. `E3_BARA=Gravljus` tar en karta i taget. Torrprov med tomma modeller: kontrollen OK. Grundprefaben delas med `gen_miljo.py` (`mall()`, `skriv_modeller()`).
+- **Tända och släckta ljus** delar modell. Den tända byter till `SgGravljusTand` (EM-karta) och har spelets låga `Lamp_fire_small.ptc` och en ljuskälla utan skugga.
+- **Kräftskivelyktan** är två modeller: `Kraftkrok_N` (ögla och kollision, står still) och `Kraftlykta_N` (gungar 0,6 m över marken med `skript/SO_LanternSwayComponent.c`, efter vindens styrka, bara nära kameran). Linans modeller har nu origo på marken.
+- **Vårdkasen som brinner:** tre lägereldar runt foten, en större eld i mitten, rök i toppen och lägereldens ljud. Storlekarna är gissade och väljs i Workbench. Ljusstyrkorna likaså.
+- **Kvar före provet:** `run_miljo.py` läser `in` och de gamla objektlistorna, så provet för etapp 3 behöver egna (`in3`). `tools\ljus\dampa.py` måste undanta `SO_Miljo_Sg*`, annars räknas de nya texturerna som vita och blir för mörka.

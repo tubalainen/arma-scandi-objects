@@ -44,7 +44,7 @@ if (TMP / "fbx/ut_staty_svh.json").exists():
 STAD.update(RESID)
 OBJ.update(STAD)
 SKRIPT = "Scripts/Game/SkandinaviskaObjekt/SO_SoundFollowComponent.c"      # moddens eget skript till etapp 2
-SKRIPTEN = (SKRIPT, "Scripts/Game/SkandinaviskaObjekt/SO_LightRangeComponent.c")      # etapp 3: släcker gravljusen på avstånd
+SKRIPTEN = (SKRIPT, *(f"Scripts/Game/SkandinaviskaObjekt/SO_{n}Component.c" for n in ("LightRange", "LanternSway")))      # etapp 3: släcker gravljusen på avstånd, och kräftskivelyktorna gungar
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
 import torgplats as _tp  # noqa: E402

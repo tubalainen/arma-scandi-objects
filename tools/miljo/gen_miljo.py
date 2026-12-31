@@ -184,11 +184,15 @@ def modeller():
     for g in slitage.GRUPP:
         for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
             INFO[n]["mats"] = [m for m in mm if m in SLOT.values()]
+    skriv_modeller()
+
+
+def skriv_modeller():
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"
         shutil.copyfile(F / f"SO_{n}.fbx", IN / A / f"SO_{n}.fbx")
         inv = {s: k for k, s in SLOT.items()}
-        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_", "Vindskydd", "Eldstad", "Ankare", "Milsten", "Langbord", "Brunn", "Syrenbersa", "Bautasten", "Domarsten")) else "")))}"\n    }}\n' for s in v["mats"])
+        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_", "Vindskydd", "Eldstad", "Ankare", "Milsten", "Langbord", "Brunn", "Syrenbersa", "Bautasten", "Domarsten", "Sjomansminne")) else "")))}"\n    }}\n' for s in v["mats"])
         ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
         geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n not in ("Gardesgard_Grindblad", "Kyrkogrind_Blad") else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
@@ -277,7 +281,8 @@ LJUD = "Sounds/Environment/Ambients2D/Samples/Panned/Environment_River_Slow_LP.w
 AMP = "Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_%s.conf"
 
 
-def prefabar():
+def mall():
+    """Grundprefaben med förstörelse, och skräpbitarna. Används också av gen_e3.py."""
     skrap = lambda k: " ".join(f'"{ref(x)}"' for x in k)
     sten = skrap(f"Assets/Props/Debris/Concrete/FragmentConcrete_dbr_0{i}.xob" for i in (1, 2, 3, 4, 2))
     metall = skrap(f"Assets/Props/Debris/Metal/FragmentMetal_dbr_0{i}.xob" for i in (1, 2, 3, 1))
@@ -325,6 +330,11 @@ def prefabar():
 {extra} }}
 }}
 '''
+    return bas, skrap, metall, tra, LATT
+
+
+def prefabar():
+    bas, skrap, metall, tra, LATT = mall()
     pr = lambda n: f"{P}/SO_{n}.et"
     karta = f'  SCR_MapDescriptorComponent "{{{gid("karta")}}}" {{\n   MainType Fountain\n  }}\n'
     ut(pr("Fontan_01_Torr"), bas("Fontan", 4000, karta), "EntityPrefabResourceClass")
@@ -549,7 +559,7 @@ TORGET = (("Fontan_02", "Fontan_Granit"), ("Fontan_02_Torr", "Fontan_Granit"), (
           ("Blomurna_Pense", "Blomurna"), ("Blomurna_Pelargon", "Blomurna"), ("Blomurna_Ljung", "Blomurna"), ("Pollare_01", "Pollare"), ("Pollare_01_Kedja", "Pollare_Kedja"))
 PARK = (("Alg_Brons",) * 2, ("Dalahast",) * 2, *((f"Runsten_0{i}",) * 2 for i in (1, 2, 3)), ("Midsommarstang",) * 2, ("Midsommarstang_Kal",) * 2, *((f"Gardesgard_{n}",) * 2 for n in ("Rak", "Horn", "Grind", "Ande_V", "Ande_H", "Kort")),
         *((f"Rabatt_{n}_{k}", f"Rabatt_{n}") for n in ("Rund", "Rak", "Horn", "Ande") for k in ("Var", "Sommar", "Host")))
-s = sys.argv[1]
+s = sys.argv[1] if __name__ == "__main__" else ""
 if s == "pre":
     (F / "mats.json").write_text(json.dumps(SLOT), encoding="utf-8")
 if s == "in":
@@ -560,7 +570,8 @@ if s == "in":
     (T / "matt_rader.txt").write_text("\n".join(rader) + "\n", encoding="utf-8")
     (HERE / "info.json").write_text(json.dumps(INFO, indent=1, sort_keys=True), encoding="utf-8")
     fel = kontroll()
-GF.write_text(json.dumps(G, indent=1, sort_keys=True), encoding="utf-8")
+if s:
+    GF.write_text(json.dumps(G, indent=1, sort_keys=True), encoding="utf-8")
 if s == "in" and fel:
     sys.exit(1)
 if s == "lagg":
@@ -574,4 +585,5 @@ if s == "lagg":
             shutil.copyfile(f, m)
             n += 1
     print("lade", n, "filer i mod")
-print("OK", *sys.argv[1:2])
+if s:
+    print("OK", s)
