@@ -38,7 +38,7 @@ def material():
         ut(mrel("SgGravljusTand"), basmat("SgGravljus", lys("SgGravljus", 3)), EM)
         ut(mrel("SgSotglas"), f'MatPBRBasic {{\n{genomskin} OpacityMap "{egen(trel("SgSotglas_A"))}"\n BCRMap "{egen(trel("SgSotglas_BCR"))}"\n RoughnessScale 1\n MetalnessScale 0\n}}\n', EM)
     if "Glasskiosk" in BARA:
-        ut(mrel("SgGlas"), f'MatPBRBasic {{\n{genomskin} AlphaMul .20\n Color .10 .115 .11 1\n RoughnessScale .16\n MetalnessScale 0\n}}\n', EM)
+        ut(mrel("SgGlas"), f'MatPBRBasic {{\n{genomskin} AlphaMul .20\n Color .085 .098 .094 1\n RoughnessScale .16\n MetalnessScale 0\n}}\n', EM)
 
 
 def texturer():
