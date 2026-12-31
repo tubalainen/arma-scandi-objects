@@ -891,7 +891,13 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - `tools\miljo\grafik.py` väljer OptiX, stänger av processorn som räkneenhet och tar bort brus på kortet. Mätt i ett tungt prov: kortet oftast 90-100 %, cirka 95 W, 4-5,5 GB, en processortråd av tolv.
 - Modellbygget (numpy, voxel-remesh, Python) går på processorn. Gör småsten med grövre nät (`saga_delar.sten(..., fin=.38)`) och återanvänd ett fyrtiotal olika stenar i stället för hundratals: gravljusen gick från 43 till 4 s.
 
-## Miljöobjekt etapp 3 (#17): läget vid pausen 2026-12-30
+## Miljöobjekt etapp 3 (#17): installerad på grenen 2026-12-31
+
+- Åtta objekt, 23 rader i Game Master (menyn går från 460 till 483). Allt ligger i `mod\` på grenen `miljoobjekt-etapp3`, PR 59. Inte på Workshop.
+- `e3_in.py <arbetsträd>` installerar, `e3_kontroll.py` provar hela modden från grenen i menyn, `e3_prov.py slot <steg>` kör proven och `lista` bygger listbilderna.
+- Näcken i dammen (`SO_Damm_Nacken`) och statyn med strålkastarna på torget (`SO_Svardsbryterskan_Torg`) blev kvar i luften när de togs bort i Game Master. Provat före och efter rättningen (`e3_prov.py kvar`); felet finns i versionen före den här.
+
+### Läget vid pausen 2026-12-30 (historik)
 
 - **Klart:** alla åtta objekten i Blender, med rättningarna på vårdkasen, glasskiosken, lyktorna utan stolpar och sjöjungfruns sten. Bilderna ligger på bildsidan. Inget av etapp 3 är importerat i Workbench eller ligger i `mod\`.
 - **Halvfärdigt:** `tools\miljo\saga_spel.py` gör om `.tmp\miljo\e3\*.blend` till spelmodeller (gles modell, UV, bakning av objektens egna material, tre avståndsnivåer, kollision). Första körningen, `Gravljus`, stannade i `hamta()`: i `vaxlys` skickas `("ljus", "plast")` till `np.char.startswith`, som inte tar en tupel så. Gör två anrop och slå ihop dem med `|`. Ingen modell är gjord än, och resten av skriptet är oprovat.
