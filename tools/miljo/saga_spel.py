@@ -109,14 +109,18 @@ KARTA = {
         "Stockar": G(namn("stockar"), (30000, 10000, 2600), ihalig=True), "Ris": G(namn("ris", "naver", "flisor"), (9500, 2300, 260), ihalig=True, vikt=.8), "Sten": G(namn("stenar"), (9000, 2800, 600), "tat", bur=.02)},
         modeller={"Vardkas": (("Stockar", "Ris", "Sten"), lambda P: [(P["Stockar"][(P["Stockar"][:, 1] > a) & (P["Stockar"][:, 1] < b)], 30, "wood") for a, b in ((-.4, .7), (.6, 1.5), (1.4, 2.4), (2.3, 3.2), (3.1, 9))])}),
     "Glasskiosk": dict(blend="glasskiosk_spel.blend", px=4096, grupper={
-        "Hus": G(lambda o, m: not o.name.startswith(("oppen", "stangd")) and m not in ("ruta", "burk", "mark", "skylt"), (52000, 19000, 9500), rak=True, vass=38),
-        "Lista": G(mat_("skylt"), (2, 2, 2), vikt=2.6, helt=True), "Oppen": G(lambda o, m: o.name.startswith("oppen"), (4200, 1500, 400), rak=True, vass=38, dolj=("Stangd",)), "Stangd": G(lambda o, m: o.name.startswith("stangd"), (900, 500, 150), rak=True, vass=38, dolj=("Oppen",)),
-        "Glas": G(mat_("ruta", "burk"), (1800, 400, 12), "glas", rak=True)},
+        "Hus": G(lambda o, m: not o.name.startswith(("oppen", "stangd", "varor")) and m not in ("ruta", "burk", "mark", "skylt"), (52000, 19000, 9500), rak=True, vass=38),
+        "Lista": G(mat_("skylt"), (2, 2, 2), vikt=2.6, helt=True), "Oppen": G(lambda o, m: o.name.startswith("oppen"), (5600, 1900, 400), rak=True, vass=38, dolj=("Stangd",)), "Stangd": G(lambda o, m: o.name.startswith("stangd"), (900, 500, 150), rak=True, vass=38, dolj=("Oppen",)),
+        "Glas": G(mat_("ruta", "burk"), (2600, 600, 12), "glas", rak=True)},
         modeller={"Glasskiosk": (("Hus", "Lista", "Glas"), lambda P: lador([(-1.15, 1.15, -1.4, .92, -.5, .24), (-1.17, 1.17, .87, .945, .24, 2.3), (1.10, 1.17, -.74, .93, .24, 2.3), (-1.17, -1.10, -.74, .93, .24, 2.3), (-1.15, 1.15, -.745, -.66, .24, 1.05), (-1.15, -.98, -.745, -.66, 1.0, 2.3), (.24, 1.15, -.745, -.66, 1.0, 2.3), (-1.0, .3, -.745, -.66, 1.99, 2.3),
                                                                            (-1.02, .30, -.42, .10, .24, 1.0), (-1.15, 1.15, -1.40, -1.28, 2.08, 2.24), *((x - .06, x + .06, -1.40, -1.28, .2, 2.2) for x in (-1.09, 1.09)), (-1., 1., .60, .87, 1.28, 1.72)], "wood")(P)
                                   + [(np.array([E((s * x, y, z)) for x, z in ((0, 3.42), (0, 3.36), (1.46, 2.06), (1.46, 1.99)) for y in (-1.6, 1.18)]), 26, "metal") for s in (1, -1)] + [(np.array([E((x, y, z)) for x, z in ((-1.15, 2.28), (1.15, 2.28), (0, 3.36)) for y in q]), 20, "wood") for q in ((-.75, -.69), (.88, .95))]),
                   "Glasskiosk_Oppen": (("Oppen",), lambda P: [(P["Oppen"][P["Oppen"][:, 1] > 1.3], 24, "wood"), (P["Oppen"][(P["Oppen"][:, 1] < 1.10)], 24, "wood")]), "Glasskiosk_Stangd": (("Stangd",), skal("Stangd", 24, "wood"))}),
 }
+KARTA["Glassvaror"] = dict(blend="glasskiosk_spel.blend", px=2048, grupper={      # allt inne i kiosken: egen texturbild, så att etiketterna går att läsa. Kollisionen för hyllor och frys ligger i huset
+    "Stort": G(lambda o, m: o.name.startswith("varor") and m in ("inne", "bank", "frys", "gra", "tyg"), (3600, 1500, 420), rak=True, vikt=.40, vass=42),
+    "Varor": G(lambda o, m: o.name.startswith("varor") and m not in ("inne", "bank", "frys", "gra", "tyg", "tryck"), (29000, 8000, 1100), vass=42), "Tryck": G(lambda o, m: o.name.startswith("varor") and m == "tryck", (5200, 1700, 420), vikt=1.7, helt=True, vass=42)},
+    modeller={"Glasskiosk_Varor": (("Stort", "Varor", "Tryck"), None)})
 KARTA["Sjojungfru"]["modeller"] = {"Sjojungfru_Figur": (("Kropp", "Har"), None)}
 KARTA["Sjosten"]["modeller"] = {"Sjojungfru": (("Sten", "Tang"), None)}      # kollisionen läggs i export
 K = KARTA[NAMN]

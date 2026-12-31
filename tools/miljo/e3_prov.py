@@ -220,6 +220,23 @@ def ljus():
     return K.spel(rensa=False)
 
 
+NARA = {"kiosk": ((-.4, 1.55, 1.7, -.4, 1.3, -.2), (.75, 1.5, 1.75, .3, 1.1, .75), (-.9, 1.5, 1.35, -.2, 1.0, .2), (2.3, 1.2, 2.2, 1.1, 1.0, .9), (.6, .9, 2.6, 0, .25, 1.0)), "kiosks": ((0, 1.5, 2.3, .2, 1.4, .7),),
+        "vard": ((.4, 1.2, 3.4, 0, .9, 1.4), (1.7, .7, 2.6, 1.2, .1, 1.5)), "kraft": ((-1.0, 1.9, 1.0, -1.02, 1.85, 0), (1.0, 1.9, 1.0, .95, 1.85, 0), (2.6, 2.2, 1.0, 2.6, 2.3, 0)),
+        "troll": ((.3, 1.9, 2.3, 0, 1.7, .4), (.9, .8, 2.1, .2, .5, .6)), "minne": ((.1, 1.5, 1.7, 0, 1.2, 0), (.9, .8, 1.5, .2, .1, .5)), "kummel": ((.3, 1.4, 2.3, 0, 1.2, .7), (.9, .6, 2.1, .3, .2, .9)), "sjo": ((.2, 1.9, 1.7, 0, 1.5, 0), (1.1, 1.0, 1.7, 0, .8, 0)),
+        **{f"lykta{i}": ((.25, .45, .95, 0, .3, 0),) for i in range(1, 6)}, **{o: ((.12, .28, .5, 0, .12, 0), (.05, .45, .28, 0, .1, 0)) for o in ("jarn", "jarnt", "rund", "rundt", "vitt", "vittt", "rott", "rottt")}}
+
+
+def nara():
+    """Varje objekt på en till två meters håll i dagsljus, på betongen: är det kantigt, slätt eller plastigt? BARA=kiosk,troll väljer."""
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "300 plats T1 %d %d" % HART]
+    for o in os.environ.get("BARA", ",".join(NARA)).split(","):
+        L.append(f"300 stall T1 205 {K.gref(rel(KORT[o]), K.IN)}")
+        for i, q in enumerate(NARA[o]):
+            L += [("3000" if i else "5000") + " kam T1 " + " ".join(f"{x:g}" for x in q), f"1200 bild n_{o}_{i}"]
+    bygg(L, ["T1 kiosk 0.6 205"])
+    return K.spel(rensa=False)
+
+
 def foto():
     """Listbilder: ett objekt i taget på samma hårda, plana underlag i klart väder; sjöjungfrun i vattnet."""
     PL = ["T1 kiosk 0.6 205", "V1 sjo -1 0"]
@@ -246,7 +263,7 @@ def nat():
     return K.nat()
 
 
-STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "foto": foto, "nat": nat}
+STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "foto": foto, "nat": nat}
 
 
 def slot(steg, minuter):

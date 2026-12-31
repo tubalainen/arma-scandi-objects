@@ -13,7 +13,7 @@ import e3_texter as X  # noqa: E402
 gid, egen, ref, ut, mrel, trel, A, P, PP = g.gid, g.egen, g.ref, g.ut, g.mrel, g.trel, g.A, g.P, g.PP
 g.F, g.IN = g.T / os.environ.get("E3_FRAN", "e3spel"), g.T / os.environ.get("E3_TILL", "in3")
 ET, EM = "EntityPrefabResourceClass", "EMATResourceClass"
-KARTOR = ("Gravljus", "Kraftlyktor", "Kummel", "Sjojungfru", "Sjosten", "Minne", "Troll", "Vardkas", "Glasskiosk")
+KARTOR = ("Gravljus", "Kraftlyktor", "Kummel", "Sjojungfru", "Sjosten", "Minne", "Troll", "Vardkas", "Glasskiosk", "Glassvaror")
 BARA = tuple(os.environ.get("E3_BARA", ",".join(KARTOR)).split(","))
 assert set(BARA) <= set(KARTOR), BARA
 LYSER = ("Gravljus", "Kraftlyktor")                                         # har en _EM-karta
@@ -129,9 +129,9 @@ def prefabar():
         ljud = (f'  GenericEntity {{\n   ID "{gid("id:eld:ljud")}"\n   components {{\n    SO_SoundFollowComponent "{{{gid("sf:eld")}}}" {{\n     m_rSound "{ref("Sounds/Compositions/Misc/Campfire/Compositions_Campfire.acp")}"\n     m_sEvent "SOUND_CAMPFIRE_LP"\n    }}\n'
                 f'    Hierarchy "{{{gid("hi:eld:ljud")}}}" {{\n    }}\n   }}\n   coords 0 1 0\n  }}\n')
         ut(pr("Vardkas_Brinner"), med(ved, eld + ljud + ljus("eld:ljus", (0, 3.2, 0), 9, 22, "1 0.50 0.20"), rackvidd("eld", RACKVIDD_ELD)), ET)
-    if har("Glasskiosk"):
+    if har("Glasskiosk", "Glassvaror"):
         for n, lucka in (("Glasskiosk", "Glasskiosk_Oppen"), ("Glasskiosk_Stangd", "Glasskiosk_Stangd")):
-            ut(pr(n), med(bas("Glasskiosk", 6000, **{**TRA_, "moln": "Wood_Large"}), modell("kiosk:" + n, lucka, kropp=True)), ET)
+            ut(pr(n), med(bas("Glasskiosk", 6000, **{**TRA_, "moln": "Wood_Large"}), modell("kiosk:" + n, lucka, kropp=True) + modell("varor:" + n, "Glasskiosk_Varor")), ET)
 
 
 def kontroll():
