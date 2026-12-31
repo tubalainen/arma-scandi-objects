@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{87DACDE8FF589C4D}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Stangd.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{B4DB77B253605365}" {
+     SourceMaterial "SO_Miljo_SgGlasskiosk_CBE5D9975551F355"
+     AssignedMaterial "{CBE5D9975551F355}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgGlasskiosk.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Glasskiosk_Stangd {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Glasskiosk_Stangd {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Glasskiosk_Stangd_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,143 @@
+StaticModelEntity : "{F7A96493CB259058}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlyktor.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{66E002D0F25E87C6}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kräftskivelyktor på lina, två stolpar (crayfish party lanterns, two posts)"
+    m_Image "{F0BA8B425E67020A}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kraftlyktor.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{C9BD16F9D2172044}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{4D2F7754120CB4D1}" {
+     m_iParentID -1
+     m_Mesh "{DA0B5F98AA2DF3AE}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlina_Stolpar.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{953A38091C005910}" {
+     m_iParentID 0
+     m_Mesh "{6B8185639CBE1325}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlina.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4DE5D97C25EA7290}" {
+     m_iParentID 0
+     m_Mesh "{816DE955F1FBB7B5}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.86 1.654 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{79A0F5A9E6B599CD}" {
+     m_iParentID 2
+     m_Mesh "{0D02EBACF33A47B8}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_1.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1938DC5145C9F5A5}" {
+     m_iParentID 0
+     m_Mesh "{7C7BA4196A8EFFBC}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 1.02 1.53233 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DC44FC846E37AB8B}" {
+     m_iParentID 4
+     m_Mesh "{AADE294D3EBCB1F9}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0274599D4953BBDB}" {
+     m_iParentID 0
+     m_Mesh "{B50F46B4D486DAF4}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.06 1.48018 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{40A6840519C7C223}" {
+     m_iParentID 6
+     m_Mesh "{D24141B06057A84A}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_3.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{6EA11E5A2E2CBB0B}" {
+     m_iParentID 0
+     m_Mesh "{619CEB8A9413ED82}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_4.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -0.92 1.52257 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1E4E762F054FE14F}" {
+     m_iParentID 8
+     m_Mesh "{34E0C4C7D3759A40}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_4.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2C2CC963A1205B2E}" {
+     m_iParentID 0
+     m_Mesh "{5B14067B141720E4}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_5.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition -1.8 1.64296 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E530F7F95314BF90}" {
+     m_iParentID 10
+     m_Mesh "{9C99B700DE300228}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_5.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

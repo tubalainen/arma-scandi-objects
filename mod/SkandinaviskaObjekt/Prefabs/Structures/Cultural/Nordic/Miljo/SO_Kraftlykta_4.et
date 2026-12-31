@@ -1,0 +1,78 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{619CEB8A9413ED82}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_4.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "SmallDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     DamageReduction 10
+     DamageThreshold 10
+    }
+   }
+   m_fBaseHealth 40
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{1798F1D8D4DED46C}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{5AB8C47BBC31C39C}" {
+     m_Particle "{B3F25C62E281ED52}Particles/Props/Dest_Prop_Default_Small.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+  SO_LightRangeComponent "{6B81A71622C3FF28}" {
+   m_fRange 40
+  }
+ }
+ {
+  GenericEntity {
+   ID "D0910509D4931FEC"
+   components {
+    MeshObject "{1B09B128ABFE724D}" {
+     Object "{34E0C4C7D3759A40}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_4.xob"
+    }
+    SO_LanternSwayComponent "{AF7FA4BDFC10F8B5}" {
+    }
+    Hierarchy "{214B66D34960C405}" {
+    }
+   }
+   coords 0 0.6 0
+  }
+  LightEntity {
+   ID "79420D93E806B5F2"
+   components {
+    Hierarchy "{DE989DA4FB86D8CC}" {
+    }
+   }
+   coords 0 0.3 0
+   Color 1 0.70 0.42 1
+   LV 1
+   CastShadow 0
+   ClipEV -10
+   Type Point
+   Radius 3
+   NearPlane 0.02
+   LensFlareType Disabled
+  }
+ }
+}

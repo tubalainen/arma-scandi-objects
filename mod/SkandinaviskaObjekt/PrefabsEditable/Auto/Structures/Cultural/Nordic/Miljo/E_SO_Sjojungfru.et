@@ -1,0 +1,43 @@
+StaticModelEntity : "{7BEBED6C082E59D7}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Sjojungfru.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{9834E13C44FE7698}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Sjöjungfru på sten, staty, ställs i vatten (statue, mermaid on rock, place in water)"
+    m_Image "{9ADB4984AD40599C}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Sjojungfru.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{377483F44CE9ED2B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9C90493CA10370FB}" {
+     m_iParentID -1
+     m_Mesh "{8B413467EDD68710}Assets/Structures/Cultural/Nordic/Miljo/SO_Sjojungfru.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{594A02A1DC4469E6}" {
+     m_iParentID 0
+     m_Mesh "{3CF3E37BF8A6E06F}Assets/Structures/Cultural/Nordic/Miljo/SO_Sjojungfru_Figur.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

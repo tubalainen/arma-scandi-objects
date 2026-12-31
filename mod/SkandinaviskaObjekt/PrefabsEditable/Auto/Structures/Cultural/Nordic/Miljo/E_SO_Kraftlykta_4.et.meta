@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{91E2F263C301FDBA}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Kraftlykta_4.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

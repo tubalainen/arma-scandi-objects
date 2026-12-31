@@ -1,0 +1,33 @@
+StaticModelEntity : "{2E138A4E92C953DA}Prefabs/Props/Nordic/Miljo/SO_Gravljus_Vitt_Tand.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{3F139B812F2482DE}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravljus, vitt, tänt (grave candle, white, lit)"
+    m_Image "{1E33246DEFA0E549}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravljus_Vitt_Tand.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B62C114ACB056999}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E264EA8EFD50506C}" {
+     m_iParentID -1
+     m_Mesh "{CA65C1F07F9692BB}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravljus_Vitt.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

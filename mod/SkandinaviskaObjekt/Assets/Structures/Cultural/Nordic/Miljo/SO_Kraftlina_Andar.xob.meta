@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{436C109AA599FB09}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlina_Andar.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{310B4E395C977127}" {
+     SourceMaterial "SO_Miljo_SgKraftlyktor_C8E46AFC996A70DD"
+     AssignedMaterial "{C8E46AFC996A70DD}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgKraftlyktor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kraftlina_Andar {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kraftlina_Andar {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kraftlina_Andar_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

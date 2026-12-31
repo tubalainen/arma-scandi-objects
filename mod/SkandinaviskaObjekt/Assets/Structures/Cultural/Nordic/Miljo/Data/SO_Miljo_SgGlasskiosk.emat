@@ -1,0 +1,6 @@
+MatPBRBasic {
+ BCRMap "{1F75435182543FF7}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgGlasskiosk_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{4BE4E29CE3AF9019}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgGlasskiosk_NMO.edds"
+}

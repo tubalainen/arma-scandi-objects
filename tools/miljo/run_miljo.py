@@ -44,6 +44,7 @@ if (TMP / "fbx/ut_staty_svh.json").exists():
 STAD.update(RESID)
 OBJ.update(STAD)
 SKRIPT = "Scripts/Game/SkandinaviskaObjekt/SO_SoundFollowComponent.c"      # moddens eget skript till etapp 2
+SKRIPTEN = (SKRIPT, *(f"Scripts/Game/SkandinaviskaObjekt/SO_{n}Component.c" for n in ("LightRange", "LanternSway")))      # etapp 3: släcker gravljusen på avstånd, och kräftskivelyktorna gungar
 FARDIGA = ("font", "lov", "lom", "lag", "lomsno", "lagsno")                  # redan provade i alla lutningar
 VARIANT = ()                                                         # stänkets storlekar, bara i provet
 import torgplats as _tp  # noqa: E402
@@ -250,9 +251,11 @@ def bygg(del_="torget"):
     lista = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (HERE / "SO_MiljoProv.c").read_text(encoding="utf-8").replace("@OBJ@", lista([f"{k} {r}" for k, r in res.items()] + [f"flagg {flagg}"])).replace("@PLATS@", lista(PLATS_PARK if del_ == "park" else PLATS_TORG))
     skriv(SRC / "Scripts/Game/SO_MiljoProv.c", c)
-    if not (MOD / SKRIPT).exists() or (MOD / SKRIPT).read_bytes() != (HERE / "skript" / Path(SKRIPT).name).read_bytes():       # finns det redan i mod\ skulle klassen bli dubbel
-        assert not (MOD / SKRIPT).exists(), "mod har en annan version av " + SKRIPT
-        skriv(SRC / SKRIPT, (HERE / "skript" / Path(SKRIPT).name).read_text(encoding="utf-8"))
+    for q in SKRIPTEN:
+        egen_ = HERE / "skript" / Path(q).name
+        if not (MOD / q).exists() or (MOD / q).read_bytes() != egen_.read_bytes():      # finns det redan i mod\ skulle klassen bli dubbel
+            assert not (MOD / q).exists(), "mod har en annan version av " + q
+            skriv(SRC / q, egen_.read_text(encoding="utf-8"))
     k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     gm = re.search(r'Parent "([^"]+)"', ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n')
@@ -334,7 +337,8 @@ def prov_mod(del_="torget", kort=False, rensa=True):
     shutil.rmtree(ny, ignore_errors=True)
     for d in ("Scripts", "Worlds"):
         shutil.copytree(SRC / d, ny / d)
-    (ny / SKRIPT).unlink(missing_ok=True)
+    for q in SKRIPTEN:
+        (ny / q).unlink(missing_ok=True)
     for f in ("addon.gproj",):
         shutil.copyfile(SRC / f, ny / f)
     s = ny / "Scripts/Game/SO_MiljoProv.c"
@@ -442,11 +446,15 @@ def spel(rensa=True):
     return klar
 
 
+BESOK = [("klient1", []), ("klient2", ["-soRiv"])]
+
+
 def nat():
     ut = TMP / "packad/SO_MiljoProv"
     shutil.rmtree(ut, ignore_errors=True)
     ut.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run([PY, str(KIT / "wb.py"), "pack", str(SRC), str(ut), "--session", SESSION, "--addons-dir", str(PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    with fonster.ensam():
+        r = subprocess.run([PY, str(KIT / "wb.py"), "pack", str(SRC), str(ut), "--session", SESSION, "--addons-dir", str(PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     print((r.stdout + r.stderr)[-900:], flush=True)
     if r.returncode:
         return False
@@ -494,7 +502,7 @@ def nat():
             return False
         time.sleep(5)
         # En klient i taget, aldrig två spelfönster. Besök 1: allt sätts ut och flyttas medan spelaren är inne. Besök 2: samma spelare ansluter sent, på natten, och river.
-        for n, extra in (("klient1", []), ("klient2", ["-soRiv"])):
+        for b, (n, extra) in enumerate(BESOK, 1):
             k = start(n, M.SPEL, ["-client", "-window", "-username", "SO_klient", *extra])
             pid[n] = k.pid
             subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(k.pid), str(TMP / f"niva_mp_{n}.txt"), "600"], creationflags=subprocess.CREATE_NO_WINDOW)      # ljudnivån, slutar själv
@@ -502,8 +510,8 @@ def nat():
             k.kill()                                                       # fönstret stängs innan nästa öppnas
             k.wait()
             stangda.add(n)
-            if bra and n == "klient1":
-                bra = vanta({"server": r"SERVER tom efter besok 1"}, 120)
+            if bra and b < len(BESOK):
+                bra = vanta({"server": rf"SERVER tom efter besok {b}"}, 120)
             if not bra:
                 break
     finally:

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5A9781B8A5DE95F1}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Sjomansminne.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

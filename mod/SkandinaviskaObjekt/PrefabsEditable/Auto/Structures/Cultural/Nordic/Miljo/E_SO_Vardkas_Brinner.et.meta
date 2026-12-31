@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{AC7139AF19C94CF2}PrefabsEditable/Auto/Structures/Cultural/Nordic/Miljo/E_SO_Vardkas_Brinner.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

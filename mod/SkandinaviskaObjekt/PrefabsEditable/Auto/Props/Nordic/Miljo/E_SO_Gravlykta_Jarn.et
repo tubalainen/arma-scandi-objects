@@ -1,0 +1,33 @@
+StaticModelEntity : "{857F055A76D0E078}Prefabs/Props/Nordic/Miljo/SO_Gravlykta_Jarn.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{9C7E3541E2D801E7}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravlykta i gjutjärn, släckt (grave lantern, cast iron, unlit)"
+    m_Image "{AA1F7F9AD8C70FB6}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravlykta_Jarn.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5CB632800185AB13}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{D24F0F098CB3424E}" {
+     m_iParentID -1
+     m_Mesh "{45D987945F610080}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravlykta_Jarn.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

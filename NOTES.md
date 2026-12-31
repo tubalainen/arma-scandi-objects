@@ -882,6 +882,49 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - Ett stort hus ligger kvar i serverns lista en stund efter rivningen. Vänta 40 s innan servern jämförs med klienten.
 - Lillbergas ruin har ingen blå sockel: den skulle kräva en egen ruinmodell (#25).
 
+## Rendering: en åt gången på hela datorn (2026-12-30)
+
+- Kör varje rendering och varje bakning på grafikkortet genom `python tools\miljo\rendera.py <kommando ...>`. Ett objekt per omgång, så att andra trådar kommer emellan.
+- Låsfil: `.tmp\render.lock` i projektmappen, `namn|process-id|tid`. Skapas odelbart (`O_CREAT|O_EXCL`), tas bort i `finally` och bara om den är vår. Någon annans lås är övergivet bara om dess process inte lever.
+- Verktyget väntar också på Blender som kör utan lås. Stoppa aldrig någon annans process.
+- Låset har inget med Workbench-kön (`Q:\Claude\wb`) att göra: lägg inga renderingsrader där. Rendera inte medan ett eget prov går i Workbench.
+- `tools\miljo\grafik.py` väljer OptiX, stänger av processorn som räkneenhet och tar bort brus på kortet. Mätt i ett tungt prov: kortet oftast 90-100 %, cirka 95 W, 4-5,5 GB, en processortråd av tolv.
+- Modellbygget (numpy, voxel-remesh, Python) går på processorn. Gör småsten med grövre nät (`saga_delar.sten(..., fin=.38)`) och återanvänd ett fyrtiotal olika stenar i stället för hundratals: gravljusen gick från 43 till 4 s.
+
+## Miljöobjekt etapp 3 (#17): installerad på grenen 2026-12-31
+
+- Åtta objekt, 23 rader i Game Master (menyn går från 460 till 483). Allt ligger i `mod\` på grenen `miljoobjekt-etapp3`, PR 59. Inte på Workshop.
+- `e3_in.py <arbetsträd>` installerar, `e3_kontroll.py` provar hela modden från grenen i menyn, `e3_prov.py slot <steg>` kör proven och `lista` bygger listbilderna.
+- Näcken i dammen (`SO_Damm_Nacken`) och statyn med strålkastarna på torget (`SO_Svardsbryterskan_Torg`) lämnade delar kvar i luften när grundfilen (`Prefabs\...\SO_*.et`) ställdes ut och togs bort av ett skript. Det gäller alltså egen karta eller skript. Provat före och efter rättningen (`e3_prov.py kvar`), utan flytt. I Game Master (E_-filerna) togs de bort hela redan före rättningen, även i 1.0.12.
+
+### Läget vid pausen 2026-12-30 (historik)
+
+- **Klart:** alla åtta objekten i Blender, med rättningarna på vårdkasen, glasskiosken, lyktorna utan stolpar och sjöjungfruns sten. Bilderna ligger på bildsidan. Inget av etapp 3 är importerat i Workbench eller ligger i `mod\`.
+- **Halvfärdigt:** `tools\miljo\saga_spel.py` gör om `.tmp\miljo\e3\*.blend` till spelmodeller (gles modell, UV, bakning av objektens egna material, tre avståndsnivåer, kollision). Första körningen, `Gravljus`, stannade i `hamta()`: i `vaxlys` skickas `("ljus", "plast")` till `np.char.startswith`, som inte tar en tupel så. Gör två anrop och slå ihop dem med `|`. Ingen modell är gjord än, och resten av skriptet är oprovat.
+- **Oprovat:** `glasskiosk.py` har fått `BADE=1` (öppen och stängd lucka i samma fil, `glasskiosk_spel.blend`). Den nya koden är inte körd. Kör om bilden `lucka` och jämför innan den används.
+- **Körs så:** `python tools\miljo\rendera.py bash tools/miljo/saga_spel.sh <karta> nat,baka,export`. Kartorna står i `KARTA`. Allt hamnar i `.tmp\miljo\e3spel`.
+- **Nästa steg:**
+  1. Rätta `vaxlys` och få ett tänt gravljus hela vägen till ett provaddon.
+  2. Skriv `saga_tex.py` (.npy till .tif, luckorna fyllda från grannarna) och `gen_e3.py` (bara etapp 3). `gen_miljo.py in` går inte att köra, för texturerna från etapp 1 och 2 är städade.
+  3. Skriv ett litet skript som släcker ljuset på avstånd (`LightEntity.SetEnabled`). `LightEntity` har ingen egen avståndsgräns. `run_miljo.bygg()` och `in_i_mod.installera()` tar i dag bara ett skript var.
+  4. Gör de andra sju, och prova sedan i Workbench genom kön: 30 tända ljus i samma bild, vårdkasens eld med rök och ljud, lyktorna som vajar.
+  5. Server med två spelare (en sen), listbilder, in i modden på grenen, städning.
+
+### Etapp 3: lätt arbete 2026-12-31 (grafikkortet och Workbench lämnade fria till nästa version av modden)
+
+Allt nedan är skrivet men **oprovat i Blender och i spelet**. Ägaren 2026-12-31: "miljöerna alldeles för sterila och rena. Det ska vara fräscht men inte nymålat."
+
+- **Slitage i alla åtta scenerna.** Gemensamma delar i `saga_delar.py`: `drag` (rinnmärken), `stank` (jordstänk), `spillning` (fågel), `skrap` (löv och barr), `gras` (tuvor i fogar), `landa` (släpper löv på ytor). Bilderna från före ändringen ligger i `.tmp\miljo\e3\fore`. Nästa steg är att rendera om och jämföra på 5 till 15 meter.
+- **`saga_spel.py`:** felet i `vaxlys` rättat. Nya grupper för löv och flisor. Lyktornas glas får egen UV (`sotuv`, höjden = v) och materialet `SgSotglas`. Grästuvorna byts i exporten mot spelets eget gräs (`vaxtbas.gras`, material `VxGras`, varianten `Mark` i prefaben), så att de vajar.
+- **`saga_tex.py`:** .npy till .tif (BCR, NMO, EM), tomrum fyllt från närmaste bildpunkt, och sotglasets texturer. Provad med små påhittade kartor.
+- **`skript/SO_LightRangeComponent.c`:** släcker ljuset när kameran är långt bort (40 m). `run_miljo.py` och `in_i_mod.py` tar nu flera skript (`SKRIPTEN`). Inte kompilerat i Workbench.
+- **`e3_texter.py`:** namn till Game Masters lista och text till katalogen, 23 objekt. Läggs in i `gm_objekt.py` först i vår kötur.
+- **`gen_e3.py`** (`pre`, sedan `in`): material, texturkort, modellkort och 23 prefabs för bara etapp 3, till `.tmp\miljo\in3`. `E3_BARA=Gravljus` tar en karta i taget. Torrprov med tomma modeller: kontrollen OK. Grundprefaben delas med `gen_miljo.py` (`mall()`, `skriv_modeller()`).
+- **Tända och släckta ljus** delar modell. Den tända byter till `SgGravljusTand` (EM-karta) och har spelets låga `Lamp_fire_small.ptc` och en ljuskälla utan skugga.
+- **Kräftskivelyktan** är två modeller: `Kraftkrok_N` (ögla och kollision, står still) och `Kraftlykta_N` (gungar 0,6 m över marken med `skript/SO_LanternSwayComponent.c`, efter vindens styrka, bara nära kameran). Linans modeller har nu origo på marken.
+- **Vårdkasen som brinner:** tre lägereldar runt foten, en större eld i mitten, rök i toppen och lägereldens ljud. Storlekarna är gissade och väljs i Workbench. Ljusstyrkorna likaså.
+- **Kvar före provet:** `run_miljo.py` läser `in` och de gamla objektlistorna, så provet för etapp 3 behöver egna (`in3`). `tools\ljus\dampa.py` måste undanta `SO_Miljo_Sg*`, annars räknas de nya texturerna som vita och blir för mörka.
+
 ## Rättningar efter testservern (ärende 53, 2026-12-30)
 
 Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och våra modeller utan Workbench), `fbx.py` (bild av en FBX, `plan` = ytor i samma plan), `rita.py` (bild av ett helt hus), `lock.py` (lock som korsar sig själva), `ivagen.py` (låga saker som bryter en 90 cm bred gång), `kor.sh` (kör en generator och städar), `run_wb.py` + `prov.py` (import i grenens egen kopia, bilder, krossat glas, skottprov, avståndsprov).
@@ -931,3 +974,14 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
   Spärren väntar i högst tio minuter och ger sedan felet `Upptaget`, som säger vilken process som är öppen. Den stänger aldrig någon annans fönster. Prov utan spelet: `tools\mpprov\prov_fonster.py`.
 - Servern startas alltid med `ArmaReforgerServerDiag.exe`. Spelets eget program med `-server` öppnar ett fönster och nekas.
 - Prov på server görs med en klient i taget: spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent, och river. Två spelare inne samtidigt provas alltså inte längre.
+
+## Miljöobjekt etapp 3: fel som bilderna från Blender inte visar (ärende 17, 2026-12-31)
+
+- **Spegelvända delar försvinner.** `Matrix.Diagonal((1, 1, -1, 1))` vänder ytorna inåt. Blender ritar båda sidorna, spelet bara framsidan, och `synliga()` i `saga_spel.py` tar dessutom bort dem som dolda. Glasskioskens disk saknades därför helt i spelet. Vänd med `me.flip_normals()` efter en spegling.
+- **Tunt papper och plåt kan försvinna i den enklaste avståndsnivån.** Tre papperslyktor hade 7-8 % av ytan kvar i nivå 2, och små saker byter till den nivån redan på ett par meter. `tools/miljo/lod_yta.py` mäter hur stor del som syns i varje nivå och skriver FEL under 70 %. Steget `niva` i `saga_spel.py` gör om nivåerna utan ny bakning.
+- **Ett barn som är en egen prefab måste få `Hierarchy` i föräldern.** `StaticObject_base.et` har ingen. Utan den hänger barnet kvar i luften när objektet byts ut eller tas bort. `gen_e3.py in` stoppar nu sådana barn, och `e3_prov.py kvar` provar det i spelet.
+- **Skriv om objektets E_-fil när ett barn får `Hierarchy` i grundfilen.** E_-filen kan redan ha en egen, och två krockar (`component Hierarchy cannot be combined`): då släpper Game Master båda och barnet blir kvar. Det hände Näcken i dammen och statyn på torget: i Game Master var de hela före rättningen av grundfilen, och felet syntes först i menyprovet. `e3_kontroll.py bygg` stoppar nu sådana krockar.
+- **Granska på 1-2 meters håll i spelet** (`e3_prov.py nara`), inte bara listbilden: alla tre felen fanns i pass 1 och 2 och syntes först i närbilderna.
+- **Plana ytor med rå kant får ljusa kilar** när normalerna blir medelvärden över långa smala trianglar: normalkartan rättar bara den närmaste nivån. Sätt `viktad=True` på gruppen i `saga_spel.py` (normaler vägda efter yta, i alla nivåer). Syns direkt i `_NMO.tif`: en plan yta ska vara en enda färg.
+- `e3.sh`, `e3s.sh` och `kioskbak.sh` tar inte renderingslåset själva: starta dem alltid genom `python tools\miljo\rendera.py bash …`.
+- Varor och etiketter i kiosken har en egen texturbild (`Glassvaror`), stora släta ytor i den har låg vikt så att etiketterna får bildpunkterna.

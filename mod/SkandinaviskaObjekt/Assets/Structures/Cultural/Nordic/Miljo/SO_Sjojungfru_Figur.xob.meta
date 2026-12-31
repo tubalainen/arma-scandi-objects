@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{3CF3E37BF8A6E06F}Assets/Structures/Cultural/Nordic/Miljo/SO_Sjojungfru_Figur.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{2DF786799CA1EF5A}" {
+     SourceMaterial "SO_Miljo_SgSjojungfru_ED8A6DC50291EF4D"
+     AssignedMaterial "{ED8A6DC50291EF4D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgSjojungfru.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Sjojungfru_Figur {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

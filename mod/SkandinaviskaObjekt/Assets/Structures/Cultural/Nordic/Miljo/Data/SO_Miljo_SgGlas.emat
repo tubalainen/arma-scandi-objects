@@ -1,0 +1,11 @@
+MatPBRBasic {
+ ZWrite 0
+ Sort translucent
+ CastShadow 0
+ SurfaceProperties "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+ BlendMode AlphaBlend
+ AlphaMul .20
+ Color .085 .098 .094 1
+ RoughnessScale .16
+ MetalnessScale 0
+}

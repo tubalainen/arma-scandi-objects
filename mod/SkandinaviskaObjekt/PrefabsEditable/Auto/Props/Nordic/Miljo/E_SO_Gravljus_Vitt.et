@@ -1,0 +1,33 @@
+StaticModelEntity : "{D7A1DC84515DE34D}Prefabs/Props/Nordic/Miljo/SO_Gravljus_Vitt.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{61E45BFB34E435BC}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravljus, vitt, släckt (grave candle, white, unlit)"
+    m_Image "{88660DFDF3BB684F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravljus_Vitt.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{4B783F3E9D93BAA1}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{C73706A3E4D8C6DD}" {
+     m_iParentID -1
+     m_Mesh "{CA65C1F07F9692BB}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravljus_Vitt.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}
