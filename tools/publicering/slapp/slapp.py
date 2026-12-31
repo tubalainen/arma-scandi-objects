@@ -46,11 +46,18 @@ def objekt():
         ut.append(f"{nam(r)} {r} {x + rr(r) + 2:.0f} {z + rr(r) + 2:.0f} {rr(r) if rad[r] else min(max(3, rr(r) * .6), 14):.0f} {2 if rad[r] else int(flytt)} {rad[r]}"); x += b; h = max(h, 2 * rr(r) + 5)
     objekt.z = z + h; print("yta", 1395, 2700, "till z", z + h); return ut
 
+def grund(o):
+    """Grundfilen bakom varje objekt i Game Master, pa samma plats. Fardiga platser har ingen."""
+    ut = []
+    for v in (x.split() for x in o):
+        m = re.search(r': "(\{[0-9A-F]{16}\}[^"]+\.et)"', ren(MOD / v[1].split("}")[1]))
+        if v[5] != "2" and m: ut.append(f"{v[0]} {m[1]} {v[2]} {v[3]}")
+    return ut
 def torr():
     import utstallning as U
     o = objekt(); src = P / "SO_Slapp"; shutil.rmtree(src, ignore_errors=True)
     skriv(src / "addon.gproj", f'GameProject {{\n ID "SO_Slapp"\n GUID "{GUID}"\n TITLE "Slapprov"\n Dependencies {{\n  "58D0FB3206B6F859"\n  "4011137F1A614505"\n }}\n}}\n')
-    skriv(src / "Scripts/Game/SO_Slapp.c", ren(Path(__file__).with_name("SO_Slapp.c")).replace("@OBJ@", ",\n".join(f'"{x}"' for x in o)).replace("@GUBBPLATS@", "1390 0 2800").replace("@HORN@", f"1715 400 {objekt.z + 10:.0f}"))
+    skriv(src / "Scripts/Game/SO_Slapp.c", ren(Path(__file__).with_name("SO_Slapp.c")).replace("@OBJ@", ",\n".join(f'"{x}"' for x in o)).replace("@GRUND@", ",\n".join(f'"{x}"' for x in grund(o))).replace("@GUBBPLATS@", "1390 0 2800").replace("@HORN@", f"1715 400 {objekt.z + 10:.0f}"))
     k = "".join(f"  ENTResourceClass {k}{'' if k == 'PC' else ' : PC'} {{\n  }}\n" for k in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     skriv(src / "Worlds/SO_Slapp.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n'); skriv(src / "Worlds/SO_Slapp.ent.meta", f'MetaFileClass {{\n Name "{{{VARLD}}}Worlds/SO_Slapp.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(src / "Worlds/SO_Slapp_Layers/default.layer", "")
     print(len(o), "objekt i provet,", len(nya()), "nya"); return True
@@ -152,6 +159,7 @@ def kand(o, x, D):
 def kvar(bas):
     """Delar som star kvar nar Game Master har tagit bort allt (fas 4): lossa barn utan Hierarchy. Jamfors med det som stod dar fore utsattningen."""
     ut, plats = [], [(float(v[2]), float(v[3]), v[0]) for v in re.findall(r'"([^"\n]+)"', ren(P / "SO_Slapp/Scripts/Game/SO_Slapp.c")) for v in [v.split()] if len(v) == 7 and v[1][0] == "{"]
+    miljo = {v[0] for v in (x.split() for x in re.findall(r'"([^"\n]+)"', ren(P / "SO_Slapp/Scripts/Game/SO_Slapp.c"))) if len(v) == 4 and "/Miljo/" in v[1]}
     for srv, n in (("server", "klient1"), ("server2", "klient2")):
         if not (bas / srv).exists(): continue
         fore = set(re.findall(r"SL BAS SERVER (\S+ \S+ \S+)", wb.console_log(bas / srv)))
@@ -161,6 +169,12 @@ def kvar(bas):
             for x in re.findall(r"SL KVAR \S+ (\S+ \S+ \S+)", t):
                 if x not in fore: a, c, d = x.split(); nara = min(plats, key=lambda q: (q[0] - float(a)) ** 2 + (q[1] - float(c)) ** 2)[2]; M.setdefault(nara, []).append(d)
             ut += [f"{k}: {o} lamnar kvar {len(d)}: {sorted(set(d))[:6]}" for o, d in sorted(M.items())]
+        t, G = wb.console_log(bas / srv), {}; g0 = set(re.findall(r"SL GBAS SERVER (\S+ \S+ \S+)", t))
+        if "SL GKVARKLAR" not in t: ut.append(f"{srv}: grundfilerna raknades inte"); continue
+        for x in re.findall(r"SL GKVAR SERVER (\S+ \S+ \S+)", t):
+            if x not in g0: a, c, d = x.split(); nara = min(plats, key=lambda q: (q[0] - float(a)) ** 2 + (q[1] - float(c)) ** 2)[2]; G.setdefault(nara, []).append(d)
+        for o, d in sorted(G.items()): print("GRUNDFIL", srv, o, "lamnar kvar", len(d), sorted(set(d))[:6])
+        ut += [f"{srv}: grundfilen {o} lamnar kvar {sorted(set(d))[:6]}" for o, d in sorted(G.items()) if o in miljo]      # husens mobler ar losa i spelets egna hus ocksa: bara upplysning
     print("KVAR", len(ut), *ut, sep="\n  "); return ut
 def doma(bas):
     fel, B = kvar(bas), {}

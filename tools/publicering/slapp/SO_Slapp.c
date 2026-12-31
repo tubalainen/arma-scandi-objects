@@ -3,8 +3,10 @@ class SO_Slapp
 {
 	static const ResourceName GUBBE = "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et";
 	static const ref array<string> OBJ = {@OBJ@};		// "namn resurs x z radie flyttas"
+	static const ref array<string> GRUND = {@GRUND@};	// "namn resurs x z": grundfilerna, som kartor och skript använder direkt
 	static ref array<IEntity> s_aEnt = {};
 	static ref array<IEntity> s_aFunna = {};
+	static ref array<IEntity> s_aFore = {};
 	static ref map<int, int> s_mFas = new map<int, int>();
 	static bool s_bStart;
 	static int s_iFas, s_iSek, s_iNasta;
@@ -224,6 +226,53 @@ class SO_Slapp
 			Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " delar " + n.ToString() + " alla " + L.Count().ToString() + " dorrar " + d.ToString() + " lage " + lage.ToString(-1, 1) + " mitt " + V(sum));
 		}
 		Say("BILDKLAR " + sida + " " + fas.ToString());
+	}
+
+	// grundfilen utan Game Master: ett skript skapar den och tar bort den. Barn utan Hierarchy blir då kvar.
+	static void SattGrund()
+	{
+		Rester("GBAS", "SERVER");
+		s_aFore.Copy(s_aFunna);
+		foreach (string s : GRUND)
+		{
+			array<string> v = {};
+			s.Split(" ", v, true);
+			EntitySpawnParams ep = new EntitySpawnParams();
+			ep.TransformMode = ETransformMode.WORLD;
+			Math3D.MatrixIdentity4(ep.Transform);
+			vector p = Vector(v[2].ToFloat(), 0, v[3].ToFloat());
+			p[1] = GetGame().GetWorld().GetSurfaceY(p[0], p[2]);
+			ep.Transform[3] = p;
+			IEntity e = GetGame().SpawnEntityPrefab(Resource.Load(v[1]), GetGame().GetWorld(), ep);
+			if (e)
+				s_aEnt.Insert(e);
+			else
+				Say("FEL grundfil inte utsatt " + v[0]);
+		}
+		Say("GRUND utsatta " + s_aEnt.Count().ToString());
+	}
+
+	static void TaBortGrund()
+	{
+		foreach (IEntity e : s_aEnt)
+		{
+			if (e)
+				SCR_EntityHelper.DeleteEntityAndChildren(e);
+		}
+		s_aEnt.Clear();
+	}
+
+	static void KvarGrund()
+	{
+		Rester("GKVAR", "SERVER");
+		s_aFunna.Clear();
+		// de lösa delarna får inte stå kvar i resten av provet
+		GetGame().GetWorld().QueryEntitiesByAABB("1385 -50 2690", "@HORN@", Samla);
+		foreach (IEntity e : s_aFunna)
+		{
+			if (e && !e.GetParent() && s_aFore.Find(e) < 0 && !ChimeraCharacter.Cast(e))
+				SCR_EntityHelper.DeleteEntityAndChildren(e);
+		}
 	}
 
 	static void Satt()
@@ -469,7 +518,10 @@ class SO_Slapp
 		s_bStart = true;
 		if (Replication.IsServer())
 		{
-			GetGame().GetCallqueue().CallLater(Satt, 4000, false);
+			GetGame().GetCallqueue().CallLater(SattGrund, 4000, false);
+			GetGame().GetCallqueue().CallLater(TaBortGrund, 10000, false);
+			GetGame().GetCallqueue().CallLater(KvarGrund, 14000, false);
+			GetGame().GetCallqueue().CallLater(Satt, 18000, false);
 			GetGame().GetCallqueue().CallLater(Server, 1000, true);
 		}
 		else
