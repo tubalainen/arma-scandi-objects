@@ -39,7 +39,7 @@ def atlas(bild=None):
         return np.array(ljus, np.float32) * (1 - (s * m)[..., None]) + np.array(mork, np.float32) * (s * m)[..., None]
     # upptrampat stråk, 4 x 1 m: smuts som gnuggats in, mattare mitt, svarta sulmärken
     w, h = 2048, 512; v = np.linspace(0, 1, h, dtype=np.float32)[:, None]; kl = np.exp(-(((v - .5 + b(w, h, (60, 240), 1) * .035) / .24) ** 2))
-    a = kl * np.clip(.25 + .035 * b(w, h, (40, 160), 2) + .045 * b(w, h, 4, 3), .05, .9); s = rit(w, h, lambda d, k: streck(d, k, w, h, 420, 30, (1.2, 4.5), .5, band=(.5, .19)))
+    a = kl * np.clip(.25 + .035 * b(w, h, (40, 160), 2) + .045 * b(w, h, 4, 3), .05, .9); s = rit(w, h, lambda d, k: streck(d, k, w, h, 420, 40, (.8, 3.), .35, band=(.5, .19)))
     lagg("strak", 0, 0, ton((128, 116, 98), (44, 38, 32), np.clip(s * 1.4, 0, 1), sm(b(w, h, 30, 21), -.8, .2)), a * .9 + G(s, .7) * .70 * np.sqrt(kl))
     # märken efter ryggstöd och väskor, 4 x 0,32 m
     h = 160; v = np.linspace(0, 1, h, dtype=np.float32)[:, None]; kl = np.exp(-(((v - .5) / .27) ** 2)); s = rit(w, h, lambda d, k: streck(d, k, w, h, 260, 46, (1.4, 6.), .07, band=(.5, .19)))
@@ -54,8 +54,8 @@ def atlas(bild=None):
     def bagar(d, k):                                                                                               # stolsben som dragits ut och in
         for _ in range(64):
             x, y, L, r = q.uniform(60, 450), q.uniform(90, 420), q.lognormal(4.1, .45), q.normal(math.pi / 2, .28); kr = q.normal(0, .3)
-            d.line([((x + L * t * math.cos(r + kr * t)) * k, (y + (L * t - L / 2) * math.sin(r + kr * t)) * k) for t in np.linspace(0, 1, 8)], fill=int(q.integers(70, 230)), width=round(q.uniform(1.4, 4.6) * k))
-    s = rit(c, c, bagar); lagg("stol", 0, y0, ton((158, 147, 128), (40, 35, 30), np.clip(s * 1.4, 0, 1), sm(b(c, c, 34, 24), -.15, .15)), (np.clip(1 - rad, 0, 1) * (.20 + .06 * b(c, c, 14, 7)) + G(s, .6) * .95) * K)
+            d.line([((x + L * t * math.cos(r + kr * t)) * k, (y + (L * t - L / 2) * math.sin(r + kr * t)) * k) for t in np.linspace(0, 1, 8)], fill=int(q.integers(70, 230)), width=max(1, round(q.uniform(.7, 2.4) * k)))
+    s = rit(c, c, bagar); lagg("stol", 0, y0, ton((158, 147, 128), (40, 35, 30), np.clip(s * 1.4, 0, 1), sm(b(c, c, 34, 24), -.15, .15)), (np.clip(1 - rad, 0, 1) * (.42 + .10 * b(c, c, (22, 9), 7)) + G(s, .8) * .55) * K)
     def tummar(d, k):
         for _ in range(90):
             x, y, r = q.normal(256, 80), q.normal(256, 85), q.uniform(6, 15); d.ellipse([(x - r * .7) * k, (y - r) * k, (x + r * .7) * k, (y + r) * k], fill=int(q.integers(40, 150)))
@@ -76,7 +76,7 @@ def atlas(bild=None):
     def grus(d, k):
         for _ in range(900):
             x, y, r = q.normal(256, 105), q.normal(256, 100), q.uniform(.6, 2.4); d.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=int(q.integers(60, 220)))
-    s = rit(c, c, grus); t_ = rit(c, c, lambda d, k: streck(d, k, c, c, 90, 46, (1.4, 4.6), .9)); lagg("trask", 0, y0, ton((142, 130, 110), (46, 40, 34), np.clip(t_ * 1.4, 0, 1), sm(b(c, c, 30, 25), -.2, .2)), (np.exp(-(rad / .62) ** 2.4) * (.20 + .06 * b(c, c, 26, 11)) + s * .30 + G(t_, .7) * .70) * K)
+    s = rit(c, c, grus); t_ = rit(c, c, lambda d, k: streck(d, k, c, c, 70, 60, (.7, 2.4), .5)); lagg("trask", 0, y0, ton((142, 130, 110), (46, 40, 34), np.clip(t_ * 1.4, 0, 1), sm(b(c, c, 30, 25), -.2, .2)), (np.exp(-(rad / .62) ** 2.4) * (.40 + .12 * b(c, c, (30, 12), 11)) + s * .22 + G(t_, .8) * .42) * K)
     lagg("gul", 512, y0, np.array((150, 122, 70), np.float32), sm(1 - rad, 0, .75) * np.clip(.30 + .05 * b(c, c, 60, 12) + .02 * b(c, c, 12, 13), 0, 1) * K)
     w = 256; s = rit(w, c, lambda d, k: [d.ellipse([(x - r * .5) * k, (y - r * 1.4) * k, (x + r * .5) * k, (y + r * 1.4) * k], fill=int(q.integers(90, 230))) for x, y, r in zip(np.abs(q.normal(0, 60, 80)), q.normal(256, 100, 80), q.uniform(2, 11, 80))])
     ux = np.linspace(0, 1, w, dtype=np.float32)[None]; vy = np.linspace(-1, 1, c, dtype=np.float32)[:, None]; lagg("karm", 1024, y0, ton((168, 158, 138), (84, 70, 52), 1 - np.clip(s * 1.5, 0, 1), np.float32(1)), (np.exp(-ux / .30) * np.exp(-(vy / .55) ** 2) * (.62 + .12 * b(w, c, 9, 14)) + G(s, 1) * .55 * np.exp(-ux / .5)) * sm(1 - np.abs(vy), 0, .2) * sm(1 - ux, 0, .3))
@@ -189,7 +189,7 @@ def planera(npz):
                 remsa("sockel", ax, lage, sida, lo, hi, g + .002, g + .42, 3.8)
                 if hi - lo > 2.2 and rum[0] in "NKM": remsa("band", ax, lage, sida, lo, hi, g + .66, g + .98, 4.)
                 for k in range(max(1, round((hi - lo) / 3))): m, h = S(lo + .4, hi - .4), S(1.5, 2.3); P.dekal(f, "gul", ax, lage, sida, (m - S(.8, 1.4), m + S(.8, 1.4)), (g + h - .8, g + h + .9), (*vand(), *vand()))
-            for k in range(max(1, round((b_ - a) * (d - c) / 7))): golv(r.choice(("trask", "flack", "stol")), S(a + .4, b_ - .4), S(c + .4, d - .4), S(.6, 1.3), S(.6, 1.2))
+            for k in range(max(2, round((b_ - a) * (d - c) / (9 if any(q[0] == f and q[1] == rum for q in D["gang"]) else 4.5)))): bx, bz = S(1.1, 2.1), S(1.0, 1.9); golv(r.choice(("trask", "trask", "flack", "stol")), S(a + bx / 2, max(a + bx / 2, b_ - bx / 2)), S(c + bz / 2, max(c + bz / 2, d - bz / 2)), bx, bz)
         for ff, rum, p0, PP in D["gang"]:
             if ff != f: continue
             a = p0
