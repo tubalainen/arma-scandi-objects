@@ -39,7 +39,7 @@ def farg(namn, c, slit=.5, smuts=1., slitplats=.12, tak=False):
         under = m.ramp(zb, 1.95, 2.45)
         bank = m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(sep.outputs[2], .55, 1.02), m.ramp(sep.outputs[2], 1.09, 1.05)), m.ma("MULTIPLY", m.ramp(m.ma("ABSOLUTE", m.ma("SUBTRACT", sep.outputs[1], .10, k=False), k=False), .47, .40), m.ramp(m.ma("ABSOLUTE", nn.outputs[0]), .5, .8)))
         rr = m.ma("MULTIPLY", m.ma("MULTIPLY", sd.drag(m, P, (34, 34, .9), .45, .60), vag), m.ma("MAXIMUM", under, bank))
-        ton = m.mix(m.ma("MULTIPLY", rr, .62 * min(1, smuts)), ton, (.105, .092, .062))
+        ton = m.mix(m.ma("MULTIPLY", rr, .46 * min(1, smuts)), ton, (.105, .092, .062))
     if tak:                                                                 # plåttaket: ränder nedför fallet, matta blekta fält, lav och barrsmuts vid takfoten
         q_ = m.n("Mapping")
         q_.inputs["Scale"].default_value = (1.3, 24, 1.3)
@@ -53,7 +53,7 @@ def farg(namn, c, slit=.5, smuts=1., slitplats=.12, tak=False):
         ton = m.mix(lv, ton, (.27, .28, .20))
     else:
         zk = m.ma("SUBTRACT", sep.outputs[2], .18, k=False)
-        ton = m.mix(m.ma("MULTIPLY", sd.stank(m, P, .62, 62, zk), min(.78, .60 * smuts)), ton, m.mix(m.brus(P, 9, 4), (.090, .072, .046), (.070, .076, .038)))      # jordstänk och alger nederst
+        ton = m.mix(m.ma("MULTIPLY", sd.stank(m, P, .62, 130, zk), min(.78, .60 * smuts)), ton, m.mix(m.brus(P, 9, 4), (.090, .072, .046), (.070, .076, .038)))      # jordstänk och alger nederst
     ao = m.n("AmbientOcclusion")
     ao.inputs["Distance"].default_value = .06
     ton = m.mix(m.ma("MULTIPLY", m.ramp(ao.outputs["AO"], .85, .35), .50), ton, tuple(x * .30 for x in c))      # smuts i hörn och fogar

@@ -33,7 +33,7 @@ def metall(namn, c0, c1, rost, tal, strav=.5, met=.4, sot=0., stank=.05):
     return m.ut(g, m.ma("ADD", strav, m.ma("MULTIPLY", m.ma("MAXIMUM", r, j), .35)), m.brus(P, 260, 4), .00025, met)
 
 
-JARN = metall("gjutjarn", (.016, .017, .017), (.036, .037, .036), (.105, .050, .024), .575, sot=.268)
+JARN = metall("gjutjarn", (.016, .017, .017), (.036, .037, .036), (.085, .046, .026), .60, sot=.268)
 MASS = metall("massing", (.095, .062, .028), (.19, .125, .055), (.050, .058, .042), .50, .46, .75, sot=.143)
 PLAT = [metall("lock%d" % i, (.21, .170, .10), (.30, .250, .15), (.10, .055, .030), .555, .48, .7, sot=z, stank=.03) for i, z in enumerate((.1715, .1225))]
 
@@ -45,13 +45,13 @@ def glas(namn, z0, z1):
     P = m.pos()
     z = m.ma("DIVIDE", m.ma("SUBTRACT", d.zled(m, P), z0, k=False), z1 - z0, k=False)
     br_ = m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(P, 32, 5), .5, k=False), .55, k=False)
-    so = m.ramp(m.ma("ADD", z, br_, k=False), .56, 1.05)
-    jo = m.ramp(m.ma("ADD", z, br_, k=False), .26, -.06)
+    so = m.ramp(m.ma("ADD", z, br_, k=False), .72, 1.18)
+    jo = m.ramp(m.ma("ADD", z, br_, k=False), .16, -.12)
     m.p.inputs["IOR"].default_value = 1.12
-    m._in(m.ma("SUBTRACT", 1., m.ma("ADD", m.ma("MULTIPLY", so, .62), m.ma("MULTIPLY", jo, .55))), m.p.inputs["Transmission Weight"])
+    m._in(m.ma("SUBTRACT", 1., m.ma("ADD", m.ma("MULTIPLY", so, .30), m.ma("MULTIPLY", jo, .30))), m.p.inputs["Transmission Weight"])
     g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 24, 6), .42, .68), .6), (.93, .95, .93), (.55, .54, .47))
-    g = m.mix(so, m.mix(jo, g, (.20, .165, .115)), (.030, .026, .022))
-    return m.ut(g, m.ma("ADD", .06, m.ma("MULTIPLY", m.ma("MAXIMUM", so, jo), .6)))
+    g = m.mix(m.ramp(so, .0, .62), m.mix(m.ramp(jo, .0, .60), g, (.105, .085, .058)), (.022, .019, .016))      # färgen byts innan glaset tätnar, annars blir halvsotet vitt
+    return m.ut(g, m.ma("ADD", .05, m.ma("MULTIPLY", m.ma("MAXIMUM", so, jo), .35)))
 
 
 GLAS, GLASRUND = glas("glas", .046, .216), glas("glas2", .034, .122)

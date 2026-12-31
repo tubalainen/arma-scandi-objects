@@ -60,7 +60,7 @@ g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(mp.outputs[0], 1, 5), .46, .66), .70), 
 upp_ = m.ma("MULTIPLY", m.ramp(m.ma("ADD", sp.outputs[2], m.ma("MULTIPLY", m.brus(mp.outputs[0], .8, 4), .9, k=False), k=False), 1.85, 2.35), .55)      # mörkt av alger uppifrån kanten
 g = m.mix(upp_, g, m.mix(m.brus(Pn, 40), (.045, .046, .036), (.105, .105, .082)))
 g = m.mix(m.ma("MULTIPLY", d.spillning(m, Pn, 7, .16, .15), .85), g, (.34, .335, .30))
-lav = m.ma("MULTIPLY", m.ramp(m.brus(Pn, 15, 7, .66), .555, .585), m.ma("MULTIPLY", m.ramp(m.brus(Pn, 2.6, 3), .43, .55), m.ma("SUBTRACT", 1., m.ma("MULTIPLY", sl, .45))))
+lav = m.ma("MULTIPLY", m.ramp(m.brus(Pn, 15, 7, .66), .578, .604), m.ma("MULTIPLY", m.ramp(m.brus(Pn, 2.6, 3), .43, .55), m.ma("SUBTRACT", 1., m.ma("MULTIPLY", sl, .45))))
 g = m.mix(lav, g, m.mix(m.ramp(m.brus(Pn, 1.7, 2), .47, .53), (.30, .32, .26), (.36, .23, .045)))
 z = sp.outputs[2]
 g = m.mix(m.ma("MULTIPLY", m.ramp(m.ma("ADD", z, m.ma("MULTIPLY", m.brus(Pn, 6, 5), -.7, k=False), k=False), .30, -.22), .85), g, m.mix(m.brus(Pn, 40), (.030, .036, .014), (.080, .088, .036)))

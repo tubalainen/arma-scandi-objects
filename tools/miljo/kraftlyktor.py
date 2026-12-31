@@ -37,15 +37,15 @@ def papper(namn, bild):
     vr = m.n("TexNoise")
     vr.inputs["Scale"].default_value = 14
     m.l(P, vr.inputs["Vector"])
-    skr = m.cell(m.mix(.10, P, vr.outputs["Color"], "ADD"), 26, "DISTANCE_TO_EDGE")      # skrynklor: brutna linjer där papperet vikts
-    skr = m.ma("MULTIPLY", m.ramp(skr, .035, .0), m.ramp(m.brus(P, 9, 4), .44, .60))
-    g = m.mix(m.ma("MULTIPLY", skr, .40), g, m.mix(1, g, (.45, .40, .34), "MULTIPLY"))
+    skr = m.cell(m.mix(.10, P, vr.outputs["Color"], "ADD"), 17, "DISTANCE_TO_EDGE")      # skrynklor: brutna linjer där papperet vikts
+    skr = m.ma("MULTIPLY", m.ramp(skr, .10, .0), m.ramp(m.brus(P, 9, 4), .46, .68))
+    g = m.mix(m.ma("MULTIPLY", skr, .16), g, m.mix(1, g, (.45, .40, .34), "MULTIPLY"))
     g = m.mix(m.ma("MULTIPLY", m.ramp(tx, .26, .0), m.ma("MULTIPLY", m.ramp(m.brus(P, 16, 5), .36, .62), .50)), g, (.115, .090, .055))      # smuts och fukt samlas nertill
     g = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., veck), .34), g, m.mix(1, g, (.42, .36, .30), "MULTIPLY"))
     ring = m.ma("MULTIPLY", m.ramp(m.brus(P, 5, 3), .600, .615), m.ramp(m.brus(P, 5, 3), .640, .622))      # torkade regnfläckar
     g = m.mix(m.ma("MULTIPLY", ring, .46), g, (.20, .135, .07))
     fib = m.brus(P, 240, 3)
-    m.ut(g, .82, m.ma("ADD", fib, m.ma("SUBTRACT", m.ma("MULTIPLY", m.brus(P, 34, 5), 2.6, k=False), m.ma("MULTIPLY", skr, 1.8, k=False), k=False), k=False), .0013)
+    m.ut(g, .82, m.ma("ADD", fib, m.ma("SUBTRACT", m.ma("MULTIPLY", m.brus(P, 34, 5), 2.6, k=False), m.ma("MULTIPLY", skr, .9, k=False), k=False), k=False), .0013)
     t = m.n("BsdfTranslucent")
     m.l(m.mix(1, g, (1., .93, .80), "MULTIPLY"), t.inputs[0])
     mx = m.n("MixShader")
@@ -67,21 +67,26 @@ m = s.Nod("sladd")
 SLADD = m.ut((.018, .022, .018), .55, m.brus(m.pos(), 60, 3), .0006)
 
 
+def buckla(a, t, f, bukt, bucklor):
+    """Radiens faktor vid vinkeln a och höjden t (0-1): ojämn rundning och intryckta partier (vinkel från framsidan, höjd, djup, bredd)."""
+    q = 1 + bukt * (np.sin(2 * a + f[0] + 3 * t) * .5 + np.sin(3 * a + f[1] - 4 * t) * .3) * math.sin(math.pi * t)
+    for va, vt, dj, br in bucklor:
+        av = ((a - va + math.pi) % (2 * math.pi) - math.pi) / br
+        q = q * (1 - dj * np.exp(-(av ** 2 + ((t - vt) / (br * .34)) ** 2) ** 1.5))
+    return q
+
+
 def skal(prof, veck, mat, n=128, bukt=0., fro=0, bucklor=()):
     """Vridkropp av papper. prof = [(r, z, vecktopp 0-1)]. veck(k) = radiens faktor runt om. Med uv för trycket."""
     rn = np.random.default_rng(fro)
     prof = np.array(prof, float)
     a = np.linspace(0, 2 * math.pi, n + 1)
     z0, z1 = prof[:, 1].min(), prof[:, 1].max()
-    f1, f2, f3 = rn.uniform(0, 6.3, 3)
+    f = rn.uniform(0, 6.3, 3)
     V, VK, TX = [], [], []
     for r, z, vk in prof:
         t = (z - z0) / (z1 - z0)
-        q = 1 + bukt * (np.sin(2 * a + f1 + 3 * t) * .5 + np.sin(3 * a + f2 - 4 * t) * .3) * math.sin(math.pi * t)
-        q = q * (1 + (veck(a) if veck else 0) * math.sin(math.pi * min(1, max(0, t))) ** .5)
-        for va, vt, dj, br in bucklor:                                      # intryckta partier: vinkel från framsidan, höjd 0-1, djup, bredd
-            av = ((a - va + math.pi) % (2 * math.pi) - math.pi) / br
-            q = q * (1 - dj * np.exp(-(av ** 2 + ((t - vt) / (br * .34)) ** 2) ** 1.5))
+        q = buckla(a, t, f, bukt, bucklor) * (1 + (veck(a) if veck else 0) * math.sin(math.pi * min(1, max(0, t))) ** .5)
         V += [(r * q[k] * math.sin(a[k]), -r * q[k] * math.cos(a[k]), z) for k in range(n + 1)]      # u = .5 rakt fram
         VK += [vk] * (n + 1)
         TX += [t] * (n + 1)
@@ -116,7 +121,9 @@ def lykta(x, z, vrid, typ, bild, R, fro):
             r, h = R * math.sin(th[i]), R * .97 * math.cos(th[i])
             if i in (0, n * 6):
                 continue
-            d.trad([(r * .997 * math.cos(v), r * .997 * math.sin(v), h) for v in np.linspace(0, 2 * math.pi, 49)], .0007, STAL, 5)
+            a = np.linspace(0, 2 * math.pi, 65)                             # ståltråden följer papperets bucklor
+            q = buckla(a, (h - prof[0][1]) / (prof[-1][1] - prof[0][1]), np.random.default_rng(fro).uniform(0, 6.3, 3), .022, BU)
+            d.trad([(r * .997 * k * math.sin(v), -r * .997 * k * math.cos(v), h) for v, k in zip(a, q)], .0007, STAL, 5)
         zt, zb, r0 = R * .97 * math.cos(math.radians(23)), R * .97 * math.cos(math.radians(157)), R * math.sin(math.radians(23))
     else:                                                                   # dragspel: täta veck, tunnformad
         n, H = 26, R * 2.5
@@ -152,7 +159,7 @@ def lykta(x, z, vrid, typ, bild, R, fro):
 L, HO = 2.6, 2.42                                                           # halva avståndet mellan stolparna, linans fäste
 SAG = .34
 lina = lambda x: HO - SAG * (1 - (x / L) ** 2)
-TR = d.tramat("stolpe", (.20, .185, .165), (.075, .068, .058), (.13, .085, .05), .25, .6, .42)
+TR = d.tramat("stolpe", (.235, .228, .212), (.078, .074, .068), (.115, .088, .062), .12, 0., .42)
 if not VAR:
     D = []
     for sx in (-1, 1):

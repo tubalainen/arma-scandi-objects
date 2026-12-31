@@ -220,11 +220,11 @@ def brons():
     M_.m, M_.t, M_.p = m, m.node_tree, b_
     Pw = M_.pos()
     arg = M_.ma("MULTIPLY", sd.drag(M_, Pw, (30, 30, 2.2), .50, .68), M_.ramp(M_.brus(Pw, 3.2, 4), .40, .62))
-    arg = M_.ma("MAXIMUM", M_.ma("MULTIPLY", arg, .55), M_.ma("MULTIPLY", M_.ma("MULTIPLY", M_.ramp(M_.upp(), .35, .85), M_.ramp(M_.brus(Pw, 11, 6), .44, .60)), .60))
+    arg = M_.ma("MAXIMUM", M_.ma("MULTIPLY", arg, .55), M_.ma("MULTIPLY", M_.ma("MULTIPLY", M_.ramp(M_.upp(), .35, .85), M_.ramp(M_.brus(Pw, 11, 6), .47, .64)), .46))
     arg = M_.ma("MULTIPLY", arg, M_.ma("SUBTRACT", 1., M_.ma("MULTIPLY", M_.ramp(sd.zled(M_, Pw), 1.44, 1.50), .55)))      # mindre i ansiktet
-    salt = M_.ma("MULTIPLY", M_.ramp(M_.ma("ADD", sd.zled(M_, Pw), M_.ma("MULTIPLY", M_.brus(Pw, 8, 5), .20, k=False), k=False), .42, .22), .55)
+    salt = M_.ma("MULTIPLY", M_.ramp(M_.ma("ADD", sd.zled(M_, Pw), M_.ma("MULTIPLY", M_.brus(Pw, 8, 5), .20, k=False), k=False), .36, .10), M_.ma("MULTIPLY", M_.ramp(M_.brus(Pw, 13, 6), .38, .66), .50))
     kan = dict(kan)
-    kan["farg"] = M_.mix(salt, M_.mix(arg, kan["farg"], M_.mix(M_.brus(Pw, 40, 4), (.060, .125, .105), (.130, .215, .180))), (.150, .170, .150))
+    kan["farg"] = M_.mix(salt, M_.mix(arg, kan["farg"], M_.mix(M_.brus(Pw, 40, 4), (.060, .125, .105), (.130, .215, .180))), (.105, .130, .112))
     kan["stravt"] = M_.ma("MAXIMUM", kan["stravt"], M_.ma("MULTIPLY", M_.ma("MAXIMUM", arg, salt), .85))
     kan["metall"] = M_.ma("MULTIPLY", kan["metall"], M_.ma("SUBTRACT", 1., M_.ma("MULTIPLY", M_.ma("MAXIMUM", arg, salt), .8)))
     for p, q_ in ((kan["farg"], b_.inputs["Base Color"]), (kan["stravt"], b_.inputs["Roughness"]), (kan["metall"], b_.inputs["Metallic"]), (hojd, bu.inputs["Height"]), (bu.outputs[0], b_.inputs["Normal"]), (b_.outputs[0], ut.inputs[0])):

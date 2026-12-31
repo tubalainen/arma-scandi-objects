@@ -137,7 +137,7 @@ def tramat(namn, ljus=(.30, .285, .26), mork=(.10, .092, .082), brun=(.17, .105,
     g = m.mix(1, g, m.mix(f, (.66, .64, .62), (1.12, 1.08, 1.02)), "MULTIPLY")
     if blandad:                                                             # stockar av olika ålder: några nyare och gulbruna, några nästan svarta
         f2 = m.ma("FRACT", m.ma("MULTIPLY", f, 7.31, k=False))
-        g = m.mix(m.ma("MULTIPLY", m.ramp(f2, .74, .78), blandad), g, m.mix(1, g, (1.45, 1.02, .62), "MULTIPLY"))
+        g = m.mix(m.ma("MULTIPLY", m.ramp(f2, .74, .78), blandad), g, m.mix(1, g, (1.24, 1.02, .78), "MULTIPLY"))
         g = m.mix(m.ma("MULTIPLY", m.ramp(f2, .24, .20), blandad), g, m.mix(1, g, (.48, .46, .43), "MULTIPLY"))
     if fot:                                                                 # mörk och fuktig fot, alger och lav på skuggsidan
         zf = zled(m, P)

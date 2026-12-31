@@ -67,8 +67,6 @@ def runsten(k):
 
 
 # ---------------------------------------------------------------- gärdesgård
-PAR = .066                                                                  # halva avståndet mellan störarna i ett par: 13 cm (ärende 53: staketet var för brett)
-TUNN, ZS = (.50, .72), (-.010, .010, .001)                                  # slanorna är kluvna och ligger tätt mellan störarna
 GRA = ("GardTra", "GardTra", "GardTraMork", "GardTraLjus")
 
 
@@ -85,11 +83,11 @@ def par(m, x, rng, z0=0., vrid=0., luta=1.):
     """Två störar och tre vidjeband. vrid 90 = paret står tvärs."""
     c, s = cos(vrid), sin(vrid)
     n0 = len(m.f)
-    stor(m, 0, PAR, 1.40 + rng.uniform(-.10, .20), rng, luta=luta), stor(m, 0, -PAR, 1.36 + rng.uniform(-.12, .16), rng, luta=luta)
+    stor(m, 0, .098, 1.40 + rng.uniform(-.10, .20), rng, luta=luta), stor(m, 0, -.098, 1.36 + rng.uniform(-.12, .16), rng, luta=luta)
     for h in (.36, .70, 1.04):
         y0, lu = h + rng.uniform(-.03, .03), rng.uniform(-.03, .03)
         for k in range(2):
-            V = [((.040 + .004 * k) * cos(w) * (1 if abs(sin(w)) > .5 else 1.25), y0 + .022 * k + lu * sin(w), (PAR + .041) * sin(w)) for w in (2 * pi * i / 18 + .3 for i in range(19))]
+            V = [((.040 + .004 * k) * cos(w) * (1 if abs(sin(w)) > .5 else 1.25), y0 + .022 * k + lu * sin(w), .139 * sin(w)) for w in (2 * pi * i / 18 + .3 for i in range(19))]
             ror(m, V, lambda t: .0095, "GardVidja", ALL if k == 0 else L0, (6, 4, 3))
     for i in range(n0, len(m.f)):
         P, uv, n, mt, l, *r = m.f[i]
@@ -97,11 +95,11 @@ def par(m, x, rng, z0=0., vrid=0., luta=1.):
         m.f[i] = ([(vr(p)[0] + x, p[1], vr(p)[2] + z0) for p in P], uv, vr(n), mt, l, *[[vr(q) for q in w] if w else w for w in r])
 
 
-def slana(m, a, b, rng, r, platt=(.55, .95)):
-    """Kluven slana: halvrund, lite krokig. platt: tjockleken tvärs staketet mot höjden."""
+def slana(m, a, b, rng, r):
+    """Kluven slana: halvrund, lite krokig."""
     a, b = Vector(a), Vector(b)
     k = rng.uniform(-.040, .040)
-    v0, pl, mt = rng.uniform(0, 6.28), rng.uniform(*platt), rng.choice(GRA)
+    v0, pl, mt = rng.uniform(0, 6.28), rng.uniform(.55, .95), rng.choice(GRA)
     d = (b - a).normalized()
     w0 = Vector((-d.z, 0, d.x))                                             # vågrät tvärled, vinkelrät mot slanan åt vilket håll den än går
     w0 = w0.normalized() if w0.length > .05 else Vector((0, 0, 1))
@@ -127,11 +125,11 @@ def slanor(m, s0, s1, delar, pt, rng, stopp=-9.):
         c = s0 + (s1 - s0) * (i + .5) / delar + rng.uniform(-.045, .045)
         a, b = c - RUN, c + RUN
         y = lambda s: .09 + (s - (c - RUN)) * LUT
-        z = ZS[i % 3] + rng.uniform(-.008, .008) / 3
+        z = (-.030, .028, .002)[i % 3] + rng.uniform(-.008, .008)
         a2 = max(a, stopp)
         if b - a2 < .30:
             continue
-        slana(m, pt(a2, y(a2), z), pt(b, y(b) + rng.uniform(-.06, .09), z), rng, rng.uniform(.026, .044), TUNN)
+        slana(m, pt(a2, y(a2), z), pt(b, y(b) + rng.uniform(-.06, .09), z), rng, rng.uniform(.028, .054))
 
 
 def kapa(m, i0, x, s):
@@ -182,9 +180,9 @@ def gard_ande(namn, stolpar, vanster, hoger, fro):
         a, b = c - RUN, c + RUN
         if not hoger and c < -1 or not vanster and c > 1 or a > .60 or b < (-.40 if hoger else -9):      # ska nå minst två par eller ligga på marken mot ändparet
             continue
-        z = ZS[i % 3] + rng.uniform(-.008, .008) / 3
+        z = (-.030, .028, .002)[i % 3] + rng.uniform(-.008, .008)
         i0 = len(m.f)
-        slana(m, (a, .09, z), (b, .09 + 2 * RUN * LUT + rng.uniform(-.06, .09), z), rng, rng.uniform(.026, .044), TUNN)
+        slana(m, (a, .09, z), (b, .09 + 2 * RUN * LUT + rng.uniform(-.06, .09), z), rng, rng.uniform(.028, .054))
         if vanster and b > .9:
             kapa(m, i0, 1., 1)
         if hoger and a < -.9:
@@ -216,14 +214,14 @@ def gardesgard():
         c = -1 + (i + .5) / 4.5
         a, b = c - RUN, min(c + RUN, .10)
         if b - a > .3:
-            z = ZS[i % 3]
-            slana(m, (a, .09, z), (b, .09 + (b - a) * LUT, z), rng, rng.uniform(.032, .042), TUNN)
+            z = (-.030, .028, .002)[i % 3]
+            slana(m, (a, .09, z), (b, .09 + (b - a) * LUT, z), rng, rng.uniform(.036, .046))
     for i in range(-2, 5):                                                  # armen mot +Z: stiger från hörnet
         c = (i + .5) / 4.5
         a, b = max(c - RUN, -.10), c + RUN
         if b - a > .3:
-            x = ZS[i % 3]
-            slana(m, (x, .09 + (a - (c - RUN)) * LUT, a), (x, .09 + 2 * RUN * LUT, b), rng, rng.uniform(.032, .042), TUNN)
+            x = (-.030, .028, .002)[i % 3]
+            slana(m, (x, .09 + (a - (c - RUN)) * LUT, a), (x, .09 + 2 * RUN * LUT, b), rng, rng.uniform(.036, .046))
     lada(m, -1.0, .06, -.3, 1.12, -.07, .07, "wood"), lada(m, -.07, .07, -.3, 1.12, .07, 1.0, "wood")
     m.build()
     # grinden: två stolpar, bladet är en egen dörr

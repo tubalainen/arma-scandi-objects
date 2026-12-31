@@ -24,10 +24,10 @@ def kalk(namn, vit):
         slit = m.ma("ADD", m.ma("MULTIPLY", m.brus(P, 5.5, 8, .68), 1., k=False), m.ma("MULTIPLY", m.ramp(z, .62, .05), .17, k=False), k=False)      # mest avnött nertill
         slit = m.ma("ADD", slit, m.ma("MULTIPLY", d.kanter(m, .02, .01, .16), .11, k=False), k=False)
         kvar = m.ramp(slit, .585, .55)
-        k = m.mix(m.brus(P, 3.2, 5), (.255, .245, .215), (.36, .35, .315))
+        k = m.mix(m.brus(P, 3.2, 5), (.205, .197, .170), (.310, .300, .265))
         k = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 11, 6), .44, .70), .55), k, (.165, .158, .128))
         k = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao), .8), k, (.20, .19, .15))
-        k = m.mix(m.ma("MULTIPLY", d.drag(m, P, (15, 15, .95), .46, .66), .62), k, (.128, .122, .092))      # rinnmärken
+        k = m.mix(m.ma("MULTIPLY", d.drag(m, P, (15, 15, .95), .44, .62), .72), k, (.108, .102, .074))      # rinnmärken
         g = m.mix(kvar, g, k)
         fog = m.ma("MULTIPLY", m.ma("SUBTRACT", 1., d.tatt(m, .17)), m.ramp(m.brus(P, 4.2, 5), .36, .56))      # mossa och jord i fogarna
         g = m.mix(m.ma("MULTIPLY", m.ramp(fog, .28, .52), .88), g, m.mix(m.brus(P, 70, 4), (.026, .034, .012), (.082, .094, .028)))
