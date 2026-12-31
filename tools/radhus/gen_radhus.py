@@ -340,7 +340,7 @@ for i in range(P.N):
             continue
         s = child("GenericEntity", r, f"furn:{i}:{n}", (x, y, z), yaw, SCALE.get(item, 1), loose(r.split("}", 1)[1]))
         if item == "Guitar":                  # lutad mot väggen bakom sig: halsen uppåt, strängarna mot rummet
-            s = re.sub(r"\n   (?:angles [^\n]+\n)?  }\n$", f"\n   angles -78 {(yaw + 180) % 360:g} 0\n  }}\n", s) if "angles" in s else s.replace("\n  }\n", f"\n   angles -78 {(yaw + 180) % 360:g} 0\n  }}\n")
+            s = re.sub(r"\n   (?:angles [^\n]+\n)?  }\n$", f"\n   angles 78 {(yaw + 180) % 360:g} 0\n  }}\n", s) if "angles" in s else s.replace("\n  }\n", f"\n   angles 78 {(yaw + 180) % 360:g} 0\n  }}\n")
         furn[i].append(s)
         placed.append((i, lev, item, foot(item, x, z, yaw), y + b[1], y + b[4]))
 

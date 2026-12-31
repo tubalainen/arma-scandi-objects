@@ -308,7 +308,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
    ID "C7F97E304D47D0BC"
    coords -1 3.74 3.205
-   angles -78 0 0
+   angles 78 0 0
   }
   GenericEntity : "{E5EED95AE7D32F58}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_orange.et" {
    ID "5A1DADF2BBDCA1F1"

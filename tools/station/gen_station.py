@@ -279,7 +279,7 @@ for n, (item, lev, x, z, f, mode, h) in enumerate(L):
         r = f'{{{gid("res:rek:" + item[4:])}}}{REK[item[4:]]}'
     s = child("GenericEntity", r, f"furn:{item}:{lev}:{x:.2f}:{z:.2f}:{f}:{h if isinstance(h, tuple) else ''}", (X, y, Z), yaw, hier=loose(ITEM[item] if item.startswith("Rek_") else re.sub(r"^\{\w+\}", "", r)))
     if item == "Guitar" and h == D.LUTAD:      # lutad mot väggen bakom sig: halsen uppåt, strängarna mot rummet
-        s = re.sub(r"\n   (?:angles [^\n]+\n   )?}\n$|\n   angles [^\n]+\n  }\n$|\n  }\n$", f"\n   angles -78 {(yaw + 180) % 360:g} 0\n  }}\n", s)
+        s = re.sub(r"\n   (?:angles [^\n]+\n   )?}\n$|\n   angles [^\n]+\n  }\n$|\n  }\n$", f"\n   angles 78 {(yaw + 180) % 360:g} 0\n  }}\n", s)
     furn.append(s)
     LOOSE.update([item] if "Hierarchy" in furn[-1] else [])
     placed.append((lev, item, foot(item, X, Z, yaw), y + b[1], y + b[4]))

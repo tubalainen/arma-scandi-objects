@@ -539,7 +539,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
    ID "796A87A7F8BBDE0D"
    coords -4.097 0.881 -0.367
-   angles -78 0 0
+   angles 78 0 0
   }
   GenericEntity : "{CB08BA402C299A75}Prefabs/Props/Decorations/AnimalHide_01.et" {
    ID "4BC4C3A1DCCD7628"

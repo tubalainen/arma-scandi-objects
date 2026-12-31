@@ -251,18 +251,71 @@ def bygg(steg):
     E = {f.stem[2:]: f for f in (MOD / "PrefabsEditable").rglob("E_*.et")}; H = prov.STEG[steg]; obj = {}
     for r in H["plats"]:
         n = r.split()[1]
-        if n in prov.SPELET: obj[n] = prov.SPELET[n]
+        if n.removeprefix("v_") in prov.SPELET: obj[n] = prov.SPELET[n.removeprefix("v_")]
         elif n in prov.VARIANT: obj[n] = variant(n)
         elif n in prov.AFFISCH: obj[n] = affisch(n)
         elif n.startswith("d_"): f = next((MOD / "Prefabs").rglob(n[2:] + ".et")); obj[n] = ref(f.relative_to(MOD).as_posix())
         else: obj[n] = ref(E["SO_" + n].relative_to(MOD).as_posix())
     li = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
-    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); import mp; skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp.gor(c) if steg == "mp" else c)
+    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c); skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
     gm = re.search(r'Parent "([^"]+)"', K.ren(DELAD))[1]
     k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     skriv(K.SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo_Layers/default.layer", "")
     L = ["14000 ut", "1500 tid 14.5"] + H["plan"]; skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True)
+
+
+def funktion(fil, namn):
+    """En funktion ur ett annat provskript, utan att köra resten av det."""
+    import ast
+    k = ast.parse((ROOT / "tools/nyahus" / fil).read_text(encoding="utf-8")); f = next(x for x in k.body if isinstance(x, ast.FunctionDef) and x.name == namn); m = {"re": re}
+    exec(compile(ast.Module([f], []), fil, "exec"), m); return m[namn]
+
+
+def mp_affisch(c):
+    """Klient 1 tittar dessutom på affischerna i mackens lager i själva spelet: vår (z -3,4), spelets egen (-4,95) och vår bild på spelets A0-modell (-2,75)."""
+    import mp
+    c = mp.gor(c); a = '\t\telse if (s_iSteg == 2 && System.IsCLIParam("soRiv"))\n'; b = "\tstatic void Klient()\n"; assert c.count(a) == c.count(b) == 1; i = prov.MP.index("Bensinstation_Mackapar")
+    c = c.replace(a, '\t\telse if (s_iSteg <= 8 && !System.IsCLIParam("soRiv"))\n\t\t{\n\t\t\tAffisch(s_iSteg);\n\t\t\ts_iNasta = nu + 5000;\n\t\t}\n' + a)
+    return c.replace(b, """\tstatic CameraBase s_Kamera;
+
+\tstatic void Affisch(int steg)
+\t{
+\t\tIEntity h = Hitta(@I@, MpPlats(@I@));
+\t\tif (!h)
+\t\t{
+\t\t\tSay("AFFISCH macken finns inte");
+\t\t\treturn;
+\t\t}
+\t\tif (!s_Kamera)
+\t\t{
+\t\t\tarray<ResourceName> R = {"@A@", "@B@"};
+\t\t\tforeach (int i, ResourceName r : R)
+\t\t\t{
+\t\t\t\tEntitySpawnParams ap = new EntitySpawnParams();
+\t\t\t\tap.TransformMode = ETransformMode.WORLD;
+\t\t\t\tMath3D.AnglesToMatrix(Vector(h.GetYawPitchRoll()[0] + 270, 0, 0), ap.Transform);
+\t\t\t\tap.Transform[3] = h.CoordToParent(Vector(7.19, 1.8, -4.95 + i * 2.2));
+\t\t\t\tIEntity e = GetGame().SpawnEntityPrefab(Resource.Load(r), GetGame().GetWorld(), ap);
+\t\t\t\tSay("AFFISCH jamforelse " + i.ToString() + " " + (e != null).ToString());
+\t\t\t}
+\t\t\tEntitySpawnParams kp = new EntitySpawnParams();
+\t\t\tkp.TransformMode = ETransformMode.WORLD;
+\t\t\ts_Kamera = CameraBase.Cast(GetGame().SpawnEntity(CameraBase, GetGame().GetWorld(), kp));
+\t\t}
+\t\tarray<vector> P = {"3.3 1.75 -3.8", "3.3 1.75 -3.8", "5.2 1.75 -3.8", "5.2 1.75 -3.8", "6.2 1.75 -3.8", "3.3 1.75 -3.8"};
+\t\tvector a = h.CoordToParent(P[steg - 2]);
+\t\tvector b = h.CoordToParent("7.19 1.75 -3.8");
+\t\tvector m[4];
+\t\tMath3D.DirectionAndUpMatrix((b - a).Normalized(), "0 1 0", m);
+\t\tm[3] = a;
+\t\ts_Kamera.SetWorldTransform(m);
+\t\tGetGame().GetCameraManager().SetCamera(s_Kamera);
+\t\tGetGame().GetCallqueue().CallLater(Say, 900, false, "shot affisch" + steg.ToString() + "_snabb");
+\t\tGetGame().GetCallqueue().CallLater(Say, 4300, false, "shot affisch" + steg.ToString() + "_sen");
+\t}
+
+""".replace("@I@", str(i)).replace("@A@", prov.SPELET["Affisch_spel"]).replace("@B@", affisch("Affisch_A0")) + b)
 
 
 def variant(n):
