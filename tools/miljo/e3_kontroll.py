@@ -11,7 +11,33 @@ import run_gm as R  # noqa: E402
 
 T = ROOT / ".tmp/miljo/kontroll"
 R.TMP, R.KOPIA, R.SESSION = T, T / "mod/SkandinaviskaObjekt", "nordic-miljo"
-ETAPP3 = "Skogstroll|Sjojungfru|Glasskiosk|Grav(ljus|lykta)|Kraftly|Vardkas|Sjomansminne|Kummel|Damm_Nacken|Svardsbryterskan_Torg"
+ETAPP3 = "Skogstroll|Sjojungfru|Glasskiosk|Grav(ljus|lykta)|Kraftly|Vardkas|Sjomansminne|Kummel|Damm_Nacken|Svardsbryterskan_Torg|Torg_Residensstaden"
+
+
+
+def med_h(t):
+    """ID på de barn som har en egen Hierarchy i den här filen."""
+    ut, st = set(), []
+    for r in t.replace("\r", "").split("\n"):
+        d = len(r) - len(r.lstrip(" "))
+        if m := re.match(r' *ID "(\w+)"', r):
+            st = [x for x in st if x[0] < d] + [(d, m[1])]
+        elif re.match(r' *Hierarchy "\{', r):
+            ut |= {i for q, i in st if q == d - 1}
+    return ut
+
+
+def krockar(mod):
+    """E_-filer som lägger Hierarchy på ett barn som redan har en i grundfilen: spelet släpper då båda, och barnet blir kvar i luften."""
+    ut, far = [], re.compile(r'\w+ : "\{\w+\}([^"]+)"')
+    for e in (mod / "PrefabsEditable").rglob("*.et"):
+        t = e.read_text(encoding="utf-8-sig")
+        egna = med_h(t)
+        while egna and (m := far.match(t)) and (mod / m[1]).exists():
+            t = (mod / m[1]).read_text(encoding="utf-8-sig")
+            if egna & med_h(t):
+                ut.append(e.name)
+    return ut
 
 
 def bygg(tra):
@@ -25,6 +51,7 @@ def bygg(tra):
     R.varld("SO_GMT", R.VARLD["SO_GMT"], gm, "")
     rader = re.findall(r'"(\{\w+\}[^"]+)"', (R.KOPIA / R.CONF).read_text(encoding="utf-8").partition("m_Prefabs")[2])
     saknas = [r for r in rader if not (R.KOPIA / r.partition("}")[2]).exists()]
+    assert not krockar(R.KOPIA), krockar(R.KOPIA)
     assert not saknas and len(set(rader)) == len(rader), saknas[:5]
     R.write(T / "gm_test.txt", "\n".join(rader) + "\n")
     print("rader", len(rader), "| provas", sum(bool(re.search(ETAPP3, r)) for r in rader))
@@ -44,7 +71,7 @@ if __name__ == "__main__":
                 R.spel()
             t = (T / "spel_console.log").read_text(encoding="utf-8", errors="replace")
             m = re.search(r"GMT resultat (\d+) av (\d+)", t)
-            fel = [x[-200:] for x in t.splitlines() if "SCRIPT    (E)" in x or " (E)" in x and re.search(ETAPP3 + "|SgKr|SgGl", x)]
+            fel = [x[-200:] for x in t.splitlines() if "SCRIPT    (E)" in x or "cannot be combined" in x or " (E)" in x and re.search(ETAPP3 + "|SgKr|SgGl", x)]
             print("RESULTAT", m and m[0], "| fliken", "GMT tab count OK" in t, "| fel", len(fel), *fel[:10], sep="\n  ", flush=True)
             return bool(m and m[1] == m[2] and "GMT tab count OK" in t and not fel)
         E.STEG["kontroll"] = kontroll
