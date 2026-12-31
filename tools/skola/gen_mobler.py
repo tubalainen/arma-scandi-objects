@@ -55,7 +55,7 @@ for v in PBR.values():
 LADA = (MOD / FP / "SO_Fsk_Bord.et").read_text(encoding="utf-8")
 GM = {y: re.search(r'"(\{\w+\}Common/Materials/Game/%s\.gamemat)"' % y, (MOD / FA / "SO_Fsk_Bord.xob.meta").read_text(encoding="utf-8"))[1] for y in ("wood",)}
 H_ = "Assets/Characters/HeadGear/Hat_Knitted_01/"; MOSSA = "{21D4DB3CA0B5913F}" + H_ + "Hat_Knitted_01_item.xob"
-# spelets stickade mössor, bara att se på. Egna föremål i huset: när mössan låg som barn under krokraden blev krokraden kvar när huset flyttades och revs (Workbench 2026-12-31)
+# spelets stickade mössor, bara att se på. Egna föremål i huset: enklare att flytta och följer huset genom Game Master-filen som allt annat
 for x_, m_ in (("A", "{D1709E05186FA7A9}" + H_ + "Data/Hat_Knitted_01_blue.emat"), ("B", "{BD8F9DE2660F5639}" + H_ + "Data/Hat_Knitted_01_brown.emat")):
     n = f"Skola_Mossa_{x_}"; ut(f"{P}/SO_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{MOSSA}"\n   Materials {{\n    MaterialAssignClass "{{{gid("ma:" + n)}}}" {{\n     SourceMaterial "Hat_Knitted_01_item"\n     AssignedMaterial "{m_}"\n    }}\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n', "EntityPrefabResourceClass")
 for n, v in INFO.items():
