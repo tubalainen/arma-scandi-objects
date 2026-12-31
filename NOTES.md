@@ -916,7 +916,12 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - Importerat och provat i Workbench 2026-12-31: 158 av 158 dörrar öppnas, en figur går i korridoren och genom fyra dörrar, flytt och rivning med och utan klotter. Server och två klienter: samma delar, dörrar och rivningsrester.
 - **Högst ett spelfönster åt gången** (ägaren 2026-12-31). `tools\nyahus\mp.py` kör servern utan fönster och klienterna efter varandra, med den gemensamma spärren `tools\mpprov\fonster.py`. Figurernas egna kläder räknas inte i jämförelsen.
 - Innerdörrarna är spelets blad (`Door_Village_E_A_LEFT/RIGHT_INT_COV_B`) och rörs inte. Slitaget är ett barn till bladet (`SO_Skola_Dorrslit_V_A` på vänsterblad, `_H_B` på högerblad), samma sätt som på brandstationen. Bara en sorts slitage per dörrblad i ett hus: med två omväxlande fick klienterna den första på alla dörrar, medan servern hade båda (serverprov 2026-12-31). Skåpet `Cupboard_01_F` har skolans eget material som ärver spelets. Sett i Workbench 2026-12-31.
-- Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan`, sedan generatorn igen.
+- Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan .tmp\sk\rum\hus.npz`, bygg om `Slitage_0-2`, sedan generatorn igen.
+- **Verklighetstrogna föremål** (ägaren 2026-12-31: "Jag vill ha verklighetstrogna props och objekt"). Plagg och väskor sys av mönsterdelar och simuleras som tyg i Blender (`tools\skola\klader`: `monster.py`, `vaska.py`, `hang.py`), får sömmar, fickor och dragkedjor (`yta.py`, `vyta.py`) och bakas till en gemensam atlas (`baka.py`, `atlas.py`, `tif.py`). Ett plagg har cirka 7 500 / 2 900 / 340 trianglar. Böcker och häften med läsbara svenska titlar kommer ur `bocker.py`, småsaker ur `ting.py`.
+- Mössorna på hatthyllan är spelets `Hat_Knitted_01_item.xob` som ren modell under krokraden. De går inte att ta upp.
+- Motorn släcker allt ljus där skuggningen (alfa i NMO) är 0: ett veck som bakats helt mörkt blir ett svart hål i spelet men inte i Blender. Lägsta värde är nu 0,42.
+- Plagg över stolsryggar prövades tre gånger och togs bort: ryggstödet gick igenom tyget eller tryckte ihop det.
+- Figuren som fastnade i klassrumsdörren (N1, mellanplan): bara när den går spikrakt in 46 cm från gångjärnet, inte vid 40, 52 eller 58 cm. Den rör bara spelets eget dörrblad och spelets egen karm (`prov.py`, steget `skold1`).
 
 ## Ett spelfönster åt gången (ägarens regel 2026-12-31)
 
