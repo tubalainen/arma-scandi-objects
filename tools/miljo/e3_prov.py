@@ -237,13 +237,55 @@ def nara():
     return K.spel(rensa=False)
 
 
+ALDRE = ("Damm_Nacken", "Svardsbryterskan_Torg")
+
+
+def med_hierarchy(t):
+    """Ger varje barn som är en egen prefab men saknar components ett Hierarchy, så att det följer med föräldern."""
+    n = [0]
+
+    def f(m):
+        n[0] += 1
+        return f'{m[1]}   components {{\n    Hierarchy "{{{K.gid("hi:" + m[2])}}}" {{\n    }}\n   }}\n'
+    t = re.sub(r'(  (?:GenericEntity|StaticModelEntity) : "[^"]+" \{\n   ID "(\w+)"\n)(?!   components)', f, t)
+    return t, n[0]
+
+
+def lana():
+    """Lägger etapp 2:s två sammansatta objekt med allt de använder i provaddonet: som de är (_fore) och med Hierarchy (_efter)."""
+    ut, ko, sett = {}, [], set()
+    for n in ALDRE:
+        r = f"Prefabs/Structures/Cultural/Nordic/Miljo/SO_{n}.et"
+        t = K.ren(K.MOD / r)
+        ny, antal = med_hierarchy(t)
+        assert antal, n
+        for s, x in (("fore", t), ("efter", ny)):
+            q = f"Prefabs/Prov/SO_{n}_{s}.et"
+            namn = f"{{{K.gid(q)}}}{q}"
+            K.skriv(K.SRC / q, x)
+            K.skriv(K.SRC / (q + ".meta"), re.sub(r'Name "[^"]+"', f'Name "{namn}"', K.ren(K.MOD / (r + ".meta")), count=1))
+            ut[f"{n}_{s}"] = namn
+        ko += re.findall(r'\}([^"{}]+\.\w+)"', t)
+    while ko:
+        r = ko.pop()
+        if r in sett or not (K.MOD / r).is_file():
+            continue
+        sett.add(r)
+        for q in (r, r + ".meta"):
+            (K.SRC / q).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(K.MOD / q, K.SRC / q)
+        ko += [x.decode() for x in re.findall(rb'\{[0-9A-F]{16}\}([\w/ .-]+\.\w+)', (K.MOD / r).read_bytes())]
+    print("lånat från modden:", len(sett), "filer")
+    return ut
+
+
 def kvar():
     """Blir delar kvar i luften när ett sammansatt objekt tas bort? Byter ut det mot en mursten i taget och listar vad som finns inom 5 m."""
-    A2 = "Prefabs/Structures/Cultural/Nordic/Miljo/SO_"
     L = ["12000 ut", "1500 tid 14.5", "300 plats T1 %d %d" % HART, f"300 stall T1 205 {K.gref(rel('Gravljus_Vitt'), K.IN)}", "2500 kvar T1 tomt"]
-    for n, r in {**{k: K.gref(rel(KORT[k]), K.IN) for k in ("kraft", "kraftl", "kiosk", "sjo", "jarnt", "vardeld")}, **{k: K.gref(A2 + k + ".et", K.MOD) for k in ("Damm_Nacken", "Svardsbryterskan_Torg")}}.items():
+    for n, r in {**{k: K.gref(rel(KORT[k]), K.IN) for k in ("kraft", "kraftl", "kiosk", "sjo", "jarnt", "vardeld")}, **{f"{n}_{s}": f"{{{K.gid(q)}}}{q}" for n in ALDRE for s in ("fore", "efter") for q in [f"Prefabs/Prov/SO_{n}_{s}.et"]}}.items():
         L += [f"300 stall T1 205 {r}", f"3500 kvar T1 med_{n}", f"300 bild k_{n}", f"900 stall T1 205 {K.gref(rel('Gravljus_Vitt'), K.IN)}", f"3000 kvar T1 efter_{n}"]
     bygg(L, ["T1 kiosk 0.6 205"])
+    lana()
     return K.spel(rensa=False)
 
 
@@ -257,13 +299,47 @@ def kvall():
     return K.spel(rensa=False)
 
 
+NARMARE = {"kiosk": .85, "vard": .85, "kraft": .8, "kraftl": .72, "lykta": .55, "troll": .72, "sjo": .55, "minne": .75, "kummel": .75, "jarn": .6, "rund": .55, "vitt": .6, "rott": .6}
+
+
+def vynara(o):
+    """Listbildens kamera: samma riktning som vy() men så nära att objektet fyller bilden."""
+    a, b = ([float(x) for x in q.split()] for q in vy(o))
+    f = NARMARE[max((k for k in NARMARE if o.startswith(k)), key=len)]
+    return " ".join(f"{q + (p - q) * f:g}" for p, q in zip(a, b)), " ".join(f"{q:g}" for q in b)
+
+
+def lista():
+    """Listbilderna (400 x 300) ur gm_*.png, med rätt importklass och de GUID som e3_in.py använder. Byggs i Workbench."""
+    from PIL import Image
+    sys.path.insert(0, str(K.ROOT / "tools/gm"))
+    import bildmeta, run_gm as R
+    D = K.SRC / R.BILD
+    D.mkdir(parents=True, exist_ok=True)
+    ark = Image.new("RGB", (6 * 404, 4 * 304), "white")
+    for i, (o, n) in enumerate(KORT.items()):
+        im = Image.open(K.TMP / f"shots/gm_{o}.png").convert("RGB").crop((1125 - 432, 450 - 324, 1125 + 432, 450 + 324)).resize((400, 300), Image.LANCZOS)
+        f = D / f"SO_{n}.tif"
+        im.save(f)
+        bildmeta.meta(f, R.BILD, K.gid("BILDSO_" + n))
+        f.with_suffix(".edds").unlink(missing_ok=True)
+        ark.paste(im, (i % 6 * 404, i // 6 * 304))
+    ark.save(K.TMP / "listark.jpg", quality=90)
+    if os.environ.get("TORR"):
+        return True
+    R.KOPIA, R.TMP, R.SESSION = K.SRC, K.TMP / "listb", K.SESSION
+    R.TMP.mkdir(exist_ok=True)
+    R.imp()
+    return not bildmeta.fel(D)
+
+
 def foto():
     """Listbilder: ett objekt i taget på samma hårda, plana underlag i klart väder; sjöjungfrun i vattnet."""
     PL = ["T1 kiosk 0.6 205", "V1 sjo -1 0"]
-    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "3000 kam V1 %s %s" % vy("sjo"), "1500 bild gm_sjo", "300 plats T1 %d %d" % HART]
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "3000 kam V1 %s %s" % vynara("sjo"), "1500 bild gm_sjo", "300 plats T1 %d %d" % HART]
     for o, n in KORT.items():
         if o != "sjo":
-            L += [f"300 stall T1 205 {K.gref(rel(n), K.IN)}", "4500 kam T1 %s %s" % vy(o), f"1500 bild gm_{o}"]
+            L += [f"300 stall T1 205 {K.gref(rel(n), K.IN)}", "4500 kam T1 %s %s" % vynara(o), f"1500 bild gm_{o}"]
     bygg(L, PL)
     return K.spel(rensa=False)
 
@@ -283,7 +359,7 @@ def nat():
     return K.nat()
 
 
-STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "kvar": kvar, "kvall": kvall, "foto": foto, "nat": nat}
+STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "kvar": kvar, "kvall": kvall, "foto": foto, "lista": lista, "nat": nat}
 
 
 def slot(steg, minuter):

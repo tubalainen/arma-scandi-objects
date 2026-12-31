@@ -129,7 +129,7 @@ m = s.Nod("disk")                                                           # di
 P = m.pos()
 sp_ = m.n("SeparateXYZ")
 m.l(P, sp_.inputs[0])
-g = m.mix(m.brus(P, 6, 5), (.36, .325, .245), (.46, .425, .330))
+g = m.mix(m.brus(P, 6, 5), (.275, .245, .180), (.350, .318, .240))
 rg_ = m.cell(P, 7.5)
 g = m.mix(m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(rg_, .27, .285), m.ramp(rg_, .325, .31)), .50), g, (.20, .125, .070))      # ringar efter bägare
 g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 34, 4), .62, .66), .45), g, (.24, .105, .085))      # droppar
@@ -475,10 +475,21 @@ from form import brus3  # noqa: E402
 from glasskiosk_tryck import RUTOR  # noqa: E402
 fore_v = set(bpy.data.objects)
 BANK = enkel("bank", (.27, .23, .165), (.36, .31, .225), .6)
-lada(-BX + .05, BX - .05, YB - .046, YB - .036, GO, VT, INNE, None, 0)        # tät skiva bakom spåren
-for i in range(24):                                                         # bakväggens och sidornas pärlspont, insidan
-    x = -BX + .06 + i * .0945
-    lada(x, x + .0925, YB - .052, YB - .040, GO, VT, INNE, None, .004)
+VAGG = s.Nod("vagg")                                                        # pärlspont som en enda hel yta: fogarna målas och bakas som skuggning, smala lösa brädor blir prickiga i spelet
+P_ = VAGG.pos()
+sp_ = VAGG.n("SeparateXYZ")
+VAGG.l(P_, sp_.inputs[0])
+br_ = VAGG.ma("DIVIDE", VAGG.ma("ADD", sp_.outputs[0], BX, k=False), .0945, k=False)
+fr_ = VAGG.ma("FRACT", br_, 0., k=False)
+fog = VAGG.ramp(VAGG.ma("MINIMUM", fr_, VAGG.ma("SUBTRACT", 1., fr_, k=False), k=False), .055, .015)
+q_ = VAGG.n("Mapping")
+q_.inputs["Scale"].default_value = (30, 30, 1.6)
+VAGG.l(P_, q_.inputs[0])
+g = VAGG.mix(VAGG.ramp(VAGG.brus(q_.outputs[0], 1., 5), .3, .7), (.40, .37, .285), (.48, .45, .35))
+g = VAGG.mix(VAGG.ma("MULTIPLY", VAGG.ramp(VAGG.brus(P_, 5, 6), .52, .75), .35), g, (.25, .215, .15))      # gulnat och handsmuts
+g = VAGG.mix(VAGG.ma("MULTIPLY", fog, .80), g, (.115, .10, .075))
+VAGG = VAGG.ut(g, .62, VAGG.ma("SUBTRACT", 1., fog), .004)
+lada(-BX + .05, BX - .05, YB - .052, YB - .036, GO, VT, VAGG, None, 0)
 lada(-1.02, .30, -.42, .10, GO, .865, FRYS, None, .004)                     # frysdisken: låda med öppen överdel, annars sticker locket upp genom glassen
 for q in ((-1.02, .30, -.42, -.402), (-1.02, .30, .082, .10), (-1.02, -1.002, -.402, .082), (.282, .30, -.402, .082)):
     lada(*q, .86, .957, FRYS, None, .002)

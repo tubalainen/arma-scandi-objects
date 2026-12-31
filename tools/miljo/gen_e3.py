@@ -32,7 +32,7 @@ def material():
     basmat = lambda n, extra="": f'MatPBRBasic {{\n BCRMap "{egen(trel(n + "_BCR"))}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(trel(n + "_NMO"))}"\n{extra}}}\n'
     lys = lambda n, lv: f' Emissive 1 1 1 1\n EmissiveLV {lv:g}\n EmissiveMap "{egen(trel(n + "_EM"))}"\n'
     for k in BARA:
-        ut(mrel("Sg" + k), basmat("Sg" + k, lys("Sg" + k, -.5) if k == "Kraftlyktor" else ""), EM)
+        ut(mrel("Sg" + k), basmat("Sg" + k, lys("Sg" + k, -1.25) if k == "Kraftlyktor" else ""), EM)
     genomskin = f' ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/glass.gamemat")}"\n BlendMode AlphaBlend\n'
     if "Gravljus" in BARA:
         ut(mrel("SgGravljusTand"), basmat("SgGravljus", lys("SgGravljus", -1)), EM)
