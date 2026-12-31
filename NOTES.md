@@ -891,6 +891,13 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
 - `tools\miljo\grafik.py` väljer OptiX, stänger av processorn som räkneenhet och tar bort brus på kortet. Mätt i ett tungt prov: kortet oftast 90-100 %, cirka 95 W, 4-5,5 GB, en processortråd av tolv.
 - Modellbygget (numpy, voxel-remesh, Python) går på processorn. Gör småsten med grövre nät (`saga_delar.sten(..., fin=.38)`) och återanvänd ett fyrtiotal olika stenar i stället för hundratals: gravljusen gick från 43 till 4 s.
 
+## Ett spelfönster åt gången (ägarens regel 2026-12-31)
+
+- "Nu kör du flera Arma reforger spelfönster samtidigt. Gör inte det." Aldrig mer än ett fönster öppet på hela datorn, räknat över alla trådar: spelklient eller Workbench. Den dedikerade servern har inget fönster och räknas inte.
+- Kontrollera före varje start och vänta om ett redan är öppet: `ett_fonster()` i `tools\miljo\run_miljo.py`. Stäng fönstret innan nästa öppnas. Rör aldrig andras processer.
+- Prov på server görs med en klient i taget (`nat`): spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent och på natten, och river.
+  Det som inte provas är två spelare inne samtidigt. Äldre provskript med två klienter ska inte köras som de är.
+
 ## Miljöobjekt etapp 3 (#17): läget vid pausen 2026-12-30
 
 - **Klart:** alla åtta objekten i Blender, med rättningarna på vårdkasen, glasskiosken, lyktorna utan stolpar och sjöjungfruns sten. Bilderna ligger på bildsidan. Inget av etapp 3 är importerat i Workbench eller ligger i `mod\`.

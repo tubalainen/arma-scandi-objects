@@ -62,6 +62,7 @@ def bygg_bilder(namn):
         os.utime(f)
     lista = TMP / "import.txt"                                              # insticket läser bara en fil med just det namnet
     lista.write_text("".join(f"rebuild|{f}\n" for f in tif), encoding="utf-8", newline="\n")
+    K.ett_fonster()
     r = subprocess.run([K.PY, str(K.KIT / "wb.py"), "run", "--plugin", "WBB_ImportPlugin", "--module", "ResourceManager", "--project", str(SRC), "--input", str(lista), "--work", str(TMP / "imp"),
                         "--session", K.SESSION, "--timeout", "300", "--close-when-built", *[a for f in tif for a in ("--expect-file", str(f.with_suffix(".edds")))], "--", "-wbbStay", "1"],
                        cwd=K.ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")

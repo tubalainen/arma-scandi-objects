@@ -2,7 +2,7 @@ r"""Etapp 3 (ärende 17): prov i ett eget litet addon med bara de åtta nya obje
 
     python tools\miljo\e3_prov.py torr                 bygger provaddonet i .tmp\miljo\addons3 (ingen Workbench)
     python tools\miljo\e3_prov.py slot import,spel     väntar på turen i kön och kör stegen under ett lås
-Steg: import, spel (utsättning, bilder dag och natt, vind, eld, flytt, rivning), fps (30 ljus), nat (server och två spelare), foto (listbilder).
+Steg: import, spel (utsättning, bilder dag och natt, vind, eld, flytt, rivning), fps (30 ljus), nat (server utan fönster och en klient i taget), foto (listbilder).
 Addonet hänger bara på grundspelet: de två material som lånas från etapp 2 kopieras in, så att moddens version inte spelar någon roll."""
 import json, os, re, shutil, sys, time
 from pathlib import Path
