@@ -965,8 +965,9 @@ class SO_MiljoProv
 		}
 		else if (v[1] == "plats" && i >= 0)		// bestämd plats i världen i stället för den som söktes fram (flygfältets hårda, plana yta); ställ dit något med stall eller modell
 		{
-			s_aPos[i] = Vector(v[3].ToFloat(), 0, v[4].ToFloat());
-			s_aPos[i][1] = Y(s_aPos[i][0], s_aPos[i][2]);
+			vector ny = Vector(v[3].ToFloat(), 0, v[4].ToFloat());
+			ny[1] = Y(ny[0], ny[2]);
+			s_aPos[i] = ny;
 			Say("PLATSBYTE " + v[2] + " till " + V(s_aPos[i]));
 		}
 		else if (v[1] == "bild")
