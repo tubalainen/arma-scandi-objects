@@ -37,7 +37,7 @@ def flytt(x, y, rot, lut=0.):
 
 
 mjuk = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
-vaxlys = lambda zt, djup=.11: lambda P, m: np.where(np.char.startswith(m, ("ljus", "plast")), .16 + .84 * mjuk((P[:, 2] - zt + djup) / djup), 0)
+vaxlys = lambda zt, djup=.11: lambda P, m: np.where(np.char.startswith(m, "ljus") | np.char.startswith(m, "plast"), .16 + .84 * mjuk((P[:, 2] - zt + djup) / djup), 0)
 QL = {"Lykta": (-.20, -.04, .32, 0), "Vit": (.035, -.115, .4, .02), "Rod": (.135, -.205, 1.1, -.015), "Rund": (.265, -.045, .5, 0)}
 LX, HO, SAG, LL = (-1.86, -1.02, -.06, .92, 1.80), 2.42, .34, 2.6
 lina = lambda x: HO - SAG * (1 - (x / LL) ** 2)
@@ -66,10 +66,11 @@ def spill(*K):
     return lambda P: [x for k in K for x in k(P)]
 
 
+SKRAP = lambda tri: G(namn("skrap"), tri, ihalig=True, vikt=1.4)            # löv och barr
 KARTA = {
     "Gravljus": dict(blend="gravljus.blend", px=2048, grupper={
         **{n: G(vid(q[0], q[1]), t, M=flytt(*q), vikt=v, lys=vaxlys(*l)) for (n, q), t, v, l in zip(QL.items(), ((5200, 1500, 320), (3600, 1000, 220), (3600, 1000, 220), (4200, 1200, 260)), (1., 1.3, 1.3, 1.2), ((.135,), (.150, .13), (.105, .09), (.068, .05)))},
-        "GlasL": G(vid(*QL["Lykta"][:2], "glas", ej=()), (8, 8, 8), "glas", M=flytt(*QL["Lykta"])), "GlasR": G(vid(*QL["Rund"][:2], "glas", ej=()), (700, 220, 60), "glas", M=flytt(*QL["Rund"]))},
+        "GlasL": G(vid(*QL["Lykta"][:2], "glas", ej=()), (48, 48, 48), "glas", M=flytt(*QL["Lykta"]), sot=(.046, .216)), "GlasR": G(vid(*QL["Rund"][:2], "glas", ej=()), (700, 220, 60), "glas", M=flytt(*QL["Rund"]), sot=(.034, .122))},
         modeller={"Gravlykta_Jarn": (("Lykta", "GlasL"), skal("Lykta", 30)), "Gravljus_Vitt": (("Vit",), skal("Vit", 26)), "Gravljus_Rott": (("Rod",), skal("Rod", 26)), "Gravlykta_Rund": (("Rund", "GlasR"), skal("Rund", 28))}),
     "Kraftlyktor": dict(blend="kraftlyktor.blend", px=4096, grupper={
         **{f"L{i}": G(nara(i), ((3600, 1100, 260) if i in (0, 4) else (4200, 1300, 300)), M=Matrix.Translation((-LX[i], 0, -lina(LX[i]))), ihalig=True, vikt=2.1, lys=lambda P, m: np.where(np.char.startswith(m, "papper"), .55 + .45 * np.exp(-((P[:, 2] + .30) / .11) ** 2), np.where(np.char.startswith(m, "lampa"), 1., 0))) for i in range(5)},
@@ -87,13 +88,14 @@ KARTA = {
     "Sjosten": dict(blend="sjojungfru.blend", px=2048, grupper={
         "Sten": G(namn("sten"), (7000, 2400, 600), "tat", bur=.03), "Tang": G(namn("tang"), (9000, 2600, 300), vikt=1.6, ihalig=True)}, modeller={}),
     "Minne": dict(blend="sjomansminne.blend", px=4096, grupper={
-        "Hall": G(namn("hall"), (6000, 2200, 600), "tat", bur=.02, vikt=1.5), "Ankare": G(mat_("jarn"), (7000, 2400, 600), "tat", bur=.010, vikt=1.3), "Strand": G(mat_("strandsten", "jord"), (13000, 4200, 900), "tat", bur=.06, falt=(1.60, 1.24, -.27, .024))},
-        modeller={"Sjomansminne": (("Hall", "Ankare", "Strand"), spill(skivor("Hall", ((-.5, .6), (.5, 9)), 34, "concrete"), lambda P: [(P["Strand"], 30, "concrete")], lambda P: [(P["Ankare"][(P["Ankare"][:, 0] > a) & (P["Ankare"][:, 0] < b)], 24, "metal") for a, b in ((-.7, .1), (.05, .5), (.45, 1.1))]))}),
+        "Hall": G(namn("hall"), (6000, 2200, 600), "tat", bur=.02, vikt=1.5), "Ankare": G(mat_("jarn"), (7000, 2400, 600), "tat", bur=.010, vikt=1.3), "Strand": G(mat_("strandsten", "jord"), (13000, 4200, 900), "tat", bur=.06, falt=(1.60, 1.24, -.27, .024)),
+        "Skrap": SKRAP((1000, 350, 60))},
+        modeller={"Sjomansminne": (("Hall", "Ankare", "Strand", "Skrap"), spill(skivor("Hall", ((-.5, .6), (.5, 9)), 34, "concrete"), lambda P: [(P["Strand"], 30, "concrete")], lambda P: [(P["Ankare"][(P["Ankare"][:, 0] > a) & (P["Ankare"][:, 0] < b)], 24, "metal") for a, b in ((-.7, .1), (.05, .5), (.45, 1.1))]))}),
     "Troll": dict(blend="troll.blend", px=4096, grupper={
-        "Troll": G(namn("troll", "Sphere"), (24000, 8500, 2400), "tat", bur=.02), "Tradar": G(namn("tradar"), (9000, 3000, 500), ihalig=True), "Block": G(namn("block"), (3200, 1200, 300), "tat", bur=.02)},
-        modeller={"Skogstroll": (("Troll", "Tradar", "Block"), spill(lambda P: [(P["Block"], 34, "concrete")], skivor("Troll", ((-.3, .22), (.2, .8), (.7, 1.35), (1.25, 1.75), (1.65, 9)), 30, "wood")))}),
+        "Troll": G(namn("troll", "Sphere"), (24000, 8500, 2400), "tat", bur=.02), "Tradar": G(namn("tradar"), (9000, 3000, 500), ihalig=True), "Block": G(namn("block"), (3200, 1200, 300), "tat", bur=.02), "Skrap": SKRAP((1400, 450, 80))},
+        modeller={"Skogstroll": (("Troll", "Tradar", "Block", "Skrap"), spill(lambda P: [(P["Block"], 34, "concrete")], skivor("Troll", ((-.3, .22), (.2, .8), (.7, 1.35), (1.25, 1.75), (1.65, 9)), 30, "wood")))}),
     "Vardkas": dict(blend="vardkas.blend", px=4096, grupper={
-        "Stockar": G(namn("stockar"), (30000, 10000, 2600), ihalig=True), "Ris": G(namn("ris", "naver"), (6500, 1600, 200), ihalig=True, vikt=.8), "Sten": G(namn("stenar"), (9000, 2800, 600), "tat", bur=.02)},
+        "Stockar": G(namn("stockar"), (30000, 10000, 2600), ihalig=True), "Ris": G(namn("ris", "naver", "flisor"), (9500, 2300, 260), ihalig=True, vikt=.8), "Sten": G(namn("stenar"), (9000, 2800, 600), "tat", bur=.02)},
         modeller={"Vardkas": (("Stockar", "Ris", "Sten"), lambda P: [(P["Stockar"][(P["Stockar"][:, 1] > a) & (P["Stockar"][:, 1] < b)], 30, "wood") for a, b in ((-.4, .7), (.6, 1.5), (1.4, 2.4), (2.3, 3.2), (3.1, 9))])}),
     "Glasskiosk": dict(blend="glasskiosk_spel.blend", px=4096, grupper={
         "Hus": G(lambda o, m: not o.name.startswith(("oppen", "stangd")) and m not in ("ruta", "burk", "mark", "skylt"), (52000, 17000, 4200), rak=True, vass=38),
@@ -159,6 +161,9 @@ def synliga(o, tak):
     print("GÖMT", o.name, f"{len(bort) / max(1, n0):.0%}", flush=True)
 
 
+TUVOR = []
+
+
 def hamta():
     """Läser scenerna och samlar varje grupps objekt som ett nät i spelets läge."""
     ut = {}
@@ -178,6 +183,8 @@ def hamta():
         dg = bpy.context.evaluated_depsgraph_get()
         rn = np.random.default_rng(3)
         for o in list(sc.objects):
+            if "rot" in o:                                                  # grästuvorna: bara platserna, spelets eget gräs ställs där i export
+                TUVOR[:] = [*o["rot"]], [*o["hojd"]]
             if o.type != "MESH":
                 continue
             m = o.data.materials[0].name.split(".")[0] if o.data.materials and o.data.materials[0] and not o.data.materials[0].name.startswith("plast") else o.data.materials[0].name if o.data.materials else ""
@@ -306,6 +313,8 @@ def nat():
         if g["lage"] != "tat":
             bpy.data.objects.remove(hog[n])
     bpy.data.objects.remove(A)
+    if TUVOR:
+        bpy.context.scene["rot"], bpy.context.scene["hojd"] = TUVOR
     bpy.ops.wm.save_as_mainfile(filepath=NAT, compress=True)
     print("NAT KLAR", round(time.time() - t0), "s", flush=True)
 
@@ -399,10 +408,19 @@ def baka():
     np.save(OUT / f"e3_{NAMN}_uv.npy", np.concatenate(T))
 
 
+def sotuv(P, z0, z1):
+    """Sotglas: v = höjden på glaset, u = varvet runt lyktan, utan hopp i skarven."""
+    a = [math.atan2(p.y, p.x) / (2 * math.pi) for p in P]
+    return [((x - round(x - a[0])) * 2, (p.z - z0) / (z1 - z0)) for x, p in zip(a, P)]
+
+
 def export():
     bpy.ops.wm.open_mainfile(filepath=NAT)
     sys.path.insert(0, str(HERE.parent / "smaobjekt"))
+    import random
     import modell as mo
+    import vaxtbas as vb
+    rot, hojd = [*bpy.context.scene.get("rot", ())], [*bpy.context.scene.get("hojd", ())]
     mo.coplanar = lambda *a, **k: []
     ytor, P0 = {}, {}
     for n, g in K["grupper"].items():
@@ -411,15 +429,19 @@ def export():
             me = bpy.data.objects[f"{n}_{l}"].data
             me.transform(M)
             U, N = me.uv_layers["bak"].data, me.corner_normals
-            ytor[n, l] = [([E(me.vertices[me.loops[i].vertex_index].co) for i in p.loop_indices], [tuple(U[i].uv) for i in p.loop_indices], E(p.normal), "SgGlas" if g["lage"] == "glas" else "Sg" + NAMN, (l,), [E(N[i].vector) for i in p.loop_indices]) for p in me.polygons if p.area > 1e-10]
+            ytor[n, l] = [([E(me.vertices[me.loops[i].vertex_index].co) for i in p.loop_indices], sotuv([me.vertices[me.loops[i].vertex_index].co for i in p.loop_indices], *g["sot"]) if "sot" in g else [tuple(U[i].uv) for i in p.loop_indices], E(p.normal), "SgSotglas" if "sot" in g else "SgGlas" if g["lage"] == "glas" else "Sg" + NAMN, (l,), [E(N[i].vector) for i in p.loop_indices]) for p in me.polygons if p.area > 1e-10]
         P0[n] = np.array([p for y in ytor[n, 0] for p in y[0]])
     if NAMN == "Sjojungfru":                                                # figurens kollision ligger hos stenen
         np.save(OUT / "e3_sjo_figur.npy", P0["Kropp"])
     for namn_, (gr, kol) in K["modeller"].items():
-        m = mo.M(namn_)
+        m = vb.V(namn_) if rot else mo.M(namn_)
+        m.usage = mo.M.usage
         for n in gr:
             for l in range(3):
                 m.f += ytor[n, l]
+        rn = random.Random(namn_)
+        for i in range(0, len(rot), 3):
+            vb.gras(m, Vector(E(rot[i:i + 3])), rn.uniform(*hojd) * 1.25, rn)
         H = kol(P0) if kol else []
         if NAMN == "Sjosten":
             P, F = P0["Sten"], np.load(OUT / "e3_sjo_figur.npy")

@@ -27,11 +27,25 @@ def papper(namn, bild):
     blek = m.ma("ADD", m.ma("MULTIPLY", m.ramp(tx, .55, 1.), .22), m.ma("MULTIPLY", m.ramp(m.brus(P, 7, 5), .40, .75), .20), k=False)
     g = m.mix(blek, g, (.46, .40, .30))
     g = m.mix(1, g, (.86, .84, .82), "MULTIPLY")
+    nx = m.n("SeparateXYZ")                                                 # solen har tagit mest på ena sidan
+    m.l(m.n("NewGeometry").outputs["Normal"], nx.inputs[0])
+    so = m.ramp(m.ma("ADD", m.ma("MULTIPLY", nx.outputs[0], -.8, k=False), m.ma("MULTIPLY", nx.outputs[1], -.35, k=False), k=False), -.10, .85)
+    hsv = m.n("HueSaturation")
+    hsv.inputs["Saturation"].default_value = .42
+    m.l(g, hsv.inputs["Color"])
+    g = m.mix(m.ma("MULTIPLY", so, .72), g, m.mix(.30, hsv.outputs[0], (.44, .40, .32)))
+    vr = m.n("TexNoise")
+    vr.inputs["Scale"].default_value = 14
+    m.l(P, vr.inputs["Vector"])
+    skr = m.cell(m.mix(.10, P, vr.outputs["Color"], "ADD"), 26, "DISTANCE_TO_EDGE")      # skrynklor: brutna linjer där papperet vikts
+    skr = m.ma("MULTIPLY", m.ramp(skr, .035, .0), m.ramp(m.brus(P, 9, 4), .44, .60))
+    g = m.mix(m.ma("MULTIPLY", skr, .40), g, m.mix(1, g, (.45, .40, .34), "MULTIPLY"))
+    g = m.mix(m.ma("MULTIPLY", m.ramp(tx, .26, .0), m.ma("MULTIPLY", m.ramp(m.brus(P, 16, 5), .36, .62), .50)), g, (.115, .090, .055))      # smuts och fukt samlas nertill
     g = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., veck), .34), g, m.mix(1, g, (.42, .36, .30), "MULTIPLY"))
     ring = m.ma("MULTIPLY", m.ramp(m.brus(P, 5, 3), .600, .615), m.ramp(m.brus(P, 5, 3), .640, .622))      # torkade regnfläckar
-    g = m.mix(m.ma("MULTIPLY", ring, .28), g, (.22, .15, .08))
+    g = m.mix(m.ma("MULTIPLY", ring, .46), g, (.20, .135, .07))
     fib = m.brus(P, 240, 3)
-    m.ut(g, .82, m.ma("ADD", fib, m.ma("MULTIPLY", m.brus(P, 34, 5), 2.2, k=False), k=False), .0009)
+    m.ut(g, .82, m.ma("ADD", fib, m.ma("SUBTRACT", m.ma("MULTIPLY", m.brus(P, 34, 5), 2.6, k=False), m.ma("MULTIPLY", skr, 1.8, k=False), k=False), k=False), .0013)
     t = m.n("BsdfTranslucent")
     m.l(m.mix(1, g, (1., .93, .80), "MULTIPLY"), t.inputs[0])
     mx = m.n("MixShader")
@@ -45,7 +59,7 @@ m = s.Nod("trad")
 STAL = m.ut((.10, .095, .088), .45, None, .01, .8)
 m = s.Nod("papp")
 P = m.pos()
-PAPP = m.ut(m.mix(m.brus(P, 60, 5), (.10, .075, .05), (.22, .165, .11)), .9, m.brus(P, 200, 3), .0008)
+PAPP = m.ut(m.mix(m.brus(P, 60, 5), (.075, .056, .038), (.21, .160, .11)), .9, m.brus(P, 200, 3), .0008)
 m = s.Nod("rep")
 P, A = m.pos(), m.attr("adra", True)
 REP = m.ut(m.mix(m.brus(P, 90, 4), (.13, .105, .072), (.27, .225, .16)), .95, m.brus(P, 420, 2), .0012)
@@ -53,7 +67,7 @@ m = s.Nod("sladd")
 SLADD = m.ut((.018, .022, .018), .55, m.brus(m.pos(), 60, 3), .0006)
 
 
-def skal(prof, veck, mat, n=128, bukt=0., fro=0):
+def skal(prof, veck, mat, n=128, bukt=0., fro=0, bucklor=()):
     """Vridkropp av papper. prof = [(r, z, vecktopp 0-1)]. veck(k) = radiens faktor runt om. Med uv för trycket."""
     rn = np.random.default_rng(fro)
     prof = np.array(prof, float)
@@ -65,6 +79,9 @@ def skal(prof, veck, mat, n=128, bukt=0., fro=0):
         t = (z - z0) / (z1 - z0)
         q = 1 + bukt * (np.sin(2 * a + f1 + 3 * t) * .5 + np.sin(3 * a + f2 - 4 * t) * .3) * math.sin(math.pi * t)
         q = q * (1 + (veck(a) if veck else 0) * math.sin(math.pi * min(1, max(0, t))) ** .5)
+        for va, vt, dj, br in bucklor:                                      # intryckta partier: vinkel från framsidan, höjd 0-1, djup, bredd
+            av = ((a - va + math.pi) % (2 * math.pi) - math.pi) / br
+            q = q * (1 - dj * np.exp(-(av ** 2 + ((t - vt) / (br * .34)) ** 2) ** 1.5))
         V += [(r * q[k] * math.sin(a[k]), -r * q[k] * math.cos(a[k]), z) for k in range(n + 1)]      # u = .5 rakt fram
         VK += [vk] * (n + 1)
         TX += [t] * (n + 1)
@@ -85,6 +102,7 @@ def lykta(x, z, vrid, typ, bild, R, fro):
     """Ställer en lykta med ögla i linan vid (x, z). Ljuset hänger inuti."""
     fore = set(bpy.data.objects)
     mat = papper(str(fro), bild)
+    BU = {1: ((.9, .40, .10, .55),), 2: ((1.55, .34, .13, .60), (-2.2, .66, .08, .5)), 3: ((-1.35, .62, .12, .55), (2.6, .30, .10, .6)), 4: ((1.45, .68, .10, .50), (-1.7, .28, .14, .62)), 5: ((-.8, .58, .12, .6),)}[fro]      # aldrig mitt i ansiktet
     if typ == "rund":                                                       # rund med ståltrådsribbor vågrätt, papperet buktar mellan dem
         n = 15
         th = np.linspace(math.radians(157), math.radians(23), n * 6 + 1)
@@ -93,7 +111,7 @@ def lykta(x, z, vrid, typ, bild, R, fro):
             t = (i % 6) / 6
             b = abs(math.sin(math.pi * t))
             prof.append((R * math.sin(v) * (1 + .0 * b) - .010 * R / .16 * (b * .55), R * .97 * math.cos(v), 1 - .75 * b))
-        skal(prof, None, mat, 160, .014, fro)
+        skal(prof, None, mat, 160, .022, fro, BU)
         for i in range(0, n * 6 + 1, 6):
             r, h = R * math.sin(th[i]), R * .97 * math.cos(th[i])
             if i in (0, n * 6):
@@ -108,7 +126,7 @@ def lykta(x, z, vrid, typ, bild, R, fro):
             topp = 1 - abs((i % 4) / 2 - 1)
             r = R * (.50 + .50 * math.sin(math.pi * (.06 + .88 * t)) ** .7)
             prof.append((r * (1 - .085 * topp), -H / 2 + H * t, 1 - topp))
-        skal(prof, None, mat, 128, .020, fro)
+        skal(prof, None, mat, 128, .030, fro, BU)
         zt, zb, r0 = H / 2, -H / 2, prof[0][0]
     for h, tj in ((zt, .012), (zb, .008)):                                  # pappringar upptill och nedtill
         d.svarvad([(r0 * 1.02, -tj / 2), (r0 * 1.035, -tj / 2), (r0 * 1.035, tj / 2), (r0 * 1.02, tj / 2), (r0 * .93, tj / 2), (r0 * .93, -tj / 2), (r0 * 1.02, -tj / 2)], 0, 0, h, PAPP, 48)
@@ -134,7 +152,7 @@ def lykta(x, z, vrid, typ, bild, R, fro):
 L, HO = 2.6, 2.42                                                           # halva avståndet mellan stolparna, linans fäste
 SAG = .34
 lina = lambda x: HO - SAG * (1 - (x / L) ** 2)
-TR = d.tramat("stolpe", (.20, .185, .165), (.075, .068, .058), (.13, .085, .05), .25)
+TR = d.tramat("stolpe", (.20, .185, .165), (.075, .068, .058), (.13, .085, .05), .25, .6, .42)
 if not VAR:
     D = []
     for sx in (-1, 1):

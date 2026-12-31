@@ -15,7 +15,7 @@ if TAND:                                                                    # sk
     S.view_settings.exposure = 2.2
 
 
-def metall(namn, c0, c1, rost, tal, strav=.5, met=.4):
+def metall(namn, c0, c1, rost, tal, strav=.5, met=.4, sot=0., stank=.05):
     m = s.Nod(namn)
     P = m.pos()
     kt, ao = d.kanter(m, .0015, .02, .16), d.tatt(m, .02)
@@ -24,28 +24,55 @@ def metall(namn, c0, c1, rost, tal, strav=.5, met=.4):
     r = m.ramp(m.ma("ADD", m.brus(P, 26, 7, .66), m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao), .14), k=False), tal, tal + .05)
     g = m.mix(r, g, rost)
     g = m.mix(m.ma("MULTIPLY", m.ramp(m.upp(), .4, .9), m.ma("MULTIPLY", m.ramp(m.brus(P, 14, 6), .42, .68), .45)), g, (.13, .125, .10))      # damm och lav på ytor uppåt
-    return m.ut(g, m.ma("ADD", strav, m.ma("MULTIPLY", r, .3)), m.brus(P, 260, 4), .00025, met)
+    if sot:                                                                 # sot där röken går ut
+        so = m.ramp(m.ma("ADD", d.zled(m, P), m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(P, 55, 5), .5, k=False), .030, k=False), k=False), sot, sot + .012)
+        so = m.ma("MULTIPLY", so, m.ma("ADD", .55, m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao), .45), k=False))
+        g = m.mix(m.ma("MULTIPLY", so, .82), g, (.012, .011, .010))
+    j = d.stank(m, P, stank, 190)                                           # jord som regnet stänkt upp
+    g = m.mix(m.ma("MULTIPLY", j, .74), g, m.mix(m.brus(P, 80, 3), (.075, .056, .036), (.150, .118, .080)))
+    return m.ut(g, m.ma("ADD", strav, m.ma("MULTIPLY", m.ma("MAXIMUM", r, j), .35)), m.brus(P, 260, 4), .00025, met)
 
 
-JARN = metall("gjutjarn", (.016, .017, .017), (.036, .037, .036), (.085, .042, .022), .62)
-MASS = metall("massing", (.095, .062, .028), (.19, .125, .055), (.050, .058, .042), .50, .46, .75)
-PLAT = metall("lock", (.24, .195, .11), (.34, .285, .17), (.10, .060, .036), .58, .42, .7)
-
-m = s.Nod("glas")
-P = m.pos()
-z = d.zled(m, P)
-m.p.inputs["Transmission Weight"].default_value, m.p.inputs["IOR"].default_value = 1, 1.12
-GLAS = m.ut(m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 24, 6), .45, .70), .5), (.93, .95, .93), (.58, .58, .52)), m.ma("ADD", .04, m.ma("MULTIPLY", m.ramp(m.brus(P, 18, 5), .45, .7), .22)))
+JARN = metall("gjutjarn", (.016, .017, .017), (.036, .037, .036), (.105, .050, .024), .575, sot=.268)
+MASS = metall("massing", (.095, .062, .028), (.19, .125, .055), (.050, .058, .042), .50, .46, .75, sot=.143)
+PLAT = [metall("lock%d" % i, (.21, .170, .10), (.30, .250, .15), (.10, .055, .030), .555, .48, .7, sot=z, stank=.03) for i, z in enumerate((.1715, .1225))]
 
 
-def vax(namn, c, lys, zt):
+
+def glas(namn, z0, z1):
+    """Sotigt upptill, jordstänk och imma nertill, dammiga ränder emellan."""
+    m = s.Nod(namn)
+    P = m.pos()
+    z = m.ma("DIVIDE", m.ma("SUBTRACT", d.zled(m, P), z0, k=False), z1 - z0, k=False)
+    br_ = m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(P, 32, 5), .5, k=False), .55, k=False)
+    so = m.ramp(m.ma("ADD", z, br_, k=False), .56, 1.05)
+    jo = m.ramp(m.ma("ADD", z, br_, k=False), .26, -.06)
+    m.p.inputs["IOR"].default_value = 1.12
+    m._in(m.ma("SUBTRACT", 1., m.ma("ADD", m.ma("MULTIPLY", so, .62), m.ma("MULTIPLY", jo, .55))), m.p.inputs["Transmission Weight"])
+    g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 24, 6), .42, .68), .6), (.93, .95, .93), (.55, .54, .47))
+    g = m.mix(so, m.mix(jo, g, (.20, .165, .115)), (.030, .026, .022))
+    return m.ut(g, m.ma("ADD", .06, m.ma("MULTIPLY", m.ma("MAXIMUM", so, jo), .6)))
+
+
+GLAS, GLASRUND = glas("glas", .046, .216), glas("glas2", .034, .122)
+
+
+def vax(namn, c, lys, zt, ute=False):
     """Stearin och tunn plast: släpper igenom ljus, lyser starkast närmast lågan."""
     m = s.Nod(namn)
     P = m.pos()
     m.p.inputs["Subsurface Weight"].default_value, m.p.inputs["Subsurface Radius"].default_value, m.p.inputs["Subsurface Scale"].default_value = .6, (1, .55, .3), .012
     g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 30, 6), .45, .72), .35), c, tuple(x * .55 for x in c))
-    zz = d.zled(m, P)                                                       # jordstänk nertill
-    g = m.mix(m.ma("MULTIPLY", m.ramp(m.ma("ADD", zz, m.ma("MULTIPLY", m.brus(P, 45, 6), -.07, k=False), k=False), .012, -.030), .75), g, (.12, .095, .065))
+    zz = d.zled(m, P)
+    if ute:                                                                 # plastbägaren: solblekt på ena sidan, jordstänk nertill, smuts i räfflorna
+        nx = m.n("SeparateXYZ")
+        m.l(m.n("NewGeometry").outputs["Normal"], nx.inputs[0])
+        g = m.mix(m.ma("MULTIPLY", m.ramp(m.ma("SUBTRACT", 0., nx.outputs[1], k=False), -.1, .9), .30), g, tuple(.62 * x + .13 for x in c))
+        g = m.mix(m.ma("MULTIPLY", d.drag(m, P, (150, 150, 9), .47, .64), .34), g, tuple(x * .42 + .02 for x in c))
+        g = m.mix(m.ma("MULTIPLY", d.stank(m, P, .060, 170), .80), g, m.mix(m.brus(P, 80, 3), (.075, .056, .036), (.165, .130, .090)))
+    else:                                                                   # öppen stearin: gulnad, damm och sot överst
+        g = m.mix(m.ma("MULTIPLY", m.ramp(m.ma("ADD", zz, m.ma("MULTIPLY", m.brus(P, 70, 4), .016, k=False), k=False), zt - .010, zt + .008), .62), g, (.085, .066, .044))
+        g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 90, 5), .56, .66), .30), g, (.16, .13, .09))
     if TAND and lys:
         zz = d.zled(m, P)
         m._in((1., .06 + .42 * c[1] / c[0], .01 + .15 * c[2] / c[0]), m.p.inputs["Emission Color"])
@@ -116,18 +143,19 @@ def jarnlykta():
     d.lada(-.026, .026, -.026, .026, .279, .288, VEKE, 0)
     d.lada(-.037, .037, -.037, .037, .288, .293, JARN, .002)
     d.svarvad([(.030, 0), (.022, .005), (.010, .010), (.006, .014), (.010, .019), (.0115, .025), (.008, .031), (.001, .034)], 0, 0, .293, JARN, 28)
-    VX = vax("ljus1", (.62, .58, .47), .9, .135)
+    VX = vax("ljus1", (.50, .445, .315), .9, .135)
     d.svarvad([(.001, .046), (.027, .046), (.0275, .050), (.0275, .128), (.0285, .134), (.0265, .1365), (.0235, .130), (.012, .127), (.001, .1265)], 0, 0, 0, VX, 36, form=lambda t: 1 + .012 * math.sin(6.28 * 3 * t))
-    for a, h in ((.7, .05), (2.9, .03), (4.4, .065)):                       # stearin som runnit
+    d.svarvad([(.001, .0535), (.028, .0530), (.036, .0505), (.041, .0480), (.042, .0465)], .003, -.004, 0, VX, 40, form=lambda t: 1 + .13 * math.sin(6.28 * 2 * t + 1) + .07 * math.sin(6.28 * 5 * t))      # pölen på botten
+    for a, h in ((.7, .05), (1.5, .078), (2.9, .03), (4.1, .080), (4.4, .065), (5.5, .042)):                       # stearin som runnit
         d.trad([(.0275 * math.cos(a), .0275 * math.sin(a), .134), (.0285 * math.cos(a + .05), .0285 * math.sin(a + .05), .134 - h * .6), (.0285 * math.cos(a), .0285 * math.sin(a), .134 - h)], [.0022, .0026, .0034], VX, 10, mjuk=4)
     laga(0, 0, .1275)
 
 
-def gravljus(c, h, r, lys):
+def gravljus(c, h, r, lys, PLAT):
     """Gravljus: räfflad plastbägare med pressat, hålat plåtlock."""
     def f():
         raf = lambda t: 1 + .010 * math.cos(2 * math.pi * 30 * t)
-        d.svarvad([(.001, 0), (r * .84, 0), (r * .88, .004), (r * .98, h * .88), (r, h * .90)], 0, 0, 0, vax("plast" + str(h), c, lys, h * .8), 240, form=raf)
+        d.svarvad([(.001, 0), (r * .84, 0), (r * .88, .004), (r * .98, h * .88), (r, h * .90)], 0, 0, 0, vax("plast" + str(h), c, lys, h * .8, True), 240, form=raf)
         d.svarvad([(r * 1.00, h * .885), (r * 1.06, h * .885), (r * 1.06, h * .945), (r * 1.02, h * .955), (r * .92, h * .975)], 0, 0, 0, PLAT, 72, form=lambda t: 1 + .006 * math.cos(2 * math.pi * 48 * t))
         n, a_ = 360, 6                                                       # locket: sex droppformade hål
         import bmesh
@@ -156,13 +184,13 @@ def gravljus(c, h, r, lys):
 def rundlykta():
     """Låg rund mässingslykta med välvt glas, 19 cm."""
     d.svarvad([(.001, 0), (.052, 0), (.055, .004), (.052, .010), (.040, .014), (.036, .020), (.040, .025), (.046, .028), (.044, .034)], 0, 0, 0, MASS, 56)
-    d.svarvad([(.040, .034), (.046, .048), (.050, .070), (.049, .092), (.043, .112), (.036, .122), (.034, .122), (.041, .111), (.047, .092), (.048, .070), (.044, .048), (.038, .034)], 0, 0, 0, GLAS, 56)
+    d.svarvad([(.040, .034), (.046, .048), (.050, .070), (.049, .092), (.043, .112), (.036, .122), (.034, .122), (.041, .111), (.047, .092), (.048, .070), (.044, .048), (.038, .034)], 0, 0, 0, GLASRUND, 56)
     for k in range(3):
         a = 2 * math.pi * k / 3 + .5
         d.trad([(q * math.cos(a), q * math.sin(a), w) for q, w in ((.045, .030), (.0525, .050), (.055, .072), (.053, .095), (.046, .116), (.040, .126))], .0021, MASS, 10, mjuk=4)
     d.svarvad([(.034, .122), (.045, .121), (.047, .125), (.040, .131), (.028, .139), (.020, .150), (.019, .153), (.024, .155), (.021, .160), (.009, .165), (.004, .168)], 0, 0, 0, MASS, 56)
     d.trad([(.020 * math.cos(v), 0, .172 + .016 * math.sin(v)) for v in np.linspace(-.5, math.pi + .5, 17)], .0016, MASS, 8)
-    VX = vax("ljus3", (.60, .56, .46), .9, .070)
+    VX = vax("ljus3", (.50, .445, .315), .9, .070)
     d.svarvad([(.001, .034), (.021, .034), (.0215, .066), (.0205, .068), (.017, .064), (.001, .0625)], 0, 0, 0, VX, 32)
     laga(0, 0, .063, .8)
 
@@ -194,8 +222,8 @@ bpy.data.objects["mark"].location.z = -.012
 for x0, x1, y0, y1 in ((-.54, .54, -.44, -.36), (-.54, -.46, -.36, .40), (.46, .54, -.36, .40)):
     d.lada(x0, x1, y0, y1, -.2, .055, STEN, .008)
 nytt(jarnlykta, -.20, -.04, .32)
-nytt(gravljus((.44, .41, .34), .175, .036, 1.0), .035, -.115, .4, .02)
-nytt(gravljus((.27, .016, .014), .125, .033, 1.3), .135, -.205, 1.1, -.015)
+nytt(gravljus((.40, .365, .285), .175, .036, 1.0, PLAT[0]), .035, -.115, .4, .02)
+nytt(gravljus((.235, .020, .016), .125, .033, 1.3, PLAT[1]), .135, -.205, 1.1, -.015)
 nytt(rundlykta, .265, -.045, .5)
 for i in range(26):                                                         # några löv som blåst in
     P_ = np.array([(math.cos(v) * .020 * (1 + .25 * math.cos(3 * v)), math.sin(v) * .012, .004 * math.sin(2 * v)) for v in np.linspace(0, 2 * math.pi, 14, endpoint=False)] + [(0, 0, -.002)])

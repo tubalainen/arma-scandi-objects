@@ -8,6 +8,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import saga as s  # noqa: E402
+import saga_delar as sd  # noqa: E402
 import figur as fg  # noqa: E402
 from figur import Figur, bas, steg, objekt, mod, slinga  # noqa: E402
 from form import Falt, brus3  # noqa: E402
@@ -214,6 +215,18 @@ def brons():
     m.name = "brons"
     b_, ut, bu = N_.n.new("ShaderNodeBsdfPrincipled"), N_.n.new("ShaderNodeOutputMaterial"), N_.n.new("ShaderNodeBump")
     bu.inputs["Distance"].default_value = 1
+    # utomhus vid havet: grön ärg i rinnmärken och på ovansidor, saltrand nederst på fenan. Fin, men inte nyputsad
+    M_ = s.Nod.__new__(s.Nod)
+    M_.m, M_.t, M_.p = m, m.node_tree, b_
+    Pw = M_.pos()
+    arg = M_.ma("MULTIPLY", sd.drag(M_, Pw, (30, 30, 2.2), .50, .68), M_.ramp(M_.brus(Pw, 3.2, 4), .40, .62))
+    arg = M_.ma("MAXIMUM", M_.ma("MULTIPLY", arg, .55), M_.ma("MULTIPLY", M_.ma("MULTIPLY", M_.ramp(M_.upp(), .35, .85), M_.ramp(M_.brus(Pw, 11, 6), .44, .60)), .60))
+    arg = M_.ma("MULTIPLY", arg, M_.ma("SUBTRACT", 1., M_.ma("MULTIPLY", M_.ramp(sd.zled(M_, Pw), 1.44, 1.50), .55)))      # mindre i ansiktet
+    salt = M_.ma("MULTIPLY", M_.ramp(M_.ma("ADD", sd.zled(M_, Pw), M_.ma("MULTIPLY", M_.brus(Pw, 8, 5), .20, k=False), k=False), .42, .22), .55)
+    kan = dict(kan)
+    kan["farg"] = M_.mix(salt, M_.mix(arg, kan["farg"], M_.mix(M_.brus(Pw, 40, 4), (.060, .125, .105), (.130, .215, .180))), (.150, .170, .150))
+    kan["stravt"] = M_.ma("MAXIMUM", kan["stravt"], M_.ma("MULTIPLY", M_.ma("MAXIMUM", arg, salt), .85))
+    kan["metall"] = M_.ma("MULTIPLY", kan["metall"], M_.ma("SUBTRACT", 1., M_.ma("MULTIPLY", M_.ma("MAXIMUM", arg, salt), .8)))
     for p, q_ in ((kan["farg"], b_.inputs["Base Color"]), (kan["stravt"], b_.inputs["Roughness"]), (kan["metall"], b_.inputs["Metallic"]), (hojd, bu.inputs["Height"]), (bu.outputs[0], b_.inputs["Normal"]), (b_.outputs[0], ut.inputs[0])):
         N_.l.new(p, q_)
     return m
@@ -260,6 +273,11 @@ vat = m.ramp(zz, .26, .16)
 g = m.mix(vat, g, m.mix(m.brus(Ps, 25), (.012, .014, .010), (.045, .050, .026)))
 lav = m.ma("MULTIPLY", m.ramp(m.brus(Ps, 21, 7, .66), .555, .60), m.ma("MULTIPLY", m.ramp(m.brus(Ps, 3.2, 3), .46, .60), m.ramp(zz, .42, .55)))
 g = m.mix(lav, g, m.mix(m.ramp(m.brus(Ps, 1.8, 2), .48, .54), (.33, .34, .29), (.36, .23, .045)))      # vit och orange kustlav
+band = m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(zz, .27, .31), m.ramp(zz, .43, .36)), .55)      # ljus saltrand där vattnet brukar stå
+g = m.mix(band, g, m.mix(m.brus(Ps, 30, 5), (.17, .17, .15), (.27, .27, .24)))
+g = m.mix(m.ma("MULTIPLY", m.ma("MULTIPLY", sd.drag(m, Ps, (11, 11, .9), .48, .66), m.ramp(zz, .34, .55)), .55), g, m.mix(1, g, (.42, .42, .36), "MULTIPLY"))      # rinnmärken
+sp_ = m.ma("MAXIMUM", sd.spillning(m, Ps, 6, .20, .16), m.ma("MULTIPLY", m.ma("MULTIPLY", sd.drag(m, Ps, (34, 34, 1.6), .60, .66), m.ramp(m.brus(Ps, 2.7, 2), .60, .64)), m.ramp(zz, .55, .75)))      # fågelspillning, även lite som runnit
+g = m.mix(m.ma("MULTIPLY", sp_, .78), g, (.36, .355, .32))
 hh = m.ma("ADD", m.ma("MULTIPLY", m.brus(Ps, 14, 8, .6), .8, k=False), m.ma("MULTIPLY", m.brus(Ps, 90, 3), .25, k=False), k=False)
 m.ut(g, m.ma("SUBTRACT", .86, m.ma("MULTIPLY", vat, .5)), hh, .016)
 objekt("sten", Pb, Fb, m.m)

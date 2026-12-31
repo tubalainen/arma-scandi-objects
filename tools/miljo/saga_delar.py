@@ -126,7 +126,7 @@ def stock(a, b, r0, r1, fro, krok=.03, n=26, m=14, kvist=4, brott=.6, huggen=0.)
     return P, F, {"adra": ad, "fro": rn.random(), "tax": ll / L, "topp": topp}
 
 
-def tramat(namn, ljus=(.30, .285, .26), mork=(.10, .092, .082), brun=(.17, .105, .055), bark=0.):
+def tramat(namn, ljus=(.30, .285, .26), mork=(.10, .092, .082), brun=(.17, .105, .055), bark=0., blandad=0., fot=0.):
     """Grånat avbarkat virke med ådring längs stocken, sprickor och brunare skrymslen."""
     m = s.Nod(namn)
     P, A = m.pos(), m.attr("adra", True)
@@ -135,6 +135,16 @@ def tramat(namn, ljus=(.30, .285, .26), mork=(.10, .092, .082), brun=(.17, .105,
     g = m.mix(m.ramp(adra, .32, .68), mork, ljus)
     g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(A, 14, 4), .46, .66), .55), g, brun)
     g = m.mix(1, g, m.mix(f, (.66, .64, .62), (1.12, 1.08, 1.02)), "MULTIPLY")
+    if blandad:                                                             # stockar av olika ålder: några nyare och gulbruna, några nästan svarta
+        f2 = m.ma("FRACT", m.ma("MULTIPLY", f, 7.31, k=False))
+        g = m.mix(m.ma("MULTIPLY", m.ramp(f2, .74, .78), blandad), g, m.mix(1, g, (1.45, 1.02, .62), "MULTIPLY"))
+        g = m.mix(m.ma("MULTIPLY", m.ramp(f2, .24, .20), blandad), g, m.mix(1, g, (.48, .46, .43), "MULTIPLY"))
+    if fot:                                                                 # mörk och fuktig fot, alger och lav på skuggsidan
+        zf = zled(m, P)
+        v_ = m.ramp(m.ma("ADD", zf, m.ma("MULTIPLY", m.brus(P, 7, 5), -fot * .8, k=False), k=False), fot * .55, -fot * .35)
+        g = m.mix(m.ma("MULTIPLY", v_, .80), g, m.mix(m.brus(P, 26), (.030, .027, .018), (.062, .066, .030)))
+        lv = m.ma("MULTIPLY", m.ramp(m.brus(P, 24, 6, .65), .585, .62), m.ramp(m.brus(P, 2.3, 3), .46, .58))
+        g = m.mix(lv, g, m.mix(m.brus(P, 60), (.20, .23, .16), (.33, .36, .27)))
     spr = m.ramp(m.brus(A, 34, 2, .3), .60, .635)                           # torrsprickor
     g = m.mix(m.ma("MULTIPLY", spr, .85), g, (.018, .015, .012))
     h = m.ma("SUBTRACT", m.ma("MULTIPLY", adra, .6), m.ma("MULTIPLY", spr, .9), k=False)
@@ -190,6 +200,136 @@ def trad(P, r, mat, n=10, namn="d", mjuk=0):
 def vanda_in(o, M):
     o.matrix_world = M @ o.matrix_world
     return o
+
+
+# ---------------------------------------------------------------- vardagens spår (ägaren 2026-12-31: "alldeles för sterila och rena. Det ska vara fräscht men inte nymålat")
+def drag(m, P, sk=(26, 26, 1.1), a=.48, b=.72):
+    """Rinnmärken: smala ränder på höjden, 0-1."""
+    q = m.n("Mapping")
+    q.inputs["Scale"].default_value = sk
+    m.l(P, q.inputs[0])
+    return m.ramp(m.brus(q.outputs[0], 1., 5), a, b)
+
+
+def stank(m, P, topp, sk=70, z=None):
+    """Jordstänk nertill: tät smuts längst ned, glesare prickar upp till höjden topp (meter)."""
+    z = zled(m, P) if z is None else z
+    upp = m.ramp(m.ma("ADD", z, m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(P, 3 / topp, 4), .5, k=False), topp * .9, k=False), k=False), topp, 0.)
+    prick = m.ramp(m.ma("ADD", m.brus(P, sk, 3, .6), m.ma("MULTIPLY", upp, .22), k=False), .66, .72)
+    tat_ = m.ramp(upp, .52, .95)
+    return m.ma("MAXIMUM", tat_, m.ma("MULTIPLY", prick, m.ramp(upp, .02, .30)))
+
+
+def spillning(m, P, tal=8, andel=.10, storlek=.16):
+    """Lite fågelspillning på ytor som vetter uppåt: några få fläckar med ojämn kant."""
+    v = m.n("VectorMath")
+    v.operation = "ADD"
+    n = m.n("TexNoise")
+    n.inputs["Scale"].default_value = 45
+    m.l(P, n.inputs["Vector"])
+    k = m.n("VectorMath")
+    k.operation, k.inputs[3].default_value = "SCALE", .022
+    m.l(n.outputs["Color"], k.inputs[0]), m.l(P, v.inputs[0]), m.l(k.outputs[0], v.inputs[1])
+    c = m.n("TexVoronoi")
+    c.inputs["Scale"].default_value = tal
+    m.l(v.outputs[0], c.inputs["Vector"])
+    sp = m.n("SeparateColor")
+    m.l(c.outputs["Color"], sp.inputs[0])
+    fl = m.ma("MULTIPLY", m.ramp(c.outputs["Distance"], storlek, storlek * .8), m.ramp(sp.outputs[0], andel, andel - .01))
+    return m.ma("MULTIPLY", fl, m.ramp(m.upp(), .45, .75))
+
+
+def lovmat(namn="skrap"):
+    """Vissna löv, barr och flisor: färgen följer attributet fro."""
+    m = s.Nod(namn)
+    P, f = m.pos(), m.attr("fro")
+    g = m.mix(m.ramp(f, .30, .34), (.150, .085, .030), (.185, .125, .038))
+    g = m.mix(m.ramp(f, .62, .66), g, (.082, .046, .024))
+    g = m.mix(m.ramp(f, .86, .88), g, (.105, .118, .036))
+    return m.ut(m.mix(m.ma("MULTIPLY", m.brus(P, 90, 4), .5), g, (.045, .030, .016)), .82, m.brus(P, 160, 3), .0006)
+
+
+def skrap(namn, platser, fro, mat, barr=.5, sk=1.):
+    """Löv och barr på platserna [(punkt, normal)]. Varje löv 6 trianglar, varje barr en liten tresidig sticka. Ovansidan vänd ut från ytan."""
+    rn = np.random.default_rng(fro)
+    D = []
+    for p, n in platser:
+        n = Vector(n).normalized()
+        n = (n + Vector(rn.normal(size=3) * .13)).normalized()
+        u = n.cross(Vector((rn.normal(), rn.normal(), rn.normal()))).normalized()
+        w = n.cross(u)
+        if rn.random() < barr:                                              # ett par barr som hänger ihop
+            L, F, V = rn.uniform(.018, .034) * sk, [], []
+            for q in (-.22, .22):
+                r = (u + w * q * rn.uniform(.6, 1.3)).normalized()
+                b = len(V)
+                for t in (0, L):
+                    V += [Vector(p) + n * .0016 + r * t + w * .0008, Vector(p) + n * .0032 + r * t, Vector(p) + n * .0016 + r * t - w * .0008]
+                F += [(b, b + 1, b + 4, b + 3), (b + 1, b + 2, b + 5, b + 4), (b + 3, b + 4, b + 5), (b + 2, b + 1, b)]
+        else:
+            L = rn.uniform(.032, .062) * sk
+            K = [(0, 0), (.22, -.24), (.55, -.29), (1, 0), (.55, .29), (.22, .24)]
+            kup = rn.uniform(.06, .24)
+            V = [Vector(p) + n * (.003 + L * kup * (abs(b) * 2.2 + max(0, a - .6) * .8)) + u * (a - .5) * L + w * b * L for a, b in K] + [Vector(p) + n * .0032]
+            F = [(k, (k + 1) % 6, 6) for k in range(6)]
+        V = np.array([tuple(q) for q in V])
+        a, b, c = (V[i] for i in F[0][:3])
+        if len(V) == 7 and np.dot(np.cross(b - a, c - a), np.array(n)) < 0:
+            F = [f[::-1] for f in F]
+        D.append((V, F, {"fro": rn.random()}))
+    return samla(namn, D, mat) if D else None
+
+
+def gras(namn, platser, fro, mat, hojd=(.05, .14), stran=(5, 10)):
+    """Grästuvor i fogar och vid foten: tresidiga strån som böjer sig utåt. Attribut fro och tax (0 vid roten, 1 i toppen, till vinden)."""
+    rn = np.random.default_rng(fro)
+    D = []
+    for p in platser:
+        for _ in range(rn.integers(*stran)):
+            v, h, r = rn.uniform(0, 6.3), rn.uniform(*hojd), rn.uniform(.0013, .0026)
+            ut_, si = np.array((math.cos(v), math.sin(v), 0)), np.array((-math.sin(v), math.cos(v), 0))
+            bas = np.array(p) + ut_ * rn.uniform(0, .018)
+            lut = rn.uniform(.15, .75)
+            V, T = [], []
+            for t, b in ((0, 1), (.45, .8), (.8, .45), (1, .06)):
+                c = bas + np.array((0, 0, h * t)) + ut_ * h * lut * t * t
+                V += [c + si * r * b, c - si * r * b, c - ut_ * r * .5 * b]
+                T += [t] * 3
+            F = [(j * 3 + k, j * 3 + (k + 1) % 3, j * 3 + 3 + (k + 1) % 3, j * 3 + 3 + k) for j in range(3) for k in range(3)]
+            V = np.array(V)
+            D.append((V, s.vanda(V, F), {"fro": rn.random(), "tax": np.array(T)}))
+    o = samla(namn, D, mat)
+    o["rot"], o["hojd"] = [float(q) for p in platser for q in p], list(hojd)      # saga_spel.py ställer spelets eget gräs här, det vajar i vinden
+    return o
+
+
+def grasmat(namn="gras"):
+    m = s.Nod(namn)
+    P, f, t = m.pos(), m.attr("fro"), m.attr("tax")
+    g = m.mix(t, (.026, .040, .010), (.105, .135, .036))
+    g = m.mix(m.ramp(f, .70, .74), g, (.165, .145, .065))                   # några torra strån
+    return m.ut(g, .8, m.brus(P, 200, 2), .0004)
+
+
+def landa(obj, xy, topp=6., brant=.72, slump=None):
+    """Släpper punkterna xy rakt ned på objekten. Ger [(punkt, normal)] där ytan är tillräckligt plan."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    T = []
+    for o in obj:
+        me = o.evaluated_get(dg).to_mesh()
+        T.append(BVHTree.FromPolygons([tuple(o.matrix_world @ v.co) for v in me.vertices], [tuple(p.vertices) for p in me.polygons]))
+        o.evaluated_get(dg).to_mesh_clear()
+    ut_ = []
+    for x, y in xy:
+        b = None
+        for t in T:
+            q, n, _, _ = t.ray_cast(Vector((x, y, topp)), Vector((0, 0, -1)))
+            if q is not None and (b is None or q.z > b[0].z):
+                b = (q, n if n.z > 0 else -n)
+        if b and b[1].z > brant:
+            ut_.append(b)
+    return ut_
 
 
 def kor(namn, prefix, K):

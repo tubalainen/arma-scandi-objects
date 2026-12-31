@@ -36,7 +36,7 @@ res(9, 1.05, 1.25, 3.35, 4.4, 5.0, (.070, .090), .30, krok=.006)
 res(22, 1.35, 1.60, 3.20, 3.9, 4.9, (.060, .088), .28, krok=.007)
 res(38, 1.75, 2.05, 3.05, 3.4, 4.7, (.052, .085), .24, krok=.008)
 res(20, 2.05, 2.35, 2.85, 2.3, 3.9, (.050, .075), .30, krok=.009)
-tr = d.tramat("trad", (.235, .222, .20), (.080, .073, .064), (.15, .10, .055), .80)
+tr = d.tramat("trad", (.235, .222, .20), (.080, .073, .064), (.15, .10, .055), .80, 1., .34)
 d.samla("stockar", D, tr)
 D = []
 for i in range(170):                                                        # ris och klen ved inuti, syns i öppningen
@@ -62,6 +62,39 @@ for i in range(11):
     F = [(j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k) for j in range(3) for k in range(n)]
     D.append((d.vrid(np.array(V), Matrix.Rotation(rng.uniform(0, 6.3), 4, "Z") @ Matrix.Rotation(rng.uniform(-.4, .4), 4, "X"), (x, y, z)), F, {}))
 d.samla("naver", D, naver)
+D = []
+for i in range(260):                                                        # yxflisor, barkbitar och kvistar som blev kvar när kasen restes
+    a = rng.uniform(0, 6.3)
+    r = rng.gauss(2.05, .42) if rng.random() < .7 else rng.uniform(.4, 1.6)
+    if r > 3.0:
+        continue
+    x, y, M = r * math.cos(a), r * math.sin(a), Matrix.Rotation(rng.uniform(0, 6.3), 4, "Z") @ Matrix.Rotation(rng.uniform(-.22, .22), 4, "X")
+    k = rng.random()
+    if k < .55:                                                             # flisa: ljust virke, spetsig i ändarna
+        L, B, T_ = rng.uniform(.05, .13), rng.uniform(.018, .042), rng.uniform(.004, .009)
+        V = [(-L / 2, 0, 0), (-L * .2, -B / 2, 0), (L * .3, -B / 2, 0), (L / 2, B * .2, 0), (L * .1, B / 2, 0), (-L * .3, B * .4, 0)]
+        f = rng.uniform(.0, .45)
+    elif k < .85:                                                           # barkbit
+        L, B, T_ = rng.uniform(.07, .20), rng.uniform(.03, .07), rng.uniform(.004, .008)
+        V = [(-L / 2, -B * .3, 0), (-L * .1, -B / 2, .006), (L / 2, -B * .4, 0), (L * .45, B * .4, 0), (0, B / 2, .008), (-L * .45, B * .3, 0)]
+        f = rng.uniform(.55, 1.)
+    else:
+        L = rng.uniform(.15, .55)
+        P, F, A = d.stock((-L / 2, 0, .012), (L / 2, 0, .014), rng.uniform(.004, .010), .003, rng.randrange(10 ** 6), .05, 7, 5, 0, 0.)
+        D.append((d.vrid(P, M, (x, y, .004)), F, {"fro": rng.uniform(.55, 1.)}))
+        continue
+    V = np.array([(p, q, h + T_) for p, q, h in V] + [(p, q, h) for p, q, h in V])
+    F = [(0, 1, 2, 3, 4, 5), (11, 10, 9, 8, 7, 6)] + [(j + 6, (j + 1) % 6 + 6, (j + 1) % 6, j) for j in range(6)]
+    D.append((d.vrid(V, M, (x, y, .006)), F, {"fro": f}))
+m = s.Nod("flisor")
+P, f = m.pos(), m.attr("fro")
+g = m.mix(m.ramp(f, .48, .52), m.mix(m.brus(P, 60, 4), (.185, .135, .080), (.300, .245, .165)), m.mix(m.brus(P, 60, 5), (.030, .022, .016), (.095, .068, .050)))
+d.samla("flisor", D, m.ut(m.mix(1, g, m.mix(f, (.75, .73, .70), (1.1, 1.08, 1.05)), "MULTIPLY"), .88, m.brus(P, 120, 4), .0012))
+G = []
+for i in range(60):                                                         # gräs som vuxit upp mellan stenarna
+    a, r = rng.uniform(0, 6.3), rng.uniform(1.95, 2.55)
+    G.append((r * math.cos(a), r * math.sin(a), -.01))
+d.gras("gras", G, 3, d.grasmat(), (.10, .28))
 D, LAG = [], []
 for i in range(120):                                                        # stenarna håller foten på plats
     a = rng.uniform(0, 6.3)
@@ -82,7 +115,7 @@ for P, F, A in LAG:                                                         # de
             h = max(h, q.z - p[2]) if q else h
     if h < .30:
         D.append((P + np.array((0, 0, max(0, h - .05))), F, A))
-d.samla("stenar", D, s.stenmat("stenar", .10, .95))
+d.samla("stenar", D, s.stenmat("stenar", .45, .90))
 print("klart bygge", round(time.time() - t0), "s", flush=True)
 d.kor("vardkas", "vardkas", {"snett": ((-4.6, -8.6, 1.75), (0, 0, 2.12), 52), "fram": ((0, -9.6, 1.6), (0, 0, 2.12), 52), "nara": ((1.0, -4.6, 1.6), (.1, 0, 1.15), 52), "topp": ((-2.4, -4.4, 2.2), (0, 0, 3.55), 60)})
 print("KLAR", round(time.time() - t0), "s")

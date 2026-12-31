@@ -56,11 +56,14 @@ g = m.mix(m.ma("MULTIPLY", tx, m.ma("SUBTRACT", .95, m.ma("MULTIPLY", m.ramp(m.b
 mp = m.n("Mapping")
 mp.inputs["Scale"].default_value = (18, 18, 1.1)
 m.l(Pn, mp.inputs[0])
-g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(mp.outputs[0], 1, 5), .50, .74), .45), g, m.mix(1, g, (.50, .50, .44), "MULTIPLY"))      # vattenränder
-lav = m.ma("MULTIPLY", m.ramp(m.brus(Pn, 15, 7, .66), .585, .615), m.ma("MULTIPLY", m.ramp(m.brus(Pn, 2.6, 3), .48, .60), m.ma("SUBTRACT", 1., m.ma("MULTIPLY", sl, .8))))
+g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(mp.outputs[0], 1, 5), .46, .66), .70), g, m.mix(1, g, (.40, .40, .34), "MULTIPLY"))      # vattenränder
+upp_ = m.ma("MULTIPLY", m.ramp(m.ma("ADD", sp.outputs[2], m.ma("MULTIPLY", m.brus(mp.outputs[0], .8, 4), .9, k=False), k=False), 1.85, 2.35), .55)      # mörkt av alger uppifrån kanten
+g = m.mix(upp_, g, m.mix(m.brus(Pn, 40), (.045, .046, .036), (.105, .105, .082)))
+g = m.mix(m.ma("MULTIPLY", d.spillning(m, Pn, 7, .16, .15), .85), g, (.34, .335, .30))
+lav = m.ma("MULTIPLY", m.ramp(m.brus(Pn, 15, 7, .66), .555, .585), m.ma("MULTIPLY", m.ramp(m.brus(Pn, 2.6, 3), .43, .55), m.ma("SUBTRACT", 1., m.ma("MULTIPLY", sl, .45))))
 g = m.mix(lav, g, m.mix(m.ramp(m.brus(Pn, 1.7, 2), .47, .53), (.30, .32, .26), (.36, .23, .045)))
 z = sp.outputs[2]
-g = m.mix(m.ma("MULTIPLY", m.ramp(m.ma("ADD", z, m.ma("MULTIPLY", m.brus(Pn, 6, 5), -.6, k=False), k=False), .12, -.25), .8), g, m.mix(m.brus(Pn, 40), (.030, .036, .014), (.080, .088, .036)))
+g = m.mix(m.ma("MULTIPLY", m.ramp(m.ma("ADD", z, m.ma("MULTIPLY", m.brus(Pn, 6, 5), -.7, k=False), k=False), .30, -.22), .85), g, m.mix(m.brus(Pn, 40), (.030, .036, .014), (.080, .088, .036)))
 ra = m.ma("ADD", m.ma("MULTIPLY", m.brus(Pn, 26, 7, .62), .9, k=False), m.ma("MULTIPLY", m.brus(Pn, 170, 3), .3, k=False), k=False)
 h = m.ma("SUBTRACT", m.ma("MULTIPLY", ra, m.ma("SUBTRACT", 1., m.ma("MULTIPLY", sl, .93)), k=False), m.ma("MULTIPLY", tx, .55, k=False), k=False)
 s.objekt("hall", P, F, m.ut(g, m.ma("SUBTRACT", .88, m.ma("MULTIPLY", sl, .34)), h, .012), {"slip": slip}, blender=True)
@@ -71,8 +74,8 @@ m = s.Nod("jarn")
 Pn = m.pos()
 kt, ao = d.kanter(m, .006, .01, .12), d.tatt(m, .07)
 rost = m.mix(m.brus(Pn, 34, 6), (.040, .020, .012), (.115, .054, .026))
-f_ = m.ma("ADD", m.ma("ADD", m.brus(Pn, 8, 7, .66), m.ma("MULTIPLY", kt, .16), k=False), m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao), .16), k=False)
-rk = m.ramp(f_, .57, .63)
+f_ = m.ma("ADD", m.ma("ADD", m.brus(Pn, 8, 7, .66), m.ma("MULTIPLY", kt, .19), k=False), m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao), .16), k=False)
+rk = m.ramp(f_, .545, .60)
 g = m.mix(rk, m.mix(m.brus(Pn, 12, 5), (.014, .015, .016), (.040, .041, .042)), rost)
 JARN = m.ut(g, m.ma("ADD", .50, m.ma("MULTIPLY", rk, .36)), m.ma("ADD", m.ma("MULTIPLY", m.brus(Pn, 30, 6), .7, k=False), m.ma("MULTIPLY", m.brus(Pn, 190, 3), m.ma("MULTIPLY", rk, .6), k=False), k=False), .005, .25)
 A = Falt((-.62, -.16, -.10), (.62, .16, 1.62), .0058)                       # eget läge: läggen längs z, armarna i x
@@ -143,9 +146,10 @@ g = m.mix(m.ramp(m.brus(Pn, 200, 3), .4, .6), (.10, .098, .094), (.21, .20, .19)
 g = m.mix(m.ramp(f, .30, .32), g, m.mix(m.brus(Pn, 120, 4), (.145, .100, .082), (.215, .160, .138)))
 g = m.mix(m.ramp(f, .52, .54), g, m.mix(m.brus(Pn, 60, 5), (.055, .056, .060), (.105, .106, .108)))
 g = m.mix(m.ramp(f, .74, .76), g, m.mix(m.brus(Pn, 160, 3), (.19, .180, .160), (.275, .262, .235)))
-g = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., d.tatt(m, .05)), .85), g, (.030, .030, .018))
-s_ = m.ma("MULTIPLY", m.ramp(m.brus(Pn, 7, 5), .56, .66), .5)
-g = m.mix(s_, g, (.055, .060, .026))
+g = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., d.tatt(m, .05)), .85), g, m.mix(m.brus(Pn, 14, 4), (.030, .028, .018), (.045, .056, .018)))
+g = m.mix(m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(m.brus(Pn, 34, 6, .65), .57, .60), m.ramp(m.brus(Pn, 1.9, 3), .44, .56)), m.ramp(m.upp(), .1, .5)), g, m.mix(m.brus(Pn, 60), (.22, .24, .18), (.33, .35, .27)))      # lav
+s_ = m.ma("MULTIPLY", m.ramp(m.brus(Pn, 3.4, 6), .50, .60), .78)          # mossa som brer ut sig i sjok
+g = m.mix(s_, g, m.mix(m.brus(Pn, 120, 3), (.030, .040, .012), (.080, .096, .026)))
 d.samla("strandsten", D, m.ut(g, .80, m.brus(Pn, 60, 6), .003))
 m = s.Nod("jord")
 Pn = m.pos()
@@ -153,5 +157,19 @@ bpy.ops.mesh.primitive_circle_add(vertices=64, radius=1, fill_type="NGON", locat
 bpy.context.object.scale = (RX, RY, 1)
 bpy.context.object.data.materials.append(m.ut(m.mix(m.brus(Pn, 30, 6), (.030, .024, .016), (.085, .070, .048)), .95, m.brus(Pn, 60, 5), .01))
 print("stenar", len(D), round(time.time() - t0), "s", flush=True)
+# gräs, mossa och löv i fogarna, tätast vid hällens fot och utanför kantstenen
+G = []
+for i in range(95):
+    a = rng.uniform(0, 6.3)
+    k = rng.choice(("in", "ut", "ut", "fot"))
+    if k == "fot":
+        x, y = rng.uniform(-.70, .70), rng.choice((-.215, -.24, .28))
+    else:
+        r = .90 if k == "in" else 1.085
+        x, y = (RX * r) * math.cos(a), CY + (RY * r) * math.sin(a)
+    G.append((x, y, .02 if k != "ut" else -.01))
+d.gras("gras", G, 4, d.grasmat(), (.07, .19))
+rl = random.Random(9)
+d.skrap("skrap", d.landa([o for o in bpy.data.objects if o.name.startswith("strandsten")], [((RX * .93) * q * math.cos(a), CY + (RY * .93) * q * math.sin(a)) for q, a in ((math.sqrt(rl.random()), rl.uniform(0, 6.3)) for _ in range(120))], brant=.6), 6, d.lovmat(), .35)
 d.kor("sjomansminne", "minne", {"snett": ((2.5, -5.0, 1.6), (-.02, -.2, .95), 54), "fram": ((0, -5.4, 1.5), (0, 0, .98), 54), "text": ((-.25, -2.6, 1.5), (-.02, 0, 1.22), 58), "ankare": ((1.5, -3.6, 1.35), (-.02, -.55, .42), 50)})
 print("KLAR", round(time.time() - t0), "s")

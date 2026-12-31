@@ -6,6 +6,7 @@ import bpy, math, os, random, sys, time
 from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import saga as s  # noqa: E402
+import saga_delar as sd  # noqa: E402
 V_ = (sys.argv[sys.argv.index("--") + 1:] + ["fram,snett,bak,lucka"])[0].split(",")
 STANGD = bool(os.environ.get("STANGD"))
 t0 = time.time()
@@ -14,7 +15,7 @@ rng = random.Random(8)
 
 
 # ---------------------------------------------------------------- material: målat trä som stått ute några somrar
-def farg(namn, c, slit=.5, smuts=1., slitplats=.12):
+def farg(namn, c, slit=.5, smuts=1., slitplats=.12, tak=False):
     m = s.Nod(namn)
     P = m.pos()
     sep = m.n("SeparateXYZ")
@@ -25,9 +26,34 @@ def farg(namn, c, slit=.5, smuts=1., slitplats=.12):
     ran = m.brus(mp.outputs[0], 1., 5)                                      # regnränder på höjden
     oi = m.n("ObjectInfo").outputs["Random"]
     ton = m.mix(m.ma("ADD", m.ma("MULTIPLY", m.brus(P, 2.2, 5), .7), m.ma("MULTIPLY", oi, .3)), tuple(x * .80 for x in c), tuple(min(1, x * 1.06) for x in c))
-    ton = m.mix(m.ma("MULTIPLY", m.ramp(ran, .48, .72), .30 * smuts), ton, tuple(x * y for x, y in zip(c, (.52, .50, .44))))
-    lag = m.ma("ADD", m.ma("MULTIPLY", sep.outputs[2], 1., k=False), m.ma("MULTIPLY", m.brus(P, 6, 5), -.45, k=False), k=False)
-    ton = m.mix(m.ma("MULTIPLY", m.ramp(lag, .42, .05), .62 * smuts), ton, (.085, .080, .050))      # stänk och grönt nederst
+    nn = m.n("SeparateXYZ")
+    m.l(m.n("NewGeometry").outputs["Normal"], nn.inputs[0])
+    if smuts > .5:                                                          # blekt på solsidan (vänster) och framåt: matt och krämig, i stora sjok
+        so = m.ma("MAXIMUM", m.ramp(m.ma("SUBTRACT", 0., nn.outputs[0], k=False), .35, .9), m.ma("MULTIPLY", m.ramp(m.ma("SUBTRACT", 0., nn.outputs[1], k=False), .5, .9), .45))
+        ton = m.mix(m.ma("MULTIPLY", m.ma("MULTIPLY", so, m.ramp(m.brus(P, 1.3, 4), .34, .62)), .52), ton, tuple(.55 * x + .45 * (.33 * sum(c) + .10) for x in c))
+        ton = m.mix(m.ramp(oi, .80, .84), ton, m.mix(1, ton, (.84, .83, .80), "MULTIPLY"))      # enstaka brädor har åldrats annorlunda
+    ton = m.mix(m.ma("MULTIPLY", m.ramp(ran, .48, .72), .34 * smuts), ton, tuple(x * y for x, y in zip(c, (.52, .50, .44))))
+    if smuts > .5 and not tak:                                              # rinnmärken: under takfoten, under fönsterbänkarna och under beslagen
+        vag = m.ramp(m.ma("ABSOLUTE", nn.outputs[2]), .5, .3)
+        zb = m.ma("ADD", sep.outputs[2], m.ma("MULTIPLY", m.brus(mp.outputs[0], 1.4, 3), .5, k=False), k=False)
+        under = m.ramp(zb, 1.95, 2.45)
+        bank = m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(sep.outputs[2], .55, 1.02), m.ramp(sep.outputs[2], 1.09, 1.05)), m.ma("MULTIPLY", m.ramp(m.ma("ABSOLUTE", m.ma("SUBTRACT", sep.outputs[1], .10, k=False), k=False), .47, .40), m.ramp(m.ma("ABSOLUTE", nn.outputs[0]), .5, .8)))
+        rr = m.ma("MULTIPLY", m.ma("MULTIPLY", sd.drag(m, P, (34, 34, .9), .45, .60), vag), m.ma("MAXIMUM", under, bank))
+        ton = m.mix(m.ma("MULTIPLY", rr, .62 * min(1, smuts)), ton, (.105, .092, .062))
+    if tak:                                                                 # plåttaket: ränder nedför fallet, matta blekta fält, lav och barrsmuts vid takfoten
+        q_ = m.n("Mapping")
+        q_.inputs["Scale"].default_value = (1.3, 24, 1.3)
+        m.l(P, q_.inputs[0])
+        rt = m.brus(q_.outputs[0], 1., 5)
+        ton = m.mix(m.ma("MULTIPLY", m.ramp(rt, .47, .66), .50), ton, (.070, .042, .034))
+        ton = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 1.5, 5), .46, .66), .45), ton, (.235, .130, .108))
+        ned_ = m.ramp(m.ma("ADD", sep.outputs[2], m.ma("MULTIPLY", rt, .7, k=False), k=False), 2.75, 2.25)
+        ton = m.mix(m.ma("MULTIPLY", ned_, .55), ton, (.070, .066, .040))
+        lv = m.ma("MULTIPLY", m.ramp(m.brus(P, 20, 6, .65), .60, .63), m.ramp(m.brus(P, 2., 3), .46, .60))
+        ton = m.mix(lv, ton, (.27, .28, .20))
+    else:
+        zk = m.ma("SUBTRACT", sep.outputs[2], .18, k=False)
+        ton = m.mix(m.ma("MULTIPLY", sd.stank(m, P, .62, 62, zk), min(.78, .60 * smuts)), ton, m.mix(m.brus(P, 9, 4), (.090, .072, .046), (.070, .076, .038)))      # jordstänk och alger nederst
     ao = m.n("AmbientOcclusion")
     ao.inputs["Distance"].default_value = .06
     ton = m.mix(m.ma("MULTIPLY", m.ramp(ao.outputs["AO"], .85, .35), .50), ton, tuple(x * .30 for x in c))      # smuts i hörn och fogar
@@ -68,9 +94,53 @@ GUL = farg("gul", (.53, .40, .185), .85, 1.35)
 LIST = farg("list", (.43, .39, .29), 1.05, 1.35)
 GRON = farg("gron", (.105, .165, .115), .95, 1.2)
 INNE = farg("inne", (.47, .44, .34), .1, .3)
-TAK = farg("tak", (.165, .062, .045), .15, .8)
+TAK = farg("tak", (.150, .060, .045), .15, .8, tak=True)
 GRA = enkel("gra", (.10, .09, .075), (.23, .21, .175), .85)
-STEN = s.stenmat("plint", .2)
+
+
+def nott(namn, a, b, mitt, bredd, sten=False):
+    """Gångyta: ljusare och slät där folk står (mitt = (x, y), bredd i meter), mörk och jordig i hörn och kanter."""
+    m = s.Nod(namn)
+    P = m.pos()
+    oi = m.n("ObjectInfo").outputs["Random"]
+    q = m.n("Mapping")
+    q.inputs["Scale"].default_value = (60, 60, 60) if sten else (2.2, 60, 60)
+    m.l(P, q.inputs[0])
+    ad = m.brus(q.outputs[0], 1., 5)
+    g = m.mix(m.ramp(ad, .32, .68), a, b)
+    g = m.mix(1, g, m.mix(oi, (.78, .76, .73), (1.08, 1.06, 1.02)), "MULTIPLY")
+    sp = m.n("SeparateXYZ")
+    m.l(P, sp.inputs[0])
+    dx, dy = (m.ma("DIVIDE", m.ma("SUBTRACT", sp.outputs[i], mitt[i], k=False), bredd[i], k=False) for i in (0, 1))
+    av = m.ma("SQRT", m.ma("ADD", m.ma("MULTIPLY", dx, dx, k=False), m.ma("MULTIPLY", dy, dy, k=False), k=False), k=False)
+    gang = m.ramp(m.ma("ADD", av, m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(P, 4, 5), .5, k=False), 1.1, k=False), k=False), 1.05, .45)
+    g = m.mix(m.ma("MULTIPLY", gang, .62), g, m.mix(ad, (.215, .190, .150), (.335, .300, .245)))
+    jord = m.ma("MULTIPLY", m.ma("SUBTRACT", 1., gang), m.ramp(m.brus(P, 7, 6), .40, .64))
+    ao = sd.tatt(m, .07)
+    g = m.mix(m.ma("MULTIPLY", m.ma("MAXIMUM", m.ma("MULTIPLY", jord, .60), m.ma("SUBTRACT", 1., ao)), .85), g, (.058, .048, .032))
+    fot_ = m.ma("MULTIPLY", m.ramp(m.brus(P, 11, 3), .585, .62), m.ramp(m.brus(P, 48, 3), .42, .56))      # torkad lera från skor
+    g = m.mix(m.ma("MULTIPLY", fot_, .55), g, (.120, .092, .060))
+    return m.ut(g, m.ma("SUBTRACT", .90, m.ma("MULTIPLY", gang, .22)), ad, .0016)
+
+
+GOLV = nott("golv", (.095, .086, .070), (.215, .195, .160), (-.12, -1.12), (.85, .42))
+STEG = nott("steg", (.110, .106, .100), (.225, .215, .200), (.0, -1.55), (.42, .17), True)
+m = s.Nod("disk")                                                           # disken: avtorkad men märkt av ringar, droppar och nött framkant
+P = m.pos()
+sp_ = m.n("SeparateXYZ")
+m.l(P, sp_.inputs[0])
+g = m.mix(m.brus(P, 6, 5), (.36, .325, .245), (.46, .425, .330))
+rg_ = m.cell(P, 7.5)
+g = m.mix(m.ma("MULTIPLY", m.ma("MULTIPLY", m.ramp(rg_, .27, .285), m.ramp(rg_, .325, .31)), .50), g, (.20, .125, .070))      # ringar efter bägare
+g = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 34, 4), .62, .66), .45), g, (.24, .105, .085))      # droppar
+nt = m.ramp(m.ma("ADD", sp_.outputs[1], m.ma("MULTIPLY", m.brus(P, 13, 6), .16, k=False), k=False), -1.03, -1.10)
+nt = m.ma("MAXIMUM", nt, m.ma("MULTIPLY", sd.kanter(m, .006, .01, .10), m.ramp(m.brus(P, 9, 5), .40, .55)))
+q_ = m.n("Mapping")
+q_.inputs["Scale"].default_value = (60, 3, 60)
+m.l(P, q_.inputs[0])
+g = m.mix(m.ma("MULTIPLY", nt, .85), g, m.mix(m.brus(q_.outputs[0], 1., 5), (.135, .110, .080), (.270, .225, .165)))
+DISK = m.ut(g, m.ma("ADD", .42, m.ma("MULTIPLY", nt, .35)), m.brus(P, 40, 5), .0008)
+STEN = s.stenmat("plint", .35)
 JARN = enkel("jarn", (.03, .03, .03), (.075, .065, .055), .5, .6)
 FRYS = enkel("frys", (.34, .35, .33), (.44, .45, .42), .35)
 RAN = enkel("ran", (.33, .19, .075), (.48, .30, .13), .8, sk=40)
@@ -82,7 +152,7 @@ BIL = s.Nod("skylt")
 ti = BIL.n("TexImage")
 ti.image = bpy.data.images.load(s.UTB + "/prislista.png")                      # python tools/miljo/glasskiosk_skylt.py gör den
 P_ = BIL.pos()
-BIL = BIL.ut(BIL.mix(BIL.ma("MULTIPLY", BIL.ramp(BIL.brus(P_, 9, 6), .42, .75), .28), ti.outputs[0], (.20, .17, .11)), .55)
+BIL = BIL.ut(BIL.mix(BIL.ma("MULTIPLY", BIL.ramp(BIL.brus(P_, 9, 6), .42, .70), .40), ti.outputs[0], (.20, .17, .11)), .55)
 
 
 # ---------------------------------------------------------------- byggstenar
@@ -179,9 +249,9 @@ for x in (-BX, BX):
     lada(x - .05, x + .05, YV, YB, .10, GO - .03, GRON)
 for i in range(6):                                                          # verandans golv: tiljor
     y = YV - .10 + i * .112
-    lada(-BX - .07, BX + .07, y, y + .106, GO - .03, GO + rng.uniform(-.002, .002), GRA)
+    lada(-BX - .07, BX + .07, y, y + .106, GO - .03, GO + rng.uniform(-.002, .002), GOLV)
 lada(-BX, BX, YF, YB, GO - .03, GO, GRA)
-lada(-.62, .62, YV - .42, YV - .12, -.40, .125, STEN, None, .025)           # trappsten
+lada(-.62, .62, YV - .42, YV - .12, -.40, .125, STEG, None, .025)           # trappsten
 
 
 # ---------------------------------------------------------------- väggar: stående panel med täcklister
@@ -344,7 +414,7 @@ for x in (-.36, .36):
     lada(x - .012, x + .012, YV - .062, YV - .05, 2.22, 2.31, JARN)
 
 # ---------------------------------------------------------------- luckan: övre halvan fälls upp, nedre fälls ned till disk
-def halva(M, h):
+def halva(M, h, inne=None):
     """Luckhalva i ritningens x 0..B, y 0..h; utsidan mot +z."""
     B = OX1 - OX0 - .012
     n = 9
@@ -352,7 +422,7 @@ def halva(M, h):
         lada(i * B / n + .001, (i + 1) * B / n - .001, 0, h, 0, .020, GUL, M, .002)
     for a, b, c, d in ((0, B, 0, .06), (0, B, h - .06, h), (0, .07, 0, h), (B - .07, B, 0, h)):
         lada(a, b, c, d, .019, .036, GRON, M)
-    lada(0, B, .0, h, -.004, 0, INNE, M, 0)
+    lada(0, B, .0, h, -.004, 0, inne or INNE, M, 0)
     for x in (.18, B - .18):
         lada(x - .016, x + .016, .02 if h > .465 else .02, h * .72, .036, .041, JARN, M, .001)
 
@@ -372,7 +442,7 @@ def luckan(STANGD):
         halva(ram(Vector((xl, YF - .035, OZ1 - .01)) + d * hU, (1, 0, 0), -d), hU)
         for x in (OX0 + .06, OX1 - .06):                                        # stag
             bom((x, YF - .02, OZ1 - .30), Vector((x, YF - .035, OZ1 - .03)) + d * (hU - .06), .012, .012, JARN)
-        halva(ram((xl, YF - .035 - hN, OZ0 - .012), (1, 0, 0), (0, 1, 0)) @ Matrix.Diagonal((1, 1, -1, 1)), hN)
+        halva(ram((xl, YF - .035 - hN, OZ0 - .012), (1, 0, 0), (0, 1, 0)) @ Matrix.Diagonal((1, 1, -1, 1)), hN, DISK)
         for x in (OX0 + .14, OX1 - .14):
             konsol(ram((x, YF - .03, OZ0 - .052), (0, -1, 0), (0, 0, 1)), .36)
     for o in set(bpy.data.objects) - fore:
@@ -382,7 +452,7 @@ def luckan(STANGD):
 BADE = bool(os.environ.get("BADE"))                                         # båda lägena i samma fil, till saga_spel.py
 for q in (False, True) if BADE else (STANGD,):
     luckan(q)
-lada(OX0, OX1, YF - .02, YF + .16, OZ0 - .035, OZ0 - .008, GRA)
+lada(OX0, OX1, YF - .02, YF + .16, OZ0 - .035, OZ0 - .008, DISK)
 # ---------------------------------------------------------------- prislistan och en liten blombräda utan blommor
 SW, SH = .60, .84
 SM = ram((.70, YF - .030, 1.52), (1, 0, 0), (0, 0, 1))
@@ -512,6 +582,21 @@ if not STANGD:                                                              # p�
         svarvad([(.001, -.066), (.0035, -.064), (.031, .042), (.0345, .045), (.0345, .060), (.031, .060), (.001, .0)], x, YF - .24, OZ0 + .065, RANN, 24)
 for o in set(bpy.data.objects) - fore_:
     o.name = "oppen_" + o.name
+# ---------------------------------------------------------------- löv och barr som blåst in: hörnen, längs väggen, trappstenen, takfoten. Inget där folk går
+rl = random.Random(31)
+SK = sd.lovmat()
+PL = []
+for i in range(150):                                                        # verandans hörn och längs väggen, tätast i vinkeln
+    sx = rl.choice((-1, -1, 1))
+    a, c = rl.random() ** 2.2, rl.random() ** 2.2
+    PL.append(((sx * (BX - .05 - a * .62), YF - .04 - c * .34, GO + .002), (0, 0, 1)))
+for i in range(26):
+    PL.append(((rl.uniform(-.60, .60), YV - .15 - rl.random() ** 1.6 * .10, .126), (0, 0, 1)))
+for i in range(70):                                                         # taket: vid falsarna och nere vid takfoten
+    sx, t = rl.choice((-1, 1)), 1 - rl.random() ** 2.0 * .8
+    y = YF2 + (YB2 - YF2) * rl.randint(1, N - 1) / N + rl.choice((-1, 1)) * rl.uniform(.014, .040)
+    PL.append(((sx * Lt * ct * t * .985, y, NOCK + .064 - Lt * st * t * .985), (sx * st, 0, ct)))
+sd.skrap("skrap", PL, 5, SK, .45)
 L = bpy.data.objects.new("inne", bpy.data.lights.new("inne", "AREA"))
 L.data.energy, L.data.size, L.location = 9, .6, (-.2, .2, 2.2)
 S.collection.objects.link(L)

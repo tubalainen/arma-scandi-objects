@@ -27,11 +27,15 @@ def kalk(namn, vit):
         k = m.mix(m.brus(P, 3.2, 5), (.255, .245, .215), (.36, .35, .315))
         k = m.mix(m.ma("MULTIPLY", m.ramp(m.brus(P, 11, 6), .44, .70), .55), k, (.165, .158, .128))
         k = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao), .8), k, (.20, .19, .15))
+        k = m.mix(m.ma("MULTIPLY", d.drag(m, P, (15, 15, .95), .46, .66), .62), k, (.128, .122, .092))      # rinnmärken
         g = m.mix(kvar, g, k)
+        fog = m.ma("MULTIPLY", m.ma("SUBTRACT", 1., d.tatt(m, .17)), m.ramp(m.brus(P, 4.2, 5), .36, .56))      # mossa och jord i fogarna
+        g = m.mix(m.ma("MULTIPLY", m.ramp(fog, .28, .52), .88), g, m.mix(m.brus(P, 70, 4), (.026, .034, .012), (.082, .094, .028)))
+        g = m.mix(m.ma("MULTIPLY", d.spillning(m, P, 5.5, .15, .15), .8), g, (.37, .365, .33))
         h = m.ma("ADD", h, m.ma("MULTIPLY", kvar, .35, k=False), k=False)
-    alg = m.ma("MULTIPLY", m.ramp(m.ma("ADD", z, m.ma("MULTIPLY", m.brus(P, 5, 5), -.7, k=False), k=False), .22, -.18), .75)
+    alg = m.ma("MULTIPLY", m.ramp(m.ma("ADD", z, m.ma("MULTIPLY", m.brus(P, 5, 5), -.7, k=False), k=False), .40, -.16), .85)
     g = m.mix(alg, g, m.mix(m.brus(P, 30), (.030, .036, .014), (.085, .092, .038)))
-    lav = m.ma("MULTIPLY", m.ramp(m.brus(P, 24, 7, .66), .60, .635), m.ma("MULTIPLY", m.ramp(m.brus(P, 2.4, 3), .50, .62), m.ramp(m.upp(), -.1, .5)))
+    lav = m.ma("MULTIPLY", m.ramp(m.brus(P, 24, 7, .66), .565, .60), m.ma("MULTIPLY", m.ramp(m.brus(P, 2.4, 3), .45, .57), m.ramp(m.upp(), -.3, .3)))
     g = m.mix(lav, g, m.mix(m.ramp(m.brus(P, 1.6, 2), .47, .53), (.27, .29, .23), (.36, .22, .035)))
     return m.ut(g, .92, h, .012)
 
@@ -82,5 +86,11 @@ for i in range(34):                                                         # l�
     L.append((d.vrid(P, Matrix.Rotation(rng.uniform(0, 6), 4, "Z") @ Matrix.Rotation(rng.uniform(-.3, .3), 4, "X"), (r * math.cos(a), r * math.sin(a), w * .10)), F, {"fro": rng.random()}))
 d.samla("fot", L, kalk("gra", False))
 print("stenar", len(D), "varv", varv, round(time.time() - t0), "s", flush=True)
+G = []
+for i in range(80):                                                         # gräs mellan stenarna vid foten, några strån uppe i fogarna
+    a = rng.uniform(0, 6.3)
+    r = R0 + rng.uniform(-.02, .34)
+    G.append((r * math.cos(a), r * math.sin(a), -.01))
+d.gras("gras", G, 8, d.grasmat(), (.09, .26))
 d.kor("kummel", "kummel", {"snett": ((-3.0, -5.6, 1.7), (0, 0, 1.12), 55), "nara": ((.9, -2.6, 1.5), (.05, 0, 1.25), 60), "fram": ((0, -6.6, 1.5), (0, 0, 1.12), 55), "fot": ((1.9, -2.4, .9), (.25, -.3, .35), 50)})
 print("KLAR", round(time.time() - t0), "s")

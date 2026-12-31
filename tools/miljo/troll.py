@@ -2,10 +2,11 @@ r"""Skogstroll i sten och rot (ärende 17): eget verk. Ett rotvälte som vuxit �
 
     blender.exe -b --factory-startup --python tools\miljo\troll.py -- [bilder]
 Bygger i (x, y upp, z fram). H = nätets steg, PROV = bildkvalitet."""
-import math, os, sys, time
+import bpy, math, os, random, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import saga as s  # noqa: E402
+import saga_delar as sd  # noqa: E402
 from form import Falt, brus3  # noqa: E402
 V_ = (sys.argv[sys.argv.index("--") + 1:] + ["fram,snett,sida,ansikte"])[0].split(",")
 H = float(os.environ.get("H", .011))
@@ -233,7 +234,10 @@ ved = m.mix(m.ma("MULTIPLY", m.ma("SUBTRACT", 1., ao.outputs["AO"]), .8), ved, (
 lav = m.ma("MULTIPLY", m.ramp(m.brus(Pp, 16, 6, .65), .60, .64), m.ramp(m.brus(Pp, 2.1, 2), .5, .6))
 ved = m.mix(lav, ved, (.30, .33, .25))
 h = m.ma("ADD", m.ma("MULTIPLY", fin, 1., k=False), m.ma("MULTIPLY", fin2, .45, k=False), k=False)
+fuk = m.ramp(m.ma("ADD", sd.zled(m, Pp), m.ma("MULTIPLY", m.brus(Pp, 6, 5), -.4, k=False), k=False), .16, -.18)      # mörkt och fuktigt närmast marken
+ved = m.mix(m.ma("MULTIPLY", fuk, .75), ved, m.mix(m.brus(Pp, 30), (.022, .018, .011), (.050, .050, .022)))
 f_, h_, _ = s.mossa(m, ved, h, .25, .62)
+f_ = m.mix(m.ma("MULTIPLY", sd.spillning(m, Pp, 6.5, .09, .13), .75), f_, (.36, .355, .32))
 ROT = m.ut(f_, .82, h_, .014)
 OGA = s.Nod("oga")
 OGA = OGA.ut(OGA.mix(OGA.brus(OGA.pos(), 60, 4), (.010, .009, .008), (.050, .046, .040)), .95, OGA.brus(OGA.pos(), 90, 4), .004)
@@ -298,6 +302,10 @@ for x, y, z in ((-.100, 1.676, .186), (.232, 1.714, .168)):
         q_.co *= .92 + .16 * float(brus3(np.array([[n_.x * .8 + x * 9, n_.y * .8, n_.z * .8]], np.float32), 1.3, 7, 2)[0])
     o.scale = (1.1, .8, .78)
     o.data.shade_smooth(), o.data.materials.append(OGA)
+rl = random.Random(6)
+YT = sd.landa([bpy.data.objects["troll"], bpy.data.objects["block"]], [(rl.uniform(-1.05, 1.05), rl.uniform(-1.0, .75)) for _ in range(900)], brant=.80)
+sd.skrap("skrap", [q for q in YT if q[0].z > .05][:190], 12, sd.lovmat(), .62)      # löv och barr som lagt sig på axlarna, armarna och stenen
+sd.gras("gras", [(r * math.cos(a), -.05 + r * math.sin(a) * .85, -.01) for r, a in ((rl.uniform(.85, 1.35), rl.uniform(0, 6.3)) for _ in range(48))], 5, sd.grasmat(), (.09, .25))
 bpy.ops.wm.save_as_mainfile(filepath=s.UTB + "/troll.blend", compress=True)
 K = {"fram": ((0, -6.2, 1.65), (0, 0, 1.10), 50), "snett": ((3.0, -5.0, 1.7), (0, 0, 1.08), 50), "sida": ((-5.9, -1.4, 1.7), (0, 0, 1.08), 50), "ansikte": ((.35, -2.7, 1.72), (.04, 0, 1.55), 62), "bak": ((-1.6, 5.8, 1.8), (0, 0, 1.08), 50)}
 for v in V_:
