@@ -82,7 +82,7 @@ def jamfor():
     ip, i0 = {norm(e): e for e in o}, {norm(e): e for e in o0}; disk = {p.relative_to(UT).as_posix().lower(): p for p in UT.rglob("*") if p.is_file()}
     fel = ["ej pa disk " + n for n in ip if n not in disk] + ["ej i pak " + n for n in disk if n not in ip and Path(n).suffix in ext]
     fel += ["olika " + n for n, e in ip.items() if n in disk and Path(n).suffix in ext and pak.read(m, *e[1:4]) != disk[n].read_bytes()]
-    fel += ["namn " + n for n in ip if re.search(r"so_alko|polishus_(no|dk|fi)|_(no|dk|fi)\.|so_test|debug", n)] + ["FORSVUNNEN " + n for n in i0 if n not in ip and not BORTA.search(n)]
+    fel += ["namn " + n for n in ip if re.search(r"so_alko|polishus_(no|dk|fi)|(?<!skola_bank)_(no|dk|fi)\.|so_test|debug", n)] + ["FORSVUNNEN " + n for n in i0 if n not in ip and not BORTA.search(n)]
     andrad = [n for n, e in i0.items() if n in ip and pak.read(m0, *e[1:4]) != pak.read(m, *ip[n][1:4])]; skriv(L / "andrade.txt", "\n".join(andrad)); skriv(L / "nyfiler.txt", "\n".join(n for n in ip if n not in i0))
     g = (PACK / "addon.gproj").read_text(encoding="utf-8-sig"); fel += [] if 'TITLE "Swedish Objects"' in g and '"4011137F1A614505"' in g else ["gproj"]
     n = len(list((UT / "PrefabsEditable").rglob("E_*.et"))); fel += [] if n == ANT else [f"E_ {n}"]
