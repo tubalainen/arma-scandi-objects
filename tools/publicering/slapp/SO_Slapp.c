@@ -141,8 +141,37 @@ class SO_Slapp
 			Say("DEL " + sida + " " + namn + " " + n.ToString() + " " + k);
 	}
 
+	// allt som står för sig självt på provytan. BAS = före utsättningen, KVAR = när allt är borttaget: skillnaden är delar som blev kvar
+	static void Rester(string sort, string sida)
+	{
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesByAABB("1385 -50 2690", "@HORN@", Samla);
+		int n;
+		foreach (IEntity e : s_aFunna)
+		{
+			if (e.GetParent() || !e.GetVObject() || ChimeraCharacter.Cast(e) || e.ClassName() == "Tree")
+				continue;
+			string s;
+			if (e.GetPrefabData())
+				s = e.GetPrefabData().GetPrefabName();
+			if (s.IsEmpty())
+				s = e.GetVObject().GetResourceName();
+			s = FilePath.StripPath(s);
+			s.Replace(" ", "_");
+			vector p = e.GetOrigin();
+			Say(sort + " " + sida + " " + p[0].ToString(-1, 1) + " " + p[2].ToString(-1, 1) + " " + s);
+			n++;
+		}
+		Say(sort + "KLAR " + sida + " " + n.ToString());
+	}
+
 	static void Bild(string sida, int fas)
 	{
+		if (fas == 40)
+		{
+			Rester("KVAR", sida);
+			return;
+		}
 		foreach (int i, string s : OBJ)
 		{
 			array<string> v = Rad(i);
@@ -199,6 +228,7 @@ class SO_Slapp
 
 	static void Satt()
 	{
+		Rester("BAS", "SERVER");
 		foreach (int i, string s : OBJ)
 		{
 			array<string> v = Rad(i);
@@ -280,7 +310,8 @@ class SO_Slapp
 			}
 			TaBortPlatser();
 			s_aEnt.Clear();
-			GetGame().GetCallqueue().CallLater(Satt4, 3000, false);
+			GetGame().GetCallqueue().CallLater(Kvar, 6000, false);
+			GetGame().GetCallqueue().CallLater(Satt4, 8000, false);
 			return;
 		}
 		foreach (int i, IEntity e : s_aEnt)
@@ -309,6 +340,19 @@ class SO_Slapp
 				if (ed)
 					ed.Delete(false, false);
 			}
+		}
+	}
+
+	static void Kvar()
+	{
+		Rester("KVAR", "SERVER");
+		array<int> sp = {};
+		GetGame().GetPlayerManager().GetPlayers(sp);
+		foreach (int id : sp)
+		{
+			SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerManager().GetPlayerController(id));
+			if (pc)
+				pc.SO_SlBild(40);
 		}
 	}
 

@@ -1,11 +1,11 @@
-"""1.0.12: python slapp.py <steg,...> under ko-namnet nordic-publik. torr = bara provaddonet."""
+"""Slapp av modden: python tools/publicering/slapp/slapp.py <steg,...> fran ett eget arbetstrad i .tmp/<namn>/repo, under ko-namnet nordic-publik. torr = bara provaddonet."""
 import hashlib, os, re, shutil, subprocess, sys, time
 from pathlib import Path
-L = Path(__file__).resolve().parents[1]; R = L / "repo"; S = L.parents[1]; KIT = Path("Q:/Claude/workbench-api-baseline/tools"); WBQ = Path("Q:/Claude/wb"); Q = WBQ / "queue.txt"
+R = Path(__file__).resolve().parents[3]; L = R.parent; S = L.parents[1]; KIT = Path("Q:/Claude/workbench-api-baseline/tools"); WBQ = Path("Q:/Claude/wb"); Q = WBQ / "queue.txt"
 os.environ["WBB_LOCK"] = str(WBQ / "wb.lock"); os.environ["PYTHONIOENCODING"] = "utf-8"
 sys.path[:0] = [str(KIT), str(R / "tools/utstallning"), str(R / "tools/publicering"), str(R / "tools/mpprov")]
 sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytecode = True
-import wb, pak
+import wb, pak, fonster
 ME = "nordic-publik" if sys.argv[1:2] == ["publicera"] else "nordic-publik-prov"; PY = sys.executable; MOD = R / "mod/SkandinaviskaObjekt"; UT = R / ".tmp/publik/SkandinaviskaObjekt"; PACK = R / ".tmp/publik_packad/SkandinaviskaObjekt"; GAMMAL = S / ".tmp/publik_packad/SkandinaviskaObjekt"
 P = L / "prov"; GUID, VARLD = "5A07E57A11D1DB10", "5A07E57A11D1DB11"
 VER = "1.0.12"; ANT = 460; FORRA = "8148216"
@@ -44,13 +44,13 @@ def objekt():
         flytt = not rad[r] and bool(rr(r) < 25 and re.search("Flaggstang|Fontan|Forskol|Fyr|Jakt|Nat|Musik|Damm|Svards|Tegel|Kiosk|kiosk|Brunn|Verkstad_02", nam(r))); b = 2 * rr(r) + 5 + 9 * flytt
         if x + b > 1700: x, z, h = 1395.0, z + h, 0.0
         ut.append(f"{nam(r)} {r} {x + rr(r) + 2:.0f} {z + rr(r) + 2:.0f} {rr(r) if rad[r] else min(max(3, rr(r) * .6), 14):.0f} {2 if rad[r] else int(flytt)} {rad[r]}"); x += b; h = max(h, 2 * rr(r) + 5)
-    print("yta", 1395, 2700, "till z", z + h); return ut
+    objekt.z = z + h; print("yta", 1395, 2700, "till z", z + h); return ut
 
 def torr():
     import utstallning as U
     o = objekt(); src = P / "SO_Slapp"; shutil.rmtree(src, ignore_errors=True)
     skriv(src / "addon.gproj", f'GameProject {{\n ID "SO_Slapp"\n GUID "{GUID}"\n TITLE "Slapprov"\n Dependencies {{\n  "58D0FB3206B6F859"\n  "4011137F1A614505"\n }}\n}}\n')
-    skriv(src / "Scripts/Game/SO_Slapp.c", ren(L / "kod/SO_Slapp.c").replace("@OBJ@", ",\n".join(f'"{x}"' for x in o)).replace("@GUBBPLATS@", "1390 0 2800"))
+    skriv(src / "Scripts/Game/SO_Slapp.c", ren(Path(__file__).with_name("SO_Slapp.c")).replace("@OBJ@", ",\n".join(f'"{x}"' for x in o)).replace("@GUBBPLATS@", "1390 0 2800").replace("@HORN@", f"1715 400 {objekt.z + 10:.0f}"))
     k = "".join(f"  ENTResourceClass {k}{'' if k == 'PC' else ' : PC'} {{\n  }}\n" for k in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     skriv(src / "Worlds/SO_Slapp.ent", f'SubScene {{\n Parent "{U.GM}"\n}}\n'); skriv(src / "Worlds/SO_Slapp.ent.meta", f'MetaFileClass {{\n Name "{{{VARLD}}}Worlds/SO_Slapp.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(src / "Worlds/SO_Slapp_Layers/default.layer", "")
     print(len(o), "objekt i provet,", len(nya()), "nya"); return True
@@ -95,19 +95,6 @@ def gm():
     t = r.stdout; f = R / ".tmp/gmmeny/spel_console.log"; c = f.read_text(encoding="utf-8", errors="replace") if f.exists() else "SCRIPT    (E)"; m = re.search(r"GMT resultat (\d+) av (\d+)", t)
     ok = bool(m and m[1] == m[2] and "GMT tab count OK" in t and "BEROENDE OK" in t and "SPEL KLART" in t and "SCRIPT    (E)" not in c); print("GM", "GODKANT" if ok else "FOLL", m and m[0]); return ok
 
-def spelfonster():
-    """Spelklienter som ar oppna pa datorn, aven agarens och andra tradars. Workbench och den dedikerade servern raknas inte."""
-    ut = subprocess.run(["tasklist", "/NH", "/FO", "CSV"], capture_output=True, text=True, errors="replace", check=True).stdout
-    return [r for r in ut.splitlines() if re.match(r'"ArmaReforger(?!Workbench|Server)', r, re.I)]
-
-def vanta_fonster(tid=600):
-    """Hogst ett spelfonster at gangen (agaren 2026-12-31): vanta tills inget ar oppet. Stanger aldrig nagon annans."""
-    t0 = time.time()
-    while f := spelfonster():
-        if time.time() - t0 > tid: print("ett annat spelfonster ar oppet, avstar:", f, flush=True); return False
-        time.sleep(2)
-    return True
-
 SIDOR = {"server": "SERVER", "klient1": "KLIENT1", "server2": "SERVER2", "klient2": "KLIENT2"}
 def las(bas, n):
     """Loggen med varvets egna sidnamn: spelaren ar nummer 1 i bada varven."""
@@ -122,7 +109,7 @@ def nat():
     logg = lambda n: wb.console_log(prof[n])
     def start(n, exe, extra):
         prof[n] = bas / n; prof[n].mkdir(parents=True)
-        procs[n] = subprocess.Popen([str(exe), *extra, "-profile", str(prof[n]), "-addonsDir", f"{P / 'packad'},{PACK.parent}", "-addons", GUID, "-soSlapp"], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
+        procs[n] = fonster.starta([str(exe), *extra, "-profile", str(prof[n]), "-addonsDir", f"{P / 'packad'},{PACK.parent}", "-addons", GUID, "-soSlapp"], cwd=exe.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); print(time.strftime("%H:%M:%S"), n, "pid", procs[n].pid, flush=True)
     def vanta(n, ok, tid):
         t0 = time.time()
         while time.time() - t0 < tid and all(p.poll() is None for p in procs.values()):
@@ -135,8 +122,8 @@ def nat():
             start(srv, M.SRV, ["-server", "Worlds/SO_Slapp.ent", "-maxFPS", "60"])
             if not vanta(srv, r"\[SO\] SL start server", 180): print("servern startade inte\n", logg(srv)[-3000:]); return False
             time.sleep(10)
-            if not vanta_fonster(): fel.append(n + " startades inte: ett annat spelfonster var oppet"); break
-            start(n, M.SPEL, ["-client", "-window", "-screenwidth", "960", "-screenheight", "540", "-noSound", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n])
+            try: start(n, M.SPEL, ["-client", "-window", "-screenwidth", "960", "-screenheight", "540", "-noSound", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n])
+            except fonster.Upptaget as x: fel.append(f"{n} startades inte: {x}"); break
             if not vanta(n, "SL KLIENT redo|Client event Disconnected|RplCreationError", 480) or "KLIENT redo" not in logg(n): fel.append(n + " blev inte redo"); break
             if not vanta(srv, "SL SERVER ALLT KLART", 420): fel.append("faserna blev inte klara for " + n); break
             time.sleep(5); fel += [m + " avslutades" for m, p in procs.items() if p.poll() is not None]
@@ -162,8 +149,21 @@ def kand(o, x, D):
     if o in FONTAN: return int(k1[0]) - int(s[0]) == 1 and k1[1] == s[1]
     d = {k: v.get("KLIENT1", 0) - v.get("SERVER", 0) for (h, k), v in D.items() if h == o and v.get("KLIENT1", 0) != v.get("SERVER", 0)}
     return bool(d) and all(OFARLIG.search(k) for k in d) and int(k1[0]) - int(s[0]) == sum(d.values())
+def kvar(bas):
+    """Delar som star kvar nar Game Master har tagit bort allt (fas 4): lossa barn utan Hierarchy. Jamfors med det som stod dar fore utsattningen."""
+    ut, plats = [], [(float(v[2]), float(v[3]), v[0]) for v in re.findall(r'"([^"\n]+)"', ren(P / "SO_Slapp/Scripts/Game/SO_Slapp.c")) for v in [v.split()] if len(v) == 7 and v[1][0] == "{"]
+    for srv, n in (("server", "klient1"), ("server2", "klient2")):
+        if not (bas / srv).exists(): continue
+        fore = set(re.findall(r"SL BAS SERVER (\S+ \S+ \S+)", wb.console_log(bas / srv)))
+        for k in (srv, n):
+            t = wb.console_log(bas / k); M = {}
+            if "SL KVARKLAR" not in t: ut.append(f"{k}: raknade inte delar som blir kvar"); continue
+            for x in re.findall(r"SL KVAR \S+ (\S+ \S+ \S+)", t):
+                if x not in fore: a, c, d = x.split(); nara = min(plats, key=lambda q: (q[0] - float(a)) ** 2 + (q[1] - float(c)) ** 2)[2]; M.setdefault(nara, []).append(d)
+            ut += [f"{k}: {o} lamnar kvar {len(d)}: {sorted(set(d))[:6]}" for o, d in sorted(M.items())]
+    print("KVAR", len(ut), *ut, sep="\n  "); return ut
 def doma(bas):
-    fel, B = [], {}
+    fel, B = kvar(bas), {}
     for n in SIDOR:
         if not (bas / n).exists(): continue
         t = las(bas, n); fel += [f"{n}: {x}" for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t] + [f"{n}: {x[:160]}" for x in sorted(set(re.findall(r"SL (FEL .*)", t)))]
