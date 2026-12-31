@@ -132,7 +132,7 @@ def kor(K, TMP):
         start("server", K.M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"])
         if not vanta("server", "MI SERVER satt objekt", 150): print("servern startade inte\n" + "\n".join(logg("server").splitlines()[-25:])[:3000]); return False
         for n in ("klient1", "klient2"):
-            start(n, K.M.SPEL, ["-client", "-window", "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
+            start(n, K.M.SPEL, ["-client", "-window", *(["-screenwidth", "1920", "-screenheight", "1080"] if n == "klient1" else ["-screenwidth", "1280", "-screenheight", "720"]), "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
             if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n): fel.append(n + " blev inte klar"); break
         if not fel and not vanta("server", f"MI NARA SERVER rivet {re.findall(r'MI NARA SERVER ute (.+) slut', logg('server'))[-1]} slut", 90): fel.append("servern skrev inte listan efter rivningen")
         time.sleep(2); fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
