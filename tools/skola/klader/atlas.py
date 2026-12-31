@@ -66,7 +66,7 @@ def smatt():
 
 smatt()
 r = np.random.default_rng(3); q = gaussian_filter(r.normal(size=(180, 180)), .8); yy, xx = np.mgrid[0:180, 0:180]; C[3900:4080, 2700:2880] = (np.array((50, 49, 50)) * (1 + .12 * q / q.std() * .5 + .06 * np.sin((xx + yy) * 1.4))[..., None]); FODER = (2720, 3920, 140)
-Image.fromarray(C.clip(4, 235).astype("uint8")).save(M / "plagg_farg.png"); Image.fromarray(MA.clip(50, 250).astype("uint8")).save(M / "plagg_matt.png"); Image.fromarray((AO.clip(0, 1) * 255).astype("uint8")).save(M / "plagg_ao.png"); z = np.sqrt(np.clip(1 - ((N * 2 - 1) ** 2).sum(-1), 0, 1)); Image.fromarray((np.dstack([N, z * .5 + .5]).clip(0, 1) * 255 + .5).astype("uint8")).save(M / "plagg_normal.png")
+Image.fromarray(C.clip(4, 235).astype("uint8")).save(M / "plagg_farg.png"); Image.fromarray(MA.clip(50, 250).astype("uint8")).save(M / "plagg_matt.png"); AO = .42 + .58 * AO.clip(0, 1); Image.fromarray((AO * 255).astype("uint8")).save(M / "plagg_ao.png"); z = np.sqrt(np.clip(1 - ((N * 2 - 1) ** 2).sum(-1), 0, 1)); Image.fromarray((np.dstack([N, z * .5 + .5]).clip(0, 1) * 255 + .5).astype("uint8")).save(M / "plagg_normal.png")
 HZ = lambda n: (lambda q: q['V'][json.loads(str(q['G']))['hals_bak'][0]][2])(np.load(M / f'{n}.npz'))          # noqa: E731  stolsplaggens origo = ryggbrickans mitt
 ut = {}
 for f in sorted(q for q in M.glob("*_nat.npz") if "@" not in q.name):          # plaggen över stolsryggar blev inte bra och är inte med
