@@ -1,7 +1,7 @@
 r"""Sista kontrollen av etapp 3: modden precis som den ligger på grenen (utan källfiler), i Game Master-menyn.
 
     python tools\miljo\e3_kontroll.py bygg <arbetsträd>     hela modden ur grenens senaste commit till .tmp\miljo\kontroll
-    python tools\miljo\e3_kontroll.py slot                  väntar på sin tur (könamn nordic-miljo)
+    python tools\miljo\e3_kontroll.py slot [steg,kontroll]  väntar på sin tur (könamn nordic-miljo)
 Antalet rader i fliken ska stämma, och etappens objekt samt Näcken och torgstatyn placeras ut ett i taget."""
 import os, re, shutil, subprocess, sys, tarfile
 from pathlib import Path
@@ -47,4 +47,4 @@ if __name__ == "__main__":
             print("RESULTAT", m and m[0], "| fliken", "GMT tab count OK" in t, "| fel", len(fel), *fel[:10], sep="\n  ", flush=True)
             return bool(m and m[1] == m[2] and "GMT tab count OK" in t and not fel)
         E.STEG["kontroll"] = kontroll
-        raise SystemExit(E.slot(["kontroll"], 10))
+        raise SystemExit(E.slot(sys.argv[2].split(",") if len(sys.argv) > 2 else ["kontroll"], int(os.environ.get("MIN", 10))))

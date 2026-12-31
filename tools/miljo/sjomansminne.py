@@ -53,7 +53,7 @@ m.l(cb.outputs[0], ti.inputs[0])
 _w, _h = ti.image.size                                                      # fritt runt bokstäverna: skriften breddad 2 cm med mjuk kant. Lav och spillning får inte täcka namnen
 _t = np.array(ti.image.pixels[:], np.float32).reshape(_h, _w, -1)[::4, ::4, 0]
 _ky, _kx = np.meshgrid(np.fft.fftfreq(_t.shape[0]), np.fft.fftfreq(_t.shape[1]), indexing='ij')
-_t = np.clip(np.fft.ifft2(np.fft.fft2(_t) * np.exp(-2 * (np.pi * 6.5) ** 2 * (_kx ** 2 + _ky ** 2))).real * 5, 0, 1)
+_t = np.clip(np.fft.ifft2(np.fft.fft2(_t) * np.exp(-2 * (np.pi * 6.5) ** 2 * (_kx ** 2 + _ky ** 2))).real * 10, 0, 1)
 fi = bpy.data.images.new("textfri", _t.shape[1], _t.shape[0], float_buffer=True)
 fi.colorspace_settings.name = "Non-Color"
 fi.pixels = np.repeat(_t[..., None], 4, 2).ravel()
@@ -62,7 +62,7 @@ tf = m.n("TexImage")
 tf.image, tf.extension = fi, "CLIP"
 m.l(cb.outputs[0], tf.inputs[0])
 fram = m.ramp(sp.outputs[1], YF + .03, YF + .02)
-FRI = m.ramp(m.ma("ADD", m.ma("MULTIPLY", tf.outputs[0], fram), m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(Pn, 60, 4), .5, k=False), .5, k=False), k=False), .55, .25)
+FRI = m.ramp(m.ma("ADD", m.ma("MULTIPLY", tf.outputs[0], fram), m.ma("MULTIPLY", m.ma("SUBTRACT", m.brus(Pn, 60, 4), .5, k=False), .22, k=False), k=False), .40, .15)
 tx = m.ma("MULTIPLY", ti.outputs[0], fram)
 g = m.mix(m.ma("MULTIPLY", tx, m.ma("SUBTRACT", .95, m.ma("MULTIPLY", m.ramp(m.brus(Pn, 9, 5), .5, .75), .35))), g, (.022, .020, .019))      # målad svart, lite bleknad
 mp = m.n("Mapping")

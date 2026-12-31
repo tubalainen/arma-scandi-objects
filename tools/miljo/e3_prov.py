@@ -237,6 +237,31 @@ def nara():
     return K.spel(rensa=False)
 
 
+
+ELDLV = (5, 6, 7)
+
+
+def rattat():
+    """Rättningarna 2026-12-31: sjömansminnets framsida, mässingslyktans topp och tre svagare eldsken (9 är för ljust)."""
+    ut = lambda i: f"Prefabs/Prov/SO_Eld_{i}.et"
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "300 plats T1 %d %d" % HART]
+    for o in ("minne", "rund", "rundt"):
+        L += [f"300 stall T1 205 {K.gref(rel(KORT[o]), K.IN)}", "4500 kam T1 %s %s" % vynara(o), f"1500 bild gm_{o}"]
+        if o == "minne":
+            L += ["3000 kam T1 .1 1.5 2.4 0 1.25 0", "1500 bild minne_text", "3000 kam T1 1.6 1.4 1.7 0 1.1 0", "1500 bild minne_sida", "3000 kam T1 1.5 1.7 7 0 1 0", "1500 bild minne_7m", "3000 kam T1 3 1.8 16 0 1 0", "1500 bild minne_16m"]
+    L += ["8000 tid 22.5"]
+    for i in ELDLV:
+        L += [f"300 stall T1 205 {{{K.gid(ut(i))}}}{ut(i)}", "9000 kam T1 2.5 1.7 9 0 1.6 0", f"1500 bild eld_{i}_9m", "4000 kam T1 7 1.8 24 0 1.6 0", f"1500 bild eld_{i}_25m"]
+    bygg(L, ["T1 kiosk 0.6 205"])
+    t, m = K.ren(K.IN / rel("Vardkas_Brinner")), K.ren(K.IN / (rel("Vardkas_Brinner") + ".meta"))
+    for i in ELDLV:
+        u, n = re.subn(r"\n   LV \S+", f"\n   LV {i}", t)
+        assert n == 1
+        K.skriv(K.SRC / ut(i), u)
+        K.skriv(K.SRC / (ut(i) + ".meta"), m.replace(K.gref(rel("Vardkas_Brinner"), K.IN), f"{{{K.gid(ut(i))}}}{ut(i)}"))
+    return K.spel(rensa=False)
+
+
 ALDRE = ("Damm_Nacken", "Svardsbryterskan_Torg")
 
 
@@ -359,7 +384,7 @@ def nat():
     return K.nat()
 
 
-STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "kvar": kvar, "kvall": kvall, "foto": foto, "lista": lista, "nat": nat}
+STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "rattat": rattat, "kvar": kvar, "kvall": kvall, "foto": foto, "lista": lista, "nat": nat}
 
 
 def slot(steg, minuter):

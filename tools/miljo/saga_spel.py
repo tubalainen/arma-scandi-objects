@@ -99,7 +99,7 @@ KARTA = {
     "Sjosten": dict(blend="sjojungfru.blend", px=2048, grupper={
         "Sten": G(namn("sten"), (7000, 2400, 600), "tat", bur=.03), "Tang": G(namn("tang"), (9000, 2600, 300), vikt=1.6, ihalig=True)}, modeller={}),
     "Minne": dict(blend="sjomansminne.blend", px=4096, grupper={
-        "Hall": G(namn("hall"), (6000, 2200, 600), "tat", bur=.02, vikt=1.5), "Ankare": G(mat_("jarn"), (7000, 2400, 600), "tat", bur=.010, vikt=1.3), "Strand": G(mat_("strandsten", "jord"), (13000, 4200, 900), "tat", bur=.06, falt=(1.60, 1.24, -.27, .024)),
+        "Hall": G(namn("hall"), (6000, 2200, 600), "tat", bur=.02, vikt=1.5, vass=32, viktad=True), "Ankare": G(mat_("jarn"), (7000, 2400, 600), "tat", bur=.010, vikt=1.3), "Strand": G(mat_("strandsten", "jord"), (13000, 4200, 900), "tat", bur=.06, falt=(1.60, 1.24, -.27, .024)),
         "Skrap": SKRAP((1000, 350, 60))},
         modeller={"Sjomansminne": (("Hall", "Ankare", "Strand", "Skrap"), spill(skivor("Hall", ((-.5, .6), (.5, 9)), 34, "concrete"), lambda P: [(P["Strand"], 30, "concrete")], lambda P: [(P["Ankare"][(P["Ankare"][:, 0] > a) & (P["Ankare"][:, 0] < b)], 24, "metal") for a, b in ((-.7, .1), (.05, .5), (.45, 1.1))]))}),
     "Troll": dict(blend="troll.blend", px=4096, grupper={
@@ -332,6 +332,8 @@ def nat():
             x = nytt(f"{n}_{l}", o.data.copy())
             LS.gles(x, g["tri"][l])
         for l in range(3):
+            if g.get("viktad"):
+                viktade(bpy.data.objects[f"{n}_{l}"], g["vass"])
             me = bpy.data.objects[f"{n}_{l}"].data
             print("LOD", n, l, tri(bpy.data.objects[f"{n}_{l}"]), flush=True)
         if g["lage"] != "tat":
@@ -343,6 +345,17 @@ def nat():
     print("NAT KLAR", round(time.time() - t0), "s", flush=True)
 
 
+
+def viktade(o, vass):
+    """Normaler vägda efter ytornas storlek: en plan yta skuggas plant ända ut till kanten. Utan det får den ljusa kilar i spelet."""
+    o.data.shade_smooth()
+    o.data.set_sharp_from_angle(angle=math.radians(vass))
+    q = o.modifiers.new("vn", "WEIGHTED_NORMAL")
+    q.mode, q.weight, q.keep_sharp = "FACE_AREA", 100, True
+    valj(o)
+    bpy.ops.object.modifier_apply(modifier="vn")
+
+
 def niva():
     """Gör om avståndsnivå 1 och 2 från det färdiga nätet: samma UV, så ingen ny bakning behövs."""
     bpy.ops.wm.open_mainfile(filepath=NAT)
@@ -351,6 +364,8 @@ def niva():
             o = bpy.data.objects[f"{n}_{l}"]
             o.data = bpy.data.objects[f"{n}_0"].data.copy()
             LS.gles(o, g["tri"][l])
+            if g.get("viktad"):
+                viktade(o, g["vass"])
             print("LOD", n, l, tri(o), flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=NAT, compress=True)
 
