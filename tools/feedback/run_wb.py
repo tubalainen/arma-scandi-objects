@@ -137,7 +137,7 @@ KULA = r"""
 			string fu = "FRAM";
 			if (fl > 0.3)
 				fu = "FAST";
-			Say("FOLK " + s_aFnamn[fi] + " " + fu + " kvar " + fl.ToString(-1, 2) + " m, tid " + (ftk - 1.5).ToString(-1, 1) + " s, hojd-malhojd+10: " + s_aFspar[fi]);
+			Say("FOLK " + s_aFnamn[fi] + " " + fu + " kvar " + fl.ToString(-1, 2) + " m, stannade " + V(s_aEnt[0].CoordToLocal(fo)) + ", tid " + (ftk - 1.5).ToString(-1, 1) + " s, hojd-malhojd+10: " + s_aFspar[fi]);
 			SCR_EntityHelper.DeleteEntityAndChildren(fc);
 			s_aFolk.Remove(fi);
 			s_aFmal.Remove(fi);
@@ -259,9 +259,9 @@ def bygg(steg):
     li = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
     a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c)
-    if "skola" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
+    if "skol" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
-    if "skola" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
+    if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
         a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
