@@ -151,7 +151,7 @@ KULA = r"""
 					if (kt.TraceEnt.GetVObject())
 						kn = FilePath.StripPath(kt.TraceEnt.GetVObject().GetResourceName());
 					vector kl = kt.TraceEnt.GetRootParent().CoordToLocal(vector.Lerp(kt.Start, kt.End, ks));
-					Say("KONTAKT " + hn + " hall " + (kr * 45).ToString() + " hojd " + ky.ToString(-1, 2) + " avstand " + (ks * 0.5).ToString(-1, 3) + " vid " + VS(kl) + " " + kn + " del " + kt.ColliderName);
+					Say("KONTAKT " + hn + " hall " + (kr * 45).ToString() + " hojd " + ky.ToString(-1, 2) + " avstand " + (ks * 0.5).ToString(-1, 3) + " vid " + kl.ToString(false) + " " + kn + " del " + kt.ColliderName);
 				}
 			}
 		}
