@@ -903,3 +903,14 @@ Källorna ligger i `tools\forskola\`, spelfilerna i `mod\` sedan 2026-12-29. Int
   3. Skriv ett litet skript som släcker ljuset på avstånd (`LightEntity.SetEnabled`). `LightEntity` har ingen egen avståndsgräns. `run_miljo.bygg()` och `in_i_mod.installera()` tar i dag bara ett skript var.
   4. Gör de andra sju, och prova sedan i Workbench genom kön: 30 tända ljus i samma bild, vårdkasens eld med rök och ljud, lyktorna som vajar.
   5. Server med två spelare (en sen), listbilder, in i modden på grenen, städning.
+
+### Etapp 3: lätt arbete 2026-12-31 (grafikkortet och Workbench lämnade fria till nästa version av modden)
+
+Allt nedan är skrivet men **oprovat i Blender och i spelet**. Ägaren 2026-12-31: "miljöerna alldeles för sterila och rena. Det ska vara fräscht men inte nymålat."
+
+- **Slitage i alla åtta scenerna.** Gemensamma delar i `saga_delar.py`: `drag` (rinnmärken), `stank` (jordstänk), `spillning` (fågel), `skrap` (löv och barr), `gras` (tuvor i fogar), `landa` (släpper löv på ytor). Bilderna från före ändringen ligger i `.tmp\miljo\e3\fore`. Nästa steg är att rendera om och jämföra på 5 till 15 meter.
+- **`saga_spel.py`:** felet i `vaxlys` rättat. Nya grupper för löv och flisor. Lyktornas glas får egen UV (`sotuv`, höjden = v) och materialet `SgSotglas`. Grästuvorna byts i exporten mot spelets eget gräs (`vaxtbas.gras`, material `VxGras`, varianten `Mark` i prefaben), så att de vajar.
+- **`saga_tex.py`:** .npy till .tif (BCR, NMO, EM), tomrum fyllt från närmaste bildpunkt, och sotglasets texturer. Provad med små påhittade kartor.
+- **`skript/SO_LightRangeComponent.c`:** släcker ljuset när kameran är långt bort (40 m). `run_miljo.py` och `in_i_mod.py` tar nu flera skript (`SKRIPTEN`). Inte kompilerat i Workbench.
+- **`e3_texter.py`:** namn till Game Masters lista och text till katalogen, 23 objekt. Läggs in i `gm_objekt.py` först i vår kötur.
+- **Kvar att skriva:** `gen_e3.py` (material, modeller och prefabs för bara etapp 3) med en riktig `mats.json`. `SgSotglas`, `SgGlas`, `VxGras` och alla `Sg<karta>` måste finnas där.
