@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "4BF8F9DDBE059C92"
+ components {
+  MeshObject "{5392E79789DC6899}" {
+   Object "{11378F6A5DA38CF9}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Blad_Grundamnen.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{50D48C59AC792EBD}" {
+  }
+ }
+}

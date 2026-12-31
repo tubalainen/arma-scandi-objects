@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{58A67A36847FDE22}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Slitage_2.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E174BFD2C4AD7CAD}" {
+     SourceMaterial "SO_Skola_Slit_E68780344845EC20"
+     AssignedMaterial "{E68780344845EC20}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Slit.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Slitage_2 {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

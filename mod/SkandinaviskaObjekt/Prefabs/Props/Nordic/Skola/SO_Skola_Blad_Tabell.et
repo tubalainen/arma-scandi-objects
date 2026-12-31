@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "C98451735D0684E6"
+ components {
+  MeshObject "{3E2C5FF3884E74DB}" {
+   Object "{02EEB9EE6161F6A7}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Blad_Tabell.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{326A67B057615B21}" {
+  }
+ }
+}

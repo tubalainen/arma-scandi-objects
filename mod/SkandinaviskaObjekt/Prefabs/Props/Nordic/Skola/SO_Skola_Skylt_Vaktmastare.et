@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "29B7CAB63088E53A"
+ components {
+  MeshObject "{5EE730BDFB32A1E3}" {
+   Object "{F26B336E284F1160}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Skylt_Vaktmastare.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{F7B742B2E92A67C7}" {
+  }
+ }
+}

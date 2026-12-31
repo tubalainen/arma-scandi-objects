@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "044BBF2135A93B69"
+ components {
+  MeshObject "{918B53BB93BFDB44}" {
+   Object "{21D4DB3CA0B5913F}Assets/Characters/HeadGear/Hat_Knitted_01/Hat_Knitted_01_item.xob"
+   Materials {
+    MaterialAssignClass "{C92FCA210A019722}" {
+     SourceMaterial "Hat_Knitted_01_item"
+     AssignedMaterial "{BD8F9DE2660F5639}Assets/Characters/HeadGear/Hat_Knitted_01/Data/Hat_Knitted_01_brown.emat"
+    }
+   }
+  }
+  Hierarchy "{76273D554C2B0D0C}" {
+  }
+ }
+}

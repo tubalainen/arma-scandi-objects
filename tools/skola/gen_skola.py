@@ -221,17 +221,9 @@ for cls, ref, body in ents:
         ref = own(TAV, f"SO_Tavla_{motif}")
     kept.append((cls, ref, body))
 
-# --- Klassrum (rum från skanningen, tools\skola\rooms.json) ----------------------------------
-BND = json.loads((HERE / "bounds.json").read_text()) if (HERE / "bounds.json").exists() else {}
-ROOMS = json.loads((HERE / "rooms.json").read_text(encoding="utf-8")) if (HERE / "rooms.json").exists() else []
-VP = CFG["props"]
+# --- Utplacering --------------------------------------------------------------------------------
 added: list[tuple[str, str, list[str]]] = []
 report: list[str] = []
-
-
-def rot(lx: float, lz: float, yaw: float) -> tuple[float, float]:
-    t = math.radians(yaw)
-    return lx * math.cos(t) + lz * math.sin(t), -lx * math.sin(t) + lz * math.cos(t)
 
 
 def put(key: str, ref: str, x: float, y: float, z: float, yaw: float) -> None:
@@ -240,107 +232,6 @@ def put(key: str, ref: str, x: float, y: float, z: float, yaw: float) -> None:
         body.append(f"   angles 0 {yaw:g} 0")
     added.append(("GenericEntity", ref, body))
 
-
-def footprint(name: str, yaw: float) -> tuple[float, float, float, float]:
-    """Prefabens utbredning i x/z kring origo efter vridning (min x, max x, min z, max z)."""
-    b = BND[name]
-    pts = [rot(x, z, yaw) for x in (b[0], b[3]) for z in (b[2], b[5])]
-    return min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts)
-
-
-def put_c(key: str, name: str, cx: float, y: float, cz: float, yaw: float, ref: str | None = None) -> tuple:
-    """Lägg prefaben så att dess vridna utbredning (x/z) får mitten i (cx, cz). Returnerar rutan."""
-    fx0, fx1, fz0, fz1 = footprint(name, yaw)
-    ox, oz = cx - (fx0 + fx1) / 2, cz - (fz0 + fz1) / 2
-    put(key, ref or VP[name], ox, y, oz, yaw)
-    box = (ox + fx0, ox + fx1, oz + fz0, oz + fz1, name)
-    boxes.append(box)
-    return box
-
-
-boxes: list[tuple] = []
-CHECK: list[str] = []
-
-
-def classroom(r: dict) -> None:
-    """Svarta tavlan vid kortväggen x0 (eleverna tittar mot -x, fönstren till vänster), kateder
-    framför, tvåsitsiga bänkar i rader. r: id, y (golv), x0 x1 z0 z1 = väggarnas insidor,
-    aisle_z0..aisle_z1 = gång längs korridorväggen (dörren), pictures = tavlor på väggarna."""
-    rid, y = r["id"], r["y"]
-    x0, x1, z0, z1 = r["x0"], r["x1"], r["z0"], r["z1"]
-    face = CFG["face_yaw"]
-    first = len(boxes)
-    # svarta tavlan, 15 cm från väggen, mitt för bänkarna
-    zc = (z0 + r["aisle_z0"]) / 2
-    bx = put_c(f"{rid}:board", "ChalkBoard_01", 0, y, zc, face["ChalkBoard_01"])
-    w = bx[1] - bx[0]
-    boxes.pop(); added.pop()
-    put_c(f"{rid}:board", "ChalkBoard_01", x0 + 0.15 + w / 2, y, zc, face["ChalkBoard_01"])
-    # kateder vid fönstersidan, stolen mellan katedern och tavlan
-    tb = footprint("Desk_01_short", face["Desk_01_short"])
-    tw, td = tb[1] - tb[0], tb[3] - tb[2]
-    tx = x0 + 1.6 + tw / 2
-    tz = z0 + 0.5 + td / 2
-    put_c(f"{rid}:teacher", "Desk_01_short", tx, y, tz, face["Desk_01_short"])
-    put_c(f"{rid}:teacherchair", "ChairOffice_01", tx - tw / 2 - 0.35, y, tz, face["ChairOffice_01"])
-    # bordstavla på katedern, vänd mot läraren (-x); origo i underkanten (NOTES.md "Bordstavlor")
-    foto = {"klass0": "{B42EF5F580369A48}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Algen.et",
-            "klass1": "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et",
-            "klass2": "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et"}.get(rid)
-    if foto:
-        put(f"{rid}:foto", foto, tx + 0.12, y + BND["Desk_01_short"][4], tz + td / 2 - 0.18, 250)
-    # bänkrader: bänk vänd mot -x (yaw +180), eleverna sitter på +x-sidan
-    yaw_d = face["DeskSchool_01"] + 180
-    yaw_c = face["ChairSchool_01"] + 180
-    db = footprint("DeskSchool_01", yaw_d)
-    dd, dw = db[1] - db[0], db[3] - db[2]
-    cols = []
-    z = z0 + CFG["wall_gap"] + dw / 2
-    while z + dw / 2 <= r["aisle_z0"] - 0.05:
-        cols.append(z)
-        z += dw + CFG["col_gap"]
-    x = tx + tw / 2 + 1.2 + dd / 2               # 1.2 m fritt mellan katedern och första raden
-    rows = 0
-    while x + dd / 2 + CFG["chair_offset"] + 0.35 + 0.9 <= x1:   # 0.9 m gång bakom sista raden
-        for zi, zz in enumerate(cols):
-            put_c(f"{rid}:desk{rows}:{zi}", "DeskSchool_01", x, y, zz, yaw_d)
-            for ci, cz in enumerate((-CFG["seat_dz"], CFG["seat_dz"])):    # tvåsitsig bänk
-                put_c(f"{rid}:chair{rows}:{zi}:{ci}", "ChairSchool_01", x + dd / 2 + CFG["chair_offset"], y,
-                      zz + cz, yaw_c)
-        rows += 1
-        x += dd + CFG["chair_offset"] + 0.35 + CFG["row_gap"]
-    report.append(f"{rid}: {rows} rader x {len(cols)} bänkar = {rows * len(cols) * 2} platser")
-    # tavlor (väggplanet, mitt på höjden y + 1.6)
-    for i, pw in enumerate(r.get("pictures", [])):
-        put(f"{rid}:pic{i}", own(TAV, f"SO_Tavla_{pw['motif']}"), pw["x"], y + pw.get("h", 1.6), pw["z"], pw["yaw"])
-    # kontroll: allt inne i rummet, gången fri, inga överlapp (utom stol mot bänk)
-    for bx_ in boxes[first:]:
-        if bx_[0] < x0 - 0.01 or bx_[1] > x1 + 0.01 or bx_[2] < z0 - 0.01 or bx_[3] > z1 + 0.01:
-            CHECK.append(f"{rid}: {bx_[4]} utanför rummet {bx_[:4]}")
-        if bx_[3] > r["aisle_z0"] + 0.01 and bx_[4] in ("DeskSchool_01", "ChairSchool_01", "Desk_01_short"):
-            CHECK.append(f"{rid}: {bx_[4]} i gången {bx_[:4]}")
-    for i, p in enumerate(boxes[first:]):
-        for q in boxes[first + i + 1:]:
-            if {p[4], q[4]} in ({"DeskSchool_01", "ChairSchool_01"}, {"ChairSchool_01"}, {"Desk_01_short", "ChairOffice_01"}):
-                continue
-            if p[0] < q[1] - 0.01 and q[0] < p[1] - 0.01 and p[2] < q[3] - 0.01 and q[2] < p[3] - 0.01:
-                CHECK.append(f"{rid}: {p[4]} överlappar {q[4]}")
-
-
-KEEP_IN_ROOM = re.compile(CFG["keep_in_room_regex"])
-cleared = 0
-for room in ROOMS:
-    def inside(e):
-        x, yy, z = coords(e[2])
-        return (room["x0"] - 0.3 <= x <= room["x1"] and room["z0"] - 0.3 <= z <= room["aisle_z0"] + 0.3
-                and room["y"] - 0.5 <= yy <= room["y"] + 2.8)
-    before = len(kept)
-    kept[:] = [e for e in kept if not (inside(e) and not KEEP_IN_ROOM.search(name_of(e[1])))]
-    cleared += before - len(kept)
-    if all(k in BND for k in ("ChalkBoard_01", "Desk_01_short", "DeskSchool_01", "ChairSchool_01", "ChairOffice_01")):
-        classroom(room)
-report.append(f"{cleared} vanilla-föremål flyttade ut ur klassrummen")
-report += CHECK or ["kontroll: inget utanför rummen, gången fri, inga överlapp"]
 
 # --- Fasadtext, klocka och klotter (tools\skola\make_klotter.py ritar texturen) ----------------
 # Vanilla-klottrets platta mesher (Graffiti_*_V1) visar var sin ruta av sin atlas. Vi byter atlasen
@@ -456,6 +347,45 @@ if ANSLAG:
         added.append(("GenericEntity", ANSLAG[v], nb))
     report.append(f"anslagstavlor: {len(boards)} st fyllda med våra affischer")
 
+# --- Rummen (tools\skola\inredning.py): klassrum, matsal, bibliotek, slöjdsalar m.m. ---------------
+import inredning  # noqa: E402
+
+
+def vinkel(body: list[str]) -> float:
+    return next((float(m.group(1)) for l in body if (m := re.match(r"\s*angles \S+ (\S+)", l))), 0.0)
+
+
+fore = len(kept) + len(added)
+inne = inredning.Skola(own, kept, name_of, coords, vinkel)
+for cls, ref, body in added:                             # klotter och anslag upptar sin plats på väggen
+    n, k = name_of(ref), next((float(l.split()[1]) for l in body if l.strip().startswith("scale")), 1.0)
+    b = [v * k for v in inne.matt(n)]; p = coords(body); f = inredning.vaning(p[1]); inredning.VAN["_"] = [ref, b]
+    inne.lad.append((*inne.lada("_", *p, vinkel(body)), n, f, None, -1))
+inne.alla()
+fel = inne.kontroll()
+kept = [e for e in inne.kvar if e is not None]
+import slit  # noqa: E402
+slit.spara(inne, None)
+for f in range(3):                                       # slitaget på väggar och golv, en modell per våning
+    if f"SO_Skola_Slitage_{f}" in inredning.EGNA:
+        inne.ut.append((f"{f}:slit", inne.ref(f"SO_Skola_Slitage_{f}"), 0., inredning.GOLV[f], 0., 0., None))
+for key, ref, x, y, z, yaw, vinklar in list(inne.ut):   # en stickad mössa på hatthyllan ovanför varje krokrad
+    if (h_ := name_of(ref).removeprefix("SO_Skola_Krokrad_")) in ("A", "B"):
+        dx, dz = inredning.rot(*((-.34, .15), (.41, .14))[h_ == "B"], yaw); inne.ut.append((key + ":mossa", own("Prefabs/Props/Nordic/Skola", f"SO_Skola_Mossa_{h_}"), x + dx, y + 1.709, z + dz, (yaw + (35, 160)[h_ == "B"]) % 360, None))
+for key, ref, x, y, z, yaw, vinklar in inne.ut:
+    put("inne:" + key, ref, x, y, z, yaw)
+    if vinklar:
+        added[-1][2][:] = [l for l in added[-1][2] if "angles" not in l] + [f"   angles {vinklar}"]
+# Skåpet (Cupboard_01_F) med tydligare nötta kanter: spelets material, där lagret för nötning (lager 2) breddas. Bara skolans exemplar
+SKAP = emat("Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Skap.emat", "MatPBRMulti", "{5C072E586A80136B}Assets/Props/Furniture/Cupboard_01/data/Cupboard_01_F.emat",
+            {"Color_2": "0.70 0.50 0.29 1", "MaskOffset_2": "0.16", "Color_1": "0.40 0.185 0.062 1"})
+for _, ref, body in added:
+    if name_of(ref) == "Cupboard_01_F":
+        body[1:1] = ["   components {", '    MeshObject "{5872F0EB7FA40561}" {'] + ["  " + l for l in assigns([("Cupboard_01_F", SKAP)], body[0]).rstrip("\n").split("\n")] + ["    }", "   }"]
+report.append(f"inredning: {len(inne.ut)} nya, {sum(inne.borta.values())} av spelets saker borta; platser {inne.platser}")
+report.append("golv som nås med 90 cm fri gång (våning, rum, längd m, yta m2): " + " ".join(f"{f}{r} {l}/{n}" for f, r, l, n in inne.rap))
+print("\n".join(fel) if fel else "KONTROLL OK: allt inne i rummen, inga överlapp, dörrarna fria, 90 cm innanför varje dörr")
+
 furn_text = "\n".join(head) + "\n" + "".join(emit(*e) for e in kept + added) + "\n".join(tail)
 FURN = write(P + "Furniture/SO_Skola_Tegel_furniture.et", furn_text, "EntityPrefabResourceClass")
 
@@ -476,6 +406,20 @@ import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[1] 
 for rel, text in utat.innerdorr().items():
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True); (MOD / rel).write_text(text, encoding="utf-8", newline="\n")
 bt = utat.skola(bt)
+# Slitage på innerdörrarna: ett barn till dörrbladet, som på brandstationen. Bladet själv är spelets och rörs inte, så alla dörrar av samma sort är lika.
+# Bara EN sorts slitage per dörrblad: blandas två får klienterna den första på alla dörrar (serverprovet 2026-12-31).
+nd = 0
+for sats, blad, s_ in (("DoorSet_Village_E_01_L_INT_COV_B", "5668D20503330112", "V_A"), ("DoorSet_Village_E_01_R_INT_COV_B", "55649319921183B4", "H_B")):
+    if f"SO_Skola_Dorrslit_{s_}" not in inredning.EGNA:
+        continue
+    a = bt.index(f"/{sats}.et\" {{\n"); e = bt.index("\n  }\n", a); delar = bt[a:e].split("\n    coords 0 0 0\n   }")
+    for i in range(len(delar) - 1):
+        did = re.findall(r'^    ID "(\w+)"', delar[i], re.M)[-1]
+        delar[i] += ('\n    coords 0 0 0\n    {\n     GenericEntity {\n      ID "%s"\n      {\n       GenericEntity : "%s" {\n        ID "%s"\n        coords 0 0 0\n       }\n      }\n     }\n    }\n   }'
+                     % (blad, inne.ref(f"SO_Skola_Dorrslit_{s_}"), gid("id:dorrslit:" + did)))
+        nd += 1
+    bt = bt[:a] + "".join(delar) + bt[e:]
+report.append(f"slitage på {nd} innerdörrar")
 SKOLA = write(P + "SO_Skola_Tegel.et", bt, "EntityPrefabResourceClass")
 
 # Samma skola utan klotter (ägaren 2026-12-23): egen möblering utan textdekalerna, men skylten SKOLA sitter kvar.
@@ -494,3 +438,5 @@ print("borttaget:", ", ".join(f"{k} x{v}" for k, v in sorted(removed.items())))
 print("tavlor:", "; ".join(swapped))
 print("klassrum:", " | ".join(report) if report else "inga (rooms.json/bounds.json saknas)")
 print("tillagda föremål:", len(added), " kvar från vanilla:", len(kept))
+import gm_fil  # noqa: E402
+gm_fil.skriv()                                           # Game Master-filen pekar ut barnen med ID: skrivs om varje gång, annars stannar nya saker kvar vid flytt

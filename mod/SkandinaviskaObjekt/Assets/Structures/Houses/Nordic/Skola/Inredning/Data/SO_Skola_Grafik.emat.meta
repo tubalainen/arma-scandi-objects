@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8E06A83092475ADD}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Grafik.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

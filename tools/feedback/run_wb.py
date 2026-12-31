@@ -110,6 +110,76 @@ KULA = r"""
 		s_aFspar.Insert("");
 	}
 
+	// vad står i vägen för en figur som inte kom fram: närmaste föremål på tre höjder, och andra figurer inom 1,5 m
+	static void Hinder(IEntity hf, vector hd, string hn)
+	{
+		for (int hi = 0; hi < 3; hi++)
+		{
+			TraceSphere ht = new TraceSphere();
+			ht.Radius = 0.25;
+			ht.Start = hf.GetOrigin() + Vector(0, 0.35 + 0.55 * hi, 0);
+			ht.End = ht.Start + hd;
+			ht.Flags = TraceFlags.ENTS;
+			ht.LayerMask = EPhysicsLayerPresets.Character;
+			ht.Exclude = hf;
+			float hs = GetGame().GetWorld().TraceMove(ht, null);
+			string hv = "-";
+			if (hs < 1 && ht.TraceEnt && ht.TraceEnt.GetVObject())
+				hv = FilePath.StripPath(ht.TraceEnt.GetVObject().GetResourceName());
+			Say("HINDER " + hn + " hojd " + (0.35 + 0.55 * hi).ToString(-1, 2) + " efter " + hs.ToString(-1, 2) + " m: " + hv);
+		}
+		// kontakten runt kroppen: kort svep åt åtta håll med figurens egen bredd, och strålar nära golvet
+		for (int kr = 0; kr < 8; kr++)
+		{
+			vector kd = Vector(Math.Sin(kr * 0.7853982), 0, Math.Cos(kr * 0.7853982));
+			for (int kh = 0; kh < 6; kh++)
+			{
+				float ky = 0.04 + 0.06 * kh;
+				if (kh > 2)
+					ky = 0.45 + 0.5 * (kh - 3);
+				TraceSphere kt = new TraceSphere();
+				kt.Radius = 0.03;
+				kt.Start = hf.GetOrigin() + Vector(0, ky, 0);
+				kt.End = kt.Start + kd * 0.5;
+				kt.Flags = TraceFlags.ENTS;
+				kt.LayerMask = EPhysicsLayerPresets.Character;
+				kt.Exclude = hf;
+				float ks = GetGame().GetWorld().TraceMove(kt, null);
+				if (ks < 1 && kt.TraceEnt)
+				{
+					string kn = "-";
+					if (kt.TraceEnt.GetVObject())
+						kn = FilePath.StripPath(kt.TraceEnt.GetVObject().GetResourceName());
+					vector kl = kt.TraceEnt.GetRootParent().CoordToLocal(vector.Lerp(kt.Start, kt.End, ks));
+					Say("KONTAKT " + hn + " hall " + (kr * 45).ToString() + " hojd " + ky.ToString(-1, 2) + " avstand " + (ks * 0.5).ToString(-1, 3) + " vid " + kl.ToString(false) + " " + kn + " del " + kt.ColliderName);
+				}
+			}
+		}
+		foreach (IEntity ha : s_aFolk)
+		{
+			if (ha && ha != hf)
+				Say("HINDER " + hn + " annan figur " + vector.Distance(ha.GetOrigin(), hf.GetOrigin()).ToString(-1, 2) + " m bort");
+		}
+	}
+
+	static void Slitkoll(IEntity hus, bool bort)
+	{
+		array<IEntity> L = {};
+		Alla(hus, L);
+		int antal, fysik;
+		foreach (IEntity x : L)
+		{
+			if (!x || !x.GetVObject() || !x.GetVObject().GetResourceName().Contains("Dorrslit"))
+				continue;
+			antal++;
+			if (x.GetPhysics())
+				fysik++;
+			if (bort)
+				SCR_EntityHelper.DeleteEntityAndChildren(x);
+		}
+		Say("SLITKOLL antal " + antal.ToString() + " med kollision " + fysik.ToString() + " borttagna " + bort.ToString());
+	}
+
 	static void FolkSteg()
 	{
 		for (int fi = s_aFolk.Count() - 1; fi >= 0; fi--)
@@ -136,8 +206,11 @@ KULA = r"""
 			fcc.SetMovement(0, "0 0 1");
 			string fu = "FRAM";
 			if (fl > 0.3)
+			{
 				fu = "FAST";
-			Say("FOLK " + s_aFnamn[fi] + " " + fu + " kvar " + fl.ToString(-1, 2) + " m, tid " + (ftk - 1.5).ToString(-1, 1) + " s, hojd-malhojd+10: " + s_aFspar[fi]);
+				Hinder(fc, fr.Normalized(), s_aFnamn[fi]);
+			}
+			Say("FOLK " + s_aFnamn[fi] + " " + fu + " kvar " + fl.ToString(-1, 2) + " m, stannade " + V(s_aEnt[0].CoordToLocal(fo)) + ", tid " + (ftk - 1.5).ToString(-1, 1) + " s, hojd-malhojd+10: " + s_aFspar[fi]);
 			SCR_EntityHelper.DeleteEntityAndChildren(fc);
 			s_aFolk.Remove(fi);
 			s_aFmal.Remove(fi);
@@ -238,6 +311,8 @@ EXTRA = r"""
 		}
 		else if (v[1] == "skjut" && i >= 0 && s_aEnt[i])		// skjut <namn> <vad> x y z x y z: en riktig kula, startar i första punkten och ska förbi den andra
 			Skjut(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
+		else if (v[1] == "slitkoll" && i >= 0 && s_aEnt[i])		// slitkoll <namn> <0|1>: har slitaget på dörrarna kollision? 1 tar bort slitaget
+			Slitkoll(s_aEnt[i], v[3] == "1");
 		else if (v[1] == "folk" && i >= 0 && s_aEnt[i])		// folk <namn> <vad> x y z x y z: en figur går från första till andra punkten
 			Folk(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
 		else if (v[1] == "skott" && i >= 0 && s_aEnt[i])		// skott <namn> <vad> x y z x y z
@@ -259,8 +334,13 @@ def bygg(steg):
     li = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
     a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c)
-    if "skola" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
+    if "skol" in steg:
+        sys.path[:0] = [str(ROOT / "tools/skola")]; import gm_fil; g_ = gm_fil.gamla(); assert not g_, f"Game Master-filerna är gamla, kör tools/skola/gm_fil.py: {g_}"
+    if "skol" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
+    if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
+        a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
+    if steg in ("skoldorr", "skold1", "skold2", "skold3"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
@@ -349,18 +429,52 @@ def importera():
     a = [K.PY, str(K.KIT / "import_asset.py"), "--project", str(MOD)]
     for t in tif: a += ["--texture", str(ROOT / t)]
     for m in fbx: a += ["--model", str(ROOT / m)]
-    r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", K.SESSION, "--timeout", "1500"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    with K.fonster.ensam(): r = subprocess.run(a + ["--work", str(TMP / "imp"), "--session", K.SESSION, "--timeout", "1500"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     skriv(TMP / "import.txt", r.stdout + "\n" + r.stderr); saknas = [f for f in fbx + tif if not klar(f).exists() or klar(f).stat().st_mtime < nu - 5]
     print(r.stdout.partition("PROBLEMS:")[2][-3000:] or r.stdout[-800:], r.stderr[-1200:], "import exit", r.returncode, "inte nybyggda", len(saknas), saknas[:12], flush=True)
     return not saknas
 
 
+DSLIT = """
+\t\t\tfor (IEntity sl = x.GetChildren(); sl; sl = sl.GetSibling())
+\t\t\t{
+\t\t\t\tif (!sl.GetVObject() || !sl.GetVObject().GetResourceName().Contains("Dorrslit"))
+\t\t\t\t\tcontinue;
+\t\t\t\tfloat av = vector.Distance(sl.CoordToParent("1.2 1 0"), x.CoordToParent("1.2 1 0"));
+\t\t\t\tSay("DSLIT " + nar + " " + V(e.CoordToLocal(x.GetOrigin())) + " avvik " + av.ToString(-1, 4) + " lage " + d.GetControlValue().ToString(-1, 2) + " " + FilePath.StripPath(sl.GetVObject().GetResourceName()));
+\t\t\t}
+"""
+
+
+def dorrslit(filer):
+    """Slitaget på skolans dörrblad: 48 dörrar i varje hus, samma sort på samma dörr i alla loggar, högst 2 mm från bladets läge och uppmätt även på öppna dörrar."""
+    ok, forst = True, None
+    for f in filer:
+        R = re.findall(r"MI DSLIT \S+ (?:(\S+) )?(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) avvik (\S+) lage (\S+) ([^\s']+)", (TMP / f).read_text(encoding="utf-8", errors="replace")); D, L = {}, []
+        for hus, x, y, z, av, lage, modell in R:
+            L.append((float(av), float(lage))); p = [float(q) for q in (x, y, z)]
+            if len(filer) > 1: D[next((k for k in D if k[0] == hus and max(abs(m - n) for m, n in zip(k[1], p)) < .03), (hus, tuple(p)))] = modell
+        antal = {h: sum(k[0] == h for k in D) for h in sorted({k[0] for k in D})}; forst = forst or D
+        lika = sum(any(k[0] == n[0] and v == m and max(abs(q - r) for q, r in zip(k[1], n[1])) < .03 for n, m in forst.items()) for k, v in D.items())
+        bra = bool(L) and max(a for a, _ in L) <= .002 and any(abs(s) > .5 for _, s in L) and (len(filer) == 1 or (sorted(antal.values()) == [48, 48] and lika == len(forst) == 96)); ok &= bra
+        print("DORRSLIT", f, "dörrar", antal, "samma sort som servern", lika if len(filer) > 1 else "-", "mätningar", len(L), "störst avvik", max((a for a, _ in L), default=None), "öppna", sum(abs(s) > .5 for _, s in L), "OK" if bra else "FEL", flush=True)
+    return ok
+
+
 def kor_mp(steg="mp"):
-    import mp; bygg(steg); return mp.kor(K, TMP)
+    import mp; bygg(steg); ok = mp.kor(K, TMP)
+    return dorrslit(["mp_server.log", "mp_klient1.log", "mp_klient2.log"]) and ok if steg == "mpskola" else ok
 
 
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return ok
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else ok
+
+
+def rester(logg):
+    """Efter flytt och rivning får inget av huset stå kvar: varken våra modeller eller mössorna (spelets modell)."""
+    rad = re.findall(r"MI WB kvar rivet (\S+) .*?: \d+ (.*)", (TMP / logg).read_text(encoding="utf-8", errors="replace"))
+    fel = {n: k for n, r in rad if (k := [x for x in r.split() if x.startswith(("SO_", "Hat_")) and "Ruin" not in x])}
+    print("RESTER efter flytt och rivning:", len(rad), "hus,", fel or "inget av våra kvar", "OK" if len(rad) == 2 and not fel else "FEL", flush=True); return len(rad) == 2 and not fel
 
 
 def slot(steg, minuter):

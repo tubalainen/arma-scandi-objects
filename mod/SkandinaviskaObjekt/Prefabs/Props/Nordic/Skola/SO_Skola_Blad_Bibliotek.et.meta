@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C514FF0505D7BF4B}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Bibliotek.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

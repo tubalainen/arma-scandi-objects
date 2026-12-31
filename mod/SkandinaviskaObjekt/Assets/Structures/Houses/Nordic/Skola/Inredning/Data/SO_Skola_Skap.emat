@@ -1,0 +1,5 @@
+MatPBRMulti : "{5C072E586A80136B}Assets/Props/Furniture/Cupboard_01/data/Cupboard_01_F.emat" {
+ Color_2 0.70 0.50 0.29 1
+ MaskOffset_2 0.16
+ Color_1 0.40 0.185 0.062 1
+}

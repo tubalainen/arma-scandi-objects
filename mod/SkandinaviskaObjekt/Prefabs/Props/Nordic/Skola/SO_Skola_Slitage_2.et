@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "1154E50B4CE6FB1A"
+ components {
+  MeshObject "{63A2BD39227EE861}" {
+   Object "{58A67A36847FDE22}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Slitage_2.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  Hierarchy "{DC831FB85CD19D9B}" {
+  }
+ }
+}

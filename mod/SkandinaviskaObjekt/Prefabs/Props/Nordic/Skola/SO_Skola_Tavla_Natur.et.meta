@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{83CB2B4D1BB70BC2}Prefabs/Props/Nordic/Skola/SO_Skola_Tavla_Natur.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}
