@@ -35,7 +35,9 @@ KOD = """\tstatic ref array<vector> s_aMpPlats = {};
 \t\t\t\t\t}
 \t\t\t\t}
 \t\t\t}
-\t\t\tval[1] = Y(val[0], val[2]);
+\t\t\tif (bast > 9000)
+				Say("PLATS SAKNAS " + i.ToString());
+			val[1] = Y(val[0], val[2]);
 \t\t\ts_aMpPlats.Insert(val);
 \t\t\tSay("PLATS " + i.ToString() + " " + V(val) + " skillnad " + bast.ToString(-1, 2));
 \t\t}
@@ -104,6 +106,7 @@ def gor(c):
     c = byt(c, "int delar = Gardsdelar(MpPlats(OBJ.Count() - 2));", "int delar = MpAntal();")
     c = byt(c, '\t\t\tMpExtra("SERVER", true);\n', '\t\t\tMpExtra("SERVER", true);\n\t\t\tGetGame().GetCallqueue().CallLater(MpExtra, 8000, false, "SERVER", false);          // läget när dörrarna har öppnats färdigt\n')
     c = byt(c, 'CallLater(MpLista, 5000, false, "SERVER", "rivet")', 'CallLater(MpLista, 40000, false, "SERVER", "rivet")')          # stora hus tas bort först efter en stund på servern
+    c = byt(c, "s_iNasta = nu + 13000;", "s_iNasta = nu + 38000;")          # klienten läser av lika långt efter rivningen som servern
     return byt(c, "(delar < 60 || delar != s_iDelar)", "(delar == 0 || delar != s_iDelar)")
 
 
@@ -144,7 +147,7 @@ def kor(K, TMP):
 
 
 def jamfor(T, fel=()):
-    fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t]; N, D = collections.defaultdict(collections.Counter), {}
+    fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer", "PLATS SAKNAS") if x in t]; N, D = collections.defaultdict(collections.Counter), {}
     for n, t in T.items():
         oppen = set()
         for nar, hus, rad in re.findall(r"MI NARA \S+ (\S+) (\S+) (.*)", t):          # servern skriver listan en gång per spelare: den sista gäller
