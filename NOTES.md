@@ -913,5 +913,13 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - Slitaget (`slit.py`): `atlas` ritar bilden, `plan` räknar ut rutorna ur husets geometri till `slitplan.json`. En modell per våning (`SO_Skola_Slitage_0/1/2`) med ett dekalmaterial, så att allt följer huset i Game Master och försvinner vid rivning.
 - Ägarens mått på slitage: fräscht men inte nymålat. Första atlasen dämpades efter Blender-bilder med grå väggar. I Workbench 2026-12-31 syntes den nästan inte: väggarna är målade gröna, röda eller gula upp till 1,45 m och golven i de små rummen är mörka, så mörk smuts försvinner. Slitaget där är nu ljust (nött färg, damm) med mörka märken i. Döm alltid slitage mot ytans riktiga färg.
 - Importerat och provat i Workbench 2026-12-31: 158 av 158 dörrar öppnas, en figur går i korridoren och genom fyra dörrar, flytt och rivning med och utan klotter. Server och två klienter: samma delar, dörrar och rivningsrester.
-- **Högst ett spelfönster åt gången** (ägaren 2026-12-31). `tools\nyahus\mp.py` kör servern utan fönster och klienterna efter varandra, och väntar om ett annat spelfönster är öppet. Figurernas egna kläder räknas inte i jämförelsen.
+- **Högst ett spelfönster åt gången** (ägaren 2026-12-31). `tools\nyahus\mp.py` kör servern utan fönster och klienterna efter varandra, med den gemensamma spärren `tools\mpprov\fonster.py`. Figurernas egna kläder räknas inte i jämförelsen.
 - Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan`, sedan generatorn igen.
+
+## Ett spelfönster åt gången (ägarens regel 2026-12-31)
+
+- "Nu kör du flera Arma reforger spelfönster samtidigt. Gör inte det." Aldrig mer än ett fönster öppet på hela datorn, räknat över alla trådar: spelklient eller Workbench. Den dedikerade servern körs utan fönster och räknas inte.
+- `tools\mpprov\fonster.py` är spärren. Starta aldrig spelet med `subprocess.Popen`, använd `fonster.starta([...])`. Öppnar ett annat program (`wb.py`) Workbench: `with fonster.ensam():` runt anropet.
+  Spärren väntar i högst tio minuter och ger sedan felet `Upptaget`, som säger vilken process som är öppen. Den stänger aldrig någon annans fönster. Prov utan spelet: `tools\mpprov\prov_fonster.py`.
+- Servern startas alltid med `ArmaReforgerServerDiag.exe`. Spelets eget program med `-server` öppnar ett fönster och nekas.
+- Prov på server görs med en klient i taget: spelaren ansluter, objekten sätts ut och flyttas, spelaren kopplar från. Sedan ansluter spelaren igen, sent, och river. Två spelare inne samtidigt provas alltså inte längre.
