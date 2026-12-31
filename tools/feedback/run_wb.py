@@ -465,7 +465,14 @@ def kor_mp(steg="mp"):
 
 
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return dorrslit(["skola.log"]) and ok if steg == "skola" else ok
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else ok
+
+
+def rester(logg):
+    """Efter flytt och rivning får inget av huset stå kvar: varken våra modeller eller mössorna (spelets modell)."""
+    rad = re.findall(r"MI WB kvar rivet (\S+) .*?: \d+ (.*)", (TMP / logg).read_text(encoding="utf-8", errors="replace"))
+    fel = {n: k for n, r in rad if (k := [x for x in r.split() if x.startswith(("SO_", "Hat_")) and "Ruin" not in x])}
+    print("RESTER efter flytt och rivning:", len(rad), "hus,", fel or "inget av våra kvar", "OK" if len(rad) == 2 and not fel else "FEL", flush=True); return len(rad) == 2 and not fel
 
 
 def slot(steg, minuter):
