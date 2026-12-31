@@ -11,7 +11,7 @@ import run_gm as R  # noqa: E402
 
 T = ROOT / ".tmp/miljo/kontroll"
 R.TMP, R.KOPIA, R.SESSION = T, T / "mod/SkandinaviskaObjekt", "nordic-miljo"
-ETAPP3 = "Skogstroll|Sjojungfru|Glasskiosk|Grav(ljus|lykta)|Kraftly|Vardkas|Sjomansminne|Kummel|Damm_Nacken|Svardsbryterskan_Torg|Torg_Residensstaden"
+ETAPP3 = "Skogstroll|Sjojungfru|Glasskiosk|Grav(ljus|lykta)|Kraftly|Vardkas|Sjomansminne|Kummel|Damm_Nacken|Svardsbryterskan_Torg|Torg_Residensstaden|SO_Skola_"
 
 
 
