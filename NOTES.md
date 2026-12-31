@@ -985,3 +985,25 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Plana ytor med rå kant får ljusa kilar** när normalerna blir medelvärden över långa smala trianglar: normalkartan rättar bara den närmaste nivån. Sätt `viktad=True` på gruppen i `saga_spel.py` (normaler vägda efter yta, i alla nivåer). Syns direkt i `_NMO.tif`: en plan yta ska vara en enda färg.
 - `e3.sh`, `e3s.sh` och `kioskbak.sh` tar inte renderingslåset själva: starta dem alltid genom `python tools\miljo\rendera.py bash …`.
 - Varor och etiketter i kiosken har en egen texturbild (`Glassvaror`), stora släta ytor i den har låg vikt så att etiketterna får bildpunkterna.
+
+### Ljudet vid flytt: kyrkan, moraklockorna och ställverket (ärende 50), läge 2026-12-31 kl. 22:20
+
+Gren `ljud-vid-flytt` från main (d7609baa). **Inget i `mod\` är ändrat och ingen PR finns.** Pausat på ägarens önskan.
+
+Mätt i Workbench 22:02 till 22:18 (`tools\miljo\ljud_prov.py`). Objektet flyttades 150 m med samma funktion som Game Master använder. Ljuden är för tysta för att mäta, så provet har starkare kopior av spelets ljudprojekt. Högsta nivå (tyst är cirka .006):
+
+| Objekt | Före flytt | Gamla platsen | Nya platsen | Borttaget |
+|---|---|---|---|---|
+| Kyrkan som den är | .114 | .114 | .021 | .007 |
+| Moraklockan (blå) som den är | .484 | .051 | .485 | .006 |
+| Ställverket (långt) som det är | .868 | .059 | .867 | .006 |
+
+- **Kyrkan har felet.** Fönsterluckorna låter kvar på den gamla platsen. När kyrkan tas bort tystnar de.
+- **Moraklockan och ställverket har inte felet.** Ljudet är starkt på den nya platsen. Det svaga på den gamla är troligen den starka provkopian som hörs på 150 m, det är inte provat för sig. Röd och grå klocka har samma ljudkoppling som den blå men är inte mätta.
+- **Trolig orsak, inte bevisad:** klockan och ställverket har ljudets läge i prefaben (`Offsets` i `StaticSoundComponent`). Kyrkan har det bara i spelets ljudprojekt (`offset 0 14 8.7`).
+- Rättningar provade på kyrkan: starta om komponenten (`Deactivate`/`Activate`) hjälper inte. `AudioSystem.PlayEvent` som i `SO_SoundFollowComponent` ger inget ljud alls för händelser av typen Timer. Att lägga ljudkomponenten på ett eget osynligt föremål som byts ut efter en flytt **fungerar**: .115 före, .026 på gamla platsen, .115 på nya, .006 borttaget.
+
+**Nästa steg**
+1. Prova först det enklaste på kyrkan: en `Offsets`-rad i prefaben som klockan har. Det kan kräva en egen kopia av ljudprojektet.
+2. Räcker det inte: gör `SO_LjudProvDComponent` i `SO_LjudProv.c` till en riktig komponent.
+3. Prova flytt i Workbench och kort på server med en klient, sedan PR. Bygg provet med `e3_kontroll.py bygg <arbetsträd>` och `ljud_prov.py bygg`.
