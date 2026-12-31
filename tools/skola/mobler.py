@@ -11,6 +11,7 @@ sys.path.insert(0, str(HERE.parent / "forskola"))
 import form  # noqa: E402
 from form import *  # noqa: E402,F401,F403
 from inne import smuts, skruvar, tomt  # noqa: E402,F401
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from ting import brannare, hammare, handsag, kantinlock, kemflaska, klubba, pappersboll, saxar, skopar, symaskin, trefot  # noqa: E402
 HERE = Path(__file__).resolve().parent
 form.R.update(json.loads((HERE / "grafik.json").read_text())), form.R.update(json.loads((HERE / "slit.json").read_text()))
 BOK = json.loads((HERE / "klader/bok.json").read_text())
@@ -58,7 +59,7 @@ def dorrslit(sida, k):
         o = 0. if sida > 0 else .004; y *= sida; skolslit("dorr" + n, (x0 + o, y, 0), (x1 - x0, 0, 0), (0, 0, h), (0, -sida if n == "ab"[k] else sida, 0))
 
 
-def plagg(namn, x, y, z, rz=0, s=1., spegla=False, lod=None):
+def plagg(namn, x, y, z, rz=0, s=1., spegla=False, lod=None, vagg=False):
     """Tygsimulerat plagg eller väska ur klader\\plagg.npz (näten är bakade, atlasen är SO_Skola_Plagg). Origo = punkten där det hänger."""
     global PLAGG
     if PLAGG is None: import numpy as np; PLAGG = dict(np.load(HERE / "klader/plagg.npz"))
@@ -68,7 +69,7 @@ def plagg(namn, x, y, z, rz=0, s=1., spegla=False, lod=None):
         for p, u, n in zip(P.tolist(), U.tolist(), N.tolist()):
             if spegla: p, u, n = p[::-1], u[::-1], n[::-1]
             q = [X @ Vector((m * a, b_, c)) for a, b_, c in p]; g = (q[1] - q[0]).cross(q[2] - q[0])
-            if g.length < 1e-10: continue
+            if g.length < 1e-10 or (vagg and (R3.transposed() @ g.normalized()).y < -.55): continue                  # ryggen mot väggen syns aldrig
             form.MOD.fardiga.append(([form.E(v) for v in q], [tuple(k) for k in u], form.E(g.normalized()), form.MN("skolplagg"), (form.LOD,), [form.E(R3 @ Vector((m * a, b_, c))) for a, b_, c in n]))
 
 
@@ -88,8 +89,7 @@ def troja(x, y, namn, rz=0):
 def korg(x, y):
     """Papperskorg av plåt med skrynkligt papper."""
     svarv([(.115, 0), (.145, .33), (.150, .335), (.140, .33), (.112, .012), (0, .012)], K_ + "morkgra", 20, x=x, y=y, z=0)
-    for i in range(6):
-        a = i * 2.4; loft([(x + .06 * cos(a), y + .06 * sin(a), .20 + .015 * i, .030, .026), (x + .06 * cos(a) + .01, y + .06 * sin(a), .235 + .015 * i, .042, .036), (x + .06 * cos(a), y + .06 * sin(a), .27 + .015 * i, .022, .024)], K_ + ("creme", "ljusgra")[i % 2], 7, vinkel=20)
+    for i in range(7): a = i * 2.4; pappersboll(x + .055 * cos(a), y + .055 * sin(a), .20 + .016 * i, .038 + .008 * (i % 3), i + int(abs(x) * 100), 'skrivet2' if i % 2 else 'skrivet')
 
 
 def skiva(w, d, h, kant=.024, slit=True):
@@ -124,12 +124,12 @@ def bokrygg(i, x, y, z, b, lut=0., liten=False):
     """En stående bok med ryggen mot +y i y; x = vänster nederkant. lut = lutning åt vänster i radianer. Ger bredden längs hyllan."""
     t, h = BOK["matt"][f"rygg{i}"]; h = min(h, .245) if liten else h; ca, sa = cos(lut), sin(lut); f = f"rygg{i}"; x += h * sa       # överkanten vilar mot grannen till vänster
     q = lambda u, v, w: (x + u * ca - v * sa, y - w, z + u * sa + v * ca); m = q(t / 2, h / 2, b / 2)     # noqa: E731
-    if form.LOD == 2: bokyta([q(0, 0, 0), q(t, 0, 0), q(t, h, 0), q(0, h, 0)], f, ut=m)
+    if form.LOD == 2: bokyta([q(0, 0, 0), q(t, 0, 0), q(t, h, 0), q(0, h, 0)], f, ((1, 0), (0, 0), (0, 1), (1, 1)), m)
     else:
-        for u0, u1, w0, w1 in ((0, .22, .0035, .0006), (.22, .78, .0006, .0006), (.78, 1, .0006, .0035)): bokyta([q(u0 * t, 0, w0), q(u1 * t, 0, w1), q(u1 * t, h, w1), q(u0 * t, h, w0)], f, ((u0, 0), (u1, 0), (u1, 1), (u0, 1)), m)
+        for u0, u1, w0, w1 in ((0, .22, .0035, .0006), (.22, .78, .0006, .0006), (.78, 1, .0006, .0035)): bokyta([q(u0 * t, 0, w0), q(u1 * t, 0, w1), q(u1 * t, h, w1), q(u0 * t, h, w0)], f, ((1 - u0, 0), (1 - u1, 0), (1 - u1, 1), (1 - u0, 1)), m)          # framsidan ses från +y: x växer åt vänster
     bokyta([q(0, 0, .003), q(0, 0, b), q(0, h, b), q(0, h, .003)], f, ((.10, .02), (.16, .02), (.16, .98), (.10, .98)), m), bokyta([q(t, 0, .003), q(t, 0, b), q(t, h, b), q(t, h, .003)], f, ((.90, .02), (.84, .02), (.84, .98), (.90, .98)), m)
     if form.LOD == 0:                                                                # pärmarnas kanter och bladen, 3 mm nedsänkta
-        k = .0022; bokyta([q(k, h - .0035, .006), q(t - k, h - .0035, .006), q(t - k, h - .0035, b - .004), q(k, h - .0035, b - .004)], "bladkant", ((0, 0), (0, 1), (1, 1), (1, 0)), m)
+        k = .0022; bokyta([q(k, h - .0035, .006), q(t - k, h - .0035, .006), q(t - k, h - .0035, b - .004), q(k, h - .0035, b - .004)], "bladkant", ((0, 0), (1, 0), (1, 1), (0, 1)), m)
         for u0, u1, w0, w1 in ((0, k, .003, b), (t - k, t, .003, b), (k, t - k, .001, .006)): bokyta([q(u0, h, w0), q(u1, h, w0), q(u1, h, w1), q(u0, h, w1)], f, ((.12, .5), (.16, .5), (.16, .52), (.12, .52)), m)
     return t * ca + h * sa
 
@@ -146,7 +146,7 @@ def larobok(i, x=0, y=0, z=0, rz=0, t=.014, w=.200, h=.281):
         for (x0, z0), (x1, z1) in zip(R_, R_[1:]) if form.LOD < 2 else ((R_[0], R_[3]),): bokyta([(x0, -H, z0), (x0, H, z0), (x1, H, z1), (x1, -H, z1)], o, kant, c)
         if form.LOD < 2:
             d = .0032
-            for P in (((-W + .001, -H + d), (W - d, -H + d)), ((W - d, -H + d), (W - d, H - d)), ((W - d, H - d), (-W + .001, H - d))): bokyta([(*P[0], k), (*P[1], k), (*P[1], t - k), (*P[0], t - k)], "bladkant", ((0, 0), (1, 0), (1, 1), (0, 1)), c)
+            for P in (((-W + .001, -H + d), (W - d, -H + d)), ((W - d, -H + d), (W - d, H - d)), ((W - d, H - d), (-W + .001, H - d))): bokyta([(*P[0], k), (*P[1], k), (*P[1], t - k), (*P[0], t - k)], "bladkant", ((0, 0), (0, 1), (1, 1), (1, 0)), c)
     return t
 
 
@@ -154,13 +154,13 @@ def ark(ruta_, x, y, z, rz=0, w=.205, h=.29, bukt=.012, hjorn=0, tjock=0.):
     """Papper eller häfte med lyfta hörn, inte en platta."""
     n = (6, 3, 1)[form.LOD]; f = lambda u, v: bukt * max(0, ((u if hjorn % 2 else 1 - u) + (v if hjorn < 2 else 1 - v) - 1.25) / .75) ** 2 + .0012 * sin(u * 5 + v * 3) ** 2                                # noqa: E731
     with at(x, y, z, rz=rz):
-        q = lambda u, v, e=0.: ((u - .5) * w, (v - .5) * h, .0006 + tjock + e + f(u, v))     # noqa: E731
+        q = lambda u, v, e=0.: ((u - .5) * w, (v - .5) * h, .0019 + tjock + e + f(u, v))     # noqa: E731
         for i in range(n):
             for j in range(n): u0, u1, v0, v1 = i / n, (i + 1) / n, j / n, (j + 1) / n; bokyta([q(u0, v0), q(u1, v0), q(u1, v1), q(u0, v1)], ruta_, ((u0, v0), (u1, v0), (u1, v1), (u0, v1)), (0, 0, -1))
         if tjock:
             for i in range(n):
                 e0, e1 = i / n, (i + 1) / n
-                for A_, B__ in (((e0, 0), (e1, 0)), ((e0, 1), (e1, 1)), ((0, e0), (0, e1)), ((1, e0), (1, e1))): bokyta([q(*A_, -tjock), q(*B__, -tjock), q(*B__), q(*A_)], "bladkant", ((0, 0), (1, 0), (1, 1), (0, 1)), (0, 0, 0))
+                for A_, B__ in (((e0, 0), (e1, 0)), ((e0, 1), (e1, 1)), ((0, e0), (0, e1)), ((1, e0), (1, e1))): bokyta([q(*A_, -tjock), q(*B__, -tjock), q(*B__), q(*A_)], "bladkant", ((0, 0), (0, 1), (1, 1), (1, 0)), (0, 0, 0))
 
 
 def blyerts(x, y, z, rz=0, f="gul", l=.165):
@@ -181,7 +181,7 @@ def bocker(x, y, z, n=3, rz=0):
 def papper(x, y, z, rz=0, penna=True):
     """Skrivet blad och ett skrivhäfte."""
     with at(x, y, z, rz=rz):
-        k = int(rnd() * 4); ark("skrivet", 0, 0, 0, 0, bukt=.014, hjorn=k), ark(f"hafte{k}", -.02, -.03, .0022, 11, .165, .21, .007, (k + 1) % 4, .0022) if rnd() < .55 else None
+        k = int(rnd() * 4); ark(("skrivet", "skrivet2")[k % 2], 0, 0, 0, 0, bukt=.014, hjorn=k), ark(f"hafte{k}", -.02, -.03, .0022, 11, .165, .21, .007, (k + 1) % 4, .0022) if rnd() < .55 else None
         if penna: blyerts(.128, .0, 0, 8, ("gul", "rod", "gron", "bla")[k])
 
 
@@ -211,11 +211,7 @@ def bank(v=0, w=1.1, d=.5, h=.72):
     elif v == 2:
         bocker(.33, .05, h, 2, -12), pennfodral(-.30, .10, h, -20)
     else:                                                                            # NO: stativ, bägare, brännare
-        with at(-.28, .06, h):
-            lada(-.07, .07, -.05, .05, 0, .012, K_ + "svart", .002), cyl(0, .035, .012, .36, .005, STAL, 8), ror([(0, .035, .24), (0, -.05, .24)], .004, STAL, 6)
-        cyl(-.28, -.0, h + .012, h + .11, .014, STAL, 10), svarv([(.034, 0), (.034, .008), (.014, .016)], K_ + "svart", 12, x=-.28, y=0, z=h + .012)
-        for x, y, r, z1 in ((.05, .08, .035, .09), (.15, .02, .026, .11)):
-            svarv([(r, 0), (r, z1), (r * 1.06, z1 + .004)], "spegel", 14, x=x, y=y, z=h), svarv([(r * .92, .002), (r * .92, z1 * .5)], K_ + "turkos", 12, x=x, y=y, z=h + .001) if False else None
+        brannare(-.30, .02, h), trefot(-.12, .07, h), kemflaska(.06, .12, h, 0), kemflaska(.135, .09, h, 1, .8)
         papper(.36, -.05, h, 5)
 
 
@@ -231,7 +227,7 @@ def skapbank(w=1.92, d=.42, H=.98, n=4):
     lada(-w / 2 - .01, w / 2 + .01, 0, d + .01, H - .03, H, B_, .005, adr=0)
     lada(-w / 2 + .02, w / 2 - .02, d - .06, d - .045, 0, .08, K_ + "morkgra", .002)
     lada(-w / 2 + .02, w / 2 - .02, .012, d - .03, .08, .10, B_, 0, adr=0)
-    b = (w - .044) / n
+    b = (w - .044) / n; lada(-w / 2 + .02, w / 2 - .02, d - .040, d - .024, .08, H - .031, K_ + "morkgra", 0)
     for i in range(n):
         x = -w / 2 + .022 + i * b; h = 1 if i % 2 == 0 else -1
         lada(x + .002, x + b - .002, d - .022, d - .002, .085, H - .034, B_, .003, adr=2)
@@ -298,7 +294,7 @@ def bokhylla(v=0, w=.98, H=1.86, d=.30, plan=6):
     """Bibliotekshylla av björk med böcker i rader, glest och med luckor. Ryggen i y = 0."""
     for s in (-1, 1):
         lada(s * (w / 2 - .011) - .011, s * (w / 2 - .011) + .011, 0, d, 0, H, B_, .002, adr=2)
-    lada(-w / 2 + .02, w / 2 - .02, .004, .012, .06, H - .01, B_, 0)
+    lada(-w / 2 + .008, w / 2 - .008, .002, .012, .06, H - .004, B_, 0)
     lada(-w / 2 + .02, w / 2 - .02, d - .03, d - .015, 0, .07, B_, .002)
     F, dz = ("bla", "rod", "gron", "brun", "lila", "morkgra", "creme", "brun", "morkgra", "bla", "ljusgra", "orange"), (H - .10) / plan
     for p in range(plan + 1):
@@ -358,12 +354,8 @@ def hyvelbank():
             lada(x - .17, x + .17, y + .02, y + .075, h - .13, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x, y + .17, h - .07), .015), ror([(x - .11, y + .16, h - .07), (x + .11, y + .16, h - .07)], .010, B_, 8)
         else:
             lada(x + .015, x + .08, y - .18, y + .20, h - .12, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x + .18, y, h - .07), .015), ror([(x + .17, y - .11, h - .07), (x + .17, y + .11, h - .07)], .010, B_, 8)
-    with at(.12, .06, h, rz=8):
-        platta(runda(.30, .18, .02, k=3), 0, .018, "tra", .002, adr=0)
-    with at(-.30, .02, h, rz=-24):                                                   # hammare
-        ror([(-.15, 0, .014), (.13, 0, .014)], .011, B_, 8), lada(.12, .15, -.055, .055, .0, .028, STAL, .003)
-    with at(.45, .02, h, rz=62):                                                     # rasp
-        lada(-.12, .13, -.013, .013, .002, .009, STAL, 0), ror([(.13, 0, .010), (.24, 0, .012)], .012, K_ + "orange", 8)
+    with at(.16, .08, h, rz=8): platta(runda(.30, .18, .02, k=3), 0, .018, B_, .002, adr=0)
+    hammare(-.32, .04, h, -24), handsag(.02, -.045, h, 7), klubba(.50, .10, h, 58), blyerts(.22, .06, h + .018, 40, "rod")
     if form.LOD == 0:
         for k, (nm, x) in enumerate((("kladd1", -.4), ("lack", .1), ("stank", .5))):
             smuts(nm, (x - .18, -.10, h + .0004 + k * .0002), (.36, 0, 0), (0, .36, 0), (0, 0, 1))
@@ -373,25 +365,13 @@ def cyl2(a, b, r):
     ror([a, b], r, STAL, 10)
 
 
-def symaskin(x, y, z):
-    with at(x, y, z):
-        lada(-.20, .20, -.085, .085, 0, .055, K_ + "creme", .008), lada(.10, .185, -.055, .055, .05, .30, K_ + "creme", .014)
-        lada(-.19, .185, -.05, .05, .215, .305, K_ + "creme", .018), lada(-.185, -.115, -.04, .04, .15, .23, K_ + "creme", .010)
-        cyl(-.15, 0, .056, .15, .004, STAL, 6), lada(-.175, -.125, -.03, .03, .055, .058, STAL, 0)
-        with at(.185, 0, .235, ry=90):
-            cyl(0, 0, 0, .022, .048, K_ + "morkgra", 20)
-        cyl(.06, 0, .305, .355, .017, K_ + "rod", 12), cyl(.0, .0, .304, .31, .004, STAL, 6)
-        lada(.12, .17, -.0565, -.054, .10, .19, K_ + "bla", 0)
-
-
 def sybord(v=0):
     """Sybord 1,2 x 0,6 med symaskin, tyg och stol."""
     w, d, h = 1.2, .6, .72
     skiva(w, d, h), ben(w, d, h), symaskin(.12, .10, h), stol(.02, -d / 2 - .17, 6 - 14 * v)
     ty = ("tyg:ravar", "tyg:blatt", "tyg:svamp")[v]
     duk(lambda u, q: (-.55 + u * .52, -.24 + q * .42 + .015 * sin(u * 9), h + .012 + .007 * sin(u * 11 + q * 5)), ty, 14, 8, .003)
-    with at(-.36, .20, h, rz=70):
-        lada(-.10, .10, -.006, .006, 0, .003, STAL, 0)
+    saxar(-.30, .22, h, 74)
     kol(-w / 2, w / 2, -d / 2, d / 2, h - .06, h)
     for s in (-1, 1):
         kol(s * (w / 2 - .06) - .02, s * (w / 2 - .06) + .02, -d / 2 + .03, d / 2 - .03, 0, h - .06)
@@ -421,9 +401,7 @@ def notstall(x, y, rz=0):
         with at(0, .015, 1.10, rx=18):
             lada(-.24, .24, -.004, .004, -.15, .17, K_ + "svart", .002), lada(-.24, .24, -.05, 0, -.158, -.15, K_ + "svart", .001)
             for s in (-1, 1):
-                lada(s * .107 - .10, s * .107 + .10, -.008, -.005, -.148, .13, K_ + "creme", 0)
-            if form.LOD == 0:
-                smuts("strak", (.20, -.0085, -.13), (-.40, 0, 0), (0, 0, .24), (0, -1, 0), .1, .7, .1, .7)
+                q = [(s * .107 + a, -.0062 - .004 * b * b, z) for z in (-.148, .13) for a, b in ((-.10, -s), (0, 0), (.10, s))]; [bokyta([q[k], q[k + 1], q[k + 4], q[k + 3]], "noter", ((k / 2, 0), (k / 2 + .5, 0), (k / 2 + .5, 1), (k / 2, 1)), (0, 1, 0)) for k in (0, 1)]
 
 
 def musikplats():
@@ -439,11 +417,10 @@ def serveringsdisk():
         x = -w / 2 + (i + .5) * w / 4
         lada(x - w / 8 + .004, x + w / 8 - .004, d / 2, d / 2 + .016, .12, h - .04, B_, .003, adr=2)
     lada(-w / 2 - .02, w / 2 + .02, -d / 2 - .02, d / 2 + .03, h - .03, h, STAL, .003, adr=0)
-    for i, f in enumerate(("senap", "gron", "orange", "brun")):
+    for i in range(4):
         x = -.40 + i * .345
         lada(x - .16, x + .16, -.17, .14, h, h + .012, STAL, .002)
-        klump(x, -.015, h + .010, .135, .13, .022, K_ + {"senap": "gul"}.get(f, f), .25, 3)
-        ror([(x + .05, .02, h + .03), (x + .12, .22, h + .10)], .006, STAL, 6)
+        kantinlock(x, -.015, h + .012, .285, .275, 4 * (i % 2) - 2)
     for i in range(4):                                                                # brickbana
         ror([(-w / 2, d / 2 + .07 + i * .075, h - .06), (w / 2, d / 2 + .07 + i * .075, h - .06)], .010, STAL, 8)
     for x in (-w / 2 + .15, 0, w / 2 - .15):
@@ -470,16 +447,14 @@ def krokrad(v=0):
     for i in range(8):
         x = -.70 + i * .2; ror([(x, .02, 1.50), (x, .062, 1.485), (x, .075, 1.505), (x, .072, 1.525)], .0045, STAL, 6, .015)
     for n, i in H_:
-        x, z = -.70 + i * .2, 1.497; plagg(n, x, .02, z, rz=(i * 37 % 7) - 3)
+        x, z = -.70 + i * .2, 1.497; plagg(n, x, .02, z, rz=(i * 37 % 7) - 3, vagg=True)
         if n.startswith(("Rygg", "Gymp")) and form.LOD < 2: [ror([(x - .02, .045, z - .012), (x - .012 + e, .066, z + .004), (x + .012 + e, .066, z + .004), (x + .02, .045, z - .012)], .0032, K_ + "svart", 5, .01) for e in (-.003, .003)]
     lada(-.8, .8, .03, .33, .40, .425, B_, .004, adr=0)                               # sittbänk med skohylla
     for s in (-.76, 0, .76):
         lada(s - .012, s + .012, .05, .31, 0, .40, K_ + "morkgra", .003)
     for i in range(3):
         ror([(-.75, .08 + i * .10, .13), (.75, .08 + i * .10, .13)], .008, K_ + "morkgra", 6)
-    for i, x in enumerate((-.58, -.46, .20, .33, .56)[: 5 - v]):
-        with at(x, .19, .14, rz=4 - 3 * i):
-            loft([(0, 0, 0, .042, .125), (0, 0, .025, .044, .127), (0, -.02, .06, .040, .10), (0, -.06, .10, .038, .055)], K_ + ("svart", "svart", "brun", "brun", "morkgra")[i], 12)
+    for i, (x, so) in enumerate((((-.52, 0), (.14, 2), (.50, 1)), ((-.30, 1), (.36, 0)))[v]): skopar(x, .185, .139, so, 4 - 5 * i)
     kol(-.8, .8, 0, .33, 0, .43), kol(-.8, .8, 0, .06, .43, 1.75)
 
 

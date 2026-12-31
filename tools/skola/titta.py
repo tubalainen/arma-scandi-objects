@@ -41,6 +41,10 @@ for m in bpy.data.materials:
         if a == "bok": bu.inputs["Distance"].default_value = 72.8 / 1380; L.new(h.outputs[0], bu.inputs["Height"]), L.new(bu.outputs[0], b.inputs["Normal"])
         else: nm = N.new("ShaderNodeNormalMap"); L.new(h.outputs[0], nm.inputs[1]), L.new(nm.outputs[0], b.inputs["Normal"])
         continue
+    if m.name.startswith(("SO_Skola_Grafik", "SO_Skola_Slit")):
+        a, DD = m.name[9:15].strip("_").split("_")[0], RT / "mod/SkandinaviskaObjekt/Assets/Structures/Houses/Nordic/Skola/Inredning/Data"; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); b, u, t = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(DD / f"SO_Skola_{a}_BCR.tif"), check_existing=True); t.image.alpha_mode = "CHANNEL_PACKED"; L.new(b.outputs[0], u.inputs[0]), L.new(t.outputs[0], b.inputs["Base Color"]), L.new(t.outputs[1], b.inputs["Roughness"])
+        if a == "Slit": q = N.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(str(DD / "SO_Skola_Slit_A.tif"), check_existing=True); q.image.colorspace_settings.name = "Non-Color"; L.new(q.outputs[0], b.inputs["Alpha"])
+        continue
     if k not in MAT:
         continue
     tx, farg, ti, ro, me, _ = MAT[k]

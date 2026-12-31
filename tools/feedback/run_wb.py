@@ -128,6 +128,33 @@ KULA = r"""
 				hv = FilePath.StripPath(ht.TraceEnt.GetVObject().GetResourceName());
 			Say("HINDER " + hn + " hojd " + (0.35 + 0.55 * hi).ToString(-1, 2) + " efter " + hs.ToString(-1, 2) + " m: " + hv);
 		}
+		// kontakten runt kroppen: kort svep åt åtta håll med figurens egen bredd, och strålar nära golvet
+		for (int kr = 0; kr < 8; kr++)
+		{
+			vector kd = Vector(Math.Sin(kr * 0.7853982), 0, Math.Cos(kr * 0.7853982));
+			for (int kh = 0; kh < 6; kh++)
+			{
+				float ky = 0.04 + 0.06 * kh;
+				if (kh > 2)
+					ky = 0.45 + 0.5 * (kh - 3);
+				TraceSphere kt = new TraceSphere();
+				kt.Radius = 0.03;
+				kt.Start = hf.GetOrigin() + Vector(0, ky, 0);
+				kt.End = kt.Start + kd * 0.5;
+				kt.Flags = TraceFlags.ENTS;
+				kt.LayerMask = EPhysicsLayerPresets.Character;
+				kt.Exclude = hf;
+				float ks = GetGame().GetWorld().TraceMove(kt, null);
+				if (ks < 1 && kt.TraceEnt)
+				{
+					string kn = "-";
+					if (kt.TraceEnt.GetVObject())
+						kn = FilePath.StripPath(kt.TraceEnt.GetVObject().GetResourceName());
+					vector kl = kt.TraceEnt.GetRootParent().CoordToLocal(vector.Lerp(kt.Start, kt.End, ks));
+					Say("KONTAKT " + hn + " hall " + (kr * 45).ToString() + " hojd " + ky.ToString(-1, 2) + " avstand " + (ks * 0.5).ToString(-1, 3) + " vid " + VS(kl) + " " + kn + " del " + kt.ColliderName);
+				}
+			}
+		}
 		foreach (IEntity ha : s_aFolk)
 		{
 			if (ha && ha != hf)
@@ -311,7 +338,7 @@ def bygg(steg):
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
     if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
         a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
-    if steg == "skoldorr": assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
+    if steg in ("skoldorr", "skold1"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)

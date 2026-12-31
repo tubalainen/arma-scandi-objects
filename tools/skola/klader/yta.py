@@ -48,11 +48,16 @@ class Duk:
                     rest = k - L
             m = s.mask(rita, .5); s.H += m * .7 - gaussian_filter(m, 3) * .55; s.C = s.C * (1 - m[..., None] * .5) + np.array(s.f[0], np.float32) * 1.25 * m[..., None] * .5
 
-    def dragkedja(s, x, z0, z1, d=0, br=.0062):
+    def dragkedja(s, x, z0, z1, d=0, br=.0040):
         a, b = s.P(x, z0, d), s.P(x, z1, d); w = br * SKALA; band = s.mask(lambda t: t.rectangle([a[0] - w * 1.5, a[1], a[0] + w * 1.5, b[1]], fill=255), .8); s.C = s.C * (1 - band[..., None]) + np.array((30, 30, 32)) * band[..., None]; s.H = s.H * (1 - band) - .8 * band
         def tand(t):
-            for k, y in enumerate(np.arange(a[1], b[1], 2.4)): t.rectangle([a[0] - w * .45 + (2 if k % 2 else -2), y, a[0] + w * .45 + (2 if k % 2 else -2), y + 1.2], fill=255)
+            for k, y in enumerate(np.arange(a[1], b[1], 2.0)): t.rectangle([a[0] - w * .42 + (.8 if k % 2 else -.8), y, a[0] + w * .42 + (.8 if k % 2 else -.8), y + 1.], fill=255)
         m = s.mask(tand, .4); s.H += m * 1.1; s.C = s.C * (1 - m[..., None]) + np.array((88, 88, 90)) * m[..., None]; s.M = s.M * (1 - m) + .42 * m; s.M = s.M * (1 - band) + .7 * band
+
+    def lopare(s, x, z, d=0, l=.024):
+        """Dragkedjans löpare med hängande tagg, sitter där öppningen slutar."""
+        for w, h, z0, f, up in ((.0058, .010, z + .004, 104, 3.2), (.0030, l, z - .004, 92, 2.2)):
+            a, b = s.P(x - w, z0, d), s.P(x + w, z0 - h, d); m = s.mask(lambda t: t.rounded_rectangle([*a, *b], 3, fill=255), .6); sk = np.clip(gaussian_filter(m, 3) - m, 0, 1); s.C *= 1 - (sk * .6)[..., None]; s.C = s.C * (1 - m[..., None]) + f * m[..., None]; s.H = s.H * (1 - m) + up * m; s.M = s.M * (1 - m) + .36 * m
 
     def ficka(s, x, z, w, h, lock=True, d=0, sned=0.):
         pts = [(x - w / 2, z), (x + w / 2, z - sned), (x + w / 2, z - h - sned), (x - w / 2, z - h), (x - w / 2, z)]; m = s.mask(lambda t: t.polygon([s.P(*q, d) for q in pts], fill=255), 2.); s.H += m * 2.6; s.som(pts, d, False)
@@ -102,10 +107,11 @@ def gor(n):
         s.som([(-.21, -.175), (.21, -.175)], 0); s.som([(-.21, -.165), (.21, -.165)], 1)
         ok = (D < 2) & (Z > -.170) & ~arm; s.C = np.where((ok)[..., None], s.C * (np.array(s.f[2]) / np.array(s.f[0])), s.C)                              # mörkare ok
         s.dragkedja(0, u0, fallz + .02)
-        for g in (1, -1): s.dragkedja(g * .125, -.36, -.52, br=.0045)
+        for g in (1, -1): s.dragkedja(g * .125, -.36, -.52, br=.0032)
         band = np.clip(1 - np.abs((langs - p["arm"] * .62) / .0125) ** 12, 0, 1) * arm + np.clip(1 - np.abs((Z + .43) / .0125) ** 12, 0, 1) * ((D == 1) & ~arm)                       # reflexband
         band = gaussian_filter(band.astype(np.float32), .7); s.H += band * 1.5; s.C = s.C * (1 - band[..., None]) + (np.array((150, 152, 150)) * (1 + .05 * np.cos(xx * np.pi / 3) * np.cos(yy * np.pi / 3) - .10 * np.clip(s.brus(6, 21), 0, 2))[..., None]) * band[..., None]; s.M = s.M * (1 - band) + .40 * band
-    if n == "Tackjacka": s.dragkedja(0, u0, fallz + .03); [s.dragkedja(g * .15, -.34, -.45, br=.0045) for g in (1, -1)]
+    if n == "Tackjacka": s.dragkedja(0, u0, fallz + .03); [s.dragkedja(g * .15, -.34, -.45, br=.0032) for g in (1, -1)]
+    if n in ("Skaljacka", "Tackjacka"): s.lopare(0, u0 - p["oppen"] - .002)
     if n == "Huvtroja":
         s.dragkedja(0, u0, fallz + .055)
         for g in (1, -1): pts = [(g * .03, -.33), (g * .115, -.33), (g * .185, -.42), (g * .185, -.50), (g * .03, -.50), (g * .03, -.33)]; m = s.mask(lambda t: t.polygon([s.P(*q) for q in pts], fill=255), 1.5); s.H += m * 2.6; s.som(pts, 0, False)

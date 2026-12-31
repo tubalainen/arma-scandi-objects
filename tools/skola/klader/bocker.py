@@ -29,7 +29,7 @@ def rygg(i, w, h):
     typ = i % 6; titel, _, forf = BOK[i % len(BOK)].partition("|")
     if typ in (0, 3):
         for y in (.06, .075, .90, .885): d.rectangle([0, H * y, W, H * y + X * 1.2], fill=fg)
-    if typ == 1: b = KLOT[int(rnd.integers(len(KLOT)))]; d.rectangle([0, H * .10, W, H * .52], fill=tuple(int(q * .8) for q in b)); fg = (214, 206, 188)
+    if typ == 1: b = KLOT[int(rnd.integers(len(KLOT)))]; d.rectangle([0, H * .10, W, H * .52], fill=tuple(int(q * .8) for q in b)); fg = (214, 206, 188); d.rectangle([0, H * .52, W, H], fill=tuple(int(q * .52) for q in bas)) if ljus else None
     if typ == 4: d.rectangle([0, 0, W, H * .16], fill=tuple(int(q * .72) for q in bas)); d.rectangle([0, H * .80, W, H], fill=tuple(int(q * .72) for q in bas))
     if typ == 5:
         for y in np.linspace(.08, .92, 6): d.rectangle([0, H * y - X, W, H * y + X * 2], fill=tuple(int(q * .7) for q in bas)); d.rectangle([0, H * y + X * 2, W, H * y + X * 2.7], fill=fg)
@@ -129,6 +129,16 @@ def main(ut):
     for k in range(24): d.line([20, 60 + k * 35, w * 3 - 20, 60 + k * 35], fill=(158, 172, 188), width=2)
     for k in range(15): d.text((60, 30 + k * 35), ["Skriv av och lös uppgifterna", "1.  45 + 28 = 73", "2.  Vad händer med vattnet när", "det fryser till is? Det utvidgas.", "3.  Sveriges största sjö är Vänern", "", "Glosor till fredag:", "bridge - bro", "weather - väder", "between - mellan", "enough - tillräckligt", "", "Läs sidan 34 till 41", "Prov på torsdag!", ""][k], font=F("segoesc.ttf", 27), fill=(48, 56, 96))
     lagg("skrivet", slitna(np.asarray(im.resize((w, h), Image.LANCZOS), float), w, h), w, h)
+    im = Image.new("RGB", (720, 900), (206, 201, 186)); d = ImageDraw.Draw(im); [d.line([20, 60 + k * 35, 700, 60 + k * 35], fill=(158, 172, 188), width=2) for k in range(24)]
+    for k, t in enumerate(["Min sommar", "", "I somras var vi hos mormor i", "Härnösand. Vi badade varje dag", "fast det var kallt i vattnet.", "En dag åkte vi båt till en ö och", "grillade korv. Min bror ramlade i!", "Sen fick vi åskväder och hela", "tältet blev blött."]): d.text((60, 30 + k * 35), t, font=F("segoepr.ttf", 26), fill=(62, 60, 66))
+    lagg("skrivet2", slitna(np.asarray(im.resize((w, h), Image.LANCZOS), float), w, h), w, h)
+    im = Image.new("RGB", (720, 900), (208, 203, 188)); d = ImageDraw.Draw(im); d.text((360, 60), "Visa vid midsommartid", font=F("georgiai.ttf", 40), fill=(40, 38, 38), anchor="mm")
+    for r in range(6):
+        y0 = 140 + r * 125; [d.line([40, y0 + j * 13, 680, y0 + j * 13], fill=(70, 68, 66), width=2) for j in range(5)]; [d.line([a, y0, a, y0 + 52], fill=(60, 58, 58), width=3) for a in (40, 270, 480, 680)]
+        for k in range(12):
+            a, b = 95 + k * 49, y0 + 6.5 * int(rnd.integers(1, 8)); d.ellipse([a - 9, b - 6, a + 9, b + 6], fill=(38, 36, 36)); upp = b > y0 + 26; d.line([a + (8 if upp else -8), b, a + (8 if upp else -8), b + (-44 if upp else 44)], fill=(38, 36, 36), width=3)
+        d.text((60, y0 + 74), ["Kom, så går vi ut i den ljusa natt", "där dimman ligger på ängen", "och göken gal i en avlägsen skog", "", "Kom, så går vi ut i den ljusa natt", ""][r], font=F("georgia.ttf", 20), fill=(60, 58, 58))
+    lagg("noter", slitna(np.asarray(im.resize((w, h), Image.LANCZOS), float), w, h), w, h)
     for i, c in enumerate(KLOT[:12]): lagg(f"klot{i}", ((np.array(c) * (1 + .05 * brus(110, 110, .7) + .04 * brus(110, 110, 9))[..., None]), .4 * brus(110, 110, .8), np.full((110, 110), .74)), 110, 110)
     print("använt till", y + rad, "av", S); ut = Path(ut); Image.fromarray(C.clip(6, 232).astype("uint8")).save(ut / "bok_farg.png"); Image.fromarray((H * 900 + 32768).clip(0, 65535).astype("uint16")).save(ut / "bok_hojd.png"); Image.fromarray((M.clip(.2, .98) * 255).astype("uint8")).save(ut / "bok_matt.png"); (ut / "bok.json").write_text(json.dumps(dict(rutor=R, matt=matt)))
 
