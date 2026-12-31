@@ -1,0 +1,54 @@
+MetaFileClass {
+ Name "{D0387270E1FE823E}Assets/Structures/Cultural/Nordic/Miljo/SO_Skogstroll.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{601039EAB0346AE6}" {
+     SourceMaterial "SO_Miljo_SgTroll_714DC7C3AFEDA00D"
+     AssignedMaterial "{714DC7C3AFEDA00D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgTroll.emat"
+    }
+    MaterialAssignClass "{FF5956987332AD1A}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{E43B65A2D3FE88B2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGras.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skogstroll {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skogstroll {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skogstroll_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

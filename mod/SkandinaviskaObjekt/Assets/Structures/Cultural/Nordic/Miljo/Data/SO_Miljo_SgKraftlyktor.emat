@@ -1,0 +1,9 @@
+MatPBRBasic {
+ BCRMap "{AF07FEC389857AC6}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgKraftlyktor_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{88FCEF85F1608365}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgKraftlyktor_NMO.edds"
+ Emissive 1 1 1 1
+ EmissiveLV -1.25
+ EmissiveMap "{38AAC31F768F3B64}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgKraftlyktor_EM.edds"
+}

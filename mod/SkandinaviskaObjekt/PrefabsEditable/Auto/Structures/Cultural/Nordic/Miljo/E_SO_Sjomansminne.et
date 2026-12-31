@@ -1,0 +1,33 @@
+StaticModelEntity : "{5A9781B8A5DE95F1}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Sjomansminne.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{FEDFA0E6D68EFCC1}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Sjömansminne med ankare (seamen's memorial with anchor)"
+    m_Image "{FB8EDDE030DCD63E}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Sjomansminne.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{EDA08B19FF8E8254}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9ED683DC438A7B67}" {
+     m_iParentID -1
+     m_Mesh "{BDD59FDE55E9F906}Assets/Structures/Cultural/Nordic/Miljo/SO_Sjomansminne.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

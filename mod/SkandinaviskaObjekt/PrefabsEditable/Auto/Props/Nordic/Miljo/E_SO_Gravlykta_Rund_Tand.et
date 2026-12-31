@@ -1,0 +1,33 @@
+StaticModelEntity : "{D6109B1E4528C21E}Prefabs/Props/Nordic/Miljo/SO_Gravlykta_Rund_Tand.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{A0A23EFDF640114C}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravlykta i mässing, tänd (grave lantern, brass, lit)"
+    m_Image "{0BBC18DB922665A9}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravlykta_Rund_Tand.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{B530F4AD5CADAD6E}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{FE2FF0EEDA3CC5BA}" {
+     m_iParentID -1
+     m_Mesh "{023131A723B116E4}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravlykta_Rund.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

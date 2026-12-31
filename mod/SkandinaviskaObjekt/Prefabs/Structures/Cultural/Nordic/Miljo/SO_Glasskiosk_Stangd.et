@@ -1,0 +1,72 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{BE61E9AE73614F83}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "LargeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     DamageReduction 10
+     DamageThreshold 10
+    }
+   }
+   m_fBaseHealth 6000
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{BDAD128CE62A1AE8}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{7DE34BCFD465357E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_01.xob" "{E4FDF256C98204EE}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_02.xob" "{93F79ADE3D20EB9E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_03.xob" "{760154FF8371D233}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_04.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{798B1972E090895F}" {
+     m_Particle "{3648A5EB119BD17C}Particles/Props/Dest_Prop_Wood_Large.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity {
+   ID "386AF4C2CF2C1A9A"
+   components {
+    MeshObject "{6056C451F853CDB5}" {
+     Object "{87DACDE8FF589C4D}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Stangd.xob"
+    }
+    RigidBody "{7BF09F9E56FE4A7C}" {
+     ModelGeometry 1
+     Static 1
+    }
+    Hierarchy "{264F56BC0B99DD30}" {
+    }
+   }
+   coords 0 0 0
+  }
+  GenericEntity {
+   ID "E18F39A5EC9769FE"
+   components {
+    MeshObject "{553CC47316A17077}" {
+     Object "{196495ADA03CDDF5}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Varor.xob"
+    }
+    Hierarchy "{7126F2A6C54AA917}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

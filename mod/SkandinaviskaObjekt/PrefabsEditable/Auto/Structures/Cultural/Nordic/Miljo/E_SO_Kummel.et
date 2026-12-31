@@ -1,0 +1,33 @@
+StaticModelEntity : "{638BB954180C1720}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kummel.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{92E040D82662A8C4}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kummel, sjömärke av sten (stone cairn, sea mark)"
+    m_Image "{60D4355A3C09EC9B}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kummel.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{D8A90CEB93D9F208}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{DEC3509CFF84830C}" {
+     m_iParentID -1
+     m_Mesh "{1AC2A221615CEF98}Assets/Structures/Cultural/Nordic/Miljo/SO_Kummel.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

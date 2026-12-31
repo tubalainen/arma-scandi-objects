@@ -1,0 +1,77 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{023131A723B116E4}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravlykta_Rund.xob"
+   Materials {
+    MaterialAssignClass "{A0EC1076C842F6BC}" {
+     SourceMaterial "SO_Miljo_SgGravljus_F30399640C5D986F"
+     AssignedMaterial "{B78F8B4C8CC633F8}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgGravljusTand.emat"
+    }
+   }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "SmallDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     DamageReduction 10
+     DamageThreshold 10
+    }
+   }
+   m_fBaseHealth 60
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{A0FCD4D96D8B782C}" {
+     m_vOffsetPosition 0 0.1 0
+     m_ModelPrefabs {
+      "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType METAL_LIGHT
+    }
+    SCR_ParticleSpawnable "{79B7BF41662BA53E}" {
+     m_Particle "{77CBF26BCAEDCF60}Particles/Props/Dest_Prop_Glass_Small.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_GLASS
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+  SO_LightRangeComponent "{7D024315285C9D2F}" {
+   m_fRange 40
+  }
+ }
+ {
+  ParticleEffectEntity : "{F87BDCA400309DB2}Prefabs/Particles/EnvironmentParticle_Base.et" {
+   ID "8EC6F685A3D0159C"
+   coords 0 0.063 0
+   UseFrameEvent 1
+   EffectPath "{15924E0A131D8926}Particles/Enviroment/Lamp_fire_small.ptc"
+  }
+  LightEntity {
+   ID "CBAA3CA2B06D31DE"
+   components {
+    Hierarchy "{DF6814F4DF57C330}" {
+    }
+   }
+   coords 0 0.093 0
+   Color 1 0.62 0.30 1
+   LV 0.5
+   CastShadow 0
+   ClipEV -10
+   Type Point
+   Radius 2.2
+   NearPlane 0.02
+   LensFlareType Disabled
+  }
+ }
+}

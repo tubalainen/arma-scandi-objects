@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{433C0AF3FAD75EFF}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravljus_Rott.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{698C3A1747017EE9}" {
+     SourceMaterial "SO_Miljo_SgGravljus_F30399640C5D986F"
+     AssignedMaterial "{F30399640C5D986F}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgGravljus.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Gravljus_Rott {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Gravljus_Rott {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Gravljus_Rott_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,33 @@
+StaticModelEntity : "{B08F1E2F77922C88}Prefabs/Props/Nordic/Miljo/SO_Gravljus_Rott.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{FF927C52A1EAFF85}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Gravljus, rött, släckt (grave candle, red, unlit)"
+    m_Image "{986FD26C676E29F7}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Gravljus_Rott.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{7485F78667C03C2D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{B030D979A75A9ABF}" {
+     m_iParentID -1
+     m_Mesh "{433C0AF3FAD75EFF}Assets/Structures/Cultural/Nordic/Miljo/SO_Gravljus_Rott.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

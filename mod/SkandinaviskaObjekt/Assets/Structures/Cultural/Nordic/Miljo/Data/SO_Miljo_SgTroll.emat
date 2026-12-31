@@ -1,0 +1,6 @@
+MatPBRBasic {
+ BCRMap "{A26DEEB369A604CB}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgTroll_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{C95ABE7318FAED23}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgTroll_NMO.edds"
+}

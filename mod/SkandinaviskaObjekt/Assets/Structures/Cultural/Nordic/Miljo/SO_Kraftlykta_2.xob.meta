@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{AADE294D3EBCB1F9}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{94612D5CD6935557}" {
+     SourceMaterial "SO_Miljo_SgKraftlyktor_C8E46AFC996A70DD"
+     AssignedMaterial "{C8E46AFC996A70DD}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgKraftlyktor.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kraftlykta_2 {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

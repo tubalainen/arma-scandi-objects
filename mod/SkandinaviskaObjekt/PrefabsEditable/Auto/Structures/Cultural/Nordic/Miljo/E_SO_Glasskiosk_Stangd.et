@@ -1,0 +1,53 @@
+StaticModelEntity : "{59C1E01F92A4B32E}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Stangd.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{C0A504706D2C0C6B}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Glasskiosk, stängd lucka (ice cream kiosk, closed)"
+    m_Image "{304E1CF4FF3206C2}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Glasskiosk_Stangd.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_M
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{9FDEC950B9132C1C}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{47B1A51815CD3490}" {
+     m_iParentID -1
+     m_Mesh "{BE61E9AE73614F83}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{68A161F45DF6828E}" {
+     m_iParentID 0
+     m_Mesh "{87DACDE8FF589C4D}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Stangd.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1636F767402CFA05}" {
+     m_iParentID 0
+     m_Mesh "{196495ADA03CDDF5}Assets/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk_Varor.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}
