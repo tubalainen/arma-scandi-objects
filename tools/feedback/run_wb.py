@@ -8,9 +8,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE), str(ROOT / "tools/miljo"), str(ROOT / "tools/nyahus")]
 import run_miljo as K  # noqa: E402
-import prov  # noqa: E402
+import mp, prov  # noqa: E402,E401
 MOD, skriv, TMP = K.MOD, K.skriv, ROOT / ".tmp/fb/spel"
-K.TMP, K.SRC = TMP, TMP / "addons/SO_MiljoProv"; K.SESSION = K.M.SESSION = "nordic-feedback"
+K.TMP, K.SRC = TMP, TMP / "addons/SO_MiljoProv"; K.SESSION = K.M.SESSION = os.environ.get("KONAMN", "nordic-feedback")
 K.GUID, K.VARLD, K.PACKAD = "5A07E57A11D1F530", "5A07E57A11D1F531", MOD.parent
 K.VISA = r"\[SO\] MI (?!shot)|SCRIPT +\(E\)|Hierarchy cannot|RplCreationError|\(E\).*SO_"
 DELAD = next(p for p in ROOT.parents if (p / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent").exists()) / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent"
@@ -258,7 +258,12 @@ def bygg(steg):
         else: obj[n] = ref(E["SO_" + n].relative_to(MOD).as_posix())
     li = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
-    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c); skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
+    a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c)
+    if "skola" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
+        c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
+    if steg == "mpskola":
+        c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
+    skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
     gm = re.search(r'Parent "([^"]+)"', K.ren(DELAD))[1]
     k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
     skriv(K.SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(K.SRC / "Worlds/SO_Miljo_Layers/default.layer", "")
@@ -350,8 +355,8 @@ def importera():
     return not saknas
 
 
-def kor_mp():
-    import mp; bygg("mp"); return mp.kor(K, TMP)
+def kor_mp(steg="mp"):
+    import mp; bygg(steg); return mp.kor(K, TMP)
 
 
 def spel(steg):
@@ -365,7 +370,7 @@ def slot(steg, minuter):
             print("spelet eller Workbench kör redan, avbryter"); return 3
         with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
             for s in steg:
-                ok = importera() if s == "import" else kor_mp() if s == "mp" else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+                ok = importera() if s == "import" else kor_mp(s) if s.startswith("mp") else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
                 if not ok and s == "import": return 1
         return 0
     finally:
