@@ -446,11 +446,15 @@ def spel(rensa=True):
     return klar
 
 
+BESOK = [("klient1", []), ("klient2", ["-soRiv"])]
+
+
 def nat():
     ut = TMP / "packad/SO_MiljoProv"
     shutil.rmtree(ut, ignore_errors=True)
     ut.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run([PY, str(KIT / "wb.py"), "pack", str(SRC), str(ut), "--session", SESSION, "--addons-dir", str(PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    with fonster.ensam():
+        r = subprocess.run([PY, str(KIT / "wb.py"), "pack", str(SRC), str(ut), "--session", SESSION, "--addons-dir", str(PACKAD)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     print((r.stdout + r.stderr)[-900:], flush=True)
     if r.returncode:
         return False
@@ -498,7 +502,7 @@ def nat():
             return False
         time.sleep(5)
         # En klient i taget, aldrig två spelfönster. Besök 1: allt sätts ut och flyttas medan spelaren är inne. Besök 2: samma spelare ansluter sent, på natten, och river.
-        for n, extra in (("klient1", []), ("klient2", ["-soRiv"])):
+        for b, (n, extra) in enumerate(BESOK, 1):
             k = start(n, M.SPEL, ["-client", "-window", "-username", "SO_klient", *extra])
             pid[n] = k.pid
             subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HERE / "niva.ps1"), str(k.pid), str(TMP / f"niva_mp_{n}.txt"), "600"], creationflags=subprocess.CREATE_NO_WINDOW)      # ljudnivån, slutar själv
@@ -506,8 +510,8 @@ def nat():
             k.kill()                                                       # fönstret stängs innan nästa öppnas
             k.wait()
             stangda.add(n)
-            if bra and n == "klient1":
-                bra = vanta({"server": r"SERVER tom efter besok 1"}, 120)
+            if bra and b < len(BESOK):
+                bra = vanta({"server": rf"SERVER tom efter besok {b}"}, 120)
             if not bra:
                 break
     finally:
