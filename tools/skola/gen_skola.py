@@ -369,6 +369,9 @@ slit.spara(inne, None)
 for f in range(3):                                       # slitaget på väggar och golv, en modell per våning
     if f"SO_Skola_Slitage_{f}" in inredning.EGNA:
         inne.ut.append((f"{f}:slit", inne.ref(f"SO_Skola_Slitage_{f}"), 0., inredning.GOLV[f], 0., 0., None))
+for key, ref, x, y, z, yaw, vinklar in list(inne.ut):   # en stickad mössa på hatthyllan ovanför varje krokrad
+    if (h_ := name_of(ref).removeprefix("SO_Skola_Krokrad_")) in ("A", "B"):
+        dx, dz = inredning.rot(*((-.34, .15), (.41, .14))[h_ == "B"], yaw); inne.ut.append((key + ":mossa", own("Prefabs/Props/Nordic/Skola", f"SO_Skola_Mossa_{h_}"), x + dx, y + 1.709, z + dz, (yaw + (35, 160)[h_ == "B"]) % 360, None))
 for key, ref, x, y, z, yaw, vinklar in inne.ut:
     put("inne:" + key, ref, x, y, z, yaw)
     if vinklar:

@@ -338,7 +338,7 @@ def bygg(steg):
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
     if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
         a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
-    if steg in ("skoldorr", "skold1"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
+    if steg in ("skoldorr", "skold1", "skold2", "skold3"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)

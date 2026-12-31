@@ -55,7 +55,9 @@ for v in PBR.values():
 LADA = (MOD / FP / "SO_Fsk_Bord.et").read_text(encoding="utf-8")
 GM = {y: re.search(r'"(\{\w+\}Common/Materials/Game/%s\.gamemat)"' % y, (MOD / FA / "SO_Fsk_Bord.xob.meta").read_text(encoding="utf-8"))[1] for y in ("wood",)}
 H_ = "Assets/Characters/HeadGear/Hat_Knitted_01/"; MOSSA = "{21D4DB3CA0B5913F}" + H_ + "Hat_Knitted_01_item.xob"
-MOSSOR = {"Krokrad_A": [("{D1709E05186FA7A9}" + H_ + "Data/Hat_Knitted_01_blue.emat", "-0.34 1.709 0.15", 35)], "Krokrad_B": [("{BD8F9DE2660F5639}" + H_ + "Data/Hat_Knitted_01_brown.emat", "0.41 1.709 0.14", 160)]}
+# spelets stickade mössor, bara att se på. Egna föremål i huset: en möbel som får en del under sig utan egen Hierarchy följer inte huset vid flytt och rivning (Workbench 2026-12-31)
+for x_, m_ in (("A", "{D1709E05186FA7A9}" + H_ + "Data/Hat_Knitted_01_blue.emat"), ("B", "{BD8F9DE2660F5639}" + H_ + "Data/Hat_Knitted_01_brown.emat")):
+    n = f"Skola_Mossa_{x_}"; ut(f"{P}/SO_{n}.et", f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{MOSSA}"\n   Materials {{\n    MaterialAssignClass "{{{gid("ma:" + n)}}}" {{\n     SourceMaterial "Hat_Knitted_01_item"\n     AssignedMaterial "{m_}"\n    }}\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n', "EntityPrefabResourceClass")
 for n, v in INFO.items():
     rel, k = f"{A}/SO_{n}.xob", n[6:]
     shutil.copyfile(F / f"SO_{n}.fbx", MOD / A / f"SO_{n}.fbx")
@@ -73,26 +75,6 @@ for n, v in INFO.items():
         t = t.replace(f'   Object "{egen(rel)}"\n', f'   Object "{egen(rel)}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n')
     else:                                                                           # skyltar och anslag: följer huset, bara att se på
         t = f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{egen(rel)}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n'
-    if k in MOSSOR:                                                                 # spelets stickade mössa på hatthyllan, bara att se på (går inte att ta upp), följer hängaren
-        q = "".join(f""" GenericEntity {{
-  ID "{gid(f"mossa:{n}:{i}")}"
-  components {{
-   MeshObject "{{{gid(f"mossamo:{n}:{i}")}}}" {{
-    Object "{MOSSA}"
-    Materials {{
-     MaterialAssignClass "{{{gid(f"mossama:{n}:{i}")}}}" {{
-      SourceMaterial "Hat_Knitted_01_item"
-      AssignedMaterial "{m}"
-     }}
-    }}
-   }}
-   Hierarchy "{{{gid(f"mossahi:{n}:{i}")}}}" {{
-   }}
-  }}
-  coords {c}
-  angleY {a}
- }}
-""" for i, (m, c, a) in enumerate(MOSSOR[k])); t = t.rstrip()[:-1].rstrip() + "\n {\n" + "".join(" " + r + "\n" for r in q.rstrip().split("\n")) + " }\n}\n"
     ut(f"{P}/SO_{n}.et", t, "EntityPrefabResourceClass")
 (HERE / "mobler.json").write_text(json.dumps({"SO_" + n: v["bounds"] for n, v in sorted(INFO.items())}, indent=1))
 GF.write_text(json.dumps(G, indent=1, sort_keys=True))

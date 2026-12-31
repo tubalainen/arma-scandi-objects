@@ -4568,5 +4568,75 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "ED4499A0C68BABF6"
    coords 0.000 7.750 0.000
   }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "763AAF74C83B0D36"
+   coords -23.952 2.609 -1.092
+   angles 0 35 0
+  }
+  GenericEntity : "{BD15F9F0DD0F2164}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_B.et" {
+   ID "C4064845C3D8AFB8"
+   coords -16.731 2.609 0.892
+   angles 0 340 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "89397B3781E27892"
+   coords 20.521 2.609 -1.092
+   angles 0 35 0
+  }
+  GenericEntity : "{BD15F9F0DD0F2164}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_B.et" {
+   ID "BFFEB5641FBE1DCE"
+   coords 24.511 2.609 -1.102
+   angles 0 160 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "F3CF018447D98E1B"
+   coords 16.607 2.609 0.882
+   angles 0 215 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "F03939BEB0E9B260"
+   coords -21.052 6.029 -1.092
+   angles 0 35 0
+  }
+  GenericEntity : "{BD15F9F0DD0F2164}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_B.et" {
+   ID "F442FC74FC93A3D6"
+   coords -16.731 6.029 0.892
+   angles 0 340 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "EF0D34AFBB770C3E"
+   coords -9.581 6.029 0.882
+   angles 0 215 0
+  }
+  GenericEntity : "{BD15F9F0DD0F2164}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_B.et" {
+   ID "C168DEC98EECBF84"
+   coords 21.221 6.029 -1.102
+   angles 0 160 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "89EAB1B067A88E9C"
+   coords 23.711 6.029 -1.092
+   angles 0 35 0
+  }
+  GenericEntity : "{BD15F9F0DD0F2164}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_B.et" {
+   ID "2A6B68CD682BC225"
+   coords 16.777 6.029 -1.102
+   angles 0 160 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "4187B6153EFFC6A1"
+   coords -21.052 9.459 -1.092
+   angles 0 35 0
+  }
+  GenericEntity : "{BD15F9F0DD0F2164}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_B.et" {
+   ID "83A2C26B787C80BC"
+   coords 21.221 9.459 -1.102
+   angles 0 160 0
+  }
+  GenericEntity : "{D4F39217DC304D84}Prefabs/Props/Nordic/Skola/SO_Skola_Mossa_A.et" {
+   ID "BD534BE487940871"
+   coords 23.711 9.459 -1.092
+   angles 0 35 0
+  }
  }
 }
