@@ -110,6 +110,49 @@ KULA = r"""
 		s_aFspar.Insert("");
 	}
 
+	// vad står i vägen för en figur som inte kom fram: närmaste föremål på tre höjder, och andra figurer inom 1,5 m
+	static void Hinder(IEntity hf, vector hd, string hn)
+	{
+		for (int hi = 0; hi < 3; hi++)
+		{
+			TraceSphere ht = new TraceSphere();
+			ht.Radius = 0.25;
+			ht.Start = hf.GetOrigin() + Vector(0, 0.35 + 0.55 * hi, 0);
+			ht.End = ht.Start + hd;
+			ht.Flags = TraceFlags.ENTS;
+			ht.LayerMask = EPhysicsLayerPresets.Character;
+			ht.Exclude = hf;
+			float hs = GetGame().GetWorld().TraceMove(ht, null);
+			string hv = "-";
+			if (hs < 1 && ht.TraceEnt && ht.TraceEnt.GetVObject())
+				hv = FilePath.StripPath(ht.TraceEnt.GetVObject().GetResourceName());
+			Say("HINDER " + hn + " hojd " + (0.35 + 0.55 * hi).ToString(-1, 2) + " efter " + hs.ToString(-1, 2) + " m: " + hv);
+		}
+		foreach (IEntity ha : s_aFolk)
+		{
+			if (ha && ha != hf)
+				Say("HINDER " + hn + " annan figur " + vector.Distance(ha.GetOrigin(), hf.GetOrigin()).ToString(-1, 2) + " m bort");
+		}
+	}
+
+	static void Slitkoll(IEntity hus, bool bort)
+	{
+		array<IEntity> L = {};
+		Alla(hus, L);
+		int antal, fysik;
+		foreach (IEntity x : L)
+		{
+			if (!x || !x.GetVObject() || !x.GetVObject().GetResourceName().Contains("Dorrslit"))
+				continue;
+			antal++;
+			if (x.GetPhysics())
+				fysik++;
+			if (bort)
+				SCR_EntityHelper.DeleteEntityAndChildren(x);
+		}
+		Say("SLITKOLL antal " + antal.ToString() + " med kollision " + fysik.ToString() + " borttagna " + bort.ToString());
+	}
+
 	static void FolkSteg()
 	{
 		for (int fi = s_aFolk.Count() - 1; fi >= 0; fi--)
@@ -136,7 +179,10 @@ KULA = r"""
 			fcc.SetMovement(0, "0 0 1");
 			string fu = "FRAM";
 			if (fl > 0.3)
+			{
 				fu = "FAST";
+				Hinder(fc, fr.Normalized(), s_aFnamn[fi]);
+			}
 			Say("FOLK " + s_aFnamn[fi] + " " + fu + " kvar " + fl.ToString(-1, 2) + " m, stannade " + V(s_aEnt[0].CoordToLocal(fo)) + ", tid " + (ftk - 1.5).ToString(-1, 1) + " s, hojd-malhojd+10: " + s_aFspar[fi]);
 			SCR_EntityHelper.DeleteEntityAndChildren(fc);
 			s_aFolk.Remove(fi);
@@ -238,6 +284,8 @@ EXTRA = r"""
 		}
 		else if (v[1] == "skjut" && i >= 0 && s_aEnt[i])		// skjut <namn> <vad> x y z x y z: en riktig kula, startar i första punkten och ska förbi den andra
 			Skjut(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
+		else if (v[1] == "slitkoll" && i >= 0 && s_aEnt[i])		// slitkoll <namn> <0|1>: har slitaget på dörrarna kollision? 1 tar bort slitaget
+			Slitkoll(s_aEnt[i], v[3] == "1");
 		else if (v[1] == "folk" && i >= 0 && s_aEnt[i])		// folk <namn> <vad> x y z x y z: en figur går från första till andra punkten
 			Folk(s_aEnt[i], v[2] + " " + v[3], Vec(v, 4), Vec(v, 7));
 		else if (v[1] == "skott" && i >= 0 && s_aEnt[i])		// skott <namn> <vad> x y z x y z
@@ -263,6 +311,7 @@ def bygg(steg):
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
     if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
         a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
+    if steg == "skoldorr": assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
@@ -369,13 +418,17 @@ DSLIT = """
 
 
 def dorrslit(filer):
-    """Slitaget på skolans dörrblad ska finnas i alla loggar, ligga högst 2 mm från bladets läge och vara uppmätt även på öppna dörrar."""
-    ok = True
+    """Slitaget på skolans dörrblad: 48 dörrar i varje hus, samma sort på samma dörr i alla loggar, högst 2 mm från bladets läge och uppmätt även på öppna dörrar."""
+    ok, forst = True, None
     for f in filer:
-        R = re.findall(r"MI DSLIT (.+?) avvik (\S+) lage (\S+)", (TMP / f).read_text(encoding="utf-8", errors="replace")); D = {}
-        for var, av, lage in R: D.setdefault(" ".join(var.split()), []).append((float(av), float(lage)))
-        L = [v for q in D.values() for v in q]; bra = bool(L) and max(a for a, _ in L) <= .002 and any(abs(s) > .5 for _, s in L); ok &= bra
-        print("DORRSLIT", f, len(D), "lägen", len(L), "mätningar, störst avvik", max((a for a, _ in L), default=None), "öppna", sum(abs(s) > .5 for _, s in L), "OK" if bra else "FEL", flush=True)
+        R = re.findall(r"MI DSLIT \S+ (?:(\S+) )?(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) avvik (\S+) lage (\S+) ([^\s']+)", (TMP / f).read_text(encoding="utf-8", errors="replace")); D, L = {}, []
+        for hus, x, y, z, av, lage, modell in R:
+            L.append((float(av), float(lage))); p = [float(q) for q in (x, y, z)]
+            if len(filer) > 1: D[next((k for k in D if k[0] == hus and max(abs(m - n) for m, n in zip(k[1], p)) < .03), (hus, tuple(p)))] = modell
+        antal = {h: sum(k[0] == h for k in D) for h in sorted({k[0] for k in D})}; forst = forst or D
+        lika = sum(any(k[0] == n[0] and v == m and max(abs(q - r) for q, r in zip(k[1], n[1])) < .03 for n, m in forst.items()) for k, v in D.items())
+        bra = bool(L) and max(a for a, _ in L) <= .002 and any(abs(s) > .5 for _, s in L) and (len(filer) == 1 or (sorted(antal.values()) == [48, 48] and lika == len(forst) == 96)); ok &= bra
+        print("DORRSLIT", f, "dörrar", antal, "samma sort som servern", lika if len(filer) > 1 else "-", "mätningar", len(L), "störst avvik", max((a for a, _ in L), default=None), "öppna", sum(abs(s) > .5 for _, s in L), "OK" if bra else "FEL", flush=True)
     return ok
 
 
