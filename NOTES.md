@@ -911,5 +911,7 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - Avvikelser från planen: bänkarna är 1,1 m breda, tavlan sitter på väggen närmast dörren, två klassrum är spegelvända och serveringen är ett eget rum.
 - Klassrumsdörrarna slår in i rummen. Blanda inte avstängda och påslagna dörrar av samma ärvda bladprefab.
 - Slitaget (`slit.py`): `atlas` ritar bilden, `plan` räknar ut rutorna ur husets geometri till `slitplan.json`. En modell per våning (`SO_Skola_Slitage_0/1/2`) med ett dekalmaterial, så att allt följer huset i Game Master och försvinner vid rivning.
-- Ägarens mått på slitage: fräscht men inte nymålat. Första atlasen såg smutsig ut i spelets ljus och dämpades.
+- Ägarens mått på slitage: fräscht men inte nymålat. Första atlasen dämpades efter Blender-bilder med grå väggar. I Workbench 2026-12-31 syntes den nästan inte: väggarna är målade gröna, röda eller gula upp till 1,45 m och golven i de små rummen är mörka, så mörk smuts försvinner. Slitaget där är nu ljust (nött färg, damm) med mörka märken i. Döm alltid slitage mot ytans riktiga färg.
+- Importerat och provat i Workbench 2026-12-31: 158 av 158 dörrar öppnas, en figur går i korridoren och genom fyra dörrar, flytt och rivning med och utan klotter. Server och två klienter: samma delar, dörrar och rivningsrester.
+- **Högst ett spelfönster åt gången** (ägaren 2026-12-31). `tools\nyahus\mp.py` kör servern utan fönster och klienterna efter varandra, och väntar om ett annat spelfönster är öppet. Figurernas egna kläder räknas inte i jämförelsen.
 - Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan`, sedan generatorn igen.
