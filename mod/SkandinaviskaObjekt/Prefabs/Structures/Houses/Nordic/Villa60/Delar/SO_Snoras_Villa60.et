@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "01E9E92E21B0342C"
+ components {
+  MeshObject "{C05C7318A8275CE6}" {
+   Object "{FEABC9FC5FD62452}Assets/Structures/Houses/Nordic/Villa60/Delar/SO_Snoras_Villa60.xob"
+  }
+  Hierarchy "{D67002E99BCDCDB9}" {
+  }
+ }
+}

@@ -35,7 +35,9 @@ KOD = """\tstatic ref array<vector> s_aMpPlats = {};
 \t\t\t\t\t}
 \t\t\t\t}
 \t\t\t}
-\t\t\tval[1] = Y(val[0], val[2]);
+\t\t\tif (bast > 9000)
+				Say("PLATS SAKNAS " + i.ToString());
+			val[1] = Y(val[0], val[2]);
 \t\t\ts_aMpPlats.Insert(val);
 \t\t\tSay("PLATS " + i.ToString() + " " + V(val) + " skillnad " + bast.ToString(-1, 2));
 \t\t}
@@ -104,6 +106,7 @@ def gor(c):
     c = byt(c, "int delar = Gardsdelar(MpPlats(OBJ.Count() - 2));", "int delar = MpAntal();")
     c = byt(c, '\t\t\tMpExtra("SERVER", true);\n', '\t\t\tMpExtra("SERVER", true);\n\t\t\tGetGame().GetCallqueue().CallLater(MpExtra, 8000, false, "SERVER", false);          // läget när dörrarna har öppnats färdigt\n')
     c = byt(c, 'CallLater(MpLista, 5000, false, "SERVER", "rivet")', 'CallLater(MpLista, 40000, false, "SERVER", "rivet")')          # stora hus tas bort först efter en stund på servern
+    c = byt(c, "s_iNasta = nu + 13000;", "s_iNasta = nu + 38000;")          # klienten läser av lika långt efter rivningen som servern
     return byt(c, "(delar < 60 || delar != s_iDelar)", "(delar == 0 || delar != s_iDelar)")
 
 
@@ -132,7 +135,7 @@ def kor(K, TMP):
         start("server", K.M.SRV, ["-server", "Worlds/SO_Miljo.ent", "-maxFPS", "60"])
         if not vanta("server", "MI SERVER satt objekt", 150): print("servern startade inte\n" + "\n".join(logg("server").splitlines()[-25:])[:3000]); return False
         for n in ("klient1", "klient2"):
-            start(n, K.M.SPEL, ["-client", "-window", "-screenwidth", "1280", "-screenheight", "720", "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
+            start(n, K.M.SPEL, ["-client", "-window", *(["-screenwidth", "1920", "-screenheight", "1080"] if n == "klient1" else ["-screenwidth", "1280", "-screenheight", "720"]), "-maxFPS", "30", "-forceupdate", "-username", "SO_" + n, *(["-soRiv"] if n == "klient2" else [])])
             if not vanta(n, "MI KLIENT klar|Client event Disconnected|RplCreationError", 480) or "MI KLIENT klar" not in logg(n): fel.append(n + " blev inte klar"); break
         if not fel and not vanta("server", f"MI NARA SERVER rivet {re.findall(r'MI NARA SERVER ute (.+) slut', logg('server'))[-1]} slut", 90): fel.append("servern skrev inte listan efter rivningen")
         time.sleep(2); fel += [f"{n} avslutades" for n, p in procs.items() if p.poll() is not None]
@@ -144,7 +147,7 @@ def kor(K, TMP):
 
 
 def jamfor(T, fel=()):
-    fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer") if x in t]; N, D = collections.defaultdict(collections.Counter), {}
+    fel = list(fel); fel += [f"{n}: {x}" for n, t in T.items() for x in ("RplCreationError", "Client event Disconnected", "Virtual Machine Exception", "NULL pointer", "PLATS SAKNAS") if x in t]; N, D = collections.defaultdict(collections.Counter), {}
     for n, t in T.items():
         oppen = set()
         for nar, hus, rad in re.findall(r"MI NARA \S+ (\S+) (\S+) (.*)", t):          # servern skriver listan en gång per spelare: den sista gäller

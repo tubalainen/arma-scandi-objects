@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{E1C8631E26CAEC2D}Assets/Props/Nordic/Utemiljo/SO_Busskur_Ruta_Trasig.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{FAA9E04D79FEB7C8}" {
+     SourceMaterial "PhoneBooth_E_01_Window_Glass_0FE796572AF4686D"
+     AssignedMaterial "{0FE796572AF4686D}Assets/Structures/Infrastructure/Landlines/PhoneBooth_E/Data/PhoneBooth_E_01_Window_Glass.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Busskur_Ruta_Trasig {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

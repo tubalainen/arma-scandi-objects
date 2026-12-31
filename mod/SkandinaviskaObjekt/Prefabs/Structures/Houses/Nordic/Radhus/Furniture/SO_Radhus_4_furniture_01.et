@@ -20,11 +20,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 11.698 0.299 4.606
    angles 0 180 0
   }
-  GenericEntity : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {
-   ID "A52A3BBD31034ACB"
-   coords 10.715 1.85 2.45
-   angles 0 90 0
-  }
   GenericEntity : "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et" {
    ID "79E652B3315230A6"
    coords 10.524 0.308 1.892
@@ -110,7 +105,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
    ID "B016586051FD7EB8"
-   coords 6.839 -0.1 0.5
+   coords 6.765 0.22 0.5
    angles 0 90 0
   }
   GenericEntity : "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et" {
@@ -196,25 +191,20 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 12.488 3.3 4.36
    angles 0 180 0
   }
-  GenericEntity : "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et" {
+  GenericEntity : "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et" {
    ID "23F8FFD9FBC76290"
-   coords 11.63 3.3 5.346
+   coords 11.63 3.3 5.36
    angles 0 180 0
   }
   GenericEntity : "{70954459AE89D9E4}Prefabs/Props/Civilian/AlarmClock_01/AlarmClock_01_blue_V1.et" {
    ID "9600FF1738AA7069"
-   coords 11.63 4.166 5.354
+   coords 11.63 4.053 5.354
    angles 0 180 0
   }
   GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
    ID "8D7D973B207BC46D"
    coords 13.045 4.85 4.25
    angles 0 270 0
-  }
-  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
-   ID "3FFD4E69F5A59342"
-   coords 10.715 4.85 4.5
-   angles 0 90 0
   }
   GenericEntity : "{2352CDA5DE899D42}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainsWindow_01_small_V1.et" {
    ID "6B2C3A4560FDB60F"
@@ -251,11 +241,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 6.755 4.9 4.1
    angles 0 90 0
   }
-  GenericEntity : "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et" {
-   ID "B9622BA7CE1C6C85"
-   coords 8.8 4.9 1.455
-   angles 0 0 0
-  }
   GenericEntity : "{D0713075267E06F4}Prefabs/Props/Furniture/CurtainsWindow_01/CurtainsWindow_01_V1_big_folded_V1.et" {
    ID "47FF2CA47AD18B43"
    coords 8.65 4.86 5.458
@@ -268,7 +253,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{49012FE1DEF653EE}Prefabs/Props/Furniture/Sink_01.et" {
    ID "ADED5AAAD7DBB3D2"
-   coords 9.13 2.9 -0.641
+   coords 9.13 3.22 -0.715
    angles 0 0 0
   }
   GenericEntity : "{2ED930A7BA4156F5}Prefabs/Props/Furniture/MirrorBathroom_01.et" {
@@ -283,22 +268,22 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
    ID "8CF99F59E7684093"
-   coords 7.965 3.3 -2.651
+   coords 7.965 3.3 -2.601
    angles 0 90 0
   }
-  GenericEntity : "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et" {
+  GenericEntity : "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et" {
    ID "4A03DDFC597B3F56"
-   coords 6.954 3.3 -1.25
+   coords 6.94 3.3 -1.16
    angles 0 90 0
   }
-  GenericEntity : "{EFCD232A50C15173}Prefabs/Props/Furniture/Nightstand_01.et" {
+  GenericEntity : "{D21DAFB24F46D64C}Prefabs/Props/Furniture/Nightstand_02.et" {
    ID "C50E21183E4017CF"
-   coords 6.954 3.3 -4.05
+   coords 6.94 3.3 -4.03
    angles 0 90 0
   }
   GenericEntity : "{70954459AE89D9E4}Prefabs/Props/Civilian/AlarmClock_01/AlarmClock_01_blue_V1.et" {
    ID "EEBA4FE6201C4098"
-   coords 6.946 4.166 -1.25
+   coords 6.946 4.053 -1.16
    angles 0 90 0
   }
   GenericEntity : "{8B114F7B408EB824}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Dalarna.et" {
@@ -307,7 +292,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{410AE5ACB2DBE167}" {
     }
    }
-   coords 6.92 4.166 -4.047
+   coords 6.92 4.053 -4.027
    angles 0 90 0
   }
   GenericEntity : "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et" {
@@ -321,7 +306,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{2E6FA3224444E673}" {
     }
    }
-   coords 6.755 4.99 -2.65
+   coords 6.755 4.99 -2.6
    angles 0 90 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
@@ -376,8 +361,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 7.211 0 6.228
    angles 0 0 0
   }
-  GenericEntity : "{3AC9CDFE7E068E5E}Prefabs/Props/Services/Post/Mailbox_02.et" {
+  GenericEntity : "{860A2E2DCCD9CEC2}Prefabs/Props/Nordic/Smaobjekt/SO_Brevlada_01_Svart.et" {
    ID "A7E4B04DBACD1381"
+   components {
+    Hierarchy "{3B573519DBAC0CCA}" {
+    }
+   }
    coords 10.3 0 8.072
    angles 0 0 0
   }
@@ -443,32 +432,23 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{97CCD43778D034CF}Prefabs/Props/Furniture/LightCeiling_01.et" {
    ID "DECE5027237D853B"
-   coords 11.118 2.96 -2.622
+   coords 11.118 3.16 -2.622
    angles 0 180 0
   }
   GenericEntity : "{97CCD43778D034CF}Prefabs/Props/Furniture/LightCeiling_01.et" {
    ID "4959AAAED891E58B"
-   coords 8.168 5.96 -2.672
+   coords 8.168 6.16 -2.672
    angles 0 180 0
   }
   GenericEntity : "{97CCD43778D034CF}Prefabs/Props/Furniture/LightCeiling_01.et" {
    ID "F765CDEDA2572E57"
-   coords 7.768 5.96 3.728
+   coords 7.768 6.16 3.728
    angles 0 180 0
   }
   GenericEntity : "{97CCD43778D034CF}Prefabs/Props/Furniture/LightCeiling_01.et" {
    ID "AA2232D41C50716F"
-   coords 12.318 5.96 4.328
+   coords 12.318 6.16 4.328
    angles 0 180 0
-  }
-  GenericEntity : "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et" {
-   ID "FFB378A6F16ECA40"
-   components {
-    Hierarchy "{6969B4D23F40B459}" {
-    }
-   }
-   coords 6.755 1.9 4.6
-   angles 0 90 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
    ID "A08EA0250FDE51A2"
@@ -478,15 +458,6 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    }
    coords 9.7 1.9 -0.275
    angles 0 180 0
-  }
-  GenericEntity : "{EC1D93D4CE5EABAF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadEgenHard.et" {
-   ID "38C75A16B3FEEF07"
-   components {
-    Hierarchy "{896E395F09E56B95}" {
-    }
-   }
-   coords 13.045 3.75 0.95
-   angles 0 270 0
   }
   GenericEntity : "{5444982FED78FECE}Prefabs/Props/Furniture/BasketLaundry_01.et" {
    ID "F68026808C415CA0"
@@ -500,7 +471,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{13891AA1F5833C4A}Prefabs/Props/Civilian/Notebook_01_Double.et" {
    ID "D9C622980D47841B"
-   coords 6.892 4.165 -4.082
+   coords 6.892 4.052 -4.062
    angles 0 70 0
   }
   GenericEntity : "{234AEC851DFF1B8C}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_pink.et" {
@@ -573,7 +544,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{7A93743E525734C5}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_green.et" {
    ID "E89FE3F0F83713B7"
-   coords 8.434 3.807 -2.62
+   coords 8.434 3.813 -2.62
    angles 0 270 0
   }
   GenericEntity : "{1368898FEE915552}Prefabs/Props/Recreation/Beach/SunshadeClosed_01/SunshadeClosed_01_standing_redwhite.et" {
@@ -609,6 +580,16 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "116F477DCFFB045F"
    coords 7.698 4.51 0.81
    angles 0 270 0
+  }
+  GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
+   ID "2179DC654C482DC4"
+   coords 6.731 1.368 0.5
+   angles 0 90 0
+  }
+  GenericEntity : "{D0BD7A55306FC46B}Prefabs/Props/Furniture/Faucet_01/Faucet_01.et" {
+   ID "012139B22195F2A1"
+   coords 9.13 4.368 -0.749
+   angles 0 0 0
   }
  }
 }

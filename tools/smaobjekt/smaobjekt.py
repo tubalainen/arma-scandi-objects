@@ -39,9 +39,6 @@ m.box(-.055, .055, 1.221, 1.24, -.135, -.025, "Metall", L01, None)
 m.box(-.17, .17, .915, .945, -.034, .20, "Tra", col="wood")
 m.beam((0, .70, -.033), (0, .905, .15), .045, .045, "Tra", L01, None)
 lada(m, 0, .946, -.03, "Lada", "namn0", tack=True)
-m.lathe([(.055, -.01), (.055, .22)], "Lada", (14, 10, 6), "z", (.255, 1.01, 0), L01)                          # tidningsrör
-m.lathe([(.047, .2202), (.047, .2230)], "Mork", (14, 10, 6), "z", (.255, 1.01, 0), L0)
-m.box(.184, .202, .99, 1.03, .05, .15, "Metall", L0, None)
 m.build()
 
 
@@ -380,7 +377,7 @@ A0, A1, C0, C1, W = -1.580, -.7005, .775, 2.005, .046                  # affisch
 tavelbild("skap", A0 + W, A1 - W, C0 + W, C1 - W, .046)
 for a, b, c, d, z in ((A0, A1, C0, C0 + W, .070), (A0, A1, C1 - W, C1, .070), (A0, A0 + W, C0 + W + .0005, C1 - W - .0005, .068), (A1 - W, A1, C0 + W + .0005, C1 - W - .0005, .068)):
     m.box(-b, -a, c, d, .0295, z, "Metall", col=None)
-for ruta, a, b, c, d, z, z2 in (("ficka0", -1.795, -1.5905, 1.63, 1.96, .050, .034), ("ficka1", -1.745, -1.440, 1.045, 1.395, .092, .076)):   # plastfickor utanför kanten
+for ruta, a, b, c, d, z, z2 in (("ficka0", .419, .624, .633, .963, .0345, .0325), ("ficka1", -1.690, -1.385, 1.045, 1.395, .092, .076)):   # plastfickor, inom tavlans kanter
     tavelbild(ruta, a, b, c, d, z, z2)
     P = [pl(a, c, z - .002), pl(b, c, z2 - .002), pl(b, d, z2 - .002), pl(a, d, z - .002)]
     m.face(P, [(0, 0), (.1, 0), (.1, .15), (0, .15)], (z - z2, 0, -(b - a)), "Papper")
@@ -535,6 +532,10 @@ m.col.append(([[(x, y, z) for x, y in ((-FW / 2, -FH / 2), (FW / 2, -FH / 2), (F
               + [[(-FW / 2, y, -.003), (FW / 2, y, -.003), (FW / 2, y, .003), (-FW / 2, y, .003)] for y in (-FH / 2, FH / 2)], (0, 0, 0), GM["glass"]))
 m.build()
 
+m = M("Telefonkiosk_Glas_Trasig")                                     # krossad ruta: bara skärvor kvar i listen, går att skjuta igenom
+m.skarvor(Plan(0, 0, 0, 0), FW - .004, FH - .004, FR - .002, "Glas", "klarglas")
+m.build()
+
 m = M("Telefonkiosk_Ruin")                                            # knäckta stolpar, taket och plåtarna på marken
 golv(m)
 for sx, sz, h in ((-1, -1, .85), (1, -1, .45), (-1, 1, 1.7), (1, 1, 1.15)):
@@ -568,11 +569,11 @@ platta(m)
 zf, zb = -KZ, KZ
 WF = lambda ut, inn: {"*": "Panel", ut: None, inn: "Vit"}                    # utsidan ligger i inredning.npz (InredC)
 S_, N_, O_, V_ = WF("-z", "+z"), WF("+z", "-z"), WF("+x", "-x"), WF("-x", "+x")
-m.box(-KX, HX0, F, C, zf, zf + KT, S_)
-m.box(HX1, KX, F, C, zf, zf + KT, S_)
+m.box(-KX, HX0, F, C, zf, zf + KT, {**S_, "-x": None})                        # gavlarnas utsida ligger i InredC: inget dubbelt lager i hörnen
+m.box(HX1, KX, F, C, zf, zf + KT, {**S_, "+x": None})
 m.box(HX0, HX1, F, HY0, zf, zf + KT, S_)
 m.box(HX0, HX1, HY1, C, zf, zf + KT, S_)
-m.box(-KX, KX, F, C, zb - KT, zb, N_)
+m.box(-KX, KX, F, C, zb - KT, zb, {**N_, "-x": None, "+x": None})
 m.box(-KX, -KX + KT, F, C, zf + KT, zb - KT, V_)
 m.box(KX - KT, KX, F, C, zf + KT, -DW / 2, O_)
 m.box(KX - KT, KX, F, C, DW / 2, zb - KT, O_)
@@ -605,12 +606,12 @@ for x0, x1, y0, y1 in ((HX0 - .05, HX0 + .003, HY0, HY1 + .05), (HX1 - .003, HX1
     m.box(x0, x1, y0, y1, -KZ - .025, -KZ + KT + .01, "Metall", col=None)
 m.box(HX0 - .10, HX1 + .10, HY0 - .045, HY0 - .001, -KZ - .34, -KZ - .0125, {"*": None})
 for x in (HX0 + .1, -.4, HX1 - .1):
-    m.prism([(-KZ - .30, HY0 - .0455), (-KZ - .013, HY0 - .0455), (-KZ - .013, HY0 - .30)], x - .015, x + .015, "Metall", L01, None)
+    m.prism([(-KZ - .30, HY0 - .0455), (-KZ - .013, HY0 - .0455), (-KZ - .013, HY0 - .30)], x - .015, x + .015, "Metall", ALL, None)
 fz, fy = -KZ - .03, HY1 + .055
 m.prism([(fz, fy), (fz - 1.0, fy + .16), (fz - 1.0, fy + .195), (fz, fy + .035)], HX0 - .05, HX1 + .05, {"*": None})
 m.prism([(fz - .985, fy + .06), (fz - .9995, fy + .06), (fz - .9995, fy + .159), (fz - .985, fy + .1565)], HX0 - .055, HX1 + .055, "Rod", col=None)
 for x in (HX0 - .035, HX1 + .035):
-    m.beam((x, HY1 - .35, -KZ - .035), (x, fy + .085, fz - .55), .018, .018, "Metall", L01, None)
+    m.beam((x, HY1 - .35, -KZ - .035), (x, fy + .085, fz - .55), .018, .018, "Metall", ALL, None)
 # affischer och öppettider
 m.bild(1.62, F + 1.45, -KZ - .003, .60, .84, 180, "affisch_korv")
 m.bild(-2.05, F + 1.62, -KZ - .003, .40, .20, 180, "oppet")
@@ -649,14 +650,14 @@ Zz = [(-1.10 + i * .20, -.90 + (.085 if i % 2 else -.085)) for i in range(11)]  
 hy = ky + .15 + math.sqrt(.20 ** 2 - .085 ** 2) + .012
 for (x0, z0), (x1, z1) in zip(Zz, Zz[1:]):
     p = ((x0 + x1) / 2, ky + .362, -.90)
-    m.beam((x0, hy, z0), p, .05, .035, "Gul", L01, None)
-    m.beam(p, (x1, hy, z1), .05, .035, "Gul", L01, None)
+    m.beam((x0, hy, z0), p, .05, .035, "Gul", ALL, None)
+    m.beam(p, (x1, hy, z1), .05, .035, "Gul", ALL, None)
 for x in (1.185, 1.315):                                                       # ögon och mun mot gatan
-    m.lathe([(.045, -1.108), (.045, -1.02)], "Vit", (14, 10, 8), "z", (x, ky + .245, 0), L01)
-    m.lathe([(.022, -1.114), (.022, -1.1085)], "Mork", (10, 8, 6), "z", (x, ky + .24, 0), L01)
+    m.lathe([(.045, -1.108), (.045, -1.02)], "Vit", (14, 10, 8), "z", (x, ky + .245, 0), ALL)
+    m.lathe([(.022, -1.114), (.022, -1.1085)], "Mork", (10, 8, 6), "z", (x, ky + .24, 0), ALL)
 for a, b in (((1.16, .150), (1.21, .115)), ((1.21, .115), (1.29, .115)), ((1.29, .115), (1.34, .150))):
     q = -1.10 if a[1] != b[1] else -1.104
-    m.beam((a[0], ky + a[1], q), (b[0], ky + b[1], q), .03, .02, "Mork", L01, None)
+    m.beam((a[0], ky + a[1], q), (b[0], ky + b[1], q), .03, .02, "Mork", ALL, None)
 P = [(ky - .2, -1.28), (ky + .35, -1.05), (ky + .35, -.75), (ky - .2, -.52)]
 m.col.append(([[(x, a, z) for a, z in P] for x in (-1.4, 1.4)]
               + [[(-1.4, a, z), (1.4, a, z), (1.4, c, w), (-1.4, c, w)] for (a, z), (c, w) in zip(P, P[1:] + P[:1])], (0, ky + .05, -.9), GM["metal"]))

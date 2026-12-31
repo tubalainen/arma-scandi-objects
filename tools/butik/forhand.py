@@ -57,7 +57,7 @@ def run(objs, out, info):
         for z in (-4, 0, 4.8):
             l = bpy.data.objects.new("l", bpy.data.lights.new("l", "POINT")); l.data.energy = 90; l.data.shadow_soft_size = .5
             l.location = (x, z, 3.3); sc.collection.objects.link(l)
-    sc.render.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = True; sc.cycles.device = "CPU"
+    sc.cycles.samples = 24; sc.cycles.use_denoising = True; sys.path.insert(0, os.path.join(HERE, "..", "miljo")); import grafik; grafik.grafikkort(sc)  # noqa: E401,E702
     sc.render.resolution_x, sc.render.resolution_y = 1100, 620
     cam = bpy.data.objects.new("k", bpy.data.cameras.new("k")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 22
     SH = {"1_fram": ((-3, 2.2, -21), (1, 2.3, 0)), "2_snett": ((17, 5, -17), (2, 2, 0)), "3_bak": ((-15, 5, 17), (0, 2, 3)), "4_in": ((5.6, 1.85, -6.3), (6.2, 1.5, 2)),

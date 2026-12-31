@@ -26,9 +26,9 @@ OK  Sjobod: ChairOld_01 (-0.1 -2.8) krockar inte
 OK  Sjobod: ChairOld_01 (-2.0 -2.8) krockar inte 
 OK  Sjobod: Bed_01 (1.8 2.1) krockar inte 
 OK  Sjobod: Bed_01 (1.8 -2.1) krockar inte 
-OK  Sjobod: Nightstand_01 (2.2 0.3) krockar inte 
+OK  Sjobod: Nightstand_02 (2.2 0.3) krockar inte 
 OK  Sjobod: Suitcase_01 (2.3 -0.5) krockar inte 
-OK  Sjobod: CardboardBox_03 (1.0 -2.9) krockar inte 
+OK  Sjobod: CardboardBox_03 (0.4 -3.0) krockar inte 
 OK  Sjobod: LampInterior_01 (0.9 3.0) krockar inte 
 OK  Sjobod: NetHanger_01_short (-2.4 -4.6) krockar inte 
 OK  Sjobod: LobsterTrapWooden_02 (-1.8 -5.4) krockar inte 

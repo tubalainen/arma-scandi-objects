@@ -30,7 +30,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Polis_Radiobord_SE {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"

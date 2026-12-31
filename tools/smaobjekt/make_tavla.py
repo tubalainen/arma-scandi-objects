@@ -21,6 +21,44 @@ AB, AR, GE, GI, BA, SE, TR, CO, IM = "arialbd.ttf", "arial.ttf", "georgiab.ttf",
 TXT = ("Alla är välkomna, gammal som ung. Vi träffas i föreningens lokal och bjuder på kaffe och hembakat. Ta gärna med en granne eller en vän. "
        "Anmäl dig senast på torsdag så att vi vet hur många bullar som behövs. Lokalen ligger på bottenvåningen och har ramp vid entrén. "
        "Vi hjälps åt att ställa undan stolarna efteråt. Frågor besvaras av styrelsen på kvällstid. Parkering finns bakom skolan. ").split()
+# Varje lapp har en text som hör ihop med rubriken (ärende 53). TXT är bara spår av gammal text på rivna rester.
+TEXT = {
+    "yoga": "Mjuka rörelser i lugn takt för kropp och andning. Vi samlas vid stora björken klockan 9. Ingen anmälan och inga förkunskaper. Ta på dig sköna kläder och oömma skor. Vid regn håller vi till i gympasalen. Ledare är Birgitta. Tjugo kronor per gång, pengarna går till parkens blommor.",
+    "brev": "Hej grannar! I vår röjer vi motionsspåret bakom idrottsplatsen. Vi behöver fler som kan bära ris och laga spångerna. Samling vid elljusspåret lördag klockan 10. Handskar och såg finns att låna. Vi bjuder på korv efteråt. Hälsningar Skogsgruppen",
+    "kort": "Fotvård för alla åldrar. Hembesök efter avtal.",
+    "bibl": "Fyra författare från bygden läser ur sina böcker och berättar hur de skriver. Lyssna på deckare, dikter och minnen från sågverkets tid. Efteråt går det att köpa böcker och få dem signerade. Vi bjuder på kaffe. Fri entré, ingen anmälan.",
+    "bat": "Båtsällskapets hus vid hamnen behöver nytt tak före vintern. Vi har virket men saknar pengar till plåten. Köp en takplåt för hundra kronor, så skriver vi ditt namn på tavlan i klubbrummet. Du kan också hjälpa till på arbetsdagarna, varje lördag i september klockan 9. Sällskapet har funnits sedan 1932 och lär varje sommar ut segling till byns barn. Hjälp oss att fortsätta!",
+    "rosa": "Fler bänkar vid torget. Lampor längs hela skolvägen. Badplatsen öppen till september. Bussen ska vänta in tåget. Vi lyssnar på byn och lovar bara det som vi kan hålla. Kom och prata med oss utanför affären på lördag.",
+    "rems": "Vi söker en snäll barnvakt till Elsa 4 år och Nils 6 år, två kvällar i månaden. Vi bor nära skolan. Du är minst 16 år och tycker om att läsa sagor. Ring efter klockan 17. Hälsningar Karin och Per",
+    "anhor": "Hjälper eller vårdar du någon som står dig nära? Här träffar du andra i samma situation. Vi ses sex gånger under våren, högst åtta personer i varje grupp. Det som sägs i gruppen stannar i gruppen. Vi kan ordna avlösning hemma medan du är med.",
+    "anhor2": "Träffarna är på tisdagar klockan 14 till 15.30 i dagcentralens samlingsrum. Det kostar ingenting. Ring kommunens växel och fråga efter anhörigstödet.",
+    "cykel": "Vi lagar punkteringar, byter kedja och ställer in växlar medan du väntar. Vårservice med smörjning och ny bromsvajer. Vi slipar också sågklingor och sågkedjor. Lämna in före klockan 10 så är det klart samma dag.",
+    "forsk2": "Varje vecka går vi till skogen och följer årstiderna. Vi odlar egna grönsaker, gör kompost och lär oss vad djuren heter. Barnen lagar mat över öppen eld tillsammans med oss vuxna. Kom på öppet hus torsdag klockan 15.",
+    "flask1": "En hel dag med pincett, lim och tålamod. Allt material ingår. Du får med dig skeppet hem.",
+    "flask2": "Sjömannen Rune visar hur masterna fälls upp inne i flaskan. Lördag klockan 10 till 16 i hamnmagasinet. Tio platser, 250 kronor. Anmäl dig i föreningens kiosk.",
+    "bostad": "Ljus lägenhet på 58 kvadratmeter, en trappa upp i lugnt hus nära centrum. Balkong mot söder, nytt kök och egen tvättmaskin. Förråd i källaren. Fem minuters promenad till affär, busshållplats och vårdcentral. Hyran är 4 200 kronor i månaden med värme och vatten. Ledig från 1 maj. Inga husdjur.",
+    "teater": "Komedin Grannens tupp spelas i bygdegården fredag och lördag klockan 19. Tio amatörer från byn gör alla roller. Biljetter för 80 kronor i kiosken eller i dörren. Paus med kaffe och kaka.",
+    "Digital": "Har du svårt att ta dig hemifrån? Vi träffas över nätet och pratar om vardagen, böcker och minnen. Du behöver dator eller surfplatta. Vi hjälper dig att komma i gång första gången. Anmäl dig till dagcentralen.",
+    "Café Livsglädje": "Ett café för dig som är hemma på dagarna eller vill ha sällskap. Vi dricker kaffe, spelar kort och sjunger ihop. Ibland kommer en gäst och berättar. Kaffe och smörgås för tjugo kronor. Du hittar oss i dagcentralen vid ån.",
+    "Livsglädje": "Lugn gymnastik på stol till musik, sedan kaffe och bulle. Alla kan vara med efter egen förmåga. Vi håller till i dagcentralens stora sal. Ingen anmälan och ingen avgift.",
+    "BINGO": "Första lotten klockan 18. Fulla brickor och fyra hörn. Vinster från byns handlare. Kaffe, våfflor och korv. Vid regn flyttar vi in i logen.",
+    "LOPPIS": "Porslin, böcker, leksaker, verktyg och kläder. Söndag klockan 10 till 15 i ladan. Bord för 50 kronor. Kaffe och våfflor. Kontant betalning.",
+    "HÖSTROCK": "Tre band på samma kväll i Folkets park. Dörrarna öppnar klockan 19. Entré 90 kronor. Ingen åldersgräns.",
+    "KNEKTARNA": "Dans till levande musik lördag klockan 20 till 01. Entré 100 kronor.",
+    "SIMSKOLA": "Från 6 år. Två veckor i juli.",
+    "Höst på Bystugan": "Tisdagar väver vi mattor. Onsdagar bakar vi tunnbröd i bagarstugan. Torsdagar är det studiecirkel om byns gårdar. Alla kvällar börjar klockan 18.30. Ta med inneskor och egen kopp.",
+    "Hus uthyres": "Tre rum och kök i lugnt läge. Vedspis och jordkällare. Stor tomt med äppelträd. Ledigt från 1 oktober. Ring efter klockan 18.",
+    "Strandgården": "Rum och frukost vid sjön. Roddbåt och bastu finns att hyra.",
+    "Båt säljes": "Snipa, 5,5 meter, byggd 1978. Går bra, nymålad i våras. Kapell och trailer ingår. Pris 14 000 kronor.",
+    "Fiberstämma": "Föreningen möts den 12 oktober klockan 19 i bygdegården. Vi beslutar om grävning och anslutningsavgift.",
+    "Ny väg?": "Kommunen visar förslaget till ny väg förbi skolan. Titta på kartan i biblioteket och lämna synpunkter före den 1 november.",
+    "Sopkort": "Nya kort till återvinningen hämtas i affären. Ta med legitimation. Det gamla kortet slutar gälla vid nyår.",
+    "svin": "Lär dig stycka och laga vildsvin. Vi grillar, provar korv och berättar om jakten. Fredag klockan 18 vid jaktstugan. Anmäl dig till jaktlaget senast onsdag. Kostnad 60 kronor, barn gratis.",
+    "foton": "Sommarens båttur till Gråholmen blev en fin dag. Trettiotvå personer följde med och solen sken hela vägen. Tack till alla som körde båt, bar korgar och kokade kaffe på klipporna.",
+    "foton2": "Nästa tur går till fyren. Vi åker lördag den 9 september klockan 9 från gästbryggan. Ta med matsäck, flytväst och varm tröja. Barn åker med en vuxen. Anmäl dig på listan i affären.",
+    "foton3": "Föreningen söker också bilder från förr. Har du gamla fotografier av hamnen, sågen eller skolan? Vi kopierar dem och lämnar tillbaka dem samma dag. Bilderna visas på hembygdsdagen.",
+    "ficka": "Gästbryggan är avstängd för reparation till och med den 15 maj. Plankorna är ruttna. Gå inte ut på bryggan. Lägg till vid norra kajen så länge. Hamnföreningen",
+}
 sheet = Image.open(HERE / "kalla/lappar_nb3.png").convert("RGB")
 q = sheet.width / 3
 FOTO = [sheet.crop([int(v) for v in (i % 3 * q + q * .04, i // 3 * q + q * .04, i % 3 * q + q * .96, i // 3 * q + q * .96)]) for i in range(9)]
@@ -44,10 +82,32 @@ def fit(d, box, text, fo=AB, fill=MORK, al="c", maxs=200):
     d.text((x - b[0], y0 + (y1 - y0 - h) / 2 - b[1]), text, font=font(fo, s), fill=fill)
 
 
-def brod(d, box, size=15, fill=(60, 60, 64), start=None, fo=AR):
-    """Löpande brödtext som fyller rutan."""
+def rader(d, f, ord_, bredd):
+    ut, rad = [], ""
+    for o in ord_:
+        if rad and d.textlength(rad + o, font=f) >= bredd:
+            ut.append(rad)
+            rad = ""
+        rad += o + " "
+    return ut + [rad]
+
+
+def brod(d, box, size=15, fill=(60, 60, 64), start=None, fo=AR, text=None):
+    """Brödtext i rutan: en egen text (nyckel i TEXT) i den största storlek som ryms, annars löpande utfyllnad."""
     x0, y0, x1, y1 = box
-    f, i, y = font(fo, size), random.randrange(len(TXT)) if start is None else start, y0
+    i, y = random.randrange(len(TXT)) if start is None else start, y0
+    if text:
+        s = size + 8
+        while s > 9 and len(rader(d, font(fo, s), TEXT[text].split(), x1 - x0)) * int(s * 1.35) > y1 - y0:
+            s -= 1
+        R = rader(d, font(fo, s), TEXT[text].split(), x1 - x0)
+        if len(R) * int(s * 1.35) > y1 - y0 + 4:
+            print("RYMS INTE", text)
+        for r in R:
+            d.text((x0, y), r, font=font(fo, s), fill=fill)
+            y += int(s * 1.35)
+        return
+    f = font(fo, size)
     while y + size < y1:
         rad = ""
         while d.textlength(rad + TXT[i % len(TXT)], font=f) < x1 - x0:
@@ -161,7 +221,7 @@ def L_yoga(im, d, w, h):
     foto(im, 0, (0, 0, w, h * .6))
     fit(d, (20, 40, w - 20, 110), "QIGONG", BA, VIT)
     fit(d, (20, 116, w - 20, 146), "I PARKEN VARJE MÅNDAG", BA, VIT)
-    brod(d, (24, h * .64, w - 24, h - 20), 17)
+    brod(d, (24, h * .64, w - 24, h - 20), 17, text="yoga")
 
 
 def L_el(im, d, w, h):
@@ -195,7 +255,7 @@ def kommun(rub, f, i, tid):
         if len(rub) > 1:
             fit(d, (22, h * .53, w - 22, h * .60), rub[1], TR, (18, 60, 60), "l", 52)
         fit(d, (22, h * .62, w - 22, h * .655), tid, AB, MORK, "l", 24)
-        brod(d, (22, h * .675, w - 22, h * .87), 15)
+        brod(d, (22, h * .675, w - 22, h * .87), 15, text=rub[0])
         ruta2d(d, 22, int(h * .88), int(w * .13))
         fit(d, (w * .5, h * .90, w - 20, h * .95), "Näsbro kommun", AB, MORK)
     return g
@@ -209,7 +269,7 @@ def L_dodsbo(im, d, w, h):
 
 def L_brev(im, d, w, h):
     d.rectangle([0, 0, w, h], fill=(226, 240, 246))
-    brod(d, (20, 26, w * .48, h * .72), 17, (50, 56, 70), 0, "cour.ttf")
+    brod(d, (20, 26, w * .48, h * .72), 17, (50, 56, 70), 0, "cour.ttf", text="brev")
     foto(im, 0, (w * .5, h * .2, w - 20, h - 24))
     ruta2d(d, 24, int(h * .74), 70)
 
@@ -230,7 +290,7 @@ def L_kor(im, d, w, h):
 def L_kort(im, d, w, h):
     d.rectangle([14, 14, 84, 84], fill=(26, 40, 74))
     fit(d, (18, 30, 80, 68), "FAS", AB, VIT)
-    brod(d, (94, 16, w - 10, 90), 13)
+    brod(d, (94, 16, w - 10, 90), 13, text="kort")
     d.rectangle([14, h * .5, w - 14, h - 16], outline=MORK, width=3)
     fit(d, (22, h * .55, w - 22, h * .72), "FOTVÅRD", AB)
     fit(d, (22, h * .76, w - 22, h * .90), "Torget 2", AR)
@@ -251,7 +311,7 @@ def L_bibl(im, d, w, h):
         d.rectangle([x - r * .28, y - r * .34, x + r * .28, y - r * .10], fill=VIT)
         d.line([x - r * .5, y - r * .62, x - r * .45, y + r * .55], fill=VIT, width=5)
     fit(d, (34, h * .57, w - 34, h * .625), "Möt lokala författare", TR, MORK, "l")
-    brod(d, (34, h * .65, w - 34, h * .79), 17)
+    brod(d, (34, h * .65, w - 34, h * .79), 17, text="bibl")
     d.rounded_rectangle([w * .62, h * .81, w - 40, h * .93], 14, fill=(96, 20, 50))
     fit(d, (w * .65, h * .825, w - 56, h * .865), "Lördag 28 mars", AB, VIT)
     fit(d, (w * .65, h * .875, w - 56, h * .915), "13.00-15.00", AB, VIT)
@@ -262,7 +322,7 @@ def L_bat(im, d, w, h):
     fit(d, (24, 20, w - 24, 62), "Rädda Näsbro", AB, (20, 70, 130))
     fit(d, (24, 66, w - 110, 106), "Båtsällskap!", AB, (20, 70, 130), "l")
     ruta2d(d, w - 92, 70, 70)
-    brod(d, (24, 150, w - 24, h * .62), 16)
+    brod(d, (24, 150, w - 24, h * .62), 16, text="bat")
     foto(im, 5, (14, h * .65, w - 14, h - 16))
 
 
@@ -272,13 +332,13 @@ def L_rosa(im, d, w, h):
     fit(d, (14, 26, w * .52, 66), "KNAPPLISTAN", AB, VIT)
     fit(d, (14, 74, w * .52, 104), "100% BYAPOLITIK", AB, VIT)
     fit(d, (w * .58, 24, w - 10, 50), "Rösta på knappen", AB)
-    brod(d, (w * .58, 64, w - 10, h - 60), 13)
+    brod(d, (w * .58, 64, w - 10, h - 60), 13, text="rosa")
     fit(d, (w * .60, h - 48, w - 14, h - 18), "KNAPPLISTAN", AB)
 
 
 def L_rems(im, d, w, h):
     fit(d, (20, 20, w - 20, 66), "Barnvakt sökes", SE, (30, 50, 120))
-    brod(d, (30, 90, w - 30, h * .52), 18, fo=SE)
+    brod(d, (30, 90, w - 30, h * .52), 18, fo=SE, text="rems")
     n = 9
     for i in range(n):
         x = i * w / n
@@ -316,10 +376,10 @@ def L_anhor(im, d, w, h):
     k = Image.new("RGB", (r, r))
     foto(k, 3, (0, 0, r, r))
     im.paste(k, (w - r - 34, 74), m)
-    brod(d, (40, 196, w - 44, h * .62), 16)
+    brod(d, (40, 196, w - 44, h * .62), 16, text="anhor")
     d.rectangle([40, h * .64, w - 44, h * .72], fill=(30, 130, 110))
     fit(d, (50, h * .655, w - 54, h * .705), "Näsbro kommun, vård och stöd", AB, VIT)
-    brod(d, (40, h * .75, w - 44, h * .88), 16)
+    brod(d, (40, h * .75, w - 44, h * .88), 16, text="anhor2")
 
 
 def L_second(im, d, w, h):
@@ -335,7 +395,7 @@ def L_cykel(im, d, w, h):
     fit(d, (24, h * .31, w - 24, h * .355), "I behov av cykelservice", AR)
     fit(d, (24, h * .365, w - 24, h * .405), "eller reparation?", AR)
     fit(d, (24, h * .43, w - 24, h * .485), "Näsbro Cykel & Såg", AB)
-    brod(d, (40, h * .52, w - 40, h * .72), 17)
+    brod(d, (40, h * .52, w - 40, h * .72), 17, text="cykel")
     ruta2d(d, w - 124, int(h * .78), 94)
     fit(d, (30, h * .80, w * .66, h * .86), "NÄSBRO", TR)
     fit(d, (30, h * .87, w * .66, h * .93), "CYKEL & SÅG", TR)
@@ -360,7 +420,7 @@ def L_forsk2(im, d, w, h):
     d.ellipse([w * .30, h * .36, w * .70, h * .36 + w * .4], fill=VIT, outline=(110, 180, 224), width=6)
     fit(d, (w * .34, h * .44, w * .66, h * .50), "GRODDEN", BA, (60, 130, 90))
     fit(d, (30, h * .665, w - 30, h * .705), "NATUREN SOM KLASSRUM", BA)
-    brod(d, (24, h * .73, w - 24, h * .93), 15)
+    brod(d, (24, h * .73, w - 24, h * .93), 15, text="forsk2")
 
 
 def L_flask(im, d, w, h):
@@ -369,8 +429,8 @@ def L_flask(im, d, w, h):
     fit(d, (30, 70, w - 30, 108), "Bygg ditt eget", GE, VIT, "l")
     fit(d, (30, 112, w - 30, 186), "flaskskepp", GE, VIT, "l")
     foto(im, 7, (w * .42, h * .32, w - 34, h * .55))
-    brod(d, (32, h * .33, w * .38, h * .56), 14, VIT)
-    brod(d, (32, h * .60, w - 40, h * .74), 16, VIT)
+    brod(d, (32, h * .33, w * .38, h * .56), 14, VIT, text="flask1")
+    brod(d, (32, h * .60, w - 40, h * .74), 16, VIT, text="flask2")
     d.pieslice([-w * .3, h * .76, w * .46, h * 1.2], 180, 360, fill=VIT)
     d.rectangle([0, h - 14, w, h], fill=VIT)
     d.rectangle([0, 0, 14, h], fill=VIT)
@@ -381,7 +441,7 @@ def L_flask(im, d, w, h):
 def L_bostad(im, d, w, h):
     fit(d, (30, 40, w - 30, 66), "Behov av mindre boende?", GE)
     fit(d, (30, 72, w - 30, 98), "Tvåa med balkong uthyres", GE)
-    brod(d, (34, 124, w - 34, h * .40), 15)
+    brod(d, (34, 124, w - 34, h * .40), 15, text="bostad")
     for i in range(4):
         foto(im, 8 if i in (0, 3) else (3 if i == 1 else 0), (w * (.17 + .35 * (i % 2)), h * (.45 + .19 * (i // 2)), w * (.49 + .35 * (i % 2)), h * (.62 + .19 * (i // 2))))
     fit(d, (30, h - 66, w * .6, h - 40), "Ring Gunnel 0980-319 252", AR, MORK, "l")
@@ -390,7 +450,7 @@ def L_bostad(im, d, w, h):
 def L_teater(im, d, w, h):
     d.rectangle([0, 0, w, h], fill=(24, 24, 28))
     fit(d, (16, 40, w - 16, 84), "TEATER FÖR DIG", BA, VIT)
-    brod(d, (22, 104, w - 22, h * .72), 14, (200, 200, 204))
+    brod(d, (22, 104, w - 22, h * .72), 14, (200, 200, 204), text="teater")
     ruta2d(d, w // 2 - 32, int(h * .72), 60)
 
 
@@ -519,7 +579,7 @@ def enkel(bg, fg, rader, f=None, fr=(0, 0), brodtext=None, fo=AB):
         for r in rader:
             fit(d, (w * .05, h * r[1], w * .95, h * r[2]), r[0], r[3] if len(r) > 3 else fo, r[4] if len(r) > 4 else fg)
         if brodtext:
-            brod(d, (w * .07, h * brodtext[0], w * .93, h * brodtext[1]), 16, fg)
+            brod(d, (w * .07, h * brodtext[0], w * .93, h * brodtext[1]), 16, fg, text=rader[0][0])
     return g
 
 
@@ -528,7 +588,7 @@ def G_oval(im, d, w, h):
         y = h * (.08 + i * .30)
         d.ellipse([w * x, y, w * (x + .5), y + h * .11], fill=c)
         fit(d, (w * (x + .06), y + h * .025, w * (x + .44), y + h * .085), ("Fiberstämma", "Ny väg?", "Sopkort")[i], AB, VIT)
-        brod(d, (w * .08, y + h * .13, w * .92, y + h * .27), 14)
+        brod(d, (w * .08, y + h * .13, w * .92, y + h * .27), 14, text=("Fiberstämma", "Ny väg?", "Sopkort")[i])
 
 
 def G_hand(im, d, w, h):
@@ -552,15 +612,15 @@ def G_svin(im, d, w, h):
     foto(im, 12, (12, 12, w - 12, h * .42))
     fit(d, (20, h * .46, w - 20, h * .58), "VILTKVÄLL", IM)
     fit(d, (20, h * .61, w - 20, h * .69), "Jaktlaget bjuder", AB)
-    brod(d, (24, h * .73, w - 24, h * .94), 15, MORK)
+    brod(d, (24, h * .73, w - 24, h * .94), 15, MORK, text="svin")
 
 
 def G_foton(im, d, w, h):
-    brod(d, (30, 24, w - 30, h * .34), 16)
+    brod(d, (30, 24, w - 30, h * .34), 16, text="foton")
     foto(im, 5, (30, h * .38, w * .5, h * .66))
     d.rectangle([w * .55, h * .36, w - 30, h * .68], fill=(150, 206, 130))
-    brod(d, (w * .58, h * .39, w - 44, h * .66), 14)
-    brod(d, (30, h * .73, w - 30, h * .95), 16)
+    brod(d, (w * .58, h * .39, w - 44, h * .66), 14, text="foton2")
+    brod(d, (30, h * .73, w - 30, h * .95), 16, text="foton3")
 
 
 W2, H2 = 4096, 2406
@@ -678,7 +738,7 @@ im = Image.new("RGB", (400, 640), (232, 236, 238))                     # två pl
 d = ImageDraw.Draw(im)
 foto(im, 5, (40, 180, 360, 460))
 fit(d, (40, 60, 360, 130), "Bryggan stängd", AB)
-brod(d, (40, 480, 360, 610), 18)
+brod(d, (40, 480, 360, 624), 18, text="ficka")
 ut.paste(im.resize((200, 320), Image.LANCZOS), (560, 1220))
 im = Image.new("RGB", (560, 640), (196, 216, 222))
 d = ImageDraw.Draw(im)

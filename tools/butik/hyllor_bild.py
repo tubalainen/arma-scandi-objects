@@ -1,5 +1,5 @@
 """Förhandsbilder av butiksinredningen i Blender: delarna på sina platser ur layout.json i ett enkelt rum. Anropas av hyllor.py --render."""
-import json, math, os
+import json, math, os, sys
 import bpy
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); TMP = os.path.join(HERE, "..", "..", ".tmp", "butik")
@@ -43,7 +43,7 @@ def run(out):
         for z in (-5.7, -3.4, -1.3, 1.2):
             l = bpy.data.objects.new("l", bpy.data.lights.new("l", "AREA")); l.data.energy = 26; l.data.shape = "RECTANGLE"; l.data.size = 1.2; l.data.size_y = .3; l.location = (x, z, 3.6); sc.collection.objects.link(l)
     sc.world = bpy.data.worlds.new("w")
-    sc.render.engine = "CYCLES"; sc.cycles.samples = 12; sc.cycles.use_denoising = True; sc.cycles.device = "CPU"; sc.view_settings.view_transform = "Standard"
+    sc.cycles.samples = 12; sc.cycles.use_denoising = True; sys.path.insert(0, os.path.join(HERE, "..", "miljo")); import grafik; grafik.grafikkort(sc); sc.view_settings.view_transform = "Standard"
     sc.render.resolution_x, sc.render.resolution_y = 1200, 750
     cam = bpy.data.objects.new("k", bpy.data.cameras.new("k")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 24; cam.data.clip_start = .05
     want = os.environ.get("SO_SHOTS", "").split(",") if os.environ.get("SO_SHOTS") else SH

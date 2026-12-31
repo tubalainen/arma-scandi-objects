@@ -15,10 +15,10 @@ SO_Systembolaget_01 SO_Polishus_SE SO_Polishus_SE_Villa""".split()
 VAGG = re.compile(r"/(SO_(Tavla|Affisch|Skola_Text|Skola_Anslag|Kyrkkonst|Reklam|Skylt)\w*|\w*(Graffiti|NoticeBoard|Poster|Painting|WallMap|ClockWall|Mirror|Calendar|Whiteboard|Blackboard|Chalkboard|Sign|Flag|Trophy|Antler|Bulletin)\w*)\.et$", re.I)
 
 
-def rot(v):
+def rot(v):          # motorn: plus i första talet lyfter +z (sett på gitarren i radhuset)
     p, y, r = (math.radians(float(x)) for x in v)
     cy, sy, cp, sp, cr, sr = math.cos(y), math.sin(y), math.cos(p), math.sin(p), math.cos(r), math.sin(r)
-    Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]); P = np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]]); Z = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
+    Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]); P = np.array([[1, 0, 0], [0, cp, sp], [0, -sp, cp]]); Z = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
     return Y @ P @ Z
 
 

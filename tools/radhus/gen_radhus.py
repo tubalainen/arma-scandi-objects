@@ -94,8 +94,8 @@ def rot(lx, lz, yaw):
 # ------------------------------------------------------------------ möblering (lokala u, v; samma i alla fyra husen)
 FU, CI, DE = "Prefabs/Props/Furniture/", "Prefabs/Props/Civilian/", "Prefabs/Props/Decorations/"
 ITEM = {n: FU + n + ".et" for n in (
-    "Sofa_01 TableCoffee_01 Armchair_01 Dresser_01 TVSet_01 TableKitchen_01 ChairOld_01 Kitchen_02 Fridge_01 Stove_01 "
-    "KitchenHood_01 Toilet_01 Sink_01 WashingMachine_01 Bathtub_02 MirrorBathroom_01 Bed_02 BedDouble_01 Nightstand_01 "
+    "Faucet_01/Faucet_01 Sofa_01 TableCoffee_01 Armchair_01 Dresser_01 TVSet_01 TableKitchen_01 ChairOld_01 Kitchen_02 Fridge_01 Stove_01 "
+    "KitchenHood_01 Toilet_01 Sink_01 WashingMachine_01 Bathtub_02 MirrorBathroom_01 Bed_02 BedDouble_01 Nightstand_02 "
     "Wardrobe_01 Wardrobe_02 Desk_01_short ChairOffice_01 ShoeCabinet_01 LampInterior_01 Carpet_01 Carpet_02 Carpet_03_base").split()}
 ITEM |= {
     "Bookshelf_01": FU + "Bookshelf_01/Bookshelf_01.et", "LampInterior_02": FU + "LampInterior_02/LampInterior_02_Yellow.et",
@@ -112,6 +112,7 @@ ITEM |= {
     "Picnic": CI + "PicnicTable/PicnicTable_01.et", "Grill": FU + "SkewerGrill_01/SkewerGrill_01.et",
     "Bin": "Prefabs/Props/Garbage/Bins/TrashBin_02.et", "Mailbox": "Prefabs/Props/Services/Post/Mailbox_02.et",
 }
+ITEM["Blandare"] = ITEM.pop("Faucet_01/Faucet_01")
 ITEM |= saker.ITEM
 
 
@@ -134,7 +135,11 @@ for k, p in ITEM.items():
     assert p in RDB, f"finns inte: {p}"
     BND[k] = matt.bounds(p)
     assert BND[k], f"utan mått: {p}"
-FREE = {"Carpet_01", "Carpet_02", "Carpet_03_base", "Curtain_big", "Curtain_small", "CoatHook_01", "Computer_E_01", "Radio",
+BND["Sink_01"] = [*BND["Sink_01"][:2], 0.0, *BND["Sink_01"][3:]]      # fatets baksida mot väggen: avloppsröret (z -0.074) går in i den
+BND["Blandare"] = [*BND["Blandare"][:2], 0.034, *BND["Blandare"][3:]]
+HANDFAT_Y, BLANDARE_Y = -0.08, 1.068          # origo över golvet: överkanten 86 cm; blandaren 1.148 över handfatets origo som i spelets ladugård
+BREV = ["Svart", "Gron", "Rod", "Vit"]       # egna brevlådor, en färg per hushåll (origo i marken)
+FREE = {"Blandare", "Carpet_01", "Carpet_02", "Carpet_03_base", "Curtain_big", "Curtain_small", "CoatHook_01", "Computer_E_01", "Radio",
         "AlarmClock", "Clock", "Photo", "Begonia", "Books", "PaintingBig", "PaintingSmall", "PosterA1", "PosterA3", "TVSet_01",
         "KitchenHood_01", "MirrorBathroom_01"}          # tar ingen golvyta
 FREE |= set(saker.ITEM) - saker.GOLV
@@ -185,8 +190,8 @@ LAYOUT = [
     ("Curtain_big", 0, 1.90, D, S_, "wall", "window"),
     # litet sovrum
     ("Bed_02", 1, 0.56, 0.0, N_, "wall", 0),
-    ("Nightstand_01", 1, 1.42, 0.0, N_, "wall", 0),
-    ("AlarmClock", 1, 1.42, 0.12, N_, "wall", ("on", "Nightstand_01")),
+    ("Nightstand_02", 1, 1.42, 0.0, N_, "wall", 0),
+    ("AlarmClock", 1, 1.42, 0.12, N_, "wall", ("on", "Nightstand_02")),
     ("PosterA3", 1, 0.0, 1.30, E_, "wall", ("mid", 1.55)),
     ("PosterA1", 1, P.A_U - P.P2, 1.05, V_, "wall", ("mid", 1.55)),
     ("Curtain_small", 1, 1.15, 0.0, N_, "wall", "window"),
@@ -205,13 +210,13 @@ LAYOUT = [
     ("MirrorBathroom_01", 1, 3.92, 6.27, S_, "wall", ("mid", 1.60)),
     ("Toilet_01", 1, 4.86, 6.27, S_, "wall", 0),
     # stora sovrummet
-    ("BedDouble_01", 1, W, 8.20, V_, "wall", 0),
-    ("Nightstand_01", 1, W, 6.80, V_, "wall", 0),
-    ("Nightstand_01", 1, W, 9.60, V_, "wall", 0),
-    ("AlarmClock", 1, W - 0.12, 6.80, V_, "wall", ("on", "Nightstand_01")),
-    ("Photo", 1, W - 0.12, 9.60, V_, "wall", ("on", "Nightstand_01")),
+    ("BedDouble_01", 1, W, 8.15, V_, "wall", 0),
+    ("Nightstand_02", 1, W, 6.71, V_, "wall", 0),
+    ("Nightstand_02", 1, W, 9.58, V_, "wall", 0),
+    ("AlarmClock", 1, W - 0.12, 6.71, V_, "wall", ("on", "Nightstand_02")),
+    ("Photo", 1, W - 0.12, 9.58, V_, "wall", ("on", "Nightstand_02")),
     ("Carpet_01", 1, 3.20, 8.40, N_, "free", 0.002),
-    ("PaintingBig", 1, W, 8.20, V_, "wall", ("mid", 1.65)),
+    ("PaintingBig", 1, W, 8.15, V_, "wall", ("mid", 1.65)),
     ("PaintingSmall", 1, P.A_U + P.P2, 8.70, E_, "wall", ("mid", 1.55)),
     ("Curtain_big", 1, 4.60, D, S_, "wall", "window"),
     # övre hallen
@@ -226,6 +231,8 @@ LAYOUT = [
     ("Picnic", 2, 1.75, D + P.T_EXT + 1.70, N_, "free", 0.07),
     ("Grill", 2, 5.60, D + P.T_EXT + 2.55, N_, "free", 0),
 ]
+# tavlor och affischer som togs bort 2026-12-30 (för många, ärende 53): (möbel, plan, v). Raderna står kvar så att de andras GUID inte ändras.
+BORT = {("PosterA3", 0, 3.10), ("PosterA1", 1, 1.05), ("PosterA3", 1, 4.10), ("PaintingSmall", 0, 4.60), ("PaintingSmall", 0, 0.95)}
 FLOOR = {-1: 0.0, 0: P.F0, 1: P.F1, 2: P.F0 - 0.03}
 WIN_MID = {o[0]: o[3] + o[5] / 2 for o in P.OPEN}
 
@@ -269,14 +276,25 @@ MOTIV = {
                                                        "BonadMorgonstund")],
     "PosterA1": [(R, "Affisch_" + n) for n in ("Dansband", "Arvikafestivalen2004", "Midsommar", "Norrland", "Nationaldag")],
     "PosterA3": [(R, "Affisch_" + n) for n in ("Fika", "Loppis", "Kraftskiva", "Allemansratten")],
-    "Photo": [(R, "Foto_" + n) for n in ("Sommarstugan", "Skargarden", "Fyren", "Algen", "Dalarna", "Bjorkar", "Midsommar", "Fjall",
-                                             "Eka", "Norrsken", "Blabar")],
+    "Photo": [(R, "Foto_" + n) for n in ("Sommarstugan", "Dalarna", "Midsommar")],
     "Carpet_03_base": [(R, "Matta_" + n) for n in ("BlaVit", "RodGra")],
 }
 SCALE = {"Rod": 1.43}                        # draperistången når från vägg till vägg (2.06 m)
 SURF_F = HERE / "surf.json"                   # uppmätta ytor: "möbel|lx|lz|maxhöjd" -> höjd över möbelns golv
 SURF = json.loads(SURF_F.read_text()) if SURF_F.exists() else {}
 need = {}
+
+
+def yta(item, lx, lz, tak):
+    """Högsta ytan på möbeln under höjden tak, ur modellens trianglar (samma som mätpluginen gav, utan Workbench)"""
+    sys.path[:0] = [str(HERE.parent / "feedback"), str(HERE.parent / "vaggsaker")]
+    import matt_alla as MA, numpy as np, spelfil
+    p, tr = MA.mesh(spelfil.modell(ITEM[item])); a, q, c = (p[tr[:, k]] for k in range(3))
+    d = (q[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (q[:, 2] - a[:, 2]) * (c[:, 0] - a[:, 0]); d[abs(d) < 1e-9] = np.nan
+    u = ((lx - a[:, 0]) * (c[:, 2] - a[:, 2]) - (lz - a[:, 2]) * (c[:, 0] - a[:, 0])) / d; v = ((q[:, 0] - a[:, 0]) * (lz - a[:, 2]) - (q[:, 2] - a[:, 2]) * (lx - a[:, 0])) / d
+    y = a[:, 1] + u * (q[:, 1] - a[:, 1]) + v * (c[:, 1] - a[:, 1]); ok = (u >= 0) & (v >= 0) & (u + v <= 1) & (y < tak); return round(float(y[ok].max()), 3) if ok.any() else None
+
+
 sink = []
 used = collections.Counter()
 furn = [[] for _ in range(P.N)]
@@ -296,23 +314,34 @@ for i in range(P.N):
             lx, lz = rot(cx - hx, cz - hz, -hyaw)
             key = f"{h[1]}|{lx:.2f}|{lz:.2f}|{h[2] if len(h) > 2 else BND[h[1]][4] + 0.05:.2f}"
             need[key] = 1
+            if key not in SURF:
+                SURF[key] = yta(h[1], lx, lz, h[2] if len(h) > 2 else BND[h[1]][4] + 0.05)
             if h[1] == "Kitchen_02" and lx > -0.98:      # diskhon sitter i bänkens högra del (lokalt x 0 till -0.9)
                 sink.append((i, lev, f"{item} står i diskhon", False))
             y = hy + (SURF.get(key) or BND[h[1]][4]) - b[1]
         elif item == "Mailbox":
             y = 0.0
+        elif item == "Sink_01":
+            y = F + HANDFAT_Y
         else:
             y = F - b[1] + h if b[1] > -0.05 or item == "Picnic" else F + h
         if item == "Picnic":
             y = F + 0.07                     # benens underkant ligger 7 cm under origo
         hosts.append(((lev, item), x, z, y, yaw))
         r = ref(ITEM[item])
+        if item == "Mailbox":
+            r = own("../Nordic/Smaobjekt", "Brevlada_01_" + BREV[i]).replace("Decorations/../", "")
         if item in MOTIV:
             m = MOTIV[item]
             o = own(*m[(used[item]) % len(m)])
             used[item] += 1
             r = o or r
-        furn[i].append(child("GenericEntity", r, f"furn:{i}:{n}", (x, y, z), yaw, SCALE.get(item, 1), loose(r.split("}", 1)[1])))
+        if any((item, lev) == (a, c) and abs(v - w) < .001 for a, c, w in BORT):
+            continue
+        s = child("GenericEntity", r, f"furn:{i}:{n}", (x, y, z), yaw, SCALE.get(item, 1), loose(r.split("}", 1)[1]))
+        if item == "Guitar":                  # lutad mot väggen bakom sig: halsen uppåt, strängarna mot rummet
+            s = re.sub(r"\n   (?:angles [^\n]+\n)?  }\n$", f"\n   angles 78 {(yaw + 180) % 360:g} 0\n  }}\n", s) if "angles" in s else s.replace("\n  }\n", f"\n   angles 78 {(yaw + 180) % 360:g} 0\n  }}\n")
+        furn[i].append(s)
         placed.append((i, lev, item, foot(item, x, z, yaw), y + b[1], y + b[4]))
 
 # ------------------------------------------------------------------ kontroller
@@ -413,6 +442,7 @@ for i in range(P.N):
                     lo, hi, d0, d1 = (q[2], q[3], q[0], q[1]) if ax == "u" else (q[0], q[1], q[2], q[3])
                     if d1 - d0 < 0.25 and abs((d0 + d1) / 2 - c) < 0.25 and lo < at + w / 2 + 0.1 and hi > at - w / 2 - 0.1:
                         report.append((i, lev, f"{m} hänger över {kind}", False))
+put(SURF_F, json.dumps({k: SURF[k] for k in SURF if SURF[k]}, indent=0) + "\n")
 miss = [k for k in need if k not in SURF]
 print("ytor att mäta:", len(miss), "av", len(need))
 _l = []
@@ -495,7 +525,8 @@ assert not missing, f"saknas i xob.meta: {missing}"
 for n, (t, col) in MATS.items():
     write(f"{DIR}/Data/SO_Radhus_{n}.emat", emat(t, col, n), EG[n], "EMATResourceClass")
 
-# ------------------------------------------------------------------ innerdörr: vanilla Door_Metal_02 (0.93 m blad) i vit träfärg
+# ------------------------------------------------------------------ innerdörr: karm och funktion från spelets Door_Metal_02, eget blad i trä (tools\dorrar\tradorr.py), ståldörren stoppade kulor
+import sys as _s; _s.path.append(str(ROOT / "tools/dorrar")); from tradorr import XOB as TRADORR  # noqa: E401,E402,E702
 dm = write(f"{DIR}/Data/SO_Radhus_Innerdorr.emat", emat(METAL, "0.9 0.9 0.87 1", "Innerdorr"), gid("res:innerdorr.emat"), "EMATResourceClass")
 DP = "Prefabs/Structures/BuildingParts/Doors/"
 
@@ -522,9 +553,10 @@ def innerdorr(namn: str, k: str, blad: str, sockel: str, vinkel: str = "") -> st
      SoundFilename "{{20BF71F689270E57}}Sounds/Structures/_ShaderData/Doors/Structures_Door_Wooden_Handle.acp"
     }}
     MeshObject "{{309366462BDAFB24}}" {{
+     Object "{TRADORR}"
      Materials {{
       MaterialAssignClass "{{{gid(f"ma:{k}2")}}}" {{
-       SourceMaterial "Door_Metal_B"
+       SourceMaterial "SO_Innerdorr_Vit"
        AssignedMaterial "{dm}"
       }}
      }}

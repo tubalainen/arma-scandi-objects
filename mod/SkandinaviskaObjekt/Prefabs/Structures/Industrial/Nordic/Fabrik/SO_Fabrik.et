@@ -68,23 +68,13 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    coords 13.8 1.7 -6.496
    angles 0 0.000 0
   }
-  GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
-   ID "1BA47983B2913363"
-   coords 13.5 7.79 9.172
-   angles 0 180 0
-  }
-  GenericEntity : "{D9A091E4539AAA16}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Midsommar.et" {
-   ID "FD2EEA7665BE967E"
-   coords -9.1038 1.74 6.15
-   angles 0 90.000 0
-  }
   GenericEntity : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
    ID "73AFE7D4F84072EC"
    components {
     Hierarchy "{512810E3691ED132}" {
     }
    }
-   coords -9.1048 1.74 1.35
+   coords -9.1048 2.68 1.95
    angles 0 90.000 0
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
@@ -93,17 +83,13 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{53E047E652911557}" {
     }
    }
-   coords -9.105 1.74 3.75
+   coords -9.105 2.68 3.75
    angles 0 90 0
   }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "FD5E6039E900F3E6"
-   coords -9.1038 1.7 4.95
+   coords -9.1038 2.68 5.2
    angles 0 90.000 0
-  }
-  GenericEntity : "{A291A8E2CAC0A9CA}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Fika.et" {
-   ID "19FA04FC7B3A53EC"
-   coords 14.7 1.7 -6.496
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
    ID "908F98836B609394"
@@ -120,18 +106,8 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
     Hierarchy "{6A3FF9609B956B8F}" {
     }
    }
-   coords -9.082 1.7 8.95
+   coords -9.082 2.68 8.95
    angles 0 90 0
-  }
-  GenericEntity : "{A3068EB90BB244A5}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Loppis.et" {
-   ID "7E120AA9BB7F795A"
-   coords -9.1038 1.7 2.55
-   angles 0 90.000 0
-  }
-  GenericEntity : "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et" {
-   ID "1CDC424B296CCE43"
-   coords 12.996 7.79 14.25
-   angles 0 270 0
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
    ID "541CA2AE6D3D9B4A"
@@ -490,16 +466,6 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    angles 0 270 0
   }
   GenericEntity : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
-   ID "97F1C58D8EFE0E5B"
-   coords 12 0.121 8.462
-   angles 0 180 0
-  }
-  GenericEntity : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
-   ID "FD903E348D9C9C21"
-   coords 11.999 1.121 8.465
-   angles 0 180 0
-  }
-  GenericEntity : "{51B08BDA20AF8FF7}Prefabs/Props/Industrial/Pallets/WoodenPalletBox_01.et" {
    ID "B09729740986BC2C"
    coords 5.5 0.121 16.035
    angles 0 180 0
@@ -516,7 +482,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{4BF528DF7A469909}Prefabs/Props/Construction/PalletJack_01.et" {
    ID "31D7ECAA09684C28"
-   coords -5.5 0.1 10.266
+   coords -5.5 0.1 10.9
   }
   GenericEntity : "{EB66EE2298D16D18}Prefabs/Props/Civilian/SackTruck_01.et" {
    ID "EDD133641D833EC0"
@@ -549,42 +515,6 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    ID "C8168C483A6E9500"
    coords 10.8 6.19 -5.498
    angles 0 340 0
-  }
-  GenericEntity : "{B8BBA7227B4433B6}Prefabs/Props/Furniture/TableWorkshop_01.et" {
-   ID "8969457E9CBE4E33"
-   coords 6 6.191 7.89
-  }
-  GenericEntity : "{627F29E940C7A12A}Prefabs/Props/Civilian/CarrierFood_01/CarrierFood_01.et" {
-   ID "38EDD868D800AC8E"
-   coords 5.55 7.194 7.79
-  }
-  GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
-   ID "30A20300B1B88AE7"
-   coords 6.15 7.194 7.99
-   angles 0 30 0
-  }
-  GenericEntity : "{34C2F623958FCACE}Prefabs/Props/Civilian/Ashtray_01_Full_clear.et" {
-   ID "E1409D2A62CE8145"
-   coords 5.9 7.194 8.09
-  }
-  GenericEntity : "{3F23DA7ACAC0ED90}Prefabs/Props/Civilian/GlassBeer_01/GlassBeer_01.et" {
-   ID "ADF43F9AB60511E5"
-   coords 6.35 7.194 8.09
-   angles 0 60 0
-  }
-  GenericEntity : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {
-   ID "A651C827EE00D33B"
-   components {
-    Hierarchy "{44E08AF11826DEC7}" {
-    }
-   }
-   coords 6.1 7.194 7.64
-   angles 0 8 0
-  }
-  GenericEntity : "{D023942ECEA592ED}Prefabs/Props/Furniture/Stool_02.et" {
-   ID "E7B71A60E8BB39AD"
-   coords 6.1 6.191 8.69
-   angles 0 15 0
   }
   GenericEntity : "{C67A378521482995}Prefabs/Props/Furniture/Rack_03.et" {
    ID "574C717FCF0359D9"
@@ -671,26 +601,6 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    coords -4.571 7.855 2.572
    angles 0 174 0
   }
-  GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
-   ID "4FD25CC9FDBE4B10"
-   coords -7.5 6.192 2.328
-   angles 0 180 0
-  }
-  GenericEntity : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
-   ID "58DDA567F3B04E1B"
-   coords -7.492 6.331 2.316
-   angles 0 180 0
-  }
-  GenericEntity : "{D7F69BF7D2DCA0A8}Prefabs/Props/Industrial/Pallets/Pallet_01.et" {
-   ID "AAE098C3A7F5AEEF"
-   coords 1.5 6.192 10.831
-   angles 0 180 0
-  }
-  GenericEntity : "{C76C3AF337109066}Prefabs/Props/Crates/CardboardBoxStack_01.et" {
-   ID "CFC161A9C5E17D20"
-   coords 1.508 6.331 10.819
-   angles 0 180 0
-  }
   GenericEntity : "{A419F4547954DA05}Prefabs/Props/Construction/CableReel/CableReelWooden_01.et" {
    ID "C33FD11E99FCA18E"
    coords 1.5 6.202 16.103
@@ -750,8 +660,6 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity {
    ID "58C87882DD2714AF"
-   coords 0 0 0
-   angles 0 180 0
    {
     GenericEntity {
      ID "568AF712D1ABDA6B"
@@ -783,6 +691,11 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity {
    ID "57132DCB367C8754"
+   coords 0 0 0
+   angles 0 180 0
+  }
+  GenericEntity {
+   ID "57132DCB367C87B3"
    coords 0 0 0
    angles 0 180 0
   }
@@ -1204,6 +1117,11 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   GenericEntity {
    ID "57132DCB5DE81741"
    {
+    GenericEntity {
+     ID "55547DC596BFE49A"
+     coords -19.2 0 2.35
+     angles 0 0 0
+    }
     GenericEntity {
      ID "5CFCCAEA145EBD1E"
      components {

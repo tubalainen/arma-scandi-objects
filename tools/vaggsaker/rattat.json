@@ -29,15 +29,8 @@
    "namn": "SO_Tavla_Small_BonadSvenskTiger",
    "hus": "SO_Fabrik",
    "varfor": "skymdes av annat",
-   "till": "-9.082 1.7 8.95",
+   "till": "-9.082 2.68 8.95",
    "fran": "-9.082 1.7 10.75"
-  },
-  "19FA04FC7B3A53EC": {
-   "namn": "SO_Affisch_Fika",
-   "hus": "SO_Fabrik",
-   "varfor": "klipptes av plåtskåpet",
-   "till": "14.7 1.7 -6.496",
-   "fran": "15 1.7 -6.496"
   },
   "979D43159847AF0F": {
    "namn": "SO_Affisch_Nationaldag",
@@ -46,14 +39,6 @@
    "till": "14.7 7.79 9.172",
    "angles": "0 180.000 0",
    "fran": "-0.495 1.7 12"
-  },
-  "7E120AA9BB7F795A": {
-   "namn": "SO_Affisch_Loppis",
-   "hus": "SO_Fabrik",
-   "varfor": "hängde fritt i luften",
-   "till": "-9.1038 1.7 2.55",
-   "angles": "0 90.000 0",
-   "fran": "12.995 1.7 15"
   },
   "8B90A7B7B619EF5D": {
    "namn": "SO_Affisch_Norrland",
@@ -67,7 +52,7 @@
    "namn": "SO_Affisch_Allemansratten",
    "hus": "SO_Fabrik",
    "varfor": "satt inne i väggen",
-   "till": "-9.1038 1.7 4.95",
+   "till": "-9.1038 2.68 5.2",
    "angles": "0 90.000 0",
    "fran": "16.655 1.7 11.4"
   },
@@ -75,17 +60,16 @@
    "namn": "SO_Tavla_Big_Stadshuset",
    "hus": "SO_Fabrik",
    "varfor": "bakom trappan",
-   "till": "-9.1048 1.74 1.35",
+   "till": "-9.1048 2.68 1.95",
    "angles": "0 90.000 0",
    "fran": "13.5 1.74 9.172"
   },
-  "FD2EEA7665BE967E": {
-   "namn": "SO_Affisch_Midsommar",
+  "13D3B30498F28DFD": {
+   "namn": "SO_Tavla_Big_AlgarVinter",
    "hus": "SO_Fabrik",
-   "varfor": "hängde fritt i luften",
-   "till": "-9.1038 1.74 6.15",
-   "angles": "0 90.000 0",
-   "fran": "-5.5 1.7 9.403"
+   "varfor": "för lågt, lastkajens golv ligger 1,25 m upp",
+   "fran": "-9.105 1.74 3.75",
+   "till": "-9.105 2.68 3.75"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Villa60/Furniture/SO_Villa60_furniture_sv.et": {
@@ -95,13 +79,6 @@
    "varfor": "krockade med bonaden",
    "till": "0.5649 1.6 -4.12",
    "fran": "0.565 1.600 -3.300"
-  },
-  "025240BC72E2EFCC": {
-   "namn": "SO_Affisch_Norrland",
-   "hus": "SO_Villa60_TegelRod",
-   "varfor": "satt inne i väggen",
-   "till": "2 1.55 -4.76",
-   "fran": "2.000 1.550 -4.775"
   },
   "73338B3F24F36B8D": {
    "namn": "SO_Tavla_Big_Molnet",
@@ -129,29 +106,13 @@
    "fran": "0.009 1.932 -1.154"
   }
  },
- "Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Tegel_furniture.et": {
-  "949399A16830F3D0": {
-   "namn": "SO_Affisch_Loppis",
-   "hus": "SO_Vattentorn_Tegel",
-   "varfor": "elskåpet",
-   "till": "-2.54 2.3 0.875",
-   "fran": "-2.54 2.2 0.875"
-  }
- },
  "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Gul_furniture.et": {
   "CECEF36A550C3365": {
    "namn": "SO_Affisch_Norrland",
    "hus": "SO_Garage_Vit",
    "varfor": "satt inne i väggen",
-   "till": "0.902 1.559 -3.943",
-   "fran": "0.902 1.559 -3.958"
-  },
-  "E324613453F3067B": {
-   "namn": "SO_Affisch_Dansband",
-   "hus": "SO_Garage_Vit",
-   "varfor": "satt inne i väggen",
-   "till": "-0.898 1.559 -3.943",
-   "fran": "-0.898 1.559 -3.958"
+   "till": "0.902 1.594 -3.943",
+   "fran": "0.902 1.594 -3.958"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et": {
@@ -159,15 +120,8 @@
    "namn": "SO_Affisch_Norrland",
    "hus": "SO_Garage_Vit",
    "varfor": "satt inne i väggen",
-   "till": "0.902 1.559 -3.943",
-   "fran": "0.902 1.559 -3.958"
-  },
-  "E324613453F3067B": {
-   "namn": "SO_Affisch_Dansband",
-   "hus": "SO_Garage_Vit",
-   "varfor": "satt inne i väggen",
-   "till": "-0.898 1.559 -3.943",
-   "fran": "-0.898 1.559 -3.958"
+   "till": "0.902 1.594 -3.943",
+   "fran": "0.902 1.594 -3.958"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_04.et": {
@@ -184,8 +138,8 @@
    "namn": "SO_Tavla_Big_Tuvstarr",
    "hus": "SO_Radhus_4",
    "varfor": "satt inne i väggen",
-   "till": "6.403 4.99 -3.85",
-   "fran": "6.445 4.99 -3.85"
+   "till": "6.403 4.99 -3.8",
+   "fran": "6.445 4.99 -3.8"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et": {
@@ -539,14 +493,6 @@
    "varfor": "förbandslådan",
    "till": "-2.741 1.2 -1.979",
    "fran": "-2.591 1.2 -1.979"
-  },
-  "A25796EC31E78CFD": {
-   "namn": "SO_Affisch_Socialmoderaterna",
-   "hus": "SO_Bensinstation_Butik",
-   "varfor": "läskkylen",
-   "till": "7.194 1.8 -2.4",
-   "angles": "0 270.000 0",
-   "fran": "0.7 1.7 -1.834"
   },
   "5CCA2B59B8D57AAD": {
    "namn": "SO_Affisch_Dansband",

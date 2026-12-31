@@ -516,6 +516,16 @@ SCR_DestructibleBuildingEntity : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
+    SCR_BasePreviewEntry "{F1E42B3F6F7AC356}" {
+     m_iParentID 0
+     m_Mesh "{FEABC9FC5FD62452}Assets/Structures/Houses/Nordic/Villa60/Delar/SO_Snoras_Villa60.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
    }
   }
  }
@@ -535,20 +545,6 @@ SCR_DestructibleBuildingEntity : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/No
     }
    }
    {
-    GenericEntity {
-     ID "5C56E4AB9982112C"
-     components {
-      Hierarchy "{94CF4DEEAE26F355}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "5C56E4AB99821174"
-     components {
-      Hierarchy "{EAD1B0B583C27E7C}" {
-      }
-     }
-    }
     GenericEntity {
      ID "5C56E4AB9982167E"
      components {
@@ -1144,37 +1140,9 @@ SCR_DestructibleBuildingEntity : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "8DE6D371E7F8A76B"
-     components {
-      Hierarchy "{31834EB40CF4E0BF}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "3D5E4831EAB76DDB"
-     components {
-      Hierarchy "{4A54E7389A2E8603}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "BA125BFA8A00871F"
-     components {
-      Hierarchy "{A4BC6BB59E0F50B5}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "31EF43C44C78E927"
      components {
       Hierarchy "{4CC0DB1CC7DF2662}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "8508EC1846768522"
-     components {
-      Hierarchy "{F606E757A2B746EC}" {
       }
      }
     }
@@ -1203,20 +1171,6 @@ SCR_DestructibleBuildingEntity : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/No
      ID "5D20A24A69BF5A07"
      components {
       Hierarchy "{41F1ACE8B87911B5}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "C063CED27103E699"
-     components {
-      Hierarchy "{5D42E57F513D559E}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "03CC891EAEC95441"
-     components {
-      Hierarchy "{183B7C54A508BE9E}" {
       }
      }
     }
@@ -1312,23 +1266,9 @@ SCR_DestructibleBuildingEntity : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "B7D6828F0300AE94"
-     components {
-      Hierarchy "{26DC8B864298FC20}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "9C963B0A9A077F3E"
      components {
       Hierarchy "{A472A41E5B3A9A38}" {
-      }
-     }
-    }
-    GenericEntity {
-     ID "C24FAD71E476E0C3"
-     components {
-      Hierarchy "{2D6CCEB1ACB4A860}" {
       }
      }
     }
@@ -1343,6 +1283,55 @@ SCR_DestructibleBuildingEntity : "{A4B9C0AAA313755E}Prefabs/Structures/Houses/No
      ID "A540A6A6571EC750"
      components {
       Hierarchy "{E5DC7D3708DB4E23}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "E21BB6E8847395E8"
+     components {
+      Hierarchy "{E38E8F1D44970F22}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "A46A08D7531F7F04"
+     components {
+      Hierarchy "{5B1A8901D4B4A40F}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "0724A3B94A7E2767"
+     components {
+      Hierarchy "{3816AF33D2F2BF8D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "793DD86496A58C12"
+     components {
+      Hierarchy "{37178498F84FE2D8}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "02C3EF322BA1C137"
+     components {
+      Hierarchy "{C6EF2905B538AAAA}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "BD692C5AA223062F"
+     components {
+      Hierarchy "{C059E19B2C65DA44}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "941E4ECED238A480"
+     components {
+      Hierarchy "{040B093876C8F703}" {
       }
      }
     }

@@ -292,19 +292,9 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -8.7 0.16 -1.45
    angles 0 90 0
   }
-  GenericEntity : "{078B9372FC15735D}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_red.et" {
+  GenericEntity : "{2EAC43C73D655A85}Prefabs/Structures/Commercial/Nordic/Inredning/SO_Kundkorg_Stall_Gron.et" {
    ID "3B7BD558631C985E"
-   coords -8.3 0.161 5.298
-   angles 0 180 0
-  }
-  GenericEntity : "{078B9372FC15735D}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_red.et" {
-   ID "D3A24B253245BE2D"
-   coords -8.3 0.221 5.298
-   angles 0 180 0
-  }
-  GenericEntity : "{078B9372FC15735D}Prefabs/Props/Commercial/ShoppingBasket_01/ShoppingBasket_01_red.et" {
-   ID "E40F244FD8778501"
-   coords -8.3 0.281 5.298
+   coords -8.12 0.16 5.508
    angles 0 180 0
   }
   GenericEntity : "{CC26426052C1D1E6}Prefabs/Props/Furniture/PlantRoom_02.et" {

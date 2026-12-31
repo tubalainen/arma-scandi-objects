@@ -322,13 +322,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
    ID "FF56A5B69C45E819"
-   coords -5.901 0.16 4.784
-   angles 0 0 0
+   coords -5.9 0.16 4.716
+   angles 0 180 0
   }
   GenericEntity : "{BD02400CAB005CE8}Prefabs/Props/Furniture/Chair_01/Chair_01_blue.et" {
    ID "469F08D3B7A1F127"
-   coords -5.9 0.16 3.016
-   angles 0 180 0
+   coords -5.901 0.16 3.083
+   angles 0 0 0
   }
   GenericEntity : "{7AB0AFBE367A9FB7}Prefabs/Props/Furniture/Chair_01/Chair_01_red.et" {
    ID "3D35B55B688887ED"
@@ -569,17 +569,17 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et" {
    ID "1CD952251725A871"
-   coords 0.4 0.16 -5.15
+   coords 0.4 0.16 -4.72
    angles 0 180 0
   }
   GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
    ID "634E69805CEF0C0C"
-   coords 0.413 0.159 -4.365
+   coords 0.413 0.159 -3.935
    angles 0 180 0
   }
   GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
    ID "C6EB7319198E38E7"
-   coords 0.387 0.159 -5.915
+   coords 0.387 0.159 -5.486
    angles 0 0 0
   }
   GenericEntity : "{1AB7A2C69A30391D}Prefabs/Props/Furniture/CoatRack_01.et" {

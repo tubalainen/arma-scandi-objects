@@ -216,7 +216,8 @@ def vara(g, namn, x, y, zf, s, lod, rad=0, dj=None, vrid=0.0, sidor=True, topp=T
 
 def fyll(g, rnd, y, fri, x0, x1, zf, s, sort, lod, djup, glest=.06):
     """Fyller ett hyllplan: varje vara får flera ansikten i rad, staplas och står i rader inåt. Ett och annat ansikte är plockat."""
-    x, i = x0, rnd.randrange(len(sort))
+    gr = random.Random(f"{sort} {y:.3f} {s}")                              # egen följd: samma varor på samma plats i alla LOD
+    x, i, ut = x0, gr.randrange(len(sort)), []
     slut = x1 + 1e-6
     while True:
         namn = sort[i % len(sort)]; i += 1
@@ -230,14 +231,15 @@ def fyll(g, rnd, y, fri, x0, x1, zf, s, sort, lod, djup, glest=.06):
             if not smal:
                 break
             i = sort.index(smal[0]); continue
-        ant = min(kvar, max(2 if w > .16 else 3, round(rnd.uniform(.3, .5) / w)))
+        ant = min(kvar, max(2 if w > .16 else 3, round(gr.uniform(.3, .5) / w)))
+        ut.append((namn, x, x + w * ant))
         rader = max(1, min(5, int(djup / d)))
         if lod == 2:                                                       # långt bort: en ruta per varugrupp
             m = min(ant, 2)
             for k in range(m):
                 u = V[namn]; W = w * ant / m
                 g.bild((x + W * (k + .5), y + h * st / 2, zf - s * .02), W - .004, h * st, (0, 0, s), u)
-            x += w * ant; continue
+            x += w * ant + .004; continue
         for k in range(ant):
             xc = x + w * (k + .5)
             bort = 1 if rnd.random() < glest and rader > 1 else 0          # främsta plockad
@@ -258,18 +260,24 @@ def fyll(g, rnd, y, fri, x0, x1, zf, s, sort, lod, djup, glest=.06):
         if not lod and x + w * ant < slut - .06:                           # avdelare i plexi
             g.box((x + w * ant - .0015, y, min(zf - s * .01, zf - s * min(.30, djup))), (x + w * ant + .0005, y + .045, max(zf - s * .01, zf - s * min(.30, djup))), GOODS, (0, 4, 5) , "gra")
         x += w * ant + .004
+    return ut
 
 
-def list_(g, x0, x1, y, z, s, sort, lut=.0, lod=0):
-    """Prislist på hyllkanten, 40 mm, lutad uppåt med lut meter."""
-    u0, v0, u1, v1 = V["lapp:" + sort]
-    k = min(1, (x1 - x0) / 1.28); h = .041
-    n = 1 if x1 - x0 < 1.3 else 2
-    for i in range(n):
-        a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
-        k = min(1, (b - a) / 1.28); l, r = (b, a) if s > 0 else (a, b)
-        g.face([(l, y - h, z + s * lut), (r, y - h, z + s * lut), (r, y, z), (l, y, z)], GOODS, (0, lut * 20, s), [(u0, v0), (u0 + (u1 - u0) * k, v0), (u0 + (u1 - u0) * k, v1), (u0, v1)])
-    if not lod and lut:
+def list_(g, x0, x1, y, z, s, grupper, lut=.0, lod=0, h=.041):
+    """Prislist på hyllkanten, 40 mm, lutad uppåt med lut meter. Varje varugrupp på planet ovanför har sin egen lapp mitt under sig."""
+    bitar, x = [], x0
+    for namn, a, b in sorted(grupper, key=lambda q: q[1]):
+        w = min(.0704 * h / .041, b - a)
+        m = min(max((a + b) / 2, x + w / 2), x1 - w / 2)
+        if bitar and bitar[-1][0] == "list:" + namn and b - a < .12:
+            continue                                                       # samma vara fortsätter: en lapp räcker
+        bitar += [("list:", x, m - w / 2), ("list:" + namn, m - w / 2, m + w / 2)]; x = m + w / 2
+    for reg, a, b in bitar + [("list:", x, x1)]:
+        if b - a > 1e-4:
+            l, r = (b, a) if s > 0 else (a, b)                        # höger för betraktaren är -x på framsidan
+            u0, v0, u1, v1 = V[reg]
+            g.face([(l, y - h, z + s * lut), (r, y - h, z + s * lut), (r, y, z), (l, y, z)], GOODS, (0, abs(lut) * 20, s), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+    if not lod and lut > 0:
         g.face([(x0, y - h, z + s * lut), (x1, y - h, z + s * lut), (x1, y - h, z - s * .004), (x0, y - h, z - s * .004)], SHELF, (0, -1, 0))
 
 
@@ -314,18 +322,17 @@ def hylla(dubbel, rader, seed, lod, sort):
         # sockel: indragen sparkplåt, bottenplan med framkant
         lo, hi = sorted((z0, s * (d - .055))); g.box((-a, 0, lo), (a, .122, hi), DARK, (0, 1))
         lo, hi = sorted((z0, s * d)); g.box((-a, .122, lo), (a, .17, hi), SHELF, () if not lod else (0,))
-        list_(g, -a, a, .1685, s * (d + .002), s, sort, 0, lod)
         for i, y in enumerate(plan):
             dd = d if i == 0 else d - .06
             if i:
                 lo, hi = sorted((z0, s * (dd - .006))); g.box((-a + .001, y - .022, lo), (a - .001, y, hi), SHELF)
-                list_(g, -a + .001, a - .001, y + .004, s * (dd - .005), s, sort, .010, lod)
                 if not lod:                                                 # konsoler under planet
                     for x in (-a + .001, a - .005):
                         zz = s * (dd - .10)
                         g.solid([(x, y - .075, z0), (x + .004, y - .075, z0), (x + .004, y - .036, zz), (x, y - .036, zz), (x, y - .022, z0), (x + .004, y - .022, z0), (x + .004, y - .022, zz), (x, y - .022, zz)], SHELF, (1, 4))
             nxt = plan[i + 1] - .026 if i + 1 < len(plan) else H + (.02 if dubbel else .06)
-            fyll(g, rnd, y + .0006, nxt - y, -a + .012, a - .012, s * (dd - .012), s, rader[i % len(rader)], lod, dd - .06)
+            varor = fyll(g, rnd, y + .0006, nxt - y, -a + .012, a - .012, s * (dd - .012), s, rader[i % len(rader)], lod, dd - .06)
+            list_(g, -a + .001 * (i > 0), a - .001 * (i > 0), *((y + .004, s * (dd - .005)) if i else (.1685, s * (d + .002))), s, varor, .010 * (i > 0), lod)
             if i and not lod and rnd.random() < .34:
                 lapp(g, rnd.uniform(-.45, .45), y - .03, s * (dd + .010), s, "extrapris", .075, .107)
     g.box((-a, H - .03, zb - .014), (a, H, zb + .014), SHELF, () if not lod else (0,))
@@ -370,11 +377,13 @@ def mejeri(lod):
     sort = (["mjolk", "mellan", "latt", "fil"], ["yog1", "yog2", "juice", "gradde", "fil"], ["ost", "smor", "agg", "leverpastej"], ["falukorv", "skinka", "bacon", "kottbullar"])
     for i, (y, d) in enumerate(plan):
         if i:
-            g.box((-b, y - .02, .06), (b, y, d - .006), SHELF, (2, 3)); list_(g, -b, b, y + .004, d - .005, 1, "kyl", .010, lod)
+            g.box((-b, y - .02, .06), (b, y, d - .006), SHELF, (2, 3))
             if not lod:
                 for x in (-b + .001, -.42, .42, b - .005):
                     g.solid([(x, y - .07, .06), (x + .004, y - .07, .06), (x + .004, y - .032, d - .12), (x, y - .032, d - .12), (x, y - .02, .06), (x + .004, y - .02, .06), (x + .004, y - .02, d - .12), (x, y - .02, d - .12)], SHELF, (1, 4))
-        fyll(g, rnd, y + .001, (plan[i + 1][0] - .03 if i < 3 else 1.83) - y, -b + .02, b - .02, d - .02, 1, sort[i], lod, .36, .05)
+        varor = fyll(g, rnd, y + .001, (plan[i + 1][0] - .03 if i < 3 else 1.83) - y, -b + .02, b - .02, d - .02, 1, sort[i], lod, .36, .05)
+        if i:
+            list_(g, -b, b, y + .004, d - .005, 1, varor, .010, lod)
         if i and not lod:
             lapp(g, (-.7, .5, -.2)[i - 1], y - .03, d + .010, 1, "extrapris", .075, .107)
     return g
@@ -584,8 +593,9 @@ def cigg(lod):
     rader = [["chokladkaka", "tuggummi"], ["snus1", "snus2"], ["snus2", "snus1", "cigg1"], ["cigg1", "cigg2"], ["cigg3", "cigg4"], ["cigg2", "cigg1", "cigg4"], ["cigg4", "cigg3"], ["cigg1", "cigg3"]]
     y = .885
     for i, r in enumerate(rader):
-        g.box((-.485, y, .02), (.485, y + .006, .13), SHELF, (2, 3, 4)); g.bild((0, y + .002, .1315), .97, .016, (0, 0, 1), [V["lapp:bröd"][0], V["lapp:bröd"][1] + .004, V["lapp:bröd"][0] + .377, V["lapp:bröd"][3] - .004])
-        fyll(g, rnd, y + .0065, .117, -.478, .478, .125, 1, r, lod, .09, .08)
+        g.box((-.485, y, .02), (.485, y + .006, .13), SHELF, (2, 3, 4))
+        varor = fyll(g, rnd, y + .0065, .117, -.478, .478, .125, 1, r, lod, .09, .08)
+        list_(g, -.485, .485, y + .010, .1315, 1, varor, 0, lod, .017)
         y += .1255
     g.bild((0, 1.42, -.0035), .70, .995, (0, 0, -1), REG["extrapris"], SIGN)
     return g
@@ -624,10 +634,11 @@ def frys(lod):
                     return (X * cy + Z * sy, -X * sy + Z * cy, Y)
                 g.f += [([T(p) for p in f[0]], f[1], f[2], [R(q) for q in f[3]]) for f in t.f]
             z -= (.105 if n != "glass" else .15) + rnd.uniform(0, .008); r += 1
-    u = V["lapp:frys"]
-    for a, b in ((-.86, -.02), (.02, .86)):                                # prislist innanför glaset
-        k = (b - a) / 1.28
-        g.face([(b, .626, .386), (a, .626, .386), (a, .666, .372), (b, .666, .372)], GOODS, (0, .3, 1), [(u[0], u[1]), (u[0] + (u[2] - u[0]) * k, u[1]), (u[0] + (u[2] - u[0]) * k, u[3]), (u[0], u[3])])
+    x, grupper = -.845, []
+    for n in ordning:
+        w = VARA[n][1] + .012 + extra; grupper.append((n, x, x + w)); x += w
+    for a, b in ((-.86, -.02), (.02, .86)):                                # prislist innanför glaset, lapp mitt för varje rad paket
+        list_(g, a, b, .666, .386, 1, [(n, max(a, p), min(b, q)) for n, p, q in grupper if a < (p + q) / 2 < b], -.014, 1)
     return g
 
 
@@ -734,7 +745,7 @@ for namn, fn in MOD.items():
         fel += 1
     print("DEL", namn, "tris", [tri(g) for g in gs], "utanför måtten" if max(ut) > .0125 else "ok", ut if max(ut) > .0125 else "")
     obs = [mesh(f"{namn}_LOD{i}", g) for i, g in enumerate(gs)]
-    u = mesh("UTM_" + namn, lada(namn), True); u["usage"] = "Building"
+    u = mesh("UTM_" + namn, lada(namn), True); u["usage"] = "BuildingFireView"
     if RENDER:                                                             # osviktad kopia till förhandsbilderna: exporten vrider kassorna
         k = obs[0].copy(); k.data = obs[0].data.copy(); k.name = "VISA_" + namn; bpy.context.scene.collection.objects.link(k); k.hide_render = True
     export(namn + ".fbx", obs + [u])

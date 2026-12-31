@@ -8,12 +8,14 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8"); sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; MOD = Path(os.environ.get("SEXHUS_MOD", ROOT / "mod/SkandinaviskaObjekt")); TMP = ROOT / ".tmp/sexhus"
 sys.path[:0] = [str(HERE), str(ROOT / "tools/butik")]
-import data as D, affischer  # noqa: E401,E402
+import data as D, affischer, kundkorg  # noqa: E401,E402
 F0, T, TP = D.F0, D.T, D.TP
 INFO = json.loads((HERE / "modell.json").read_text(encoding="utf-8")); MATT = json.loads((HERE / "matt.json").read_text(encoding="utf-8"))
 BND = {n: v["b"] for n, v in MATT.items()} | INFO["props"] | {"aff": [-.297, -.421, 0, .297, .421, .002]}
 for _n, _g in (("RodGra", "628F12C872C483B6"), ("BlaVit", "01A1D3F2E32FD0C0")):                 # våra trasmattor, mått ur tools/gm/matt.txt
     MATT["SO_Matta_" + _n] = dict(ref=f"{{{_g}}}Prefabs/Props/Decorations/Rekvisita/SO_Matta_{_n}.et"); BND["SO_Matta_" + _n] = [-1.536, 0, -1.11, 1.656, .033, 1.101]
+for _n, _b in kundkorg.MATT.items():
+    MATT[_n] = dict(ref=kundkorg.ref(_n)); BND[_n] = _b
 SLOT = os.environ.get("SO_SLOT", "nordic-sexhus")
 
 MATT["SO_Flaggstang_Flagga"] = dict(ref="{78EF928BD2586A3B}Prefabs/Props/Nordic/Utemiljo/SO_Flaggstang_Flagga.et"); BND["SO_Flaggstang_Flagga"] = [-.32, -.5, -.32, .32, 10.155, .32]     # tools\\utemiljo, används som den är
@@ -25,7 +27,9 @@ def rot(x, z, yaw):
 
 def placera(h):
     ut = []
-    for rum, item, x, z, yaw, mode, hh in D.plan(h):
+    for i, (rum, item, x, z, yaw, mode, hh) in enumerate(D.plan(h)):
+        if item == "-":
+            continue
         x0, y0, z0, x1, y1, z1 = b = BND["aff" if item.startswith("aff:") else item]
         if mode == "fridge":
             yaw = (yaw - 90) % 360; ax, az = x0, (z0 + z1) / 2
@@ -37,7 +41,7 @@ def placera(h):
         bas = 0.0 if rum == "mark" else F0
         oy = h["CEIL"] - y1 - .001 if mode == "ceil" else bas + (hh[1] - (y0 + y1) / 2 if hh[0] == "c" else hh[1]) if isinstance(hh, tuple) else bas + hh - (0 if rum == "mark" and item.startswith("SO_") else y0)
         p = [rot(a, c, yaw) for a in (x0, x1) for c in (z0, z1)]
-        ut.append(dict(rum=rum, item=item, pos=[ox, oy, oz], yaw=yaw % 360, fp=[ox + min(q[0] for q in p), ox + max(q[0] for q in p), oz + min(q[1] for q in p), oz + max(q[1] for q in p)], y=[oy + y0, oy + y1]))
+        ut.append(dict(i=i, rum=rum, item=item, pos=[ox, oy, oz], yaw=yaw % 360, fp=[ox + min(q[0] for q in p), ox + max(q[0] for q in p), oz + min(q[1] for q in p), oz + max(q[1] for q in p)], y=[oy + y0, oy + y1]))
     return ut
 
 
@@ -292,7 +296,7 @@ for namn, (h, O, ops) in HUSEN.items():
     for o in O:
         if o["item"] not in LOS:
             LOS[o["item"]] = hier.loose(REF[o["item"]])
-    rel = f"{PD}/Furniture/{namn}_furniture_01.et"; mob = "".join(child("GenericEntity", REF[o["item"]], f"{k_}furn:{i}", o["pos"], o["yaw"], LOS[o["item"]]) for i, o in enumerate(O))
+    rel = f"{PD}/Furniture/{namn}_furniture_01.et"; mob = "".join(child("GenericEntity", REF[o["item"]], f"{k_}furn:{o['i']}", o["pos"], o["yaw"], LOS[o["item"]]) for o in O)
     fref = write(rel, f'GenericEntity : "{{28411B0C79460DF8}}Prefabs/Structures/Core/BuildingFurniture_base.et" {{\n ID "{gid(k_ + "furnroot")}"\n components {{\n  Hierarchy "{{{gid("hier:" + k_ + "furnroot")}}}" {{\n  }}\n }}\n {{\n{mob} }}\n}}\n', EP)
     kids = []
     for i, o in enumerate(ops):
@@ -303,7 +307,7 @@ for namn, (h, O, ops) in HUSEN.items():
         elif o["kind"] == "window":
             r, up = WIN[o["name"]]; kids.append(child("Building", r, key, (p[0], p[1] + up, p[2]), o["yaw"], True))
         else:
-            kids.append(child("GenericEntity", DORR["cell"] if o["name"].startswith("cell_") else DORR.get(o["name"], INRE_V if s < 0 and h["typ"] == "polis" and o["name"] in ("kontor", "personal") else INRE), key, p, o["yaw"]))
+            kids.append(child("GenericEntity", DORR["cell"] if o["name"].startswith("cell_") else DORR.get(o["name"], INRE_V if h["typ"] == "polis" and o["name"] in (("kontor", "personal") if s < 0 else ("arkiv",)) else INRE), key, p, o["yaw"]))
     kids += [child("GenericEntity", fref, k_ + "furnchild", (0, 0, 0), 0), child("GameEnvironmentProbeEntity", "{565470F7BA530E0D}Prefabs/Structures/Core/ProbeHouse_Base.et", k_ + "probe", (0, F0 + 1.8, -1.9), 0)]
     rref = write(f"{PD}/Dst/{namn}_Ruin.et", f'StaticModelEntity : "{{A7C1BCA45681EB56}}Prefabs/Structures/Core/BuildingRuin_base.et" {{\n ID "{gid(k_ + "ruin")}"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n   Object "{xref(namn + "_Ruin")}"\n  }}\n }}\n}}\n', EP)
     HREF[namn] = write(f"{PD}/{namn}.et", f'''SCR_DestructibleBuildingEntity : "{{A43A100E3C377DB2}}Prefabs/Structures/Core/Building_Base.et" {{

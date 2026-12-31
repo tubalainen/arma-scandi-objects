@@ -22,7 +22,6 @@ plan 0 öst   A  OK   balkongdörrens slagyta fri
 plan 0 öst   A  OK   sovrumsdörrens slagyta (vardagsrumssidan) fri
 plan 0 öst   B  OK   tavla PaintingBig_02_V5 på hel vägg
 plan 0 öst   B  OK   tavla PaintingSmall_02_V7 på hel vägg
-plan 0 öst   B  OK   tavla PosterSingle_A1 på hel vägg
 plan 0 öst   B  OK   dörr vardagsrum -> mitt
 plan 0 öst   B  OK   dörr vardagsrum -> fönster gata
 plan 0 öst   B  OK   dörr vardagsrum -> fönster gård
@@ -115,7 +114,6 @@ plan 1 väst  A  OK   balkongdörrens slagyta fri
 plan 1 väst  A  OK   sovrumsdörrens slagyta (vardagsrumssidan) fri
 plan 1 väst  B  OK   tavla PaintingBig_02_V5 på hel vägg
 plan 1 väst  B  OK   tavla PaintingSmall_02_V7 på hel vägg
-plan 1 väst  B  OK   tavla PosterSingle_A1 på hel vägg
 plan 1 väst  B  OK   dörr vardagsrum -> mitt
 plan 1 väst  B  OK   dörr vardagsrum -> fönster gata
 plan 1 väst  B  OK   dörr vardagsrum -> fönster gård
@@ -146,7 +144,6 @@ plan 2 öst   A  OK   balkongdörrens slagyta fri
 plan 2 öst   A  OK   sovrumsdörrens slagyta (vardagsrumssidan) fri
 plan 2 öst   B  OK   tavla PaintingBig_02_V5 på hel vägg
 plan 2 öst   B  OK   tavla PaintingSmall_02_V7 på hel vägg
-plan 2 öst   B  OK   tavla PosterSingle_A1 på hel vägg
 plan 2 öst   B  OK   dörr vardagsrum -> mitt
 plan 2 öst   B  OK   dörr vardagsrum -> fönster gata
 plan 2 öst   B  OK   dörr vardagsrum -> fönster gård
@@ -177,7 +174,6 @@ plan 2 väst  A  OK   balkongdörrens slagyta fri
 plan 2 väst  A  OK   sovrumsdörrens slagyta (vardagsrumssidan) fri
 plan 2 väst  B  OK   tavla PaintingBig_02_V5 på hel vägg
 plan 2 väst  B  OK   tavla PaintingSmall_02_V7 på hel vägg
-plan 2 väst  B  OK   tavla PosterSingle_A1 på hel vägg
 plan 2 väst  B  OK   dörr vardagsrum -> mitt
 plan 2 väst  B  OK   dörr vardagsrum -> fönster gata
 plan 2 väst  B  OK   dörr vardagsrum -> fönster gård
@@ -210,8 +206,8 @@ Fotavtryck plan 0 (x0 x1 z0 z1):
   +1 PaintingSmall_01_V2       1.75    1.78   -1.20   -0.80
   +1 PaintingBig_01_V3         1.75    1.80   -0.05    0.95
   +1 BedDouble_01              9.29   11.70   -3.63   -1.37
-  +1 Nightstand_01            11.30   11.70   -4.27   -3.83
-  +1 Nightstand_01            11.30   11.70   -1.17   -0.73
+  +1 Nightstand_02            11.31   11.70   -4.36   -3.74
+  +1 Nightstand_02            11.31   11.70   -1.26   -0.64
   +1 Carpet_01                 8.25    9.55   -3.26   -1.74
   +1 Wardrobe_01               7.38    8.14    2.25    3.75
   +1 Dresser_01               10.25   11.75    3.94    4.70
@@ -222,7 +218,6 @@ Fotavtryck plan 0 (x0 x1 z0 z1):
   +1 Carpet_03_base            3.00    5.20   -2.79    0.40
   +1 TablePhotoFrame_01_base   10.60   10.78    4.60    4.73
   +1 TablePhotoFrame_01_base   11.60   11.73   -1.05   -0.87
-  +1 PosterSingle_A1           7.38    7.38   -2.80   -2.20
   +1 PosterSingle_A3           3.95    4.25   -4.70   -4.70
   -1 Kitchen_02               -7.22   -6.48   -2.51   -0.29
   -1 Fridge_01                -7.22   -6.42   -3.22   -2.51
@@ -241,8 +236,8 @@ Fotavtryck plan 0 (x0 x1 z0 z1):
   -1 PaintingSmall_01_V2      -1.78   -1.75   -1.20   -0.80
   -1 PaintingBig_01_V3        -1.80   -1.75   -0.05    0.95
   -1 BedDouble_01            -11.70   -9.29   -3.63   -1.37
-  -1 Nightstand_01           -11.70  -11.30   -4.27   -3.83
-  -1 Nightstand_01           -11.70  -11.30   -1.17   -0.73
+  -1 Nightstand_02           -11.70  -11.31   -4.36   -3.74
+  -1 Nightstand_02           -11.70  -11.31   -1.26   -0.64
   -1 Carpet_01                -9.55   -8.25   -3.26   -1.74
   -1 Wardrobe_01              -8.14   -7.38    2.25    3.75
   -1 Dresser_01              -11.75  -10.25    3.94    4.70

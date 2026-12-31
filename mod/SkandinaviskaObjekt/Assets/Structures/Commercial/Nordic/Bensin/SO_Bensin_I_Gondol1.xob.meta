@@ -34,7 +34,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_Gondol1 {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
      }

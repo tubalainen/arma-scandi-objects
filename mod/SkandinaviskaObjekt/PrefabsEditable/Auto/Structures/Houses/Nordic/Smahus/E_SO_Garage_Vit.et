@@ -66,13 +66,6 @@ SCR_DestructibleBuildingEntity : "{93E6A88CE0F9BFA4}Prefabs/Structures/Houses/No
    }
    {
     GenericEntity {
-     ID "9449A72E78E09B3D"
-     components {
-      Hierarchy "{F64FD2585B34502B}" {
-      }
-     }
-    }
-    GenericEntity {
      ID "9E0B7C0B27361648"
      components {
       Hierarchy "{FE45F878FD7F299C}" {

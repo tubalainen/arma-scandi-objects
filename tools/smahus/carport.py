@@ -19,6 +19,7 @@ import collections
 import bmesh
 from mathutils import Vector
 import bpy
+sys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[1] / "riktning")); import virke  # noqa: E401,E402,E702
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT_FBX = argv[0] if argv else "carport.fbx"
@@ -181,8 +182,9 @@ def build_mesh(name, items, material_names, extra_polys=()):
             vs = [bm.verts.new(B(*p)) for p in q]
             f = bm.faces.new(vs)
             f.material_index = material_names.index(mats if isinstance(mats, str) else mats[side])
-            for loop, p in zip(f.loops, q):
-                loop[uvl].uv = uv_of(p, side)
+            v = virke.uv([(x, y, z) for x in (mn[0], mx[0]) for y in (mn[1], mx[1]) for z in (mn[2], mx[2])], q, [float(k == "xyz".index(SIDES[side][0])) for k in range(3)], TILE)
+            for i, (loop, p) in enumerate(zip(f.loops, q)):
+                loop[uvl].uv = v[i] if v else uv_of(p, side)
             f.normal_update()
             bc = Vector(B(*[(a + b) / 2 for a, b in zip(mn, mx)]))
             if f.normal.dot(f.calc_center_median() - bc) < 0:
@@ -196,8 +198,9 @@ def build_mesh(name, items, material_names, extra_polys=()):
             vs = [bm.verts.new(B(*p)) for p in pts]
             f = bm.faces.new(vs)
             f.material_index = material_names.index(mname)
-            for loop, p in zip(f.loops, pts):
-                loop[uvl].uv = ((p[0] + p[2] * 0.0) / TILE, (p[1] + p[2]) / TILE) if abs(pts[0][0] - pts[2][0]) > 1e-6 \
+            v = virke.uv(allp, pts, (Vector(pts[1]) - Vector(pts[0])).cross(Vector(pts[2]) - Vector(pts[0])), TILE)
+            for i, (loop, p) in enumerate(zip(f.loops, pts)):
+                loop[uvl].uv = v[i] if v else ((p[0] + p[2] * 0.0) / TILE, (p[1] + p[2]) / TILE) if abs(pts[0][0] - pts[2][0]) > 1e-6 \
                     else (p[2] / TILE, p[1] / TILE)
             f.normal_update()
             if f.normal.dot(f.calc_center_median() - c) < 0:

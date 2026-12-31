@@ -1,6 +1,4 @@
-garage     OK   Affisch_Dansband på hel vägg -z
 garage     OK   Affisch_Norrland på hel vägg -z
-garage     OK   Small_AffischKraftskiva på hel vägg +x
 garage     OK   TirePile_01_small inom väggarna, fritt från dörrar
 garage     OK   Workbench_02 inom väggarna, fritt från dörrar
 garage     OK   StepladderWooden_01 inom väggarna, fritt från dörrar

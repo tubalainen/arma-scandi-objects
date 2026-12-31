@@ -76,7 +76,8 @@ def ladugard(dorr):
 
 # fabriken: A_03 (avsatsen vid trappan) vrids ett halvt varv i sin karm. Samma håll som ett omvänt AngleRange, gångjärnet på andra sidan.
 # Rör inte AutoTransform: med 0 hamnar satsen i världens origo (prov 2026-12-28)
-# A_06 (ena toaletten) likadant: inåt slog bladet i toalettstolen. A_07 (den andra) får inte vridas, då stänger den och tvättrummets dörr vägen in dit. Takdörren vrids också: utåt stod den över taktrappan
-FABRIK_VARV = "".join(f'  GenericEntity {{\n   ID "{i}"\n   coords 0 0 0\n   angles 0 180 0\n  }}\n' for i in ("57132DCB367C873A", "57132DCB367C8754"))
+# A_06 och A_07 (toaletterna) likadant: inåt slog bladen i toalettstolarna (ärende 53). Står tvättrummets dörr och A_07 öppna samtidigt är det 0,7 m emellan (mätt i bedom.py: 0,6 m går, 0,9 m inte).
+# Takdörren slår utåt utan vridning: vriden gick bladet genom räcket innanför. Utåt täcker det 0,3 m av trappstegens bredd
+A_07 = "57132DCB367C87B3"
+FABRIK_VARV = "".join(f'  GenericEntity {{\n   ID "{i}"\n   coords 0 0 0\n   angles 0 180 0\n  }}\n' for i in ("57132DCB367C873A", "57132DCB367C8754", A_07))
 FABRIK_TAK = vand("58C87882DD2714AF", "568AF712D1ABDA6B", -90)
-FABRIK_TAK_VARV = FABRIK_TAK.replace('   ID "58C87882DD2714AF"\n', '   ID "58C87882DD2714AF"\n   coords 0 0 0\n   angles 0 180 0\n')

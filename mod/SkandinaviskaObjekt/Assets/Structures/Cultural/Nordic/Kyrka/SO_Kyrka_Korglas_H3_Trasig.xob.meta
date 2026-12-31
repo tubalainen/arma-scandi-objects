@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{283987772D0B1C0E}Assets/Structures/Cultural/Nordic/Kyrka/SO_Kyrka_Korglas_H3_Trasig.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{5094DA1E1B40442E}" {
+     SourceMaterial "SO_Kyrka_Korglas"
+     AssignedMaterial "{06D0640F7065E2A2}Assets/Structures/Cultural/Nordic/Kyrka/Data/SO_Kyrka_Korglas.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kyrka_Korglas_H3_Trasig {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

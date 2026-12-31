@@ -3,7 +3,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
  {
   GenericEntity : "{081107D1147FDBE0}Prefabs/Props/Furniture/ShelfOld_01_small.et" {
    ID "88BD5B67AA3DC871"
-   coords 1.477 0.432 -0.742
+   coords 1.515 1.582 -0.672
    angles 0 270 0
   }
   GenericEntity : "{94382B87F09261BE}Prefabs/Props/Civilian/LawnMower_01.et" {

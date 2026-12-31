@@ -313,11 +313,18 @@ def ruinprefab(rel, model, key):
 glas = write(f"{PP}/Delar/SO_Busskur_Ruta.et", f'''GenericEntity : "{ref("Prefabs/Structures/Core/DestructibleGlass_Base.et")}" {{
  ID "51C4DA20FAD8904E"
  components {{
-''' + mesh("51C4DA208DB0E200", "Busskur_Ruta", None) + '''  RigidBody "{51C4DA2091875CD5}" {
+''' + mesh("51C4DA208DB0E200", "Busskur_Ruta", None) + f'''  RigidBody "{{51C4DA2091875CD5}}" {{
    ResponseIndex "TinyDestructible"
-  }
- }
-}
+  }}
+  SCR_DestructionMultiPhaseComponent "{{51C4DA20F6C21A24}}" {{
+   m_aDamagePhases {{
+    SCR_DamagePhaseData "{{52B6E4A66D596523}}" {{
+     m_PhaseModel "{refof(f"{A}/SO_Busskur_Ruta_Trasig.xob")}"
+    }}
+   }}
+  }}
+ }}
+}}
 ''', E)
 ddorr = egen_dorr(f"{PD}/SO_Dass_Dorr.et", "ddorr", "Dass_Dorr", .83)
 

@@ -1,5 +1,6 @@
 [
 {
+"i": 0,
 "rum": "butik",
 "item": "SO_Butik_Gondol_A",
 "pos": [
@@ -28,6 +29,7 @@
 ]
 },
 {
+"i": 1,
 "rum": "butik",
 "item": "SO_Butik_Gondol_A",
 "pos": [
@@ -56,6 +58,7 @@
 ]
 },
 {
+"i": 2,
 "rum": "butik",
 "item": "SO_Butik_Gondol_A",
 "pos": [
@@ -84,6 +87,7 @@
 ]
 },
 {
+"i": 3,
 "rum": "butik",
 "item": "SO_Butik_Gondol_A",
 "pos": [
@@ -112,6 +116,7 @@
 ]
 },
 {
+"i": 4,
 "rum": "butik",
 "item": "SO_Butik_Gondol_A",
 "pos": [
@@ -140,6 +145,7 @@
 ]
 },
 {
+"i": 5,
 "rum": "butik",
 "item": "SO_Butik_Gondol_B",
 "pos": [
@@ -168,6 +174,7 @@
 ]
 },
 {
+"i": 6,
 "rum": "butik",
 "item": "SO_Butik_Gondol_B",
 "pos": [
@@ -196,6 +203,7 @@
 ]
 },
 {
+"i": 7,
 "rum": "butik",
 "item": "SO_Butik_Gondol_B",
 "pos": [
@@ -224,6 +232,7 @@
 ]
 },
 {
+"i": 8,
 "rum": "butik",
 "item": "SO_Butik_Gondol_B",
 "pos": [
@@ -252,6 +261,7 @@
 ]
 },
 {
+"i": 9,
 "rum": "butik",
 "item": "SO_Butik_Gondol_B",
 "pos": [
@@ -280,6 +290,7 @@
 ]
 },
 {
+"i": 10,
 "rum": "butik",
 "item": "SO_Butik_Gondol_C",
 "pos": [
@@ -308,6 +319,7 @@
 ]
 },
 {
+"i": 11,
 "rum": "butik",
 "item": "SO_Butik_Gondol_C",
 "pos": [
@@ -336,6 +348,7 @@
 ]
 },
 {
+"i": 12,
 "rum": "butik",
 "item": "SO_Butik_Gondol_C",
 "pos": [
@@ -364,6 +377,7 @@
 ]
 },
 {
+"i": 13,
 "rum": "butik",
 "item": "SO_Butik_Gondol_C",
 "pos": [
@@ -392,6 +406,7 @@
 ]
 },
 {
+"i": 14,
 "rum": "butik",
 "item": "SO_Butik_Gondol_C",
 "pos": [
@@ -420,6 +435,7 @@
 ]
 },
 {
+"i": 15,
 "rum": "butik",
 "item": "SO_Butik_Gondol_D",
 "pos": [
@@ -448,6 +464,7 @@
 ]
 },
 {
+"i": 16,
 "rum": "butik",
 "item": "SO_Butik_Gondol_D",
 "pos": [
@@ -476,6 +493,7 @@
 ]
 },
 {
+"i": 17,
 "rum": "butik",
 "item": "SO_Butik_Gondol_D",
 "pos": [
@@ -504,6 +522,7 @@
 ]
 },
 {
+"i": 18,
 "rum": "butik",
 "item": "SO_Butik_Gondol_D",
 "pos": [
@@ -532,6 +551,7 @@
 ]
 },
 {
+"i": 19,
 "rum": "butik",
 "item": "SO_Butik_Gavel_Kaffe",
 "pos": [
@@ -560,6 +580,7 @@
 ]
 },
 {
+"i": 20,
 "rum": "butik",
 "item": "SO_Butik_Gavel_Sill",
 "pos": [
@@ -588,6 +609,7 @@
 ]
 },
 {
+"i": 21,
 "rum": "butik",
 "item": "SO_Butik_Gavel_Falukorv",
 "pos": [
@@ -616,6 +638,7 @@
 ]
 },
 {
+"i": 22,
 "rum": "butik",
 "item": "SO_Butik_Gavel_Knacke",
 "pos": [
@@ -644,6 +667,7 @@
 ]
 },
 {
+"i": 23,
 "rum": "butik",
 "item": "SO_Butik_Gavel_Glass",
 "pos": [
@@ -672,6 +696,7 @@
 ]
 },
 {
+"i": 24,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_A",
 "pos": [
@@ -700,6 +725,7 @@
 ]
 },
 {
+"i": 25,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_C",
 "pos": [
@@ -728,6 +754,7 @@
 ]
 },
 {
+"i": 26,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_A",
 "pos": [
@@ -756,6 +783,7 @@
 ]
 },
 {
+"i": 27,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_C",
 "pos": [
@@ -784,6 +812,7 @@
 ]
 },
 {
+"i": 28,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_A",
 "pos": [
@@ -812,6 +841,7 @@
 ]
 },
 {
+"i": 29,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_C",
 "pos": [
@@ -840,6 +870,7 @@
 ]
 },
 {
+"i": 30,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_C",
 "pos": [
@@ -868,6 +899,7 @@
 ]
 },
 {
+"i": 31,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_A",
 "pos": [
@@ -896,6 +928,7 @@
 ]
 },
 {
+"i": 32,
 "rum": "butik",
 "item": "SO_Butik_Mejerikyl",
 "pos": [
@@ -924,6 +957,7 @@
 ]
 },
 {
+"i": 33,
 "rum": "butik",
 "item": "SO_Butik_Mejerikyl",
 "pos": [
@@ -952,6 +986,7 @@
 ]
 },
 {
+"i": 34,
 "rum": "butik",
 "item": "SO_Butik_Mejerikyl",
 "pos": [
@@ -980,6 +1015,7 @@
 ]
 },
 {
+"i": 35,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_B",
 "pos": [
@@ -1008,6 +1044,7 @@
 ]
 },
 {
+"i": 36,
 "rum": "butik",
 "item": "SO_Butik_Vagghylla_B",
 "pos": [
@@ -1036,6 +1073,7 @@
 ]
 },
 {
+"i": 37,
 "rum": "butik",
 "item": "CoolingBoxShop_01",
 "pos": [
@@ -1064,6 +1102,7 @@
 ]
 },
 {
+"i": 38,
 "rum": "butik",
 "item": "CoolingBoxShop_01",
 "pos": [
@@ -1092,6 +1131,7 @@
 ]
 },
 {
+"i": 39,
 "rum": "butik",
 "item": "SO_Butik_Fruktdisk_A",
 "pos": [
@@ -1120,6 +1160,7 @@
 ]
 },
 {
+"i": 40,
 "rum": "butik",
 "item": "SO_Butik_Fruktdisk_B",
 "pos": [
@@ -1148,6 +1189,7 @@
 ]
 },
 {
+"i": 41,
 "rum": "butik",
 "item": "SO_Butik_Fruktdisk_A",
 "pos": [
@@ -1176,6 +1218,7 @@
 ]
 },
 {
+"i": 42,
 "rum": "butik",
 "item": "SO_Butik_Fruktdisk_B",
 "pos": [
@@ -1204,6 +1247,7 @@
 ]
 },
 {
+"i": 43,
 "rum": "butik",
 "item": "ScaleShop_01_white",
 "pos": [
@@ -1232,6 +1276,7 @@
 ]
 },
 {
+"i": 44,
 "rum": "butik",
 "item": "Crate_01_green",
 "pos": [
@@ -1260,6 +1305,7 @@
 ]
 },
 {
+"i": 45,
 "rum": "butik",
 "item": "Crate_01_red",
 "pos": [
@@ -1288,6 +1334,7 @@
 ]
 },
 {
+"i": 46,
 "rum": "butik",
 "item": "FireExtinguisher_01",
 "pos": [
@@ -1316,6 +1363,7 @@
 ]
 },
 {
+"i": 47,
 "rum": "butik",
 "item": "SO_Butik_Kassa_V",
 "pos": [
@@ -1344,6 +1392,7 @@
 ]
 },
 {
+"i": 48,
 "rum": "butik",
 "item": "SO_Butik_Kassa_H",
 "pos": [
@@ -1372,6 +1421,7 @@
 ]
 },
 {
+"i": 49,
 "rum": "butik",
 "item": "ChairOld_01",
 "pos": [
@@ -1400,6 +1450,7 @@
 ]
 },
 {
+"i": 50,
 "rum": "butik",
 "item": "ChairOld_01",
 "pos": [
@@ -1428,6 +1479,7 @@
 ]
 },
 {
+"i": 51,
 "rum": "butik",
 "item": "SO_Butik_Kioskhylla",
 "pos": [
@@ -1456,90 +1508,36 @@
 ]
 },
 {
+"i": 52,
 "rum": "butik",
-"item": "ShoppingBasket_01_red",
+"item": "SO_Kundkorg_Stall_Rod",
 "pos": [
-7.25,
-0.161,
--6.4185
+7.36,
+0.16,
+-6.508000000000001
 ],
 "yaw": 0,
 "fp": [
-7.087,
-7.413,
--6.6495,
--6.1905
+7.11,
+7.61,
+-6.688000000000001,
+-6.328000000000001
 ],
 "y": [
 0.16,
-0.327
+0.723
 ],
 "b": [
--0.163,
--0.001,
--0.231,
-0.163,
-0.166,
-0.228
+-0.25,
+0,
+-0.18,
+0.25,
+0.563,
+0.18
 ]
 },
 {
-"rum": "butik",
-"item": "ShoppingBasket_01_red",
-"pos": [
-7.25,
-0.221,
--6.4185
-],
-"yaw": 0,
-"fp": [
-7.087,
-7.413,
--6.6495,
--6.1905
-],
-"y": [
-0.22,
-0.387
-],
-"b": [
--0.163,
--0.001,
--0.231,
-0.163,
-0.166,
-0.228
-]
-},
-{
-"rum": "butik",
-"item": "ShoppingBasket_01_red",
-"pos": [
-7.25,
-0.281,
--6.4185
-],
-"yaw": 0,
-"fp": [
-7.087,
-7.413,
--6.6495,
--6.1905
-],
-"y": [
-0.28,
-0.44700000000000006
-],
-"b": [
--0.163,
--0.001,
--0.231,
-0.163,
-0.166,
-0.228
-]
-},
-{
+"i": 55,
 "rum": "butik",
 "item": "NewspaperStand_01",
 "pos": [
@@ -1568,6 +1566,7 @@
 ]
 },
 {
+"i": 56,
 "rum": "butik",
 "item": "NewspaperStand_01",
 "pos": [
@@ -1596,6 +1595,7 @@
 ]
 },
 {
+"i": 57,
 "rum": "butik",
 "item": "Pallet_01",
 "pos": [
@@ -1624,6 +1624,7 @@
 ]
 },
 {
+"i": 58,
 "rum": "butik",
 "item": "CardboardBoxStack_01",
 "pos": [
@@ -1652,6 +1653,7 @@
 ]
 },
 {
+"i": 59,
 "rum": "butik",
 "item": "CardboardBox_03",
 "pos": [
@@ -1680,6 +1682,7 @@
 ]
 },
 {
+"i": 60,
 "rum": "butik",
 "item": "aff:Midsommar",
 "pos": [
@@ -1708,6 +1711,7 @@
 ]
 },
 {
+"i": 61,
 "rum": "butik",
 "item": "aff:Dansband",
 "pos": [
@@ -1736,6 +1740,7 @@
 ]
 },
 {
+"i": 62,
 "rum": "butik",
 "item": "aff:stn:Lingona",
 "pos": [
@@ -1764,6 +1769,7 @@
 ]
 },
 {
+"i": 63,
 "rum": "butik",
 "item": "aff:stn:Algkaffe",
 "pos": [
@@ -1792,6 +1798,7 @@
 ]
 },
 {
+"i": 64,
 "rum": "butik",
 "item": "aff:stn:Polarglass",
 "pos": [
@@ -1820,6 +1827,7 @@
 ]
 },
 {
+"i": 65,
 "rum": "butik",
 "item": "aff:Loppis",
 "pos": [
@@ -1848,6 +1856,7 @@
 ]
 },
 {
+"i": 66,
 "rum": "butik",
 "item": "aff:Fika",
 "pos": [
@@ -1876,6 +1885,7 @@
 ]
 },
 {
+"i": 67,
 "rum": "butik",
 "item": "ClockWall_01",
 "pos": [
@@ -1904,6 +1914,7 @@
 ]
 },
 {
+"i": 68,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -1932,6 +1943,7 @@
 ]
 },
 {
+"i": 69,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -1960,6 +1972,7 @@
 ]
 },
 {
+"i": 70,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -1988,6 +2001,7 @@
 ]
 },
 {
+"i": 71,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2016,6 +2030,7 @@
 ]
 },
 {
+"i": 72,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2044,6 +2059,7 @@
 ]
 },
 {
+"i": 73,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2072,6 +2088,7 @@
 ]
 },
 {
+"i": 74,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2100,6 +2117,7 @@
 ]
 },
 {
+"i": 75,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2128,6 +2146,7 @@
 ]
 },
 {
+"i": 76,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2156,6 +2175,7 @@
 ]
 },
 {
+"i": 77,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2184,6 +2204,7 @@
 ]
 },
 {
+"i": 78,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2212,6 +2233,7 @@
 ]
 },
 {
+"i": 79,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2240,6 +2262,7 @@
 ]
 },
 {
+"i": 80,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2268,6 +2291,7 @@
 ]
 },
 {
+"i": 81,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2296,6 +2320,7 @@
 ]
 },
 {
+"i": 82,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2324,6 +2349,7 @@
 ]
 },
 {
+"i": 83,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2352,6 +2378,7 @@
 ]
 },
 {
+"i": 84,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2380,6 +2407,7 @@
 ]
 },
 {
+"i": 85,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2408,6 +2436,7 @@
 ]
 },
 {
+"i": 86,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2436,6 +2465,7 @@
 ]
 },
 {
+"i": 87,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2464,6 +2494,7 @@
 ]
 },
 {
+"i": 88,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2492,6 +2523,7 @@
 ]
 },
 {
+"i": 89,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2520,6 +2552,7 @@
 ]
 },
 {
+"i": 90,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2548,6 +2581,7 @@
 ]
 },
 {
+"i": 91,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2576,6 +2610,7 @@
 ]
 },
 {
+"i": 92,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2604,6 +2639,7 @@
 ]
 },
 {
+"i": 93,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2632,6 +2668,7 @@
 ]
 },
 {
+"i": 94,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2660,6 +2697,7 @@
 ]
 },
 {
+"i": 95,
 "rum": "tak",
 "item": "LampFluorescent_02",
 "pos": [
@@ -2688,6 +2726,7 @@
 ]
 },
 {
+"i": 96,
 "rum": "lager",
 "item": "Rack_01_Long",
 "pos": [
@@ -2716,6 +2755,7 @@
 ]
 },
 {
+"i": 97,
 "rum": "lager",
 "item": "Rack_01_Long",
 "pos": [
@@ -2744,6 +2784,7 @@
 ]
 },
 {
+"i": 98,
 "rum": "lager",
 "item": "Rack_01_Long",
 "pos": [
@@ -2772,6 +2813,7 @@
 ]
 },
 {
+"i": 99,
 "rum": "lager",
 "item": "Rack_01_Long",
 "pos": [
@@ -2800,6 +2842,7 @@
 ]
 },
 {
+"i": 100,
 "rum": "lager",
 "item": "Pallet_01",
 "pos": [
@@ -2828,6 +2871,7 @@
 ]
 },
 {
+"i": 101,
 "rum": "lager",
 "item": "CardboardBoxStack_01",
 "pos": [
@@ -2856,6 +2900,7 @@
 ]
 },
 {
+"i": 102,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -2884,6 +2929,7 @@
 ]
 },
 {
+"i": 103,
 "rum": "lager",
 "item": "PalletJack_01",
 "pos": [
@@ -2912,6 +2958,7 @@
 ]
 },
 {
+"i": 104,
 "rum": "lager",
 "item": "Crate_01_yellow",
 "pos": [
@@ -2940,6 +2987,7 @@
 ]
 },
 {
+"i": 105,
 "rum": "lager",
 "item": "Crate_01_white",
 "pos": [
@@ -2968,6 +3016,7 @@
 ]
 },
 {
+"i": 106,
 "rum": "lager",
 "item": "Crate_01_red",
 "pos": [
@@ -2996,6 +3045,7 @@
 ]
 },
 {
+"i": 107,
 "rum": "tak",
 "item": "LampFluorescent_01",
 "pos": [
@@ -3024,6 +3074,7 @@
 ]
 },
 {
+"i": 108,
 "rum": "tak",
 "item": "LampFluorescent_01",
 "pos": [
@@ -3052,6 +3103,7 @@
 ]
 },
 {
+"i": 109,
 "rum": "tak",
 "item": "LampFluorescent_01",
 "pos": [
@@ -3080,6 +3132,7 @@
 ]
 },
 {
+"i": 110,
 "rum": "personal",
 "item": "Kitchen_02",
 "pos": [
@@ -3108,6 +3161,7 @@
 ]
 },
 {
+"i": 111,
 "rum": "personal",
 "item": "Fridge_01",
 "pos": [
@@ -3136,6 +3190,7 @@
 ]
 },
 {
+"i": 112,
 "rum": "personal",
 "item": "TableKitchen_01",
 "pos": [
@@ -3164,6 +3219,7 @@
 ]
 },
 {
+"i": 113,
 "rum": "personal",
 "item": "ChairOld_01",
 "pos": [
@@ -3192,6 +3248,7 @@
 ]
 },
 {
+"i": 114,
 "rum": "personal",
 "item": "ChairOld_01",
 "pos": [
@@ -3220,6 +3277,7 @@
 ]
 },
 {
+"i": 115,
 "rum": "personal",
 "item": "ChairOld_01",
 "pos": [
@@ -3248,6 +3306,7 @@
 ]
 },
 {
+"i": 116,
 "rum": "personal",
 "item": "Desk_01_short",
 "pos": [
@@ -3276,6 +3335,7 @@
 ]
 },
 {
+"i": 117,
 "rum": "personal",
 "item": "ChairOld_01",
 "pos": [
@@ -3304,6 +3364,7 @@
 ]
 },
 {
+"i": 118,
 "rum": "personal",
 "item": "SO_Foto_Algen",
 "pos": [
@@ -3332,6 +3393,7 @@
 ]
 },
 {
+"i": 119,
 "rum": "personal",
 "item": "SO_Foto_Skargarden",
 "pos": [
@@ -3360,6 +3422,7 @@
 ]
 },
 {
+"i": 120,
 "rum": "personal",
 "item": "SO_Foto_Lucia",
 "pos": [
@@ -3388,6 +3451,7 @@
 ]
 },
 {
+"i": 121,
 "rum": "personal",
 "item": "SO_Foto_Blabar",
 "pos": [
@@ -3416,6 +3480,7 @@
 ]
 },
 {
+"i": 122,
 "rum": "personal",
 "item": "CoatRack_01",
 "pos": [
@@ -3444,6 +3509,7 @@
 ]
 },
 {
+"i": 123,
 "rum": "personal",
 "item": "FirstAidBox_01",
 "pos": [
@@ -3472,6 +3538,7 @@
 ]
 },
 {
+"i": 124,
 "rum": "personal",
 "item": "aff:Kraftskiva",
 "pos": [
@@ -3500,6 +3567,7 @@
 ]
 },
 {
+"i": 125,
 "rum": "personal",
 "item": "aff:Allemansratten",
 "pos": [
@@ -3528,6 +3596,7 @@
 ]
 },
 {
+"i": 126,
 "rum": "tak",
 "item": "LampFluorescent_01",
 "pos": [
@@ -3556,6 +3625,7 @@
 ]
 },
 {
+"i": 127,
 "rum": "tak",
 "item": "LampFluorescent_01",
 "pos": [
@@ -3584,6 +3654,7 @@
 ]
 },
 {
+"i": 128,
 "rum": "wc",
 "item": "Toilet_02",
 "pos": [
@@ -3612,6 +3683,7 @@
 ]
 },
 {
+"i": 129,
 "rum": "wc",
 "item": "Sink_01",
 "pos": [
@@ -3640,6 +3712,7 @@
 ]
 },
 {
+"i": 130,
 "rum": "wc",
 "item": "MirrorBathroom_01",
 "pos": [
@@ -3668,6 +3741,7 @@
 ]
 },
 {
+"i": 131,
 "rum": "wc",
 "item": "Bucket_01",
 "pos": [
@@ -3696,6 +3770,7 @@
 ]
 },
 {
+"i": 132,
 "rum": "wc",
 "item": "TrashBin_02",
 "pos": [
@@ -3724,6 +3799,7 @@
 ]
 },
 {
+"i": 133,
 "rum": "tak",
 "item": "LampFluorescent_01",
 "pos": [
@@ -3752,6 +3828,7 @@
 ]
 },
 {
+"i": 134,
 "rum": "ute",
 "item": "ShoppingCart_01",
 "pos": [
@@ -3780,6 +3857,7 @@
 ]
 },
 {
+"i": 135,
 "rum": "ute",
 "item": "ShoppingCart_01",
 "pos": [
@@ -3808,6 +3886,7 @@
 ]
 },
 {
+"i": 136,
 "rum": "ute",
 "item": "ShoppingCart_01",
 "pos": [
@@ -3836,6 +3915,7 @@
 ]
 },
 {
+"i": 137,
 "rum": "ute",
 "item": "ShoppingCart_01",
 "pos": [
@@ -3864,6 +3944,7 @@
 ]
 },
 {
+"i": 138,
 "rum": "ute",
 "item": "TrashBin_02",
 "pos": [
@@ -3892,6 +3973,7 @@
 ]
 },
 {
+"i": 139,
 "rum": "mark",
 "item": "BenchStreet_01_green",
 "pos": [
@@ -3920,6 +4002,7 @@
 ]
 },
 {
+"i": 140,
 "rum": "ute",
 "item": "Crate_01_green",
 "pos": [
@@ -3948,6 +4031,7 @@
 ]
 },
 {
+"i": 141,
 "rum": "ute",
 "item": "Crate_01_yellow",
 "pos": [
@@ -3976,6 +4060,7 @@
 ]
 },
 {
+"i": 142,
 "rum": "ute",
 "item": "Pallet_01",
 "pos": [
@@ -4004,6 +4089,7 @@
 ]
 },
 {
+"i": 143,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4032,6 +4118,7 @@
 ]
 },
 {
+"i": 144,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4060,6 +4147,7 @@
 ]
 },
 {
+"i": 145,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4088,6 +4176,7 @@
 ]
 },
 {
+"i": 146,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4116,6 +4205,7 @@
 ]
 },
 {
+"i": 147,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4144,6 +4234,7 @@
 ]
 },
 {
+"i": 148,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4172,6 +4263,7 @@
 ]
 },
 {
+"i": 149,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -4200,6 +4292,7 @@
 ]
 },
 {
+"i": 150,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4228,6 +4321,7 @@
 ]
 },
 {
+"i": 151,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4256,6 +4350,7 @@
 ]
 },
 {
+"i": 152,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -4284,6 +4379,7 @@
 ]
 },
 {
+"i": 153,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4312,6 +4408,7 @@
 ]
 },
 {
+"i": 154,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4340,6 +4437,7 @@
 ]
 },
 {
+"i": 155,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4368,6 +4466,7 @@
 ]
 },
 {
+"i": 156,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -4396,6 +4495,7 @@
 ]
 },
 {
+"i": 157,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4424,6 +4524,7 @@
 ]
 },
 {
+"i": 158,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4452,6 +4553,7 @@
 ]
 },
 {
+"i": 159,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4480,6 +4582,7 @@
 ]
 },
 {
+"i": 160,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -4508,6 +4611,7 @@
 ]
 },
 {
+"i": 161,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4536,6 +4640,7 @@
 ]
 },
 {
+"i": 162,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4564,6 +4669,7 @@
 ]
 },
 {
+"i": 163,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4592,6 +4698,7 @@
 ]
 },
 {
+"i": 164,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4620,6 +4727,7 @@
 ]
 },
 {
+"i": 165,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4648,6 +4756,7 @@
 ]
 },
 {
+"i": 166,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4676,6 +4785,7 @@
 ]
 },
 {
+"i": 167,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4704,6 +4814,7 @@
 ]
 },
 {
+"i": 168,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4732,6 +4843,7 @@
 ]
 },
 {
+"i": 169,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4760,6 +4872,7 @@
 ]
 },
 {
+"i": 170,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4788,6 +4901,7 @@
 ]
 },
 {
+"i": 171,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -4816,6 +4930,7 @@
 ]
 },
 {
+"i": 172,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -4844,6 +4959,7 @@
 ]
 },
 {
+"i": 173,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4872,6 +4988,7 @@
 ]
 },
 {
+"i": 174,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4900,6 +5017,7 @@
 ]
 },
 {
+"i": 175,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -4928,6 +5046,7 @@
 ]
 },
 {
+"i": 176,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -4956,6 +5075,7 @@
 ]
 },
 {
+"i": 177,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -4984,6 +5104,7 @@
 ]
 },
 {
+"i": 178,
 "rum": "lager",
 "item": "CardboardBox_01",
 "pos": [
@@ -5012,6 +5133,7 @@
 ]
 },
 {
+"i": 179,
 "rum": "lager",
 "item": "CardboardBox_02",
 "pos": [
@@ -5040,6 +5162,7 @@
 ]
 },
 {
+"i": 180,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -5068,6 +5191,7 @@
 ]
 },
 {
+"i": 181,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -5096,6 +5220,7 @@
 ]
 },
 {
+"i": 182,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -5124,6 +5249,7 @@
 ]
 },
 {
+"i": 183,
 "rum": "lager",
 "item": "CardboardBox_05",
 "pos": [
@@ -5152,6 +5278,7 @@
 ]
 },
 {
+"i": 184,
 "rum": "lager",
 "item": "CardboardBox_07",
 "pos": [
@@ -5177,6 +5304,64 @@
 0.2,
 0.435,
 0.334
+]
+},
+{
+"i": 185,
+"rum": "butik",
+"item": "SO_Butik_Frysvaror",
+"pos": [
+7.0995,
+0.16000000000000003,
+2.158
+],
+"yaw": 180,
+"fp": [
+6.2295,
+7.9695,
+1.7579999999999998,
+2.518
+],
+"y": [
+0.74,
+1.1099999999999999
+],
+"b": [
+-0.87,
+0.58,
+-0.36,
+0.87,
+0.95,
+0.4
+]
+},
+{
+"i": 186,
+"rum": "butik",
+"item": "SO_Butik_Frysvaror",
+"pos": [
+9.0995,
+0.16000000000000003,
+2.158
+],
+"yaw": 180,
+"fp": [
+8.229500000000002,
+9.9695,
+1.7579999999999998,
+2.518
+],
+"y": [
+0.74,
+1.1099999999999999
+],
+"b": [
+-0.87,
+0.58,
+-0.36,
+0.87,
+0.95,
+0.4
 ]
 }
 ]

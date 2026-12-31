@@ -26,7 +26,7 @@ MetaFileClass {
    }
    GeometryParams {
     GeometryParam UTM_SO_Polis_Flagga_SE {
-     LayerPreset "Building"
+     LayerPreset "BuildingFireView"
      SurfaceProperties {
       "{1A05231C3FD1627A}Common/Materials/Game/concrete.gamemat"
       "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
