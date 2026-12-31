@@ -3,7 +3,7 @@ SCR_DestructibleBuildingEntity : "{3BBE413C459798D5}Prefabs/Structures/Nordic/Ja
  components {
   SCR_EditableEntityComponent "{576B404D94763591}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
-    Name "Jakttorn med tak, pass 12 (hunting tower, roofed)"
+    Name "Jakttorn, rödmålat, pass 12 (hunting tower, red)"
     m_Image "{9B7EA4A060328772}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Jakttorn_02.edds"
     m_aAuthoredLabels {
      401100 107

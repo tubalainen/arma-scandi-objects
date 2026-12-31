@@ -14,3 +14,7 @@
 - SO_Fabrik_* | Fabrikens tak över entré och lastkaj, skylt och ventilation. | The factory's entrance and loading canopies, sign and ventilation.
 - SO_Fsk_Altan, SO_Fsk_Entre, SO_Fsk_Fasad, SO_Fsk_Fonster, SO_Fsk_Rum, SO_Fsk_Dekal_*, SO_Forskola_01_Inredning | Förskolans byggdelar. | Building parts of the preschool.
 - SO_*_Sv, SO_Flagga, SO_Vimpel, SO_Busskur_Ruta, SO_Telefonkiosk_Glas, SO_Gatlykta_Glas | Grundprefabar och smådelar som andra objekt bygger på. | Base prefabs and small parts used by other objects.
++ SO_Damm_Tom | Dammen utan näckrosor och Näcken. | The pond without water lilies and the Neck.
+- SO_Bst_*, SO_Sta_*, SO_Nat_*, SO_Verk_*, SO_Fyr_*, SO_Jakt_*, SO_Jakttorn_Ben, *_Inredning | Inredning och delar till brandstationen, stadskärnehusen, transformatorstationerna, verkstäderna, fyrarna och jakttornen. | Interiors and parts of the fire station, town houses, transformer buildings, workshops, lighthouses and hunting towers.
+- SO_Kundkorg_*, SO_Kyrka_Kor*, SO_Garagegolv_*, SO_Snoras_*, SO_Skylt_Obehoriga, SO_Station_Visare | Delar som redan sitter i butikerna, kyrkan, garagen, villorna och stationen. | Parts already fitted in the shops, church, garages, villas and station.
+- SO_Kyrkogrind_Blad_*, SO_Stralkastare*, SO_Torglykta_Glas | Delar till kyrkogrinden, torget och torglyktan. | Parts of the churchyard gate, the square and the square lamp.

@@ -14,7 +14,7 @@ Alla objekt med namnet i Workbench, beskrivning, mått och bilder. Modversionen 
 
 ## Läge
 
-Senaste version på Workshop är 1.0.11 (2026-12-29). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
+Senaste version på Workshop är 1.0.12 (2026-12-31). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
 GUID, prefabnamnen och sökvägarna är oförändrade. De norska, danska och finska objekten och Alko togs bort i 1.0.8.
 
 Pågående arbete. Husen och sakerna är importerade i Arma Reforger Workbench, men det samlade testet i spelet (dörrar,
@@ -48,7 +48,7 @@ Repot fylls på löpande.
 | Förskolan Älgkalven med gård och 110 lösa föremål | `Houses/Nordic/Forskola/`, `Props/Nordic/Forskola/` | spelets barack omklädd, egna modeller |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
-| Flik i Game Master, "Swedish Objects", med 379 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
+| Flik i Game Master, "Swedish Objects", med 460 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
 | Tavlor, bonader, affischer, fotoramar, trasmattor, kyrkkonst | `Props/Decorations/` | egna och fria motiv i vanilla-ramar |
 | Brandstation | `SO_Brandstation_01`, med två vagnhallar, larmställ och dagrum | spelets brandstation omklädd, egen tillbyggnad och inredning |
 | Stadskärnehus: bostäder och konditori | `Houses/Nordic/Stad/` | spelets stadshus omklädda, egna skyltar och inredning |

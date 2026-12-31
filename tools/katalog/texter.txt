@@ -481,16 +481,16 @@ Skylt_Rokning | Skylt "Rökning och öppen eld förbjuden". | Sign "Rökning och
 Brandstation_01 | Brandstation i tegel och plåt med två vagnhallar, larmställ, slangtork, ledningsplats, pentry och dagrum. | Brick and metal fire station with two engine bays, turnout gear, hose drying, control desk, kitchenette and day room.
 Stadshus_01 | Putsat hus i två våningar från en gammal stadskärna, med trapphus och möblerade lägenheter. | Two-storey rendered house from an old town centre, with stairwell and furnished flats.
 Stadshus_02 | Samma sorts hus med konditori i bottenvåningen: disk, kafé och bageri. | The same kind of house with a cafe and pastry shop on the ground floor: counter, seating and bakery.
-Natstation_01 | Transformatortorn i rött tegel, som de i svenska byar. | Red brick transformer tower, as seen in Swedish villages.
-Natstation_02 | Transformatortorn med ljus puts. | Transformer tower with light render.
+Natstation_01 | Transformatortorn med ljus puts, som de i svenska byar. | Transformer tower with light render, as seen in Swedish villages.
+Natstation_02 | Transformatortorn i rött tegel. | Red brick transformer tower.
 Stallverk_01 | Långt ställverk med flera rum, apparatskåp och åldrad färg. | Long switchgear building with several rooms, equipment cabinets and aged paint.
 Stallverk_02 | Ställverk med torn för de inkommande ledningarna. | Switchgear building with a tower for the incoming lines.
-Fyr_01 | Hög fyr i rött och vitt, 35 m, med vaktrum och trappa ända upp. | Tall red and white lighthouse, 35 m, with a watch room and stairs all the way up.
-Fyr_02 | Fyr på 26 m med trappa och lanternin. | 26 m lighthouse with stairs and lantern room.
+Fyr_01 | Hög vit fyr med svart band, 35 m, med vaktrum och trappa ända upp. | Tall white lighthouse with a black band, 35 m, with a watch room and stairs all the way up.
+Fyr_02 | Vit fyr på 26 m med röd lanternin och trappa. | White 26 m lighthouse with a red lantern room and stairs.
 Fyr_03 | Smal fyr på 30 m i rött och vitt. | Slim 30 m lighthouse in red and white.
 Fyr_04 | Liten kustfyr, 10 m, med rött band. | Small coastal light, 10 m, with a red band.
 Verkstad_01 | Liten bilverkstad med verktyg, reservdelar och kontorshörna. | Small car workshop with tools, spare parts and an office corner.
 Verkstad_02 | Garage som används som däckhotell, med däck på ställ. | Garage used for tyre storage, with tyres on racks.
 Verkstad_03 | Mekanisk verkstad med maskiner, förråd och fikarum. | Metal workshop with machines, store room and break room.
-Jakttorn_01 | Öppet jakttorn i trä med stege och passnummer. | Open wooden hunting tower with ladder and stand number.
-Jakttorn_02 | Samma torn med tak och gavelpanel. | The same tower with roof and boarded gable.
+Jakttorn_01 | Jakttorn i omålat trä med tak, stege och passnummer. | Hunting tower in unpainted wood with roof, ladder and stand number.
+Jakttorn_02 | Samma torn med rödmålad hytt. | The same tower with a red-painted cabin.

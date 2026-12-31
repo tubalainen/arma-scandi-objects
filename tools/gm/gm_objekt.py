@@ -84,8 +84,8 @@ NAMN = {
  "SO_Brandstation_01": "Brandstation (fire station)",
  "SO_Stadshus_01": "Stadskärnehus, bostäder (town house)",
  "SO_Stadshus_02": "Stadskärnehus, konditori (town house, cafe)",
- "SO_Natstation_01": "Transformatorstation, tegeltorn (transformer tower, brick)",
- "SO_Natstation_02": "Transformatorstation, putsat torn (transformer tower, plaster)",
+ "SO_Natstation_01": "Transformatorstation, putsat torn (transformer tower, plaster)",
+ "SO_Natstation_02": "Transformatorstation, tegeltorn (transformer tower, brick)",
  "SO_Stallverk_01": "Ställverk, långt (switchgear building, long)",
  "SO_Stallverk_02": "Ställverk med torn (switchgear building, tower)",
  "SO_Fyr_01": "Fyr, Tärnholmen (lighthouse, tall)",
@@ -95,8 +95,8 @@ NAMN = {
  "SO_Verkstad_01": "Bilverkstad (car workshop)",
  "SO_Verkstad_02": "Däckhotell, garage (tyre storage)",
  "SO_Verkstad_03": "Mekanisk verkstad (metal workshop)",
- "SO_Jakttorn_01": "Jakttorn, pass 7 (hunting tower)",
- "SO_Jakttorn_02": "Jakttorn med tak, pass 12 (hunting tower, roofed)",
+ "SO_Jakttorn_01": "Jakttorn, omålat, pass 7 (hunting tower, unpainted)",
+ "SO_Jakttorn_02": "Jakttorn, rödmålat, pass 12 (hunting tower, red)",
 }
 MOTIV = {
  "Arvikafestivalen2004": "Arvikafestivalen 2004", "Allemansratten": "Allemansrätten", "Dansband": "Dansband", "Fika": "Fika", "Kraftskiva": "Kräftskiva",

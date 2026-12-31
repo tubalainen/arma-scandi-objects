@@ -51,9 +51,64 @@ class SO_Slapp
 			Alla(c, ut);
 	}
 
+	// en färdig plats (SCR_EditorLinkComponent): de flesta delarna blir egna föremål, några ligger kvar som platsens barn
+	static bool Plan(int i)
+	{
+		return Rad(i)[5] == "2";
+	}
+
+	static void Grupp(int i, int fas, notnull array<IEntity> ut)
+	{
+		vector p = Plats(i, fas);
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(p, Rad(i)[4].ToFloat(), Samla);
+		foreach (IEntity e : s_aFunna)
+		{
+			IEntity r = e.GetRootParent();
+			if (!r || ChimeraCharacter.Cast(r) || !r.FindComponent(SCR_EditableEntityComponent) || vector.DistanceXZ(r.GetOrigin(), p) > Rad(i)[4].ToFloat())
+				continue;
+			if (!r.FindComponent(SCR_EditorLinkComponent))
+			{
+				if (ut.Find(r) < 0)
+					ut.Insert(r);
+				continue;
+			}
+			for (IEntity c = r.GetChildren(); c; c = c.GetSibling())
+			{
+				if (c.FindComponent(SCR_EditableEntityComponent) && ut.Find(c) < 0)
+					ut.Insert(c);
+			}
+		}
+	}
+
+	static void TaBortPlatser()
+	{
+		foreach (int i, string s : OBJ)
+		{
+			if (!Plan(i))
+				continue;
+			array<IEntity> g = {};
+			Grupp(i, 1, g);
+			foreach (IEntity e : g)
+			{
+				SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+				if (ed)
+					ed.Delete(false, false);
+			}
+		}
+	}
+
 	static IEntity Hitta(int i, int fas)
 	{
 		array<string> v = Rad(i);
+		if (Plan(i))
+		{
+			array<IEntity> g = {};
+			Grupp(i, fas, g);
+			if (g.Count() < v[6].ToInt())
+				return null;
+			return g[0];
+		}
 		vector p = Plats(i, fas);
 		s_aFunna.Clear();
 		GetGame().GetWorld().QueryEntitiesBySphere(p, v[4].ToFloat(), Samla);
@@ -67,6 +122,25 @@ class SO_Slapp
 		return null;
 	}
 
+	// vilka delar ett hus består av, en rad per sort: förklarar skillnader mellan server och klient
+	static void Delar(string sida, string namn, notnull array<IEntity> L)
+	{
+		map<string, int> m = new map<string, int>();
+		foreach (IEntity x : L)
+		{
+			if (!x.GetVObject())
+				continue;
+			string s;
+			if (x.GetPrefabData())
+				s = x.GetPrefabData().GetPrefabName();
+			s = FilePath.StripPath(s) + "/" + x.ClassName() + "/" + FilePath.StripPath(x.GetVObject().GetResourceName());
+			s.Replace(" ", "_");
+			m.Set(s, m.Get(s) + 1);
+		}
+		foreach (string k, int n : m)
+			Say("DEL " + sida + " " + namn + " " + n.ToString() + " " + k);
+	}
+
 	static void Bild(string sida, int fas)
 	{
 		foreach (int i, string s : OBJ)
@@ -75,11 +149,31 @@ class SO_Slapp
 			IEntity e = Hitta(i, fas);
 			if (!e)
 			{
-				Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " saknas");
+				int kvar;
+				if (Plan(i))
+				{
+					array<IEntity> gk = {};
+					Grupp(i, fas, gk);
+					kvar = gk.Count();
+				}
+				if (kvar > 0)
+					Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " delar " + kvar.ToString() + " av " + v[6] + " OFULLSTANDIG");
+				else
+					Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " saknas");
 				continue;
 			}
 			array<IEntity> L = {};
-			Alla(e, L);
+			if (Plan(i))
+			{
+				array<IEntity> g = {};
+				Grupp(i, fas, g);
+				foreach (IEntity x0 : g)
+					Alla(x0, L);
+			}
+			else
+				Alla(e, L);
+			if (fas == 1 && L.Count() > 3 && !Plan(i))
+				Delar(sida, v[0], L);
 			int n, d;
 			float lage;
 			vector sum;
@@ -114,6 +208,8 @@ class SO_Slapp
 			SCR_EditableEntityComponent ed = SCR_PlacingEditorComponent.SpawnEntityResource(v[1], t);
 			if (ed)
 				s_aEnt.Insert(ed.GetOwner());
+			else if (Plan(i))
+				s_aEnt.Insert(null);
 			else
 			{
 				s_aEnt.Insert(null);
@@ -170,6 +266,8 @@ class SO_Slapp
 	static void Gor(int fas)
 	{
 		Say("FAS " + fas.ToString());
+		if (fas == 6)
+			TaBortPlatser();
 		if (fas == 4)
 		{
 			foreach (IEntity e4 : s_aEnt)
@@ -180,6 +278,7 @@ class SO_Slapp
 				if (ed4)
 					ed4.Delete(false, false);
 			}
+			TaBortPlatser();
 			s_aEnt.Clear();
 			GetGame().GetCallqueue().CallLater(Satt4, 3000, false);
 			return;
@@ -368,5 +467,16 @@ modded class SCR_BaseGameMode
 		super.EOnInit(owner);
 		if (GetGame().InPlayMode())
 			SO_Slapp.Starta();
+	}
+}
+
+// Spelets eget fel, inte moddens: valkomstskarmen oppnar kartan innan spelaren har en figur, platstexten tas da bort,
+// och tio sekunder senare skriver SCR_MapLocator till den om provet hunnit dela ut en figur. Skyddet finns bara i provtillagget.
+modded class SCR_MapLocator
+{
+	override protected void CalculateClosestLocation()
+	{
+		if (m_wUIHintText && m_wUIHintText2)
+			super.CalculateClosestLocation();
 	}
 }
