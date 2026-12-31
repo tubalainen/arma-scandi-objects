@@ -334,6 +334,8 @@ def bygg(steg):
     li = lambda L: ", ".join(f'"{x}"' for x in L)
     c = (ROOT / "tools/forskola/SO_ForskProv.c").read_text(encoding="utf-8").replace("\r", "").replace("@OBJ@", li(f"{k} {v}" for k, v in obj.items())).replace("@PLATS@", li(H["plats"]))
     a = '\t\telse if (v[1] == "kvar" && i >= 0)\n'; assert c.count(a) == 1; c = c.replace(a, EXTRA.strip("\n") + "\n" + a); a = "\tstatic void Kollision()\n"; assert c.count(a) == 1; c = c.replace(a, KULA.lstrip("\n") + a); c = funktion("run_nyahus.py", "plan_plats")(c)
+    if "skol" in steg:
+        sys.path[:0] = [str(ROOT / "tools/skola")]; import gm_fil; g_ = gm_fil.gamla(); assert not g_, f"Game Master-filerna är gamla, kör tools/skola/gm_fil.py: {g_}"
     if "skol" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
     if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?

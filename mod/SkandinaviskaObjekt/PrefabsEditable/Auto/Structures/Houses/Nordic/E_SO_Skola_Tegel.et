@@ -5047,6 +5047,16 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{9C8460DE9AC5007A}" {
+     m_iParentID 502
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DAF4276F34DBE5FB}" {
      m_iParentID 0
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
@@ -5056,32 +5066,22 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{DAF4276F34DBE5FB}" {
-     m_iParentID 503
+    SCR_BasePreviewEntry "{AF741A776F8B249A}" {
+     m_iParentID 504
      m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID "socket_door_right"
-     m_vScale 1 1 1
-     m_vPosition 0 0 0
-     m_vAngles 0 0 0
-    }
-    SCR_BasePreviewEntry "{AF741A776F8B249A}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_01"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{8B3529184E71C87D}" {
      m_iParentID 505
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5091,7 +5091,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_08"
+     m_iPivotID "socket_Door_Int_Right_01"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5107,41 +5107,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{26CD8423378EBBB0}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 508
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_07"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{AAC063E16FCCE6E2}" {
-     m_iParentID 509
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_08"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{7CF83986169BEFE1}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 510
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_06"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{157AC964265CB264}" {
      m_iParentID 511
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5151,7 +5151,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_05"
+     m_iPivotID "socket_Door_Int_Right_07"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5167,41 +5167,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{6174ED0743C70071}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 514
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_04"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{F43AC7F89A54CF87}" {
-     m_iParentID 515
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_06"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{B2057F5E40772FA0}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 516
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_22"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{256E6E8AC6A90974}" {
      m_iParentID 517
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5211,7 +5211,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_21"
+     m_iPivotID "socket_Door_Int_Right_05"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5227,41 +5227,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{72A9A42D948E4456}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 520
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_20"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{BA511221627D3531}" {
-     m_iParentID 521
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_04"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{21480C69C22374A2}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 522
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_19"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{7959F9B8673521F8}" {
      m_iParentID 523
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5271,7 +5271,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_28"
+     m_iPivotID "socket_Door_Int_Right_22"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5287,41 +5287,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{AEE6428A2D3DE830}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 526
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_27"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D4423E12B47A4A38}" {
-     m_iParentID 527
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_21"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{5CC4BBB0E31ADA6A}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 528
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_25"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{A9E94765462DE216}" {
      m_iParentID 529
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5331,7 +5331,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_24"
+     m_iPivotID "socket_Door_Int_Right_20"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5347,41 +5347,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{3A1A329839B66F1E}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 532
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_23"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{5036D32E21DEEF73}" {
-     m_iParentID 533
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_19"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{324E49F289776693}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 534
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_13"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{A03B144ED1F864C8}" {
      m_iParentID 535
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5391,7 +5391,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_12"
+     m_iPivotID "socket_Door_Int_Right_28"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5407,41 +5407,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{DA92248E3FD10630}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 538
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_11"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{AEBB21A2A052FE06}" {
-     m_iParentID 539
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_27"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{27535C936C34A52F}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 540
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_10"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{5AF62A4BB9D72B11}" {
      m_iParentID 541
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5451,7 +5451,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_09"
+     m_iPivotID "socket_Door_Int_Right_25"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5467,41 +5467,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{358CAE9C0E8C9ECB}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 544
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_18"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D7C949772B52D406}" {
-     m_iParentID 545
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_24"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{E4F239C530769E56}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 546
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_17"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{7AB240E1D1B80B99}" {
      m_iParentID 547
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5511,7 +5511,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_16"
+     m_iPivotID "socket_Door_Int_Right_23"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5527,37 +5527,57 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{99D6962842F9E120}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 550
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_15"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{B72125DF604B4CFD}" {
-     m_iParentID 551
-     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_right"
+     m_iPivotID "socket_Door_Int_Right_13"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{1FE17243A90EC0EB}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 552
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Right_14"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{FAED9F13AF4EB07F}" {
      m_iParentID 553
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{25E5883060D463A0}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Right_12"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{952FF0A0A2074EAE}" {
+     m_iParentID 555
      m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -5566,32 +5586,12 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{25E5883060D463A0}" {
-     m_iParentID 0
-     m_Mesh "{8D80B539B6583D2B}Assets/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_Windows_Concrete.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID "Scene_Root"
-     m_vScale 1 1 1
-     m_vPosition 0 0 0
-     m_vAngles 0 0 0
-    }
-    SCR_BasePreviewEntry "{952FF0A0A2074EAE}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
-     m_Flags 0
-     m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_06"
-     m_vScale 1 1 1
-     m_vPosition 0 0 0
-     m_vAngles 0 0 0
-    }
     SCR_BasePreviewEntry "{F39611D69D6AF96D}" {
      m_iParentID 556
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5601,57 +5601,57 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_05"
+     m_iPivotID "socket_Door_Int_Right_11"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{97BDD46718A0C9E3}" {
      m_iParentID 558
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{6BA59B5E23652312}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 559
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_04"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{C43DD49A865E2BA2}" {
-     m_iParentID 560
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_Door_Int_Right_10"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{F054E3A0EDD7E829}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 561
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_03"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{027590A9D232815B}" {
      m_iParentID 562
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5661,57 +5661,57 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_10"
+     m_iPivotID "socket_Door_Int_Right_09"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{DF258D427C1E3370}" {
      m_iParentID 564
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{8EB20D8B01C318C0}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 565
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_09"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{92BBCECE6BCEC39C}" {
-     m_iParentID 566
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_Door_Int_Right_18"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{831526824493B78A}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 567
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_08"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D558624DC4F9F517}" {
      m_iParentID 568
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5721,57 +5721,57 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_07"
+     m_iPivotID "socket_Door_Int_Right_17"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{95AF8A81BA965675}" {
      m_iParentID 570
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{51941D065734A3EC}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 571
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_02"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{F3D723FF3B404362}" {
-     m_iParentID 572
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_Door_Int_Right_16"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D7B1C9E331025E03}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 573
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_01"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D9BFC2ABEEB82361}" {
      m_iParentID 574
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5781,97 +5781,97 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_23"
+     m_iPivotID "socket_Door_Int_Right_15"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{7D4B18B9B28C003C}" {
      m_iParentID 576
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{49FC3EEB29CAF8D5}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 577
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_22"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{1A444169E0E87399}" {
-     m_iParentID 578
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_Door_Int_Right_14"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{D0191A95A5A95067}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 579
+     m_Mesh "{8D4F810DA753826B}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_RIGHT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_15"
+     m_iPivotID "socket_door_right"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{791BC325BD638363}" {
      m_iParentID 580
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{1E927198677FB2B2}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_H_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{7856ECEC76D3C8EE}" {
      m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Mesh "{8D80B539B6583D2B}Assets/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_Windows_Concrete.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_14"
+     m_iPivotID "Scene_Root"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{23544BCCA29CB761}" {
-     m_iParentID 582
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_Door_Int_Left_06"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{3532CFC52445B2E9}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 583
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_13"
+     m_iPivotID "socket_door_LEFT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{769F15FBD2CDCF6C}" {
      m_iParentID 584
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5881,7 +5881,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_12"
+     m_iPivotID "socket_Door_Int_Left_05"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5897,41 +5897,41 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{71D535C56A05F4A1}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 587
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_11"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{2ECE6C5758B33D61}" {
-     m_iParentID 588
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID "socket_Door_Int_Left_04"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{60CD38D98DBF2E52}" {
-     m_iParentID 0
-     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_iParentID 589
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_21"
+     m_iPivotID "socket_door_LEFT"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{F90D281E31FCE709}" {
      m_iParentID 590
-     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_door_LEFT"
+     m_iPivotID ""
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5941,7 +5941,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
      m_Shape MESH
-     m_iPivotID "socket_Door_Int_Left_20"
+     m_iPivotID "socket_Door_Int_Left_03"
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
@@ -5957,6 +5957,466 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{E0D1952C1D768739}" {
+     m_iParentID 593
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{55D7F50B7D3BAC6D}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_10"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{AFEA56B7F625EA39}" {
+     m_iParentID 595
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A7C23A9ED5A054D5}" {
+     m_iParentID 596
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{7B399D2A0F385ED6}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_09"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FBC42375F6FF0D43}" {
+     m_iParentID 598
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{2BE55F19B2C128F2}" {
+     m_iParentID 599
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{252D5C5E5B27006C}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_08"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CD74156D56F09309}" {
+     m_iParentID 601
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4C1E82F006012ED8}" {
+     m_iParentID 602
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{BD8E94DDBCD1B1E6}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_07"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{939EEA67B538E157}" {
+     m_iParentID 604
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{79717017C1F394A6}" {
+     m_iParentID 605
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{9CAAABDDD378ADAE}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_02"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F2D399785D061F65}" {
+     m_iParentID 607
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{49AE201E715CC8F4}" {
+     m_iParentID 608
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5A7A3ED4DEF56CD7}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_01"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E348A13C12D5BF41}" {
+     m_iParentID 610
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{03046A1DF26E1814}" {
+     m_iParentID 611
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{82800B4C4AACDF02}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_23"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{DB88E24068CEB1D8}" {
+     m_iParentID 613
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{E2BF940399853615}" {
+     m_iParentID 614
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0342DACA38A21DF9}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_22"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5DE9509B43BF6BCA}" {
+     m_iParentID 616
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F2D26875DE66957A}" {
+     m_iParentID 617
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1BF40EAFD8E32D05}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_15"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{D2A63D025DC0C6F3}" {
+     m_iParentID 619
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{5A7F32749588B26D}" {
+     m_iParentID 620
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A1D5A10BB95146F8}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_14"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{8E52A85CD5F44280}" {
+     m_iParentID 622
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C1E7A3B4199A6693}" {
+     m_iParentID 623
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0081135A0DA86FF3}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_13"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{268CE3B0A56B8B60}" {
+     m_iParentID 625
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{CEE520B2F434D759}" {
+     m_iParentID 626
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{111751D25F5A6A07}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_12"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{1301E4916920AB69}" {
+     m_iParentID 628
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{FB9FDB15135F76C5}" {
+     m_iParentID 629
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C2B4B11FF9B5DAB1}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_11"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{64FB712FBE7D8F99}" {
+     m_iParentID 631
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{EA80C3FEB725252F}" {
+     m_iParentID 632
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{A532BBC652EA6F43}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_21"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{39C080C0E5E73F97}" {
+     m_iParentID 634
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{78692E24C7AE5D2D}" {
+     m_iParentID 635
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{50F1984FB320EC40}" {
+     m_iParentID 0
+     m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_Door_Int_Left_20"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{C507C440C5D525B2}" {
+     m_iParentID 637
+     m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID "socket_door_LEFT"
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{F043319C848EC9C6}" {
+     m_iParentID 638
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{0775F8717250C6B6}" {
      m_iParentID 0
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
@@ -5966,8 +6426,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{55D7F50B7D3BAC6D}" {
-     m_iParentID 594
+    SCR_BasePreviewEntry "{2F802A682F2D978D}" {
+     m_iParentID 640
      m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -5976,7 +6436,17 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{AFEA56B7F625EA39}" {
+    SCR_BasePreviewEntry "{CA5EF3212C890C1C}" {
+     m_iParentID 641
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{35CB246F02A4559A}" {
      m_iParentID 0
      m_Mesh "{5CEDA642E28E68B1}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_INT_B.xob"
      m_Flags 0
@@ -5986,8 +6456,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{A7C23A9ED5A054D5}" {
-     m_iParentID 596
+    SCR_BasePreviewEntry "{7F37F5BF5DF63A38}" {
+     m_iParentID 643
      m_Mesh "{83BE9D8482FA9F57}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -5996,7 +6466,17 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7B399D2A0F385ED6}" {
+    SCR_BasePreviewEntry "{8F6BE90F208DFC9E}" {
+     m_iParentID 644
+     m_Mesh "{35F9B76030A26E6A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Dorrslit_V_A.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{250A3F0428ACB77B}" {
      m_iParentID 0
      m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
      m_Flags 0
@@ -6006,8 +6486,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FBC42375F6FF0D43}" {
-     m_iParentID 598
+    SCR_BasePreviewEntry "{9CE8214F0F4F5C9E}" {
+     m_iParentID 646
      m_Mesh "{90344D813BB36313}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6016,7 +6496,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{2BE55F19B2C128F2}" {
+    SCR_BasePreviewEntry "{C86129B14D82AF83}" {
      m_iParentID 0
      m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
      m_Flags 0
@@ -6026,8 +6506,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{252D5C5E5B27006C}" {
-     m_iParentID 600
+    SCR_BasePreviewEntry "{ED978F3846F479D7}" {
+     m_iParentID 648
      m_Mesh "{90344D813BB36313}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6036,7 +6516,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{CD74156D56F09309}" {
+    SCR_BasePreviewEntry "{9DBC31D223E96C4D}" {
      m_iParentID 0
      m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
      m_Flags 0
@@ -6046,8 +6526,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{4C1E82F006012ED8}" {
-     m_iParentID 602
+    SCR_BasePreviewEntry "{1AC394DFF95637BD}" {
+     m_iParentID 650
      m_Mesh "{90344D813BB36313}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6056,7 +6536,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{BD8E94DDBCD1B1E6}" {
+    SCR_BasePreviewEntry "{BEC47260022C2463}" {
      m_iParentID 0
      m_Mesh "{6BCB935E08746F03}Assets/Structures/BuildingsParts/Doors/Door_Village_E/DoorFrame_Village_E_A_EXT_B.xob"
      m_Flags 0
@@ -6066,8 +6546,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{939EEA67B538E157}" {
-     m_iParentID 604
+    SCR_BasePreviewEntry "{8C62B769C248169F}" {
+     m_iParentID 652
      m_Mesh "{90344D813BB36313}Assets/Structures/BuildingsParts/Doors/Door_Village_E/Door_Village_E_A_LEFT_EXT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6076,7 +6556,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{79717017C1F394A6}" {
+    SCR_BasePreviewEntry "{D79E08B9D8AE5259}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6086,7 +6566,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 -0.023
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{9CAAABDDD378ADAE}" {
+    SCR_BasePreviewEntry "{96296CE430B7930D}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6096,7 +6576,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{F2D399785D061F65}" {
+    SCR_BasePreviewEntry "{FBEC5DD6DFCDB461}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6106,7 +6586,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{49AE201E715CC8F4}" {
+    SCR_BasePreviewEntry "{57EE8F3C015B6F2D}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6116,7 +6596,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 -0.024
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5A7A3ED4DEF56CD7}" {
+    SCR_BasePreviewEntry "{3FA1720BFDCA3980}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6126,7 +6606,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.2
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E348A13C12D5BF41}" {
+    SCR_BasePreviewEntry "{B52F8A11A5F2B12F}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6136,7 +6616,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{03046A1DF26E1814}" {
+    SCR_BasePreviewEntry "{7EA6A2FFC8C18B99}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6146,7 +6626,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0.008 0 -0.024
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{82800B4C4AACDF02}" {
+    SCR_BasePreviewEntry "{75D7698E2B16286F}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6156,7 +6636,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.199
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{DB88E24068CEB1D8}" {
+    SCR_BasePreviewEntry "{7245E6C5B2BF1353}" {
      m_iParentID 0
      m_Mesh "{D5F67C782F296017}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_130.xob"
      m_Flags 0
@@ -6166,7 +6646,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E2BF940399853615}" {
+    SCR_BasePreviewEntry "{FEA99205239322D6}" {
      m_iParentID 0
      m_Mesh "{6EADA56EC9820136}Assets/Structures/Military/Houses/Barracks_E_03/BuildingAddons/Barracks_E_03_INT_Details.xob"
      m_Flags 0
@@ -6176,7 +6656,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{0342DACA38A21DF9}" {
+    SCR_BasePreviewEntry "{1742E675CE125FE4}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6186,7 +6666,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5DE9509B43BF6BCA}" {
+    SCR_BasePreviewEntry "{8C7AB7036703B7C1}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6196,7 +6676,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{F2D26875DE66957A}" {
+    SCR_BasePreviewEntry "{461B3F783722FB8F}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6206,7 +6686,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.179
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{1BF40EAFD8E32D05}" {
+    SCR_BasePreviewEntry "{BA1CC22333053BE0}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6216,7 +6696,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.18
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{D2A63D025DC0C6F3}" {
+    SCR_BasePreviewEntry "{19B54138E19BEC13}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6226,7 +6706,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.179
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5A7F32749588B26D}" {
+    SCR_BasePreviewEntry "{7FD707D282FF47DF}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6236,7 +6716,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A1D5A10BB95146F8}" {
+    SCR_BasePreviewEntry "{E2B0721B1D36A184}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6246,7 +6726,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.179
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{8E52A85CD5F44280}" {
+    SCR_BasePreviewEntry "{760323EAA4B876A6}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6256,7 +6736,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C1E7A3B4199A6693}" {
+    SCR_BasePreviewEntry "{E17A044004199973}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6266,7 +6746,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{0081135A0DA86FF3}" {
+    SCR_BasePreviewEntry "{81EFFA078B7BDDBC}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6276,7 +6756,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{268CE3B0A56B8B60}" {
+    SCR_BasePreviewEntry "{F0F9044675D9F13B}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6286,7 +6766,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.178
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{CEE520B2F434D759}" {
+    SCR_BasePreviewEntry "{FE55A3415822EED6}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6296,7 +6776,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{111751D25F5A6A07}" {
+    SCR_BasePreviewEntry "{9E99968092EF514D}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6306,7 +6786,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{1301E4916920AB69}" {
+    SCR_BasePreviewEntry "{3FC56805F77F2F4E}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6316,7 +6796,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{FB9FDB15135F76C5}" {
+    SCR_BasePreviewEntry "{EB7C288F982544A8}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6326,7 +6806,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C2B4B11FF9B5DAB1}" {
+    SCR_BasePreviewEntry "{B1E5118A067AD74D}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6336,7 +6816,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{64FB712FBE7D8F99}" {
+    SCR_BasePreviewEntry "{AAEB9CA434878708}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6346,7 +6826,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{EA80C3FEB725252F}" {
+    SCR_BasePreviewEntry "{53E5602FC3F55911}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6356,7 +6836,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.178
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{A532BBC652EA6F43}" {
+    SCR_BasePreviewEntry "{966C810CBB65BDB6}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6366,7 +6846,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.173
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{39C080C0E5E73F97}" {
+    SCR_BasePreviewEntry "{B6E7857FCD926CAD}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6376,7 +6856,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.179
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{78692E24C7AE5D2D}" {
+    SCR_BasePreviewEntry "{8C5DFCD75F93C986}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6386,7 +6866,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{50F1984FB320EC40}" {
+    SCR_BasePreviewEntry "{6826DCE0F299230F}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6396,7 +6876,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C507C440C5D525B2}" {
+    SCR_BasePreviewEntry "{65F5BF0BE9A8C6BE}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6406,7 +6886,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.174
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{F043319C848EC9C6}" {
+    SCR_BasePreviewEntry "{9A8EC7F614BD53AB}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6416,7 +6896,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{0775F8717250C6B6}" {
+    SCR_BasePreviewEntry "{54F09FB75FD92D82}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6426,7 +6906,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{2F802A682F2D978D}" {
+    SCR_BasePreviewEntry "{1FC6B55B74EB0840}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6436,7 +6916,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{CA5EF3212C890C1C}" {
+    SCR_BasePreviewEntry "{6FEF34757C070E8A}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6446,7 +6926,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{35CB246F02A4559A}" {
+    SCR_BasePreviewEntry "{E0152619D7972E26}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6456,7 +6936,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{7F37F5BF5DF63A38}" {
+    SCR_BasePreviewEntry "{998EEB1DA029C5C4}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6466,7 +6946,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{8F6BE90F208DFC9E}" {
+    SCR_BasePreviewEntry "{04528C719908DF1B}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6476,7 +6956,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{250A3F0428ACB77B}" {
+    SCR_BasePreviewEntry "{7416E9FE88E99708}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6486,7 +6966,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.181
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{9CE8214F0F4F5C9E}" {
+    SCR_BasePreviewEntry "{7D716173DD0C76FD}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6496,7 +6976,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.168
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{C86129B14D82AF83}" {
+    SCR_BasePreviewEntry "{B5BFF629CA9934AD}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6506,7 +6986,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{ED978F3846F479D7}" {
+    SCR_BasePreviewEntry "{502AEFC24F7743C0}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6516,7 +6996,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.172
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{9DBC31D223E96C4D}" {
+    SCR_BasePreviewEntry "{DD2A8D8DBBF8C61C}" {
      m_iParentID 0
      m_Mesh "{53F72CA4A8D4BA8B}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_65.xob"
      m_Flags 0
@@ -6526,7 +7006,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.178
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{1AC394DFF95637BD}" {
+    SCR_BasePreviewEntry "{A54E87669E5F05D8}" {
      m_iParentID 0
      m_Mesh "{E7A893DA41EEC1D2}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/WinFrame_Soviet_A_130x182_1_B.xob"
      m_Flags 0
@@ -6536,8 +7016,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{BEC47260022C2463}" {
-     m_iParentID 651
+    SCR_BasePreviewEntry "{D739F040CC990346}" {
+     m_iParentID 699
      m_Mesh "{21DAC2F20CDE9ECA}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_02.xob"
      m_Flags 0
      m_Shape MESH
@@ -6546,8 +7026,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8C62B769C248169F}" {
-     m_iParentID 652
+    SCR_BasePreviewEntry "{95D4CFE40C154C8A}" {
+     m_iParentID 700
      m_Mesh "{B52995BDE3F6847E}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_106x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6556,8 +7036,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D79E08B9D8AE5259}" {
-     m_iParentID 651
+    SCR_BasePreviewEntry "{706F626F4D4CDDAC}" {
+     m_iParentID 699
      m_Mesh "{B8C47B6B1139AF5A}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6566,8 +7046,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{96296CE430B7930D}" {
-     m_iParentID 654
+    SCR_BasePreviewEntry "{E66B557D8E634DBF}" {
+     m_iParentID 702
      m_Mesh "{AE72D2AD571CA3FF}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_33x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6576,7 +7056,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FBEC5DD6DFCDB461}" {
+    SCR_BasePreviewEntry "{B96DA18956A150E2}" {
      m_iParentID 0
      m_Mesh "{E7A893DA41EEC1D2}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/WinFrame_Soviet_A_130x182_1_B.xob"
      m_Flags 0
@@ -6586,8 +7066,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{57EE8F3C015B6F2D}" {
-     m_iParentID 656
+    SCR_BasePreviewEntry "{799FD8D90C7D0C10}" {
+     m_iParentID 704
      m_Mesh "{21DAC2F20CDE9ECA}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_02.xob"
      m_Flags 0
      m_Shape MESH
@@ -6596,8 +7076,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{3FA1720BFDCA3980}" {
-     m_iParentID 657
+    SCR_BasePreviewEntry "{75227BC8CD3FD9BE}" {
+     m_iParentID 705
      m_Mesh "{B52995BDE3F6847E}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_106x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6606,8 +7086,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B52F8A11A5F2B12F}" {
-     m_iParentID 656
+    SCR_BasePreviewEntry "{13236FF6BF0E95DD}" {
+     m_iParentID 704
      m_Mesh "{B8C47B6B1139AF5A}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6616,8 +7096,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7EA6A2FFC8C18B99}" {
-     m_iParentID 659
+    SCR_BasePreviewEntry "{9E8F5374BD4D74F6}" {
+     m_iParentID 707
      m_Mesh "{AE72D2AD571CA3FF}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_33x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6626,7 +7106,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{75D7698E2B16286F}" {
+    SCR_BasePreviewEntry "{0F9543F6013CCD16}" {
      m_iParentID 0
      m_Mesh "{E7A893DA41EEC1D2}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/WinFrame_Soviet_A_130x182_1_B.xob"
      m_Flags 0
@@ -6636,8 +7116,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7245E6C5B2BF1353}" {
-     m_iParentID 661
+    SCR_BasePreviewEntry "{288982D908927F4F}" {
+     m_iParentID 709
      m_Mesh "{21DAC2F20CDE9ECA}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_02.xob"
      m_Flags 0
      m_Shape MESH
@@ -6646,8 +7126,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FEA99205239322D6}" {
-     m_iParentID 662
+    SCR_BasePreviewEntry "{FF32495B34A71602}" {
+     m_iParentID 710
      m_Mesh "{B52995BDE3F6847E}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_106x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6656,8 +7136,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{1742E675CE125FE4}" {
-     m_iParentID 661
+    SCR_BasePreviewEntry "{3801DF6829D0E2C2}" {
+     m_iParentID 709
      m_Mesh "{B8C47B6B1139AF5A}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6666,8 +7146,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8C7AB7036703B7C1}" {
-     m_iParentID 664
+    SCR_BasePreviewEntry "{8678BB8C8B6E3C74}" {
+     m_iParentID 712
      m_Mesh "{AE72D2AD571CA3FF}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_33x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6676,7 +7156,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{461B3F783722FB8F}" {
+    SCR_BasePreviewEntry "{B1E1E84FB58DC39E}" {
      m_iParentID 0
      m_Mesh "{E7A893DA41EEC1D2}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/WinFrame_Soviet_A_130x182_1_B.xob"
      m_Flags 0
@@ -6686,8 +7166,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{BA1CC22333053BE0}" {
-     m_iParentID 666
+    SCR_BasePreviewEntry "{5E4AD2A84F0FDA7C}" {
+     m_iParentID 714
      m_Mesh "{21DAC2F20CDE9ECA}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_02.xob"
      m_Flags 0
      m_Shape MESH
@@ -6696,8 +7176,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{19B54138E19BEC13}" {
-     m_iParentID 667
+    SCR_BasePreviewEntry "{0487C0BA1270134E}" {
+     m_iParentID 715
      m_Mesh "{B52995BDE3F6847E}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_106x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6706,8 +7186,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7FD707D282FF47DF}" {
-     m_iParentID 666
+    SCR_BasePreviewEntry "{5C107AEF20DCA29B}" {
+     m_iParentID 714
      m_Mesh "{B8C47B6B1139AF5A}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6716,8 +7196,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E2B0721B1D36A184}" {
-     m_iParentID 669
+    SCR_BasePreviewEntry "{DE0D02B3B92D018C}" {
+     m_iParentID 717
      m_Mesh "{AE72D2AD571CA3FF}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_33x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6726,7 +7206,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{760323EAA4B876A6}" {
+    SCR_BasePreviewEntry "{2F91B8FAEC3B9997}" {
      m_iParentID 0
      m_Mesh "{E7A893DA41EEC1D2}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/WinFrame_Soviet_A_130x182_1_B.xob"
      m_Flags 0
@@ -6736,8 +7216,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E17A044004199973}" {
-     m_iParentID 671
+    SCR_BasePreviewEntry "{433B0EC92C86A1F0}" {
+     m_iParentID 719
      m_Mesh "{21DAC2F20CDE9ECA}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_02.xob"
      m_Flags 0
      m_Shape MESH
@@ -6746,8 +7226,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{81EFFA078B7BDDBC}" {
-     m_iParentID 672
+    SCR_BasePreviewEntry "{63ACBCCF6939617E}" {
+     m_iParentID 720
      m_Mesh "{B52995BDE3F6847E}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_106x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6756,8 +7236,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{F0F9044675D9F13B}" {
-     m_iParentID 671
+    SCR_BasePreviewEntry "{EE08D5E0399311ED}" {
+     m_iParentID 719
      m_Mesh "{B8C47B6B1139AF5A}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6766,8 +7246,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{FE55A3415822EED6}" {
-     m_iParentID 674
+    SCR_BasePreviewEntry "{43EFE7B04A6DA515}" {
+     m_iParentID 722
      m_Mesh "{AE72D2AD571CA3FF}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_33x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6776,7 +7256,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{9E99968092EF514D}" {
+    SCR_BasePreviewEntry "{088072D2574EFE3F}" {
      m_iParentID 0
      m_Mesh "{E7A893DA41EEC1D2}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/WinFrame_Soviet_A_130x182_1_B.xob"
      m_Flags 0
@@ -6786,8 +7266,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{3FC56805F77F2F4E}" {
-     m_iParentID 676
+    SCR_BasePreviewEntry "{37DAD7D15E30D40E}" {
+     m_iParentID 724
      m_Mesh "{21DAC2F20CDE9ECA}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_02.xob"
      m_Flags 0
      m_Shape MESH
@@ -6796,8 +7276,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{EB7C288F982544A8}" {
-     m_iParentID 677
+    SCR_BasePreviewEntry "{2BDE7465F9C2422B}" {
+     m_iParentID 725
      m_Mesh "{B52995BDE3F6847E}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_106x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6806,8 +7286,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B1E5118A067AD74D}" {
-     m_iParentID 676
+    SCR_BasePreviewEntry "{903D203C21493CE2}" {
+     m_iParentID 724
      m_Mesh "{B8C47B6B1139AF5A}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Sash/WinSash_Soviet_A_130x182_1_B_01.xob"
      m_Flags 0
      m_Shape MESH
@@ -6816,8 +7296,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{AAEB9CA434878708}" {
-     m_iParentID 679
+    SCR_BasePreviewEntry "{2C66141F713F5AA4}" {
+     m_iParentID 727
      m_Mesh "{AE72D2AD571CA3FF}Assets/Structures/BuildingsParts/Windows/Win_Soviet_E/Glass/Glass_Soviet_A_33x108_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6826,7 +7306,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{53E5602FC3F55911}" {
+    SCR_BasePreviewEntry "{8B66049CEEF01351}" {
      m_iParentID 0
      m_Mesh "{0B067986C4843B98}Assets/Structures/BuildingsParts/Doors/Door_Barracks_01/DoorFrame_Barracks_EXT_B.xob"
      m_Flags 0
@@ -6836,8 +7316,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{966C810CBB65BDB6}" {
-     m_iParentID 681
+    SCR_BasePreviewEntry "{C6512A80836C6819}" {
+     m_iParentID 729
      m_Mesh "{C50611E28A9C821E}Assets/Structures/BuildingsParts/Doors/Door_Barracks_01/Door_Barracks_Right_EXT_ST_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -6846,8 +7326,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B6E7857FCD926CAD}" {
-     m_iParentID 682
+    SCR_BasePreviewEntry "{BACF25B8F16B8C85}" {
+     m_iParentID 730
      m_Mesh "{B6D3EA15F90BCBC4}Assets/Structures/BuildingsParts/Windows/Glass_81x121/Glass_01_81x121.xob"
      m_Flags 0
      m_Shape MESH
@@ -6856,8 +7336,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8C5DFCD75F93C986}" {
-     m_iParentID 681
+    SCR_BasePreviewEntry "{8AAFAF2309B40085}" {
+     m_iParentID 729
      m_Mesh "{AB141A6DCE218301}Assets/Structures/BuildingsParts/Doors/Door_Barracks_01/Door_Barracks_Left_EXT_ST_M1.xob"
      m_Flags 0
      m_Shape MESH
@@ -6866,8 +7346,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{6826DCE0F299230F}" {
-     m_iParentID 684
+    SCR_BasePreviewEntry "{FB821C6BC1AA4B5B}" {
+     m_iParentID 732
      m_Mesh "{B6D3EA15F90BCBC4}Assets/Structures/BuildingsParts/Windows/Glass_81x121/Glass_01_81x121.xob"
      m_Flags 0
      m_Shape MESH
@@ -6876,7 +7356,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{65F5BF0BE9A8C6BE}" {
+    SCR_BasePreviewEntry "{88274F357974EE9D}" {
      m_iParentID 0
      m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
      m_Flags 0
@@ -6886,8 +7366,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{9A8EC7F614BD53AB}" {
-     m_iParentID 686
+    SCR_BasePreviewEntry "{8D5C304B03F3BC6F}" {
+     m_iParentID 734
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6896,8 +7376,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{54F09FB75FD92D82}" {
-     m_iParentID 686
+    SCR_BasePreviewEntry "{1D7B3258666A846A}" {
+     m_iParentID 734
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6906,7 +7386,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{1FC6B55B74EB0840}" {
+    SCR_BasePreviewEntry "{A5637DD8AE64798B}" {
      m_iParentID 0
      m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
      m_Flags 0
@@ -6916,8 +7396,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{6FEF34757C070E8A}" {
-     m_iParentID 689
+    SCR_BasePreviewEntry "{89E0E27EB736462E}" {
+     m_iParentID 737
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6926,8 +7406,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E0152619D7972E26}" {
-     m_iParentID 689
+    SCR_BasePreviewEntry "{2F34E318EBAA9957}" {
+     m_iParentID 737
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6936,7 +7416,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{998EEB1DA029C5C4}" {
+    SCR_BasePreviewEntry "{2770D510C2D30FDF}" {
      m_iParentID 0
      m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
      m_Flags 0
@@ -6946,8 +7426,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{04528C719908DF1B}" {
-     m_iParentID 692
+    SCR_BasePreviewEntry "{80241C31B1608CCA}" {
+     m_iParentID 740
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6956,8 +7436,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7416E9FE88E99708}" {
-     m_iParentID 692
+    SCR_BasePreviewEntry "{E1785F71358F91AF}" {
+     m_iParentID 740
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6966,7 +7446,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{7D716173DD0C76FD}" {
+    SCR_BasePreviewEntry "{F17F41B7F09C10CD}" {
      m_iParentID 0
      m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
      m_Flags 0
@@ -6976,8 +7456,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B5BFF629CA9934AD}" {
-     m_iParentID 695
+    SCR_BasePreviewEntry "{F7697745A699E01B}" {
+     m_iParentID 743
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6986,8 +7466,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{502AEFC24F7743C0}" {
-     m_iParentID 695
+    SCR_BasePreviewEntry "{4CE7AC6F6BEB5CBF}" {
+     m_iParentID 743
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -6996,7 +7476,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{DD2A8D8DBBF8C61C}" {
+    SCR_BasePreviewEntry "{D8D6E8F703BB9F00}" {
      m_iParentID 0
      m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
      m_Flags 0
@@ -7006,8 +7486,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{A54E87669E5F05D8}" {
-     m_iParentID 698
+    SCR_BasePreviewEntry "{2FAF359CFCAC6D6D}" {
+     m_iParentID 746
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -7016,8 +7496,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{D739F040CC990346}" {
-     m_iParentID 698
+    SCR_BasePreviewEntry "{1F39CE1776F363F2}" {
+     m_iParentID 746
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -7026,7 +7506,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{95D4CFE40C154C8A}" {
+    SCR_BasePreviewEntry "{4EFBCCF11E86D52F}" {
      m_iParentID 0
      m_Mesh "{D926634B980A78E4}Assets/Structures/BuildingsParts/Windows/Win_Village_E_A/Win_village_e_a_170x142_2_B.xob"
      m_Flags 0
@@ -7036,8 +7516,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{706F626F4D4CDDAC}" {
-     m_iParentID 701
+    SCR_BasePreviewEntry "{3ED1B6EE011B3892}" {
+     m_iParentID 749
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -7046,8 +7526,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{E66B557D8E634DBF}" {
-     m_iParentID 701
+    SCR_BasePreviewEntry "{56169A883E91884D}" {
+     m_iParentID 749
      m_Mesh "{02EED6B1CE7146B5}Assets/Structures/BuildingsParts/Windows/Glass_74x126/Glass_01_74x126.xob"
      m_Flags 0
      m_Shape MESH
@@ -7056,7 +7536,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B96DA18956A150E2}" {
+    SCR_BasePreviewEntry "{D57A19569BF1879C}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7066,7 +7546,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.022 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{799FD8D90C7D0C10}" {
+    SCR_BasePreviewEntry "{831BBA2F19355D2E}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7076,7 +7556,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.022 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{75227BC8CD3FD9BE}" {
+    SCR_BasePreviewEntry "{0C703AFA098993FB}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7086,7 +7566,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{13236FF6BF0E95DD}" {
+    SCR_BasePreviewEntry "{984A40DD3900D006}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7096,7 +7576,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{9E8F5374BD4D74F6}" {
+    SCR_BasePreviewEntry "{BA72355CA1A1972C}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7106,7 +7586,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.174
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0F9543F6013CCD16}" {
+    SCR_BasePreviewEntry "{0BC7FBD0CDC90D45}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7116,7 +7596,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{288982D908927F4F}" {
+    SCR_BasePreviewEntry "{7954BAB855913543}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7126,7 +7606,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.174
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{FF32495B34A71602}" {
+    SCR_BasePreviewEntry "{FD714EACEAF46F5E}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7136,7 +7616,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.174
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{3801DF6829D0E2C2}" {
+    SCR_BasePreviewEntry "{2F268512F0050B3B}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7146,7 +7626,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8678BB8C8B6E3C74}" {
+    SCR_BasePreviewEntry "{8DFD2FCC2D9DEA6F}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7156,7 +7636,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{B1E1E84FB58DC39E}" {
+    SCR_BasePreviewEntry "{7A09EFB933F2CC92}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7166,7 +7646,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.174
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{5E4AD2A84F0FDA7C}" {
+    SCR_BasePreviewEntry "{9470D167E423F1D4}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7176,7 +7656,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{0487C0BA1270134E}" {
+    SCR_BasePreviewEntry "{6DD09523EFEE0A5A}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7186,7 +7666,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{5C107AEF20DCA29B}" {
+    SCR_BasePreviewEntry "{8D89565A706FCA13}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7196,7 +7676,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{DE0D02B3B92D018C}" {
+    SCR_BasePreviewEntry "{560AD92624BEA1F2}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7206,7 +7686,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.028 0.177
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{2F91B8FAEC3B9997}" {
+    SCR_BasePreviewEntry "{3CBD5E461C16EF0D}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7216,7 +7696,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.026 0.178
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{433B0EC92C86A1F0}" {
+    SCR_BasePreviewEntry "{CEFD06278035AABC}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7226,7 +7706,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.026 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{63ACBCCF6939617E}" {
+    SCR_BasePreviewEntry "{DF1091B6975BE080}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7236,7 +7716,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.03 0.176
      m_vAngles 0 -180 0
     }
-    SCR_BasePreviewEntry "{EE08D5E0399311ED}" {
+    SCR_BasePreviewEntry "{746F850A1B766FD5}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7246,7 +7726,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0.01 0.178
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{43EFE7B04A6DA515}" {
+    SCR_BasePreviewEntry "{53BC0314CEE6B57E}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7256,7 +7736,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.176
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{088072D2574EFE3F}" {
+    SCR_BasePreviewEntry "{6F93AA85F2664047}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7266,7 +7746,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.178
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{37DAD7D15E30D40E}" {
+    SCR_BasePreviewEntry "{63AC38C008588D14}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7276,7 +7756,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.173
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{2BDE7465F9C2422B}" {
+    SCR_BasePreviewEntry "{CACE985306CB9C38}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7286,7 +7766,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{903D203C21493CE2}" {
+    SCR_BasePreviewEntry "{F98435DBEE1EDF7D}" {
      m_iParentID 0
      m_Mesh "{A2FC14F0DB8B8F67}Assets/Structures/BuildingsParts/Heating/RadiatorCastIron_01/RadiatorCastIron_01_95.xob"
      m_Flags 0
@@ -7296,7 +7776,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0.175
      m_vAngles 0 180 0
     }
-    SCR_BasePreviewEntry "{2C66141F713F5AA4}" {
+    SCR_BasePreviewEntry "{8DB59F855C94FCC1}" {
      m_iParentID 0
      m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
@@ -7306,8 +7786,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{8B66049CEEF01351}" {
-     m_iParentID 728
+    SCR_BasePreviewEntry "{F58259E581370CBA}" {
+     m_iParentID 776
      m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -7316,7 +7796,7 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{C6512A80836C6819}" {
+    SCR_BasePreviewEntry "{589EB08F48ED68F1}" {
      m_iParentID 0
      m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
@@ -7326,8 +7806,8 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      m_vPosition 0 0 0
      m_vAngles 0 0 0
     }
-    SCR_BasePreviewEntry "{BACF25B8F16B8C85}" {
-     m_iParentID 730
+    SCR_BasePreviewEntry "{78B059DF39668CAE}" {
+     m_iParentID 778
      m_Mesh "{2846ABABCCFEEEB0}Assets/Structures/BuildingsParts/Doors/Door_Metal/Door_Metal_02_LEFT_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
@@ -12034,30 +12514,37 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "7E7D1C6EB56C1A2C"
+     ID "BF9AE7996D48B190"
      components {
-      Hierarchy "{C003967548BE82D2}" {
+      Hierarchy "{5A61EB0678985D00}" {
       }
      }
     }
     GenericEntity {
-     ID "164D4E15C9C18833"
+     ID "225477AB52AA0699"
      components {
-      Hierarchy "{F0C7F9565A1BA44C}" {
+      Hierarchy "{2D208064E49DF8EC}" {
       }
      }
     }
     GenericEntity {
-     ID "6E0C02BC3C7CB184"
+     ID "2E46EF8AE15E65F6"
      components {
-      Hierarchy "{F52DAAA155ED2536}" {
+      Hierarchy "{F02500ADACB39352}" {
       }
      }
     }
     GenericEntity {
-     ID "E5761B507FD3F938"
+     ID "011BCAB00905CF5D"
      components {
-      Hierarchy "{882CA0ECD9C00B9B}" {
+      Hierarchy "{9525CEEFA1A4C25D}" {
+      }
+     }
+    }
+    GenericEntity {
+     ID "7C39DAF3B52CA420"
+     components {
+      Hierarchy "{D3EBE0211F356404}" {
       }
      }
     }

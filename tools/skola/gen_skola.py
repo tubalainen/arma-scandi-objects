@@ -438,3 +438,5 @@ print("borttaget:", ", ".join(f"{k} x{v}" for k, v in sorted(removed.items())))
 print("tavlor:", "; ".join(swapped))
 print("klassrum:", " | ".join(report) if report else "inga (rooms.json/bounds.json saknas)")
 print("tillagda föremål:", len(added), " kvar från vanilla:", len(kept))
+import gm_fil  # noqa: E402
+gm_fil.skriv()                                           # Game Master-filen pekar ut barnen med ID: skrivs om varje gång, annars stannar nya saker kvar vid flytt
