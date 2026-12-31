@@ -8,7 +8,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytec
 import wb, pak, fonster
 ME = "nordic-publik" if sys.argv[1:2] == ["publicera"] else "nordic-publik-prov"; PY = sys.executable; MOD = R / "mod/SkandinaviskaObjekt"; UT = R / ".tmp/publik/SkandinaviskaObjekt"; PACK = R / ".tmp/publik_packad/SkandinaviskaObjekt"; GAMMAL = S / ".tmp/publik_packad/SkandinaviskaObjekt"
 P = L / "prov"; GUID, VARLD = "5A07E57A11D1DB10", "5A07E57A11D1DB11"
-VER = "1.0.12"; ANT = 460; FORRA = "8148216"
+VER = "1.0.13"; ANT = 483; FORRA = "8148216"
 ren = lambda p: p.read_text(encoding="utf-8-sig").replace("\r", "")
 def skriv(p, t): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8", newline="\n")
 def sub(*a, env=None):

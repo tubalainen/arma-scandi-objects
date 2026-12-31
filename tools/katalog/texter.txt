@@ -35,7 +35,7 @@ Vattentorn_Svamp | Svampformat vattentorn i betong från 60-talet, drygt 31 m h�
 Vattentorn_Tegel | Runt vattentorn i tegel från 1910-talet, cirka 28 m högt, med koppartak. Trappa upp till ett möblerat utsiktsrum. | Round brick water tower from the 1910s, about 28 m high, with a copper roof. Stairs lead to a furnished lookout room.
 == Samhälle: kyrka, skola, förskola, polis | Community: church, school, preschool, police
 Kyrka_Landsort | Vitputsad landsortskyrka med torn, skiffertak, bänkar, altartavla, psalmtavla och bokbord. | White-rendered country church with tower, slate roof, pews, altarpiece, hymn board and book table.
-Skola_Tegel | Stor tegelskola från 60–70-talet i flera våningar. Möblerad, med anslagstavlor, toaletter och mycket klotter. | Large multi-storey brick school from the 1960s–70s. Furnished, with notice boards, toilets and plenty of graffiti.
+Skola_Tegel | Stor tegelskola från 60–70-talet i flera våningar. Möblerad, med klassrum, matsal, bibliotek, slöjdsalar, bildsal och musiksal. Vardagligt slitage och mycket klotter. | Large multi-storey brick school from the 1960s–70s. Furnished, with classrooms, canteen, library, craft rooms, art room and music room. Everyday wear and plenty of graffiti.
 Skola_Tegel_UtanKlotter | Samma skola utan klotter. Välj den för en välskött skola. | The same school without graffiti. Choose it for a well-kept school.
 Forskola_01 | Bara huset: förskola i ett plan med kapprum, två avdelningar (Blåbäret och Lingonet), ateljé, kök, matrum, vilrum och skötrum. Fullt inredd. Behöver nästan plan mark. | The building only: single-storey preschool with cloakroom, two sections (Blåbäret and Lingonet), studio, kitchen, dining room, rest room and changing room. Fully furnished. Needs nearly flat ground.
 Forskola_01_Gard | Färdig förskola: huset tillsammans med inhägnad gård, lekplats, förråd, cyklar och leksaker. För plan mark. | Complete preschool: the building together with a fenced yard, playground, shed, bikes and toys. For flat ground.
@@ -117,6 +117,8 @@ Lommannen_Sno | Samma staty på hög sockel, med snö för vinterkartor. | The s
 Lommannen_Lag_Sno | Samma staty på låg sten, med snö. | The same statue on the low rock, with snow.
 Alg_Brons | Liggande älg i brons på en sten. | Bronze moose lying on a rock.
 Dalahast | Röd dalahäst, 3 m hög, på sockel. Passar vid en infart eller rastplats. | Red Dala horse, 3 m high, on a base. Suits a town entrance or rest area.
+Sjojungfru | Bronsstaty av en sjöjungfru på en sten. Ställs i vatten: stenen går ner under ytan, så att den kan stå på olika djup. | Bronze statue of a mermaid on a rock. Place it in water: the rock goes below the surface, so it can stand at different depths.
+Sjomansminne | Sjömansminne: rest granitsten och ett gammalt ankare. Skeppet och namnen är påhittade. | Seamen's memorial: a raised granite stone and an old anchor. The ship and the names are made up.
 Runsten_01 | Runsten med ristning och röd färg, Ulvs sten. | Runestone with carving and red paint, Ulv's stone.
 Runsten_02 | Runsten med annan ristning, Gunnhilds sten. | Runestone with a different carving, Gunnhild's stone.
 Runsten_03 | Runsten med en tredje ristning, Håkans sten. | Runestone with a third carving, Håkan's stone.
@@ -132,6 +134,15 @@ Hack_Rak | Klippt häck, rak del. Ligger längs X. | Clipped hedge, straight sec
 Hack_Horn | Klippt häck, hörn eller avslutning. | Clipped hedge, corner or end.
 Hack_Port | Klippt häck som valv, öppningen är 1,3 m. | Clipped hedge arch with a 1.3 m opening.
 Syrenbersa | Syrenberså med bänkar och bord. Öppningen är framsidan. | Lilac arbour with benches and a table. The opening is the front.
+Glasskiosk | Liten halmgul glasskiosk i trä med snickarglädje, 2,3 x 2,3 m. Luckan är öppen. Glassarna på prislistan är påhittade. | Small straw-yellow wooden ice cream kiosk with carved trim, 2.3 x 2.3 m. The hatch is open. The ice creams on the price list are made up.
+Glasskiosk_Stangd | Samma glasskiosk med stängd lucka. | The same ice cream kiosk with the hatch closed.
+Kraftlyktor | Fem papperslyktor till kräftskivan, på en 5 m lång lina mellan två stolpar. De vajar i vinden och lyser svagt. | Five paper lanterns for a crayfish party, on a 5 m line between two posts. They sway in the wind and glow faintly.
+Kraftlyktor_Lina | Samma lyktor på lina utan stolpar, att hänga mellan hus eller träd. | The same lanterns on a line without posts, to hang between houses or trees.
+Kraftlykta_1 | En ensam kräftskivelykta, randig i rött och grönt. | A single crayfish party lantern, striped in red and green.
+Kraftlykta_2 | En ensam lykta med en farbror. | A single lantern with an old man's face.
+Kraftlykta_3 | En ensam lykta med en måne som blinkar med ena ögat. | A single lantern with a winking moon.
+Kraftlykta_4 | En ensam lykta med en gumma. | A single lantern with an old lady's face.
+Kraftlykta_5 | En ensam lykta med blå ränder. | A single lantern with blue stripes.
 == Kyrkogården | Churchyard
 Gravsten_01 | Hög gravsten i svart granit med blommor. Alla namn är påhittade. | Tall black granite headstone with flowers. All names are made up.
 Gravsten_02 | Grå gravsten med rosa blommor. | Grey headstone with pink flowers.
@@ -147,6 +158,14 @@ Kyrkogardsmur_Horn | Hörn eller avslutning till muren. | Corner or end piece fo
 Kyrkogrind | Järngrind mellan två stenstolpar. Båda bladen går att öppna. | Iron gate between two stone posts. Both leaves open.
 Vattenpost | Grön vattenpost med stenho och vattenkanna. | Green water pump with a stone trough and a watering can.
 Kannstall | Ställ med vattenkannor till låns. | Rack with watering cans to borrow.
+Gravlykta_Jarn | Gravlykta i gjutjärn, släckt. | Cast-iron grave lantern, unlit.
+Gravlykta_Jarn_Tand | Samma gjutjärnslykta, tänd. Ljuset är svagt, saknar skuggor och släcks på avstånd. | The same cast-iron lantern, lit. The light is dim, casts no shadows and turns off at a distance.
+Gravlykta_Rund | Rund gravlykta i mässing, släckt. | Round brass grave lantern, unlit.
+Gravlykta_Rund_Tand | Samma mässingslykta, tänd. | The same brass lantern, lit.
+Gravljus_Vitt | Vitt gravljus, släckt. | White grave candle, unlit.
+Gravljus_Vitt_Tand | Samma vita gravljus, tänt. | The same white grave candle, lit.
+Gravljus_Rott | Rött gravljus, släckt. | Red grave candle, unlit.
+Gravljus_Rott_Tand | Samma röda gravljus, tänt. | The same red grave candle, lit.
 == Torget | Market square
 Torg_Residensstaden | Färdigt stort torg med staty, fontän, lindar, lyktor och torgstånd, 128 x 52 m. Utan stenläggning. Varje del kan flyttas för sig. | Ready-made large square with statue, fountain, lime trees, lamps and market stalls, 128 x 52 m. Without paving. Each part can be moved on its own.
 Torg_Residensstaden_Sten | Samma torg med stenläggning av smågatsten. Kräver plan mark. | The same square with cobbled paving. Needs flat ground.
@@ -188,8 +207,12 @@ Brunn | Gammal brunn i natursten med trälock och pump. | Old stone well with a 
 Langbord | Dukat långbord med bänkar, för fest på byn. | Long table laid for a village party, with benches.
 Vindskydd | Vindskydd av timmer. Öppningen är framsidan. | Log lean-to shelter. The opening is the front.
 Eldstad | Eldstad med stenar och stockar att sitta på. | Fire pit with stones and logs to sit on.
+Skogstroll | Skogstroll: rotvälta kring ett mossigt block där man anar ett ansikte. Drygt 2 m högt. | Forest troll: a tangle of roots around a mossy boulder with the hint of a face. Just over 2 m high.
+Vardkas | Vårdkas av resta stockar, cirka 4,6 m hög. Otänd. | Beacon pyre of upright logs, about 4.6 m high. Unlit.
+Vardkas_Brinner | Samma vårdkas som brinner, med rök, ljus och ljud. | The same beacon pyre burning, with smoke, light and sound.
 Badbrygga | Badbrygga med stege och livboj. Ställ den vid strandkanten. | Swimming jetty with a ladder and lifebuoy. Place it at the shoreline.
 Ankare | Gammalt ankare på stenar. | Old anchor on stones.
+Kummel | Vitkalkat stenröse som sjömärke, drygt 2 m högt. | Whitewashed stone cairn used as a sea mark, just over 2 m high.
 Natstall | Ställ med fiskenät på tork. | Rack with fishing nets hung to dry.
 == Blomurnor och rabatter | Flower urns and flower beds
 Blomurna_Pense | Grön gjutjärnsurna med penséer, för våren. | Green cast-iron urn with pansies, for spring.
