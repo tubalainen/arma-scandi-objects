@@ -57,7 +57,7 @@ def ruinen():
     for a, b, c, d in ((-IX, IX, -IZ, RZ - T), (-IX, -1.45, RZ - T, IZ), (1.45, IX, RZ - T, IZ)): lada(a, b, c, d, F0 - .06, F0, "golv_furu", 0, uv=lambda V: (V[0] / .55, V[1] / .55))
     kol(-BX, BX, -NZ, RZ, -.6, F0, "concrete"); [kol(*sorted((s * RX, s * BX)), RZ, NZ, -.6, F0, "concrete") for s in (-1, 1)]; B_ = [(r, a, b, h, l, ute.PLAN[r]) for r, a, b, h, l in VAG]
     for i, (a, b) in enumerate(((-RX, -.70), (.70, RX))): B_.append(("n", a, b, F0 + (1.5, .9)[i], .12, RZ))
-    for i in range(3): a = RZ + i * (NZ - RZ) / 3; B_ += [("o", a, a + (NZ - RZ) / 3, F0 + 1.3 - .2 * i, .1, -RX), ("v", a, a + (NZ - RZ) / 3, F0 + .7 + .25 * i, -.1, RX)]
+    for i in range(3): D_ = (NZ - .012 - RZ) / 3; a = RZ + i * D_; B_ += [("o", a, a + D_, F0 + 1.3 - .2 * i, .1, -RX), ("v", a, a + D_, F0 + .7 + .25 * i, -.1, RX)]
     for r, a, b, h, lut, pl in B_:
         m = (a + b) / 2; w = pl in (RZ, RX, -RX) or any(f[0] < m < f[1] for f in FALT.get(r, ()))
         with vid(r, pl):
