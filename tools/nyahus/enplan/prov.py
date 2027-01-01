@@ -28,7 +28,7 @@ S, fel = [], 0
 for n, *p in [*P.INNE, *P.PYNT]:
     b = lada(n, *p)
     if b is None:
-        if "Gardin" not in n and "Plafond" not in n: print("utan mått:", n)
+        if not any(q in n for q in ("Gardin", "Plafond", "Handdukar")): print("utan mått:", n)
         continue
     S.append((n.split("/")[-1], *b))
 RUM = {k: v for k, v in P.RUM.items()}
