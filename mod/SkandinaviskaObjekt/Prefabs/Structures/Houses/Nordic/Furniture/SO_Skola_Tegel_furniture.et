@@ -1886,7 +1886,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{9595166EBACE70D7}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Steffe.et" {
    ID "F2CDAA142E65CC30"
-   coords 22.6567 5.9621 1.0291
+   coords 22.860 5.962 1.029
    angles 0 180 -5.9
    scale 0.625
   }
@@ -1958,7 +1958,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{949AE81F39AB9060}Prefabs/Structures/BuildingParts/Skola/SO_Skola_Text_P_Wojtek.et" {
    ID "53D0F41D396FD808"
-   coords -17.1784 2.4854 -1.244
+   coords -17.050 2.920 -1.244
    angles 0 0 10.8
    scale 0.446
   }
@@ -2706,8 +2706,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et" {
    ID "900AA7C2878A7EE7"
-   coords 3.179 0.900 4.064
-   angles 0 270 0
+   coords 3.171 0.900 4.794
+   angles 0 180 0
   }
   GenericEntity : "{126A36C977619D4F}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Matsal.et" {
    ID "8621E7B39E418E1E"
@@ -2872,8 +2872,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et" {
    ID "ADCA396B2A341739"
-   coords 6.449 0.900 -4.386
-   angles 0 270 0
+   coords 6.441 0.900 -3.656
+   angles 0 180 0
   }
   GenericEntity : "{DB56577F30DE9129}Prefabs/Props/Furniture/Table_02.et" {
    ID "6EE1C83C7B6FBE19"

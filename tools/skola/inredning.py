@@ -24,6 +24,7 @@ EGNA = json.loads((HERE / "mobler.json").read_text(encoding="utf-8"))
 FRI = 4.66
 
 
+FRAM = {"Fridge_01": -90}          # kylskåpets dörr sitter åt modellens +x, inte +z som på de andra möblerna
 def rot(x, z, yaw):
     t = math.radians(yaw); return x * math.cos(t) + z * math.sin(t), -x * math.sin(t) + z * math.cos(t)
 
@@ -84,7 +85,7 @@ class Skola:
 
     def v(self, f, r, n, sida, langs, h=0., bak=False, luft=.012, prova=False):
         """ryggen mot rummets vägg: sida V Ö N S, langs = mitt längs väggen; bak: framsidan mot väggen (skrivbord man sitter vid)"""
-        a, b, c, d = self.ruta(f, r); yaw = {"V": 90, "Ö": 270, "N": 180, "S": 0}[sida]; yy = (yaw + 180 * bak) % 360
+        a, b, c, d = self.ruta(f, r); yaw = {"V": 90, "Ö": 270, "N": 180, "S": 0}[sida]; yy = (yaw + 180 * bak + FRAM.get(n, 0)) % 360
         q = self.lada("SO_Skola_" + n if "SO_Skola_" + n in EGNA else n, 0, 0, 0, yy)
         x = {"V": a + luft - q[0], "Ö": b - luft - q[1]}.get(sida, langs - (q[0] + q[1]) / 2); z = {"S": c + luft - q[4], "N": d - luft - q[5]}.get(sida, langs - (q[4] + q[5]) / 2)
         if prova:

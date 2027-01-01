@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import sitter as S  # noqa: E402,E401
-FAST = re.compile(r"Radiator|Sink|Faucet|dorr$|Fonster|Brandslack|tavla$|CoatRack|Stove|ControlPanel|NetHanger|_Base$|AnimalHide|Pratare")
+FAST = re.compile(r"Radiator|Sink|Faucet|dorr$|Fonster|Brandslack|tavla$|CoatRack|Stove|ControlPanel|NetHanger|_Base$|AnimalHide|Pratare|Vice|Stepladder|_Kon$|SackUniversal")
 MOD = S.ROOT / "mod/SkandinaviskaObjekt"; sys.stdout.reconfigure(encoding="utf-8"); FIL = S.ROOT / "tools/vaggsaker/rattat.json"; J = json.loads(FIL.read_text(encoding="utf-8"))
 PRE = {f: f.read_text(encoding="utf-8").replace("\r", "") for f in (MOD / "Prefabs").rglob("SO_*.et")}; n = 0
 for hus in sys.argv[1].split(","):
@@ -13,6 +13,8 @@ for hus in sys.argv[1].split(","):
         gid = x["vag"][-1]
         if FAST.search(x["namn"]) or gid in klara: continue
         F = [(f, t) for f, t in PRE.items() if f'ID "{gid}"' in t and x["vag"][1] and hus[3:].split("_")[0] in f.name]; far = D[tuple(x["vag"][:-1])]
+        if len(F) > 1: F = [q for q in F if hus[3:] in q[0].name]                                                       # Garage_Gul och Garage_Vit har samma ID:n
+        if "Box" in x["namn"] and hus == "SO_Lanthandel_01": continue                                                   # står på lagerhyllans reglar, strålarna går mellan dem
         if len(F) != 1: print("  ?", hus, x["namn"], f"{g * 100:.1f} cm över {under}", x["t"].round(2).tolist(), "finns i", len(F), "filer"); continue
         f, t = F[0]; i = t.index(f'ID "{gid}"'); ind = re.search(r"[ \t]*$", t[:i])[0]; m = re.compile(r"^" + ind + r"coords (.+)$", re.M).search(t, i); slut = t.find("\n" + ind[:-1] + "}", i)
         if not m or m.start() > slut: print("  ?", hus, x["namn"], gid, "har inget eget läge"); continue
