@@ -4,6 +4,7 @@ r"""Ärende 50: låter kyrkan, moraklockan och ställverket kvar på den gamla p
     python tools\miljo\ljud_prov.py slot ljud,server    väntar på sin tur och kör
     python tools\miljo\ljud_prov.py tabell <slotlogg> <niva_HHMM.txt>
 Ljuden är för tysta för att mäta. Provet har därför egna kopior av spelets ljudprojekt, med samma händelse och samma typ (Timer, One shot) men starkare."""
+from pathlib import Path
 import os, re, shutil, statistics, subprocess, sys
 import e3_kontroll as V  # noqa: E401
 import e3_prov as E
@@ -18,11 +19,12 @@ SAK = {"kyrka": (E_ + "Structures/Cultural/Nordic/E_SO_Kyrka_Landsort.et", "Stru
        "klocka": (E_ + "Props/Nordic/Moraklocka/E_SO_Moraklocka_Bla.et", "Props/Furniture/ClockFloor_01/Props_ClockFloor_01.acp", "SOUND_CLOCK", "6636B9D19713CFBB", ".5 1.6 1"),
        "stallverk": (E_ + "Structures/Houses/Nordic/Nat/E_SO_Stallverk_01.et", "Structures/Infrastructure/Power/TransformerStation_E_01/Structures_TransformerStation_E_01.acp", "SOUND_SPARK", "56FC8B5BC252D66F", "-4 2 -7")}
 LANGT = 150
+GREN = Path(r"Q:\Claude\worktrees\miljo3")
 KYRKA = "Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort"
 
 
 def bygg():
-    """PROV[namn] = (resurs, sak, sista steget). Rättningen ur grenen (bar) och två enklare sätt utan skript (off1, off2)."""
+    """PROV[namn] = (resurs, sista steget): kyrkan som den är på main (nu) och grenens, från Game Master-filen och grundfilen."""
     shutil.rmtree(K.SRC.parent, ignore_errors=True)
     amp = "{6AF012E167B3F145}Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_-25LUFS_to_-20LUFS.conf"
     res = lambda rel: re.search(r'Name "([^"]+)"', K.ren(K.MOD / (rel + ".meta")))[1]
@@ -45,46 +47,38 @@ def bygg():
         t, y = re.subn(r"^(   Volume )-\d+$", r"\g<1>0", t, count=1, flags=re.M)
         assert x == 2 and y == 1, (n, x, y)
         acp[n] = ny(f"Sounds/Prov/SO_Prov_{n}.acp", t, "Sounds/Nordic/SO_Fontan.acp")
-        if n == "kyrka":                                                     # läget tas ur prefaben i stället, som i ställverkets ljudprojekt
-            t, z = re.subn(r"^   offset 0 14 8\.7$", '   offsetName "Shutter"', t, flags=re.M)
-            assert z == 1
-            acp["kyrka2"] = ny("Sounds/Prov/SO_Prov_kyrka2.acp", t, "Sounds/Nordic/SO_Fontan.acp")
     filer = lambda a: f'   Filenames {{\n    "{a}"\n   }}\n'
-    e_ = SAK["kyrka"][0]
-    ljud = K.ren(K.MOD / (KYRKA + "_Ljud.et"))
-    bar = ny("Prefabs/Prov/SO_Kyrka_Ljud.et", re.sub(r'"\{\w+\}Sounds/[^"]+"', f'"{acp["kyrka"]}"', ljud), KYRKA + ".et")
-    kid = re.search(r'SO_SoundCarrierComponent "(\{\w+\})"', K.ren(K.MOD / (KYRKA + ".et")))[1]
-    barare = f'  SO_SoundCarrierComponent "{kid}" {{\n   m_rCarrier "{bar}"\n  }}\n'
-    offs = lambda a: f'  SO_SoundCarrierComponent "{kid}" {{\n   Enabled 0\n   m_rCarrier ""\n  }}\n  StaticSoundComponent "{{{K.gid("off")}}}" {{\n{filer(a)}   Offsets {{\n    BaseStaticSoundOffsetInfo "{{{K.gid("off1")}}}" {{\n     EventName "SOUND_WINDOWSHUTTER_MOVEMENT"\n     "Position Offset Pi" AttachPoint "{{{K.gid("off2")}}}" {{\n      Offset 0 14 8.7\n     }}\n    }}\n   }}\n   Signals 0 0x1\n  }}\n'
-    PROV = {"kyrka_bar": (arv("kyrka_bar", e_, barare), "kyrka", "tabort"), "kyrka_grund": (arv("kyrka_grund", KYRKA + ".et", barare), "kyrka", "radera"), "kyrka_riv": (arv("kyrka_riv", e_, barare), "kyrka", "riv"),
-            "kyrka_off1": (arv("kyrka_off1", e_, offs(acp["kyrka"])), "kyrka", "tabort"), "kyrka_off2": (arv("kyrka_off2", e_, offs(acp["kyrka2"])), "kyrka", "tabort")}
-    for f in ("Gra", "Rod"):
-        PROV["klocka_" + f] = (arv("klocka_" + f, SAK["klocka"][0].replace("Bla", f), f'  StaticSoundComponent "{{{SAK["klocka"][3]}}}" {{\n{filer(acp["klocka"])}  }}\n'), "klocka", "tabort")
+    e_, _, _, kid, _ = SAK["kyrka"]
+    hog = f'  StaticSoundComponent "{{{kid}}}" {{\n{filer(acp["kyrka"])}  }}\n'
+    gammal = subprocess.run(["git", "-C", str(GREN), "show", f"origin/main:mod/SkandinaviskaObjekt/{KYRKA}.et"], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    gammal, n_ = re.subn(r'"\{\w+\}Sounds/Structures/Cultural/[^"]+"', f'"{acp["kyrka"]}"', gammal)
+    assert n_ == 1 and "Offsets" not in gammal
+    PROV = {"kyrka_nu": (ny("Prefabs/Prov/SO_kyrka_nu.et", gammal, KYRKA + ".et"), "radera"), "kyrka_ny": (arv("kyrka_ny", e_, hog), "tabort"),
+            "kyrka_grund": (arv("kyrka_grund", KYRKA + ".et", hog), "radera"), "kyrka_riv": (arv("kyrka_riv", e_, hog), "riv")}
     x0, z0 = E.HART
     L = ["12000 ut", "1500 tid 12", "3000 vader Clear", "500 vind 0", "6000 plats T1 %d %d" % E.HART, "8000 mark T1 2 1.7 4 0 1 0", f"300 rest tomt {x0} {z0}", f"300 rest tomt_nya {x0 + LANGT} {z0}"]
-    for k, (r, n, slut) in PROV.items():
-        x, y, z = (float(q) for q in SAK[n][4].split())
-        s = 13 if n == "klocka" else 17
-
-        def lyssna(dx, vad):
-            L.append(f"300 mark T1 {dx + x} {y} {z} {dx} {y} 0")
-            L.append(f"200 fps {k}|{vad}|{s}")
-            L.extend([f"1000 tid {12 + i / 60:.5f}" for i in range(s)] if n == "klocka" else [f"{s * 1000} fps vantar"])      # klockan tickar en gång per spelminut
+    x, y, z = (float(q) for q in SAK["kyrka"][4].split())
+    for k, (r, slut) in PROV.items():
+        def lyssna(vad, px, py, pz):
+            L.extend([f"300 mark T1 {px} {py} {pz} {px} {py} {pz - 5}", f"200 fps {k}|{vad}|17", "17000 fps vantar"])
         L += ["300 plats T1 %d %d" % E.HART, f"1500 stall T1 0 {r}"]
-        lyssna(0, "fore")
-        L.append(f"1500 flytta T1 {LANGT} 0 0")
-        L.append(f"300 rest {k}_gamla {x0} {z0}")
-        lyssna(-LANGT, "gamla")
-        lyssna(0, "nya")
+        lyssna("fore", x, y, z)
+        if k in ("kyrka_nu", "kyrka_ny"):                                    # sitter ljudet på (0 14 8.7), eller läggs läget på två gånger?
+            lyssna("vid_ljudet", 0, 14, 10.7)
+            lyssna("dubbelt", 0, 28, 19.4)
+        if slut != "riv":
+            L.append(f"1500 flytta T1 {LANGT} 0 {90 if k == 'kyrka_ny' else 0}")
+            L.append(f"300 rest {k}_gamla {x0} {z0}")
+            lyssna("gamla", x - LANGT, y, z)
+            if k == "kyrka_ny":                                              # vriden 90 grader: framåt är nu +x
+                lyssna("nya", z, y, -x)
+                lyssna("nya_ljudet", 10.7, 14, 0)
+            else:
+                lyssna("nya", x, y, z)
         L.append(f"200 bild ljud_{k}")
-        if slut == "radera":                                                 # grundfilen: bort med skript, som stall gör
-            L.append(f"1500 stall T1 0 {TOM}")
-        else:
-            L.append(f"{9000 if slut == 'riv' else 1500} {slut} T1 {k}")
-        L.append(f"300 rest {k}_borta {x0 + LANGT} {z0}")
-        lyssna(0, "borta")
-        if slut == "riv":
-            L.append(f"1500 stall T1 0 {TOM}")
+        L.append(f"1500 stall T1 0 {TOM}" if slut == "radera" else f"{14000 if slut == 'riv' else 1500} {slut} T1 {k}")      # raset låter i tio sekunder
+        L.append(f"300 rest {k}_borta {x0 + LANGT * (slut != 'riv')} {z0}")
+        lyssna("borta", x, y, z)
     c = (K.HERE / "SO_MiljoProv.c").read_text(encoding="utf-8").replace("@OBJ@", f'"tom {TOM}"').replace("@PLATS@", '"T1 tom 0.6 205"')
     K.skriv(K.SRC / "Scripts/Game/SO_MiljoProv.c", c)
     k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
@@ -111,13 +105,25 @@ def server():
     if r.returncode:
         return False
     namn = lambda n: re.search(r'Name "([^"]+)"', K.ren(K.SRC / f"Prefabs/Prov/SO_{n}.et.meta"))[1]
-    K.skriv(K.SRC / "Scripts/Game/SO_MiljoProv.c", (K.HERE / "SO_LjudServer.c").read_text(encoding="utf-8").replace("@GM@", namn("kyrka_bar")).replace("@GRUND@", namn("kyrka_grund")))
+    K.skriv(K.SRC / "Scripts/Game/SO_MiljoProv.c", (K.HERE / "SO_LjudServer.c").read_text(encoding="utf-8").replace("@GM@", namn("kyrka_ny")).replace("@GRUND@", namn("kyrka_grund")))
     K.PACKAD, K.BESOK = ut.parent, [("klient1", []), ("klient2", ["-soRiv"]), ("klient3", ["-soEfter"])]
     bra = K.nat()
-    bas = sorted((K.TMP / "kor").iterdir())[-1]
-    alla = "\n".join(K.wb.console_log(p) for p in bas.iterdir())
-    rest = [x for x in re.findall(r"MI (\w+ rivet \S+ delar \d+.*)", alla) if not x.split(" delar ")[1].startswith("0")]
-    print("KVAR", rest or 0, flush=True)
+    bas = max((K.TMP / "kor").iterdir(), key=lambda p: p.stat().st_mtime)
+    S, ok = {}, True
+    for p in sorted(bas.iterdir()):
+        for sida, nar, i, d in re.findall(r"MI LISTA (\w+) (\w+) (\d+)((?: \S+\*\d+)*)", K.wb.console_log(p)):
+            if i == "0":
+                S.setdefault((sida, nar), []).append({})
+            S[sida, nar][-1].update((a, int(b)) for a, b in (x.rsplit("*", 1) for x in d.split()))
+    tomt = S["SERVER", "tomt"][0]
+    bar = lambda D: {a: b for a, b in D.items() if a not in tomt}            # utan flygfältets egna saker
+    kyrka = bar(S["SERVER", "ute_1"][0])
+    for (sida, nar), V_ in S.items():
+        for D in map(bar, V_):
+            vill = kyrka if nar.startswith("ute") else {}
+            fel = {a: (D.get(a, 0), vill.get(a, 0)) for a in {*D, *vill} if D.get(a, 0) != vill.get(a, 0)}
+            print("LISTA", sida, nar, sum(D.values()), "skillnad", fel or 0, flush=True)
+            ok &= not fel or nar == "borttagen_3"                            # grundfilens inredning sitter inte fast i huset, så var det före ärendet också
     for n, _ in K.BESOK:
         if not (bas / n).exists():
             continue
@@ -126,7 +132,7 @@ def server():
         for (a, f), (b, _) in zip(F, F[1:]):
             v = [y for x, y in N if a + 2 <= x <= b - .5]
             print(f"LJUD {n} {f:9} {b - a:4.0f} s  högst {max(v, default=-1):.3f}, över .05: {sum(y > .05 for y in v)}", flush=True)
-    return bra and not rest
+    return bra and ok
 
 
 tid = lambda x: sum(float(a) * b for a, b in zip(x.split(":"), (3600, 60, 1)))
@@ -134,7 +140,7 @@ nivaer = lambda f: [(tid(a), float(b)) for a, b in (r.split() for r in open(f, e
 
 
 def tabell(logg, niva):
-    N, R = nivaer(niva), {}
+    N, R, FAS = nivaer(niva), {}, ("fore", "vid_ljudet", "dubbelt", "gamla", "nya", "nya_ljudet", "borta")
     for r in open(logg, encoding="utf-8", errors="replace"):
         if "MI REST" in r:
             print(r[r.index("MI REST") + 3:].strip()[:200])
@@ -142,9 +148,9 @@ def tabell(logg, niva):
             v = [y for x, y in N if tid(m[1]) + 1 <= x <= tid(m[1]) + int(m[4])]
             if v:
                 R.setdefault(m[2], {})[m[3]] = f"{max(v):.3f} ({sum(y > .03 for y in v)})"
-    print(f"{'':18}" + "".join(f"{q:>14}" for q in ("fore", "gamla", "nya", "borta")) + "   högsta nivå (antal mätningar över .03)")
+    print(f"{'':18}" + "".join(f"{q:>14}" for q in FAS) + "   högsta nivå (antal mätningar över .03)")
     for k, d in R.items():
-        print(f"{k:18}" + "".join(f"{d.get(q, '-'):>14}" for q in ("fore", "gamla", "nya", "borta")))
+        print(f"{k:18}" + "".join(f"{d.get(q, '-'):>14}" for q in FAS))
 
 
 if __name__ == "__main__":

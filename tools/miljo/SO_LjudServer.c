@@ -9,6 +9,7 @@ class SO_MiljoProv
 	static const ref array<string> FAS = {"har", "borta", "tillbaka", "ingen"};
 	static bool s_bStart;
 	static bool s_bKlar;
+	static bool s_bSett;
 	static int s_iFas;
 	static int s_iBesok;
 	static int s_iNu = -1;
@@ -35,17 +36,33 @@ class SO_MiljoProv
 		return true;
 	}
 
-	static void Antal(string sida, string nar, string namn, int i)
+	static void Lista(string sida, string nar, int i)		// alla modeller inom 25 m, namn*antal, tolv namn per rad
 	{
 		s_aFunna.Clear();
 		GetGame().GetWorld().QueryEntitiesBySphere(P(i), 25, Samla);
-		string r;
-		foreach (int k, IEntity e : s_aFunna)
+		map<string, int> m = new map<string, int>();
+		foreach (IEntity e : s_aFunna)
 		{
-			if (nar == "rivet" && k < 12)
-				r += " " + FilePath.StripPath(e.GetVObject().GetResourceName());
+			string n = FilePath.StripPath(e.GetVObject().GetResourceName());
+			n.Replace(" ", "_");
+			int a = 0;
+			m.Find(n, a);
+			m.Set(n, a + 1);
 		}
-		Say(sida + " " + nar + " " + namn + " delar " + s_aFunna.Count().ToString() + r);
+		string r;
+		int rad;
+		for (int k = 0; k < m.Count(); k++)
+		{
+			r += " " + m.GetKey(k) + "*" + m.GetElement(k).ToString();
+			if (k - k / 12 * 12 == 11)
+			{
+				Say("LISTA " + sida + " " + nar + " " + rad.ToString() + r);
+				rad++;
+				r = "";
+			}
+		}
+		if (r != "" || rad == 0)
+			Say("LISTA " + sida + " " + nar + " " + rad.ToString() + r);
 	}
 
 	static int Var()
@@ -66,15 +83,15 @@ class SO_MiljoProv
 	static void Rakna(string sida)
 	{
 		int v = Var();
-		if (v == 1)
-		{
-			Antal(sida, "flyttat", "kyrka", 1);
-			Antal(sida, "rivet", "gamla_platsen", 0);
-		}
-		else if (v == 3)
-			Antal(sida, "rivet", "kyrka", 0);
+		string b = "_" + s_iBesok.ToString();
+		if (sida != "SERVER")
+			b = "_" + sida.Substring(6, 1);
+		if (v == 3)
+			Lista(sida, "borttagen" + b, 0);
 		else
-			Antal(sida, "ute", "kyrka", v);
+			Lista(sida, "ute" + b, v);
+		if (v == 1)
+			Lista(sida, "gamla" + b, 0);
 	}
 
 	static void StallUt(ResourceName res)
@@ -117,7 +134,9 @@ class SO_MiljoProv
 		if (s_iFas == 0)
 			s_iBesok++;
 		s_iFas++;
-		if (s_iFas == 5 && s_iBesok == 1)
+		if (s_iFas == 4 && s_iBesok == 1)
+			Lista("SERVER", "tomt", 0);
+		else if (s_iFas == 5 && s_iBesok == 1)
 			StallUt(GM);
 		else if (s_iFas == 12)
 			Gubbe(sp[0]);
@@ -181,7 +200,9 @@ class SO_MiljoProv
 			s_iNu = v;
 			s_iSedan = nu;
 			Say("FAS " + jag + " " + FAS[v]);
-			GetGame().GetCallqueue().CallLater(Rakna, 4000, false, jag);
+			if (v != 3 || s_bSett)
+				GetGame().GetCallqueue().CallLater(Rakna, 4000, false, jag);
+			s_bSett = s_bSett || v != 3;
 			GetGame().GetCallqueue().CallLater(Say, 5000, false, "shot " + jag + "_" + FAS[v]);
 			return;
 		}
