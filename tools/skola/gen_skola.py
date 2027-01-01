@@ -448,5 +448,8 @@ stopp = list(fel)                                        # de riktiga ytorna, ä
 for hus in ("SO_Skola_Tegel", "SO_Skola_Tegel_UtanKlotter"):
     f = krock.kontroll(hus); stopp += [f"{hus}: {' '.join(map(str, x))}" for x in f]; print(f"KROCK {hus}: {len(f)} ställen")
     f = sitter.prova(hus); stopp += [f"{hus}: {' '.join(map(str, x))}" for x in f]; print(f"SITTER {hus}: {len(f)} ställen")          # på dörrlist, utanför kanten, svävar, skyms, framför fönster
+import klotterkoll  # noqa: E402
+_S, _L = klotterkoll.las(); _f = [(k["namn"], klotterkoll.framfor(_S, k, k["tlo"], k["thi"])) for k in _L]; _f = [x for x in _f if x[1]]       # klottret mot hyllor, skåp, skyltar och annat klotter
+stopp += [f"klotter skymt: {n} av {v}" for n, v in _f]; print(f"KLOTTER: {len(_L)} texter, {len(_f)} skymda")
 if stopp:
     raise SystemExit("STOPP, saker skär i varandra eller står i vägen:\n" + "\n".join(stopp))

@@ -153,15 +153,15 @@
   "C16EAD3A112898B8": {
    "namn": "SO_Skola_Text_P_MNilsson",
    "hus": "SO_Skola_Tegel",
-   "varfor": "sockeln",
-   "till": "20 1.4 5.36",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "25.5 1.2 5.375",
    "fran": "20.000 1.200 5.360"
   },
   "ECFD8E721519F50D": {
    "namn": "SO_Skola_Text_P_Affe",
    "hus": "SO_Skola_Tegel",
-   "varfor": "sockeln",
-   "till": "3 1.45 5.36",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "3 1.35 5.371",
    "fran": "3.000 1.200 5.360"
   },
   "359AF0A2DABC3AFD": {
@@ -188,8 +188,8 @@
   "21DC676D9C8FA055": {
    "namn": "SO_Skola_Text_P_Papa",
    "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "2.0928 2.132 1.028",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "2.343 2.132 1.034",
    "fran": "1.500 2.225 1.040"
   },
   "B0394C27A501A162": {
@@ -202,15 +202,15 @@
   "B88883AE8CF92A97": {
    "namn": "SO_Skola_Text_P_Potatosmoose",
    "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "-16.4947 9.362 1.015",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "-16.745 9.062 1.034",
    "fran": "-15.750 9.272 1.020"
   },
   "4FF8037A0943C583": {
    "namn": "SO_Skola_Text_P_Celty",
    "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "-1.3473 9.4146 1.028",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "-1.597 9.415 1.034",
    "fran": "0.000 9.497 1.040"
   },
   "6955915A58F0EC8F": {
@@ -230,8 +230,8 @@
   "965479B7E272A1B9": {
    "namn": "SO_Skola_Text_P_Zydur",
    "hus": "SO_Skola_Tegel",
-   "varfor": "satt inne i väggen",
-   "till": "22.75 2.678 -1.202",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "22.5 2.678 -1.245",
    "fran": "22.750 2.558 -1.220"
   },
   "3B16A85FE1EA6994": {
@@ -300,8 +300,8 @@
   "B31BEB7DDF211FA9": {
    "namn": "SO_Skola_Text_P_Korkza",
    "hus": "SO_Skola_Tegel",
-   "varfor": "spolröret",
-   "till": "-13.9986 5.7266 -1.48",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "-15.999 5.627 -1.48",
    "fran": "-13.800 5.750 -1.480"
   },
   "1FF0220896E185C7": {
@@ -374,6 +374,48 @@
    "varfor": "krukväxten",
    "till": "23.282 3.288 1.244",
    "fran": "23.282 2.988 1.244"
+  },
+  "FEBE26C6C4A7BF21": {
+   "namn": "SO_Skola_Text_P_Rorik",
+   "fran": "13.000 9.350 2.300",
+   "till": "13.011 9.55 2.3",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "F2CDAA142E65CC30": {
+   "namn": "SO_Skola_Text_P_Steffe",
+   "fran": "22.860 5.962 1.029",
+   "till": "22.61 5.662 1.034",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "BD06EA5208E2C04B": {
+   "namn": "SO_Skola_Text_P_Urkraft",
+   "fran": "22.750 5.633 -1.220",
+   "till": "22.5 5.633 -1.245",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "86F9FF4E121D75FD": {
+   "namn": "SO_Skola_Text_P_Sharkie",
+   "fran": "22.750 9.487 -1.220",
+   "till": "22.5 9.487 -1.245",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "53D0F41D396FD808": {
+   "namn": "SO_Skola_Text_P_Wojtek",
+   "fran": "-17.050 2.920 -1.244",
+   "till": "-14.05 2.72 -1.245",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "DAE92E53590947E7": {
+   "namn": "SO_Skola_Text_Tubalainen",
+   "fran": "-19.000 1.250 -7.280",
+   "till": "-19 1.15 -7.28",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "4345ABB2D55AAD08": {
+   "namn": "SO_Skola_Text_Anton",
+   "fran": "-25.000 2.200 1.020",
+   "till": "-25.5 2.2 1.034",
+   "varfor": "skymt av hylla, skåp eller fönster"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et": {
