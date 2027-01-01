@@ -36,7 +36,7 @@ def ref(p):
     return f"{{{R[p]}}}{p}" if p in R else imod(p)
 
 
-INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_tputs", "Bst_tband", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
+INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_tputs", "Bst_tband", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat", "Loge_linne", "Loge_lgolv")
 
 
 def dov(c, tx):

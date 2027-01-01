@@ -4,7 +4,7 @@ R, P = "Prefabs/Props/Nordic/Redskap/", "Prefabs/Props/"
 V = -12.005                                                                                    # västra väggen, inåt
 RED = lambda f, d, dy=.03: (f, V + .030, dy, -4.6 - d, 90)                                       # d = pinnparets plats på brädan
 INNE = [
-    ("Redskapsbrada", V, 0, -4.6, 90), ("Repkrokar", V, 1.75, -1.75, 90), ("Bst_Stege", V, 2.15, -4.6, 90), ("Brador", V, 0, -6.75 + 8.6, 90), ("Verk_Oljefat", 5.36, 0, -7.58, 20),
+    ("Redskapsbrada", V, 0, -4.6, 90), ("Repkrokar", V, 1.75, -1.75, 90), ("Bst_Stege", V, 2.15, -4.6, 90), ("Brador", V, 0, 1.43, 90), ("Verk_Oljefat", 5.36, 0, -7.58, 20),
     ("Bst_Pall", 5.55, 0, 7.50, 4),
     ("Verk_Skylt_Rokning", 6.655, 1.85, -.72, 270), ("Bst_Brandslackare", 6.655, .55, -.72, 270), ("Verk_Skylt_Rokning", -6.35, 1.85, 8.045, 180),
     ("Verk_Verktygstavla", 11.235, 1.12, -4.85, 270), ("Bst_Klocka", 9.25, 2.28, -.242, 180), ("Fyr_Rockar", 10.45, 0, -.235, 180), ("Verk_Kalender", 7.072, 1.72, -5.50, 90),

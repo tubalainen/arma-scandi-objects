@@ -8,7 +8,7 @@ s = borja((1100, 680) if PROV else (1920, 1200), 24 if PROV else 96, .85, .55); 
 fy, vk, bs = (lambda n: egetmat("SO_Loge_" + n + "_x")), (lambda n: egetmat("SO_Verk_" + n + "_x")), (lambda n: egetmat("SO_Bst_" + n + "_x"))
 try: import plan
 except ModuleNotFoundError: plan = None
-LAG = {"EXT_Roof": ("lsock", "lplat", "lplat", "lplat"), "EXT_WoodWalls": ("lrod", "lrod", "lstolpe", "lstolpe"), "EXT_Walls": ("lputs",) * 4, "INT_Walls": ("linne",) * 4, "INT_Floor": ("lgolv",) * 4, "INT_WoodWalls": ("lstolpe", "lstolpe", "lbrada", "lbrada")}
+LAG = {"EXT_Roof": ("lsock", "lplat", "lplat", "lplat"), "EXT_WoodWalls": ("lrod", "lrod", "lstolpe", "lstolpe"), "EXT_Walls": ("lputs",) * 4, "INT_Walls": ("linne",) * 4, "INT_Floor": ("lstolpe", "lgolv", "lgolv", "lgolv"), "INT_WoodWalls": ("lstolpe", "lstolpe", "lbrada", "lbrada")}
 
 
 def stomme(o):

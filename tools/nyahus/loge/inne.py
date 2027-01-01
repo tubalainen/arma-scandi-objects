@@ -43,10 +43,10 @@ def svarv_ring(x, y, z, r=.017): n = nn(14, 8); ror([(x + r * cos(t), y, z + r *
 
 def brador():
     """Virkesrester staplade på två strön längs väggen."""
-    for x in (-1.1, 1.0): lada(x - .04, x + .04, .05, .52, 0, .06, TR, .004, adr=1)
+    for x in (-.70, .66): lada(x - .04, x + .04, .05, .52, 0, .06, TR, .004, adr=1)
     for i, (x0, x1, y, w, z, t) in enumerate(((-1.7, 1.6, .06, .14, .06, .03), (-1.5, 1.75, .215, .14, .06, .03), (-1.65, 1.4, .37, .15, .06, .03), (-1.6, 1.3, .07, .15, .0905, .025), (-1.3, 1.65, .24, .14, .0905, .028), (-1.55, .7, .12, .14, .1195, .025), (-1.05, 1.5, .30, .12, .1195, .025))):
-        with at(0, 0, 0, rz=(.5, -.4, .3, 1.1, -.8, 1.6, -1.2)[i]): lada(x0, x1, y, y + w, z, z + t, TR, .003, adr=0)
-    kol(-1.7, 1.7, .05, .52, 0, .145, "wood")
+        with at(0, 0, 0, rz=(.5, -.4, .3, 1.1, -.8, 1.6, -1.2)[i]): lada(x0 * .60, x1 * .60, y, y + w, z, z + t, TR, .003, adr=0)
+    kol(-1.05, 1.05, .05, .52, 0, .145, "wood")
 
 
 INNE = {"Redskapsbrada": (redskapsbrada,), "Repkrokar": (repkrokar,), "Brador": (brador,)}
