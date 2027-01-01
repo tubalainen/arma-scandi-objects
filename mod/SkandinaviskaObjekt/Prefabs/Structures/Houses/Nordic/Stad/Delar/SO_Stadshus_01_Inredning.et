@@ -1277,5 +1277,9 @@ GenericEntity {
    ID "F08165B88D7E309E"
    coords -1.2 6.15 1.4
   }
+  GenericEntity : "{6E4A69C6543475D8}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Stad_B.et" {
+   ID "9C55791BC93DB6FF"
+   coords 0 0 0
+  }
  }
 }

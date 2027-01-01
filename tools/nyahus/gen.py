@@ -325,6 +325,7 @@ class Hus:
             k, x, y, z, yaw = d[:5]; n[k] = n.get(k, 0) + 1; t += s.barn(s.sak(k), f"inne:{namn}:{Path(k).stem}:{n[k]}", (x, y, z), yaw)
         for f, x, y, z, yaw in getattr(p, "ANDRA", ()): k = Path(f).stem; n[k] = n.get(k, 0) + 1; t += s.barn(imod(f"Prefabs/Props/Nordic/Forskola/{k}.et"), f"andra:{namn}:{k}:{n[k]}", (x, y, z), yaw)
         for f, x, y, z, yaw in pynt if pynt is not None else getattr(p, "PYNT", ()): k = Path(f).stem; n[k] = n.get(k, 0) + 1; t += s.barn(ref(f), f"pynt:{namn}:{k}:{n[k]}", (x, y, z), yaw)
+        sys.path.append(str(Path(__file__).resolve().parents[1] / "feedback")); import grasskydd; extra += grasskydd.barn(namn)          # inget gräs genom golvet
         return s.ut(f"{s.P}/Delar/{namn}_Inredning.et", f'GenericEntity {{\n ID "{s.gid("root:inne:" + namn)}"\n components {{\n  Hierarchy "{{{s.gid("hi:inne:" + namn)}}}" {{\n  }}\n }}\n {{\n{t}{extra} }}\n}}\n')
 
     def kedja(s, p):

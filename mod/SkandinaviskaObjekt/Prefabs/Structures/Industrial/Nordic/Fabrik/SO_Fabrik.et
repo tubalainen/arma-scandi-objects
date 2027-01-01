@@ -881,7 +881,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
        }
       }
      }
-     coords -14.792 1.639 2.55
+     coords -15.05 2.25 2.55
     }
     GenericEntity {
      ID "5CFCCAEF45406494"

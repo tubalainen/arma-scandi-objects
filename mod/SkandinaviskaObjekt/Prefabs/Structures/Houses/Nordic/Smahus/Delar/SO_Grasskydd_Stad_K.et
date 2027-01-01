@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "1127F5230A8658FF"
+ components {
+  MeshObject "{5D98C85057394660}" {
+   Object "{EC0691A4E839D08D}Assets/Structures/Houses/Nordic/Smahus/Grasskydd/SO_Grasskydd_Stad_K.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{9CD3701092D8D6B9}" {
+  }
+ }
+}

@@ -255,5 +255,9 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "C6D0DFB65CAAB7F6"
    coords -1.7 0.192 -9.3
   }
+  GenericEntity : "{223A77EDFEB232E9}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Kyrka.et" {
+   ID "4DC6D0FCCE9E3DE0"
+   coords 0 0 0
+  }
  }
 }
