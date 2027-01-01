@@ -140,6 +140,7 @@ _mps = lambda *hus: {"plats": [f"h{i} {n_} 0.5 205 {f}" for i, (n_, f) in enumer
 STEG["mpr1"] = _mps(("Fabrik", 30), ("Kyrka_Landsort", 22), ("Station_01", 24), ("Vattentorn_Tegel", 16))
 STEG["mpr2"] = _mps(("Radhus_4", 22), ("Villa60_TegelRod", 20), ("FarmHouse_E_1L01_Falu", 20), ("Polishus_SE_Villa", 20), ("Lanthandel_01", 20))
 STEG["mpr3"] = _mps(("Ladugard_01", 24), ("Maskinhall_Falu", 24), ("Bathus_01", 16), ("Verkstad_01", 20), ("Fyr_01", 16), ("Garage_Vit", 14))
+STEG["mpgarage"] = _mps(("Garage_Vit", 14), ("Garage_Gul", 14))          # fick ingen plats som sjätte hus i mpr3
 STEG["mpslut"] = _mps(("Stadshus_01", 20), ("Stadshus_02", 20), ("Kyrka_Landsort", 22), ("Maskinhall_Falu", 24), ("Ladugard_01", 20))
 # skolans och förskolans egna prov ligger i egna filer; finns samma steg i flera gäller det här
 import prov_forskola, prov_skola  # noqa: E402,E401
