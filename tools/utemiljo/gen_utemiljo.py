@@ -230,6 +230,7 @@ def child(cls, rf, key, pos, yaw=0, scale=1):
 
 def mesh(guid, model, byt, lod="", ind="  "):
     s = f'  MeshObject "{{{guid}}}" {{\n   Object "{refof(f"{A}/SO_{model}.xob")}"\n'
+    if model == "Lek_Sandlada": s += "   ClutterOccluder 1\n   ClutterOccluderClipPlane 1\n"                  # inget gräs genom sanden
     if byt:
         s += "   Materials {\n" + "".join(
             f'    MaterialAssignClass "{{{gid(f"byt:{model}:{a}:{b}")}}}" {{\n     SourceMaterial "{SLOT[model][a]}"\n     AssignedMaterial "{MF[b]}"\n    }}\n'
