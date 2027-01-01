@@ -961,6 +961,16 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - `tools\gm\run_gm.py nu uppdatera` byter inte modellen i förhandsbildens poster (`SCR_BasePreviewEntry`): kontrollera dem när en modell i ett hus bytts ut.
 - **Rendering på grafikkortet** (`tools\miljo\grafik.py`): fem äldre skript i `butik`, `bolag` och `kioskinrede` använder den nu. Jämfört före och efter 2026-12-31: samma bilder (skillnad under 1 av 255), butiksbilderna 15 s i stället för 5 min, kiosken 7 s i stället för 25 s. Systembolagets atlas packas olika vid varje bakning, så bilden och `enheter.npz` hör ihop.
 
+## Stående regel: granska bilderna själv (ägaren 2027-01-01)
+
+- "Sånt här måste du själv upptäcka när du tittar på de bilder som du tar. Kom ihåg det." (multiplikationstabellen satt på en dörrlist)
+- "Objekten ska vara väl synliga och inte vara klippta eller hänga i luften eller sitta halvvägs ut i rummet, sväva osv."
+- "Saker som ska stå på golvet ska stå på golvet/marken och inte sväva."
+- Så här: gå igenom varje bild i full storlek, rum för rum och sak för sak, innan den visas eller något kallas klart. Leta efter saker som går in i varandra, sitter på dörrlister, svävar, skymmer dörrar eller fönster, hamnar bakom skåp eller som ingen skulle ställa så i verkligheten. Mät också: `tools\feedback\sitter.py <hus>` och i skolan `tools\skola\krock.py`.
+- "Sopkorgen vid lärarbänken går in i benet på bordet." (ägaren 2027-01-01). Korgen ligger i samma modell som katedern, så ingen kontroll mellan föremål kunde se den. `tools\skola\inuti.py` (via `tools\feedback\blend.py`) jämför delarna inuti varje möbelmodell; kör den efter varje ändring i `mobler.py`/`ting.py`.
+- Skolans dörrblad är 1,315 m och karmen med lister 1,61 m. `inredning.py` räknade med 0,93 m, därför satt alla rumsskyltar och några anslag på dörrlisten.
+- `gen_skola.py` stannar om `krock.py` eller `sitter.py` hittar något, i båda varianterna.
+
 ## Skolans insida (ärende 53, B39 och B40, 2026-12-31)
 
 - Planen är `tools\skola\plan\skola_A.png`: spelets skal och innerväggar är kvar, bara möbleringen är ny. `inredning.py` placerar, `gen_mobler.py` och `mobler.py` bygger modellerna, `gen_skola.py` skriver prefaberna.
@@ -973,6 +983,9 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Högst ett spelfönster åt gången** (ägaren 2026-12-31). `tools\nyahus\mp.py` kör servern utan fönster och klienterna efter varandra, med den gemensamma spärren `tools\mpprov\fonster.py`. Figurernas egna kläder räknas inte i jämförelsen.
 - Innerdörrarna är spelets blad (`Door_Village_E_A_LEFT/RIGHT_INT_COV_B`) och rörs inte. Slitaget är ett barn till bladet (`SO_Skola_Dorrslit_V_A` på vänsterblad, `_H_B` på högerblad), samma sätt som på brandstationen. Bara en sorts slitage per dörrblad i ett hus: med två omväxlande fick klienterna den första på alla dörrar, medan servern hade båda (serverprov 2026-12-31). Skåpet `Cupboard_01_F` har skolans eget material som ärver spelets. Sett i Workbench 2026-12-31.
 - Efter ändrad möblering: kör `gen_skola.py`, sedan `slit.py plan .tmp\sk\rum\hus.npz`, bygg om `Slitage_0-2`, sedan generatorn igen.
+- **Möblerna mot huset (ägaren 2027-01-01: "Symaskinerna och elementen går ihop", "Och borden"):** elementen, dörrarna och fönstren sitter på fästpunkter inne i husmodellen (`socket_*` i .xob), så den gamla kontrollen såg dem aldrig. `tools\vaggsaker\ben.py` läser nu fästpunkterna och `tools\skola\krock.py` mäter varje möbels riktiga ytor mot väggar, element (minst 3 cm luft), rör, fönster, dörrarnas svep och varandra. 27 möbler skar in i element och 16 stod för nära; allt är flyttat. Kontrollen körs sist i `gen_skola.py`, som stannar vid fel.
+- `gen_skola.py` skriver inte över material som redan finns (tonerna är justerade för hand efteråt). `nya_material` tvingar fram nya. `gen_mobler.py` lägger till i `mobler.json` i stället för att skriva över.
+- De fyra ståldörrarna `Door_Metal_02_*_INT_COV_B` sitter i källaren vid pannrummen och i källartrappans förrum. De är stål med flit och lämnas.
 - **Verklighetstrogna föremål** (ägaren 2026-12-31: "Jag vill ha verklighetstrogna props och objekt"). Plagg och väskor sys av mönsterdelar och simuleras som tyg i Blender (`tools\skola\klader`: `monster.py`, `vaska.py`, `hang.py`), får sömmar, fickor och dragkedjor (`yta.py`, `vyta.py`) och bakas till en gemensam atlas (`baka.py`, `atlas.py`, `tif.py`). Ett plagg har cirka 7 500 / 2 900 / 340 trianglar. Böcker och häften med läsbara svenska titlar kommer ur `bocker.py`, småsaker ur `ting.py`.
 - Mössorna på hatthyllan är spelets `Hat_Knitted_01_item.xob` som egna små föremål i huset (`SO_Skola_Mossa_A/B`, går inte att ta upp).
 - Game Master-filerna (`E_SO_Skola_Tegel*.et`) pekar ut husets barn med ID och ger dem `Hierarchy`. Ändras inredningen utan att de skrivs om stannar de nya sakerna kvar när huset flyttas, och de som hamnar utanför husets låda på nya platsen står kvar efter rivning (fem krokrader, Workbench 2026-12-31). `gen_skola.py` skriver nu om dem sist (`gm_fil.py`), proven vägrar starta med gamla filer och steget `skola` underkänner varje kvarlämnad del. Serverprovet flyttar inte huset och ser inte felet.

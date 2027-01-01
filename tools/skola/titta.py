@@ -35,8 +35,8 @@ for i, o in enumerate(obs):
             BB[0][k], BB[1][k] = min(BB[0][k], p[k] + o.location[k]), max(BB[1][k], p[k] + o.location[k])
 for m in bpy.data.materials:
     k = m.name.split("SO_Fsk_")[-1].rsplit("_", 1)[0]
-    if m.name.startswith(("SO_Skola_Bok", "SO_Skola_Plagg")):                               # skolans egna atlaser
-        a = "bok" if "Bok" in m.name else "plagg"; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); b, u, bu = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeBump"); L.new(b.outputs[0], u.inputs[0])
+    if m.name.startswith(("SO_Skola_Bok", "SO_Skola_Plagg", "SO_Skola_Verkstad")):                               # skolans egna atlaser
+        a = "bok" if "Bok" in m.name else "verk" if "Verkstad" in m.name else "plagg"; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); b, u, bu = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeBump"); L.new(b.outputs[0], u.inputs[0])
         f, r, h = (N.new("ShaderNodeTexImage") for _ in range(3)); f.image, r.image, h.image = (bpy.data.images.load(str(KL / f"{a}_{x}.png"), check_existing=True) for x in ("farg", "matt", "hojd" if a == "bok" else "normal")); r.image.colorspace_settings.name = h.image.colorspace_settings.name = "Non-Color"; L.new(f.outputs[0], b.inputs["Base Color"]), L.new(r.outputs[0], b.inputs["Roughness"])
         if a == "bok": bu.inputs["Distance"].default_value = 72.8 / 1380; L.new(h.outputs[0], bu.inputs["Height"]), L.new(bu.outputs[0], b.inputs["Normal"])
         else: nm = N.new("ShaderNodeNormalMap"); L.new(h.outputs[0], nm.inputs[1]), L.new(nm.outputs[0], b.inputs["Normal"])

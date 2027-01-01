@@ -87,7 +87,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{313CC1F195E06A6E}Prefabs/Props/Furniture/TVSet_01.et" {
    ID "5B18DEEE9EE6C014"
-   coords 4.455 1.062 -6.843
+   coords 4.455 1.0405 -6.843
    angles 0 -91.882 0
   }
   GenericEntity : "{B71FED526CFEAC77}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AffischNorrland.et" {
@@ -369,7 +369,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   $grp GenericEntity : "{A319C11D446D88B3}Prefabs/Props/Furniture/Dresser_01.et" {
    {
     ID "5B18DEEE9EE6FD05"
-    coords 4.851 0.291 -3.059
+    coords 4.851 0.2795 -3.059
     angles 0 -90 0
    }
    {
@@ -600,7 +600,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et" {
    ID "5B18DEEE9EE6FB77"
-   coords 0.954 1.202 -8.156
+   coords 0.954 1.1786 -8.156
    angles 0 -12.12 0
   }
   GenericEntity : "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et" {
@@ -633,7 +633,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{255784C3D5EEA5FB}" {
     }
    }
-   coords 4.468 1.291 -3.812
+   coords 4.468 1.291 -3.412
    angles 0 -75 0
   }
   GenericEntity : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
@@ -642,7 +642,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{63FD6E2B1977CAB2}" {
     }
    }
-   coords -5.119 4.583 -3.704
+   coords -4.619 4.583 -3.704
    angles 0 194.538 0
   }
   GenericEntity : "{7B5D6908920BE8F1}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Gra.et" {

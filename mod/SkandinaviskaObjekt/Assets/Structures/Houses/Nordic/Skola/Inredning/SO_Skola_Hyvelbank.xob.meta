@@ -23,6 +23,10 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_stal_ACC5CE6D89F63760"
      AssignedMaterial "{ACC5CE6D89F63760}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stal.emat"
     }
+    MaterialAssignClass "{3ECF400F4FAC515D}" {
+     SourceMaterial "SO_Skola_Verkstad_4DF26015326AC8B2"
+     AssignedMaterial "{4DF26015326AC8B2}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Verkstad.emat"
+    }
    }
    MeshParams {
     MeshParam Skola_Hyvelbank {

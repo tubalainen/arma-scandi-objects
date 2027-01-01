@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A2CFDC0B99680987}PrefabsEditable/Auto/Structures/Industrial/Nordic/Skyltar/E_SO_Skylt_Obehoriga.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -47,7 +47,8 @@ def vaktbord():
 def barometer():
     """Barometer i mässing på träplatta."""
     with at(0, 0, 0, rx=-90): svarv([(0, 0), (.115, 0), (.120, .006), (.112, .018), (0, .018)], "malat_falu", 32, 30); svarv([(.098, .018), (.098, .040), (.090, .046), (.084, .040), (.084, .030)], "guld", 32, 30, tat=False)
-    bild("barometer", 0, .031, 0, .170, .170, G_)
+    a, b, c, d = form.R["barometer"]; n = 32                                          # rund tavla: en fyrkantig stack ut i hörnen utanför mässingsringen
+    P = [(cos(2 * pi * i / n), sin(2 * pi * i / n)) for i in range(n)]; form.MOD.f.append(([form.E(form.T[-1] @ form.Vector((.087 * x, .031, .087 * z))) for x, z in P], [((a + c) / 2 - (c - a) / 2 * x, (b + d) / 2 + (d - b) / 2 * z) for x, z in P], form.E(form.T[-1].to_3x3().normalized() @ form.Vector((0, 1, 0))), G_, (form.LOD,), None))
 
 
 def rockar():

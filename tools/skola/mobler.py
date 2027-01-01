@@ -14,7 +14,7 @@ from inne import smuts, skruvar, tomt  # noqa: E402,F401
 sys.path.insert(0, str(Path(__file__).resolve().parent)); from ting import brannare, hammare, handsag, kantinlock, kemflaska, klubba, pappersboll, pennfodral as pennvaska, saxar, skopar, symaskin, trefot  # noqa: E402
 HERE = Path(__file__).resolve().parent
 form.R.update(json.loads((HERE / "grafik.json").read_text())), form.R.update(json.loads((HERE / "slit.json").read_text()))
-BOK = json.loads((HERE / "klader/bok.json").read_text())
+BOK, VERK = json.loads((HERE / "klader/bok.json").read_text()), json.loads((HERE / "verkstad.json").read_text())
 form.HELA += ("a_Slitage",)
 K_, B_, STAL = "farg:", "bjork", "stal"
 rnd = lambda: form.MOD.rnd.random()
@@ -78,7 +78,7 @@ PLAGG = None
 
 def ryggsack(x, y, z, nr=0, rz=0, lut=-9):
     """Ryggsäck som står på golvet och lutar sig bakåt."""
-    with at(x, y, z + .405, rz=rz, rx=lut): plagg(("Ryggsack", "Ryggsack2")[nr], 0, 0, 0)
+    with at(x, y, z + .467, rz=rz, rx=lut): plagg(("Ryggsack", "Ryggsack2")[nr], 0, 0, 0)
 
 
 def korg(x, y):
@@ -240,7 +240,7 @@ def kateder():
         ror([(w / 2 - .35, -d / 2 + .03, h - .10 - i * .16), (w / 2 - .24, -d / 2 + .03, h - .10 - i * .16)], .005, STAL, 6)
     lada(w / 2 - .505, w / 2 - .085, -d / 2 + .06, d / 2 - .09, h - .53, h - .03, K_ + "ljusgra", .002)
     kol(-w / 2, w / 2, -d / 2, d / 2, h - .03, h), kol(w / 2 - .5, w / 2 - .06, -d / 2 + .03, d / 2 - .06, 0, h - .03), kol(-w / 2 + .04, w / 2 - .06, d / 2 - .08, d / 2 - .04, 0, h - .03)
-    stol(-.12, -d / 2 - .22, 11), korg(-w / 2 - .02, -d / 2 - .02)
+    stol(-.12, -d / 2 - .22, 11), korg(-w / 2 + .07, -d / 2 - .20)
     if form.LOD == 0:
         skolslit("hand", (-.35, -d / 2 + .02, h + .0012), (.6, 0, 0), (0, .5, 0), (0, 0, 1))
     bocker(.45, .08, h, 5, 6), papper(-.10, -.06, h, -5), bocker(-.50, .14, h, 2, 20)
@@ -329,26 +329,44 @@ def blad(r, w=.50, h=.743):
     bild("blad_" + r, 0, .0048, 0, w, h, "skolgrafik")
 
 
+def sliten_yta(fn, *a, topp=None, vrid=1, **k):
+    """Kör fn och flyttar björkytorna som den lägger till verkstadsatlasen (verkstad.py). Formen rörs inte.
+    topp = [(lägsta z, ruta)] för vågräta ytor, uppifrån; övriga får en list med ådringen längs ytans längsta sida."""
+    q = (form.MOD.f, form.MOD.fardiga); i = [len(x) for x in q]; fn(*a, **k); form.MOD.nr_s = nr = getattr(form.MOD, "nr_s", 0) + 1; X = T[-1].inverted()
+    sida, R_ = VERK["sida"], VERK["rutor"]
+    for x, i0 in zip(q, i):
+        for j in range(i0, len(x)):
+            P, U, n, mat, *rest = x[j]
+            if mat != "bjork": continue
+            L = [X @ Vector((p[0], p[2], p[1])) for p in P]; z = sum(p.z for p in L) / len(L); r_ = next((m for z0, m in topp or () if z >= z0), None) if abs(n[1]) > .5 else None
+            if r_:
+                ax, ay, w, d, x0, y0 = R_[r_]; V_ = [(ax + min(w, max(0, p.x * vrid - x0)), ay + min(d, max(0, y0 + d - p.y * vrid))) for p in L]
+            else:
+                ax, ay, w, d, *_ = R_["list_b" if z < .7 else "list_a"]; g = max(range(3), key=lambda e: abs((n[0], n[2], n[1])[e])); e = sorted((e for e in range(3) if e != g), key=lambda e: min(p[e] for p in L) - max(p[e] for p in L))
+                lo = [min(p[c] for p in L) for c in e]; st = [max(p[c] for p in L) - l for c, l in zip(e, lo)]; ou, ov = nr * .377 % 1 * max(0, w - st[0]), (nr * .618 + g * .29) % 1 * max(0, d - st[1]); V_ = [(ax + min(w, ou + p[e[0]] - lo[0]), ay + min(d, ov + p[e[1]] - lo[1])) for p in L]
+            x[j] = (P, [(u / sida, 1 - v / sida) for u, v in V_], n, "skolverkstad", *rest)
+
+
 def hyvelbank():
     """Hyvelbänk 1,5 x 0,62 med fram- och baktång, verktyg och en påbörjad skärbräda."""
-    h = .84
-    lada(-.75, .75, -.12, .31, h - .075, h, B_, .005, k="wood"), lada(-.75, .75, -.31, -.27, h - .075, h, B_, .004), lada(-.75, .75, -.27, -.12, h - .075, h - .055, B_, .001)
+    h = .84; tp = [(h - .06, "bank"), (0, "bord")]; lada_ = lambda *a, **k: sliten_yta(lada, *a, topp=tp, **k); ror_ = lambda *a, **k: sliten_yta(ror, *a, **k)          # noqa: E731
+    lada_(-.75, .75, -.12, .31, h - .075, h, B_, .005, k="wood"), lada_(-.75, .75, -.31, -.27, h - .075, h, B_, .004), lada_(-.75, .75, -.27, -.12, h - .075, h - .055, B_, .001)
     for s in (-1, 1):
         for y in (-.24, .24):
-            lada(s * .52 - .04, s * .52 + .04, y - .035, y + .035, .05, h - .075, B_, .004, adr=2)
-        lada(s * .52 - .045, s * .52 + .045, -.31, .31, 0, .07, B_, .006, adr=1)
+            lada_(s * .52 - .04, s * .52 + .04, y - .035, y + .035, .05, h - .075, B_, .004, adr=2)
+        lada_(s * .52 - .045, s * .52 + .045, -.31, .31, 0, .07, B_, .006, adr=1)
         kol(s * .52 - .045, s * .52 + .045, -.31, .31, 0, h - .07)
     for y in (-.24, .24):
-        lada(-.48, .48, y - .018, y + .018, .20, .32, B_, .003, adr=0)
-    lada(-.48, .48, -.22, .22, .32, .335, B_, .001, adr=0)
+        lada_(-.48, .48, y - .018, y + .018, .20, .32, B_, .003, adr=0)
+    lada_(-.48, .48, -.22, .22, .32, .335, B_, .001, adr=0)
     kol(-.75, .75, -.31, -.12, h - .075, h)
     for x, y, a in ((-.55, .31, 1), (.75, .06, 0)):                                  # tängerna: back, skruv och handtag
         if a:
-            lada(x - .17, x + .17, y + .02, y + .075, h - .13, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x, y + .17, h - .07), .015), ror([(x - .11, y + .16, h - .07), (x + .11, y + .16, h - .07)], .010, B_, 8)
+            lada_(x - .17, x + .17, y + .02, y + .075, h - .13, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x, y + .17, h - .07), .015), ror_([(x - .11, y + .16, h - .07), (x + .11, y + .16, h - .07)], .010, B_, 8)
         else:
-            lada(x + .015, x + .08, y - .18, y + .20, h - .12, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x + .18, y, h - .07), .015), ror([(x + .17, y - .11, h - .07), (x + .17, y + .11, h - .07)], .010, B_, 8)
-    with at(.16, .08, h, rz=8): platta(runda(.30, .18, .02, k=3), 0, .018, B_, .002, adr=0)
-    hammare(-.32, .04, h, -24), handsag(.02, -.045, h, 7), klubba(.50, .10, h, 58), blyerts(.22, .06, h + .018, 40, "rod")
+            lada_(x + .015, x + .08, y - .18, y + .20, h - .12, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x + .18, y, h - .07), .015), ror_([(x + .17, y - .11, h - .07), (x + .17, y + .11, h - .07)], .010, B_, 8)
+    with at(.17, .195, h, rz=8): sliten_yta(platta, runda(.30, .18, .02, k=3), 0, .018, B_, .002, adr=0, topp=[(-1, "skiva")])
+    hammare(-.40, .17, h, 14), handsag(-.08, -.035, h, 4), klubba(.52, .02, h, 58), blyerts(.10, .19, h + .018, 12, "rod")
     if form.LOD == 0:
         for k, (nm, x) in enumerate((("kladd1", -.4), ("lack", .1), ("stank", .5))):
             smuts(nm, (x - .18, -.10, h + .0004 + k * .0002), (.36, 0, 0), (0, .36, 0), (0, 0, 1))
@@ -361,10 +379,10 @@ def cyl2(a, b, r):
 def sybord(v=0):
     """Sybord 1,2 x 0,6 med symaskin, tyg och stol."""
     w, d, h = 1.2, .6, .72
-    skiva(w, d, h), ben(w, d, h), symaskin(.12, .10, h), stol(.02, -d / 2 - .17, 6 - 14 * v)
+    sliten_yta(skiva, w, d, h, topp=[(0, "bord")], vrid=(1, 1, -1)[v]), ben(w, d, h), symaskin(.12, .10, h), stol(.02, -d / 2 - .17, 6 - 14 * v)
     ty = ("tyg:ravar", "tyg:blatt", "tyg:svamp")[v]
-    duk(lambda u, q: (-.55 + u * .52, -.24 + q * .42 + .015 * sin(u * 9), h + .012 + .007 * sin(u * 11 + q * 5)), ty, 14, 8, .003)
-    saxar(-.30, .22, h, 74)
+    duk(lambda u, q: (-.55 + u * .455, -.24 + q * .42 + .015 * sin(u * 9), h + .012 + .007 * sin(u * 11 + q * 5)), ty, 14, 8, .003)
+    saxar(-.30, .22, h, 74), lada(.16, .42, .202, .258, 0, .040, K_ + "ljusgra", .004)          # grenuttaget på golvet, där sladden slutar
     kol(-w / 2, w / 2, -d / 2, d / 2, h - .06, h)
     for s in (-1, 1):
         kol(s * (w / 2 - .06) - .02, s * (w / 2 - .06) + .02, -d / 2 + .03, d / 2 - .03, 0, h - .06)

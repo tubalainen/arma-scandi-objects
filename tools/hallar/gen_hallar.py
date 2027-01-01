@@ -494,9 +494,10 @@ def inred_maskinhall(roots, rays) -> str:
         any(r.hang(ref, fr, w, us, h, "mhf:bild:" + n, n, flat=0.07) for h in (yc, yc + .15, yc - .15, yc + .3))      # väggarna är korrugerad plåt med reglar
     KONTROLL.extend(r.log)
     KONTROLL.extend(f"  {f[4]:26} x {f[0]:6.2f}..{f[1]:6.2f} z {f[2]:6.2f}..{f[3]:6.2f}" for f in r.foot)
+    sys.path.append(str(Path(__file__).resolve().parents[1] / "feedback")); import grasskydd          # inget gräs genom golvet
     ref = write(f"{P}/Maskinhall/Furniture/SO_Maskinhall_furniture.et",
                 'GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {\n'
-                f' ID "{gid("id:mhfurn")}"\n {{\n{"".join(r.items)} }}\n}}\n')
+                f' ID "{gid("id:mhfurn")}"\n {{\n{"".join(r.items)}{grasskydd.barn("SO_Maskinhall_Falu")} }}\n}}\n')
     return child(ref, "mh:furn", (0, 0, 0))
 
 

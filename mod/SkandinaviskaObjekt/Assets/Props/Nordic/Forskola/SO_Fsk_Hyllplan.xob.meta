@@ -3,6 +3,10 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{D0335D0E84F85224}" {
+     SourceMaterial "SO_Fsk_hembok_85A5D66F1D4B5A97"
+     AssignedMaterial "{85A5D66F1D4B5A97}Assets/Props/Nordic/Forskola/Data/SO_Fsk_hembok.emat"
+    }
     MaterialAssignClass "{5FA23BEF2EE20949}" {
      SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
      AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
@@ -28,6 +32,9 @@ MetaFileClass {
     MeshParam Fsk_Hyllplan {
     }
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }

@@ -3,6 +3,14 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{AF2A2594B771DF3F}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
+    MaterialAssignClass "{BA2AA77E7560706C}" {
+     SourceMaterial "SO_Fsk_barnplagg_048A3F74D2106F67"
+     AssignedMaterial "{048A3F74D2106F67}Assets/Props/Nordic/Forskola/Data/SO_Fsk_barnplagg.emat"
+    }
     MaterialAssignClass "{071CD9E53CA7CE4E}" {
      SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
      AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
@@ -39,10 +47,6 @@ MetaFileClass {
      SourceMaterial "SO_Fsk_stick_rod_FCE160A96FEB5512"
      AssignedMaterial "{FCE160A96FEB5512}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stick_rod.emat"
     }
-    MaterialAssignClass "{57398F3C249C114E}" {
-     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
-     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
-    }
    }
    MeshParams {
     MeshParam Fsk_Kapprad_03 {
@@ -66,6 +70,9 @@ MetaFileClass {
      Margin 0
     }
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
   }
   FBXResourceClass XBOX_ONE : PC {
   }

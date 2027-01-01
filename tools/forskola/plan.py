@@ -93,7 +93,7 @@ r.grupp("Bord", 1.6, 5.0, F4, .30, .60), r.inner("Lashorna", 5.75), r.inner("Fod
 # ---- köket (väster)
 r = Rum(-1, -1.4, -1.364, 5.718)
 
-s("kok", -4.2, -1.36), s("kyl", -4.12, -1.35), r("koksbord", 1.9, 4.6, 0), r("stol", 1.6, 3.9, 0), r("stol", 2.2, 3.9, 4), r("stol", 1.6, 5.3, 180), r("stol", 2.2, 5.3, 176)
+s("kok", -4.2, -1.36), s("kyl", -3.49, -1.342, 270), r("koksbord", 1.9, 4.6, 0), r("stol", 1.6, 3.9, 0), r("stol", 2.2, 3.9, 4), r("stol", 1.6, 5.3, 180), r("stol", 2.2, 5.3, 176)
 r("Serveringsvagn", 3.6, 5.9, 0), r.norr("Matsedel", 2.4, 1.40), r.norr("klocka", 3.2, 2.0), r.inner("slackare", 1.15, 0, .13), r.element(1.85), r("papperskorg", 4.32, .45), r.inner("forband", 5.2, 1.3, .076), lampor(-4.5, .6, 3.8)
 # ---- Lingonets matrum
 r = Rum(-1, -8.7, -8.682, -1.568)

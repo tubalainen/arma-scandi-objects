@@ -28,12 +28,12 @@ GenericEntity {
   $grp GenericEntity : "{4C9E12B6211058AE}Prefabs/Structures/BuildingParts/Misc/VentCover_01_1x1.et" {
    {
     ID "5B18C1675127CE67"
-    coords 7.1 0.326 -2.743
+    coords 7.069 0.326 -2.743
     angles 0 -90 0
    }
    {
     ID "5B18C1675127CE7B"
-    coords 7.1 0.326 -0.809
+    coords 7.069 0.326 -0.809
     angles 0 -90 0
    }
   }
@@ -141,22 +141,22 @@ GenericEntity {
   $grp GenericEntity : "{C02CD56C0C344D69}Prefabs/Structures/BuildingParts/Misc/VentCover_01_Circular.et" {
    {
     ID "5B18C1675127C80E"
-    coords -2.201 8.558 3.996
+    coords -2.1859 8.558 3.996
     angles 0 90 0
    }
    {
     ID "5B18C1675127C825"
-    coords -2.201 5.776 3.996
+    coords -2.1856 5.776 3.996
     angles 0 90 0
    }
    {
     ID "5B18C1675127C83A"
-    coords -2.599 5.776 3.996
+    coords -2.634 5.776 3.996
     angles 0 -90 0
    }
    {
     ID "5B18C1675127C857"
-    coords -2.599 8.558 3.996
+    coords -2.634 8.558 3.996
     angles 0 -90 -2.833
    }
   }
@@ -208,12 +208,12 @@ GenericEntity {
   $grp GenericEntity : "{E67E7C6D9340BED5}Prefabs/Structures/BuildingParts/Misc/VentCover_01_3x1.et" {
    {
     ID "5B18C1675127C928"
-    coords 7.499 0.393 -1.063
+    coords 7.5103 0.393 -1.063
     angles 0 90 1.407
    }
    {
     ID "5B18C1675127C93D"
-    coords 7.498 0.393 -2.554
+    coords 7.5129 0.393 -2.554
     angles 0 90 -0.32
    }
   }
@@ -441,7 +441,7 @@ GenericEntity {
     Hierarchy "{9A17CF02B2986CF7}" {
     }
    }
-   coords 2.56 0.055 -3.93
+   coords 2.56 0.0186 -3.93
   }
   GenericEntity : "{149BB04E4280B231}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kok.et" {
    ID "C505D68ABEC04E3B"
@@ -484,7 +484,7 @@ GenericEntity {
     Hierarchy "{396EBBFFC59AF417}" {
     }
    }
-   coords 6.3 0.055 -2.45
+   coords 6.24 0.055 -2.45
   }
   GenericEntity : "{AFCB3C4DC97720E3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Bla.et" {
    ID "14A37F4B71C6992A"
@@ -662,7 +662,7 @@ GenericEntity {
     Hierarchy "{8313D3807F169180}" {
     }
    }
-   coords 7.1 1.262 -2.86
+   coords 7.12 1.262 -2.86
   }
   GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
    ID "9932425653A0D49B"
@@ -670,7 +670,7 @@ GenericEntity {
     Hierarchy "{984F5879A374AA5D}" {
     }
    }
-   coords 7.1 1.262 -0.86
+   coords 7.125 1.262 -0.86
   }
   GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
    ID "9F1E6A0BBAF2CED4"
@@ -678,7 +678,7 @@ GenericEntity {
     Hierarchy "{F8AEE10129E15EF9}" {
     }
    }
-   coords 7.1 1.262 -1.28
+   coords 7.145 1.262 -1.28
   }
   GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
    ID "CCB45A480E73638B"
@@ -686,7 +686,7 @@ GenericEntity {
     Hierarchy "{194D7707A4052B84}" {
     }
    }
-   coords 3.46 1.262 4.25
+   coords 3.46 1.262 4.285
   }
   GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
    ID "1AF9DFF309E27015"
@@ -694,15 +694,16 @@ GenericEntity {
     Hierarchy "{ACF9C5E9B3DC2BFC}" {
     }
    }
-   coords 5.92 1.262 4.25
+   coords 5.92 1.262 4.27
   }
-  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+  GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
    ID "A4A6B8EA79626AA8"
    components {
     Hierarchy "{332D7D4982C329E3}" {
     }
    }
-   coords 7.1 1.262 2.62
+   coords 7.11 1.262 2.62
+   angles 0 180 0
   }
   GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
    ID "28D56C6D13A7A685"
@@ -710,7 +711,7 @@ GenericEntity {
     Hierarchy "{01463223F0452607}" {
     }
    }
-   coords 2.5 1.81 -3.7
+   coords 2.5 1.7679 -3.7
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
    ID "D9381C3EA55B8333"
@@ -739,13 +740,13 @@ GenericEntity {
    coords 2.42 0.58 -2.86
    angles 0 80 0
   }
-  GenericEntity : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
+  GenericEntity : "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et" {
    ID "3EC69E951E99C348"
    components {
     Hierarchy "{D1245F7293A78339}" {
     }
    }
-   coords 4.7 1.9 4.23
+   coords 4.7 1.9 4.185
    angles 0 180 0
   }
   GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {

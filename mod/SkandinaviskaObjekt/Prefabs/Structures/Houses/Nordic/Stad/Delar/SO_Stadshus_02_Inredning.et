@@ -134,12 +134,12 @@ GenericEntity {
    }
    {
     ID "58C2D708DA7EDCD9"
-    coords -1.685 5.589 5.791
+    coords -1.6714 5.589 5.791
     angles 0 90 0
    }
    {
     ID "58C2D708DA7EDCDA"
-    coords 2.764 5.581 0.474
+    coords 2.7796 5.581 0.474
     angles 0 90 0
    }
    {
@@ -148,7 +148,7 @@ GenericEntity {
    }
    {
     ID "58C2D708DA7EDCDC"
-    coords 2.464 5.567 0.502
+    coords 2.4514 5.567 0.502
     angles 0 -90 0
    }
    {
@@ -168,7 +168,7 @@ GenericEntity {
    }
    {
     ID "58C2D708DA7EDD20"
-    coords -1.985 5.598 5.806
+    coords -2.0256 5.598 5.806
     angles 0 -90 0
    }
    {
@@ -177,11 +177,11 @@ GenericEntity {
    }
    {
     ID "58C2D708DA7EDD22"
-    coords -3.018 5.633 3.209
+    coords -3.018 5.633 3.2426
    }
    {
     ID "58C2D708DA7EDD23"
-    coords -1.536 1.509 0.435
+    coords -1.5214 1.509 0.435
     angles 0 90 0
    }
    {
@@ -314,7 +314,7 @@ GenericEntity {
   }
   GenericEntity : "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et" {
    ID "58C2D708DA79FC27"
-   coords -3.892 4.299 7.105
+   coords -3.892 4.299 7.025
    angles 0 -180 0
   }
   $grp GenericEntity : "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et" {
@@ -373,7 +373,7 @@ GenericEntity {
   }
   GenericEntity : "{BEC32FCC18E5ABA9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Meny.et" {
    ID "FC39DD5A024A4468"
-   coords 1.78 2.86 -2.985
+   coords 1.78 2.86 -3.012
   }
   GenericEntity : "{149BB04E4280B231}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kok.et" {
    ID "116145D027F5DE88"
@@ -632,7 +632,7 @@ GenericEntity {
     Hierarchy "{AA7BC1469921876A}" {
     }
    }
-   coords 2.45 4.3 3.1
+   coords 2.45 4.2782 3.1
   }
   GenericEntity : "{82A5A857433102C8}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_C.et" {
    ID "6A0470392928E60B"
@@ -747,7 +747,7 @@ GenericEntity {
   }
   GenericEntity : "{5DA0223EF4103652}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Skrivbordssaker.et" {
    ID "A0A13C5E73734F69"
-   coords -3.04 5.207 6.73
+   coords -3.04 5.207 6.65
    angles 0 180 0
   }
   GenericEntity : "{5953BD25F651000C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_C.et" {
@@ -788,7 +788,7 @@ GenericEntity {
     Hierarchy "{33DE22157ADC758C}" {
     }
    }
-   coords -0.1 5.335 7.36
+   coords -0.1 5.335 7.19
   }
   GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
    ID "E3FDA7F385FB19C1"
@@ -796,7 +796,7 @@ GenericEntity {
     Hierarchy "{35815DEB1C6DF6BC}" {
     }
    }
-   coords 0.7 5.335 7.36
+   coords 0.7 5.335 7.19
   }
   GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
    ID "D64EFDD79A232A4D"
@@ -804,7 +804,8 @@ GenericEntity {
     Hierarchy "{241858C81BE16AC8}" {
     }
    }
-   coords 3.6 5.335 7.36
+   coords 3.6 5.335 7.19
+   angles 0 180 0
   }
   GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
    ID "6FEC02E756CA51A0"
@@ -812,7 +813,7 @@ GenericEntity {
     Hierarchy "{C884ECBBD7216536}" {
     }
    }
-   coords 4.35 5.335 7.36
+   coords 4.35 5.335 7.19
   }
   GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
    ID "8191042619CE8222"
@@ -820,7 +821,7 @@ GenericEntity {
     Hierarchy "{69BC5633986B6C08}" {
     }
    }
-   coords -4.3 5.335 7.36
+   coords -4.3 5.335 7.19
   }
   GenericEntity : "{71F1C61059269134}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barncykel_Turkos.et" {
    ID "2A2A02A12358F3C1"
@@ -879,7 +880,7 @@ GenericEntity {
   }
   GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
    ID "C630EC55B66C0ABD"
-   coords -1.99 5.95 3.55
+   coords -2.037 5.95 3.72
    angles 0 270 0
   }
   GenericEntity : "{7B5D6908920BE8F1}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Gra.et" {
@@ -960,6 +961,10 @@ GenericEntity {
   LightEntity : "{7B5A12D2B898723D}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Ljus_Skylt.et" {
    ID "9F71399DCC5776F2"
    coords 3.45 4.13 7.955
+  }
+  GenericEntity : "{4E2DAEA0D1352063}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Stad_K.et" {
+   ID "9C9FFC086CED4132"
+   coords 0 0 0
   }
  }
 }

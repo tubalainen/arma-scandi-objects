@@ -222,7 +222,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
    ID "10621035E8DBFBC3"
-   coords 6.49 1.457 3.884
+   coords 6.54 1.457 3.884
    angles 0 180 0
   }
   GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
@@ -654,7 +654,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{EE4BF13B7D61BB62}" {
     }
    }
-   coords -4.58 0.53 -4.594
+   coords -4.58 0.4621 -4.594
    angles 0 180 0
   }
   GenericEntity : "{E7E1B1B2B433F80A}Prefabs/Props/Furniture/BenchWooden_02_Worn.et" {
@@ -703,7 +703,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{DCFDEE576B54075F}" {
     }
    }
-   coords -1.86 0.53 4.594
+   coords -1.86 0.4621 4.594
    angles 0 0 0
   }
   GenericEntity : "{B61A08FB644D2050}Prefabs/Props/Furniture/LampFluorescent/LampFluorescent_01_exterior.et" {
@@ -823,7 +823,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "791EE73C9AB06A98"
-   coords 4.88 1.556 2.345
+   coords 4.88 1.5403 2.345
    angles 0 220 0
   }
   GenericEntity : "{36DE0ED6901438B2}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_cup.et" {
@@ -943,7 +943,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et" {
    ID "5A8304BE06950DE7"
-   coords -4.998 0.551 0.264
+   coords -4.998 0.551 0.394
    angles 0 185 0
   }
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
@@ -998,12 +998,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{EC645B2E2123131F}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_blue.et" {
    ID "9B35758AAA731856"
-   coords -14.55 0.832 2.798
+   coords -14.55 0.567 2.798
    angles 0 180 0
   }
   GenericEntity : "{7A93743E525734C5}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_green.et" {
    ID "E1992414718DB91A"
-   coords -15.281 1.004 2.787
+   coords -15.281 0.794 2.787
    angles 0 186 0
   }
   GenericEntity : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {
@@ -1103,7 +1103,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "A05B3E9D9E8F2465"
-   coords 4.219 4.957 -3.641
+   coords 4.219 4.9423 -3.641
    angles 0 180 0
   }
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {

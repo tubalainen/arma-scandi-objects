@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "14BAD99B0921C9D3"
+ components {
+  MeshObject "{398195DBE4ECD89A}" {
+   Object "{D6599F874BD589C1}Assets/Structures/Houses/Nordic/Smahus/Grasskydd/SO_Grasskydd_Kyrka.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{D7869902A0005D2A}" {
+  }
+ }
+}

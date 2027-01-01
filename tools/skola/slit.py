@@ -93,8 +93,8 @@ def atlas(bild=None):
                         ((38, 33, 28), .95 * G(rit(w, h, lambda d, k: streck(d, k, w, h, 36, 10, (1., 4.2), .55, 60, 230, band=(.91, .04))), 1.0)),                    # sparkmärken
                         ((176, 160, 128), .55 * G(rit(w, h, lambda d, k: streck(d, k, w, h, 24, 9, (.7, 1.8), .5, band=(.88, .05))), .7)),
                         ((70, 58, 42), .40 * G(rit(w, h, lambda d, k: streck(d, k, w, h, 14, 12, (.6, 1.4), .25, band=(.60, .10))), .8)),                      # väskor och ryggsäckar
-                        ((112, 84, 54), .80 * sm(.024 + .008 * b(w, h, 2.5, 50 + i) - (1.3 - x), 0, .012) * sm(b(w, h, (24, 5), 52 + i), -.2, .7) * sm(1.75 - z, 0, .5)),     # nött kant
-                        ((112, 84, 54), .70 * sm(.022 + .008 * b(w, h, 2.5, 54 + i) - z, 0, .012) * sm(b(w, h, (4, 20), 56 + i), -.1, .7))):
+                        ((122, 100, 70), .42 * sm(.022 + .002 * b(w, h, (40, 2), 50 + i) - (1.3 - x), 0, .022) * sm(b(w, h, (45, 4), 52 + i), -.8, .9) * sm(1.75 - z, 0, .6)),     # nött kant: smal, mjuk och utan tänder
+                        ((122, 100, 70), .42 * sm(.022 + .002 * b(w, h, (2, 40), 54 + i) - z, 0, .022) * sm(b(w, h, (4, 45), 56 + i), -.8, .9))):
             a = np.clip(a, 0, 1); ny = a + T_ * (1 - a); F_ = (np.array(farg, np.float32) * a[..., None] + F_ * (T_ * (1 - a))[..., None]) / np.maximum(ny, 1e-6)[..., None]; T_ = ny
         lagg(n, 1536 + 256 * i, y0, F_, T_)
     UT.mkdir(parents=True, exist_ok=True)
