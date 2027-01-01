@@ -1,0 +1,27 @@
+MetaFileClass {
+ Name "{1066D0060819FA16}Assets/Structures/Houses/Nordic/Smahus/Grasskydd/SO_Grasskydd_Maskinhall.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{E395C3E4AB902E9D}" {
+     SourceMaterial "SO_Carport_Slab"
+     AssignedMaterial "{59A06200914B79AD}Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Slab.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Grasskydd_Maskinhall {
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

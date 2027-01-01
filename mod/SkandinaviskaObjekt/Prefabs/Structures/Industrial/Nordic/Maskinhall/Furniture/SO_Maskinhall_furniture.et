@@ -694,5 +694,9 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 11.814 2.37 6.47
    angles 0 180 0
   }
+  GenericEntity : "{90F607672A23411F}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Maskinhall.et" {
+   ID "8E402EE0EE523994"
+   coords 0 0 0
+  }
  }
 }
