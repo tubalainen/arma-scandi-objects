@@ -31,15 +31,15 @@ def tata(P, steg):
 
 def kontur(p):
     """Högra halvans kontur från halsens mitt till fållens mitt: axel, ärm, sida, fåll."""
-    v = np.radians(p["vinkel"]); d = np.array([np.cos(v), -np.sin(v)]); nn = np.array([np.sin(v), np.cos(v)])
-    hals, axel = np.array([p["hals"], -.004]), np.array([p["bredd"] * .86, -.055]); mudd_o = axel + d * p["arm"]; mudd_i = mudd_o - nn * 2 * p["mudd"]
-    arm = np.array([p["bredd"], -.055 - 2 * p["avidd"] - .035]); fall = np.array([p["fall"], -p["langd"]])
-    D = dict(axel=np.vstack([bez(hals, (hals + axel) / 2 + [0, .008], axel, 14), bez(axel, axel + d * .06 + nn * .012, axel + d * .14, 12)[1:], [mudd_o]]), mudd=np.array([mudd_o, mudd_i]), sida=np.vstack([bez(mudd_i, axel + d * (2 * p["avidd"] + .06) - nn * (2 * p["avidd"] + .012), arm + [.002, -.006], 20), [fall]]), fall=np.array([fall, [0, -p["langd"] - .006]]))
+    k = p.get("k", 1.); v = np.radians(p["vinkel"]); d = np.array([np.cos(v), -np.sin(v)]); nn = np.array([np.sin(v), np.cos(v)])
+    hals, axel = np.array([p["hals"], -.004]), np.array([p["bredd"] * .86, -.055 * k]); mudd_o = axel + d * p["arm"]; mudd_i = mudd_o - nn * 2 * p["mudd"]
+    arm = np.array([p["bredd"], -.055 * k - 2 * p["avidd"] - .035 * k]); fall = np.array([p["fall"], -p["langd"]])
+    D = dict(axel=np.vstack([bez(hals, (hals + axel) / 2 + [0, .008], axel, 14), bez(axel, axel + d * .06 * k + nn * .012 * k, axel + d * .14 * k, 12)[1:], [mudd_o]]), mudd=np.array([mudd_o, mudd_i]), sida=np.vstack([bez(mudd_i, axel + d * (2 * p["avidd"] + .06 * k) - nn * (2 * p["avidd"] + .012), arm + [.002, -.006], 20), [fall]]), fall=np.array([fall, [0, -p["langd"] - .006]]))
     return {k: tata(np.asarray(q, float), STEG) for k, q in D.items()}
 
 
 def gor(namn, p, rnd):
-    K = kontur(p); halsdjup = dict(fram=.075, bak=.018); V, UV, T, G, ID = [], [], [], {}, {}
+    K = kontur(p); kk = p.get("k", 1.); halsdjup = dict(fram=.075 * kk, bak=.018 * kk); V, UV, T, G, ID = [], [], [], {}, {}
 
     def punkt(x, z, sida, y, delad):
         k = (round(x, 5), round(z, 5), "" if delad else sida)
@@ -64,13 +64,13 @@ def gor(namn, p, rnd):
     # halsringen i ordning: från framkantens öppning på ena sidan, runt nacken, till andra
     ring = sorted({*G["hals_fram"], *G["hals_bak"]}, key=lambda i: np.arctan2(V3[i][0], (V3[i][2] + .030) * (1 if i in G["hals_bak"] or V3[i][2] > -.006 else 1)))
     ring = sorted({*G["hals_fram"], *G["hals_bak"]}, key=lambda i: (np.arctan2(V3[i][0], (V3[i][2] + .045 if i in set(G["hals_bak"]) else V3[i][2] + .001))))
-    hojd = p["luva"] or p["krage"]; rader = max(3, round(hojd / STEG)); n = len(ring); R = V3[ring]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]; s = s / s[-1]; forra = list(ring); L = s * (.34 if p["luva"] else .30)
+    hojd = p["luva"] or p["krage"]; rader = max(3, round(hojd / STEG)); n = len(ring); R = V3[ring]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]; s = s / s[-1]; forra = list(ring); L = s * (.34 if p["luva"] else .30) * kk
     for r in range(1, rader + 1):
         v = r / rader; nya = []
         for k in range(n):
             a = (s[k] - .5) * 2; bas = R[k]; q = abs(a); sg = np.sign(a)
             if p["luva"]:                                                                      # två sidstycken hopsydda längs hjässan: rundad bak, rak framkant
-                x = sg * .082 * np.sin(np.pi / 2 * min(1, q / .42)); y = .020 + .175 * max(0, q - .10) / .90; z = v * hojd - .055 * (1 - v) * max(0, q - .5) * 2; topp = max(0, (v - .62) / .38); x *= np.sqrt(max(0, 1 - topp ** 2)); z -= .045 * topp * max(0, .35 - q) / .35; w = min(1, v * 3) ** .8; P = bas * (1 - w) + np.array([x, y, z]) * w
+                x = sg * .082 * kk * np.sin(np.pi / 2 * min(1, q / .42)); y = .020 + .175 * kk * max(0, q - .10) / .90; z = v * hojd - .055 * (1 - v) * max(0, q - .5) * 2; topp = max(0, (v - .62) / .38); x *= np.sqrt(max(0, 1 - topp ** 2)); z -= .045 * topp * max(0, .35 - q) / .35; w = min(1, v * 3) ** .8; P = bas * (1 - w) + np.array([x, y, z]) * w
             else: P = bas + np.array([bas[0] * .10 * v, .006 * v, hojd * v * (1 - .25 * q ** 3)])
             if p["luva"] and r == rader and k > n // 2: nya.append(nya[n - 1 - k]); continue      # hjässans söm
             nya.append(len(V)); V.append(tuple(P))

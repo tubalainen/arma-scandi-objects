@@ -230,6 +230,7 @@ M|{E2B3640DEE74B0CB}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Bonad_Valkommen
 M|{94809EF8D1EE96C4}Prefabs/Props/Decorations/Kyrka/SO_Kyrkkonst_Psalmtavla.et|GenericEntity|0|-0.2750 -0.3850 -0.0450|0.2750 0.3850 0.0010
 M|{766F7CA9D709E706}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Glasogon.et|GenericEntity|0|-0.1440 -0.2160 0.0000|0.1440 0.2160 0.0090
 M|{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et|GenericEntity|0|-0.1440 -0.2160 0.0000|0.1440 0.2160 0.0090
+M|{2041AA969B6FF354}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et|GenericEntity|0|-0.1440 -0.2160 0.0000|0.1440 0.2160 0.0090
 M|{98D995485B2FD280}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Algkaffe.et|GenericEntity|0|-0.2970 -0.4210 0.0000|0.2970 0.4210 0.0000
 M|{C906B9209571C76E}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bavertand.et|GenericEntity|0|-0.2970 -0.4210 0.0000|0.2970 0.4210 0.0000
 M|{6FD987C5E015D71A}Prefabs/Structures/Infrastructure/Nordic/Station/Reklam/SO_Reklam_Bergvall.et|GenericEntity|0|-0.2970 -0.4210 0.0000|0.2970 0.4210 0.0000

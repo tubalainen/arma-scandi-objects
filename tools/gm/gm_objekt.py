@@ -280,7 +280,7 @@ DELAR = {
   "SO_Kyrkkonst_Bonad_GudKarlek": "Kyrkbonad, Gud är kärlek (church tapestry)", "SO_Kyrkkonst_Bonad_Herde": "Kyrkbonad, herden (church tapestry)",
   "SO_Kyrkkonst_Bonad_Kommen": "Kyrkbonad, kommen (church tapestry)", "SO_Kyrkkonst_Bonad_Valkommen": "Kyrkbonad, välkommen (church tapestry)"}),
  "Structures/Industrial/Nordic/Skyltar": (106, "vagg", {
-  "SO_Skylt_Glasogon": "Skylt, skyddsglasögon (sign, eye protection)", "SO_Skylt_Rokning": "Skylt, rökning förbjuden (sign, no smoking)"}),
+  "SO_Skylt_Glasogon": "Skylt, skyddsglasögon (sign, eye protection)", "SO_Skylt_Rokning": "Skylt, rökning förbjuden (sign, no smoking)", "SO_Skylt_Obehoriga": "Skylt, tillträde förbjudet för obehöriga (sign, no unauthorised access)"}),
  "Structures/Infrastructure/Nordic/Station/Reklam": (102, "vagg", {
   "SO_Reklam_" + k: f"Reklam, {v} (advert)" for k, v in {
    "Algkaffe": "Älgkaffe", "Bavertand": "Bävertand", "Bergvall": "Bergvall", "Krasch": "Krasch", "Lingona": "Lingona", "Myggfritt": "Myggfritt",

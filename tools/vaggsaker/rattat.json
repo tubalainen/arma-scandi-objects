@@ -5,7 +5,7 @@
    "hus": "SO_Fabrik",
    "varfor": "skymdes av annat",
    "arvt": true,
-   "till": "-14.792 1.639 2.55",
+   "till": "-15.05 2.25 2.55",
    "fran": "-14.9420 1.6890 2.5500"
   },
   "5CFCCAEF45406553": {
@@ -43,8 +43,8 @@
   "8B90A7B7B619EF5D": {
    "namn": "SO_Affisch_Norrland",
    "hus": "SO_Fabrik",
-   "varfor": "satt inne i väggen",
-   "till": "13.8 1.7 -6.496",
+   "varfor": "hängde fritt i luften",
+   "till": "13.8 1.7 -6.5365",
    "angles": "0 0.000 0",
    "fran": "14 1.7 2.615"
   },
@@ -70,6 +70,83 @@
    "varfor": "för lågt, lastkajens golv ligger 1,25 m upp",
    "fran": "-9.105 1.74 3.75",
    "till": "-9.105 2.68 3.75"
+  },
+  "3B43AE5C04840B30": {
+   "namn": "ScrubBrush_01",
+   "hus": "SO_Fabrik",
+   "varfor": "stod i en annan sak",
+   "fran": "7.884 1.266 3.708",
+   "till": "7.884 1.266 3.608"
+  },
+  "8CB96BDB68CF797A": {
+   "namn": "Workbench_Vice_01",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "2.449 1.2 -6.155",
+   "till": "2.449 1.16 -6.155"
+  },
+  "65DE4E09811C6D05": {
+   "namn": "ToolBox_01_red",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "0.799 1.1 -6.275",
+   "till": "0.799 1.06 -6.275"
+  },
+  "8A8E9FD64956C2E0": {
+   "namn": "Notebook_01_Open",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "1.499 1.101 -6.175",
+   "till": "1.499 1.061 -6.175"
+  },
+  "063D529ECFC40F44": {
+   "namn": "PaintCan_01",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "1.299 1.101 -6.425",
+   "till": "1.299 1.061 -6.425"
+  },
+  "787F728C5743BEA2": {
+   "namn": "ScrubBrush_01",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "1.849 1.118 -6.095",
+   "till": "1.849 1.078 -6.095"
+  },
+  "9B3AD23D60101665": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "1.919 1.1 -6.425",
+   "till": "1.919 1.06 -6.425"
+  },
+  "5E5E40AB6A73AE46": {
+   "namn": "Workbench_Vice_01",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "9.549 7.29 -6.157",
+   "till": "9.549 7.25 -6.157"
+  },
+  "515BA90A90A7927A": {
+   "namn": "ToolBox_02_lightblue",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "11.099 7.189 -6.277",
+   "till": "11.099 7.149 -6.277"
+  },
+  "DB4AC8B47BA7921E": {
+   "namn": "Notebook_01_Stack",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "10.549 7.19 -6.177",
+   "till": "10.549 7.15 -6.177"
+  },
+  "30B9328C77DD4A77": {
+   "namn": "BeerBottle_01_empty_brown",
+   "hus": "SO_Fabrik",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "10.199 7.191 -6.477",
+   "till": "10.199 7.151 -6.477"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Villa60/Furniture/SO_Villa60_furniture_sv.et": {
@@ -83,9 +160,16 @@
   "73338B3F24F36B8D": {
    "namn": "SO_Tavla_Big_Molnet",
    "hus": "SO_Villa60_TegelRod",
-   "varfor": "bakom köksskåpet",
-   "till": "3.7209 1.75 0.2",
+   "varfor": "bakom köksskåpet; gick in i hörnet",
+   "till": "3.7209 1.75 0.42",
    "fran": "3.765 1.750 3.050"
+  },
+  "BC234C911B77D317": {
+   "namn": "SO_Foto_Sommarstugan",
+   "hus": "SO_Villa60",
+   "varfor": "stod i en annan sak",
+   "fran": "-7.756 1.190 -1.173",
+   "till": "-7.906 1.19 -1.173"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Friggebod_Falu_furniture.et": {
@@ -95,6 +179,20 @@
    "varfor": "en bräda gick igenom motivet",
    "till": "-2.003 1.65 0.604",
    "fran": "-2.025 1.65 0.604"
+  },
+  "C69B8F3498EE1A94": {
+   "namn": "SO_Tavla_Big_AlgarVinter",
+   "hus": "SO_Friggebod_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "-0.855 1.59 -1.6526",
+   "fran": "-0.855 1.59 -1.63"
+  },
+  "EC49E72436935456": {
+   "namn": "BeerBottle_01_group",
+   "hus": "SO_Friggebod_Falu",
+   "varfor": "svävade",
+   "till": "4.093 0.9497 -0.146",
+   "fran": "4.093 0.964 -0.146"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Forrad_Falu_furniture.et": {
@@ -113,6 +211,27 @@
    "varfor": "satt inne i väggen",
    "till": "0.902 1.594 -3.943",
    "fran": "0.902 1.594 -3.958"
+  },
+  "5B18E4066275C09A": {
+   "namn": "BeerBottle_01_empty_green",
+   "hus": "SO_Garage_Gul",
+   "varfor": "svävade",
+   "till": "1.637 0.0259 -3.863",
+   "fran": "1.637 0.038 -3.863"
+  },
+  "189BF23625E45C78": {
+   "namn": "RadioSmall_01_red",
+   "hus": "SO_Garage_Gul",
+   "varfor": "svävade",
+   "till": "-1.725 1.0043 -1.085",
+   "fran": "-1.725 1.043 -1.085"
+  },
+  "F103F5660C4038A8": {
+   "namn": "ToolBox_01_red",
+   "hus": "SO_Garage_Gul",
+   "varfor": "svävade",
+   "till": "-1.768 1.0045 0.019",
+   "fran": "-1.768 1.044 0.019"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Smahus/Furniture/SO_Garage_Vit_furniture.et": {
@@ -122,6 +241,27 @@
    "varfor": "satt inne i väggen",
    "till": "0.902 1.594 -3.943",
    "fran": "0.902 1.594 -3.958"
+  },
+  "5B18E4066275C09A": {
+   "namn": "BeerBottle_01_empty_green",
+   "hus": "SO_Garage_Vit",
+   "varfor": "svävade",
+   "till": "1.637 0.0259 -3.863",
+   "fran": "1.637 0.038 -3.863"
+  },
+  "189BF23625E45C78": {
+   "namn": "RadioSmall_01_red",
+   "hus": "SO_Garage_Vit",
+   "varfor": "svävade",
+   "till": "-1.725 1.0043 -1.085",
+   "fran": "-1.725 1.043 -1.085"
+  },
+  "F103F5660C4038A8": {
+   "namn": "ToolBox_01_red",
+   "hus": "SO_Garage_Vit",
+   "varfor": "svävade",
+   "till": "-1.768 1.0045 0.019",
+   "fran": "-1.768 1.044 0.019"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_04.et": {
@@ -131,6 +271,27 @@
    "varfor": "satt inne i väggen",
    "till": "-13.003 1.99 -3.8",
    "fran": "-13.045 1.99 -3.8"
+  },
+  "C41B3A207037979E": {
+   "namn": "LawnMower_01",
+   "hus": "SO_Radhus_4",
+   "varfor": "svävade",
+   "till": "-11.38 0.0058 -10.931",
+   "fran": "-11.38 0.024 -10.931"
+  },
+  "04655F8C6507C733": {
+   "namn": "SO_Foto_Dalarna",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "-6.92 4.053 -5.233",
+   "till": "-6.92 4.053 -5.373"
+  },
+  "0680660AD5F5FF33": {
+   "namn": "Notebook_01_Double",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "-6.884 4.052 -5.243",
+   "till": "-6.884 4.052 -5.123"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_02.et": {
@@ -140,6 +301,27 @@
    "varfor": "satt inne i väggen",
    "till": "6.403 4.99 -3.8",
    "fran": "6.445 4.99 -3.8"
+  },
+  "8294A1C0DF8162F3": {
+   "namn": "Lounger_01_blue",
+   "hus": "SO_Radhus_4",
+   "varfor": "svävade",
+   "till": "1.851 -0.0108 -10.555",
+   "fran": "1.851 0.005 -10.555"
+  },
+  "6985936D3826F702": {
+   "namn": "SO_Foto_Sommarstugan",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "6.28 4.053 -5.233",
+   "till": "6.28 4.053 -5.373"
+  },
+  "4FF2AD15DF2348FC": {
+   "namn": "Notebook_01_Double",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "6.316 4.052 -5.243",
+   "till": "6.316 4.052 -5.123"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_furniture.et": {
@@ -153,15 +335,15 @@
   "C16EAD3A112898B8": {
    "namn": "SO_Skola_Text_P_MNilsson",
    "hus": "SO_Skola_Tegel",
-   "varfor": "sockeln",
-   "till": "20 1.4 5.36",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "25.5 1.2 5.375",
    "fran": "20.000 1.200 5.360"
   },
   "ECFD8E721519F50D": {
    "namn": "SO_Skola_Text_P_Affe",
    "hus": "SO_Skola_Tegel",
-   "varfor": "sockeln",
-   "till": "3 1.45 5.36",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "3 1.35 5.371",
    "fran": "3.000 1.200 5.360"
   },
   "359AF0A2DABC3AFD": {
@@ -188,8 +370,8 @@
   "21DC676D9C8FA055": {
    "namn": "SO_Skola_Text_P_Papa",
    "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "2.0928 2.132 1.028",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "2.343 2.132 1.034",
    "fran": "1.500 2.225 1.040"
   },
   "B0394C27A501A162": {
@@ -202,29 +384,15 @@
   "B88883AE8CF92A97": {
    "namn": "SO_Skola_Text_P_Potatosmoose",
    "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "-16.4947 9.362 1.015",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "-16.745 9.062 1.034",
    "fran": "-15.750 9.272 1.020"
-  },
-  "53D0F41D396FD808": {
-   "namn": "SO_Skola_Text_P_Wojtek",
-   "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "-17.1784 2.4854 -1.244",
-   "fran": "-16.000 2.261 -1.250"
-  },
-  "F2CDAA142E65CC30": {
-   "namn": "SO_Skola_Text_P_Steffe",
-   "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "22.6567 5.9621 1.0291",
-   "fran": "24.000 5.823 1.060"
   },
   "4FF8037A0943C583": {
    "namn": "SO_Skola_Text_P_Celty",
    "hus": "SO_Skola_Tegel",
-   "varfor": "skymdes av annat",
-   "till": "-1.3473 9.4146 1.028",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "-1.597 9.415 1.034",
    "fran": "0.000 9.497 1.040"
   },
   "6955915A58F0EC8F": {
@@ -244,8 +412,8 @@
   "965479B7E272A1B9": {
    "namn": "SO_Skola_Text_P_Zydur",
    "hus": "SO_Skola_Tegel",
-   "varfor": "satt inne i väggen",
-   "till": "22.75 2.678 -1.202",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "22.5 2.678 -1.245",
    "fran": "22.750 2.558 -1.220"
   },
   "3B16A85FE1EA6994": {
@@ -314,8 +482,8 @@
   "B31BEB7DDF211FA9": {
    "namn": "SO_Skola_Text_P_Korkza",
    "hus": "SO_Skola_Tegel",
-   "varfor": "spolröret",
-   "till": "-13.9986 5.7266 -1.48",
+   "varfor": "skymt av hylla, skåp eller fönster",
+   "till": "-15.999 5.627 -1.48",
    "fran": "-13.800 5.750 -1.480"
   },
   "1FF0220896E185C7": {
@@ -375,13 +543,6 @@
    "till": "21.9 2.5 -1.4521",
    "fran": "21.700 2.500 -1.430"
   },
-  "65FCB1E3830EC39F": {
-   "namn": "SO_Tavla_Big_BonadHjarterum",
-   "hus": "SO_Skola_Tegel",
-   "varfor": "svarta tavlan",
-   "till": "13.2301 6.18 -2.863",
-   "fran": "13.221 6.18 -5.863"
-  },
   "65FCB1E38367431F": {
    "namn": "ClockWall_01",
    "hus": "SO_Skola_Tegel",
@@ -395,6 +556,48 @@
    "varfor": "krukväxten",
    "till": "23.282 3.288 1.244",
    "fran": "23.282 2.988 1.244"
+  },
+  "FEBE26C6C4A7BF21": {
+   "namn": "SO_Skola_Text_P_Rorik",
+   "fran": "13.000 9.350 2.300",
+   "till": "13.011 9.55 2.3",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "F2CDAA142E65CC30": {
+   "namn": "SO_Skola_Text_P_Steffe",
+   "fran": "22.860 5.962 1.029",
+   "till": "22.61 5.662 1.034",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "BD06EA5208E2C04B": {
+   "namn": "SO_Skola_Text_P_Urkraft",
+   "fran": "22.750 5.633 -1.220",
+   "till": "22.5 5.633 -1.245",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "86F9FF4E121D75FD": {
+   "namn": "SO_Skola_Text_P_Sharkie",
+   "fran": "22.750 9.487 -1.220",
+   "till": "22.5 9.487 -1.245",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "53D0F41D396FD808": {
+   "namn": "SO_Skola_Text_P_Wojtek",
+   "fran": "-17.050 2.920 -1.244",
+   "till": "-14.05 2.72 -1.245",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "DAE92E53590947E7": {
+   "namn": "SO_Skola_Text_Tubalainen",
+   "fran": "-19.000 1.250 -7.280",
+   "till": "-19 1.15 -7.28",
+   "varfor": "skymt av hylla, skåp eller fönster"
+  },
+  "4345ABB2D55AAD08": {
+   "namn": "SO_Skola_Text_Anton",
+   "fran": "-25.000 2.200 1.020",
+   "till": "-25.5 2.2 1.034",
+   "varfor": "skymt av hylla, skåp eller fönster"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Furniture/SO_Skola_Tegel_UtanKlotter_furniture.et": {
@@ -441,13 +644,6 @@
    "till": "21.9 2.5 -1.4521",
    "fran": "21.700 2.500 -1.430"
   },
-  "65FCB1E3830EC39F": {
-   "namn": "SO_Tavla_Big_BonadHjarterum",
-   "hus": "SO_Skola_Tegel",
-   "varfor": "svarta tavlan",
-   "till": "13.2301 6.18 -2.863",
-   "fran": "13.221 6.18 -5.863"
-  },
   "65FCB1E38367431F": {
    "namn": "ClockWall_01",
    "hus": "SO_Skola_Tegel",
@@ -467,8 +663,8 @@
   "98A6FFC47EEC9D5F": {
    "namn": "SO_Kyrkkonst_Altartavla",
    "hus": "SO_Kyrka_Landsort",
-   "varfor": "fönstret",
-   "till": "0 1.84 -11.437",
+   "varfor": "hängde fritt i luften",
+   "till": "0 1.84 -11.4789",
    "fran": "0 2.14 -11.437"
   },
   "4300C420717DBB9D": {
@@ -484,6 +680,20 @@
    "varfor": "pelaren",
    "till": "4.371 1.68 -0.15",
    "fran": "4.371 1.98 -0.75"
+  },
+  "C4FBD285F3ED6E3A": {
+   "namn": "SO_Kyrkkonst_Psalmtavla",
+   "hus": "SO_Kyrka_Landsort",
+   "varfor": "hängde fritt i luften",
+   "till": "4.2219 2.49 -6.75",
+   "fran": "4.181 2.49 -6.75"
+  },
+  "FC7ABF1CA4A8E368": {
+   "namn": "SO_Kyrkkonst_Bonad_Frid",
+   "hus": "SO_Kyrka_Landsort",
+   "varfor": "hängde fritt i luften",
+   "till": "-4.2216 1.94 -6.75",
+   "fran": "-4.181 1.94 -6.75"
   }
  },
  "Prefabs/Structures/Commercial/Nordic/SO_Bensinstation_Butik.et": {
@@ -532,6 +742,986 @@
    "varfor": "säcken",
    "till": "-9.005 2.5 -1.2",
    "fran": "-9.005 2.35 -1.2"
+  },
+  "5B36968DBB76713F": {
+   "namn": "BinStreet_01",
+   "hus": "SO_Station_01",
+   "varfor": "svävade",
+   "till": "-4.58 0.4621 -4.594",
+   "fran": "-4.58 0.53 -4.594"
+  },
+  "92D40C23DCAC4E21": {
+   "namn": "BinStreet_01",
+   "hus": "SO_Station_01",
+   "varfor": "svävade",
+   "till": "-1.86 0.4621 4.594",
+   "fran": "-1.86 0.53 4.594"
+  },
+  "791EE73C9AB06A98": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Station_01",
+   "varfor": "svävade",
+   "till": "4.88 1.5403 2.345",
+   "fran": "4.88 1.556 2.345"
+  },
+  "A05B3E9D9E8F2465": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Station_01",
+   "varfor": "svävade",
+   "till": "4.219 4.9423 -3.641",
+   "fran": "4.219 4.957 -3.641"
+  },
+  "9B35758AAA731856": {
+   "namn": "LampKerosene_01_blue",
+   "hus": "SO_Station_01",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "-14.55 0.832 2.798",
+   "till": "-14.55 0.567 2.798"
+  },
+  "E1992414718DB91A": {
+   "namn": "BlanketFolded_01_green",
+   "hus": "SO_Station_01",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "-15.281 1.004 2.787",
+   "till": "-15.281 0.794 2.787"
+  },
+  "5A8304BE06950DE7": {
+   "namn": "Suitcase_01",
+   "hus": "SO_Station_01",
+   "varfor": "stod i en annan sak",
+   "fran": "-4.998 0.551 0.264",
+   "till": "-4.998 0.551 0.394"
+  },
+  "10621035E8DBFBC3": {
+   "namn": "Notebook_01_Stack",
+   "hus": "SO_Station_01",
+   "varfor": "stod i en annan sak",
+   "fran": "6.49 1.457 3.884",
+   "till": "6.54 1.457 3.884"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Furniture/SO_Lamellhus_3van_furniture_01.et": {
+  "771377A309139CC7": {
+   "namn": "SO_Tavla_Big_Stadshuset",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 2.14 -2.2",
+   "fran": "-1.75 2.14 -2.2"
+  },
+  "C52C4290665A56A9": {
+   "namn": "SO_Tavla_Small_Dalahast",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 1.95 1",
+   "fran": "-1.75 1.95 1"
+  },
+  "D879FFD28D8623A7": {
+   "namn": "SO_Tavla_Big_BonadHjarterum",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 2.09 -0.45",
+   "fran": "-1.75 2.09 -0.45"
+  },
+  "25C180EBBD28C560": {
+   "namn": "SO_Tavla_Big_AlgarVinter",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 2.14 -2.2",
+   "fran": "1.75 2.14 -2.2"
+  },
+  "3DB50454FAEB43A3": {
+   "namn": "SO_Tavla_Small_BonadSvenskTiger",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 1.95 1",
+   "fran": "1.75 1.95 1"
+  },
+  "B2B44450CB7B0AAD": {
+   "namn": "SO_Tavla_Big_BonadBortaBra",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 2.09 -0.45",
+   "fran": "1.75 2.09 -0.45"
+  },
+  "9E65566E4E01E746": {
+   "namn": "SO_Tavla_Big_Stadshuset",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 5.14 -2.2",
+   "fran": "-1.75 5.14 -2.2"
+  },
+  "2BEF764AE101176F": {
+   "namn": "SO_Tavla_Small_BonadSvenskTiger",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 4.95 1",
+   "fran": "-1.75 4.95 1"
+  },
+  "1F546DFB6E24587B": {
+   "namn": "SO_Tavla_Big_BonadHallTrutenNabb",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 5.09 -0.45",
+   "fran": "-1.75 5.09 -0.45"
+  },
+  "AB84760D253E6B7E": {
+   "namn": "SO_Tavla_Big_AlgarVinter",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 5.14 -2.2",
+   "fran": "1.75 5.14 -2.2"
+  },
+  "BB2807582CF30596": {
+   "namn": "SO_Tavla_Small_Midsommardans",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 4.95 1",
+   "fran": "1.75 4.95 1"
+  },
+  "D40F2B5344805464": {
+   "namn": "SO_Tavla_Big_BonadHallTruten",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 5.09 -0.45",
+   "fran": "1.75 5.09 -0.45"
+  },
+  "9732F130BA8CC0B2": {
+   "namn": "SO_Tavla_Big_Stadshuset",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 8.14 -2.2",
+   "fran": "-1.75 8.14 -2.2"
+  },
+  "21119965D964F93D": {
+   "namn": "SO_Tavla_Small_Midsommardans",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 7.95 1",
+   "fran": "-1.75 7.95 1"
+  },
+  "69F272A71B3B52FD": {
+   "namn": "SO_Tavla_Big_BonadBortaBra",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "-1.703 8.09 -0.45",
+   "fran": "-1.75 8.09 -0.45"
+  },
+  "D338B10540CD1257": {
+   "namn": "SO_Tavla_Big_AlgarVinter",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 8.14 -2.2",
+   "fran": "1.75 8.14 -2.2"
+  },
+  "577B57A08E13FAEA": {
+   "namn": "SO_Tavla_Small_Dalahast",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 7.95 1",
+   "fran": "1.75 7.95 1"
+  },
+  "5BA1A9FB2F0E249C": {
+   "namn": "SO_Tavla_Big_BonadHjarterum",
+   "hus": "SO_Lamellhus_3van",
+   "varfor": "hängde fritt i luften",
+   "till": "1.703 8.09 -0.45",
+   "fran": "1.75 8.09 -0.45"
+  }
+ },
+ "Prefabs/Structures/Industrial/Nordic/Maskinhall/Furniture/SO_Maskinhall_furniture.et": {
+  "880A2B730619F310": {
+   "namn": "SO_Affisch_Norrland",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "16.4562 1.72 5.644",
+   "fran": "16.391 1.72 5.644"
+  },
+  "0BA5BE65F1EA6238": {
+   "namn": "SO_Affisch_Allemansratten",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften, sedan skymd av räfsan",
+   "till": "14.574 2.14 6.7235",
+   "fran": "14.574 1.77 6.606"
+  },
+  "DAFA110B2D69F83D": {
+   "namn": "SO_Tavla_Big_BonadHallTruten",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "13.173 1.81 6.7489",
+   "fran": "13.553 1.81 6.606"
+  },
+  "FB5B4333AD9BBBAC": {
+   "namn": "SO_Tavla_Small_AlgSkogsbryn",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "15.016 1.77 -6.898",
+   "fran": "15.016 1.77 -6.808"
+  },
+  "421D876C68DA9D4C": {
+   "namn": "SO_Affisch_Kraftskiva",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "16.4496 1.72 5.023",
+   "fran": "16.391 1.72 5.023"
+  },
+  "104549436079E2B8": {
+   "namn": "SO_Skylt_Rokning",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "-13.6 2.02 -6.987",
+   "fran": "-14.97 2.02 -6.808"
+  },
+  "8C7BAA069EDE56EC": {
+   "namn": "SO_Skylt_Glasogon",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "hängde fritt i luften",
+   "till": "5.173 1.92 6.7462",
+   "fran": "5.173 1.92 6.606"
+  },
+  "7D7AF40868CB3548": {
+   "namn": "ScrubBrush_01",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "12.955 0.9992 5.938",
+   "fran": "12.955 1.038 5.938"
+  },
+  "7880C1B040371F26": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "12.9 0.9665 6.262",
+   "fran": "12.9 1.02 6.262"
+  },
+  "11C8C0C272F91F13": {
+   "namn": "ToolBox_01_red",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "14.001 0.9805 6.116",
+   "fran": "14.001 1.02 6.116"
+  },
+  "320AA336318484E5": {
+   "namn": "Notebook_01_Open",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "13.312 0.9818 6.065",
+   "fran": "13.312 1.021 6.065"
+  },
+  "B27166D667F64C65": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "14.43 1.0108 -6.231",
+   "fran": "14.43 1.024 -6.231"
+  },
+  "3CB206BD70CB60BB": {
+   "namn": "SO_Foto_Algen",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "12.62 0.9809 6.317",
+   "fran": "12.62 1.024 6.317"
+  },
+  "722489DA67A6D350": {
+   "namn": "PaintCan_01",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade",
+   "till": "13.499 0.99 6.262",
+   "fran": "13.499 1.021 6.262"
+  },
+  "9302DED54A15F940": {
+   "namn": "Workbench_Vice_01",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "12.349 1.12 6.022",
+   "till": "12.349 1.08 6.022"
+  },
+  "C9E941233CDE12F7": {
+   "namn": "Notebook_01_Stack",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "stod i en annan sak",
+   "fran": "11.854 1.024 6.341",
+   "till": "11.854 1.024 6.361"
+  },
+  "62175D3FC7E92EF3": {
+   "namn": "BasketWicker_01",
+   "hus": "SO_Maskinhall_Falu",
+   "varfor": "handtaget gick upp genom hyllplanet",
+   "fran": "-0.295 1.177 6.119",
+   "till": "-0.295 1.177 6.119",
+   "scale": 0.95
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_01_Inredning.et": {
+  "749C52AD91FB4E41": {
+   "namn": "SO_Sta_Kylskap_A",
+   "hus": "SO_Stadshus_01",
+   "varfor": "svävade",
+   "till": "-1.52 0.1644 5",
+   "fran": "-1.52 0.2 5"
+  },
+  "E14683CEC6A07046": {
+   "namn": "SO_Sta_Kylskap_B",
+   "hus": "SO_Stadshus_01",
+   "varfor": "svävade",
+   "till": "-1.68 4.2644 6.72",
+   "fran": "-1.68 4.3 6.72"
+  },
+  "95F7112B00794F36": {
+   "namn": "SO_Fsk_Nalle",
+   "hus": "SO_Stadshus_01",
+   "varfor": "svävade",
+   "till": "-5.2 4.8619 6.35",
+   "fran": "-5.2 4.98 6.35"
+  },
+  "5B18E68C7772D5D2": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "2.46 5.655 0.477",
+   "till": "2.4496 5.655 0.477"
+  },
+  "5B18E68C7772D5F9": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.687 5.64 5.802",
+   "till": "-1.6677 5.64 5.802"
+  },
+  "5B18E68C7772D601": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "2.76 5.619 0.43",
+   "till": "2.7787 5.619 0.43"
+  },
+  "5B18E68C7772D62A": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "2.32 1.587 0.448",
+   "till": "2.3283 1.587 0.448"
+  },
+  "5B18E68C7772D632": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.545 1.556 0.398",
+   "till": "-1.5277 1.556 0.398"
+  },
+  "5B18E68C7772D652": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "5.76 1.493 3.558",
+   "till": "5.7473 1.493 3.558"
+  },
+  "5B18E68C7772D38C": {
+   "namn": "Notebook_01_Stack",
+   "hus": "SO_Stadshus_01",
+   "varfor": "stod i en annan sak",
+   "fran": "5.533 7.652 -4.188",
+   "till": "5.533 7.672 -4.188"
+  },
+  "5B18E68C7772D371": {
+   "namn": "Notebook_01_Stack",
+   "hus": "SO_Stadshus_01",
+   "varfor": "svävade fritt, bordet under finns inte kvar",
+   "fran": "-2.125 5.207 -3.807",
+   "bort": true
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_02_Inredning.et": {
+  "582D8D643083AE44": {
+   "namn": "SO_Sta_Kylskap_C",
+   "hus": "SO_Stadshus_02",
+   "varfor": "svävade",
+   "till": "2.45 4.2782 3.1",
+   "fran": "2.45 4.3 3.1"
+  },
+  "58C2D708DA79FC27": {
+   "namn": "Desk_01_Base",
+   "hus": "SO_Stadshus_02",
+   "varfor": "gick in i elementet",
+   "till": "-3.892 4.299 7.025",
+   "fran": "-3.8920 4.2990 7.1050"
+  },
+  "58C2D708DA7EDCD9": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.685 5.589 5.791",
+   "till": "-1.6714 5.589 5.791"
+  },
+  "58C2D708DA7EDCDA": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "2.764 5.581 0.474",
+   "till": "2.7796 5.581 0.474"
+  },
+  "58C2D708DA7EDCDC": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "2.464 5.567 0.502",
+   "till": "2.4514 5.567 0.502"
+  },
+  "58C2D708DA7EDD20": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.985 5.598 5.806",
+   "till": "-2.0256 5.598 5.806"
+  },
+  "58C2D708DA7EDD22": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-3.018 5.633 3.209",
+   "till": "-3.018 5.633 3.2426"
+  },
+  "58C2D708DA7EDD23": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.536 1.509 0.435",
+   "till": "-1.5214 1.509 0.435"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_03.et": {
+  "7112E81A5691684C": {
+   "namn": "Lounger_01_stripes",
+   "hus": "SO_Radhus_4",
+   "varfor": "svävade",
+   "till": "-1.851 -0.0108 -9.345",
+   "fran": "-1.851 0.005 -9.345"
+  },
+  "85A4CFEE4B9E036B": {
+   "namn": "SO_Foto_Midsommar",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "-6.28 4.053 -4.027",
+   "till": "-6.28 4.053 -4.207"
+  },
+  "DA86F2864CDA7FC7": {
+   "namn": "Notebook_01_Double",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "-6.308 4.052 -4.062",
+   "till": "-6.308 4.052 -3.962"
+  }
+ },
+ "Prefabs/Structures/Commercial/Nordic/Furniture/SO_Lanthandel_01_furniture_01.et": {
+  "5EC683A9613413D8": {
+   "namn": "Desk_01_short",
+   "hus": "SO_Lanthandel_01",
+   "varfor": "svävade",
+   "till": "-2.95 0.1444 -2.96",
+   "fran": "-2.95 0.16 -2.96"
+  },
+  "AE21708598C3853A": {
+   "namn": "SO_Foto_Algen",
+   "hus": "SO_Lanthandel_01",
+   "varfor": "svävade",
+   "till": "-1.424 1.0511 -3.138",
+   "fran": "-1.424 1.066 -3.138"
+  },
+  "D106C6E3C2463687": {
+   "namn": "SO_Foto_Skargarden",
+   "hus": "SO_Lanthandel_01",
+   "varfor": "svävade",
+   "till": "-1.68 1.0511 -3.108",
+   "fran": "-1.68 1.066 -3.108"
+  },
+  "44ADCAD29BD91DAF": {
+   "namn": "SO_Foto_Lucia",
+   "hus": "SO_Lanthandel_01",
+   "varfor": "svävade",
+   "till": "-2.776 1.0511 -3.138",
+   "fran": "-2.776 1.066 -3.138"
+  }
+ },
+ "Prefabs/Structures/Agriculture/Nordic/Ladugard/Furniture/SO_Ladugard_01_furniture.et": {
+  "0ADE88FFFEF81032": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "-12.205 0.4154 2.992",
+   "fran": "-12.205 0.44 2.992"
+  },
+  "7791B7DE619DF79F": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "-0.306 3.0199 -2.908",
+   "fran": "-0.306 3.13 -2.908"
+  },
+  "66532DE5EEFC676A": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "-0.306 3.0199 -4.058",
+   "fran": "-0.306 3.13 -4.058"
+  },
+  "7E5B9BEB6463D49C": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "-1.256 3.0199 -2.908",
+   "fran": "-1.256 3.13 -2.908"
+  },
+  "DD956E072C8C60C3": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "0.644 3.0199 -4.058",
+   "fran": "0.644 3.13 -4.058"
+  },
+  "8B69ECA879E11CCC": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "-0.306 3.472 -4.058",
+   "fran": "-0.306 3.49 -4.058"
+  },
+  "41151B4BEA22D578": {
+   "namn": "HayBale_01_square_small",
+   "hus": "SO_Ladugard_01",
+   "varfor": "svävade",
+   "till": "-0.307 3.7863 -3.457",
+   "fran": "-0.307 3.85 -3.457"
+  },
+  "173C6C8A275E84E5": {
+   "namn": "SO_Affisch_Dansband",
+   "hus": "SO_Ladugard_01",
+   "varfor": "räfsan stod framför",
+   "fran": "-12.695 1.75 1.35",
+   "till": "-12.695 1.75 1.05"
+  }
+ },
+ "Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Tegel_furniture.et": {
+  "A9255E545EA6C18B": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "1.169 0.1363 -1.983",
+   "fran": "1.169 0.15 -1.983"
+  },
+  "02A72403795A3160": {
+   "namn": "CardboardBox_01",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "0.366 0.956 -2.316",
+   "fran": "0.366 0.985 -2.316"
+  },
+  "0D22D819AE91C95B": {
+   "namn": "SodaBottle_01",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-2.95 16.89 -2.194",
+   "fran": "-2.95 16.915 -2.194"
+  },
+  "D13D3DA57D81D03C": {
+   "namn": "RadioSmall_01_red",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-1.991 16.8985 -2.796",
+   "fran": "-1.991 16.914 -2.796"
+  },
+  "D78457AD09A34ECC": {
+   "namn": "Ashtray_01_Full_clear",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-2.001 16.8986 -2.312",
+   "fran": "-2.001 16.915 -2.312"
+  },
+  "B1F84A91AD2C9013": {
+   "namn": "SO_Foto_Sommarstugan",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-2.108 16.8985 -2.041",
+   "fran": "-2.108 16.915 -2.041"
+  },
+  "CD4BB6BA6B3ECA0D": {
+   "namn": "LitterInterior_USSR_01_mug",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-2.361 16.8953 -1.89",
+   "fran": "-2.361 16.915 -1.89"
+  },
+  "DB3B229B46B01822": {
+   "namn": "LitterInterior_USSR_01_cigarettes_V1",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-1.796 16.8996 -2.432",
+   "fran": "-1.796 16.915 -2.432"
+  },
+  "B4A0E735069C0377": {
+   "namn": "LitterInterior_USSR_01_cup",
+   "hus": "SO_Vattentorn_Tegel",
+   "varfor": "svävade",
+   "till": "-2.595 16.8967 -1.888",
+   "fran": "-2.595 16.915 -1.888"
+  }
+ },
+ "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Sjobod_01_furniture.et": {
+  "E59488CA91165C1B": {
+   "namn": "DeckChair_01_turquoise",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "-2.068 0.3183 4.943",
+   "fran": "-2.068 0.33 4.943"
+  },
+  "E3C7CFA68AFA5EAB": {
+   "namn": "FishingNet_01",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "1.475 0.3251 4.499",
+   "fran": "1.475 0.344 4.499"
+  },
+  "8ED4B05EB73474A0": {
+   "namn": "FishingBuoy_01",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "-1.62 0.3528 -1.703",
+   "fran": "-1.62 0.368 -1.703"
+  },
+  "D5381900F76F764A": {
+   "namn": "LobsterTrapWooden_01",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "1.749 0.7208 5.45",
+   "fran": "1.749 0.77 5.45"
+  },
+  "8659BD3AAFD3D34B": {
+   "namn": "FishingBuoy_01",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "1.705 1.1199 -2.977",
+   "fran": "1.705 1.148 -2.977"
+  },
+  "D7DD34DFF4E2138E": {
+   "namn": "SO_Foto_Eka",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "-2.27 2.3181 -2.768",
+   "fran": "-2.27 2.505 -2.768"
+  },
+  "7087F2983331682E": {
+   "namn": "PaintCan_01",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade",
+   "till": "-2.256 2.3182 -2.153",
+   "fran": "-2.256 2.506 -2.153"
+  },
+  "891DAC78CD71AF6B": {
+   "namn": "LampKerosene_01_green",
+   "hus": "SO_Sjobod_01",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "-2.254 2.507 -2.502",
+   "till": "-2.254 2.324 -2.502"
+  }
+ },
+ "Prefabs/Structures/Infrastructure/Nordic/Sjobod/Furniture/SO_Bathus_01_furniture.et": {
+  "CB4FEA993C3A7788": {
+   "namn": "FishingBuoy_01",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-3.454 0.4993 1.721",
+   "fran": "-3.454 0.517 1.721"
+  },
+  "8123A924697D83B1": {
+   "namn": "FishingBuoy_01",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-3.489 0.5011 2.18",
+   "fran": "-3.489 0.518 2.18"
+  },
+  "4E957E6C4D669F3E": {
+   "namn": "LobsterTrapWooden_01",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-3.44 0.9052 3.901",
+   "fran": "-3.44 0.94 3.901"
+  },
+  "7DC2173BE24E1A7F": {
+   "namn": "ToolBox_02_lightblue",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-1.7 1.4605 -4.55",
+   "fran": "-1.7 1.499 -4.55"
+  },
+  "A5C03BF7AFFC71B9": {
+   "namn": "ToolBox_01_red",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-2.599 1.4605 -4.501",
+   "fran": "-2.599 1.5 -4.501"
+  },
+  "CAF118CAB0D2B881": {
+   "namn": "SO_Foto_Fyren",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-3.67 2.3681 -1.498",
+   "fran": "-3.67 2.555 -1.498"
+  },
+  "9FD519671BCEAB1B": {
+   "namn": "PaintCan_01",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade",
+   "till": "-3.657 2.3682 -1.802",
+   "fran": "-3.657 2.556 -1.802"
+  },
+  "2B2F1642192697F0": {
+   "namn": "LampKerosene_01_blue",
+   "hus": "SO_Bathus_01",
+   "varfor": "svävade över det den ska stå på",
+   "fran": "-3.654 2.557 -2.052",
+   "till": "-3.654 2.374 -2.052"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Furniture/SO_FarmHouse_E_1L01_furniture_sv.et": {
+  "5B18DEEE9EE6FD05": {
+   "namn": "Dresser_01",
+   "hus": "SO_FarmHouse_E_1L01_Falu",
+   "varfor": "svävade",
+   "till": "4.851 0.2795 -3.059",
+   "fran": "4.851 0.291 -3.059"
+  },
+  "5B18DEEE9EE6C014": {
+   "namn": "TVSet_01",
+   "hus": "SO_FarmHouse_E_1L01_Falu",
+   "varfor": "svävade",
+   "till": "4.455 1.0405 -6.843",
+   "fran": "4.455 1.062 -6.843"
+  },
+  "5B18DEEE9EE6FB77": {
+   "namn": "RadioSmall_01_red",
+   "hus": "SO_FarmHouse_E_1L01_Falu",
+   "varfor": "svävade",
+   "till": "0.954 1.1786 -8.156",
+   "fran": "0.954 1.202 -8.156"
+  },
+  "161FB13D6032D17E": {
+   "namn": "SO_Foto_Lucia",
+   "hus": "SO_FarmHouse_E_1L01_Falu",
+   "varfor": "stod i en annan sak",
+   "fran": "4.468 1.291 -3.812",
+   "till": "4.468 1.291 -3.412"
+  },
+  "CE36B69EA3CFD1A6": {
+   "namn": "SO_Foto_Fyren",
+   "hus": "SO_FarmHouse_E_1L01_Falu",
+   "varfor": "stod i en annan sak",
+   "fran": "-5.119 4.583 -3.704",
+   "till": "-4.619 4.583 -3.704"
+  }
+ },
+ "Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Brandstation_01_Inredning.et": {
+  "0DDE2EDA8F1A5809": {
+   "namn": "SO_Bst_Kylskap",
+   "hus": "SO_Brandstation_01",
+   "varfor": "svävade",
+   "till": "2.56 0.0186 -3.93",
+   "fran": "2.56 0.055 -3.93"
+  },
+  "28D56C6D13A7A685": {
+   "namn": "SO_Fsk_Ampellilja_02",
+   "hus": "SO_Brandstation_01",
+   "varfor": "svävade",
+   "till": "2.5 1.7679 -3.7",
+   "fran": "2.5 1.81 -3.7"
+  },
+  "5B18C1675127CE67": {
+   "namn": "VentCover_01_1x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.1 0.326 -2.743",
+   "till": "7.069 0.326 -2.743"
+  },
+  "5B18C1675127CE7B": {
+   "namn": "VentCover_01_1x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.1 0.326 -0.809",
+   "till": "7.069 0.326 -0.809"
+  },
+  "5B18C1675127C80E": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.201 8.558 3.996",
+   "till": "-2.1859 8.558 3.996"
+  },
+  "5B18C1675127C825": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.201 5.776 3.996",
+   "till": "-2.1856 5.776 3.996"
+  },
+  "5B18C1675127C83A": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.599 5.776 3.996",
+   "till": "-2.634 5.776 3.996"
+  },
+  "5B18C1675127C857": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.599 8.558 3.996",
+   "till": "-2.634 8.558 3.996"
+  },
+  "5B18C1675127C928": {
+   "namn": "VentCover_01_3x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.499 0.393 -1.063",
+   "till": "7.5103 0.393 -1.063"
+  },
+  "5B18C1675127C93D": {
+   "namn": "VentCover_01_3x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.498 0.393 -2.554",
+   "till": "7.5129 0.393 -2.554"
+  }
+ },
+ "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et": {
+  "58549C7FABB204AA": {
+   "namn": "DeskSchool_01",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "-1.715 3.784 -1.001",
+   "fran": "-1.715 3.8 -1.001"
+  },
+  "58549C7FABB20890": {
+   "namn": "Desk_01_long",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "4.076 3.7844 4.371",
+   "fran": "4.076 3.8 4.371"
+  },
+  "58549C7FABB20964": {
+   "namn": "Desk_01_long",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "1.03 3.7844 -0.99",
+   "fran": "1.03 3.8 -0.99"
+  },
+  "58549C7FABB204BF": {
+   "namn": "DeskSchool_01",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "-1.705 7.2877 4.1",
+   "fran": "-1.705 7.3 4.1"
+  },
+  "58549C7FABB204D0": {
+   "namn": "DeskSchool_01",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "-4.449 7.2856 2.039",
+   "fran": "-4.449 7.3 2.039"
+  },
+  "58549C7FABB20652": {
+   "namn": "BeerBottle_01_group",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "0.523 7.2827 -2.971",
+   "fran": "0.523 7.3 -2.971"
+  },
+  "58549C7FABB2065B": {
+   "namn": "BeerBottle_01_group",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "0.524 7.2808 -2.647",
+   "fran": "0.524 7.3 -2.647"
+  },
+  "58549C7FABB20886": {
+   "namn": "PhoneTable_01_grey",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "4.599 4.6914 6.065",
+   "fran": "4.599 4.706 6.065"
+  },
+  "58549C7FABB208C7": {
+   "namn": "PhoneTable_01_red",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "2.686 4.6914 -1.214",
+   "fran": "2.686 4.706 -1.214"
+  },
+  "58549C7FABB208F0": {
+   "namn": "FileOffice_01_Double",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "1.365 4.6911 -1.19",
+   "fran": "1.365 4.706 -1.19"
+  },
+  "58549C7FABB20280": {
+   "namn": "Notebook_01_Stack",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "4.402 4.691 5.818",
+   "fran": "4.402 4.706 5.818"
+  },
+  "58549C7FABB20B95": {
+   "namn": "Notebook_01_base",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "4.648 4.6908 4.71",
+   "fran": "4.648 4.706 4.71"
+  },
+  "58549C7FABB20918": {
+   "namn": "Typewriter_01_grey",
+   "hus": "SO_Polishus_SE_Villa",
+   "varfor": "svävade",
+   "till": "-4.012 8.1848 1.907",
+   "fran": "-4.012 8.2 1.907"
+  }
+ },
+ "Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Svamp_furniture.et": {
+  "AF0CDC498FFCCB6D": {
+   "namn": "SO_Skylt_Obehoriga",
+   "hus": "SO_Vattentorn_Svamp",
+   "varfor": "satt över fönsterkanten",
+   "fran": "-0.1 1.75 7.41",
+   "till": "1.85 1.75 7.41"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Inredning.et": {
+  "58568DE51601F316": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Verkstad_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-0.634 1.428 0.205",
+   "till": "-0.6245 1.428 0.205"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_03_Inredning.et": {
+  "5B18D34F320EE646": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Verkstad_03",
+   "varfor": "satt inne i väggen",
+   "fran": "0.417 1.813 -1.432",
+   "till": "0.3851 1.813 -1.432"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_01.et": {
+  "0D667A27DAA00680": {
+   "namn": "SO_Foto_Dalarna",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "6.92 4.053 -4.027",
+   "till": "6.92 4.053 -4.207"
+  },
+  "D9C622980D47841B": {
+   "namn": "Notebook_01_Double",
+   "hus": "SO_Radhus_4",
+   "varfor": "stod i en annan sak",
+   "fran": "6.892 4.052 -4.062",
+   "till": "6.892 4.052 -3.962"
   }
  }
 }

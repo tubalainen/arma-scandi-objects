@@ -19,6 +19,10 @@ DATA = 'Assets/Props/Decorations/Rekvisita/Data'
 PREF = 'Prefabs/Props/Decorations/Rekvisita'
 GFILE = os.path.join(HERE, 'rekvisita_guids.json')
 
+# affischer med nästan helvitt papper: dämpas i materialet, inga helvita ytor (#53)
+VITA = {f'Affisch_{n}' for n in 'Allemansratten Arvikafestivalen2004 Fika Kraftskiva Loppis Socialmoderaterna'.split()}
+LJUS = ' Color .80 .79 .76 1\n'
+
 KINDS = {
     'A3': dict(atlas='Poster_dubenmesiclesu01_BCR.png', rect=(0, 0, 684, 1024), aspect=297 / 420, scale=2,
                parent='{BA95440BAAD0BE56}Prefabs/Props/Commercial/Posters/PosterSingle_A3.et', src='Poster_A3_mat',
@@ -107,7 +111,7 @@ def gen():
         k = KINDS[kind]
         t = re.search(r'Name "(\{[0-9A-F]{16}\}[^"]+)"',
                       open(os.path.join(MOD, DATA, f'SO_{name}_BCR.edds.meta'), encoding='utf-8-sig').read()).group(1)
-        em = write(f'{DATA}/SO_{name}.emat', f'{k["cls"]} : "{k["emat"]}" {{\n {k["key"]} "{t}"\n}}\n', 'EMATResourceClass')
+        em = write(f'{DATA}/SO_{name}.emat', f'{k["cls"]} : "{k["emat"]}" {{\n{LJUS if name in VITA else ""} {k["key"]} "{t}"\n}}\n', 'EMATResourceClass')
         srcs = k['src'] if isinstance(k['src'], list) else [k['src']]
         assigns = ''
         for i, sm in enumerate(srcs):

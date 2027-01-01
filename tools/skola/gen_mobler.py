@@ -16,7 +16,7 @@ egen = lambda r: f"{{{gid(r)}}}{r}"
 PLAT = ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")
 MATERIAL, TEX = f"{A}/Data/SO_Skola_Grafik.emat", f"{A}/Data/SO_Skola_Grafik_BCR.edds"
 SLIT = f"{A}/Data/SO_Skola_Slit"
-PBR = {k: f"{A}/Data/SO_Skola_{k[4:].capitalize()}" for k in ("skolbok", "skolplagg")}            # egna atlaser med färg, matthet och normaler (klader\\)
+PBR = {k: f"{A}/Data/SO_Skola_{k[4:].capitalize()}" for k in ("skolbok", "skolplagg", "skolverkstad")}            # egna atlaser med färg, matthet och normaler (klader\\)
 
 
 def ut(rel, text, klass):
@@ -50,7 +50,7 @@ ut(SLIT + ".emat", re.sub(r'OpacityMap "[^"]+"', f'OpacityMap "{egen(SLIT + "_A.
 for x in ("BCR", "A"):
     m = (MOD / FA / f"Data/SO_Fsk_Slit_{x}.edds.meta").read_text(encoding="utf-8"); (MOD / f"{SLIT}_{x}.edds.meta").write_text(re.sub(r'Name "[^"]+"', f'Name "{egen(f"{SLIT}_{x}.edds")}"', m, count=1), encoding="utf-8", newline="\n")
 for v in PBR.values():
-    ut(v + ".emat", f'MatPBRBasic {{\n Color .92 .92 .91 1\n BCRMap "{egen(v + "_BCR.edds")}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(v + "_NMO.edds")}"\n}}\n', "EMATResourceClass")
+    ut(v + ".emat", f'MatPBRBasic {{\n Color {".52 .50 .47" if v.endswith("Verkstad") else ".92 .92 .91"} 1\n BCRMap "{egen(v + "_BCR.edds")}"\n RoughnessScale 1\n MetalnessScale 1\n NMOMap "{egen(v + "_NMO.edds")}"\n}}\n', "EMATResourceClass")
     for x in ("BCR", "NMO"): m = (MOD / FA / f"Data/SO_Fsk_Bilmatta_{x}.edds.meta").read_text(encoding="utf-8"); (MOD / f"{v}_{x}.edds.meta").write_text(re.sub(r'Name "[^"]+"', f'Name "{egen(f"{v}_{x}.edds")}"', m, count=1), encoding="utf-8", newline="\n")
 LADA = (MOD / FP / "SO_Fsk_Bord.et").read_text(encoding="utf-8")
 GM = {y: re.search(r'"(\{\w+\}Common/Materials/Game/%s\.gamemat)"' % y, (MOD / FA / "SO_Fsk_Bord.xob.meta").read_text(encoding="utf-8"))[1] for y in ("wood",)}
@@ -76,6 +76,6 @@ for n, v in INFO.items():
     else:                                                                           # skyltar och anslag: följer huset, bara att se på
         t = f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{egen(rel)}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n'
     ut(f"{P}/SO_{n}.et", t, "EntityPrefabResourceClass")
-(HERE / "mobler.json").write_text(json.dumps({"SO_" + n: v["bounds"] for n, v in sorted(INFO.items())}, indent=1))
+(HERE / "mobler.json").write_text(json.dumps(dict(sorted({**json.loads((HERE / "mobler.json").read_text()), **{"SO_" + n: v["bounds"] for n, v in INFO.items()}}.items())), indent=1))
 GF.write_text(json.dumps(G, indent=1, sort_keys=True))
 print(len(INFO), "prefabs", sum(v["tris"][0] for v in INFO.values()), "trianglar i LOD0")

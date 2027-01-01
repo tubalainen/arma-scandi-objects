@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{D992B4EC0AA4AB34}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_KakelVit_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
   }

@@ -753,7 +753,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{6B7B7CCC74AACA67}Prefabs/Props/Furniture/Desk_01_short.et" {
    ID "5EC683A9613413D8"
-   coords -2.95 0.16 -2.96
+   coords -2.95 0.1444 -2.96
    angles 0 180 0
   }
   GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
@@ -767,7 +767,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{A3BAD1E1864D56DE}" {
     }
    }
-   coords -1.424 1.066 -3.138
+   coords -1.424 1.0511 -3.138
    angles 0 192 0
   }
   GenericEntity : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {
@@ -776,7 +776,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{0A2F521DF7189C58}" {
     }
    }
-   coords -1.68 1.066 -3.108
+   coords -1.68 1.0511 -3.108
    angles 0 180 0
   }
   GenericEntity : "{18FFD0953C91786C}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Lucia.et" {
@@ -785,7 +785,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{0EBF5A2753E18B21}" {
     }
    }
-   coords -2.776 1.066 -3.138
+   coords -2.776 1.0511 -3.138
    angles 0 168 0
   }
   GenericEntity : "{204EF8425FBA631F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Blabar.et" {

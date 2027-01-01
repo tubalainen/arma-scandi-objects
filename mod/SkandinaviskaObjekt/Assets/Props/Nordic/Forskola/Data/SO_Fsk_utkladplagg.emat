@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color .62 .62 .60 1
+ BCRMap "{77E570A544070B0F}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Utkladplagg_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{9A52A8B32C372E03}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Utkladplagg_NMO.edds"
+}

@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{1F42A7BA83DA7D42}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Tegel_NMO.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "2048"
   }
   TIFFResourceClass XBOX_ONE : "{7F6A4D372443A88D}Configs/System/ResourceTypes/XBOX_ONE/TextureNType.conf" {
   }

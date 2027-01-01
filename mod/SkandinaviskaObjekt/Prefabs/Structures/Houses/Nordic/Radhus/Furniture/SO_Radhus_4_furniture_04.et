@@ -292,7 +292,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{0EE3783C22F64610}" {
     }
    }
-   coords -6.92 4.053 -5.233
+   coords -6.92 4.053 -5.373
    angles 0 270 0
   }
   GenericEntity : "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et" {
@@ -471,7 +471,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{13891AA1F5833C4A}Prefabs/Props/Civilian/Notebook_01_Double.et" {
    ID "0680660AD5F5FF33"
-   coords -6.884 4.052 -5.243
+   coords -6.884 4.052 -5.123
    angles 0 290 0
   }
   GenericEntity : "{33CDDFBCB4876D5F}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_tagetes_yellow.et" {
@@ -545,7 +545,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{94382B87F09261BE}Prefabs/Props/Civilian/LawnMower_01.et" {
    ID "C41B3A207037979E"
-   coords -11.38 0.024 -10.931
+   coords -11.38 0.0058 -10.931
    angles 0 160 0
   }
   GenericEntity : "{6DD0648BB7A52420}Prefabs/Props/Civilian/Wheelbarrow_01.et" {

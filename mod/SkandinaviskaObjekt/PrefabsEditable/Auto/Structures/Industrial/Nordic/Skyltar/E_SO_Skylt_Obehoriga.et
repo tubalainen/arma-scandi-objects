@@ -1,0 +1,32 @@
+GenericEntity : "{2041AA969B6FF354}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et" {
+ ID "F0DBA538AC2A0552"
+ components {
+  SCR_EditableEntityComponent "{6F1D00992F0B88DC}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Skylt, tillträde förbjudet för obehöriga (sign, no unauthorised access)"
+    m_Image "{6134523996E0F220}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Skylt_Obehoriga.edds"
+    m_aAuthoredLabels {
+     401100 106
+    }
+    m_aAutoLabels {
+     THEME_INDUSTRIAL ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{45AEEEA5D1713F1D}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{E41F13C5D4CB3B62}" {
+     m_iParentID -1
+     m_Mesh "{1D6904AF26A12A24}Assets/Props/Signs/Industrial/SignIndustrial_30x20_01.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

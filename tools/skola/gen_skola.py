@@ -59,6 +59,8 @@ def write(rel: str, text: str, cls: str) -> str:
 
 
 def emat(rel: str, cls: str, parent: str, props: dict[str, str]) -> str:
+    if (MOD / rel).exists() and "nya_material" not in sys.argv:           # tonerna är efterjusterade (tools\ljus): en omkörning får inte ta tillbaka dem
+        return "{" + gid(rel) + "}" + rel
     body = "".join(f" {k} {v}\n" for k, v in props.items())
     return write(rel, f'{cls} : "{parent}" {{\n{body}}}\n', "EMATResourceClass")
 
@@ -440,3 +442,14 @@ print("klassrum:", " | ".join(report) if report else "inga (rooms.json/bounds.js
 print("tillagda föremål:", len(added), " kvar från vanilla:", len(kept))
 import gm_fil  # noqa: E402
 gm_fil.skriv()                                           # Game Master-filen pekar ut barnen med ID: skrivs om varje gång, annars stannar nya saker kvar vid flytt
+import krock  # noqa: E402
+import sitter  # noqa: E402   ligger i tools\feedback; krock lägger till sökvägen
+stopp = list(fel)                                        # de riktiga ytorna, även element, rör, fönster och dörrar som hänger på husets fästpunkter: båda varianterna
+for hus in ("SO_Skola_Tegel", "SO_Skola_Tegel_UtanKlotter"):
+    f = krock.kontroll(hus); stopp += [f"{hus}: {' '.join(map(str, x))}" for x in f]; print(f"KROCK {hus}: {len(f)} ställen")
+    f = sitter.prova(hus); stopp += [f"{hus}: {' '.join(map(str, x))}" for x in f]; print(f"SITTER {hus}: {len(f)} ställen")          # på dörrlist, utanför kanten, svävar, skyms, framför fönster
+import klotterkoll  # noqa: E402
+_S, _L = klotterkoll.las(); _f = [(k["namn"], klotterkoll.framfor(_S, k, k["tlo"], k["thi"])) for k in _L]; _f = [x for x in _f if x[1]]       # klottret mot hyllor, skåp, skyltar och annat klotter
+stopp += [f"klotter skymt: {n} av {v}" for n, v in _f]; print(f"KLOTTER: {len(_L)} texter, {len(_f)} skymda")
+if stopp:
+    raise SystemExit("STOPP, saker skär i varandra eller står i vägen:\n" + "\n".join(stopp))
