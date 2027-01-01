@@ -1,0 +1,93 @@
+r"""python tools\nyahus\enplan\prov.py   Mäter möbleringen: krockar mellan saker, saker i väggar, dörrar, och fri väg (0,5 m bred) till alla rum."""
+import glob, json, math, os, re, sys
+from pathlib import Path
+import numpy as np
+from scipy import ndimage as nd
+H = Path(__file__).resolve().parent; W = H.parents[2] / ".tmp/nyahus"; sys.path.insert(0, str(H)); sys.stdout.reconfigure(encoding="utf-8")
+import plan as P
+INFO = {}
+for f in sorted([*glob.glob(str(W / "fbx/info*.json")), *glob.glob("Q:/Claude/skandinaviska objekt/.tmp/forskola/fbx/*.json")], key=os.path.getmtime):
+    d = json.loads(Path(f).read_text()); INFO.update({k: v["bounds"] for k, v in d.items() if isinstance(v, dict) and "bounds" in v})
+PY = json.loads((W / "pynt.json").read_text()); MJUK = ("Trasmatta", "Matta_", "Gardin", "Golvlek")
+
+
+def lada(n, x, y, z, yaw):
+    if n.endswith(".et"):
+        Q = [np.load(o["npz"])["P"] @ np.array(o["R"]).T + o["p"] for o in PY.get(n, []) if o.get("npz")]
+        if not Q: return None
+        Q = np.vstack(Q); lo, hi = Q.min(0), Q.max(0)
+    else:
+        k = n if n.split("_")[0] in ("Bst", "Fsk", "Sta", "Nat", "Fyr", "Verk", "Man") else "Enp_" + n; b = INFO.get(k) or INFO.get(k.replace("Fsk_", ""))
+        if not b or k.startswith("Man_") or "Gardin" in k: return None                    # våra gardiner och plafonder sitter i fönster och tak
+        lo, hi = np.array(b[:3]), np.array(b[3:])
+    a = math.radians(yaw); c, s = math.cos(a), math.sin(a); X = [(u * c + w * s, -u * s + w * c) for u in (lo[0], hi[0]) for w in (lo[2], hi[2])]; X = np.array(X)
+    return np.array((x + X[:, 0].min(), y + lo[1], z + X[:, 1].min())), np.array((x + X[:, 0].max(), y + hi[1], z + X[:, 1].max()))
+
+
+S, fel = [], 0
+for n, *p in [*P.INNE, *P.PYNT]:
+    b = lada(n, *p)
+    if b is None:
+        if not any(q in n for q in ("Gardin", "Plafond", "Handdukar")): print("utan mått:", n)
+        continue
+    S.append((n.split("/")[-1], *b))
+RUM = {k: v for k, v in P.RUM.items()}
+for n, lo, hi in S:                                                        # står den inne i sitt rum?
+    if (lo + hi)[2] / 2 < -P.NZ: continue                                  # altanen
+    m = (lo + hi) / 2; m[0] = min(max(m[0], -P.IX), P.IX); m[2] = min(max(m[2], -P.IZ), P.IZ); r = next((k for k, v in RUM.items() if v[0] <= m[0] <= v[1] and v[2] <= m[2] <= v[3] and v[4] - .1 <= m[1] <= v[5]), None)
+    if r is None: print("UTANFÖR RUM", n, m.round(2)); fel += 1; continue
+    v = RUM[r]; ut = max(v[0] - lo[0], hi[0] - v[1], v[2] - lo[2], hi[2] - v[3], v[4] - lo[1], hi[1] - v[5])
+    if ut > (.28 if any(q in n for q in ("Pelargon", "Saintpaulia", "lilja")) else .09 if "Sink" in n or "Faucet" in n else .045): print(f"I VÄGG {n} {r} {ut:.2f}"); fel += 1
+for i, (a, l0, h0) in enumerate(S):
+    for b, l1, h1 in S[i + 1:]:
+        if any(q in a or q in b for q in MJUK): continue
+        d = np.minimum(h0, h1) - np.maximum(l0, l1)
+        if d.min() > .03 and not {"Sta_Sang_B Fsk_Nalle", "Sta_Sang_A Fsk_Ampellilja_01", "Desk_01_short.et ChairOffice_01.et"} & {f"{a} {b}"}: print(f"KROCK? {a} / {b}  {d.round(2)}"); fel += 1
+O = [(ax, c, m, P.F0, w, h) for ax, c, m, w, h, s in P.IN] + [("z", P.RZ if r == "n" else -P.NZ, c, y, P.DB, P.DH) for r, c, y, s in P.UT if s in "dp"]
+for ax, c, m, y, w, h in O:                                                # dörröppningen och 0,75 m på var sida
+    lo, hi = ((c - .75, y + .05, m - w / 2 + .05), (c + .75, y + h, m + w / 2 - .05)) if ax == "x" else ((m - w / 2 + .05, y + .05, c - .75), (m + w / 2 - .05, y + h, c + .75))
+    for n, l0, h0 in S:
+        d = np.minimum(h0, hi) - np.maximum(l0, lo)
+        if d.min() > .03 and not any(q in n for q in MJUK): print(f"FÖR DÖRR {n} vid {ax}{c:.2f}/{m:.2f} {d.round(2)}"); fel += 1
+ST = .05
+
+
+def blad(x, z, yaw, gang, L=.94, y=0.):
+    """Dörrbladets svep: punkter på golvet, och det öppna bladets yta. gang: gångjärnets läge i karmen (lokalt x), bladet öppnas mot lokalt +z."""
+    a = math.radians(yaw); c, s = math.cos(a), math.sin(a); W_ = lambda u, w: (x + u * c + w * s, z - u * s + w * c); d = -1 if gang > 0 else 1
+    sv = [W_(gang + d * r * math.cos(v), .05 + r * math.sin(v)) for r in np.arange(.1, L + .01, .06) for v in np.linspace(0, math.pi / 2, 14)]; return np.array(sv), np.array([W_(gang + e, .05 + r) for r in np.arange(.0, L + .01, .05) for e in (-.03, .03)])
+
+
+def doma(sv, op, y, egen):
+    """Vad svepet och det öppna bladet stör: möbler (svep), andra dörröppningar och trappan (öppet blad)."""
+    ut = []
+    for n, l0, h0 in S:
+        if any(q in n for q in MJUK) or h0[1] < y + .06 or l0[1] > y + 1.95: continue
+        k = ((sv[:, 0] > l0[0] + .02) & (sv[:, 0] < h0[0] - .02) & (sv[:, 1] > l0[2] + .02) & (sv[:, 1] < h0[2] - .02)).sum()
+        if k: ut.append((n, int(k)))
+    for i, (ax, c, m, y1, w, h) in enumerate(O):
+        if i == egen or abs(y1 - y) > .1: continue
+        q = op if ax == "x" else op[:, ::-1]; k = ((abs(q[:, 0] - c) < .8) & (abs(q[:, 1] - m) < w / 2 - .05)).sum()
+        if k: ut.append((f"dörr {ax}{c:.2f}/{m:.2f}", int(k) * 3))
+    return ut
+
+
+for i, (ax, c, m, w, h, s) in enumerate(P.IN):
+    if s != "d": continue
+    val = {(v, g): doma(*blad(*((c, m) if ax == "x" else (m, c)), (90 if ax == "x" else 0) + 180 * v, -.4635 if g else .4635), P.F0, i) for v in (0, 1) for g in (0, 1)}; nu = P.SLAG[i]; print(f"dörr {i} {ax}{c}/{m}: valt {nu} {val[nu]}", "" if not val[nu] else "  andra: " + str(val)); fel += bool(val[nu])
+for r, c, y, s in P.UT:                                                    # ytterdörrarna slår utåt: fritt svep, och kvar på trappan eller altanen
+    if s in "dp":
+        k = 1 if r == "n" else -1; z0 = k * (P.RZ if s == "d" else P.NZ); sv = np.array([(c + k * (.64 - q * math.cos(v)), z0 + k * (-P.T / 2 - .10 + q * math.sin(v))) for q in np.arange(.1, 1.31, .06) for v in np.linspace(0, math.pi / 2, 14)]); print(f"ytterdörr {r}: bladet når {max(abs(sv[:, 1])):.2f}", d := [q for q in doma(sv, sv, y, len(P.IN) + (0 if s == "d" else 1)) if not q[0].startswith("dörr")]); fel += bool(d)
+for y0, start in ((P.F0, (0, 2.2)),):                    # framkomlighet: golvet minus möbler och väggar, krympt med 0,25 m
+    X, Z = np.meshgrid(np.arange(-7.8, 7.8, ST), np.arange(-4.7, 4.7, ST), indexing="ij"); fri = np.zeros(X.shape, bool)
+    for k, v in RUM.items():
+        if v[4] == y0: fri |= (X > v[0]) & (X < v[1]) & (Z > v[2]) & (Z < v[3])
+    for ax, c, m, y, w, h in O[:len(P.IN)]:
+        if y == y0: u, q = (X, Z) if ax == "x" else (Z, X); fri |= (abs(u - c) < .14) & (abs(q - m) < w / 2 - .02)
+    for n, l0, h0 in S:
+        if h0[1] > y0 + .12 and l0[1] < y0 + 1.7: fri &= ~((X > l0[0]) & (X < h0[0]) & (Z > l0[2]) & (Z < h0[2]))
+    for n, v in (("spis", (P.SPIS[0] - .39, *P.SPIS[1:])),): fri &= ~((X > v[0]) & (X < v[1]) & (Z > v[2]) & (Z < v[3]))
+    K = nd.binary_erosion(fri, nd.generate_binary_structure(2, 1), 5); L, _ = nd.label(K); i = tuple(int(round((a + b) / ST)) for a, b in zip(start, (7.8, 4.7))); s = L[i]
+    for k, v in RUM.items():
+        if v[4] == y0: q = (X > v[0]) & (X < v[1]) & (Z > v[2]) & (Z < v[3]); ok = s and (L[q] == s).sum() * ST * ST; print(f"  {k}: {ok:.1f} m2 nåbart"); fel += ok < .5
+print("PROV", "FEL" if fel else "OK", fel, len(S), "saker")
