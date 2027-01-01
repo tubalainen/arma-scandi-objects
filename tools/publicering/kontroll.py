@@ -6,8 +6,8 @@ import collections, re, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline/tools"), str(ROOT / "tools/gm")]
-import bildmeta, rdb, wb
+sys.path[:0] = [str(ROOT.parent / "workbench-api-baseline/tools"), str(ROOT / "tools/gm"), str(ROOT / "tools/bantning")]
+import banta, bildmeta, rdb, wb
 BASE = "58D0FB3206B6F859"
 TEXT = {".et", ".emat", ".layer", ".ent", ".conf", ".ct", ".gproj"}
 BUILT = {".tif": ".edds", ".fbx": ".xob"}
@@ -52,6 +52,7 @@ def main():
     mod = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "mod/SkandinaviskaObjekt"
     own, refs, bad, warn = scan(mod)
     bad += ["Game Master-bild " + f for f in bildmeta.fel(mod / bildmeta.REL)]
+    bad += ["större bild än tools/bantning/plan.json säger: " + f for f in banta.stora(mod)]
     game = {}
     for f in wb.Install().game_addons.rglob("resourceDatabase.rdb"):
         game.update({g: p for p, g in rdb.parse_rdb(f).items()})

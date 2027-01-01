@@ -2,6 +2,8 @@ MetaFileClass {
  Name "{F1C72E081CD56483}Assets/Structures/Agriculture/Nordic/Ladugard/Data/SO_Ladugard_01_VFX.edds"
  Configurations {
   TIFFResourceClass PC : "{4EC6C20A754D338D}Configs/System/ResourceTypes/PC/TextureEffect.conf" {
+   FormatCompress Best
+   CompressTreshold 100
   }
   TIFFResourceClass XBOX_ONE : "{CA41B00C72F6D179}Configs/System/ResourceTypes/XBOX_ONE/TextureEffect.conf" {
   }

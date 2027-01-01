@@ -2,6 +2,8 @@ MetaFileClass {
  Name "{828DF314A3558C70}Assets/Props/Decorations/Rekvisita/Data/SO_Foto_Bjorkar_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
   }
   TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
   }
