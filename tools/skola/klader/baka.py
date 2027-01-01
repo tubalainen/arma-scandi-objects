@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import kdtree
 sys.path.insert(0, str(Path(__file__).parent)); import scen as S  # noqa: E402
 A = sys.argv[sys.argv.index("--") + 1:]; M = Path(A[0]); R = 2048
-TRI = {"Ryggsack": (2600, 1100, 380), "Ryggsack2": (2600, 1100, 380), "Pennfodral": (420, 180, 60), "Gympapase": (1000, 420, 150)}
+TRI = {"Ryggsack": (2600, 1100, 380), "Ryggsack2": (2600, 1100, 380), "Pennfodral": (420, 180, 60), "Gympapase": (1000, 420, 150), **getattr(S, "TRI", {})}
 
 
 def bild_ut(img): a = np.empty(R * R * 4, np.float32); img.pixels.foreach_get(a); return a.reshape(R, R, 4)[::-1, :, :3].copy()
@@ -49,7 +49,7 @@ for helt in A[1].split(","):
             E = {}
             for f in F:
                 for a, c in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])): E.setdefault((min(a, c), max(a, c)), []).append((a, c))
-            kant = [e[0] for e in E.values() if len(e) == 1]; kv = sorted({i for e in kant for i in e}); kd = kdtree.KDTree(len(kv)); [kd.insert(P[i], k) for k, i in enumerate(kv)]; kd.balance(); av = np.array([kd.find(p)[2] for p in P]); VN = np.zeros_like(P); np.add.at(VN, F.reshape(-1), N.reshape(-1, 3)); VN /= np.maximum(np.linalg.norm(VN, axis=1), 1e-9)[:, None]; tj = {"Tackjacka": .005, "Ullrock": .005}.get(namn, .0035); Q = P - VN * tj; luva = U[:, :, 1].mean(1) < 1 - 1640 / 2048; v = av[F].min(1) < np.where(luva, .22, .075); fi = F[v][:, ::-1]; I = [Q[fi]], [np.full((len(fi), 3, 2), -1.)], [-VN[fi]]
+            kant = [e[0] for e in E.values() if len(e) == 1]; kv = sorted({i for e in kant for i in e}); kd = kdtree.KDTree(len(kv)); [kd.insert(P[i], k) for k, i in enumerate(kv)]; kd.balance(); av = np.array([kd.find(p)[2] for p in P]); VN = np.zeros_like(P); np.add.at(VN, F.reshape(-1), N.reshape(-1, 3)); VN /= np.maximum(np.linalg.norm(VN, axis=1), 1e-9)[:, None]; tj = {"Tackjacka": .005, "Ullrock": .005, **S.TJOCK}.get(namn, .0035); Q = P - VN * tj; luva = U[:, :, 1].mean(1) < 1 - 1640 / 2048; v = av[F].min(1) < np.where(luva, .22, .075); fi = F[v][:, ::-1]; I = [Q[fi]], [np.full((len(fi), 3, 2), -1.)], [-VN[fi]]
             for a, c in kant: I[0].append(np.array([[P[c], P[a], Q[a]], [P[c], Q[a], Q[c]]])); n_ = np.cross(P[a] - P[c], Q[a] - P[c]); n_ /= max(np.linalg.norm(n_), 1e-9); I[2].append(np.broadcast_to(n_, (2, 3, 3))); I[1].append(np.full((2, 3, 2), -1.))
             I = [np.concatenate(k) for k in I]
         ut.update({f"P{lod}": np.concatenate([P[F], I[0]]).astype("f4"), f"U{lod}": np.concatenate([U, I[1]]).astype("f4"), f"N{lod}": np.concatenate([N, I[2]]).astype("f4")})

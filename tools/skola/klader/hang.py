@@ -17,7 +17,10 @@ for nr, helt in enumerate(sorted(N)):
     V[:, 1] = np.maximum(V[:, 1], .012 if not lage else -9); me = bpy.data.meshes.new(namn); KN = [(a, b) for r, b in G.get('remfast', []) for a in r]; me.from_pydata(V.tolist(), KN, d["T"].tolist()); o = bpy.data.objects.new(namn, me); sc.collection.objects.link(o); g = o.vertex_groups.new(name="hank"); g.add(G["hank"], 1., "REPLACE")
     pl = dict(rotation=(-math.pi / 2, 0, 0), location=(0, 0, 0)) if not lage and p['hang'] != 'golv' else dict(location=(0, 0, V[:, 2].min() - (.45 if lage else .004)))
     bpy.ops.mesh.primitive_plane_add(size=4, **pl); v = bpy.context.object; v.modifiers.new("k", "COLLISION"); v.collision.thickness_outer = .004; v.collision.cloth_friction = 12
-    bpy.ops.mesh.primitive_cylinder_add(radius=.007, depth=.075, rotation=(math.pi / 2, 0, 0), location=(0, .038, .012 if p['hang'] == 'hank' and not lage else 1.6)); kr = bpy.context.object; kr.modifiers.new("k", "COLLISION"); kr.collision.thickness_outer = .003
+    bpy.ops.mesh.primitive_cylinder_add(radius=.007, depth=.075, rotation=(math.pi / 2, 0, 0), location=(0, .038, .012 if p['hang'] == 'hank' and not lage and not p.get('luva') else 1.6)); kr = bpy.context.object; kr.modifiers.new("k", "COLLISION"); kr.collision.thickness_outer = .003
+    for sx in (-1, 1) if p.get("fack") else ():                                          # förskolans kapprad: hyllans sidor trycker ihop plagget när det hängs in
+        bpy.ops.mesh.primitive_cube_add(size=1); b = bpy.context.object; b.scale = (.02, .5, 2); b.modifiers.new("k", "COLLISION"); b.collision.thickness_outer = .003; b.collision.cloth_friction = 2
+        for fr, x in ((1, .45), (70, p["fack"] + .01)): b.location = (sx * x, .25, -.3); b.keyframe_insert("location", frame=fr)
     if lage:                                                                             # ryggbrickan 39 x 20 cm inne i plagget, axlarna vilar på den
         # ryggstödet börjar smalt under plagget och skjuts upp inuti det, så att tyget aldrig börjar inne i skivan
         BR = Vector((0, .035, V[G['hals_bak'][0]][2] - .118)); NED = Vector((0, 0, V[:, 2].min() - BR.z - .16)); fast = []
@@ -29,7 +32,7 @@ for nr, helt in enumerate(sorted(N)):
             if b is not e and len(b.data.vertices) == 8: q = b.modifiers.new("r", "BEVEL"); q.width = .004; q.segments = 3
             b.modifiers.new("k", "COLLISION"); b.collision.thickness_outer = .004; b.collision.thickness_inner = .02; b.collision.cloth_friction = 25
         FR = 170
-    m = o.modifiers.new("tyg", "CLOTH"); c, k = m.settings, m.collision_settings; vikt, boj, drag, damp, tj = TYG[namn]; c.quality = 7; c.mass = vikt; c.air_damping = 1.; c.tension_stiffness = c.compression_stiffness = drag; c.shear_stiffness = drag * .45; c.bending_stiffness = boj; c.tension_damping = c.compression_damping = damp; c.bending_damping = 1.; c.pin_stiffness = 1
+    m = o.modifiers.new("tyg", "CLOTH"); c, k = m.settings, m.collision_settings; vikt, boj, drag, damp, tj = p.get("tyg") or TYG[namn]; c.quality = 7; c.mass = vikt; c.air_damping = 1.; c.tension_stiffness = c.compression_stiffness = drag; c.shear_stiffness = drag * .45; c.bending_stiffness = boj; c.tension_damping = c.compression_damping = damp; c.bending_damping = 1.; c.pin_stiffness = 1
     if not lage and p["hang"] != "golv": c.vertex_group_mass = "hank"
     if lage: hb = o.vertex_groups.new(name="nacke"); hb.add([int(i) for i in G["hals_bak"]], 1., "REPLACE"); c.vertex_group_mass = "nacke"          # nacken vilar på ryggens överkant, tung luva drar annars ner tröjan
     if p['hang'] in ('vaska', 'golv') or namn == 'Gympapase': c.use_pressure = True; c.uniform_pressure_force = TRYCK; c.use_sewing_springs = True; c.sewing_force_max = 40; c.air_damping = 4 if p['hang'] != 'golv' else 12
