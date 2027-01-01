@@ -31,32 +31,55 @@ def st(u, v, r=D.STAL):
 
 
 def kontur(form, m, l):
-    """Märkets kontur moturs sett framifrån, (höger, upp) från märkets mitt, i enheten 500 = bredden."""
+    """Märkets kontur moturs sett framifrån, (höger, upp) från märkets mitt, i enheten 500 = bredden. m = (bredd, höjd)."""
     n = SEG["horn"][l]
     if form == "rund":
         k = SEG["rund"][l]
         return [(250 * cos(2 * pi * i / k), 250 * sin(2 * pi * i / k)) for i in range(k)]
     if form == "atta":
         return [(250 / cos(pi / 8) * cos(pi / 8 + i * pi / 4), 250 / cos(pi / 8) * sin(pi / 8 + i * pi / 4)) for i in range(8)]
-    if form == "fyrkant":
+    if form in ("skylt", "romb"):                                            # romben är en kvadrat som vrids 45 grader i plat()
+        r = D.HORN * (.6 if m[0] > 1 else 1) if form == "skylt" else 14
+        b, h = 250 - r, 250 * m[1] / m[0] - r
+        H, v0 = [(b, h), (-b, h), (-b, -h), (b, -h)], 0
+    elif form == "fyrkant":
         H, r, v0 = [(228, 228), (-228, 228), (-228, -228), (228, -228)], 22, 0
     else:
         H, r, v0 = [(0, 153), (-209, -210), (209, -210)], 40, 30
         if form == "triangel_ner":
             H, v0 = [(0, -210), (209, 153), (-209, 153)], 210
     sp = 360 / len(H)
-    a0 = 0 if form == "fyrkant" else 30 if form == "triangel" else 210
+    a0 = 0 if len(H) == 4 else 30 if form == "triangel" else 210
     return [(x + r * cos(math.radians(a0 + sp * (i + j / n))), y + r * sin(math.radians(a0 + sp * (i + j / n)))) for i, (x, y) in enumerate(H) for j in range(n + 1)]
+
+
+def om_namn(namn):
+    """form, (bredd, höjd), material för framsidan, UV-funktion för (höger, upp) i enheten 500 = bredden."""
+    if namn in D.SERIE:
+        form, b, rx, ry, s = D.SERIE[namn]
+        mat, h, w = MAT, b, s
+    else:
+        form, b, h, T, (rx, ry, w, _) = D.FLER[namn]
+        mat = f"{MAT}_{T}"
+    k = (w - 2 * D.MARG) / 500
+    return form, (b, h), mat, lambda x, y: px((rx, ry), (250 + x) * k + D.MARG, (250 * h / b - y) * k + D.MARG)
+
+
+def vrid(form, K):
+    """Romben står på hörn: kvadraten vriden 45 grader moturs framifrån, så att strecket går snett uppåt höger."""
+    q = math.sqrt(.5)
+    return [((x - y) * q, (x + y) * q) for x, y in K] if form == "romb" else K
 
 
 def plat(m, namn, cy, ruin=False):
     """Plåten: framsidan med sitt märke, baksidan i aluminium, tunn kant."""
-    form, matt, rx, ry, s = D.SERIE[namn]
-    k, pk = matt / 500, (s - 2 * D.MARG) / 500
+    form, matt, mat, uv = om_namn(namn)
+    k = matt[0] / 500
     for l in ALL:
-        K = kontur(form, matt, l)
+        K0 = kontur(form, matt, l)
+        K = vrid(form, K0)
         P = lambda z: [(-x * k, cy + y * k, z) for x, y in K]                 # höger framifrån är -X
-        m.face(P(FRAM), [px((rx, ry), (250 + x) * pk + D.MARG, (250 - y) * pk + D.MARG) for x, y in K], (0, 0, 1), MAT, (l,))
+        m.face(P(FRAM), [uv(x, y) for x, y in K0], (0, 0, 1), mat, (l,))
         m.face(P(BAK), [stb(x * k, y * k) for x, y in K], (0, 0, -1), MAT, (l,))
         if l < 2:
             for (a, b), (c, d) in zip(K, K[1:] + K[:1]):
@@ -65,14 +88,14 @@ def plat(m, namn, cy, ruin=False):
                 if L < 1e-6:
                     continue
                 m.face([(-a * k, cy + b * k, BAK), (-c * k, cy + d * k, BAK), (-c * k, cy + d * k, FRAM), (-a * k, cy + b * k, FRAM)], [st(0, 0), st(.02, 0), st(.02, .003), st(0, .003)], (-nx / L, ny / L, 0), MAT, (l,))
-    K = kontur(form, matt, 2)
+    K = vrid(form, kontur(form, matt, 2))
     A, C = [[(-x * k, cy + y * k, z) for x, y in K] for z in (BAK - .008, FRAM)]
     m.col.append(([A, C] + [[A[i], A[(i + 1) % len(A)], C[(i + 1) % len(A)], C[i]] for i in range(len(A))], mid(A + C), GM["metal"]))
 
 
 def stb(u, v):
     """Baksidan: mitt i plåtens ruta, samma skala åt båda håll."""
-    return px(D.BAKSIDA, D.BAKSIDA[2] / 2 + u * 530, D.BAKSIDA[3] / 2 - v * 530)
+    return px(D.BAKSIDA, D.BAKSIDA[2] / 2 + u * 530, D.BAKSIDA[3] / 2 - v * 530)             # räcker till 1,9 x 0,95 m
 
 
 def lada(m, x0, x1, y0, y1, z0, z1, lods, ruta=D.STAL):
@@ -144,20 +167,27 @@ def faste(m, y, b):
 
 
 def skylt(namn):
-    form, matt, *_ = D.SERIE[namn]
-    k = matt / 500
-    K = kontur(form, matt, 0)
+    form, matt, *_ = om_namn(namn)
+    k = matt[0] / 500
+    K = vrid(form, kontur(form, matt, 0))
     lag, hog = min(y for _, y in K) * k, max(y for _, y in K) * k
     cy = UNDER - lag
-    topp = cy + hog - .05
+    lagt = form == "skylt" and matt[1] < .35                                # låg skylt: stolpen når nästan upp till kanten, så att klammern får plats
+    topp = cy + hog - (.018 if lagt else .05)
     m = M("Vagskylt_" + namn)
-    fundament(m)
-    stolpe(m, topp)
     plat(m, namn, cy)
-    lagen = {"rund": (-.17, .17), "fyrkant": (-.19, .19), "atta": (-.25, .25), "triangel": (-.28, .06), "triangel_ner": (-.10, .22)}[form]
-    for y in lagen:
-        bredd = bredd_vid(K, y / k) * k                                      # skenan slutar innanför plåtens kant
-        faste(m, cy + y, min(.56, bredd - .08))
+    y = min(.19, matt[1] / 2 - (.055 if lagt else .1)) if form == "skylt" else .13 if form == "romb" else 0
+    lagen = (-y, y) if y else {"rund": (-.17, .17), "fyrkant": (-.19, .19), "atta": (-.25, .25), "triangel": (-.28, .06), "triangel_ner": (-.10, .22)}[form]
+    for x in ((-.38, .38) if matt[0] > 1 else (0,)):                          # tätortsskylten är bred och står på två stolpar
+        f0, c0 = len(m.f), len(m.col)
+        fundament(m)
+        stolpe(m, topp)
+        for y in lagen:
+            bredd = bredd_vid(K, y / k) * k                                  # skenan slutar innanför plåtens kant
+            faste(m, cy + y, .36 if x else min(.56, bredd - .08))
+        if x:
+            m.f[f0:] = [([(p[0] + x, *p[1:]) for p in P], U, n, *rest) for P, U, n, *rest in m.f[f0:]]
+            m.col[c0:] = [([[(p[0] + x, *p[1:]) for p in Y] for Y in Ys], (c[0] + x, *c[1:]), g) for Ys, c, g in m.col[c0:]]
     m.build()
 
 
@@ -229,7 +259,7 @@ def faste_nav(m, y, z):
 
 if __name__ == "__main__":
     vill = sys.argv[sys.argv.index("--") + 4:]
-    for n in D.SERIE:
+    for n in [*D.SERIE, *D.FLER]:
         if not vill or n in vill:
             skylt(n)
     if not vill or "Kryssmarke" in vill:

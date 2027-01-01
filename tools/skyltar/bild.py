@@ -13,13 +13,13 @@ s.view_settings.look = "AgX - Medium High Contrast"
 bpy.data.objects["sol"].rotation_euler = (math.radians(-50), 0, math.radians(-28))           # framifrån
 
 
-def material():
-    m = bpy.data.materials.new("skylt")
+def material(T_=""):
+    m = bpy.data.materials.new("skylt" + T_)
     m.use_nodes = True
     n, l = m.node_tree.nodes, m.node_tree.links
     b = n["Principled BSDF"]
     a, c, d = n.new("ShaderNodeTexImage"), n.new("ShaderNodeTexImage"), n.new("ShaderNodeSeparateColor")
-    a.image, c.image = (bpy.data.images.load(f"{T}/tex/SO_Vagskylt_{k}.tif") for k in ("BCR", "NMO"))
+    a.image, c.image = (bpy.data.images.load(f"{T}/tex/SO_Vagskylt{T_}_{k}.tif") for k in ("BCR", "NMO"))
     a.image.alpha_mode = c.image.alpha_mode = "CHANNEL_PACKED"
     c.image.colorspace_settings.name = "Non-Color"
     l.new(a.outputs[0], b.inputs["Base Color"]), l.new(a.outputs[1], b.inputs["Roughness"])
@@ -65,19 +65,29 @@ def stall(namn, x, y=0., vrid=0.):
     bpy.ops.import_scene.fbx(filepath=f"{T}/fbx/SO_Vagskylt_{namn}.fbx")
     for o in set(bpy.data.objects) - fore:
         if o.name.split(".")[0].endswith("LOD0"):
-            o.data.materials.clear()
-            o.data.materials.append(MAT)
+            for i, q in enumerate(o.data.materials):
+                o.data.materials[i] = MAT[q.name.split(".")[0][-2:] if q.name.split(".")[0][-2:] in MAT else ""]
             o.matrix_world = __import__("mathutils").Matrix.Translation((x, y, 0)) @ __import__("mathutils").Matrix.Rotation(math.radians(vrid), 4, "Z") @ o.matrix_world
         else:
             o.hide_render = True
 
 
-MAT = material()
+MAT = {k: material(k) for k in ("", "_V", "_U")}
+W_ = lambda *n: ["Varning_" + x for x in n]
+ut_ = lambda N, d, x0=None: [(n, (len(N) - 1) * d / 2 - i * d) for i, n in enumerate(N)]
 RADER = {
     "fram": ([("Hastighet_50", 1.8), ("Stopp", .6), ("Jarnvag_Utan_Bommar", -.65), ("Overgangsstalle", -1.8)], (0, 6.2, 1.55), (0, 0, 1.33), 42, 0),
     "bak": ([("Hastighet_50", -1.8), ("Stopp", -.6), ("Jarnvag_Utan_Bommar", .65), ("Overgangsstalle", 1.8)], (0, 6.2, 1.55), (0, 0, 1.33), 42, 180),
     "rad1": ([(f"Hastighet_{v}", 3.15 - .7 * i) for i, v in enumerate(range(30, 130, 10))], (0, 9., 1.6), (0, 0, 1.35), 42, 0),
     "rad2": ([("Kryssmarke", 3.5), ("Jarnvag_Bommar", 2.35), ("Varning_Overgangsstalle", 1.35), ("Vajningsplikt", .35), ("Cykelbana", -.6), ("Gangbana", -1.4), ("Gang_Cykelbana", -2.2)], (.55, 9., 1.6), (.55, 0, 1.35), 42, 0),
+    "varn1": (ut_(W_("Kurva_Vanster", "Kurva_Hoger", "Kurvor", "Avsmalnande_Vag", "Ojamn_Vag", "Farthinder"), 1.06), (0, 8.2, 1.6), (0, 0, 1.33), 42, 0),
+    "varn2": (ut_(W_("Slirig_Vag", "Gaende", "Barn", "Cyklande", "Alg", "Vagarbete"), 1.06), (0, 8.2, 1.6), (0, 0, 1.33), 42, 0),
+    "varn3": (ut_(W_("Trafiksignal", "Motande_Trafik", "Vagkorsning", "Korsning_Huvudled", "Cirkulation", "Annan_Fara"), 1.06), (0, 8.2, 1.6), (0, 0, 1.33), 42, 0),
+    "led": (ut_(["Huvudled", "Huvudled_Upphor", "Motesplats", "Parkering", "Atervandsvag", "Busshallplats", "Taxi", "Enkelriktat"], .72), (0, 7.6, 1.6), (0, 0, 1.25), 42, 0),
+    "service1": (ut_(["Sjukhus", "Bensinstation", "Servering", "Restaurang", "Hotell", "Vandrarhem", "Stuga", "Campingplats"], .9), (0, 9.2, 1.6), (0, 0, 1.4), 42, 0),
+    "service2": (ut_(["Rastplats", "Badplats", "Toalett", "Sevardhet", "Information", "Industriomrade", "Flygplats", "Gagata"], .9), (0, 9.2, 1.6), (0, 0, 1.4), 42, 0),
+    "stora": ([("Motorvag", 3.3), ("Motorvag_Upphor", 2.5), ("Motortrafikled", 1.7), ("Motortrafikled_Upphor", .9), ("Tatort", -.25), ("Tatort_Upphor", -1.6), ("Fartkamera", -2.7)], (.3, 9., 1.6), (.3, 0, 1.4), 42, 0),
+    "bak2": ([("Parkering", -1.7), ("Motorvag", -.45), ("Huvudled", .35), ("Busshallplats", .95), ("Enkelriktat", 1.75)], (0, 6.2, 1.7), (0, 0, 1.33), 42, 180),
     "kryss": ([("Kryssmarke", .8), ("Kryssmarke", -.8, 180)], (0, 4.6, 1.9), (0, 0, 1.75), 42, 0),
     "nara": ([("Hastighet_70", .42), ("Hastighet_70", -.42, 180)], (0, 2.5, 1.95), (0, 0, 1.85), 42, 0),
 }
