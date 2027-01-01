@@ -45,7 +45,7 @@ def hus(f, inne=False, tak_=True):
     for r, c, y, sort in P.UT:
         w, h = P.MATT[sort]; pl, yaw = {"n": (P.NZ - P.T / 2, 0), "s": (-P.NZ + P.T / 2, 180), "o": (P.BX - P.T / 2, 90), "v": (-P.BX + P.T / 2, 270)}[r]; x, z = (c, pl) if r in "ns" else (pl, c)
         if not tak_ is True and y + .4 > tak_: continue
-        if sort in "fg": del_(BP + ("Windows/Win_Mountain/Win_Mountain_A_90x142_22_B.et" if sort == "f" else "Windows/Win_village_E_A/Win_village_e_a_70x72_1_B.et"), x, y + h / 2, z, yaw, VIT)
+        if sort in "fg": del_(BP + ("Windows/Win_Mountain/Win_Mountain_A_90x142_22_B.et" if sort == "f" else "Windows/Win_village_E_A/Win_village_e_a_70x72_1_B.et"), x, y + h / 2, z, yaw + 180, VIT)
         else: del_(BP + "Doors/DoorSet_Village_E_01_R_EXT_COV_B_brown.et", x, y, z, yaw + 180, em("SO_Man_" + dorr + "_x"))
     for x, y, z, yaw, h in P.innerdorrar():
         if tak_ is True or y + .4 < tak_: del_("Prefabs/Structures/Houses/Nordic/Radhus/SO_Radhus_Innerdorr.et", x, y, z, yaw, VIT)

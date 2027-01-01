@@ -40,7 +40,7 @@ def bygg(s):
         for i, (r, c, y, so) in enumerate(plan.UT):
             d = (plan.NZ if r in "ns" else plan.BX) - plan.T / 2; d = d if r in "no" else -d; x, z = (c, d) if r in "ns" else (d, c)
             if so in "fg":
-                w = WF if so == "f" else WG; kids += del_(ref(w), f"fonster:{i}", (x, y + plan.MATT[so][1] / 2, z), VAGG[r], malat(w, FMAT))
+                w = WF if so == "f" else WG; kids += del_(ref(w), f"fonster:{i}", (x, y + plan.MATT[so][1] / 2, z), VAGG[r] + 180, malat(w, FMAT))
             else: kids += del_(YD, f"ytterdorr:{i}", (x, y, z), VAGG[r] + 180, malat(YS, dm), f'    GenericEntity {{\n     ID "5564931ADBF597B6"\n     components {{\n{malat(YB, dm, "      ")}     }}\n    }}\n')
         for i, (x, y, z, yaw, h) in enumerate(plan.innerdorrar()): kids += del_(imod(VD + f"Radhus/SO_Radhus_Innerdorr{'_H' if h else ''}.et"), f"innerdorr:{i}", (x, y, z), yaw)
         ruin = s.ut(f"{P}/Delar/{N}_Ruin.et", f'StaticModelEntity : "{ref(byggfil + "BuildingRuin_base.et")}" {{\n ID "{s.gid("ruin")}"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n   Object "{s.xob("Ruin_A")}"\n{s.assigns(rm, "ruin:")}  }}\n }}\n}}\n')
