@@ -1,10 +1,12 @@
-// Serverprov inför release: hela det nya innehållet och tidigare hus på en server med två klienter. Aldrig i modden.
+// Serverprov inför release: hela det nya innehållet och tidigare hus på en server med en klient i taget, två varv. Aldrig i modden.
 class SO_Slapp
 {
 	static const ResourceName GUBBE = "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et";
 	static const ref array<string> OBJ = {@OBJ@};		// "namn resurs x z radie flyttas"
+	static const ref array<string> GRUND = {@GRUND@};	// "namn resurs x z": grundfilerna, som kartor och skript använder direkt
 	static ref array<IEntity> s_aEnt = {};
 	static ref array<IEntity> s_aFunna = {};
+	static ref array<IEntity> s_aFore = {};
 	static ref map<int, int> s_mFas = new map<int, int>();
 	static bool s_bStart;
 	static int s_iFas, s_iSek, s_iNasta;
@@ -51,9 +53,64 @@ class SO_Slapp
 			Alla(c, ut);
 	}
 
+	// en färdig plats (SCR_EditorLinkComponent): de flesta delarna blir egna föremål, några ligger kvar som platsens barn
+	static bool Plan(int i)
+	{
+		return Rad(i)[5] == "2";
+	}
+
+	static void Grupp(int i, int fas, notnull array<IEntity> ut)
+	{
+		vector p = Plats(i, fas);
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesBySphere(p, Rad(i)[4].ToFloat(), Samla);
+		foreach (IEntity e : s_aFunna)
+		{
+			IEntity r = e.GetRootParent();
+			if (!r || ChimeraCharacter.Cast(r) || !r.FindComponent(SCR_EditableEntityComponent) || vector.DistanceXZ(r.GetOrigin(), p) > Rad(i)[4].ToFloat())
+				continue;
+			if (!r.FindComponent(SCR_EditorLinkComponent))
+			{
+				if (ut.Find(r) < 0)
+					ut.Insert(r);
+				continue;
+			}
+			for (IEntity c = r.GetChildren(); c; c = c.GetSibling())
+			{
+				if (c.FindComponent(SCR_EditableEntityComponent) && ut.Find(c) < 0)
+					ut.Insert(c);
+			}
+		}
+	}
+
+	static void TaBortPlatser()
+	{
+		foreach (int i, string s : OBJ)
+		{
+			if (!Plan(i))
+				continue;
+			array<IEntity> g = {};
+			Grupp(i, 1, g);
+			foreach (IEntity e : g)
+			{
+				SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
+				if (ed)
+					ed.Delete(false, false);
+			}
+		}
+	}
+
 	static IEntity Hitta(int i, int fas)
 	{
 		array<string> v = Rad(i);
+		if (Plan(i))
+		{
+			array<IEntity> g = {};
+			Grupp(i, fas, g);
+			if (g.Count() < v[6].ToInt())
+				return null;
+			return g[0];
+		}
 		vector p = Plats(i, fas);
 		s_aFunna.Clear();
 		GetGame().GetWorld().QueryEntitiesBySphere(p, v[4].ToFloat(), Samla);
@@ -67,19 +124,87 @@ class SO_Slapp
 		return null;
 	}
 
+	// vilka delar ett hus består av, en rad per sort: förklarar skillnader mellan server och klient
+	static void Delar(string sida, string namn, notnull array<IEntity> L)
+	{
+		map<string, int> m = new map<string, int>();
+		foreach (IEntity x : L)
+		{
+			if (!x.GetVObject())
+				continue;
+			string s;
+			if (x.GetPrefabData())
+				s = x.GetPrefabData().GetPrefabName();
+			s = FilePath.StripPath(s) + "/" + x.ClassName() + "/" + FilePath.StripPath(x.GetVObject().GetResourceName());
+			s.Replace(" ", "_");
+			m.Set(s, m.Get(s) + 1);
+		}
+		foreach (string k, int n : m)
+			Say("DEL " + sida + " " + namn + " " + n.ToString() + " " + k);
+	}
+
+	// allt som står för sig självt på provytan. BAS = före utsättningen, KVAR = när allt är borttaget: skillnaden är delar som blev kvar
+	static void Rester(string sort, string sida)
+	{
+		s_aFunna.Clear();
+		GetGame().GetWorld().QueryEntitiesByAABB("1385 -50 2690", "@HORN@", Samla);
+		int n;
+		foreach (IEntity e : s_aFunna)
+		{
+			if (e.GetParent() || !e.GetVObject() || ChimeraCharacter.Cast(e) || e.ClassName() == "Tree")
+				continue;
+			string s;
+			if (e.GetPrefabData())
+				s = e.GetPrefabData().GetPrefabName();
+			if (s.IsEmpty())
+				s = e.GetVObject().GetResourceName();
+			s = FilePath.StripPath(s);
+			s.Replace(" ", "_");
+			vector p = e.GetOrigin();
+			Say(sort + " " + sida + " " + p[0].ToString(-1, 1) + " " + p[2].ToString(-1, 1) + " " + s);
+			n++;
+		}
+		Say(sort + "KLAR " + sida + " " + n.ToString());
+	}
+
 	static void Bild(string sida, int fas)
 	{
+		if (fas == 40)
+		{
+			Rester("KVAR", sida);
+			return;
+		}
 		foreach (int i, string s : OBJ)
 		{
 			array<string> v = Rad(i);
 			IEntity e = Hitta(i, fas);
 			if (!e)
 			{
-				Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " saknas");
+				int kvar;
+				if (Plan(i))
+				{
+					array<IEntity> gk = {};
+					Grupp(i, fas, gk);
+					kvar = gk.Count();
+				}
+				if (kvar > 0)
+					Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " delar " + kvar.ToString() + " av " + v[6] + " OFULLSTANDIG");
+				else
+					Say("BILD " + sida + " " + fas.ToString() + " " + v[0] + " saknas");
 				continue;
 			}
 			array<IEntity> L = {};
-			Alla(e, L);
+			if (Plan(i))
+			{
+				array<IEntity> g = {};
+				Grupp(i, fas, g);
+				foreach (IEntity x0 : g)
+					Alla(x0, L);
+			}
+			else
+				Alla(e, L);
+			if (fas == 1 && L.Count() > 3 && !Plan(i))
+				Delar(sida, v[0], L);
 			int n, d;
 			float lage;
 			vector sum;
@@ -103,8 +228,56 @@ class SO_Slapp
 		Say("BILDKLAR " + sida + " " + fas.ToString());
 	}
 
+	// grundfilen utan Game Master: ett skript skapar den och tar bort den. Barn utan Hierarchy blir då kvar.
+	static void SattGrund()
+	{
+		Rester("GBAS", "SERVER");
+		s_aFore.Copy(s_aFunna);
+		foreach (string s : GRUND)
+		{
+			array<string> v = {};
+			s.Split(" ", v, true);
+			EntitySpawnParams ep = new EntitySpawnParams();
+			ep.TransformMode = ETransformMode.WORLD;
+			Math3D.MatrixIdentity4(ep.Transform);
+			vector p = Vector(v[2].ToFloat(), 0, v[3].ToFloat());
+			p[1] = GetGame().GetWorld().GetSurfaceY(p[0], p[2]);
+			ep.Transform[3] = p;
+			IEntity e = GetGame().SpawnEntityPrefab(Resource.Load(v[1]), GetGame().GetWorld(), ep);
+			if (e)
+				s_aEnt.Insert(e);
+			else
+				Say("FEL grundfil inte utsatt " + v[0]);
+		}
+		Say("GRUND utsatta " + s_aEnt.Count().ToString());
+	}
+
+	static void TaBortGrund()
+	{
+		foreach (IEntity e : s_aEnt)
+		{
+			if (e)
+				SCR_EntityHelper.DeleteEntityAndChildren(e);
+		}
+		s_aEnt.Clear();
+	}
+
+	static void KvarGrund()
+	{
+		Rester("GKVAR", "SERVER");
+		s_aFunna.Clear();
+		// de lösa delarna får inte stå kvar i resten av provet
+		GetGame().GetWorld().QueryEntitiesByAABB("1385 -50 2690", "@HORN@", Samla);
+		foreach (IEntity e : s_aFunna)
+		{
+			if (e && !e.GetParent() && s_aFore.Find(e) < 0 && !ChimeraCharacter.Cast(e))
+				SCR_EntityHelper.DeleteEntityAndChildren(e);
+		}
+	}
+
 	static void Satt()
 	{
+		Rester("BAS", "SERVER");
 		foreach (int i, string s : OBJ)
 		{
 			array<string> v = Rad(i);
@@ -114,6 +287,8 @@ class SO_Slapp
 			SCR_EditableEntityComponent ed = SCR_PlacingEditorComponent.SpawnEntityResource(v[1], t);
 			if (ed)
 				s_aEnt.Insert(ed.GetOwner());
+			else if (Plan(i))
+				s_aEnt.Insert(null);
 			else
 			{
 				s_aEnt.Insert(null);
@@ -166,10 +341,12 @@ class SO_Slapp
 		Say("RIV " + namn);
 	}
 
-	// 1 = står när klienten ansluter, 2 = dörrar öppnas, 3 = flytt, 4 = nya exemplar medan båda är med, 5 = rivning, 6 = allt tas bort
+	// 1 = står när klienten ansluter, 2 = dörrar öppnas, 3 = flytt, 4 = nya exemplar medan spelaren är med, 5 = rivning, 6 = allt tas bort
 	static void Gor(int fas)
 	{
 		Say("FAS " + fas.ToString());
+		if (fas == 6)
+			TaBortPlatser();
 		if (fas == 4)
 		{
 			foreach (IEntity e4 : s_aEnt)
@@ -180,8 +357,10 @@ class SO_Slapp
 				if (ed4)
 					ed4.Delete(false, false);
 			}
+			TaBortPlatser();
 			s_aEnt.Clear();
-			GetGame().GetCallqueue().CallLater(Satt4, 3000, false);
+			GetGame().GetCallqueue().CallLater(Kvar, 6000, false);
+			GetGame().GetCallqueue().CallLater(Satt4, 8000, false);
 			return;
 		}
 		foreach (int i, IEntity e : s_aEnt)
@@ -210,6 +389,19 @@ class SO_Slapp
 				if (ed)
 					ed.Delete(false, false);
 			}
+		}
+	}
+
+	static void Kvar()
+	{
+		Rester("KVAR", "SERVER");
+		array<int> sp = {};
+		GetGame().GetPlayerManager().GetPlayers(sp);
+		foreach (int id : sp)
+		{
+			SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerManager().GetPlayerController(id));
+			if (pc)
+				pc.SO_SlBild(40);
 		}
 	}
 
@@ -257,7 +449,7 @@ class SO_Slapp
 				core.GetEditorManager(id).Close(true, false);
 			Say("SERVER gav spelare " + id.ToString() + " en figur " + (g != null).ToString());
 		}
-		if (klara < 2)
+		if (klara < 1)		// en spelare per varv, aldrig två spelfönster samtidigt
 			return;
 		s_iSek++;
 		int inne = s_iSek - (s_iFas - 1) * 30;		// 30 s per fas
@@ -326,7 +518,10 @@ class SO_Slapp
 		s_bStart = true;
 		if (Replication.IsServer())
 		{
-			GetGame().GetCallqueue().CallLater(Satt, 4000, false);
+			GetGame().GetCallqueue().CallLater(SattGrund, 4000, false);
+			GetGame().GetCallqueue().CallLater(TaBortGrund, 10000, false);
+			GetGame().GetCallqueue().CallLater(KvarGrund, 14000, false);
+			GetGame().GetCallqueue().CallLater(Satt, 18000, false);
 			GetGame().GetCallqueue().CallLater(Server, 1000, true);
 		}
 		else
@@ -368,5 +563,16 @@ modded class SCR_BaseGameMode
 		super.EOnInit(owner);
 		if (GetGame().InPlayMode())
 			SO_Slapp.Starta();
+	}
+}
+
+// Spelets eget fel, inte moddens: valkomstskarmen oppnar kartan innan spelaren har en figur, platstexten tas da bort,
+// och tio sekunder senare skriver SCR_MapLocator till den om provet hunnit dela ut en figur. Skyddet finns bara i provtillagget.
+modded class SCR_MapLocator
+{
+	override protected void CalculateClosestLocation()
+	{
+		if (m_wUIHintText && m_wUIHintText2)
+			super.CalculateClosestLocation();
 	}
 }

@@ -1138,7 +1138,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{53829FCD49CA595D}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1158,7 +1158,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{940A2A67E5ECAD6B}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1178,7 +1178,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{058CB30EF5301D71}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1198,7 +1198,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{8217803FE29CCFC6}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1218,7 +1218,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{C66FCCEE4ACA742D}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1238,7 +1238,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{FCB70987B5688F87}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1258,7 +1258,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{F54598F1792DD10C}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""
@@ -1278,7 +1278,7 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
     }
     SCR_BasePreviewEntry "{75E79F0FE90C8E69}" {
      m_iParentID 0
-     m_Mesh "{A4048C2AA75EF832}Common/Models/Default.xob"
+     m_Mesh "{57FDB38F92A4EF02}Assets/Structures/BuildingsParts/Doors/Door_Metal/DoorFrame_Metal_02_INT_COV_B.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""

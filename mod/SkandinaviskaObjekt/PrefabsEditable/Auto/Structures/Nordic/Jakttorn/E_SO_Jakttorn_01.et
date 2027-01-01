@@ -3,7 +3,7 @@ SCR_DestructibleBuildingEntity : "{82F282DC65A02F1F}Prefabs/Structures/Nordic/Ja
  components {
   SCR_EditableEntityComponent "{907D2EF9681CB0A1}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
-    Name "Jakttorn, pass 7 (hunting tower)"
+    Name "Jakttorn, omålat, pass 7 (hunting tower, unpainted)"
     m_Image "{775F17728B2AB21F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Jakttorn_01.edds"
     m_aAuthoredLabels {
      401100 107

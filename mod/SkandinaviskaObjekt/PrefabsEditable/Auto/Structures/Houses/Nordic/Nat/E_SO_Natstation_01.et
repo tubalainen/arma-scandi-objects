@@ -3,7 +3,7 @@ SCR_DestructibleBuildingEntity : "{25BB7E92202878BD}Prefabs/Structures/Houses/No
  components {
   SCR_EditableEntityComponent "{111C70EE86691618}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
-    Name "Transformatorstation, tegeltorn (transformer tower, brick)"
+    Name "Transformatorstation, putsat torn (transformer tower, plaster)"
     m_Image "{605E7B2FC7B205E5}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Natstation_01.edds"
     m_aAuthoredLabels {
      401100 107

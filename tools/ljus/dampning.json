@@ -164,11 +164,11 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.03 0.03 0.033 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{4D054EACB7F62052}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaLand.emat": {
-  "efter": "3a8553c1e75b4653d15f7da46802eec0",
+  "efter": "915b7b2c8e0e14efa5b84c995a591638",
   "ursprung": "MatPBRBasic {\n Color 0.66 0.66 0.65 1\n MetalnessScale 0\n BCRMap \"{AC386B99A90BBAD0}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaLand_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten.emat": {
-  "efter": "76cf55faec51747fc17b0e55bc9ae73f",
+  "efter": "2ed0c55e42d37dc0637915cf873328ea",
   "ursprung": "MatPBRBasic {\n Color 0.66 0.66 0.65 1\n MetalnessScale 0\n BCRMap \"{1638797BF311F44D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Telefon.emat": {
@@ -1756,7 +1756,7 @@
   "ursprung": "MatPBRBasic {\n RoughnessScale 0.6\n MetalnessScale 0\n BCRMap \"{9184017A4B8655DC}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Horselskydd_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Obehoriga.emat": {
-  "efter": "f203b53f4ba960575bc70caa8f48f723",
+  "efter": "3f004aa24b34be38abd2dc66c3814971",
   "ursprung": "MatPBRBasic {\n RoughnessScale 0.6\n MetalnessScale 0\n BCRMap \"{E6EE6596A7157ADC}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Obehoriga_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Rokning.emat": {
