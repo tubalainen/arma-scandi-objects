@@ -74,6 +74,7 @@ class Hus:
     xob = lambda s, n: s.egen(f"{s.A}/SO_{s.pre}_{n}.xob")
 
     def ut(s, rel, text, klass=EP):
+        sys.path.append(str(Path(__file__).resolve().parents[1] / "vaggsaker")); import ratta; text = ratta.satt(rel, text)  # noqa: E401,E702  rättade lägen (#53)
         f = s.IN / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, encoding="utf-8", newline="\n")
         rows = "".join(f"  {klass} {p}{' : PC' if i else ''} {{\n  }}\n" for i, p in enumerate(("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")))
         (s.IN / (rel + ".meta")).write_text(f'MetaFileClass {{\n Name "{s.egen(rel)}"\n Configurations {{\n{rows} }}\n}}\n', encoding="utf-8", newline="\n"); return s.egen(rel)
