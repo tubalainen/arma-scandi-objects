@@ -358,6 +358,7 @@ class Hus:
         return f"{tab}Materials {{\n" + "".join(f'{tab} MaterialAssignClass "{{{s.gid(key + a)}}}" {{\n{tab}  SourceMaterial "{a}"\n{tab}  AssignedMaterial "{m}"\n{tab} }}\n' for a, m in par.items()) + f"{tab}}}\n"
 
     def ruin(s, namn, far, mat, kids=""):
+        finns = V.data(next(m[1] for t in s.kedja(far) if (m := re.search(r'^  MeshObject .*?Object "\{\w+\}([^"]+)"', t, re.S | re.M)))); fel = [k for k in mat if k.encode() + b"\0" not in finns]; assert not fel, ("ruinens modell saknar", fel)
         return s.ut(f"{s.P}/Delar/{namn}_Ruin.et", f'StaticModelEntity : "{ref(far)}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n{s.assigns(mat, "ruin:" + namn)}  }}\n }}\n' + (f" {{\n{kids} }}\n" if kids else "") + "}\n")
 
     def hus(s, namn, far, mat, komp, ruin, inne, kids, lador=(), matt=None, helt=False, extra=""):

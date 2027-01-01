@@ -44,7 +44,7 @@ def hornbrada(x, y, sx, sy, z0, z1, b=.15):
     a = sorted((x - sx * b, x + sx * .034)); c = sorted((y - sy * .012, y + sy * .034)); lada(*a, *c, z0, z1, "lvit", .003, adr=2); a = sorted((x - sx * .011, x + sx * .0335)); c = sorted((y - sy * b, y - sy * .013)); lada(*a, *c, z0, z1 - .002, "lvit", .003, adr=2)
 
 
-def ventil(x, z, w=.34, h=.26):
+def ventil(x, z, w=.38, h=.26):
     """Ventil med jalusi, tjockare än läkterna den sitter över."""
     lada(x - w / 2, x + w / 2, -.014, .030, z - h / 2, z + h / 2, "lvit", .004)
     if form.LOD < 2: [lada(x - w / 2 + .03, x + w / 2 - .03, .026, .044, z - h / 2 + .03 + i * .034, z - h / 2 + .050 + i * .034, "lstolpe", .002) for i in range(6)]
@@ -81,10 +81,10 @@ def tak(x0, x1, zf, e=.030, d=.028):
             n = [(0, .0), (s * .17, .0)]; ruta([(x0, 0, zf(0, 0) + d + .035), (x1, 0, zf(0, 0) + d + .035), (x1, s * .17, zf(0, .17) + d + .022), (x0, s * .17, zf(0, .17) + d + .022)], [(0, 0), (.6, 0), (.6, .18), (0, .18)], "lplat", (0, s * .4, 1))
 
 
-def sockel(r, plan, a, b, hal=()):
+def sockel(r, plan, a, b, hal=(), d=0.):
     lo, hi = lok(r, a, b); S = [lo, *sorted(v for h in hal for v in lok(r, *h)), hi]
     with vid(r, plan):
-        for i in range(0, len(S), 2): lada(S[i], S[i + 1], -.04, .055, -.6, .30 - .002 * (i % 3), "lsock", .010, adr=0)
+        for i in range(0, len(S), 2): lada(S[i], S[i + 1], -.04, .055, -.6 - d, .30 - d - .002 * (i % 3), "lsock", .010, adr=0)
 
 
 def vindskivor(x, N, zf, zmax=8.97):
@@ -106,11 +106,11 @@ def loge():
     vidg = lambda q: [(q[0] - .149, q[1] + .149)]; list_("s", -Z, XV - .03, XO + .03, BOT, vidg(PORT)); list_("n", Z, XV - .03, XO + .03, BOT, vidg(GRIND))
     with vid("s", -Z): lada(-5.73, -5.43, .0, .030, 5.12, 5.78, "vpan", .004, adr=2)                          # lagning där spelets lösa bräda annars sticker ut
     for x, sx in ((XO, 1), (XV, -1)):
-        for sy in (-1, 1): hornbrada(x, sy * Z, sx, sy, BOT + .01, TOPP - .01, .15)
+        for sy in (-1, 1): hornbrada(x, sy * Z, sx, sy, BOT + .01, TOPP - .01, .153)
     tak(-12.68, -12.08, lambda x, y: 11.12 - .406 * abs(y)); vindskivor(-12.68, (-1, 0), lambda x, y: 11.12 - .406 * abs(y)); vindskivor(12.60, (1, 0), lambda x, y: 11.065 - .400 * abs(y))
     foder("s", -Z, *PORT, "lvit", .15, .034, .17, dorr=True); foder("n", Z, *GRIND, "lvit", .15, .034, .17, dorr=True)
     for r, pl, *q, d in (("s", -8.50, 8.38, 9.78, 0, 2.46, True), ("s", -8.50, 7.40, 8.08, 1.05, 2.46, False), ("n", 8.50, -5.45, -4.05, 0, 2.46, True)): foder(r, pl, *q, "lvit", .095, .030, .05, dorr=d)
-    sockel("s", -8.50, -12.27, 11.72, [PORT[:2], (8.28, 9.88)]); sockel("n", 8.50, -12.27, 11.72, [GRIND[:2], (-5.55, -3.95)]); sockel("o", 11.71, -8.52, 8.52); sockel("v", -12.275, -8.52, 8.52)
+    sockel("s", -8.50, -12.27, 11.72, [(PORT[0] - .03, PORT[1] + .03), (8.28, 9.88)]); sockel("n", 8.50, -12.27, 11.72, [(GRIND[0] - .03, GRIND[1] + .03), (-5.55, -3.95)]); sockel("o", 11.71, -8.52, 8.52, d=.005); sockel("v", -12.275, -8.52, 8.52, d=.005)
     with vid("s", -8.50): vagglampa(-10.25, 0, 2.55); vagglampa(6.55, 0, 2.62)
     with vid("n", 8.50): vagglampa(-3.55, 0, 2.55)
 
