@@ -822,5 +822,9 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -3.105 1.95 4.1
    angles 0 270 0
   }
+  GenericEntity : "{6023DF0A874B061F}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Ladugard.et" {
+   ID "E1A987ED610469FA"
+   coords 0 0 0
+  }
  }
 }

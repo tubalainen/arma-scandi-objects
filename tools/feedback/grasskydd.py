@@ -1,15 +1,15 @@
-r"""Håller kartans gräs borta från golvet i kyrkan, stadshusen och maskinhallen (ärende 53): golvet ligger 20 cm över marken och gräs vid ytterväggarna stack upp igenom.
+r"""Håller kartans gräs borta från golvet i kyrkan, stadshusen, maskinhallen och ladugården (ärende 53): golvet ligger 20 cm över marken och gräs vid ytterväggarna stack upp igenom.
 En dold platta under golvet, ut till mitten av ytterväggen, med ClutterOccluder som garagegolvet och sandlådan. Ingen kollision, två trianglar per ruta.
 Gräs som rotar sig precis utanför lutar in genom väggen: därför fortsätter plattan under marken 35 cm utanför (som fontänens kjol, ärende 18).
 Maskinhallen har öppna portar och golvet bara 5 cm över marken (HALL): där följer plattan golvet i stället för väggarna.
 Spelets stadshus har en springa på 13 cm mellan golvet och ytterväggen, som lyste vit i trapphuset: remsorna i nivå med golvet täcker den.
     python tools/feedback/grasskydd.py                                         mäter husen, skriver grasskydd.json, .xob.meta, prefabs
     python tools/feedback/blend.py tools/feedback/grasskydd.py <mapp>          SO_Grasskydd_<hus>.fbx
-gen_kyrka.py och nyahus/gen.py lägger plattan i husets inredning (barn)."""
+gen_kyrka.py, nyahus/gen.py, gen_hallar.py och gen_ladugard.py lägger plattan i husets inredning (barn)."""
 import hashlib, json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; JSON = HERE / "grasskydd.json"
-HUS = {"Kyrka": "SO_Kyrka_Landsort", "Stad_B": "SO_Stadshus_01", "Stad_K": "SO_Stadshus_02", "Maskinhall": "SO_Maskinhall_Falu"}; HALL = .05; Y, R, IN, UTE, MARK, LIST = .12, .05, .15, .35, -.2, .196          # plattans höjd, rutnät, så långt innanför husets utsida
+HUS = {"Kyrka": "SO_Kyrka_Landsort", "Stad_B": "SO_Stadshus_01", "Stad_K": "SO_Stadshus_02", "Maskinhall": "SO_Maskinhall_Falu", "Ladugard": "SO_Ladugard_01"}; HALL = .05; Y, R, IN, UTE, MARK, LIST = .12, .05, .15, .35, -.2, .196          # plattans höjd, rutnät, så långt innanför husets utsida
 A, P = "Assets/Structures/Houses/Nordic/Smahus/Grasskydd", "Prefabs/Structures/Houses/Nordic/Smahus/Delar"
 gid = lambda s: hashlib.sha256(("SO_Garagegolv:" + s).encode()).hexdigest()[:16].upper()                                                  # noqa: E731  samma som garagegolv.filer
 

@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "4779A33AB5E13B3D"
+ components {
+  MeshObject "{A2AE25F1BD749700}" {
+   Object "{C2D3197AEED1EAC2}Assets/Structures/Houses/Nordic/Smahus/Grasskydd/SO_Grasskydd_Ladugard.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{ADA539F7AFAB5175}" {
+  }
+ }
+}
