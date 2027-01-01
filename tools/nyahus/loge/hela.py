@@ -39,7 +39,7 @@ def hus(inne=False):
         b = {}
         for m in json.loads(str(np.load(o["npz"])["mats"])):
             if "ecal" in m[1] or "lass" in m[1].lower(): continue
-            if n.startswith("Door_") and "INT" not in n: b[m[0]] = fy("lrod")
+            if n.startswith("Door") and "_INT_" not in n: b[m[0]] = fy("lrod")
             if n.lower().startswith("win_"): b[m[0]] = bs("fonster")
             if n.startswith("Entry_"): b[m[0]] = bs("btrapp")
         stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"])

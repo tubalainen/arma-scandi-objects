@@ -104,7 +104,7 @@ def loge():
         panel(r, pl, -Z, Z, BOT, lambda y, g=g: min(BAND - .03, g(y))); panel(r, pl, -Z, Z, BAND, g, uvz=BAND - .9); list_(r, pl, -Z, Z, BAND + .03, h=.08, inat=.02, ut=.05); list_(r, pl, -Z - .03, Z + .03, BOT + .006, h=.088)
         with vid(r, pl): lucka(7.86, 9.46); [ventil(x, 8.02) for x in (-3.6, 3.6)]
     vidg = lambda q: [(q[0] - .149, q[1] + .149)]; list_("s", -Z, XV - .03, XO + .03, BOT, vidg(PORT)); list_("n", Z, XV - .03, XO + .03, BOT, vidg(GRIND))
-    with vid("s", -Z): lada(-5.73, -5.43, .0, .030, 5.12, 5.78, "lrod", .004, adr=2)                          # lagning där spelets lösa bräda annars sticker ut
+    with vid("s", -Z): lada(-5.73, -5.43, .0, .030, 5.12, 5.78, "vpan", .004, adr=2)                          # lagning där spelets lösa bräda annars sticker ut
     for x, sx in ((XO, 1), (XV, -1)):
         for sy in (-1, 1): hornbrada(x, sy * Z, sx, sy, BOT + .01, TOPP - .01, .15)
     tak(-12.68, -12.08, lambda x, y: 11.12 - .406 * abs(y)); vindskivor(-12.68, (-1, 0), lambda x, y: 11.12 - .406 * abs(y)); vindskivor(12.60, (1, 0), lambda x, y: 11.065 - .400 * abs(y))
