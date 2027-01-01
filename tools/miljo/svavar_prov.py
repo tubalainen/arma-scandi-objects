@@ -71,6 +71,8 @@ def plan_om():
         L.append(f"300 stall T1 205 {K.gref(T.rel(T.KORT[o]), K.IN)}")
         for i, v in enumerate(V):
             L += [("2500" if i else "4500") + f" kam T1 {v}", f"1000 bild o_{o}_{i}"]
+    for i in range(1, 6):                                                  # listbilderna: nära, så att mönstret syns
+        L += [f"300 stall T1 205 {K.gref(T.rel(T.KORT[f'lykta{i}']), K.IN)}", "4500 kam T1 .55 1.62 .75 .28 1.42 0", f"1500 bild gm_lykta{i}"]
     return L, ["T1 kiosk 0.6 205"]
 
 
@@ -95,6 +97,7 @@ def bilder():
 
 def lista():
     T.KORT = {k: v for k, v in T.KORT.items() if k.startswith("lykta")}
+    T.ruta = lambda w, h, f=T.ruta: f(w, h, .245, .64)                      # närmare, så att kroken och lyktan fyller bilden
     return T.lista()
 
 

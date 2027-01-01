@@ -1,9 +1,11 @@
 r"""Flyttar lösa delar i färdiga spelmodeller enligt svavar.py, direkt i .fbx-filens hörn. Texturer, kanter och kollision rörs inte.
 
-    blender -b --factory-startup -P tools/miljo/flytta_fbx.py -- <original_svavar.json|rund|ned|golv> <mapp med fbx> SO_A.fbx SO_B.fbx
+    blender -b --factory-startup -P tools/miljo/flytta_fbx.py -- <original_svavar.json|rund|ned|golv|bort|krok> <mapp med fbx> SO_A.fbx SO_B.fbx
 Originalen har framsidan åt -Y och .fbx-filen åt +Y: (x, y, z) blir (-x, -y, z). rund = gravlyktans ljus förlängs ned till lyktans botten.
 ned = små lösa stenar läggs ned på det som finns rakt under (mäts i spelmodellen själv).
-golv = gravlyktans botten syns också uppifrån, ljuset stod annars på marken under lyktan. Körs en gång, efter rund."""
+golv = gravlyktans botten syns också uppifrån, ljuset stod annars på marken under lyktan. Körs en gång, efter rund.
+bort = trollets rottrådar: förenklingen har klippt av en del trådar, så att bitar hänger fritt. De tas bort ur alla tre nivåerna.
+krok = kioskens förkläde flyttas från fönstret till väggen bredvid och får en krok. Körs en gång."""
 import json, os, sys
 from pathlib import Path
 import numpy as np
@@ -14,7 +16,7 @@ addon_utils.enable("io_scene_fbx")
 from io_scene_fbx import encode_bin, parse_fbx  # noqa: E402
 J, MAPP, *FILER = sys.argv[sys.argv.index("--") + 1:]
 TOL = [float(x) for x in os.environ.get("TOL", ".0025 .010 .016").split()]                # stenarna är glesare i spelet: större tal
-if J not in ("rund", "ned", "golv"):
+if J not in ("rund", "ned", "golv", "bort", "krok"):
     d = json.load(open(J))
     P, F, W = np.array(d["P"]), d["F"], np.array(d["W"])
     T = BVHTree.FromPolygons([tuple(p) for p in P], F)
@@ -28,6 +30,68 @@ def skriv(e):
         {"Y": n.add_int16, "B": n.add_bool, "C": n.add_char, "Z": n.add_int8, "I": n.add_int32, "F": n.add_float32, "D": n.add_float64, "L": n.add_int64, "R": n.add_bytes, "S": n.add_string, "f": n.add_float32_array, "i": n.add_int32_array, "d": n.add_float64_array, "l": n.add_int64_array, "b": n.add_bool_array, "c": n.add_byte_array}[t](v)
     n.elems.extend(skriv(x) for x in e.elems)
     return n
+
+
+def falt(o):
+    L = {x.id: x for x in o.elems}
+    return L, lambda lager, f: next(x for x in L[lager].elems if x.id == f)
+
+
+def satt(e, a):
+    g = np.array(e.props[0])
+    e.props[0] = type(e.props[0])(e.props[0].typecode, np.asarray(a).astype(g.dtype))
+
+
+def pa(e, a):
+    satt(e, np.concatenate([np.array(e.props[0]), np.asarray(a)]))
+
+
+def behall(o, tri):
+    """Bara trianglarna i masken tri blir kvar. Hörn, normaler och texturlägen som ingen använder rensas också."""
+    L, E = falt(o)
+    ix = np.array(L[b"PolygonVertexIndex"].props[0])
+    h = np.repeat(tri, 3)
+    n = np.where(ix < 0, ~ix, ix)[h]
+    u, ny = np.unique(n, return_inverse=True)
+    ny = ny.ravel()
+    satt(L[b"Vertices"], np.array(L[b"Vertices"].props[0]).reshape(-1, 3)[u].ravel())
+    ny[2::3] = ~ny[2::3]
+    satt(L[b"PolygonVertexIndex"], ny)
+    satt(L[b"Edges"], np.arange(len(ny)))
+    for lager, data, index, d in ((b"LayerElementNormal", b"Normals", b"NormalsIndex", 3), (b"LayerElementUV", b"UV", b"UVIndex", 2)):
+        u, ny = np.unique(np.array(E(lager, index).props[0])[h], return_inverse=True)
+        satt(E(lager, data), np.array(E(lager, data).props[0]).reshape(-1, d)[u].ravel())
+        satt(E(lager, index), ny.ravel())
+    for lager, data in ((b"LayerElementSmoothing", b"Smoothing"), (b"LayerElementMaterial", b"Materials")):
+        v = np.array(E(lager, data).props[0])
+        if len(v) == len(tri):
+            satt(E(lager, data), v[tri])
+
+
+def losa(Q, H, R, lod):
+    """Delar som sticker ut och inte når något stort stycke. H = trianglar, R = del per hörn. Trianglar syns bara från ett håll, så öppna flikar räknas inte som fäste."""
+    t_del = R[H[:, 0]]
+    ids, inv, st = np.unique(t_del, return_inverse=True, return_counts=True)
+    inv = inv.ravel()
+    tal = (.004, .006, .010)[lod]
+    F = [H[inv == i] for i in range(len(ids))]
+    P = [Q[np.unique(f)] for f in F]
+    lo, hi = np.array([p.min(0) for p in P]), np.array([p.max(0) for p in P])
+    tva = np.zeros(len(ids), bool)                                         # syns delen från båda hållen? Annars ser den avklippt ut
+    for i, f in enumerate(F):
+        X = Q[f]
+        n = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0])
+        tva[i] = np.linalg.norm(n.sum(0)) < .5 * np.linalg.norm(n, axis=1).sum()
+    T = [BVHTree.FromPolygons([tuple(p) for p in Q[f].reshape(-1, 3)], [(3 * k, 3 * k + 1, 3 * k + 2) for k in range(len(f))]) for f in F]
+    stor = (hi - lo).max(1) > .45
+    klar = set(np.nonzero(stor | (lo[:, 2] < .06))[0].tolist())             # gräset och stenen står på marken
+    ute = {i for i in range(len(ids)) if i not in klar and not tva[i] and max(min((T[j].find_nearest(tuple(p), .05)[3] or .05) for j in klar if (lo[j] < p + .05).all() and (hi[j] > p - .05).all()) if any((lo[j] < p + .05).all() and (hi[j] > p - .05).all() for j in klar) else .05 for p in P[i]) > .012}
+    for i in list(klar):                                                   # bara direkt fäste i stam, gren, sten eller mark: en kedja av stumpar har synliga glapp
+        for j in np.nonzero(((lo < hi[i] + tal) & (hi > lo[i] - tal)).all(1))[0].tolist():
+            if j not in klar and j not in ute and (T[i].overlap(T[j]) or any(T[i].find_nearest(tuple(p), tal)[0] is not None for p in P[j])):
+                klar.add(j)
+    bort = np.array([i not in klar for i in range(len(ids))])
+    return bort[inv], int(bort.sum()), len(ute)
 
 
 for fil in FILER:
@@ -74,6 +138,68 @@ for fil in FILER:
         R = np.array([rota(a) for a in w])
         M = np.zeros_like(Q)
         st = 0
+        H = np.where(ix < 0, ~ix, ix).reshape(-1, 3)
+        if J == "bort":
+            b, antal, ute = losa(Q, H, R, lod)
+            behall(o, ~b)
+            print("BORT", n, "delar", antal, "varav bara synliga från ett håll", ute, "trianglar", int(b.sum()), "av", len(b), flush=True)
+            continue
+        if J == "krok":
+            L, E = falt(o)
+            g = [r for r in np.unique(R) if (np.ptp(Q[R == r], axis=0)[2] > .6) and Q[R == r][:, 0].max() < -1.0 and Q[R == r][:, 1].min() < -.3]
+            assert len(g) == 1, g
+            Q[R == g[0]] += (-.026, .655, 0)                               # från fönstret till väggen mellan fönstret och luckan
+            satt(L[b"Vertices"], (Q * sk).ravel())
+            X = Q[H].mean(1)                                               # den svarta ramen på väggklockan lånar ut sin färg
+            ram = np.argmin(np.abs(np.hypot(X[:, 0] + .62, X[:, 2] - 2.06) - .135) + 9 * (np.abs(X[:, 0] + .62) > .2) + 9 * (X[:, 2] < 1.9) + 9 * (X[:, 1] > -.5))
+            uv = np.array(E(b"LayerElementUV", b"UV").props[0]).reshape(-1, 2)[np.array(E(b"LayerElementUV", b"UVIndex").props[0]).reshape(-1, 3)[ram]].mean(0)
+            c = Q[R == g[0]]
+            y, z = c[c[:, 2] > c[:, 2].max() - .02][:, 1].mean(), c[:, 2].max() - .012
+            BANA = [(-1.102, z), (-1.052, z), (-1.040, z + .006), (-1.034, z + .022)]                                    # rak pinne med uppböjd spets
+            k_ = (10, 6, 4)[lod]
+            ring = []
+            for a_, (x0, z0) in enumerate(BANA):
+                p0, p1 = np.array(BANA[max(a_ - 1, 0)]), np.array(BANA[min(a_ + 1, 3)])
+                t = (p1 - p0) / np.linalg.norm(p1 - p0)
+                ring.append([(x0 - t[1] * .0055 * np.cos(v), y + .0055 * np.sin(v), z0 + t[0] * .0055 * np.cos(v)) for v in np.arange(k_) * 2 * np.pi / k_])
+            platta = [[(x, y + .018 * np.cos(v), z + .018 * np.sin(v)) for v in np.arange(k_) * 2 * np.pi / k_] for x in (-1.102, -1.096)]
+            tri = []
+            for rr in (ring, platta):
+                for A, B_ in zip(rr, rr[1:]):
+                    for i in range(k_):
+                        j = (i + 1) % k_
+                        tri += [(A[i], A[j], B_[j]), (A[i], B_[j], B_[i])]
+                m_ = np.mean(rr[-1], axis=0)
+                tri += [(rr[-1][i], rr[-1][(i + 1) % k_], tuple(m_)) for i in range(k_)]
+            tri = np.array(tri)
+            nm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+            # utåt: från närmaste punkt på banan (pinnen) eller mitten av plattan
+            bp = np.array([(x, y, z_) for (x0, z0), (x1, z1) in zip(BANA, BANA[1:]) for x, z_ in ((x0 + (x1 - x0) * f, z0 + (z1 - z0) * f) for f in np.linspace(0, .97, 12))])
+            tc = tri.mean(1)
+            n_pinne = (len(ring) - 1) * 2 * k_ + k_
+            inne = np.array([bp[np.argmin(np.linalg.norm(bp - q, axis=1))] if i < n_pinne else (-1.1015, y, z) for i, q in enumerate(tc)])
+            fel = (nm * (tc - inne)).sum(1) < 0
+            tri[fel] = tri[fel][:, ::-1]
+            nm[fel] *= -1
+            nm /= np.linalg.norm(nm, axis=1)[:, None]
+            n0, m = len(V), len(tri) * 3
+            k = np.arange(n0, n0 + m)
+            pa(L[b"Vertices"], (tri * sk).ravel())
+            e0 = len(ix)
+            pa(L[b"Edges"], np.arange(e0, e0 + m))
+            k[2::3] = ~k[2::3]
+            pa(L[b"PolygonVertexIndex"], k)
+            N, U = E(b"LayerElementNormal", b"Normals"), E(b"LayerElementUV", b"UV")
+            pa(E(b"LayerElementNormal", b"NormalsIndex"), len(N.props[0]) // 3 + np.arange(m))
+            pa(N, np.repeat(nm, 3, axis=0).ravel())
+            pa(E(b"LayerElementUV", b"UVIndex"), len(U.props[0]) // 2 + np.arange(m))
+            pa(U, (uv + np.tile([(0, 0), (1e-4, 0), (0, 1e-4)], (m // 3, 1))).ravel())
+            pa(E(b"LayerElementSmoothing", b"Smoothing"), np.ones(m // 3))
+            M_ = E(b"LayerElementMaterial", b"Materials")
+            if len(M_.props[0]) > 1:
+                pa(M_, np.zeros(m // 3))
+            print("KROK", n, "förklädet", Q[R == g[0]].min(0).round(3), Q[R == g[0]].max(0).round(3), "krok", m // 3, "trianglar, klockram vid", X[ram].round(3), flush=True)
+            continue
         if J == "golv":                                                    # foten var ihålig och öppen inåt: en skål av golv, innervägg och läpp
             assert len(V) == len(ix), "hörnen ska vara egna för varje triangel"
             H = np.where(ix < 0, ~ix, ix).reshape(-1, 3)
@@ -111,10 +237,6 @@ for fil in FILER:
             Y = horn.reshape(-1, 3, 3)
             assert ((np.cross(Y[:, 1] - Y[:, 0], Y[:, 2] - Y[:, 0]) * norm.reshape(-1, 3, 3).mean(1)).sum(1) > 0).all(), "fel vridning"
             n0, m = len(V), len(horn)
-
-            def pa(e, a):
-                g = np.array(e.props[0])
-                e.props[0] = type(e.props[0])(e.props[0].typecode, np.concatenate([g, np.asarray(a).astype(g.dtype)]))
             k = np.arange(n0, n0 + m)
             pa(L[b"Vertices"], (horn * sk).ravel())
             pa(L[b"Edges"], k)

@@ -1049,6 +1049,11 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
   - Sjömansminnet: 22 småstenar. Skogstrollet: 14 små trådar av mossa och rötter.
 - **Lösa kräftskivelyktor:** `SO_Kraftlykta_1` till `5` hängde fritt i luften. Nu hänger de i en järnkrok som står i marken (`kraftkapp.py`, modellen `SO_Kraftkapp`). Linorna använder i stället `SO_Kraftlykta_Hang_1` till `5`, som inte finns i Game Master-listan.
 - **Inget fel:** sjöjungfruns sten är hel och går 2,13 m under vattenytan. Den raka kanten på bilden är bottnen som möter stenen. Kumlets stenar ligger an i spelmodellen. Skåpluckorna i kiosken har 1 cm springa med flit.
+- **Hittat på bilderna från Workbench, inte av mätningen:**
+  - Runda gravlyktans fot var ihålig, marken syntes igenom. `flytta_fbx.py golv` lägger in golv och innervägg.
+  - Kioskens förkläde hängde mitt för fönstret och kroken hade försvunnit i förenklingen. `krok` flyttar det till väggen bredvid och gör en ny krok.
+  - Trollets rottrådar var avklippta av förenklingen, så att stumpar hängde fritt. `bort` tar bort allt tunt som inte sitter direkt i stam, gren, sten eller mark. En kedja av stumpar räknas inte som fäste.
+- **Listbilder:** Workbenchs fönster har olika storlek från gång till gång. Beskärningen räknas nu från fönstrets storlek (`ruta` i `e3_prov.py`), annars kommer paneler med på bilden.
 
 ## Texturernas storlek (ärende 69, 2027-01-01)
 
