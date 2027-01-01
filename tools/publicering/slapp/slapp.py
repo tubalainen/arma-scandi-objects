@@ -100,6 +100,8 @@ def mot13():
         else: G["ovrigt"].append(n)
     bort, nytt = sorted(ga.keys() - ny.keys()), sorted(ny.keys() - ga.keys())
     skriv(L / "mot13.txt", "\n".join(f"== {k} {len(v)}\n" + "\n".join(v) for k, v in {**G, "borta": bort, "nya": nytt}.items()))
+    vantat = {x.split("SkandinaviskaObjekt/", 1)[1].strip().lower() for x in ren(R / "tools/bantning/andrade.txt").splitlines() if "SkandinaviskaObjekt/" in x}
+    utom = [x for k in ("mindre", "storre", "samma storlek") for x in G[k] if x.split(" ")[0] not in vantat]; print("bilder som inte star i bantningens lista:", len(utom), *utom[:40], sep="\n  ")
     print("MOT13", {k: len(v) for k, v in G.items()}, "borta", len(bort), bort[:10], "nya", len(nytt), "storre", G["storre"][:10], f"{(L / 'ref_1013/SkandinaviskaObjekt/data.pak').stat().st_size / 1e6:.1f} -> {(PACK / 'data.pak').stat().st_size / 1e6:.1f} MB", flush=True); return not bort and not G["storre"]
 
 def gmkopia():

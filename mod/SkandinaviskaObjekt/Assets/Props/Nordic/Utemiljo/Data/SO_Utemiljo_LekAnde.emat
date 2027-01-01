@@ -1,5 +1,5 @@
 MatPBRMulti {
- Color_1 0.3103 0.3348 0.392 1
+ Color_1 0.3112 0.3358 0.3932 1
  BCR_1 "{12546A4A95060D43}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekAnde_BCR.edds"
  NMO_1 "{6B1E0B56361291B0}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekAnde_NMO.edds"
  UVTransform_1 MatUVTransform "{1ED04E80359F1710}" {

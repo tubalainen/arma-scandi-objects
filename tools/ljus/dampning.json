@@ -60,7 +60,7 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.75 0.72 0.68 1\n BCR_1 \"{A83CB1EA60A20F84}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_BCR.edds\"\n NMO_1 \"{90E40A78B9D55D1A}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{721532D1765BEC8C}\" {\n  TilingU 2\n  TilingV 2\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik.emat": {
-  "efter": "af32f9f6fc4303a579ec994690cfabfa",
+  "efter": "c41551ad10dd23e985f2a9221e001530",
   "ursprung": "MatPBRBasic {\n Color 0.7 0.7 0.7 1\n MetalnessScale 0\n BCRMap \"{006FBAB921E91ED1}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Grafik_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_GrafikLjus.emat": {
@@ -164,11 +164,11 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.03 0.03 0.033 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{4D054EACB7F62052}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaLand.emat": {
-  "efter": "915b7b2c8e0e14efa5b84c995a591638",
+  "efter": "c63e09a51ef44bf60bed367960f41e39",
   "ursprung": "MatPBRBasic {\n Color 0.66 0.66 0.65 1\n MetalnessScale 0\n BCRMap \"{AC386B99A90BBAD0}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaLand_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten.emat": {
-  "efter": "2ed0c55e42d37dc0637915cf873328ea",
+  "efter": "0cecbe93c1b0a70928c5baab8bd4d662",
   "ursprung": "MatPBRBasic {\n Color 0.66 0.66 0.65 1\n MetalnessScale 0\n BCRMap \"{1638797BF311F44D}Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_TavlaSliten_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Smaobjekt/Data/SO_Smaobjekt_Telefon.emat": {
@@ -200,7 +200,7 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.13 0.055 0.022 1\n BCR_1 \"{6390F3AA091C74E1}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_BCR.edds\"\n NMO_1 \"{E33A5A9E39D9E660}Assets/_SharedData/Metal/ST_MetalPaint_Mate_1m_NMO.edds\"\n UVTransform_1 MatUVTransform \"{1E2C62ACF38B7FAE}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_GrafikUte.emat": {
-  "efter": "979338b47171222e6cc64d4f97d190b5",
+  "efter": "7053063c288aa4cf1efabdcb67b72edd",
   "ursprung": "MatPBRBasic {\n Color 0.7 0.7 0.7 1\n MetalnessScale 0\n BCRMap \"{B245D8A5060A7D9F}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_Grafik_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_GrafikUteLjus.emat": {
@@ -212,7 +212,7 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.36 0.235 0.125 1\n BCR_1 \"{9C568F5695FC2681}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_BCR.edds\"\n NMO_1 \"{A48E34C44C8B741F}Assets/_SharedData/Plaster/ST_Plaster_Clean_White_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{E22D93213638F5F5}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekAnde.emat": {
-  "efter": "a1c9740ef7cabdc723890571d357ffb1",
+  "efter": "37000e0e4bbafa7e194472fec70a2ef3",
   "ursprung": "MatPBRMulti {\n Color_1 0.38 0.41 0.48 1\n BCR_1 \"{12546A4A95060D43}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekAnde_BCR.edds\"\n NMO_1 \"{6B1E0B56361291B0}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekAnde_NMO.edds\"\n UVTransform_1 MatUVTransform \"{1ED04E80359F1710}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekBla.emat": {
@@ -240,7 +240,7 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.46 0.52 0.58 1\n BCR_1 \"{96585F681F30F281}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSand_BCR.edds\"\n NMO_1 \"{C7BAEAD5B01A1743}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSand_NMO.edds\"\n UVTransform_1 MatUVTransform \"{10CE3C3CAF92CD08}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSkylt.emat": {
-  "efter": "ffbe20c193568f1eab955b5815131462",
+  "efter": "cef0af970d9cf840dbfa049934104174",
   "ursprung": "MatPBRBasic {\n Color 0.7 0.7 0.7 1\n MetalnessScale 0\n BCRMap \"{03F4609D8CE3CAA0}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSkylt_BCR.edds\"\n}\n"
  },
  "Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekStal.emat": {
@@ -320,7 +320,7 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.90 0.89 0.86 1\n BCR_1 \"{A83CB1EA60A20F84}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_BCR.edds\"\n NMO_1 \"{90E40A78B9D55D1A}Assets/_SharedData/Tiles/ST_Tiles_Granite_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{FEDDB319C214DD1E}\" {\n  TilingU 1\n  TilingV 1\n }\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik.emat": {
-  "efter": "98e2c1275d56516489d9bd796b411d86",
+  "efter": "854324eee4557ab6f0190ded4d1e4bde",
   "ursprung": "MatPBRBasic {\n MetalnessScale 0\n BCRMap \"{5E8AAED1DC66F44E}Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_Grafik_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Commercial/Nordic/Bensin/Data/SO_Bensin_GrafikLjus.emat": {
@@ -532,7 +532,7 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.24 0.235 0.22 1\n BCR_1 \"{9FD070C8FDF71A6D}Assets/_SharedData/Metal/ST_Metal_Hammer_01_BCR.edds\"\n NMO_1 \"{A708CB5A248048F3}Assets/_SharedData/Metal/ST_Metal_Hammer_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{607038F13ABFA259}\" {\n  TilingU 9\n  TilingV 9\n }\n Metalness_1 0.6\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom.emat": {
-  "efter": "4d071ee213d7de7886a1a5f670ee11ef",
+  "efter": "830bd905cabe8d8a76a2b1186a5215c2",
   "ursprung": "MatPBRTreeCrown {\n Color 0.75 0.75 0.75 1\n SpecularMul 0.4\n RoughnessScale 1\n BCRMap \"{66DCAD8046FDE310}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom_BCR.edds\"\n OpacityMap \"{5B2127D48F1454EE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom_A.edds\"\n ThicknessScale 0.4\n SSSIndirectionIntensity 0.6\n SSSColor 0.35 0.35 0.35 1\n SSSColorMultiply 1\n WindStiffness 0.005\n WindLocalBranchSpeed 0.5\n WindLocalBranchLength 0.12\n WindSmoothness 1\n WindObjectScale 1\n ObstacleFlatten 0\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3.emat": {
@@ -544,7 +544,7 @@
   "ursprung": "MatPBRTreeCrown {\n Color 0.75 0.75 0.75 1\n SpecularMul 0.4\n RoughnessScale 1\n BCRMap \"{E292188878A3B13D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3_BCR.edds\"\n OpacityMap \"{0E642EF48FF77E30}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom3_A.edds\"\n ThicknessScale 0.4\n SSSIndirectionIntensity 0.6\n SSSColor 0.35 0.35 0.35 1\n SSSColorMultiply 1\n WindStiffness 0.12\n WindLocalBranchSpeed 0.5\n WindLocalBranchLength 0.02\n WindSmoothness 1\n WindObjectScale 1\n ObstacleFlatten 0\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BlomMark.emat": {
-  "efter": "b15752cbe3d76bf7d6ac5207843e85c6",
+  "efter": "066e307c4c6f66a181b67bc5cfcfe2d1",
   "ursprung": "MatPBRTreeCrown {\n Color 0.75 0.75 0.75 1\n SpecularMul 0.4\n RoughnessScale 1\n BCRMap \"{66DCAD8046FDE310}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom_BCR.edds\"\n OpacityMap \"{5B2127D48F1454EE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Blom_A.edds\"\n ThicknessScale 0.4\n SSSIndirectionIntensity 0.6\n SSSColor 0.35 0.35 0.35 1\n SSSColorMultiply 1\n WindStiffness 0.12\n WindLocalBranchSpeed 0.5\n WindLocalBranchLength 0.02\n WindSmoothness 1\n WindObjectScale 1\n ObstacleFlatten 0\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_BojGlas.emat": {

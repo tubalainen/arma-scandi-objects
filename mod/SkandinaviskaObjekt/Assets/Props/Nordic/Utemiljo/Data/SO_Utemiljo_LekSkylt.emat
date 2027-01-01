@@ -1,5 +1,5 @@
 MatPBRBasic {
- Color 0.2886 0.2748 0.2419 1
+ Color 0.2837 0.2837 0.2837 1
  MetalnessScale 0
  BCRMap "{03F4609D8CE3CAA0}Assets/Props/Nordic/Utemiljo/Data/SO_Utemiljo_LekSkylt_BCR.edds"
 }
