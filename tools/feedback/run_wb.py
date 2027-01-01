@@ -12,6 +12,7 @@ import mp, prov  # noqa: E402,E401
 MOD, skriv, TMP = K.MOD, K.skriv, ROOT / ".tmp/fb/spel"
 K.TMP, K.SRC = TMP, TMP / "addons/SO_MiljoProv"; K.SESSION = K.M.SESSION = os.environ.get("KONAMN", "nordic-feedback")
 K.GUID, K.VARLD, K.PACKAD = "5A07E57A11D1F530", "5A07E57A11D1F531", MOD.parent
+K.KIT = K.M.KIT = next(p for p in (r / "workbench-api-baseline/tools" for r in ROOT.parents) if (p / "import_asset.py").exists())      # arbetskopian ligger olika djupt
 K.VISA = r"\[SO\] MI (?!shot)|SCRIPT +\(E\)|Hierarchy cannot|RplCreationError|\(E\).*SO_"
 DELAD = next(p for p in ROOT.parents if (p / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent").exists()) / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent"
 KULA = r"""
