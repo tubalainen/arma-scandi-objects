@@ -373,7 +373,7 @@ GenericEntity {
   }
   GenericEntity : "{BEC32FCC18E5ABA9}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Meny.et" {
    ID "FC39DD5A024A4468"
-   coords 1.78 2.86 -2.985
+   coords 1.78 2.86 -3.012
   }
   GenericEntity : "{149BB04E4280B231}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kok.et" {
    ID "116145D027F5DE88"
@@ -879,7 +879,7 @@ GenericEntity {
   }
   GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
    ID "C630EC55B66C0ABD"
-   coords -1.99 5.95 3.55
+   coords -2.037 5.95 3.72
    angles 0 270 0
   }
   GenericEntity : "{7B5D6908920BE8F1}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Gra.et" {

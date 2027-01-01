@@ -739,13 +739,13 @@ GenericEntity {
    coords 2.42 0.58 -2.86
    angles 0 80 0
   }
-  GenericEntity : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {
+  GenericEntity : "{5AEF666CBBD3B8AF}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Molnet.et" {
    ID "3EC69E951E99C348"
    components {
     Hierarchy "{D1245F7293A78339}" {
     }
    }
-   coords 4.7 1.9 4.23
+   coords 4.7 1.9 4.185
    angles 0 180 0
   }
   GenericEntity : "{95D947E744336F78}Prefabs/Props/Industrial/Workbench_01.et" {
