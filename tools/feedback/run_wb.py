@@ -345,11 +345,12 @@ def bygg(steg):
         a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
     if steg in ("skoldorr", "skold1", "skold2", "skold3"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
+        import mp
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
-    if steg in ("mphus", "mpstora", "mpstad2"):
+    if steg in ("mphus", "mpstora", "mpstad2") or steg.startswith("mpr"):
         import mp
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2
-        if steg == "mpstora": c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 22, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 50").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 110")
+        if steg == "mpstora" or steg.startswith("mpr"): c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 22, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 50").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 110")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
     gm = re.search(r'Parent "([^"]+)"', K.ren(DELAD))[1]
     k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
