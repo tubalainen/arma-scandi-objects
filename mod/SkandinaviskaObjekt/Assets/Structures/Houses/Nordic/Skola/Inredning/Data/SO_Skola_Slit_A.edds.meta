@@ -2,6 +2,8 @@ MetaFileClass {
  Name "{7BFE7BCAC142597B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Slit_A.edds"
  Configurations {
   TIFFResourceClass PC : "{6B149ECE3A72EF45}Configs/System/ResourceTypes/PC/TextureOneChannel.conf" {
+   FormatCompress Best
+   CompressTreshold 100
   }
   TIFFResourceClass XBOX_ONE : "{DC95471339A9BC2B}Configs/System/ResourceTypes/XBOX_ONE/TextureOneChannel.conf" {
   }

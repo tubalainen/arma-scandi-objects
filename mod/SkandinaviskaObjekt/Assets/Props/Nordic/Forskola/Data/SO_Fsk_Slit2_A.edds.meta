@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{0D6B6D2B70A4F63E}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Slit2_A.edds"
  Configurations {
   TIFFResourceClass PC : "{6B149ECE3A72EF45}Configs/System/ResourceTypes/PC/TextureOneChannel.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{DC95471339A9BC2B}Configs/System/ResourceTypes/XBOX_ONE/TextureOneChannel.conf" {
   }
