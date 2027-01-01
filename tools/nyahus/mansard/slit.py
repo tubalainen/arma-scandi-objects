@@ -9,7 +9,7 @@ v, N_ = ute.vid, "Mansard"
 
 def ute_():
     f = p.egen(ute.utsidan); p.stod(None, f); pan = form.MN("mhpan")
-    p.vaggar(N_, (pan,), "putsl", lambda x, z: .42, .6, lambda c, k: c[1] < 7.2, tri=f)
+    p.vaggar(N_, (pan,), "putsl", lambda x, z: .42, .6, lambda c, k: c[1] < 7.2, mitt=False, tri=f)
     p.sockel([((-BX - .02, NZ + .035), (-1.32, NZ + .035), .395, (0, 1)), ((1.32, NZ + .035), (BX + .02, NZ + .035), .395, (0, 1)), ((-BX - .02, -NZ - .035), (1.54, -NZ - .035), .395, (0, -1)), ((3.18, -NZ - .035), (BX + .02, -NZ - .035), .395, (0, -1)),
               ((BX + .035, -NZ + .02), (BX + .035, NZ - .02), .39, (1, 0)), ((-BX - .035, -NZ + .02), (-BX - .035, NZ - .02), .39, (-1, 0))])
     for i, (r, c, y, s) in enumerate(UT):                                                     # rinnspår från fönsterblecken
