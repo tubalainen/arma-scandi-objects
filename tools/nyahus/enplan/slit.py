@@ -9,7 +9,7 @@ v, N_ = ute.vid, "Enplan"
 
 def ute_():
     f = p.egen(ute.utsidan); p.stod(None, f); teg, pan = form.MN("entegr"), form.MN("enpan"); S = ute.SX
-    p.vaggar(N_, (teg,), "tegel", lambda x, z: S, .6, lambda c, k: c[1] < 2.95, mitt=False, tri=f); p.vaggar(N_, (pan,), "putsl", lambda x, z: S, 1.7, lambda c, k: c[1] < 2.95, mitt=False, tri=f)
+    p.vaggar(N_, (teg,), "tegel", lambda x, z: S - .55, .6, lambda c, k: c[1] < 2.95, mitt=False, tri=f); p.vaggar(N_, (pan,), "putsl", lambda x, z: S - .55, 1.7, lambda c, k: c[1] < 2.95, mitt=False, tri=f)
     for i, (r, c, y, s) in enumerate(UT):                                                     # rinnspår från fönsterblecken
         if s in "dp": continue
         b = MATT[s][0] / 2; c0 = ute.lok(r, c, c)[0]

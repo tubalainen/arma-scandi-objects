@@ -20,7 +20,8 @@ def _stumpar():
             for q, c, y, s in UT:
                 w = MATT[s][0] / 2
                 if q == r and abs(m - c) < w + .05: h = min(h, y + (.02 if s in "dp" else R_.uniform(-.12, .0)))
-            if r == 'n' and abs(m) < RX: continue
+            if r == 'n': a, b = (max(a, RX), b) if m > 0 else (a, min(b, -RX))      # entrén är indragen: bitarna slutar i hörnet
+            if b - a < .02: continue
             V.append((r, a, b, h, R_.uniform(-.16, .16)))
     return V
 

@@ -98,7 +98,7 @@ def taket():
         if form.LOD == 0: [lada(x - .004, x + .004, *sorted((s * (NZ + .01), yf)), SOFF - .003, SOFF + .01, PL_, 0) for x in (-X + i * .6 for i in range(1, round(2 * X / .6)))]
         for k in (-1, 1): P = [(k * X, s * NZ, SOFF - .01), (k * X, s * TF, SOFF - .01), (k * X, s * TF, zk - .02), (k * X, s * NZ, tak(NZ) - .02)]; ruta(P, [(p[1], p[2]) for p in P], FO, (k, 0, 0))
         for sx in (-1, 1):                                                                                                  # vindskivor och gavelsprångets undersida
-            bradkant((sx * (X - .004), 0), (sx * (X - .004), s * (TF + .012)), ze, (sx, 0), h=.21, mat=FO, d=.035, t=.026); bradkant((sx * (X - .004), 0), (sx * (X - .004), s * (TF + .014)), ze, (sx, 0), h=.030, mat=PL_, d=.050, t=.050)
+            bradkant((sx * (X - .004), 0), (sx * (X - .004), s * (TF + .012)), ze, (sx, 0), h=.21, mat=FO, d=.035, t=.026); bradkant((sx * (X + .002), 0), (sx * (X + .002), s * (TF + .014)), ze, (sx, 0), h=.030, mat=PL_, d=.050, t=.050)
             U = [(sx * BX, 0, tak(0) - .05), (sx * BX, s * TF, zk - .05), (sx * X, s * TF, zk - .05), (sx * X, 0, tak(0) - .05)]; ruta(U, [(p[1], p[0]) for p in U], FO, (0, -s * LUT, -1))
     if form.LOD < 2:                                                                                                        # nockpannor
         n = round(2 * X / .38)
@@ -126,7 +126,7 @@ def entre():
     for r, x in (("o", -RX), ("v", RX)): vagg(r, x, [(RZ, SOFF + .02), (NZ, SOFF + .02)], panel=True, tj=.20); sockel(r, RZ, NZ, x)
     sockel("n", -RX, RX, RZ); foder("n", -DB / 2, DB / 2, F0, F0 + DH, RZ, "d")
     Q = [(-RX, RZ, SOFF), (RX, RZ, SOFF), (RX, NZ, SOFF), (-RX, NZ, SOFF)]; ruta(Q, [(p[0], p[1]) for p in Q], FO, (0, 0, -1))
-    if form.LOD == 0: [lada(-RX, RX, y - .004, y + .004, SOFF - .003, SOFF + .01, PL_, 0) for y in (RZ + .14 * i for i in range(1, 10))]
+    if form.LOD == 0: [lada(-RX, RX, y - .004, y + .004, SOFF - .003, SOFF + .01, PL_, 0) for y in (RZ + .137 * i for i in range(1, 10))]
     for sx in (-1, 1): lada(*sorted((sx * (RX - .030), sx * (RX + .085))), NZ - .05, NZ + .030, SX + .01, SOFF - .01, FO, .004, adr=2)
     lada(-RX + .01, RX - .01, RZ - .05, NZ + .42, -.5, .245, "nbetong", .014); kol(-RX, RX, RZ - .05, NZ + .42, -.5, .245, "concrete"); lada(-RX - .15, RX + .15, NZ + .40, NZ + .80, -.4, .12, "nbetong", .014)
     kolp([(-RX - .15, NZ + .42, -.1), (-RX - .15, NZ + .42, .245), (-RX - .15, NZ + .84, .0), (-RX - .15, NZ + .84, -.1)], (2 * RX + .3, 0, 0), "concrete")
@@ -161,7 +161,7 @@ def altan():
     P = [(x0 + .05, y0 - .10), (x0 + .05, (y0 + y1) / 2), (x0 + .05, y1 + .05), (-5.2, y1 + .05), (-3.0, y1 + .05), (x1 - .05, y1 + .05)]                # räckets stolpar
     for x, y in P: lada(x - .045, x + .045, y - .045, y + .045, -.2, G + .98, A, .006, adr=2)
     for (a, b), (c, d) in ((P[0], P[2]), (P[2], P[3]), (P[4], P[5])):
-        u, v = sorted((a, c)), sorted((b, d)); l = a == c; u = u if l or u[0] > x0 + 1 else [u[0] + .0905, u[1]]
+        u, v = sorted((a, c)), sorted((b, d)); l = a == c; u = u if l or u[0] > x0 + 1 else [u[0] + .1165, u[1]]
         lada(u[0] - (.065 if l else .05), u[1] + (.065 if l else .05), v[0] - (.05 if l else .065), v[1] + (.05 if l else .065), G + .965, G + 1.00, A, .006, adr=1 if l else 0); kol(u[0] - .03, u[1] + .03, v[0] - .03, v[1] + .03, G, G + 1.0, "wood")
         for h in (.16, .39, .62): lada(u[0] - .012 + (.055 if l else 0), u[1] + .012 + (.055 if l else 0), v[0] - .012 + (0 if l else .055), v[1] + .012 + (0 if l else .055), G + h, G + h + .145, A, .004, adr=1 if l else 0)
     X = x1 - .05                                                                                                            # insynsskydd mot grannen: ribbor mellan två stolpar
