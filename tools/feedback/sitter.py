@@ -11,6 +11,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path[:0] = [str(ROOT / "tools/vaggsaker"), str(HERE), str(ROOT / "tools/skola")]
 import platt as P, krock as K  # noqa: E402,E401
 INTE = re.compile(r"Glass_|^(Lamp|Light)|Slitage|Dorrslit|Door|Win|Curtain|Gardin|Debris|Decal|Stairs|Railing|Roof|Chimney|Gutter|Wire|Cable|Ladder|Vent|Pipe|Tak|Snoras|Innertak|Golv|Yttervagg|Fasad|Mossa|Toilet|ShowerDrain|ToolRack_01_tool|Guitar")
+NER = []                                                            # (sak, hur långt ned till ytan, vad som är under)
+LUFT = []                                                           # (sak, vektor fram till väggen i husets koordinater, andel med vägg bakom, tunn): läses av tillvagg.py
 TUNN = .075                                                         # så grunt är ett föremål som räknas som väggsak
 
 
@@ -43,11 +45,16 @@ def ben(x):
 
 def prova(hus, alla=False, bara=""):
     L = K.saker(hus); fel = []; N = K.nyckel() if hus.startswith("SO_Skola") else None                                  # i skolan är resten av inredningen spelets egen kasern
+    forled = {}                                                                                                        # spelets egna ID:n i ett hus delar början, våra är slumpade
+    for x in L:
+        for v in set(x["vag"]): forled.setdefault(str(v)[:6], set()).add(v)
+    for x in L: x["spelets"] = len(x["vag"]) > 1 and len(forled[str(x["vag"][1])[:6]]) > 2 and not x["namn"].startswith("SO_")
     for x in L: x["eget"] = not N or any(v in N for v in x["vag"]) or x["namn"].startswith("SO_")
-    eget = lambda x: (alla or x["furn"] and x["eget"] or x["namn"].startswith("SO_") or any("SO_" in v for v in x["vag"])) and x["namn"] != "huset" and not INTE.search(x["namn"]) and not x["namn"].startswith("SO_Skola_Text")
+    eget = lambda x: (alla or not x["spelets"]) and (alla or x["furn"] and x["eget"] or x["namn"].startswith("SO_") or any("SO_" in v for v in x["vag"])) and x["namn"] != "huset" and not INTE.search(x["namn"]) and not x["namn"].startswith("SO_Skola_Text")
     for x in L:
         if not eget(x) or (bara and not re.search(bara, x["namn"])): continue
-        dim = np.ptp((x["T"].reshape(-1, 3) - x["t"]) @ x["R"], axis=0); B = ben(x); T, I = kring(L, x, .25)
+        dim = np.ptp((x["T"].reshape(-1, 3) - x["t"]) @ x["R"], axis=0); B = ben(x); T, I = kring(L, x, .25); a, b = x["lo"] - .5, x["hi"] + .5
+        if abs(x["lo"][1]) < .2: T = np.concatenate([T, [[[a[0], 0, a[2]], [b[0], 0, a[2]], [b[0], 0, b[2]]], [[a[0], 0, a[2]], [b[0], 0, b[2]], [a[0], 0, b[2]]]]]); I = np.r_[I, 0, 0]              # marken utanför huset
         o = B + (0, .03, 0); d, nr = stralar(o, np.tile((0., -1., 0.), (len(o), 1)), T, I, .28); gap = d - .03; stod = np.isfinite(gap)
         star = stod.any() and gap[stod].min() < .012
         lod = dim.min() < TUNN and abs(x["R"][1, int(np.argmin(dim))]) < .5                                            # tunn och står på högkant
@@ -70,10 +77,11 @@ def prova(hus, alla=False, bara=""):
                 if bast is None or v < bast[0]: bast = v, g, nr, s, G, ax, n
         _, g, nr, s, G, ax, n = bast; g = np.where([j >= 0 and len(x["vag"]) > 2 and L[j]["vag"][:3] == x["vag"][:3] for j in nr], 0., g); ok = np.isfinite(g); tak, _ = stralar(np.array([[(x["lo"][0] + x["hi"][0]) / 2, x["hi"][1] - .01, (x["lo"][2] + x["hi"][2]) / 2]]), np.array([[0., 1., 0.]]), T, I, .2)
         minst = g[ok].min() if ok.any() else np.inf; lage = x["t"].round(2).tolist()
-        if np.isfinite(tak[0]) and minst > .03: continue                                                                # hänger i taket
+        if np.isfinite(tak[0]) and minst > .03 and not (lod and ok.mean() > .5): continue                                                                # hänger i taket
+        if stod.mean() > .3 and .012 <= gap[stod].min() < .20 and not lod: NER.append((x, float(gap[stod].min()), L[int(nr_(B, T, I))]["namn"], float(minst)))
         if stod.any(): under = f", {gap[stod].min() * 100:.1f} cm över {L[int(nr_(B, T, I))]['namn'] if len(T) else '?'}"
         else: under = ""
-        if minst > .02: fel.append(("SVÄVAR", x["namn"], ("ingen vägg bakom" if not ok.any() else f"{minst * 100:.1f} cm från väggen") + under, lage)); continue
+        if minst > .02: fel.append(("SVÄVAR", x["namn"], ("ingen vägg bakom" if not ok.any() else f"{minst * 100:.1f} cm från väggen") + under, lage)); LUFT.append((x, -n * s * minst, float(ok.mean()), lod)); continue
         if lod or dim[ax] < .5:
             if (~ok | (g > .05)).mean() > .08: fel.append(("VÄGG utanför kanten", x["namn"], f"{(~ok | (g > .05)).mean():.0%} utan vägg bakom", lage))
             elif (g[ok] < -.012).mean() > .05: fel.append(("VÄGG i något", x["namn"], f"{(g[ok] < -.012).mean():.0%} bakom " + ", ".join(sorted({L[j]['namn'] for j in nr[ok][g[ok] < -.012]})), lage))
