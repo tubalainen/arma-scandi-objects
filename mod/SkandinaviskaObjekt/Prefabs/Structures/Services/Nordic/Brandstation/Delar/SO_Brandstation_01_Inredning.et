@@ -484,7 +484,7 @@ GenericEntity {
     Hierarchy "{396EBBFFC59AF417}" {
     }
    }
-   coords 6.3 0.055 -2.45
+   coords 6.24 0.055 -2.45
   }
   GenericEntity : "{AFCB3C4DC97720E3}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Stol_Bla.et" {
    ID "14A37F4B71C6992A"

@@ -94,6 +94,12 @@ STEG = {"skold2": {"plats": ["k0 d_SO_Skola_Tegel 0.5 205 30", "v0 v_Skola_spele
 # rättade saker i de 21 husen (kamerorna ur huskam.py), fem till sju hus per start
 import json as _j, pathlib as _p  # noqa: E402,E401
 _HK = _j.loads((_p.Path(__file__).with_name("huskam.json")).read_text(encoding="utf-8"))
+# egna kameror för bildgranskningens punkter 2027-01-01: kakelugnarna, elementen, kapprummets torkskåp och väggen vid utklädningen
+for _h, _k in {"Stadshus_01": {"kakel_a": ("3.2 1.6 1.9", "5.0 .9 2.55"), "kakel_b": ("3.2 5.7 3.6", "5.0 5.0 4.35"), "kakel_b_nara": ("4.0 5.2 4.1", "4.95 4.85 4.35")},
+               "Stadshus_02": {"kakel_kafe": ("3.3 1.6 .2", "5.0 .9 .95"), "kakel_c": ("3.2 5.7 3.6", "5.0 5.0 4.35"), "skrivbord_element": ("-1.95 5.9 5.9", "-3.5 5.1 7.05"), "skrivbord_sida": ("-4.5 5.6 6.3", "-3.4 5.15 7.05")},
+               "Brandstation_01": {"matbord_element": ("5.3 1.7 -.7", "6.8 .7 -2.2")},
+               "Forskola_01": {"torkskap": ("3.1 1.6 8.6", "2.4 1.25 6.0"), "kapprum_v": ("6.6 1.7 12.8", "2.6 1.0 6.2"), "kapprum_o": ("1.0 1.7 6.9", "4.8 1.0 12.6"), "rosa_vagg": ("4.6 1.6 -13.0", "1.9 .6 -14.3"), "utkladning": ("3.9 1.6 -13.4", "2.4 .7 -15.6"), "lingonet": ("2.3 1.75 -9.3", "5.8 .5 -14.6")}}.items():
+    _HK.setdefault("SO_" + _h, {}).update({f"{_h}_{n}": list(v) for n, v in _k.items()})
 def _hus(*hus): return {"plats": [f"h{i} {h} 0.5 205 30" for i, h in enumerate(hus)], "plan": [x for i, h in enumerate(hus) for x in kam(f"h{i}", f"varm_{h}", *list(_HK["SO_" + h].values())[0][:2], 7000) + [y for n_, v in _HK["SO_" + h].items() for y in kam(f"h{i}", n_, v[0], v[1], 2000, 500)]]}
 STEG["husen1"] = _hus("Lamellhus_3van", "Vattentorn_Tegel", "Polishus_SE_Villa", "Maskinhall_Falu", "Sjobod_01", "Bathus_01")
 STEG["husen2"] = _hus("Ladugard_01", "Lanthandel_01", "Station_01", "Garage_Gul", "Garage_Vit", "Kyrka_Landsort", "FarmHouse_E_1L01_Falu")

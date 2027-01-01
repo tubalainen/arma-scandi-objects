@@ -360,7 +360,9 @@ def funktion(fil, namn):
 def mp_affisch(c):
     """Klient 1 tittar dessutom på affischerna i mackens lager i själva spelet: vår (z -3,4), spelets egen (-4,95) och vår bild på spelets A0-modell (-2,75)."""
     import mp
-    c = mp.gor(c); a = '\t\telse if (s_iSteg == 2 && System.IsCLIParam("soRiv"))\n'; b = "\tstatic void Klient()\n"; assert c.count(a) == c.count(b) == 1; i = prov.MP.index("Bensinstation_Mackapar")
+    c = mp.gor(c)
+    if "Bensinstation_Mackapar" not in prov.MP: return c
+    a = '\t\telse if (s_iSteg == 2 && System.IsCLIParam("soRiv"))\n'; b = "\tstatic void Klient()\n"; assert c.count(a) == c.count(b) == 1; i = prov.MP.index("Bensinstation_Mackapar")
     c = c.replace(a, '\t\telse if (s_iSteg <= 7 && !System.IsCLIParam("soRiv"))\n\t\t{\n\t\t\tAffisch(s_iSteg);\n\t\t\ts_iNasta = nu + 5000;\n\t\t}\n' + a)
     return c.replace(b, """\tstatic CameraBase s_Kamera;
 

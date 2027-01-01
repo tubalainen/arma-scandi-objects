@@ -314,7 +314,7 @@ GenericEntity {
   }
   GenericEntity : "{FA2806411E2B8AE7}Prefabs/Props/Furniture/Desk_01_Base.et" {
    ID "58C2D708DA79FC27"
-   coords -3.892 4.299 7.105
+   coords -3.892 4.299 7.025
    angles 0 -180 0
   }
   $grp GenericEntity : "{FD47FF9699A52E82}Prefabs/Props/Furniture/Wardrobe_01.et" {
@@ -747,7 +747,7 @@ GenericEntity {
   }
   GenericEntity : "{5DA0223EF4103652}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Skrivbordssaker.et" {
    ID "A0A13C5E73734F69"
-   coords -3.04 5.207 6.73
+   coords -3.04 5.207 6.65
    angles 0 180 0
   }
   GenericEntity : "{5953BD25F651000C}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Sang_C.et" {
