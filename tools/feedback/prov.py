@@ -123,6 +123,16 @@ STEG["andrat"] = {"plats": ["h0 Lamellhus_3van 0.5 205 20", "h1 Maskinhall_Falu 
     + kam("h1", "allemansratten", "13.4 1.75 4.6", "14.57 1.9 6.7", 9000) + kam("h1", "allemansratten_b", "15.2 1.75 5.2", "14.4 1.9 6.7") + kam("h2", "sandlada", "2.9 1.9 6.2", "2.9 0 3.2", 9000) + kam("h2", "sandlada_b", "6 2.2 6", "2.9 .1 3.2") + kam("h1", "rokskylt_ho", "-11 1.9 -3.6", "-13.6 1.8 -6.9") + kam("h3", "obehoriga", ".4 1.8 11", ".9 1.6 7.4", 9000) + ["1000 tid 14.5"]}
 # B50: två nästan lika bilder på håll, från 9 m höjd så att stängsel och buskar inte skymmer
 STEG["b50"] = {"plats": ["s0 Lekplats_01 0.5 205 12", "s1 Systembolaget_01 0.5 205 18"], "plan": [x for s, m, mal in (("s0", "lekplats", (-5, 1.8, -2)), ("s1", "bolag", (0, 2.4, 6))) for d in (8, 20, 40, 60) for i, dx in enumerate((0, .04)) for x in kam(s, f"b50_{m}_{d}m_{'ab'[i]}", f"{mal[0] + d * .25 + dx:g} {min(9, 1.8 + d * .2):g} {mal[2] + d:g}", f"{mal[0] + dx:g} {mal[1]} {mal[2]}", 2600 if not i else 900)] + ["1000 tid 14.5"]}
+# sista provet före sammanslagningen: småsaker som svävade eller stod i varandra, förskolan och stadshusen, och server med de ändrade husen
+STEG["slut"] = _hus("Forskola_01", "Stadshus_01", "Stadshus_02")
+STEG["sma1"] = {"plats": ["h0 Bathus_01 0.5 205 16", "h1 Sjobod_01 0.5 205 14", "h2 FarmHouse_E_1L01_Falu 0.5 205 18", "h3 Villa60_TegelRod 0.5 205 18", "h4 Radhus_4 0.5 205 20"], "plan": [x for h, i in (("Bathus_01", 0), ("Sjobod_01", 1)) for j, (n_, v) in enumerate(_HK["SO_" + h].items()) for x in kam(f"h{i}", n_, v[0], v[1], 9000 if not j else 2000)]
+                + kam("h2", "foto_lucia", "3.2 1.9 -3.2", "4.5 1.4 -3.6", 9000) + kam("h2", "foto_fyren", "-4.7 5.3 -2.2", "-4.8 4.8 -3.8") + kam("h3", "foto_villa", "-7.7 1.75 .2", "-7.85 1.3 -1.2", 9000) + kam("h4", "foto_nattbord_a", "5.9 4.95 -4.7", "6.95 4.1 -4.05", 9000) + kam("h4", "foto_nattbord_b", "5.2 5.0 -5.1", "6.25 4.1 -5.2") + ["1000 tid 14.5"]}
+STEG["sma2"] = {"plats": ["h0 Station_01 0.5 205 24", "h1 Maskinhall_Falu 0.5 205 20", "h2 Fabrik 0.5 205 30", "h3 Stadshus_01 0.5 205 20"], "plan": kam("h0", "lampa_lada", "-13.2 1.95 1.6", "-14.9 .8 2.8", 9000) + kam("h0", "vaskor", "-3.4 1.95 .3", "-5.0 .75 .1") + kam("h0", "flakt", "6.9 2.1 2.6", "6.5 1.5 3.85")
+                + kam("h1", "skruvstycke", "12.2 1.85 4.6", "12.2 1.1 6.1", 9000) + kam("h1", "korg", "-.3 1.75 4.5", "-.3 1.45 6.1") + kam("h2", "bank_1", "1.5 1.9 -4.7", "1.5 1.1 -6.2", 9000) + kam("h2", "bank_2", "10.5 8.0 -4.7", "10.5 7.2 -6.2") + kam("h3", "nothaften", "4.5 8.4 -2.7", "5.5 7.65 -4.1", 9000) + ["1000 tid 14.5"]}
+_mps = lambda *hus: {"plats": [f"h{i} {n_} 0.5 205 {f}" for i, (n_, f) in enumerate(hus)], "plan": []}
+STEG["mpr1"] = _mps(("Fabrik", 30), ("Kyrka_Landsort", 22), ("Station_01", 24), ("Vattentorn_Tegel", 16))
+STEG["mpr2"] = _mps(("Radhus_4", 22), ("Villa60_TegelRod", 20), ("FarmHouse_E_1L01_Falu", 20), ("Polishus_SE_Villa", 20), ("Lanthandel_01", 20))
+STEG["mpr3"] = _mps(("Ladugard_01", 24), ("Maskinhall_Falu", 24), ("Bathus_01", 16), ("Verkstad_01", 20), ("Fyr_01", 16), ("Garage_Vit", 14))
 # skolans och förskolans egna prov ligger i egna filer; finns samma steg i flera gäller det här
 import prov_forskola, prov_skola  # noqa: E402,E401
 for _d in ("SPELET", "VARIANT", "AFFISCH", "STEG"):
