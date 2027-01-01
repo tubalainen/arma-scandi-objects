@@ -2,6 +2,8 @@ MetaFileClass {
  Name "{1A09CBC018FD1718}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Gard_MASK.edds"
  Configurations {
   TIFFResourceClass PC : "{2231C67ACC4BB0AC}Configs/System/ResourceTypes/PC/TextureMask.conf" {
+   FormatCompress Best
+   CompressTreshold 100
   }
   TIFFResourceClass XBOX_ONE : "{3B78A666261DD8B4}Configs/System/ResourceTypes/XBOX_ONE/TextureMask.conf" {
   }
