@@ -6,7 +6,7 @@ SHOTS = Path(__file__).resolve().parents[2] / ".tmp/fb/spel/shots"; RUTA = lambd
 
 
 def karta(ut, kol, b, namn):
-    h = round(b * (RUTA[3] - RUTA[1]) / (RUTA[2] - RUTA[0])); t = 26; rad = -(-len(namn) // kol); f = ImageFont.truetype("arial.ttf", 18)
+    h = round(b * 658 / 1541); t = 26; rad = -(-len(namn) // kol); f = ImageFont.truetype("arial.ttf", 18)
     ark = Image.new("RGB", (kol * (b + 6) - 6, rad * (h + t)), (24, 24, 24)); d = ImageDraw.Draw(ark)
     for i, n in enumerate(namn):
         n, _, text = n.partition("="); x, y = i % kol * (b + 6), i // kol * (h + t)
