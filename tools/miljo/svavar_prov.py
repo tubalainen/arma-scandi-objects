@@ -63,6 +63,21 @@ def plan():
     return L, ["T1 kiosk 0.6 205"]
 
 
+def plan_om():
+    """OM=1: bara det som behövde tas om, gravlyktans fot, förklädet i kiosken och trollets tunna rötter."""
+    L = ["12000 ut", "1500 tid 14.5", "3000 vader Clear", "300 plats T1 %d %d" % T.HART]
+    for o, V in {"rund": (".12 .28 .5 0 .12 0", ".05 .30 .20 0 .04 0", "-.12 .22 -.22 0 .03 0"), "rundt": (".05 .30 .20 0 .04 0",),
+                 "kiosk": (".35 1.60 .25 -1.05 1.45 -.20", ".0 1.55 -.55 -1.05 1.50 -.20"), "troll": (".9 2.1 -1.2 .35 1.95 -.1", "-.8 2.1 1.2 -.35 1.95 0")}.items():
+        L.append(f"300 stall T1 205 {K.gref(T.rel(T.KORT[o]), K.IN)}")
+        for i, v in enumerate(V):
+            L += [("2500" if i else "4500") + f" kam T1 {v}", f"1000 bild o_{o}_{i}"]
+    return L, ["T1 kiosk 0.6 205"]
+
+
+if os.environ.get("OM"):
+    plan = plan_om
+
+
 def bygg():
     hamta()
     return T.bygg(*plan())

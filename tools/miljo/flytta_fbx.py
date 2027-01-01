@@ -1,8 +1,9 @@
 r"""Flyttar lösa delar i färdiga spelmodeller enligt svavar.py, direkt i .fbx-filens hörn. Texturer, kanter och kollision rörs inte.
 
-    blender -b --factory-startup -P tools/miljo/flytta_fbx.py -- <original_svavar.json|rund> <mapp med fbx> SO_A.fbx SO_B.fbx
+    blender -b --factory-startup -P tools/miljo/flytta_fbx.py -- <original_svavar.json|rund|ned|golv> <mapp med fbx> SO_A.fbx SO_B.fbx
 Originalen har framsidan åt -Y och .fbx-filen åt +Y: (x, y, z) blir (-x, -y, z). rund = gravlyktans ljus förlängs ned till lyktans botten.
-ned = små lösa stenar läggs ned på det som finns rakt under (mäts i spelmodellen själv)."""
+ned = små lösa stenar läggs ned på det som finns rakt under (mäts i spelmodellen själv).
+golv = gravlyktans botten syns också uppifrån, ljuset stod annars på marken under lyktan. Körs en gång, efter rund."""
 import json, os, sys
 from pathlib import Path
 import numpy as np
@@ -13,7 +14,7 @@ addon_utils.enable("io_scene_fbx")
 from io_scene_fbx import encode_bin, parse_fbx  # noqa: E402
 J, MAPP, *FILER = sys.argv[sys.argv.index("--") + 1:]
 TOL = [float(x) for x in os.environ.get("TOL", ".0025 .010 .016").split()]                # stenarna är glesare i spelet: större tal
-if J not in ("rund", "ned"):
+if J not in ("rund", "ned", "golv"):
     d = json.load(open(J))
     P, F, W = np.array(d["P"]), d["F"], np.array(d["W"])
     T = BVHTree.FromPolygons([tuple(p) for p in P], F)
@@ -73,6 +74,62 @@ for fil in FILER:
         R = np.array([rota(a) for a in w])
         M = np.zeros_like(Q)
         st = 0
+        if J == "golv":                                                    # foten var ihålig och öppen inåt: en skål av golv, innervägg och läpp
+            assert len(V) == len(ix), "hörnen ska vara egna för varje triangel"
+            H = np.where(ix < 0, ~ix, ix).reshape(-1, 3)
+            X = Q[H]
+            assert not (np.abs(X[:, :, 2] - .0072) < 1e-5).all(1).any(), "golvet finns redan"
+            L = {x.id: x for x in o.elems}
+            E = lambda lager, falt: next(x for x in L[lager].elems if x.id == falt)
+            U, UI = E(b"LayerElementUV", b"UV"), E(b"LayerElementUV", b"UVIndex")
+            if lod == 0:                                                   # bottenplåtens läge i texturen, samma för alla tre nivåerna
+                nz = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0])[:, 2]
+                T_ = np.nonzero((X[:, :, 2] < .001).all(1) & (nz < 0))[0]
+                uv = np.array(U.props[0]).reshape(-1, 2)[np.array(UI.props[0]).reshape(-1, 3)[T_]].reshape(-1, 2)
+                xy = X[T_].reshape(-1, 3)[:, :2]
+                K, rest, *_ = np.linalg.lstsq(np.c_[xy, np.ones(len(xy))], uv, rcond=None)
+                assert np.abs(np.c_[xy, np.ones(len(xy))] @ K - uv).max() < 1e-3, "bottenplåten är inte plant utlagd"
+                RMAX = np.linalg.norm(xy, axis=1).max() * .95
+            PROFIL = [(0, .0072), (.0345, .0072), (.0345, .0225), (.0380, .0325), (.0392, .0340), (.0446, .0342)]      # midjan är 36 mm vid 20 mm höjd
+            s_ = np.r_[0, np.cumsum(np.hypot(*np.diff(np.array(PROFIL), axis=0).T))]
+            s_ *= RMAX / s_[-1]
+            n_ = (40, 20, 10)[lod]
+            horn, norm, tx = [], [], []
+            for a, b in zip(range(len(PROFIL) - 1), range(1, len(PROFIL))):
+                (r0, z0), (r1, z1) = PROFIL[a], PROFIL[b]
+                for q in range(n_):
+                    t0, t1 = 2 * np.pi * q / n_, 2 * np.pi * (q + 1) / n_
+                    for tri in ([(a, t0), (b, t0), (b, t1)], [(a, t0), (b, t1), (a, t1)]):
+                        if a == 0 and tri[2][0] == 0:
+                            continue
+                        for k, t in tri:
+                            horn.append((PROFIL[k][0] * np.cos(t), PROFIL[k][0] * np.sin(t), PROFIL[k][1]))
+                            l_ = np.hypot(r1 - r0, z1 - z0)
+                            norm.append((-(z1 - z0) / l_ * np.cos(t), -(z1 - z0) / l_ * np.sin(t), (r1 - r0) / l_))
+                            tx.append(np.array([s_[k] * np.cos(t), s_[k] * np.sin(t), 1]) @ K)
+            horn, norm = np.array(horn), np.array(norm)
+            Y = horn.reshape(-1, 3, 3)
+            assert ((np.cross(Y[:, 1] - Y[:, 0], Y[:, 2] - Y[:, 0]) * norm.reshape(-1, 3, 3).mean(1)).sum(1) > 0).all(), "fel vridning"
+            n0, m = len(V), len(horn)
+
+            def pa(e, a):
+                g = np.array(e.props[0])
+                e.props[0] = type(e.props[0])(e.props[0].typecode, np.concatenate([g, np.asarray(a).astype(g.dtype)]))
+            k = np.arange(n0, n0 + m)
+            pa(L[b"Vertices"], (horn * sk).ravel())
+            pa(L[b"Edges"], k)
+            k = k.copy()
+            k[2::3] = ~k[2::3]
+            pa(L[b"PolygonVertexIndex"], k)
+            N = E(b"LayerElementNormal", b"Normals")
+            pa(E(b"LayerElementNormal", b"NormalsIndex"), len(N.props[0]) // 3 + np.arange(m))
+            pa(N, norm.ravel())
+            pa(UI, len(U.props[0]) // 2 + np.arange(m))
+            pa(U, np.array(tx).ravel())
+            pa(E(b"LayerElementSmoothing", b"Smoothing"), np.ones(m // 3))
+            pa(E(b"LayerElementMaterial", b"Materials"), np.full(m // 3, np.array(E(b"LayerElementMaterial", b"Materials").props[0]).reshape(-1)[(X[:, :, 2] < .002).any(1)][0]))
+            print("GOLV", n, "nya trianglar", m // 3, flush=True)
+            continue
         if J == "rund":                                                     # ljuset: mitt i lyktan, inte veken och inte metallen
             for r in np.unique(R):
                 i = R == r
