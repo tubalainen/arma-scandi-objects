@@ -334,6 +334,16 @@ def vynara(o):
     return " ".join(f"{q + (p - q) * f:g}" for p, q in zip(a, b)), " ".join(f"{q:g}" for q in b)
 
 
+def ruta(w, h, topp=.006, hojd=.988):
+    """Listbildens ruta i 3D-vyn. Workbenchs fönster har olika storlek från gång till gång, men panelerna runt vyn är lika breda."""
+    x0, y0, x1, y1 = 354, 122, w - 461, h - 342
+    a, m = hojd * (y1 - y0), (x0 + x1) / 2
+    y = y0 + topp * (y1 - y0)
+    r = tuple(round(k) for k in (m - a * 2 / 3, y, m + a * 2 / 3, y + a))
+    assert r[0] >= x0 and r[2] <= x1, (r, w, h)
+    return r
+
+
 def lista():
     """Listbilderna (400 x 300) ur gm_*.png, med rätt importklass och de GUID som e3_in.py använder. Byggs i Workbench."""
     from PIL import Image
@@ -343,7 +353,8 @@ def lista():
     D.mkdir(parents=True, exist_ok=True)
     ark = Image.new("RGB", (6 * 404, 4 * 304), "white")
     for i, (o, n) in enumerate(KORT.items()):
-        im = Image.open(K.TMP / f"shots/gm_{o}.png").convert("RGB").crop((1125 - 432, 450 - 324, 1125 + 432, 450 + 324)).resize((400, 300), Image.LANCZOS)
+        im = Image.open(K.TMP / f"shots/gm_{o}.png").convert("RGB")
+        im = im.crop(ruta(*im.size)).resize((400, 300), Image.LANCZOS)
         f = D / f"SO_{n}.tif"
         im.save(f)
         bildmeta.meta(f, R.BILD, K.gid("BILDSO_" + n))

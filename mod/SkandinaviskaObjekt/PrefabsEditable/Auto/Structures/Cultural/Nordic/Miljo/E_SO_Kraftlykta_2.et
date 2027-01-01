@@ -9,7 +9,7 @@ StaticModelEntity : "{36334267B8759F86}Prefabs/Structures/Cultural/Nordic/Miljo/
      401100 107
     }
     m_aAutoLabels {
-     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_XS
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_S
     }
    }
   }
@@ -18,7 +18,7 @@ StaticModelEntity : "{36334267B8759F86}Prefabs/Structures/Cultural/Nordic/Miljo/
    m_aEntries {
     SCR_BasePreviewEntry "{9FCF2F4CFF014D5A}" {
      m_iParentID -1
-     m_Mesh "{7C7BA4196A8EFFBC}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_2.xob"
+     m_Mesh "{D5A55060E9D069E6}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkapp.xob"
      m_Flags 257
      m_Shape MESH
      m_iPivotID ""
@@ -28,6 +28,16 @@ StaticModelEntity : "{36334267B8759F86}Prefabs/Structures/Cultural/Nordic/Miljo/
     }
     SCR_BasePreviewEntry "{06EB101B827E67E7}" {
      m_iParentID 0
+     m_Mesh "{7C7BA4196A8EFFBC}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0.322 0.863 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{4B0F087F3FFBFA0D}" {
+     m_iParentID 1
      m_Mesh "{AADE294D3EBCB1F9}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.xob"
      m_Flags 0
      m_Shape MESH

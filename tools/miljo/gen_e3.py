@@ -20,11 +20,12 @@ LYSER = ("Gravljus", "Kraftlyktor")                                         # ha
 NYA = [*(f"Sg{k}" for k in KARTOR), "SgGlas", "SgSotglas"]
 g.SLOT = {**{n: f"SO_Miljo_{n}_{gid(mrel(n))}" for n in NYA}, **{n: g.SLOT[n] for n in ("VxGras", "TorgJarn")}}
 STEN, TRA, MET = ("concrete",), ("wood",), ("metal",)
-g.YTOR = {"Gravlykta_Jarn": MET, "Gravlykta_Rund": MET, "Gravljus_Vitt": MET, "Gravljus_Rott": MET, **{f"Kraftkrok_{i}": TRA for i in range(1, 6)}, "Kraftlina_Stolpar": TRA, "Kraftlina_Andar": TRA,
+g.YTOR = {"Gravlykta_Jarn": MET, "Gravlykta_Rund": MET, "Gravljus_Vitt": MET, "Gravljus_Rott": MET, **{f"Kraftkrok_{i}": TRA for i in range(1, 6)}, "Kraftlina_Stolpar": TRA, "Kraftlina_Andar": TRA, "Kraftkapp": MET,
           "Kummel": STEN, "Sjojungfru": ("concrete", "metal"), "Sjomansminne": ("concrete", "metal"), "Skogstroll": ("concrete", "wood"), "Vardkas": TRA, "Glasskiosk": ("wood", "metal"), "Glasskiosk_Oppen": TRA, "Glasskiosk_Stangd": TRA}
 # lågornas höjd: samma mått som laga() i gravljus.py. Lyktornas platser: LX, HO, SAG och KROKH som i saga_spel.py
 LAGA = {"Gravlykta_Jarn": .1275, "Gravlykta_Rund": .063, "Gravljus_Vitt": .105, "Gravljus_Rott": .075}
 LX, HO, SAG, LL, KROKH = (-1.86, -1.02, -.06, .92, 1.80), 2.42, .34, 2.6, .60
+KAPP = (.322, 1.463)                                                        # öglan på järnkroken, som i kraftkapp.py
 RACKVIDD, RACKVIDD_ELD = 40, 260                                            # m: så långt bort lyser ljuskällan
 
 
@@ -54,7 +55,7 @@ def texturer():
 
 def modeller():
     g.INFO.clear()
-    for k in BARA:
+    for k in BARA + (("Kraftkapp",) if "Kraftlyktor" in BARA else ()):
         for n, v in json.loads((g.F / f"ut_{k}.json").read_text()).items():
             g.INFO[n] = v
     g.skriv_modeller()
@@ -108,8 +109,9 @@ def prefabar():
         for i in range(1, 6):
             gunga = f'    SO_LanternSwayComponent "{{{gid(f"sw:{i}")}}}" {{\n    }}\n'
             n = f"Kraftlykta_{i}"
-            ut(pr(n), med(bas(f"Kraftkrok_{i}", 40, **PAPPER), modell("papp:" + n, n, (0, KROKH, 0), komp=gunga) + ljus("ljus:" + n, (0, KROKH - .30, 0), 1, 3, "1 0.70 0.42"), rackvidd(n, RACKVIDD)), ET)
-        hang = lambda k: "".join(foremal(f"{k}:l{i}", pr(f"Kraftlykta_{i + 1}"), (-x, HO - SAG * (1 - (x / LL) ** 2) - KROKH, 0)) for i, x in enumerate(LX))
+            ut(pr(f"Kraftlykta_Hang_{i}"), med(bas(f"Kraftkrok_{i}", 40, **PAPPER), modell("papp:" + n, n, (0, KROKH, 0), komp=gunga) + ljus("ljus:" + n, (0, KROKH - .30, 0), 1, 3, "1 0.70 0.42"), rackvidd(n, RACKVIDD)), ET)
+            ut(pr(n), med(bas("Kraftkapp", 60, bitar=metall, bitljud="METAL_LIGHT", moln="Metal_Medium", brott="BREAK_METAL", zon=LATT, stor="SmallDestructible"), foremal(f"kapp:{i}", pr(f"Kraftlykta_Hang_{i}"), (KAPP[0], KAPP[1] - KROKH, 0))), ET)      # en lös lykta hänger i en järnkrok, aldrig fritt i luften
+        hang = lambda k: "".join(foremal(f"{k}:l{i}", pr(f"Kraftlykta_Hang_{i + 1}"), (-x, HO - SAG * (1 - (x / LL) ** 2) - KROKH, 0)) for i, x in enumerate(LX))
         ut(pr("Kraftlyktor"), med(bas("Kraftlina_Stolpar", 900, **TRA_), modell("lina:stolpar", "Kraftlina") + hang("stolpar")), ET)
         ut(pr("Kraftlyktor_Lina"), med(bas("Kraftlina_Andar", 200, **{**TRA_, "moln": "Wood_Small", "stor": "MediumDestructible"}), modell("lina:fri", "Kraftlina") + hang("fri")), ET)
     if har("Kummel"):
@@ -156,7 +158,7 @@ def kontroll():
         fel += [f"{n}: material {s}" for s in v["mats"] if s not in g.SLOT.values()]
     byggda = {f.stem for f in filer if f.suffix == ".et"}
     if set(BARA) == set(KARTOR):                                            # allt i listan ska finnas, och tvärtom
-        fel += [f"saknas: {n}" for n in {**X.STRUCTURES, **X.PROPS} if n not in byggda] + [f"inget namn: {n}" for n in byggda if n not in {**X.STRUCTURES, **X.PROPS}]
+        fel += [f"saknas: {n}" for n in {**X.STRUCTURES, **X.PROPS} if n not in byggda] + [f"inget namn: {n}" for n in byggda if n not in {**X.STRUCTURES, **X.PROPS} and "_Hang_" not in n]
     for n in X.PROPS:
         if n in byggda and not (g.IN / PP / f"{n}.et").exists():
             fel.append(f"fel mapp: {n}")

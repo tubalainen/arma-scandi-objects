@@ -1043,6 +1043,34 @@ Slutprov 2027-01-01 med den färdiga filen (19:23 till 19:30 i Workbench, `ljud_
 - **Fälla:** `plan.txt` delas av alla prov i `.tmp\miljo`. Skriv den i samma steg som startar provet, annars kör Workbench ett annat provs lista och ger ändå OK.
 - **Fälla:** jämför bara objektets egna delar. Fjärilar, bin och banans linjer kommer och går av sig själva.
 
+## Granska varje bild själv innan den visas (ägarens regel 2027-01-01)
+
+Gäller alla objekt och alla trådar. Ägarens egna ord:
+
+- "Sånt här måste du själv upptäcka när du tittar på de bilder som du tar. Kom ihåg det."
+- "Objekten ska vara väl synliga och inte vara klippta eller hänga i luften eller sitta halvvägs ut i rummet, sväva osv."
+- "Saker som ska stå på golvet ska stå på golvet/marken och inte sväva."
+
+Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas eller arbetet kallas klart. Mät också i modellen: `tools\miljo\svavar.py` hittar delar som inte rör vid något.
+
+## Etapp 3: delar som svävade (ärende 70, 2027-01-01)
+
+- **Mätning:** `svavar.py` letar lösa delar med mer än 4 mm luft omkring sig. Mät på originalets `.blend`. I spelets `.fbx` är dolda ytor borttagna, så där visas också falska glapp.
+- **Rättat i `.fbx` med `flytta_fbx.py`:** bara hörnens läge ändras, i alla tre avståndsmodellerna. Texturer och kollision är orörda.
+  - Vårdkasen: 140 lösa kvistar och flisor ligger an.
+  - Runda gravlyktan: ljuset når lyktans botten (glappet var 17 mm).
+  - Glasskiosken: konserverna på översta hyllan, förklädet på kroken och konsolerna under luckan.
+  - Sjömansminnet: 22 småstenar. Skogstrollet: 14 små trådar av mossa och rötter.
+- **Lösa kräftskivelyktor:** `SO_Kraftlykta_1` till `5` hängde fritt i luften. Nu hänger de i en järnkrok som står i marken (`kraftkapp.py`, modellen `SO_Kraftkapp`). Linorna använder i stället `SO_Kraftlykta_Hang_1` till `5`, som inte finns i Game Master-listan.
+- **Inget fel:** sjöjungfruns sten är hel och går 2,13 m under vattenytan. Den raka kanten på bilden är bottnen som möter stenen. Kumlets stenar ligger an i spelmodellen. Skåpluckorna i kiosken har 1 cm springa med flit.
+- **Hittat på bilderna från Workbench, inte av mätningen:**
+  - Runda gravlyktans fot var ihålig, marken syntes igenom. `flytta_fbx.py golv` lägger in golv och innervägg.
+  - Kioskens förkläde hängde mitt för fönstret och kroken hade försvunnit i förenklingen. `krok` flyttar det till väggen bredvid och gör en ny krok.
+  - Trollets rottrådar var avklippta av förenklingen, så att stumpar hängde fritt. `bort` tar bort allt tunt som inte sitter direkt i stam, gren, sten eller mark. En kedja av stumpar räknas inte som fäste.
+- **Listbilder:** Workbenchs fönster har olika storlek från gång till gång. Beskärningen räknas nu från fönstrets storlek (`ruta` i `e3_prov.py`), annars kommer paneler med på bilden.
+- **Provat i Workbench 2027-01-01:** varje bild granskad i full storlek, allt sitter fast. Kroken och lyktan försvinner när de tas bort, och vid rivning blir bara metallskrot kvar. Ingen körning på server.
+- **Fälla:** saknas ett material i en ny `.fbx` frågar Workbench om "Deleted materials" när den stängs, och importen stoppas. Det betyder oftast att modellen är trasig. Gräset är fyrkanter, resten trianglar.
+
 ## Texturernas storlek (ärende 69, 2027-01-01)
 
 Ägaren vill att modden bantas med minsta möjliga synliga skillnad (ersätter beslutet 2026-12-22 om full texturkvalitet). Version 1.0.13 var 1694 MB: texturer 1320, modeller 368.
