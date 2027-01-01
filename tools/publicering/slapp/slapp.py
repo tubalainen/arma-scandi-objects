@@ -8,7 +8,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytec
 import wb, pak, fonster
 ME = "nordic-publik" if sys.argv[1:2] == ["publicera"] else "nordic-publik-prov"; PY = sys.executable; MOD = R / "mod/SkandinaviskaObjekt"; UT = R / ".tmp/publik/SkandinaviskaObjekt"; PACK = R / ".tmp/publik_packad/SkandinaviskaObjekt"; GAMMAL = S / ".tmp/publik_packad/SkandinaviskaObjekt"
 P = L / "prov"; GUID, VARLD = "5A07E57A11D1DB10", "5A07E57A11D1DB11"
-VER = "1.0.14"; ANT = 483; FORRA = "8148216"
+VER = "1.0.14"; ANT = 484; FORRA = "8148216"
 ren = lambda p: p.read_text(encoding="utf-8-sig").replace("\r", "")
 def skriv(p, t): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8", newline="\n")
 def sub(*a, env=None):
@@ -18,7 +18,8 @@ sha = lambda: hashlib.sha256((PACK / "data.pak").read_bytes()).hexdigest()
 conf = lambda t: re.findall(r'"(\{[0-9A-F]{16}\}[^"]+)"', t)
 CONF = "Configs/Editor/PlaceableEntities/SkandinaviskaObjekt.conf"
 HUS = ["SO_Polishus_SE", "SO_Korvkiosk_01", "SO_Systembolaget_01", "SO_Bensinstation_Mackapar", "SO_Lanthandel_01", "SO_Station_01", "SO_Lekplats_01", "SO_Fabrik",
-       "SO_Skola_Tegel", "SO_Kyrka_Landsort", "SO_Villa60_PanelGul", "SO_Radhus_4", "SO_Ladugard_01", "SO_Lamellhus_3van", "SO_Vattentorn_Tegel", "SO_Garage_Gul", "SO_Forskola_01"]      # hus som ändrats sedan förra versionen
+       "SO_Skola_Tegel", "SO_Kyrka_Landsort", "SO_Villa60_PanelGul", "SO_Radhus_4", "SO_Ladugard_01", "SO_Lamellhus_3van", "SO_Vattentorn_Tegel", "SO_Garage_Gul", "SO_Forskola_01",
+       "SO_Maskinhall_Falu", "SO_Friggebod_Falu", "SO_Garage_Vit", "SO_Bathus_01", "SO_Sjobod_01", "SO_Vattentorn_Svamp", "SO_FarmHouse_E_1L01_Falu", "SO_Skola_Tegel_UtanKlotter", "SO_Polishus_SE_Villa", "SO_Lek_Sandlada"]      # hus som ändrats sedan förra versionen
 BORTA = re.compile(r"forskola.*backe|_fsk_.*backe|/so_fsk_trappa_(bak|fram)\.(xob|et)$")                       # borttaget med flit (ägaren 2026-12-30: inget särskilt för sluttning)
 
 def nya():

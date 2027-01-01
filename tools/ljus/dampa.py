@@ -2,9 +2,10 @@ r"""Dämpar moddens egna material till spelets nivå (ägaren 2026-12-23: 1.0.2:
 
 Husens generatorer skriver ursprungsfärgerna, så skriptet körs efter dem. bygg_publik.py kör det före varje packning.
 Det går att köra hur många gånger som helst: dampning.json minns varje fils ursprungstext, och resultatet räknas alltid ur den.
-Ändras reglerna här räcker det att köra om.
+Redan dämpade filer räknas inte om. Ändras reglerna här: kör med om.
 
     python tools\ljus\dampa.py             -> skriver det som inte stämmer med reglerna
+    python tools\ljus\dampa.py om          -> räknar om alla filer
     python tools\ljus\dampa.py kontroll    -> skriver inget, exit 1 om något återstår
     python tools\ljus\dampa.py lista       -> ljushet per färgrad: ursprung, 1.0.2, nu
 
@@ -151,7 +152,7 @@ def skriv(namn, v, slut):
 def rakna(rel, t, faktorer=None):
     """Ny text ur ursprungstexten, eller None om filen ska lämnas."""
     namn = Path(rel).stem
-    if "MatPBRDecal" in t.split("{")[0] or "/Nordic/PolisVilla/" in rel or "/Nordic/Forskola/" in rel or re.search("/Nordic/(Brandstation|Stad|Nat|Fyr|Verk|Jakttorn)/", rel) or re.search(r"/Skola/Inredning/Data/SO_Skola_(Bok|Grafik|Plagg|Skap)\.", rel) or re.search(r"/SO_Miljo_(Grav_|(Blom4|LindLov|LindInne|Syren)(Mark)?\.|Res(Bage|Rod|Mork)\.)", rel):   # omklädda polisstationen: spelets lager med samma ljushet och spelets smuts kvar
+    if "MatPBRDecal" in t.split("{")[0] or "/Nordic/PolisVilla/" in rel or "/Nordic/Forskola/" in rel or "/Rekvisita/Data/SO_Affisch_" in rel or re.search("/Nordic/(Brandstation|Stad|Nat|Fyr|Verk|Jakttorn)/", rel) or re.search(r"/Skola/Inredning/Data/SO_Skola_(Bok|Grafik|Plagg|Skap|Slit|Verkstad)\.", rel) or re.search(r"/SO_Miljo_(Grav_|(Blom4|LindLov|LindInne|Syren)(Mark)?\.|Res(Bage|Rod|Mork)\.)", rel):   # omklädda polisstationen: spelets lager med samma ljushet och spelets smuts kvar
         return None
     if LJUSSKYLT.match(namn):                              # lyser på natten, men ska inte vara vitare än spelets skyltar på dagen
         return re.sub(r"\{(\r?\n)", lambda m: "{" + m[1] + " Color 0.35 0.35 0.35 1" + m[1], t, count=1) if not RAD.search(t) else None
@@ -236,6 +237,10 @@ def main():
         for rel, v in sorted(fakt.items(), key=lambda x: -max([L for L, _ in x[1]] or [0])):
             print(f"{Path(rel).stem:42}", "  ".join(f"{L:.2f}>{L * k:.2f}" for L, k in v))
         return 0
+    # Redan dämpade filer lämnas som de är. Annars ändras provade färger när en textur packas om (bantningen, ärende 69).
+    for rel, t in ut.items():
+        if t is not None and "om" not in sys.argv and rel in minne and minne[rel]["efter"] == sha(nu[rel]):
+            ut[rel] = nu[rel]
     skilda, nytt = 0, {}
     for rel, t in ut.items():
         if t is None:
