@@ -654,7 +654,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "0BA5BE65F1EA6238"
-   coords 14.574 1.77 6.7235
+   coords 14.574 2.14 6.7235
    angles 0 180 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {

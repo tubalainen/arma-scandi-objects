@@ -485,7 +485,7 @@ def inne(steg):
     fel = 0
     for s in steg:
         if ":" in s: m, _, d = s.partition(":"); ok = subprocess.run([K.PY, str(ROOT.parent / m / "tools/feedback/run_wb.py"), "inne", d.replace("+", ",")], cwd=ROOT.parent / m).returncode == 0
-        else: ok = importera() if s == "import" else kor_mp(s) if s.startswith("mp") else spel(s)
+        else: ok = importera() if s == "import" else subprocess.run([K.PY, str(ROOT / "tools/gm/spelbild.py"), "nu", K.SESSION], cwd=ROOT).returncode == 0 if s == "listbild" else kor_mp(s) if s.startswith("mp") else spel(s)
         print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
         fel |= not ok
         if not ok and s == "import": return 1

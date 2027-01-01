@@ -3,6 +3,7 @@ symboler och utan gräs i vägen. Samma ljus, brännvidd och beskärning som run
 
     python tools\gm\spelbild.py forbered [SO_X,SO_Y]   kameralägen och provaddon (utan Workbench). Utan namn: GRAS nedan
     python tools\gm\spelbild.py slot                   väntar på sin tur (könamn nordic-gmbild), fotar och bygger
+    python tools\gm\spelbild.py nu <könamn>             samma steg inifrån en annan körning som håller låset (feedback\run_wb.py, steget listbild)
     python tools\gm\spelbild.py beskar                 bara beskärningen och kontaktark.png, om slotten redan fotat
     python tools\gm\spelbild.py installera             granska kontaktark.png först; lägger .tif och .edds i mod\ (i den delade mappen: under wb.lock)
 """
@@ -24,6 +25,7 @@ GRAS = [*(f"SO_Rabatt_{f}_{t}" for f in ("Ande", "Horn", "Rak", "Rund") for t in
 R.SESSION, TMP = "nordic-gmbild", R.ROOT / ".tmp/spelbild"
 FOTO, IMP = TMP / "SO_SpelbildFoto", TMP / "SO_SpelbildImport"
 X, FOV = 1705.0, 36.0                                       # mitt på betongen; lodrät synvinkel så att utsnittet ryms i skärmbilden
+HOJD = {"SO_Fsk_Hyllplan": 0.35, "SO_Tavla_Small_Dalahast": 0.55}                             # vägghyllor: upplyfta, annars ligger brädan i betongen
 MODGUID, VARLD = "4011137F1A614505", "5A0C8E11D7B34FA2"
 LAGER = "".join(f'{k} SO_Spelbild{i} : "{r}" {{\n coords 1500 38 2700\n}}\n' for i, (k, r) in enumerate((
     ("SCR_GameModeEditor", "{DA3986AF1B5032B7}Prefabs/MP/Modes/Editor/GameMode_Editor_Full.et"),
@@ -40,9 +42,9 @@ def addon(p, guid, dep):
 def forbered(namn):
     shutil.rmtree(TMP, ignore_errors=True)
     m, g = R.matt()
-    obj, mark, rader = {o["namn"]: o for o in R.objekt(R.MOD)}, g[min(g, key=lambda k: abs(k - X))], []
+    obj, plan, rader = {o["namn"]: o for o in R.objekt(R.MOD)}, g[min(g, key=lambda k: abs(k - X))], []
     for n in namn:
-        o = obj[n]
+        o, mark = obj[n], plan + HOJD.get(n, 0)
         b, yaw = m[o["res"]], R.YAW.get(n, o["yaw"]) % 360
         lo, hi = list(b["mins"]), list(b["maxs"])
         lo[1], d = max(lo[1], 0.0), (-0.5, -0.25, 0.86)
@@ -72,9 +74,12 @@ def forbered(namn):
 
 def foto():
     import capture as cap
-    work, vill = TMP / "wb", namnen()
+    work, vill = TMP / "wb", [n for n in namnen() if not (TMP / f"ra/spelbild_{n}.png").exists()]      # det som redan är fotat tas inte om
+    if not vill:
+        return
+    R.write(TMP / "nu/spelbild.txt", "".join(r + "\n" for r in (TMP / "spelbild.txt").read_text(encoding="utf-8").splitlines() if r.split("|")[0] in vill))
     r = R.run([R.PY, R.KIT / "wb.py", "run", "--plugin", "SO_FotoPlugin", "--source", HERE.parent / "publicering/foto/SO_FotoPlugin.c",
-               "--project", FOTO, "--addons-dir", R.MOD.parent, "--world", "{%s}Worlds/SO_Spelbild.ent" % VARLD, "--input", TMP / "spelbild.txt",
+               "--project", FOTO, "--addons-dir", R.MOD.parent, "--world", "{%s}Worlds/SO_Spelbild.ent" % VARLD, "--input", TMP / "nu/spelbild.txt",
                "--work", work, "--tag", "[SO]", "--session", R.SESSION, "--timeout", "300", "--stay-open"])
     pid, sett, t0, klar = int(re.search(r"^pid (\d+)", r.stdout, re.M)[1]), 0, time.time(), False
     log = sorted((work / "profile/logs").glob("logs_*"))[-1] / "console.log"
@@ -117,7 +122,7 @@ def beskar():
         im = im.resize((400, 300), Image.LANCZOS, box=ruta)
         im.save(IMP / R.BILD / f"{n}.tif")
         x, y = i % 3 * 820, i // 3 * 316
-        ark.paste(Image.open(R.MOD / R.BILD / f"{n}.tif").convert("RGB"), (x, y))
+        gam = R.MOD / R.BILD / f"{n}.tif"; ark.paste(Image.open(gam).convert("RGB") if gam.exists() else Image.new("RGB", (400, 300)), (x, y))      # ny post: ingen gammal bild
         ark.paste(im, (x + 402, y))
         ImageDraw.Draw(ark).text((x + 2, y + 301), n, fill="black")
     ark.save(TMP / "kontaktark.png")
@@ -153,5 +158,10 @@ if __name__ == "__main__":
         R.STEG["spelbild"] = steg
         sys.argv[1:] = ["slot", "spelbild"]
         raise SystemExit(R.main())
+    elif sys.argv[1] == "nu":                               # inifrån en körning som redan har turen: samma start i kön som importen
+        R.SESSION = sys.argv[2]
+        if wb.WorkbenchLock(R.WBQ / "wb.lock", R.SESSION).holder()[1] not in wb.ancestor_pids():
+            raise SystemExit("startar Workbench och körs bara i slotten")
+        steg()
     else:
         {"beskar": beskar, "installera": installera}[sys.argv[1]]()
