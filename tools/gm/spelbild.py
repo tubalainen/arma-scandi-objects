@@ -3,6 +3,7 @@ symboler och utan gräs i vägen. Samma ljus, brännvidd och beskärning som run
 
     python tools\gm\spelbild.py forbered [SO_X,SO_Y]   kameralägen och provaddon (utan Workbench). Utan namn: GRAS nedan
     python tools\gm\spelbild.py slot                   väntar på sin tur (könamn nordic-gmbild), fotar och bygger
+    python tools\gm\spelbild.py nu <könamn>             samma steg inifrån en annan körning som håller låset (feedback\run_wb.py, steget listbild)
     python tools\gm\spelbild.py beskar                 bara beskärningen och kontaktark.png, om slotten redan fotat
     python tools\gm\spelbild.py installera             granska kontaktark.png först; lägger .tif och .edds i mod\ (i den delade mappen: under wb.lock)
 """
@@ -153,5 +154,10 @@ if __name__ == "__main__":
         R.STEG["spelbild"] = steg
         sys.argv[1:] = ["slot", "spelbild"]
         raise SystemExit(R.main())
+    elif sys.argv[1] == "nu":                               # inifrån en körning som redan har turen: samma start i kön som importen
+        R.SESSION = sys.argv[2]
+        if wb.WorkbenchLock(R.WBQ / "wb.lock", R.SESSION).holder()[1] not in wb.ancestor_pids():
+            raise SystemExit("startar Workbench och körs bara i slotten")
+        steg()
     else:
         {"beskar": beskar, "installera": installera}[sys.argv[1]]()
