@@ -68,7 +68,7 @@ def rum():
                             l = min(4, L - i * 4)
                             slitruta("sula", [(i * 4, .0062, G + .10), (i * 4 + l, .0062, G + .10), (i * 4 + l, .0062, G + .37), (i * 4, .0062, G + .37)], (0, 1, 0), 0, l / 4)
                     if L > 1.1:
-                        T_ = [("kladd1", .45), ("kladd2", L - .45)] + ([("tusch", L * (.3 + .4 * q.random()))] if n in ("E1", "E2") and L > 3 and not ritat else []) + ([("tejp", L * (.25 + .5 * q.random()))] if L > 2 else [])
+                        T_ = [("kladd1", .45), ("kladd2", L - .45)] + ([("tusch", L * (.3 + .4 * q.random()))] if n in ("E1", "E2") and L > 3 and not ritat else []) + ([] if L <= 2 or q.random() is None else [])
                         ritat = ritat or any(d_ == "tusch" for d_, _ in T_)
                         for i, (d_, x) in enumerate(T_):
                             s, h = .40, G + (.50 if d_ == "tusch" else .53)

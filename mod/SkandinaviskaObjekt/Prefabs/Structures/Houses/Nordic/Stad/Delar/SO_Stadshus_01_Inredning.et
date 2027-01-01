@@ -241,7 +241,7 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D5D2"
-    coords 2.46 5.655 0.477
+    coords 2.4496 5.655 0.477
     angles 0 -88.148 0
    }
    {
@@ -256,12 +256,12 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D5F9"
-    coords -1.687 5.64 5.802
+    coords -1.6677 5.64 5.802
     angles 0 93.287 0
    }
    {
     ID "5B18E68C7772D601"
-    coords 2.76 5.619 0.43
+    coords 2.7787 5.619 0.43
     angles 0 90.323 0
    }
    {
@@ -276,12 +276,12 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D62A"
-    coords 2.32 1.587 0.448
+    coords 2.3283 1.587 0.448
     angles 0 93.287 0
    }
    {
     ID "5B18E68C7772D632"
-    coords -1.545 1.556 0.398
+    coords -1.5277 1.556 0.398
     angles 0 93.287 0
    }
    {
@@ -296,7 +296,7 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D652"
-    coords 5.76 1.493 3.558
+    coords 5.7473 1.493 3.558
     angles 0 -90.343 0
    }
    {
@@ -434,18 +434,13 @@ GenericEntity {
   }
   $grp GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
    {
-    ID "5B18E68C7772D371"
-    coords -2.125 5.207 -3.807
-    angles 0 96.602 0
-   }
-   {
     ID "5B18E68C7772D387"
     coords 5.533 7.6 -4.188
     angles 0 90 0
    }
    {
     ID "5B18E68C7772D38C"
-    coords 5.533 7.652 -4.188
+    coords 5.533 7.672 -4.188
     angles 0 90 0
    }
    {
@@ -698,7 +693,7 @@ GenericEntity {
     Hierarchy "{044CBBB38EB641D8}" {
     }
    }
-   coords -1.52 0.2 5
+   coords -1.52 0.1644 5
    angles 0 90 0
   }
   GenericEntity : "{6F1E7433F486F4A3}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffa_Gron.et" {
@@ -851,7 +846,7 @@ GenericEntity {
     Hierarchy "{E547E08EE7C505D5}" {
     }
    }
-   coords -1.68 4.3 6.72
+   coords -1.68 4.2644 6.72
    angles 0 90 0
   }
   GenericEntity : "{1C7D54F46CBF487B}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Trasmatta_Rod.et" {
@@ -967,7 +962,7 @@ GenericEntity {
     Hierarchy "{D93CE0AB758EECE7}" {
     }
    }
-   coords -0.15 1.235 7.36
+   coords -0.15 1.235 7.21
   }
   GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
    ID "DC4DD45FB40A4D5D"
@@ -975,7 +970,7 @@ GenericEntity {
     Hierarchy "{16D56AC66AB28A08}" {
     }
    }
-   coords 0.62 1.235 7.36
+   coords 0.62 1.235 7.21
   }
   GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
    ID "6FBB89253818123D"
@@ -983,7 +978,7 @@ GenericEntity {
     Hierarchy "{B3DEC6FD32D51F66}" {
     }
    }
-   coords 3.5 1.235 7.36
+   coords 3.5 1.235 7.21
   }
   GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
    ID "0DD5AF75A6D9E0B1"
@@ -991,7 +986,7 @@ GenericEntity {
     Hierarchy "{6DF96C3E18CF5AF3}" {
     }
    }
-   coords 4.3 1.235 7.36
+   coords 4.3 1.235 7.21
    angles 0 40 0
   }
   GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
@@ -1000,7 +995,7 @@ GenericEntity {
     Hierarchy "{CA87D4F633BFDAF3}" {
     }
    }
-   coords -0.1 5.335 7.36
+   coords -0.1 5.335 7.21
   }
   GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
    ID "D2157099D39F51AB"
@@ -1008,7 +1003,7 @@ GenericEntity {
     Hierarchy "{E6BA4AD4C04F6D02}" {
     }
    }
-   coords 0.7 5.335 7.36
+   coords 0.7 5.335 7.21
   }
   GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
    ID "C4479712AEEB5B5E"
@@ -1016,16 +1011,17 @@ GenericEntity {
     Hierarchy "{143CEBAE620B16D6}" {
     }
    }
-   coords 3.6 5.335 7.36
+   coords 3.6 5.335 7.21
    angles 0 70 0
   }
-  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+  GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
    ID "55B55237BF61E64F"
    components {
     Hierarchy "{05F7D2D0F372CDA7}" {
     }
    }
-   coords 4.35 5.335 7.36
+   coords 4.35 5.335 7.21
+   angles 0 180 0
   }
   GenericEntity : "{916A1AB0087D1E54}Prefabs/Props/Nordic/Forskola/SO_Fsk_Barnvagn_Bla.et" {
    ID "73782CC41DF1C952"
@@ -1071,7 +1067,7 @@ GenericEntity {
   }
   GenericEntity : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
    ID "95F7112B00794F36"
-   coords -5.2 4.98 6.35
+   coords -5.2 4.8619 6.35
    angles 0 170 0
   }
   GenericEntity : "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et" {
@@ -1280,6 +1276,10 @@ GenericEntity {
   LightEntity : "{C458C292C43A30C3}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Ljus_Rum.et" {
    ID "F08165B88D7E309E"
    coords -1.2 6.15 1.4
+  }
+  GenericEntity : "{6E4A69C6543475D8}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Stad_B.et" {
+   ID "9C55791BC93DB6FF"
+   coords 0 0 0
   }
  }
 }

@@ -97,7 +97,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et" {
    ID "D13D3DA57D81D03C"
-   coords -1.991 16.914 -2.796
+   coords -1.991 16.8985 -2.796
    angles 0 45 0
   }
   GenericEntity : "{261F10BDC068BB35}Prefabs/Props/Furniture/ChairOld_01.et" {
@@ -170,7 +170,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{1284F9C5D25E263E}Prefabs/Props/Crates/CardboardBox/CardboardBox_01.et" {
    ID "02A72403795A3160"
-   coords 0.366 0.985 -2.316
+   coords 0.366 0.956 -2.316
    angles 0 351 0
   }
   GenericEntity : "{85B2A7E85CA6C656}Prefabs/Props/Services/PhoneWall_01/PhoneWall_01_grey.et" {
@@ -244,22 +244,22 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "A9255E545EA6C18B"
-   coords 1.169 0.15 -1.983
+   coords 1.169 0.1363 -1.983
    angles 0 180 0
   }
   GenericEntity : "{9F2AA7588FBE77A6}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_mug.et" {
    ID "CD4BB6BA6B3ECA0D"
-   coords -2.361 16.915 -1.89
+   coords -2.361 16.8953 -1.89
    angles 0 20 0
   }
   GenericEntity : "{36DE0ED6901438B2}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_cup.et" {
    ID "B4A0E735069C0377"
-   coords -2.595 16.915 -1.888
+   coords -2.595 16.8967 -1.888
    angles 0 180 0
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "0D22D819AE91C95B"
-   coords -2.95 16.915 -2.194
+   coords -2.95 16.89 -2.194
    angles 0 210 0
   }
   GenericEntity : "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et" {
@@ -269,12 +269,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{34C2F623958FCACE}Prefabs/Props/Civilian/Ashtray_01_Full_clear.et" {
    ID "D78457AD09A34ECC"
-   coords -2.001 16.915 -2.312
+   coords -2.001 16.8986 -2.312
    angles 0 248 0
   }
   GenericEntity : "{AA97525310A49056}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_cigarettes_V1.et" {
    ID "DB3B229B46B01822"
-   coords -1.796 16.915 -2.432
+   coords -1.796 16.8996 -2.432
    angles 0 210 0
   }
   GenericEntity : "{6CD0F0A7E8010BCD}Prefabs/Props/Garbage/Generic/LitterInterior_01/Single/LitterInterior_USSR_01_newspaper_V1.et" {
@@ -334,7 +334,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{E29BDFF48C8EE599}" {
     }
    }
-   coords -2.108 16.915 -2.041
+   coords -2.108 16.8985 -2.041
    angles 0 225 0
   }
   GenericEntity : "{17BD4B5BE00589D6}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Skargarden.et" {

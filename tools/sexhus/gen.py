@@ -269,7 +269,7 @@ for n in D.PROPS:
     REF[n] = write(f"{PD}/Inredning/{n}.et", f'GenericEntity : "{{4CC2C69DE1AEF103}}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{5872F0EB7FA40561}}" {{\n   Object "{xref(n)}"\n  }}\n'
                    f'  RigidBody "{{5872F0EB7DFB5A9D}}" {{\n   ModelGeometry 1\n   Static 1\n  }}\n }}\n}}\n', EP)
 for a in affischer.A:
-    em = write(f"{RD}/SO_Affisch_{a}.emat", f'MatPBRBasic : "{{6B8F1F3B06763CCF}}Assets/Props/Commercial/Posters/Data/Poster_motoservisnehoda02.emat" {{\n BCRMap "{namn_i(MOD / RD / f"SO_Affisch_{a}_BCR.edds.meta")}"\n}}\n', "EMATResourceClass")
+    em = write(f"{RD}/SO_Affisch_{a}.emat", f'MatPBRBasic : "{{6B8F1F3B06763CCF}}Assets/Props/Commercial/Posters/Data/Poster_motoservisnehoda02.emat" {{\n Color .80 .79 .76 1\n BCRMap "{namn_i(MOD / RD / f"SO_Affisch_{a}_BCR.edds.meta")}"\n}}\n', "EMATResourceClass")
     REF["aff:" + a] = write(f"{RP}/SO_Affisch_{a}.et", f'GenericEntity : "{{335D3C121AF1A613}}Prefabs/Props/Commercial/Posters/PosterSingle_A1.et" {{\n ID "F0DBA538AC2A0552"\n components {{\n  MeshObject "{{5872F0EB7FA40561}}" {{\n   Materials {{\n'
                             f'    MaterialAssignClass "{{{gid("affma:" + a)}}}" {{\n     SourceMaterial "Poster_A1_mat"\n     AssignedMaterial "{em}"\n    }}\n   }}\n  }}\n }}\n}}\n', EP)
 

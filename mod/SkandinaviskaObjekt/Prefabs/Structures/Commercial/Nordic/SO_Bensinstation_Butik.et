@@ -524,7 +524,7 @@ SCR_DestructibleBuildingEntity : "{A43A100E3C377DB2}Prefabs/Structures/Core/Buil
    coords 7.194 1.75 -4.15
    angles 0 270 0
   }
-  GenericEntity : "{15B6D0E74D09C687}Prefabs/Props/Signs/Industrial/SignIndustrial_10x30_1_NoSmoking.et" {
+  GenericEntity : "{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et" {
    ID "356133A5A96D56FD"
    coords 1.9 1.81 -1.96
    angles 0 180 0

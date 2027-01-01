@@ -2,6 +2,8 @@ MetaFileClass {
  Name "{F3AEB3C2A5824640}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Pgolv_A.edds"
  Configurations {
   TIFFResourceClass PC : "{6B149ECE3A72EF45}Configs/System/ResourceTypes/PC/TextureOneChannel.conf" {
+   FormatCompress Best
+   CompressTreshold 100
   }
   TIFFResourceClass XBOX_ONE : "{DC95471339A9BC2B}Configs/System/ResourceTypes/XBOX_ONE/TextureOneChannel.conf" {
   }

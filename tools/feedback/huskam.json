@@ -1,0 +1,627 @@
+{
+ "SO_Forskola_01": {
+  "Forskola_01_00": [
+   "-2.71 1.77 -0.31",
+   "-3.83 1.05 -0.96",
+   [
+    "Fridge_01"
+   ]
+  ]
+ },
+ "SO_Kyrka_Landsort": {
+  "Kyrka_Landsort_00": [
+   "3.59 1.84 -5.62",
+   "4.24 2.49 -6.75",
+   [
+    "SO_Kyrkkonst_Psalmtavla"
+   ]
+  ],
+  "Kyrka_Landsort_01": [
+   "-2.94 1.84 -6.75",
+   "-4.24 1.94 -6.75",
+   [
+    "SO_Kyrkkonst_Bonad_Frid"
+   ]
+  ],
+  "Kyrka_Landsort_02": [
+   "1.13 1.84 -10.85",
+   "0.00 1.84 -11.50",
+   [
+    "SO_Kyrkkonst_Altartavla"
+   ]
+  ]
+ },
+ "SO_Bathus_01": {
+  "Bathus_01_00": [
+   "-0.85 3.11 -4.53",
+   "-2.15 1.56 -4.53",
+   [
+    "ToolBox_01_red",
+    "ToolBox_02_lightblue"
+   ]
+  ],
+  "Bathus_01_01": [
+   "-2.14 2.15 3.90",
+   "-3.44 1.09 3.90",
+   [
+    "LobsterTrapWooden_01"
+   ]
+  ],
+  "Bathus_01_02": [
+   "-2.16 2.15 1.96",
+   "-3.46 0.59 1.96",
+   [
+    "FishingBuoy_01",
+    "FishingBuoy_01"
+   ]
+  ],
+  "Bathus_01_03": [
+   "-2.37 2.15 -1.65",
+   "-3.67 2.47 -1.65",
+   [
+    "SO_Foto_Fyren",
+    "PaintCan_01"
+   ]
+  ]
+ },
+ "SO_Sjobod_01": {
+  "Sjobod_01_00": [
+   "-0.34 2.00 -1.71",
+   "-1.64 0.44 -1.71",
+   [
+    "FishingBuoy_01"
+   ]
+  ],
+  "Sjobod_01_01": [
+   "-0.47 2.00 -2.46",
+   "-2.27 2.42 -2.46",
+   [
+    "PaintCan_01",
+    "SO_Foto_Eka"
+   ]
+  ],
+  "Sjobod_01_02": [
+   "1.07 2.00 -1.87",
+   "1.72 1.21 -3.00",
+   [
+    "FishingBuoy_01"
+   ]
+  ],
+  "Sjobod_01_03": [
+   "0.32 1.98 4.98",
+   "1.62 0.67 4.98",
+   [
+    "LobsterTrapWooden_01",
+    "FishingNet_01"
+   ]
+  ],
+  "Sjobod_01_04": [
+   "-0.77 1.98 4.91",
+   "-2.07 0.89 4.91",
+   [
+    "DeckChair_01_turquoise"
+   ]
+  ]
+ },
+ "SO_Brandstation_01": {
+  "Brandstation_01_00": [
+   "2.54 2.36 -2.33",
+   "2.54 1.38 -3.63",
+   [
+    "SO_Bst_Kylskap",
+    "SO_Fsk_Ampellilja_02"
+   ]
+  ],
+  "Brandstation_01_01": [
+   "4.05 1.71 3.08",
+   "4.70 1.90 4.21",
+   [
+    "SO_Tavla_Big_Molnet"
+   ]
+  ]
+ },
+ "SO_Fabrik": {
+  "Fabrik_00": [
+   "14.93 1.75 -5.89",
+   "13.80 1.70 -6.54",
+   [
+    "SO_Affisch_Norrland"
+   ]
+  ]
+ },
+ "SO_FarmHouse_E_1L01_Falu": {
+  "FarmHouse_E_1L01_Falu_00": [
+   "3.35 1.93 -6.19",
+   "4.48 1.30 -6.84",
+   [
+    "TVSet_01"
+   ]
+  ],
+  "FarmHouse_E_1L01_Falu_01": [
+   "4.47 1.93 -2.51",
+   "4.47 0.78 -3.81",
+   [
+    "Dresser_01"
+   ]
+  ],
+  "FarmHouse_E_1L01_Falu_02": [
+   "2.25 1.93 -8.15",
+   "0.95 1.33 -8.15",
+   [
+    "RadioSmall_01_red"
+   ]
+  ]
+ },
+ "SO_Friggebod_Falu": {
+  "Friggebod_Falu_00": [
+   "-0.20 1.77 -0.50",
+   "-0.85 1.55 -1.63",
+   [
+    "SO_Tavla_Big_AlgarVinter"
+   ]
+  ],
+  "Friggebod_Falu_01": [
+   "4.74 2.24 0.98",
+   "4.09 1.09 -0.15",
+   [
+    "BeerBottle_01_group"
+   ]
+  ]
+ },
+ "SO_Garage_Gul": {
+  "Garage_Gul_00": [
+   "0.05 1.69 -0.55",
+   "-1.75 1.20 -0.55",
+   [
+    "ToolBox_01_red",
+    "RadioSmall_01_red",
+    "CardboardBox_03"
+   ]
+  ],
+  "Garage_Gul_01": [
+   "1.64 1.69 -2.56",
+   "1.64 0.15 -3.86",
+   [
+    "BeerBottle_01_empty_green"
+   ]
+  ]
+ },
+ "SO_Garage_Vit": {
+  "Garage_Vit_00": [
+   "0.06 1.69 -0.53",
+   "-1.74 1.17 -0.53",
+   [
+    "ToolBox_01_red",
+    "RadioSmall_01_red"
+   ]
+  ],
+  "Garage_Vit_01": [
+   "1.64 1.69 -2.56",
+   "1.64 0.15 -3.86",
+   [
+    "BeerBottle_01_empty_green"
+   ]
+  ]
+ },
+ "SO_Ladugard_01": {
+  "Ladugard_01_00": [
+   "12.57 1.80 -2.55",
+   "11.92 0.69 -3.68",
+   [
+    "SackUniversal_01_Pile"
+   ]
+  ],
+  "Ladugard_01_01": [
+   "-5.10 1.88 4.20",
+   "-3.80 0.63 4.20",
+   [
+    "SackUniversal_01_Pile"
+   ]
+  ],
+  "Ladugard_01_02": [
+   "-1.62 4.85 -4.13",
+   "-0.50 3.52 -3.48",
+   [
+    "HayBale_01_square_small",
+    "HayBale_01_square_small",
+    "HayBale_01_square_small",
+    "HayBale_01_square_small",
+    "HayBale_01_square_small"
+   ]
+  ],
+  "Ladugard_01_03": [
+   "-10.94 2.10 0.83",
+   "-12.19 0.67 3.00",
+   [
+    "HayBale_01_square_small"
+   ]
+  ],
+  "Ladugard_01_04": [
+   "1.94 4.85 -4.06",
+   "0.64 3.27 -4.06",
+   [
+    "HayBale_01_square_small"
+   ]
+  ]
+ },
+ "SO_Lamellhus_3van": {
+  "Lamellhus_3van_00": [
+   "-2.38 2.58 -1.07",
+   "-1.73 2.10 -2.20",
+   [
+    "SO_Tavla_Big_Stadshuset"
+   ]
+  ],
+  "Lamellhus_3van_01": [
+   "-2.37 2.10 2.13",
+   "-1.72 1.95 1.00",
+   [
+    "SO_Tavla_Small_Dalahast"
+   ]
+  ],
+  "Lamellhus_3van_02": [
+   "-2.38 2.10 0.68",
+   "-1.73 2.05 -0.45",
+   [
+    "SO_Tavla_Big_BonadHjarterum"
+   ]
+  ],
+  "Lamellhus_3van_03": [
+   "3.03 2.10 -2.20",
+   "1.73 2.10 -2.20",
+   [
+    "SO_Tavla_Big_AlgarVinter"
+   ]
+  ],
+  "Lamellhus_3van_04": [
+   "3.02 2.11 1.00",
+   "1.72 1.95 1.00",
+   [
+    "SO_Tavla_Small_BonadSvenskTiger"
+   ]
+  ],
+  "Lamellhus_3van_05": [
+   "3.03 2.10 -0.45",
+   "1.73 2.05 -0.45",
+   [
+    "SO_Tavla_Big_BonadBortaBra"
+   ]
+  ],
+  "Lamellhus_3van_06": [
+   "-2.38 5.58 -1.07",
+   "-1.73 5.10 -2.20",
+   [
+    "SO_Tavla_Big_Stadshuset"
+   ]
+  ],
+  "Lamellhus_3van_07": [
+   "-2.37 5.10 2.13",
+   "-1.72 4.95 1.00",
+   [
+    "SO_Tavla_Small_BonadSvenskTiger"
+   ]
+  ],
+  "Lamellhus_3van_08": [
+   "-2.38 5.10 0.68",
+   "-1.73 5.05 -0.45",
+   [
+    "SO_Tavla_Big_BonadHallTrutenNabb"
+   ]
+  ],
+  "Lamellhus_3van_09": [
+   "3.03 5.10 -2.20",
+   "1.73 5.10 -2.20",
+   [
+    "SO_Tavla_Big_AlgarVinter"
+   ]
+  ],
+  "Lamellhus_3van_10": [
+   "3.02 5.11 1.00",
+   "1.72 4.95 1.00",
+   [
+    "SO_Tavla_Small_Midsommardans"
+   ]
+  ],
+  "Lamellhus_3van_11": [
+   "3.03 5.10 -0.45",
+   "1.73 5.05 -0.45",
+   [
+    "SO_Tavla_Big_BonadHallTruten"
+   ]
+  ],
+  "Lamellhus_3van_12": [
+   "-2.38 8.58 -1.07",
+   "-1.73 8.10 -2.20",
+   [
+    "SO_Tavla_Big_Stadshuset"
+   ]
+  ],
+  "Lamellhus_3van_13": [
+   "-2.37 8.10 2.13",
+   "-1.72 7.95 1.00",
+   [
+    "SO_Tavla_Small_Midsommardans"
+   ]
+  ],
+  "Lamellhus_3van_14": [
+   "-2.38 8.10 0.68",
+   "-1.73 8.05 -0.45",
+   [
+    "SO_Tavla_Big_BonadBortaBra"
+   ]
+  ],
+  "Lamellhus_3van_15": [
+   "3.03 8.10 -2.20",
+   "1.73 8.10 -2.20",
+   [
+    "SO_Tavla_Big_AlgarVinter"
+   ]
+  ],
+  "Lamellhus_3van_16": [
+   "3.02 8.11 1.00",
+   "1.72 7.95 1.00",
+   [
+    "SO_Tavla_Small_Dalahast"
+   ]
+  ],
+  "Lamellhus_3van_17": [
+   "3.03 8.10 -0.45",
+   "1.73 8.05 -0.45",
+   [
+    "SO_Tavla_Big_BonadHjarterum"
+   ]
+  ]
+ },
+ "SO_Lanthandel_01": {
+  "Lanthandel_01_00": [
+   "-3.12 1.81 -3.83",
+   "-2.00 1.01 -3.18",
+   [
+    "Desk_01_short",
+    "SO_Foto_Algen",
+    "SO_Foto_Skargarden",
+    "SO_Foto_Lucia"
+   ]
+  ]
+ },
+ "SO_Maskinhall_Falu": {
+  "Maskinhall_Falu_00": [
+   "12.61 1.70 5.11",
+   "13.26 1.18 6.23",
+   [
+    "Notebook_01_Open",
+    "SodaBottle_01",
+    "ScrubBrush_01",
+    "PaintCan_01",
+    "ToolBox_01_red",
+    "SO_Foto_Algen",
+    "SO_Tavla_Big_BonadHallTruten"
+   ]
+  ],
+  "Maskinhall_Falu_01": [
+   "16.03 3.19 -6.56",
+   "14.73 1.48 -6.56",
+   [
+    "SodaBottle_01",
+    "SO_Tavla_Small_AlgSkogsbryn"
+   ]
+  ],
+  "Maskinhall_Falu_02": [
+   "15.80 3.31 6.46",
+   "16.45 1.72 5.33",
+   [
+    "SO_Affisch_Norrland",
+    "SO_Affisch_Kraftskiva"
+   ]
+  ],
+  "Maskinhall_Falu_03": [
+   "13.45 2.64 6.07",
+   "14.57 1.77 6.72",
+   [
+    "SO_Affisch_Allemansratten"
+   ]
+  ],
+  "Maskinhall_Falu_04": [
+   "-13.84 2.46 -6.30",
+   "-14.97 2.02 -6.95",
+   [
+    "SO_Skylt_Rokning"
+   ]
+  ],
+  "Maskinhall_Falu_05": [
+   "4.05 3.33 6.09",
+   "5.17 1.92 6.74",
+   [
+    "SO_Skylt_Glasogon"
+   ]
+  ]
+ },
+ "SO_Polishus_SE_Villa": {
+  "Polishus_SE_Villa_00": [
+   "5.77 5.45 5.29",
+   "4.47 4.55 5.29",
+   [
+    "Notebook_01_base",
+    "Desk_01_long",
+    "Notebook_01_Stack"
+   ]
+  ],
+  "Polishus_SE_Villa_01": [
+   "-3.58 8.95 0.84",
+   "-4.23 8.00 1.97",
+   [
+    "Typewriter_01_grey",
+    "DeskSchool_01"
+   ]
+  ],
+  "Polishus_SE_Villa_02": [
+   "3.15 5.45 -0.60",
+   "2.02 4.59 -1.25",
+   [
+    "Desk_01_long",
+    "PhoneTable_01_red",
+    "FileOffice_01_Double"
+   ]
+  ],
+  "Polishus_SE_Villa_03": [
+   "3.28 5.78 6.05",
+   "4.58 4.75 6.05",
+   [
+    "PhoneTable_01_grey"
+   ]
+  ],
+  "Polishus_SE_Villa_04": [
+   "1.82 8.95 -2.81",
+   "0.52 7.42 -2.81",
+   [
+    "BeerBottle_01_group",
+    "BeerBottle_01_group"
+   ]
+  ],
+  "Polishus_SE_Villa_05": [
+   "-1.06 5.45 -2.13",
+   "-1.71 4.23 -1.01",
+   [
+    "DeskSchool_01"
+   ]
+  ],
+  "Polishus_SE_Villa_06": [
+   "0.80 8.50 4.11",
+   "-1.70 7.74 4.11",
+   [
+    "DeskSchool_01"
+   ]
+  ]
+ },
+ "SO_Radhus_4": {
+  "Radhus_4_00": [
+   "1.85 1.92 -8.75",
+   "1.85 0.37 -10.55",
+   [
+    "Lounger_01_blue"
+   ]
+  ],
+  "Radhus_4_01": [
+   "-1.85 1.92 -7.55",
+   "-1.85 0.37 -9.35",
+   [
+    "Lounger_01_stripes"
+   ]
+  ],
+  "Radhus_4_02": [
+   "-11.51 1.92 -8.63",
+   "-11.51 0.47 -10.43",
+   [
+    "LawnMower_01"
+   ]
+  ]
+ },
+ "SO_Stadshus_01": {
+  "Stadshus_01_00": [
+   "0.13 1.86 5.00",
+   "-1.17 1.08 5.00",
+   [
+    "SO_Sta_Kylskap_A"
+   ]
+  ],
+  "Stadshus_01_01": [
+   "-0.03 5.96 6.72",
+   "-1.33 5.25 6.72",
+   [
+    "SO_Sta_Kylskap_B"
+   ]
+  ],
+  "Stadshus_01_02": [
+   "-3.89 5.97 6.30",
+   "-5.19 5.01 6.30",
+   [
+    "SO_Fsk_Nalle"
+   ]
+  ]
+ },
+ "SO_Stadshus_02": {
+  "Stadshus_02_00": [
+   "2.91 1.86 -2.35",
+   "1.78 2.86 -3.00",
+   [
+    "SO_Sta_Meny"
+   ]
+  ],
+  "Stadshus_02_01": [
+   "3.75 5.96 3.45",
+   "2.45 5.32 3.45",
+   [
+    "SO_Sta_Kylskap_C"
+   ]
+  ],
+  "Stadshus_02_02": [
+   "-2.04 5.96 5.02",
+   "-2.04 5.95 3.72",
+   [
+    "SO_Affisch_Dansband"
+   ]
+  ]
+ },
+ "SO_Station_01": {
+  "Station_01_00": [
+   "-5.71 2.18 -5.37",
+   "-4.58 0.79 -4.72",
+   [
+    "BinStreet_01"
+   ]
+  ],
+  "Station_01_01": [
+   "-0.56 2.18 4.72",
+   "-1.86 0.79 4.72",
+   [
+    "BinStreet_01"
+   ]
+  ],
+  "Station_01_02": [
+   "6.17 2.20 2.35",
+   "4.87 1.72 2.35",
+   [
+    "SodaBottle_01"
+   ]
+  ],
+  "Station_01_03": [
+   "5.50 5.70 -3.65",
+   "4.20 5.12 -3.65",
+   [
+    "SodaBottle_01"
+   ]
+  ]
+ },
+ "SO_Vattentorn_Tegel": {
+  "Vattentorn_Tegel_00": [
+   "-1.13 17.65 -1.57",
+   "-2.26 16.98 -2.22",
+   [
+    "RadioSmall_01_red",
+    "LitterInterior_USSR_01_mug",
+    "LitterInterior_USSR_01_cup",
+    "SodaBottle_01",
+    "Ashtray_01_Full_clear",
+    "LitterInterior_USSR_01_cigarettes_V1",
+    "SO_Foto_Sommarstugan"
+   ]
+  ],
+  "Vattentorn_Tegel_01": [
+   "0.76 1.80 -0.85",
+   "0.76 0.74 -2.15",
+   [
+    "CardboardBox_01",
+    "SodaBottle_01"
+   ]
+  ]
+ },
+ "SO_Villa60_TegelRod": {
+  "Villa60_TegelRod_00": [
+   "3.09 3.34 1.55",
+   "3.74 1.75 0.42",
+   [
+    "SO_Tavla_Big_Molnet"
+   ]
+  ]
+ }
+}

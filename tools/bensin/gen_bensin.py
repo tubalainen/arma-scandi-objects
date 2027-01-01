@@ -135,7 +135,8 @@ OWN = {n: kundkorg.ref(n) for n in kundkorg.MATT}
 for d in ("Tavlor", "Rekvisita"):
     for f in (MOD / "Prefabs/Props/Decorations" / d).glob("SO_*.et.meta"):
         OWN[f.name[:-8]] = refof(f"Prefabs/Props/Decorations/{d}/{f.name[:-5]}")
-OWNB = {"SO_Affisch_A1": [-.297, -.421, 0, .297, .421, 0], "SO_Affisch_A3": [-.149, -.21, 0, .149, .21, 0], "SO_Tavla_Small": [-.2, -.3, 0, .2, .3, .03]}
+OWN["SO_Skylt_Rokning"] = refof("Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et")          # spelets skylt har tjeckisk text (ärende 53, B19)
+OWNB = {"SO_Skylt_Rokning": [-.144, -.216, 0, .144, .216, .009], "SO_Affisch_A1": [-.297, -.421, 0, .297, .421, 0], "SO_Affisch_A3": [-.149, -.21, 0, .149, .21, 0], "SO_Tavla_Small": [-.2, -.3, 0, .2, .3, .03]}
 
 
 def num(x):
@@ -307,7 +308,7 @@ MOB += [
     (B + "2", -.92, 4.8, 0, "free", 0), (B + "5", -.92, 4.8, 6, "free", .433),
     ("Cardboard_03", -2.4, 3.1, 25, "free", 0),
     ("SO_Affisch_Norrland", -7.2, 3.4, 90, "wall", ("c", 1.65)), ("SO_Affisch_Kraftskiva", -7.2, 4.15, 90, "wall", ("c", 1.6)),
-    ("SignIndustrial_10x30_1_NoSmoking", -1.9, 1.96, 0, "wall", 1.6),
+    ("SO_Skylt_Rokning", -1.9, 1.96, 0, "wall", ("c", 1.66)),
     # kontor och fikahörna
     ("ClockPunch_01", -.5, 2.55, 90, "wall", .69), ("ClockPunch_01_board", -.5, 3.25, 90, "wall", .699),
     ("RadiatorCastIron_01_130_v2", 2.0, 5.2, 180, "wall", .12),
@@ -343,6 +344,8 @@ def bounds(n):
         return kundkorg.MATT[n]
     if n.startswith("SO_Foto"):
         return MATT["TablePhotoFrame_01_V2"]["b"]
+    if n in OWNB:
+        return OWNB[n]
     if n.startswith("SO_"):
         if n in ("SO_Affisch_Loppis", "SO_Affisch_Fika", "SO_Affisch_Allemansratten", "SO_Affisch_Kraftskiva"):
             return OWNB["SO_Affisch_A3"]

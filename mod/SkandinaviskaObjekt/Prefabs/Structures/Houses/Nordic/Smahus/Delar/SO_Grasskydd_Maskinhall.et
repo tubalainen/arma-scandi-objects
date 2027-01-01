@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "DA877F94C0C22CE6"
+ components {
+  MeshObject "{14EC1E3F241AD14C}" {
+   Object "{1066D0060819FA16}Assets/Structures/Houses/Nordic/Smahus/Grasskydd/SO_Grasskydd_Maskinhall.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  Hierarchy "{E5103D4900C949F6}" {
+  }
+ }
+}

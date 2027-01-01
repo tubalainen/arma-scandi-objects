@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{912BF93A6BDB6D0F}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Vaxt_NTC.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "512"
   }
   TIFFResourceClass XBOX_ONE : "{7F6A4D372443A88D}Configs/System/ResourceTypes/XBOX_ONE/TextureNType.conf" {
   }
