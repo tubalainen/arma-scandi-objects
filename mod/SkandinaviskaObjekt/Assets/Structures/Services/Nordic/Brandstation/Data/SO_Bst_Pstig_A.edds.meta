@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{3781BC88E6835A55}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_Pstig_A.edds"
  Configurations {
   TIFFResourceClass PC : "{6B149ECE3A72EF45}Configs/System/ResourceTypes/PC/TextureOneChannel.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{DC95471339A9BC2B}Configs/System/ResourceTypes/XBOX_ONE/TextureOneChannel.conf" {
   }
