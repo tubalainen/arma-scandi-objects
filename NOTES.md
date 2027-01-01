@@ -1016,8 +1016,11 @@ ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
   Källprojektets rapport om en krasch av ett enda 5,56-skott gick alltså inte att upprepa här heller.
 - **Raserat:** brädhögen blir högst 0,92 m. De lösa skivorna försvinner efter en stund och högen ligger kvar.
 - **Game Master:** båda syns i fliken, går att placera, flytta och ta bort. Inte provat på server med klient.
-- **Kända brister i originalmodellen AJ 37:** en enda detaljnivå (37 000 trianglar), siffran 59 är spegelvänd på
-  landställsluckan och fenan har 59 på ena sidan och 61 på den andra.
+- **Ändrat på AJ 37** (`tools/viggen/aj37.py`, körs av `hamta`, läser källprojektets orörda filer): färgen är mörkare,
+  mindre mättad och ojämnt smutsig. Originalet hade 61 och 18 på vänster sida och 59 och 16 på höger, nu står det
+  59 på fenan och 16 på nosen på båda sidor. Siffran på landställsluckan och texten på vapenbalken var spegelvända på
+  hälften av ytorna: de ytornas UV är vända inom sin egen ruta. Form, kollision och normaler är oförändrade (jämfört i Blender).
+- **Känd brist i originalmodellen AJ 37:** en enda detaljnivå, 37 000 trianglar.
 
 ## Texturernas storlek (ärende 69, 2027-01-01)
 

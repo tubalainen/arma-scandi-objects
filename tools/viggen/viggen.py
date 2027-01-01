@@ -22,6 +22,7 @@ R.SESSION = "nordic-viggen"
 R.TMP = ROOT / ".tmp/viggen"
 R.KOPIA = R.TMP / "mod/SkandinaviskaObjekt"
 MOD = ROOT / "mod/SkandinaviskaObjekt"
+BLENDER = Path("Q:/Claude/skandinaviska objekt/.tmp/blender/blender-4.5.18-windows-x64/blender.exe")
 MAPP = "Props/Nordic/Military"
 A = f"Assets/{MAPP}"
 # källans rot, källans namn, vårt namn, mått (min, max) mätta på server i källprojektet
@@ -79,6 +80,8 @@ def hamta():
         if f.suffix in (".meta", ".et", ".emat"):
             for g, r in re.findall(r"\{(\w{16})\}([^\"]*SO_Viggen[^\"]*)", f.read_text(encoding="utf-8")):
                 assert allt.get(g) == r, (f.name, g, r)
+    for k in ([R.PY], [BLENDER, "-b", "--factory-startup", "--python"]):                            # dämpad färg och rätta nummer på AJ 37
+        subprocess.run([*map(str, k), str(HERE / "aj37.py")], check=True)
     print(len(nya), "filer,", len(guid), "egna resurser")
 
 
@@ -141,7 +144,8 @@ AMMO = ("{AC26AB660097633D}Prefabs/Weapons/Ammo/Ammo_556x45_Ball_M855.et", "{A4E
 def plan():
     """Kameralägen: läge och mål relativt objektet, x höger, y upp, z framåt. Rad: vänta ms|order|värden"""
     ut, e = ["12000|tid|14.5"], {o["namn"]: o["res"] for o in objekt()}
-    vyer = {"snett": "11 5.5 15 0 2.6 0", "fram": "0.5 2.2 20 0 2.8 0", "sida": "19 3.2 0 0 3 0", "bak": "-10 4.5 -16 0 2.6 0", "ovan": "9 15 9 0 1 0", "under": "6 1.3 5.5 0 1.2 -1"}
+    vyer = {"snett": "11 5.5 15 0 2.6 0", "fram": "0.5 2.2 20 0 2.8 0", "sida": "19 3.2 0 0 3 0", "bak": "-10 4.5 -16 0 2.6 0", "ovan": "9 15 9 0 1 0", "under": "6 1.3 5.5 0 1.2 -1",
+            "vanster": "-19 3.2 0 0 3 0", "lucka_h": "6.5 1.2 -2.2 2.6 1 -2.6", "lucka_v": "-6.5 1.2 -2.2 -2.6 1 -2.6"}
     for n in OBJ:
         ut.append(f"1500|stall|{e[n]}")
         ut.append("300|matt|" + n)
@@ -156,7 +160,8 @@ def plan():
 
 def imp(bilder=False):
     """.fbx (eller de nya Game Master-bilderna) byggs. Modellerna har .xob.meta, så ingen fråga om modell eller animation."""
-    jobb = [(f, f.with_suffix(".edds")) for f in sorted((R.KOPIA / R.BILD).glob("*.tif"))] if bilder else [(f, f.with_suffix(".xob")) for f in sorted((R.KOPIA / A).glob("*.fbx"))]
+    jobb = [(f, f.with_suffix(".edds")) for f in sorted((R.KOPIA / R.BILD).glob("*.tif"))] if bilder else [(f, f.with_suffix(".xob")) for f in sorted((R.KOPIA / A).glob("*.fbx"))] + [
+        (R.KOPIA / A / "Data/SO_Viggen_AJ37_BCR.tif", R.KOPIA / A / "Data/SO_Viggen_AJ37_BCR.edds")]
     for a, b in jobb:
         b.unlink(missing_ok=True)
         os.utime(a, (time.time() + 30,) * 2)                # .xob får .fbx-filens tid, wb.py vill ha den nyare än starten
