@@ -814,7 +814,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C423C01FEAD064E1}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Dansband.et" {
    ID "173C6C8A275E84E5"
-   coords -12.695 1.75 1.35
+   coords -12.695 1.75 1.05
    angles 0 90 0
   }
   GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {

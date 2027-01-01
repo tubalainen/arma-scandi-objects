@@ -663,7 +663,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{748354733678270C}" {
     }
    }
-   coords 13.553 1.81 6.7489
+   coords 13.173 1.81 6.7489
    angles 0 180 0
   }
   GenericEntity : "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et" {

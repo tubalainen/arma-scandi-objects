@@ -241,7 +241,7 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D5D2"
-    coords 2.46 5.655 0.477
+    coords 2.4496 5.655 0.477
     angles 0 -88.148 0
    }
    {
@@ -256,12 +256,12 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D5F9"
-    coords -1.687 5.64 5.802
+    coords -1.6677 5.64 5.802
     angles 0 93.287 0
    }
    {
     ID "5B18E68C7772D601"
-    coords 2.76 5.619 0.43
+    coords 2.7787 5.619 0.43
     angles 0 90.323 0
    }
    {
@@ -276,12 +276,12 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D62A"
-    coords 2.32 1.587 0.448
+    coords 2.3283 1.587 0.448
     angles 0 93.287 0
    }
    {
     ID "5B18E68C7772D632"
-    coords -1.545 1.556 0.398
+    coords -1.5277 1.556 0.398
     angles 0 93.287 0
    }
    {
@@ -296,7 +296,7 @@ GenericEntity {
    }
    {
     ID "5B18E68C7772D652"
-    coords 5.76 1.493 3.558
+    coords 5.7473 1.493 3.558
     angles 0 -90.343 0
    }
    {

@@ -793,7 +793,7 @@
    "namn": "SO_Tavla_Big_BonadHallTruten",
    "hus": "SO_Maskinhall_Falu",
    "varfor": "hängde fritt i luften",
-   "till": "13.553 1.81 6.7489",
+   "till": "13.173 1.81 6.7489",
    "fran": "13.553 1.81 6.606"
   },
   "FB5B4333AD9BBBAC": {
@@ -895,6 +895,48 @@
    "varfor": "svävade",
    "till": "-5.2 4.8619 6.35",
    "fran": "-5.2 4.98 6.35"
+  },
+  "5B18E68C7772D5D2": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "2.46 5.655 0.477",
+   "till": "2.4496 5.655 0.477"
+  },
+  "5B18E68C7772D5F9": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.687 5.64 5.802",
+   "till": "-1.6677 5.64 5.802"
+  },
+  "5B18E68C7772D601": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "2.76 5.619 0.43",
+   "till": "2.7787 5.619 0.43"
+  },
+  "5B18E68C7772D62A": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "2.32 1.587 0.448",
+   "till": "2.3283 1.587 0.448"
+  },
+  "5B18E68C7772D632": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.545 1.556 0.398",
+   "till": "-1.5277 1.556 0.398"
+  },
+  "5B18E68C7772D652": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_01",
+   "varfor": "satt inne i väggen",
+   "fran": "5.76 1.493 3.558",
+   "till": "5.7473 1.493 3.558"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Stadshus_02_Inredning.et": {
@@ -911,6 +953,48 @@
    "varfor": "gick in i elementet",
    "till": "-3.892 4.299 7.025",
    "fran": "-3.8920 4.2990 7.1050"
+  },
+  "58C2D708DA7EDCD9": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.685 5.589 5.791",
+   "till": "-1.6714 5.589 5.791"
+  },
+  "58C2D708DA7EDCDA": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "2.764 5.581 0.474",
+   "till": "2.7796 5.581 0.474"
+  },
+  "58C2D708DA7EDCDC": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "2.464 5.567 0.502",
+   "till": "2.4514 5.567 0.502"
+  },
+  "58C2D708DA7EDD20": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.985 5.598 5.806",
+   "till": "-2.0256 5.598 5.806"
+  },
+  "58C2D708DA7EDD22": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-3.018 5.633 3.209",
+   "till": "-3.018 5.633 3.2426"
+  },
+  "58C2D708DA7EDD23": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Stadshus_02",
+   "varfor": "satt inne i väggen",
+   "fran": "-1.536 1.509 0.435",
+   "till": "-1.5214 1.509 0.435"
   }
  },
  "Prefabs/Structures/Houses/Nordic/Radhus/Furniture/SO_Radhus_4_furniture_03.et": {
@@ -1001,6 +1085,13 @@
    "varfor": "svävade",
    "till": "-0.307 3.7863 -3.457",
    "fran": "-0.307 3.85 -3.457"
+  },
+  "173C6C8A275E84E5": {
+   "namn": "SO_Affisch_Dansband",
+   "hus": "SO_Ladugard_01",
+   "varfor": "räfsan stod framför",
+   "fran": "-12.695 1.75 1.35",
+   "till": "-12.695 1.75 1.05"
   }
  },
  "Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Tegel_furniture.et": {
@@ -1207,6 +1298,62 @@
    "varfor": "svävade",
    "till": "2.5 1.7679 -3.7",
    "fran": "2.5 1.81 -3.7"
+  },
+  "5B18C1675127CE67": {
+   "namn": "VentCover_01_1x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.1 0.326 -2.743",
+   "till": "7.069 0.326 -2.743"
+  },
+  "5B18C1675127CE7B": {
+   "namn": "VentCover_01_1x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.1 0.326 -0.809",
+   "till": "7.069 0.326 -0.809"
+  },
+  "5B18C1675127C80E": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.201 8.558 3.996",
+   "till": "-2.1859 8.558 3.996"
+  },
+  "5B18C1675127C825": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.201 5.776 3.996",
+   "till": "-2.1856 5.776 3.996"
+  },
+  "5B18C1675127C83A": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.599 5.776 3.996",
+   "till": "-2.634 5.776 3.996"
+  },
+  "5B18C1675127C857": {
+   "namn": "VentCover_01_Circular",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-2.599 8.558 3.996",
+   "till": "-2.634 8.558 3.996"
+  },
+  "5B18C1675127C928": {
+   "namn": "VentCover_01_3x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.499 0.393 -1.063",
+   "till": "7.5103 0.393 -1.063"
+  },
+  "5B18C1675127C93D": {
+   "namn": "VentCover_01_3x1",
+   "hus": "SO_Brandstation_01",
+   "varfor": "satt inne i väggen",
+   "fran": "7.498 0.393 -2.554",
+   "till": "7.5129 0.393 -2.554"
   }
  },
  "Prefabs/Structures/Services/Nordic/Furniture/SO_Polishus_SE_Villa_furniture_01.et": {
@@ -1300,6 +1447,33 @@
    "varfor": "svävade",
    "till": "-4.012 8.1848 1.907",
    "fran": "-4.012 8.2 1.907"
+  }
+ },
+ "Prefabs/Structures/Industrial/Nordic/Vattentorn/Furniture/SO_Vattentorn_Svamp_furniture.et": {
+  "AF0CDC498FFCCB6D": {
+   "namn": "SO_Skylt_Obehoriga",
+   "hus": "SO_Vattentorn_Svamp",
+   "varfor": "satt över fönsterkanten",
+   "fran": "-0.1 1.75 7.41",
+   "till": "1.85 1.75 7.41"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_01_Inredning.et": {
+  "58568DE51601F316": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Verkstad_01",
+   "varfor": "satt inne i väggen",
+   "fran": "-0.634 1.428 0.205",
+   "till": "-0.6245 1.428 0.205"
+  }
+ },
+ "Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verkstad_03_Inredning.et": {
+  "5B18D34F320EE646": {
+   "namn": "LightSwitch_02",
+   "hus": "SO_Verkstad_03",
+   "varfor": "satt inne i väggen",
+   "fran": "0.417 1.813 -1.432",
+   "till": "0.3851 1.813 -1.432"
   }
  }
 }

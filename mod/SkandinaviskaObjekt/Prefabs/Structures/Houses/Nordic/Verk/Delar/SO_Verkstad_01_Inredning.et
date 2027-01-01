@@ -62,7 +62,7 @@ GenericEntity {
   $grp GenericEntity : "{85FC23A6E1F49BBE}Prefabs/Structures/BuildingParts/Eletrical/LightSwitch_02.et" {
    {
     ID "58568DE51601F316"
-    coords -0.634 1.428 0.205
+    coords -0.6245 1.428 0.205
     angles 0 90 0
    }
    {

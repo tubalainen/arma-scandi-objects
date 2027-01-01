@@ -28,12 +28,12 @@ GenericEntity {
   $grp GenericEntity : "{4C9E12B6211058AE}Prefabs/Structures/BuildingParts/Misc/VentCover_01_1x1.et" {
    {
     ID "5B18C1675127CE67"
-    coords 7.1 0.326 -2.743
+    coords 7.069 0.326 -2.743
     angles 0 -90 0
    }
    {
     ID "5B18C1675127CE7B"
-    coords 7.1 0.326 -0.809
+    coords 7.069 0.326 -0.809
     angles 0 -90 0
    }
   }
@@ -141,22 +141,22 @@ GenericEntity {
   $grp GenericEntity : "{C02CD56C0C344D69}Prefabs/Structures/BuildingParts/Misc/VentCover_01_Circular.et" {
    {
     ID "5B18C1675127C80E"
-    coords -2.201 8.558 3.996
+    coords -2.1859 8.558 3.996
     angles 0 90 0
    }
    {
     ID "5B18C1675127C825"
-    coords -2.201 5.776 3.996
+    coords -2.1856 5.776 3.996
     angles 0 90 0
    }
    {
     ID "5B18C1675127C83A"
-    coords -2.599 5.776 3.996
+    coords -2.634 5.776 3.996
     angles 0 -90 0
    }
    {
     ID "5B18C1675127C857"
-    coords -2.599 8.558 3.996
+    coords -2.634 8.558 3.996
     angles 0 -90 -2.833
    }
   }
@@ -208,12 +208,12 @@ GenericEntity {
   $grp GenericEntity : "{E67E7C6D9340BED5}Prefabs/Structures/BuildingParts/Misc/VentCover_01_3x1.et" {
    {
     ID "5B18C1675127C928"
-    coords 7.499 0.393 -1.063
+    coords 7.5103 0.393 -1.063
     angles 0 90 1.407
    }
    {
     ID "5B18C1675127C93D"
-    coords 7.498 0.393 -2.554
+    coords 7.5129 0.393 -2.554
     angles 0 90 -0.32
    }
   }
