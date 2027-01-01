@@ -112,10 +112,10 @@ def muren():
     """Murstocken: inklädd i köket, vitputsad i rummen."""
     x0, x1, z0, z1 = MUR
     for y0, y1 in ((F0, T0), (F1, T1)):
-        for a, b in (((z0, .40), (.52, z1)) if y0 < 1 else ((z0, z1),)):
+        for a, b in (((z0, .41), (.51, z1)) if y0 < 1 else ((z0, z1),)):
             P = [(x1, a, y0), (x1, b, y0), (x1, b, y1), (x1, a, y1)]; ruta(P, [(p[1], p[2]) for p in P], "mhtakv", (1, 0, 0))
             for z, k in ((a, -1), (b, 1)):
-                if z in (.40, .52): continue
+                if z in (.41, .51): continue
                 P = [(x0, z, y0), (x1, z, y0), (x1, z, y1), (x0, z, y1)]; ruta(P, [(p[0], p[2]) for p in P], "mhtakv", (0, k, 0))
         kol(x0, x1, z0, z1, y0, y1, "concrete")
 

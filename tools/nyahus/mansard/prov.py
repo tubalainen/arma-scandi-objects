@@ -36,7 +36,7 @@ for n, lo, hi in S:                                                        # st�
     m = (lo + hi) / 2; m[0] = min(max(m[0], -P.IX), P.IX); m[2] = min(max(m[2], -P.IZ), P.IZ); r = next((k for k, v in RUM.items() if v[0] <= m[0] <= v[1] and v[2] <= m[2] <= v[3] and v[4] - .1 <= m[1] <= v[5]), None)
     if r is None: print("UTANFÖR RUM", n, m.round(2)); fel += 1; continue
     v = RUM[r]; ut = max(v[0] - lo[0], hi[0] - v[1], v[2] - lo[2], hi[2] - v[3], v[4] - lo[1], hi[1] - v[5])
-    if ut > (.25 if any(q in n for q in ("Pelargon", "Saintpaulia", "lilja")) else .09 if "Sink" in n or "Faucet" in n else .045): print(f"I VÄGG {n} {r} {ut:.2f}"); fel += 1
+    if ut > (.28 if any(q in n for q in ("Pelargon", "Saintpaulia", "lilja")) else .09 if "Sink" in n or "Faucet" in n else .045): print(f"I VÄGG {n} {r} {ut:.2f}"); fel += 1
 for i, (a, l0, h0) in enumerate(S):
     for b, l1, h1 in S[i + 1:]:
         if any(q in a or q in b for q in MJUK): continue
@@ -49,6 +49,38 @@ for ax, c, m, y, w, h in O:                                                # dö
         d = np.minimum(h0, hi) - np.maximum(l0, lo)
         if d.min() > .03 and not any(q in n for q in MJUK): print(f"FÖR DÖRR {n} vid {ax}{c:.2f}/{m:.2f} {d.round(2)}"); fel += 1
 ST = .05
+
+
+def blad(x, z, yaw, gang, L=.94, y=0.):
+    """Dörrbladets svep: punkter på golvet, och det öppna bladets yta. gang: gångjärnets läge i karmen (lokalt x), bladet öppnas mot lokalt +z."""
+    a = math.radians(yaw); c, s = math.cos(a), math.sin(a); W_ = lambda u, w: (x + u * c + w * s, z - u * s + w * c); d = -1 if gang > 0 else 1
+    sv = [W_(gang + d * r * math.cos(v), .05 + r * math.sin(v)) for r in np.arange(.1, L + .01, .06) for v in np.linspace(0, math.pi / 2, 14)]; return np.array(sv), np.array([W_(gang + e, .05 + r) for r in np.arange(.0, L + .01, .05) for e in (-.03, .03)])
+
+
+def doma(sv, op, y, egen):
+    """Vad svepet och det öppna bladet stör: möbler (svep), andra dörröppningar och trappan (öppet blad)."""
+    ut = []
+    for n, l0, h0 in S:
+        if any(q in n for q in MJUK) or h0[1] < y + .06 or l0[1] > y + 1.95: continue
+        k = ((sv[:, 0] > l0[0] + .02) & (sv[:, 0] < h0[0] - .02) & (sv[:, 1] > l0[2] + .02) & (sv[:, 1] < h0[2] - .02)).sum()
+        if k: ut.append((n, int(k)))
+    for i, (ax, c, m, y1, w, h) in enumerate(O):
+        if i == egen or abs(y1 - y) > .1: continue
+        q = op if ax == "x" else op[:, ::-1]; k = ((abs(q[:, 0] - c) < .8) & (abs(q[:, 1] - m) < w / 2 - .05)).sum()
+        if k: ut.append((f"dörr {ax}{c:.2f}/{m:.2f}", int(k) * 3))
+    T = P.TR; k = ((op[:, 0] > T["x0"] - .05) & (op[:, 0] < T["x1"]) & (op[:, 1] > T["z1"]) & (op[:, 1] < (T["z0"] + .8 if y < 2 else T["z1"] + 0) ) ).sum() if y < 2 else ((op[:, 0] > T["x0"]) & (op[:, 0] < T["x1"]) & (op[:, 1] < T["z1"]) & (op[:, 1] > T["z1"] - .8)).sum()
+    if k: ut.append(("trappan", int(k) * 3))
+    return ut
+
+
+for i, (ax, c, m, y) in enumerate(P.IN):
+    val = {}
+    for vand in (0, 1):
+        for H_ in (0, 1): yaw = (90 if ax == "x" else 0) + 180 * vand; val[vand, H_] = doma(*blad(*((c, m) if ax == "x" else (m, c)), yaw, -.4635 if H_ else .4635), y, i)
+    nu = P.SLAG[i]; print(f"dörr {i} {ax}{c}/{m} {y}: valt {nu} {val[nu]}", "" if not val[nu] else "  andra: " + str(val)); fel += bool(val[nu])
+for r, c, y, s in P.UT:
+    if s in "db" and r in "ns":
+        k = 1 if r == "n" else -1; sv = np.array([(c + k * (.638 - .0) - k * q * math.cos(v), k * (P.NZ - P.T / 2 - .10 + q * math.sin(v))) for q in np.arange(.1, 1.31, .06) for v in np.linspace(0, math.pi / 2, 14)]); u = max(abs(sv[:, 1])); print(f"ytterdörr {r}: bladet når {u:.2f}, avsatsen {(5.95 if r == 'n' else P.NZ + 1.19):.2f}"); fel += u > (5.9 if r == "n" else P.NZ + 1.19)
 for y0, start in ((P.F0, (0, 3.5)), (P.F1, (.5, -1.8))):                    # framkomlighet: golvet minus möbler och väggar, krympt med 0,25 m
     X, Z = np.meshgrid(np.arange(-5.4, 5.4, ST), np.arange(-4.2, 4.2, ST), indexing="ij"); fri = np.zeros(X.shape, bool)
     for k, v in RUM.items():

@@ -315,7 +315,7 @@ class Hus:
         """Namnet i planen -> prefab: egen del, brandstationens (Bst_), förskolans eller spelets (spel:)."""
         if k.startswith("spel:"): n = k[5:]; return next(ref(q) for q in sorted(R) if q.endswith(f"/{n}.et") and not q.startswith("PrefabsEditable"))
         if k.endswith(".blend") or k.startswith("Fsk_"): return imod(f"Prefabs/Props/Nordic/Forskola/SO_Fsk_{Path(k).stem.split('Fsk_')[1]}.et")
-        if (h := k.split("_")[0]) in MAPP and h != s.pre: r = next(r for r in ANDRAS if r.endswith(f"/Delar/SO_{k}.et")); return f"{{{ANDRAS[r]}}}{r}"
+        if (h := k.split("_")[0]) in (*MAPP, "Sta") and h != s.pre: r = next(r for r in ANDRAS if r.endswith(f"/Delar/SO_{k}.et")); return f"{{{ANDRAS[r]}}}{r}"
         return s.egen(s.prel(k))
 
     def inredning(s, namn, spelets, extra="", inne=None, pynt=None):
