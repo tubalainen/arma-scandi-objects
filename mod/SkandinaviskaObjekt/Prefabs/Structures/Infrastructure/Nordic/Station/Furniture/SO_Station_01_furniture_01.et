@@ -222,7 +222,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
    ID "10621035E8DBFBC3"
-   coords 6.49 1.457 3.884
+   coords 6.54 1.457 3.884
    angles 0 180 0
   }
   GenericEntity : "{D19D5E8950BC4DD1}Prefabs/Props/Furniture/ChairOffice_01.et" {
@@ -943,7 +943,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{8F05D427252644F8}Prefabs/Props/Civilian/Suitcase_01.et" {
    ID "5A8304BE06950DE7"
-   coords -4.998 0.551 0.264
+   coords -4.998 0.551 0.394
    angles 0 185 0
   }
   GenericEntity : "{1BE2B6FF4806EB3E}Prefabs/Props/Civilian/Guitar_01/Guitar_01.et" {
@@ -998,12 +998,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{EC645B2E2123131F}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_blue.et" {
    ID "9B35758AAA731856"
-   coords -14.55 0.832 2.798
+   coords -14.55 0.567 2.798
    angles 0 180 0
   }
   GenericEntity : "{7A93743E525734C5}Prefabs/Props/Recreation/Beach/BlanketFolded_01/BlanketFolded_01_green.et" {
    ID "E1992414718DB91A"
-   coords -15.281 1.004 2.787
+   coords -15.281 0.794 2.787
    angles 0 186 0
   }
   GenericEntity : "{4E12799E2002CA56}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Norrsken.et" {

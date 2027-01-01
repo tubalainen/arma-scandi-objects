@@ -416,7 +416,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{02A9E18BD04CAE6F}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Sommarstugan.et" {
    ID "BC234C911B77D317"
-   coords -7.756 1.190 -1.173
+   coords -7.906 1.19 -1.173
    angles 0 15 0
   }
   GenericEntity : "{02D5CC4D2D0412BB}Prefabs/Props/Furniture/ShelfDecorative_01_darkbrown.et" {

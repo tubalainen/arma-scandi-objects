@@ -292,7 +292,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{F20DDB0FDD7883AB}" {
     }
    }
-   coords 6.28 4.053 -5.233
+   coords 6.28 4.053 -5.373
    angles 0 270 0
   }
   GenericEntity : "{473922A1279485A9}Prefabs/Props/Furniture/Carpet_01.et" {
@@ -471,7 +471,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{13891AA1F5833C4A}Prefabs/Props/Civilian/Notebook_01_Double.et" {
    ID "4FF2AD15DF2348FC"
-   coords 6.316 4.052 -5.243
+   coords 6.316 4.052 -5.123
    angles 0 290 0
   }
   GenericEntity : "{8393B4106B8D45A0}Prefabs/Props/Decorations/Flowerpots/FlowerpotFlowers_01/FlowerpotFlowers_01_begonia_red.et" {

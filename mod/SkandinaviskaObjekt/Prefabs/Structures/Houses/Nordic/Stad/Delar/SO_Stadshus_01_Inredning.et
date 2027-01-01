@@ -434,18 +434,13 @@ GenericEntity {
   }
   $grp GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
    {
-    ID "5B18E68C7772D371"
-    coords -2.125 5.207 -3.807
-    angles 0 96.602 0
-   }
-   {
     ID "5B18E68C7772D387"
     coords 5.533 7.6 -4.188
     angles 0 90 0
    }
    {
     ID "5B18E68C7772D38C"
-    coords 5.533 7.652 -4.188
+    coords 5.533 7.672 -4.188
     angles 0 90 0
    }
    {

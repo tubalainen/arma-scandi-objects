@@ -120,7 +120,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{862432FB57C1C1B3}Prefabs/Props/Civilian/LampKerosene_01/LampKerosene_01_green.et" {
    ID "891DAC78CD71AF6B"
-   coords -2.254 2.507 -2.502
+   coords -2.254 2.324 -2.502
    angles 0 180 0
   }
   GenericEntity : "{A74C3BC44FCBEA41}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Eka.et" {

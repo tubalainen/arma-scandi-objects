@@ -633,7 +633,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{255784C3D5EEA5FB}" {
     }
    }
-   coords 4.468 1.291 -3.812
+   coords 4.468 1.291 -3.412
    angles 0 -75 0
   }
   GenericEntity : "{3F0578B3DFFD625D}Prefabs/Props/Decorations/Rekvisita/SO_Foto_Fyren.et" {
@@ -642,7 +642,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{63FD6E2B1977CAB2}" {
     }
    }
-   coords -5.119 4.583 -3.704
+   coords -4.619 4.583 -3.704
    angles 0 194.538 0
   }
   GenericEntity : "{7B5D6908920BE8F1}Prefabs/Props/Nordic/Moraklocka/SO_Moraklocka_Gra.et" {

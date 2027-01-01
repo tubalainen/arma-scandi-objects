@@ -126,7 +126,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{6B3D1C4288DE5DD2}Prefabs/Props/Civilian/ScrubBrush_01/ScrubBrush_01.et" {
    ID "3B43AE5C04840B30"
-   coords 7.884 1.266 3.708
+   coords 7.884 1.266 3.608
    angles 0 60.2 0
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
@@ -372,31 +372,31 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
    ID "8CB96BDB68CF797A"
-   coords 2.449 1.2 -6.155
+   coords 2.449 1.16 -6.155
   }
   GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
    ID "65DE4E09811C6D05"
-   coords 0.799 1.1 -6.275
+   coords 0.799 1.06 -6.275
    angles 0 4 0
   }
   GenericEntity : "{03DE957D8161212B}Prefabs/Props/Civilian/Notebook_01_Open.et" {
    ID "8A8E9FD64956C2E0"
-   coords 1.499 1.101 -6.175
+   coords 1.499 1.061 -6.175
    angles 0 12 0
   }
   GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
    ID "063D529ECFC40F44"
-   coords 1.299 1.101 -6.425
+   coords 1.299 1.061 -6.425
    angles 0 20 0
   }
   GenericEntity : "{6B3D1C4288DE5DD2}Prefabs/Props/Civilian/ScrubBrush_01/ScrubBrush_01.et" {
    ID "787F728C5743BEA2"
-   coords 1.849 1.118 -6.095
+   coords 1.849 1.078 -6.095
    angles 0 65 0
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "9B3AD23D60101665"
-   coords 1.919 1.1 -6.425
+   coords 1.919 1.06 -6.425
    angles 0 40 0
   }
   GenericEntity : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
@@ -495,21 +495,21 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
    ID "5E5E40AB6A73AE46"
-   coords 9.549 7.29 -6.157
+   coords 9.549 7.25 -6.157
   }
   GenericEntity : "{4BC3BE99653BECCE}Prefabs/Props/Industrial/ToolBox_02/ToolBox_02_lightblue.et" {
    ID "515BA90A90A7927A"
-   coords 11.099 7.189 -6.277
+   coords 11.099 7.149 -6.277
    angles 0 352 0
   }
   GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
    ID "DB4AC8B47BA7921E"
-   coords 10.549 7.19 -6.177
+   coords 10.549 7.15 -6.177
    angles 0 340 0
   }
   GenericEntity : "{18982CB5D0D29247}Prefabs/Props/Civilian/BeerBottle_01_empty_brown.et" {
    ID "30B9328C77DD4A77"
-   coords 10.199 7.191 -6.477
+   coords 10.199 7.151 -6.477
   }
   GenericEntity : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
    ID "C8168C483A6E9500"
