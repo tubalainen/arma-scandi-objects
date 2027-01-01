@@ -1,0 +1,43 @@
+StaticModelEntity : "{36334267B8759F86}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  SCR_EditableEntityComponent "{0AC845276E9681FA}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Kräftskivelykta, farbror (crayfish party lantern, old man)"
+    m_Image "{F2BC1824786E1D8F}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Kraftlykta_2.edds"
+    m_aAuthoredLabels {
+     401100 107
+    }
+    m_aAutoLabels {
+     THEME_CULTURAL ENTITYTYPE_OBJECT SIZE_XS
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5348FED0DD57288A}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{9FCF2F4CFF014D5A}" {
+     m_iParentID -1
+     m_Mesh "{7C7BA4196A8EFFBC}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_2.xob"
+     m_Flags 257
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+    SCR_BasePreviewEntry "{06EB101B827E67E7}" {
+     m_iParentID 0
+     m_Mesh "{AADE294D3EBCB1F9}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.xob"
+     m_Flags 0
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0.6 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+ placement none
+}

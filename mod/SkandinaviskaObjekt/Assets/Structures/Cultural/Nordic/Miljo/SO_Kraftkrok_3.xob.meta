@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{B50F46B4D486DAF4}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_3.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{39A370A10784040F}" {
+     SourceMaterial "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+     AssignedMaterial "{FFF13E26C54038E4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kraftkrok_3 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kraftkrok_3 {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kraftkrok_3_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C4BF0AE37B4FCA05}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Glasskiosk.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

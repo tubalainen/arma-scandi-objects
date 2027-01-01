@@ -1,0 +1,97 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{436C109AA599FB09}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlina_Andar.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "MediumDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default {
+     DamageReduction 10
+     DamageThreshold 10
+    }
+   }
+   m_fBaseHealth 200
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{879592DDE4F97769}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{7DE34BCFD465357E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_01.xob" "{E4FDF256C98204EE}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_02.xob" "{93F79ADE3D20EB9E}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_03.xob" "{760154FF8371D233}Assets/Props/Civilian/BenchStreet/dst/BenchStreet_01_dst_04.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{D3A17C5133BB31C3}" {
+     m_Particle "{C436A8D33CE1AA4E}Particles/Props/Dest_Prop_Wood_Small.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity {
+   ID "6D2F14F25B51A8B3"
+   components {
+    MeshObject "{AC13E001A4B13085}" {
+     Object "{6B8185639CBE1325}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlina.xob"
+    }
+    Hierarchy "{E8F56C678ECC274B}" {
+    }
+   }
+   coords 0 0 0
+  }
+  StaticModelEntity : "{2001909B9B381515}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_1.et" {
+   ID "4CC1D66CEDF7F318"
+   components {
+    Hierarchy "{1C392246D0B9399E}" {
+    }
+   }
+   coords 1.86 1.654 0
+  }
+  StaticModelEntity : "{36334267B8759F86}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.et" {
+   ID "21E4AAE2C6412C2D"
+   components {
+    Hierarchy "{4730B5A47C8DD465}" {
+    }
+   }
+   coords 1.02 1.53233 0
+  }
+  StaticModelEntity : "{822B704C2976B27C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_3.et" {
+   ID "581939D3C0491557"
+   components {
+    Hierarchy "{3541AFB8344E2B39}" {
+    }
+   }
+   coords 0.06 1.48018 0
+  }
+  StaticModelEntity : "{CBA3B1ED9234237A}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_4.et" {
+   ID "9DEA4159C15E4D97"
+   components {
+    Hierarchy "{F80E123DF9659E8E}" {
+    }
+   }
+   coords -0.92 1.52257 0
+  }
+  StaticModelEntity : "{F3965DCB51D2F0B4}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_5.et" {
+   ID "423893A3D81EFDB7"
+   components {
+    Hierarchy "{996492D43770167B}" {
+    }
+   }
+   coords -1.8 1.64296 0
+  }
+ }
+}

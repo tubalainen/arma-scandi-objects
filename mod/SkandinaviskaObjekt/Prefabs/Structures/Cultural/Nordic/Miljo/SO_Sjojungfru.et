@@ -1,0 +1,56 @@
+StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statue_base.et" {
+ ID "56ACD1C4DB91DB10"
+ components {
+  MeshObject "{56ACD1C4DC78C87B}" {
+   Object "{8B413467EDD68710}Assets/Structures/Cultural/Nordic/Miljo/SO_Sjojungfru.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
+  }
+  RigidBody "{56ACD1C4D3E9DDF0}" {
+   ResponseIndex "LargeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{616277EFC20B4829}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default : "{53034A066A6C7989}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_BrickWall.conf" {
+     "Kinetic multiplier" 1
+    }
+   }
+   m_fBaseHealth 6000
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{133FC6E67BE12F01}" {
+     m_vOffsetPosition 0 1 0
+     m_ModelPrefabs {
+      "{FEF789CAF91C4974}Assets/Props/Debris/Concrete/FragmentConcrete_dbr_01.xob" "{67E93053E4FB78E4}Assets/Props/Debris/Concrete/FragmentConcrete_dbr_02.xob" "{10E358DB10599794}Assets/Props/Debris/Concrete/FragmentConcrete_dbr_03.xob" "{1724A28A76DF2D57}Assets/Props/Debris/Concrete/FragmentConcrete_dbr_04.xob" "{67E93053E4FB78E4}Assets/Props/Debris/Concrete/FragmentConcrete_dbr_02.xob"
+     }
+     m_fMass 2
+     m_fRandomVelocityLinear 2
+     m_eMaterialSoundType ROCK_SMALL
+    }
+    SCR_ParticleSpawnable "{6DDCCEB6359B1691}" {
+     m_Particle "{BAD5F1D312113A1F}Particles/Props/Dest_Prop_Stone_Medium.ptc"
+    }
+   }
+   m_bDestroyChildrenWhenDestroyed 1
+   m_eMaterialSoundType BREAK_ROCK
+  }
+  RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity {
+   ID "C44CCD65F3B304AE"
+   components {
+    MeshObject "{FA70132913F990F9}" {
+     Object "{3CF3E37BF8A6E06F}Assets/Structures/Cultural/Nordic/Miljo/SO_Sjojungfru_Figur.xob"
+    }
+    Hierarchy "{E2EBAC6A06AE9860}" {
+    }
+   }
+   coords 0 0 0
+  }
+ }
+}

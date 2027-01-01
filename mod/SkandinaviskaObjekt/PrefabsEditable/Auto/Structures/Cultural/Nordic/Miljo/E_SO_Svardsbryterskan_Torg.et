@@ -80,27 +80,4 @@ StaticModelEntity : "{A55C7547AB0C3607}Prefabs/Structures/Cultural/Nordic/Miljo/
   }
  }
  placement none
- {
-  GenericEntity {
-   ID "C6C71694E77E301C"
-   components {
-    Hierarchy "{1CDCC54973A32038}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "412217D2EB661871"
-   components {
-    Hierarchy "{B60C9F43733ADC49}" {
-    }
-   }
-  }
-  GenericEntity {
-   ID "269F5BC40B21BF3B"
-   components {
-    Hierarchy "{6AE638EF05FC05AE}" {
-    }
-   }
-  }
- }
 }

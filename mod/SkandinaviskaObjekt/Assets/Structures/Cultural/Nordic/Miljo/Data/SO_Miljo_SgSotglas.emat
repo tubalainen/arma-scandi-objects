@@ -1,0 +1,11 @@
+MatPBRBasic {
+ ZWrite 0
+ Sort translucent
+ CastShadow 0
+ SurfaceProperties "{3DC7C8A918E3F4A5}Common/Materials/Game/glass.gamemat"
+ BlendMode AlphaBlend
+ OpacityMap "{EB90E25AB7F77F53}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgSotglas_A.edds"
+ BCRMap "{4B93465334A14199}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgSotglas_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

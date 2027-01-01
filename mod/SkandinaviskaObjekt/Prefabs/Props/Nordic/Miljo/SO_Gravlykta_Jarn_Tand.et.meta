@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{890ADD2AC6A6C28D}Prefabs/Props/Nordic/Miljo/SO_Gravlykta_Jarn_Tand.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

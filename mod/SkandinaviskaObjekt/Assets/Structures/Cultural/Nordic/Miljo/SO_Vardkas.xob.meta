@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{47AFA6811E1E402D}Assets/Structures/Cultural/Nordic/Miljo/SO_Vardkas.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1AAD376F30893EB4}" {
+     SourceMaterial "SO_Miljo_SgVardkas_BF92EFA081486472"
+     AssignedMaterial "{BF92EFA081486472}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgVardkas.emat"
+    }
+    MaterialAssignClass "{11A378004F144EEE}" {
+     SourceMaterial "SO_Miljo_VxGras_E43B65A2D3FE88B2"
+     AssignedMaterial "{E43B65A2D3FE88B2}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_VxGras.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Vardkas {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Vardkas {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Vardkas_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{EA270CE454C419FD}Common/Materials/Game/wood.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

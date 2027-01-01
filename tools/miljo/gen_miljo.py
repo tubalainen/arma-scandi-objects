@@ -40,6 +40,11 @@ R = rdb.parse_rdb(wb.Install().game_addons / "data" / "resourceDatabase.rdb")
 ref = lambda p: f"{{{R[p]}}}{p}"
 
 
+def folj(t):
+    """Ger varje barn som är en egen prefab ett Hierarchy om det saknar components. Utan det blir barnet kvar i luften när föräldern tas bort."""
+    return re.sub(r'(  (?:GenericEntity|StaticModelEntity) : "[^"]+" \{\n   ID "(\w+)"\n)(?!   components)', lambda m: f'{m[1]}   components {{\n    Hierarchy "{{{gid("hi:" + m[2])}}}" {{\n    }}\n   }}\n', t)
+
+
 def ut(rel, text, klass):
     f = IN / rel
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +119,7 @@ def stad(bas, pr, barn, metall, tra, LATT):
     inre = barn("Damm_Nackros", "Damm_Vatten", "vatten") + barn("Damm_Nackros", "Damm_Vaxter", "vaxt")
     arv = lambda rel, inre: f'StaticModelEntity : "{egen(rel)}" {{\n ID "56ACD1C4DB91DB10"\n {{\n{inre} }}\n}}\n'
     ut(pr("Damm_Nackros"), arv(pr("Damm_Tom"), inre), ET)
-    ut(pr("Damm_Nacken"), arv(pr("Damm_Nackros"), f'  StaticModelEntity : "{egen(pr("Nacken"))}" {{\n   ID "{gid("id:dammnacken")}"\n   coords 0 .33 -.35\n  }}\n'), ET)
+    ut(pr("Damm_Nacken"), folj(arv(pr("Damm_Nackros"), f'  StaticModelEntity : "{egen(pr("Nacken"))}" {{\n   ID "{gid("id:dammnacken")}"\n   coords 0 .33 -.35\n  }}\n')), ET)
     for n, f in (("Rak", pp), ("Horn", pp), ("Port", pr)):
         ut(f("Hack_" + n), bas("Hack_" + n, 900, stor="MediumDestructible", **TRA), ET)
     for i in range(1, 7):
@@ -184,11 +189,15 @@ def modeller():
     for g in slitage.GRUPP:
         for n, mm in json.loads((F / f"ut_slit_{g}.json").read_text()).items():
             INFO[n]["mats"] = [m for m in mm if m in SLOT.values()]
+    skriv_modeller()
+
+
+def skriv_modeller():
     for n, v in INFO.items():
         rel = f"{A}/SO_{n}.xob"
         shutil.copyfile(F / f"SO_{n}.fbx", IN / A / f"SO_{n}.fbx")
         inv = {s: k for k, s in SLOT.items()}
-        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_", "Vindskydd", "Eldstad", "Ankare", "Milsten", "Langbord", "Brunn", "Syrenbersa", "Bautasten", "Domarsten")) else "")))}"\n    }}\n' for s in v["mats"])
+        rad = "".join(f'    MaterialAssignClass "{{{gid(f"ma:{n}:{inv[s]}")}}}" {{\n     SourceMaterial "{s}"\n     AssignedMaterial "{egen(mrel(inv[s] + ("Mark" if inv[s] in VAXT and n.startswith(("Rabatt", "Blomurna_", "Hack_", "Kyrkogardsmur", "Gravsten", "Gravstaket", "Minneslund", "Damm_", "Vindskydd", "Eldstad", "Ankare", "Milsten", "Langbord", "Brunn", "Syrenbersa", "Bautasten", "Domarsten", "Sjomansminne")) else "")))}"\n    }}\n' for s in v["mats"])
         ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in YTOR.get(n, ("concrete", "metal")))
         geo = "".join(f'    GeometryParam UTM_{n}{s} {{\n     LayerPreset "{l if n not in ("Gardesgard_Grindblad", "Kyrkogrind_Blad") else DORR.get(l, l)}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for s, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
         t = f'MetaFileClass {{\n Name "{egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {n} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
@@ -277,7 +286,8 @@ LJUD = "Sounds/Environment/Ambients2D/Samples/Panned/Environment_River_Slow_LP.w
 AMP = "Sounds/_SharedData/Configs/Amplitude/_SharedData/Amplitude_%s.conf"
 
 
-def prefabar():
+def mall():
+    """Grundprefaben med förstörelse, och skräpbitarna. Används också av gen_e3.py."""
     skrap = lambda k: " ".join(f'"{ref(x)}"' for x in k)
     sten = skrap(f"Assets/Props/Debris/Concrete/FragmentConcrete_dbr_0{i}.xob" for i in (1, 2, 3, 4, 2))
     metall = skrap(f"Assets/Props/Debris/Metal/FragmentMetal_dbr_0{i}.xob" for i in (1, 2, 3, 1))
@@ -325,6 +335,11 @@ def prefabar():
 {extra} }}
 }}
 '''
+    return bas, skrap, metall, tra, LATT
+
+
+def prefabar():
+    bas, skrap, metall, tra, LATT = mall()
     pr = lambda n: f"{P}/SO_{n}.et"
     karta = f'  SCR_MapDescriptorComponent "{{{gid("karta")}}}" {{\n   MainType Fountain\n  }}\n'
     ut(pr("Fontan_01_Torr"), bas("Fontan", 4000, karta), "EntityPrefabResourceClass")
@@ -489,8 +504,8 @@ def residens(bas, pr, barn, metall, tra, LATT):
     if "Svardsbryterskan" in INFO:
         ut(pr("Svardsbryterskan"), bas("Svardsbryterskan", 6000), ET)
         ut(pr("Svardsbryterskan_Hog"), bas("Svardsbryterskan_Hog", 6000), ET)
-        ut(pr("Svardsbryterskan_Torg"), inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP) + "".join(
-            f'  GenericEntity : "{egen(pr("Stralkastare"))}" {{\n   ID "{gid(f"id:steg:ljus{i}")}"\n   coords {x:g} 0 2.62\n   angles 0 {v:g} 0\n  }}\n' for i, (x, v) in enumerate(((-1.7, 147), (1.7, 213))))), ET)
+        ut(pr("Svardsbryterskan_Torg"), folj(inuti(med_barn(bas("Residens_Steg", 9000)), foremal("Svardsbryterskan_Hog", "steg:staty", STEGTOPP) + "".join(
+            f'  GenericEntity : "{egen(pr("Stralkastare"))}" {{\n   ID "{gid(f"id:steg:ljus{i}")}"\n   coords {x:g} 0 2.62\n   angles 0 {v:g} 0\n  }}\n' for i, (x, v) in enumerate(((-1.7, 147), (1.7, 213)))))), ET)
     # golvet är bara mark att gå och köra på: går inte att spränga bort, men en Game Master kan ta bort det
     ut(pr("Residens_Golv"), f'''StaticModelEntity {{
  ID "56ACD1C4DB91DB10"
@@ -549,7 +564,7 @@ TORGET = (("Fontan_02", "Fontan_Granit"), ("Fontan_02_Torr", "Fontan_Granit"), (
           ("Blomurna_Pense", "Blomurna"), ("Blomurna_Pelargon", "Blomurna"), ("Blomurna_Ljung", "Blomurna"), ("Pollare_01", "Pollare"), ("Pollare_01_Kedja", "Pollare_Kedja"))
 PARK = (("Alg_Brons",) * 2, ("Dalahast",) * 2, *((f"Runsten_0{i}",) * 2 for i in (1, 2, 3)), ("Midsommarstang",) * 2, ("Midsommarstang_Kal",) * 2, *((f"Gardesgard_{n}",) * 2 for n in ("Rak", "Horn", "Grind", "Ande_V", "Ande_H", "Kort")),
         *((f"Rabatt_{n}_{k}", f"Rabatt_{n}") for n in ("Rund", "Rak", "Horn", "Ande") for k in ("Var", "Sommar", "Host")))
-s = sys.argv[1]
+s = sys.argv[1] if __name__ == "__main__" else ""
 if s == "pre":
     (F / "mats.json").write_text(json.dumps(SLOT), encoding="utf-8")
 if s == "in":
@@ -560,7 +575,8 @@ if s == "in":
     (T / "matt_rader.txt").write_text("\n".join(rader) + "\n", encoding="utf-8")
     (HERE / "info.json").write_text(json.dumps(INFO, indent=1, sort_keys=True), encoding="utf-8")
     fel = kontroll()
-GF.write_text(json.dumps(G, indent=1, sort_keys=True), encoding="utf-8")
+if s:
+    GF.write_text(json.dumps(G, indent=1, sort_keys=True), encoding="utf-8")
 if s == "in" and fel:
     sys.exit(1)
 if s == "lagg":
@@ -574,4 +590,5 @@ if s == "lagg":
             shutil.copyfile(f, m)
             n += 1
     print("lade", n, "filer i mod")
-print("OK", *sys.argv[1:2])
+if s:
+    print("OK", s)
