@@ -483,16 +483,25 @@ def rester(logg, hus=2):
     print("RESTER efter flytt och rivning:", len(rad), "hus,", fel or "inget av våra kvar", "OK" if len(rad) == hus and not fel else "FEL", flush=True); return len(rad) == hus and not fel
 
 
+def inne(steg):
+    """Stegen när låset redan hålls, av den här processen eller en förälder. "<arbetskopia>:<steg>+<steg>" körs av samma skript i en annan arbetskopia, så att flera grenar provas i samma tur."""
+    fel = 0
+    for s in steg:
+        if ":" in s: m, _, d = s.partition(":"); ok = subprocess.run([K.PY, str(ROOT.parent / m / "tools/feedback/run_wb.py"), "inne", d.replace("+", ",")], cwd=ROOT.parent / m).returncode == 0
+        else: ok = importera() if s == "import" else subprocess.run([K.PY, str(ROOT / "tools/gm/spelbild.py"), "nu", K.SESSION], cwd=ROOT).returncode == 0 if s == "listbild" else kor_mp(s) if s.startswith("mp") else spel(s)
+        print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
+        fel |= not ok
+        if not ok and s == "import": return 1
+    return int(fel)
+
+
 def slot(steg, minuter):
     K.vanta_tur("arende 53: import i egen kopia av modden + bilder och prov, skriver inte i delade mod", minuter); print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         if "armareforger" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout.lower():
             print("spelet eller Workbench kör redan, avbryter"); return 3
         with K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION):
-            for s in steg:
-                ok = importera() if s == "import" else subprocess.run([K.PY, str(ROOT / "tools/gm/spelbild.py"), "nu", K.SESSION], cwd=ROOT).returncode == 0 if s == "listbild" else kor_mp(s) if s.startswith("mp") else spel(s); print("STEG", s, "OK" if ok else "FEL", time.strftime("%H:%M:%S"), flush=True)
-                if not ok and s == "import": return 1
-        return 0
+            return inne(steg)
     finally:
         q = K.WBQ / "queue.txt"; q.write_bytes(b"".join(r for r in q.read_bytes().splitlines(keepends=True) if r.split(b"|")[0].strip() != K.SESSION.encode())); print("WB KLAR", time.strftime("%H:%M:%S"), flush=True)
 
@@ -500,4 +509,7 @@ def slot(steg, minuter):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if sys.argv[1] == "torr": [bygg(s) for s in sys.argv[2].split(",")]
+    elif sys.argv[1] == "inne":
+        if K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION).holder()[1] not in K.wb.ancestor_pids(): raise SystemExit("körs bara inifrån en tur som håller låset")
+        raise SystemExit(inne(sys.argv[2].split(",")))
     else: raise SystemExit(slot(sys.argv[2].split(","), int(sys.argv[3]) if len(sys.argv) > 3 else 30))
