@@ -66,9 +66,9 @@ def foder(r, a, b, z0, z1, pl, dorr=False):
         lada(a - w - .006, b + w + .006, -.05, .034, z1 - .012, z1 + w, FO, .004, adr=0)
         if dorr == "d":                                                                            # täcklister över karmens flisiga kanter, ute och inne
             m = (a + b) / 2
-            for d0, d1, e, mt in ((-.0575, -.049, .656, FO), (-.251, -.2425, .628, "mhlist")):
+            for d0, d1, e, mt in ((-.0575, -.049, .630, FO), (-.251, -.2425, .628, "mhlist")):
                 for s in (-1, 1): lada(*sorted((m + s * e, m + s * (b - a) / 2 - s * .001)), d0, d1, z0 + .02, z1 - .001, mt, .002, adr=2)
-                lada(m - e - .001, m + e + .001, d0, d1, z1 - (.026 if e > .64 else .060), z1 - .002, mt, .002, adr=0)
+                lada(m - e - .001, m + e + .001, d0, d1, z1 - (.040 if mt == FO else .060), z1 - .002, mt, .002, adr=0)
         if not dorr:
             with at(0, 0, z0 - .022, rx=-7): lada(a - w - .015, b + w + .015, -.08, .078, 0, .014, PL_, .002)
         for P, N in (([(a, 0, z0), (a, -T, z0), (a, -T, z1), (a, 0, z1)], (1, 0, 0)), ([(b, 0, z0), (b, -T, z0), (b, -T, z1), (b, 0, z1)], (-1, 0, 0)), ([(a, 0, z1), (b, 0, z1), (b, -T, z1), (a, -T, z1)], (0, 0, -1)), ([(a, 0, z0), (b, 0, z0), (b, -T, z0), (a, -T, z0)], (0, 0, 1))): ruta(P, [(p[0] + p[1], p[2] + p[1]) for p in P], "mhsteg" if dorr and N[2] > 0 else "mhlist", N)
