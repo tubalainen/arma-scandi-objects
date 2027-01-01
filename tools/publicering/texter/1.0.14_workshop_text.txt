@@ -1,0 +1,38 @@
+SUMMARY
+Swedish buildings and props for World Editor and Game Master: 484 objects, from houses, town squares, a church, Systembolaget and police stations to paintings and mailboxes.
+
+DESCRIPTION
+Swedish Objects adds 484 Swedish objects, from complete buildings to the paintings on the wall. The setting is Sweden in the early 2000s.
+
+FOR MAP MAKERS (WORLD EDITOR)
+Add the mod as a dependency and place the prefabs in your world. All prefab names start with SO_, so search for "SO_" in the Resource Browser.
+
+Catalogue (PDF) with the name, size and pictures of every object:
+English: https://github.com/tubalainen/arma-scandi-objects/blob/main/katalog/Swedish_Objects_catalogue_en.pdf
+Swedish: https://github.com/tubalainen/arma-scandi-objects/blob/main/katalog/Swedish_Objects_katalog_sv.pdf
+
+FOR GAME MASTER
+Open the tab "Swedish Objects" in the object list. It has 484 objects, each with a picture and a name in Swedish and English.
+
+WHAT IS INCLUDED
+- Homes: 1960s villas, red wooden houses, apartment block, terraced houses, town houses, garages, sheds
+- Public and commercial: church, school (with or without graffiti), grocery store, Systembolaget, petrol station, railway station with platforms and track, hot dog stand, cafe, preschool with yard, fire station
+- Two police stations, with reception, offices and cells that can be locked. Locks can be picked from the inside.
+- Farm and industry: barn, machine sheds, factory, workshops, transformer and switchgear buildings, two water towers, hunting towers
+- By the sea: fishing sheds, boathouses, rowing boat, four lighthouses, jetty, sea mark, mermaid statue
+- Town and park: five ready-made squares, fountains, statues, market stalls, bandstand, ice cream kiosk, party lanterns, street lamps, benches, flower beds, hedges, churchyard with grave lanterns, maypole, rune stones
+- Outdoors: bus shelters, playground, recycling station, mailboxes, notice boards, flagpoles, milk churn stands, outhouse, beacon pyre, forest troll
+- Indoors: paintings, posters, photo frames, rugs, tiled stoves, Mora clocks, shop shelves and checkouts, police and office furniture
+
+Most buildings are furnished. Some objects are new models, others are new looks for the game's own models.
+
+Expect some bugs. Reports are welcome. No other mods are required.
+
+191. KOMPANIET
+This mod is used in the games of 191. Kompaniet, a Swedish MilSim community for Arma Reforger on PC and console. They play cooperative missions led by Game Masters, with a focus on tactics, teamwork and realism. No previous MilSim experience is needed to join.
+Website: https://kompaniet.org/
+
+SWAF stands for Swedish Armed Forces.
+
+CREDITS
+Paintings: Bruno Liljefors, Carl Larsson, Anders Zorn, Prince Eugen and John Bauer (public domain, via Wikimedia Commons). Swedish police emblem: Koyos, based on "Polisen vapen.svg" by Lokal_Profil, via Wikimedia Commons, CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/), scaled down and placed in signs and posters. Some signs and advertising images were made with AI. The names, logos and emblems of Systembolaget and the police belong to their owners, and the mod is not affiliated with them. Other shop, company and party names are fictional, except on the Arvika festival 2004 poster, which is used with the festival's permission.
