@@ -999,6 +999,36 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - `e3.sh`, `e3s.sh` och `kioskbak.sh` tar inte renderingslåset själva: starta dem alltid genom `python tools\miljo\rendera.py bash …`.
 - Varor och etiketter i kiosken har en egen texturbild (`Glassvaror`), stora släta ytor i den har låg vikt så att etiketterna får bildpunkterna.
 
+### Ljudet vid flytt: kyrkan, moraklockorna och ställverket (ärende 50), löst 2027-01-01
+
+**Lösningen:** `SO_Kyrka_Landsort.et` har en `Offsets`-rad i `StaticSoundComponent`, med läget (0 14 8.7) för händelsen `SOUND_WINDOWSHUTTER_MOVEMENT`. Inget skript och ingen kopia av spelets ljudprojekt behövs. Orsaken var alltså att läget bara stod i ljudprojektet.
+
+Först mätt i Workbench 22:02 till 22:18 (`tools\miljo\ljud_prov.py`). Objektet flyttades 150 m med samma funktion som Game Master använder. Ljuden är för tysta för att mäta, så provet har starkare kopior av spelets ljudprojekt. Högsta nivå (tyst är cirka .006):
+
+| Objekt | Före flytt | Gamla platsen | Nya platsen | Borttaget |
+|---|---|---|---|---|
+| Kyrkan som den är | .114 | .114 | .021 | .007 |
+| Moraklockan (blå) som den är | .484 | .051 | .485 | .006 |
+| Ställverket (långt) som det är | .868 | .059 | .867 | .006 |
+
+- **Kyrkan har felet.** Fönsterluckorna låter kvar på den gamla platsen. När kyrkan tas bort tystnar de.
+- **Moraklockan och ställverket har inte felet.** Ljudet är starkt på den nya platsen. Det svaga på den gamla är troligen den starka provkopian som hörs på 150 m, det är inte provat för sig. Röd och grå klocka har samma ljudkoppling som den blå men är inte mätta.
+- **Trolig orsak, inte bevisad:** klockan och ställverket har ljudets läge i prefaben (`Offsets` i `StaticSoundComponent`). Kyrkan har det bara i spelets ljudprojekt (`offset 0 14 8.7`).
+- Rättningar provade på kyrkan: starta om komponenten (`Deactivate`/`Activate`) hjälper inte. `AudioSystem.PlayEvent` som i `SO_SoundFollowComponent` ger inget ljud alls för händelser av typen Timer. Att lägga ljudkomponenten på ett eget osynligt föremål som byts ut efter en flytt **fungerar**: .115 före, .026 på gamla platsen, .115 på nya, .006 borttaget.
+
+Slutprov 2027-01-01 med den färdiga filen (19:23 till 19:30 i Workbench, `ljud_prov.py slot ljud`). Högsta nivå:
+
+| Kyrkan | Före flytt | Vid ljudets läge | Gamla platsen | Nya platsen | Borttagen eller riven |
+|---|---|---|---|---|---|
+| Som den var | .125 | .103 | .124 | .023 | .007 |
+| Rättad, flyttad 150 m och vriden 90 grader | .131 | .201 | .026 | .107 | .015 |
+| Rättad, riven | .130 | - | - | - | .006 |
+
+- **På server, en klient i taget (19:11 till 19:18):** ljudet var borta från den gamla platsen (.025), kom tillbaka med kyrkan (.125) och tystnade när den togs bort (.011). En klient som kom in efter flytten hörde rätt. Den första klienten hade så starkt bakgrundsljud att den inte går att bedöma.
+- Inga av kyrkans delar blev kvar efter flytt eller borttagning i Game Master, varken på servern eller hos klienterna. Tas grundfilen bort med skript blir delar av inredningen kvar. Det är inte nytt.
+- **Fälla:** `plan.txt` delas av alla prov i `.tmp\miljo`. Skriv den i samma steg som startar provet, annars kör Workbench ett annat provs lista och ger ändå OK.
+- **Fälla:** jämför bara objektets egna delar. Fjärilar, bin och banans linjer kommer och går av sig själva.
+
 ## Granska varje bild själv innan den visas (ägarens regel 2027-01-01)
 
 Gäller alla objekt och alla trådar. Ägarens egna ord:

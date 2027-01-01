@@ -387,9 +387,12 @@ def nat():
 STEG = {"import": imp, "spel": spel, "fps": fps, "ljus": ljus, "nara": nara, "rattat": rattat, "kvar": kvar, "kvall": kvall, "foto": foto, "lista": lista, "nat": nat}
 
 
+TEXT = "miljoobjekt etapp 3 (#17): eget litet addon, skriver inte i mod: "
+
+
 def slot(steg, minuter):
     import subprocess
-    K.vanta_tur("miljoobjekt etapp 3 (#17): eget litet addon, skriver inte i mod: " + "+".join(steg), minuter)
+    K.vanta_tur(TEXT + "+".join(steg), minuter)
     print("MIN TUR", time.strftime("%H:%M:%S"), flush=True)
     try:
         if "armareforger" in subprocess.run(["tasklist"], capture_output=True, text=True, errors="replace").stdout.lower():
