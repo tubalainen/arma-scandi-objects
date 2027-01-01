@@ -105,3 +105,7 @@ STEG = {"skolslojd": {"plats": ["k0 Skola_Tegel 0.5 205 30"], "plan": SLOJDBILD}
 import json as _j, pathlib as _p  # noqa: E402,E401
 _RUM = _j.loads((_p.Path(__file__).with_name("rumkam.json")).read_text(encoding="utf-8"))
 STEG["skolrum"] = {"plats": ["k0 Skola_Tegel 0.5 205 30", "u0 Skola_Tegel_UtanKlotter 0.5 205 30"], "plan": [x for h in "ku" for x in kam(h + "0", h + "_varm", "0 6 40", "0 5 0", 9000) + [y for n_, (a, b) in _RUM.items() for y in kam(h + "0", f"{h}_{n_}", a, b, 2000, 500)]]}
+# det som rättades efter bildgranskningen: två kylskåp, två klotter, korridorerna från andra hållet och rummen runt om
+_NY = {"kyl_n5": ("2.5 2.45 2.9", "3.17 1.75 4.8"), "kyl_s5": ("5.9 2.45 -1.9", "6.44 1.75 -3.66"), "klotter_omkl": ("-15.3 2.5 .9", "-17.1 2.6 -1.24"), "klotter_kl11": ("21.2 5.95 -.9", "22.9 5.75 1.03"),
+       **{f"korr{v}_vast": (f"-23.6 {y} .5", f"-12 {y - .6:g} -.2") for v, y in enumerate((2.5, 5.95, 9.4))}, **{k: v for k, v in _RUM.items() if k in ("v0_N5_a", "v0_N5_b", "v0_S5_a", "v0_S5_b", "v0_korr_1", "v1_korr_4")}}
+STEG["skolny"] = {"plats": ["k0 Skola_Tegel 0.5 205 30", "u0 Skola_Tegel_UtanKlotter 0.5 205 30"], "plan": [x for h in "ku" for x in kam(h + "0", h + "_varm", "0 6 40", "0 5 0", 9000) + [y for n_, (a, b) in _NY.items() for y in kam(h + "0", f"{h}ny_{n_}", a, b, 2000, 500)]]}
