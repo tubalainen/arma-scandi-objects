@@ -8,7 +8,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytec
 import wb, pak, fonster
 ME = "nordic-publik" if sys.argv[1:2] == ["publicera"] else "nordic-publik-prov"; PY = sys.executable; MOD = R / "mod/SkandinaviskaObjekt"; UT = R / ".tmp/publik/SkandinaviskaObjekt"; PACK = R / ".tmp/publik_packad/SkandinaviskaObjekt"; GAMMAL = S / ".tmp/publik_packad/SkandinaviskaObjekt"
 P = L / "prov"; GUID, VARLD = "5A07E57A11D1DB10", "5A07E57A11D1DB11"
-VER = "1.0.13"; ANT = 483; FORRA = "8148216"
+VER = "1.0.14"; ANT = 483; FORRA = "8148216"
 ren = lambda p: p.read_text(encoding="utf-8-sig").replace("\r", "")
 def skriv(p, t): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, encoding="utf-8", newline="\n")
 def sub(*a, env=None):
@@ -87,6 +87,20 @@ def jamfor():
     g = (PACK / "addon.gproj").read_text(encoding="utf-8-sig"); fel += [] if 'TITLE "Swedish Objects"' in g and '"4011137F1A614505"' in g else ["gproj"]
     n = len(list((UT / "PrefabsEditable").rglob("E_*.et"))); fel += [] if n == ANT else [f"E_ {n}"]
     print("JAMFOR", len(ip), "filer, forra", len(i0), "andrade", len(andrad), andrad[:25], round((PACK / "data.pak").stat().st_size / 1e6, 1), "MB fel", len(fel), fel[:12], "sha", sha(), flush=True); return not fel
+
+def mot13():
+    """Jamfor paketet med det provade 1.0.13. Bantningen ska bara gora bilder mindre: inget far forsvinna, ingen bild far vaxa och listan over allt annat som andrats ska lasas igenom."""
+    import struct
+    norm = lambda e: e[0].replace("\\", "/").lower(); (m, o), (m0, o0) = (pak.entries(str(d / "data.pak")) for d in (PACK, L / "ref_1013/SkandinaviskaObjekt"))
+    ny, ga = {norm(e): e for e in o}, {norm(e): e for e in o0}; matt = lambda b: struct.unpack("<II", b[12:20])[::-1]; G = {"mindre": [], "storre": [], "samma storlek": [], "ovrigt": []}
+    for n in sorted(ny.keys() & ga.keys()):
+        a, b = pak.read(m0, *ga[n][1:4]), pak.read(m, *ny[n][1:4])
+        if a == b: continue
+        if n.endswith(".edds"): x, y = matt(a), matt(b); G["mindre" if y[0] * y[1] < x[0] * x[1] else "storre" if y[0] * y[1] > x[0] * x[1] else "samma storlek"].append(f"{n} {x[0]}x{x[1]} -> {y[0]}x{y[1]}")
+        else: G["ovrigt"].append(n)
+    bort, nytt = sorted(ga.keys() - ny.keys()), sorted(ny.keys() - ga.keys())
+    skriv(L / "mot13.txt", "\n".join(f"== {k} {len(v)}\n" + "\n".join(v) for k, v in {**G, "borta": bort, "nya": nytt}.items()))
+    print("MOT13", {k: len(v) for k, v in G.items()}, "borta", len(bort), bort[:10], "nya", len(nytt), "storre", G["storre"][:10], f"{(L / 'ref_1013/SkandinaviskaObjekt/data.pak').stat().st_size / 1e6:.1f} -> {(PACK / 'data.pak').stat().st_size / 1e6:.1f} MB", flush=True); return not bort and not G["storre"]
 
 def gmkopia():
     v = MOD / "Worlds"; v.mkdir(exist_ok=True); f = v / "SO_Test_GM.ent"; shutil.copyfile(S / "mod/SkandinaviskaObjekt/Worlds/SO_Test_GM.ent", f)
@@ -219,12 +233,13 @@ def publicera():
     import urllib.request, random                                  # syns versionen redan behovs inget nytt forsok
     h = urllib.request.urlopen(urllib.request.Request(f"https://reforger.armaplatform.com/workshop/4011137F1A614505?x={random.randint(1, 10**8)}", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
     if f'"version":"{VER}"' in h: print("versionen syns redan pa sidan"); return True
+    if re.search(r"^\s*- \[|X GB", ren(R / f"publicering_{VER}/andringar.txt"), re.M): print("andringar.txt ar inte fardigskriven"); return False
     if not jamfor(): return False
     RP.UT, RP.PACK = UT, PACK; return RP.publicera(VER, str(R / f"publicering_{VER}/andringar.txt")) == 0
 
 def rader(): return [r.lstrip("\ufeff").split("|")[0].strip() for r in Q.read_text(encoding="utf-8-sig", errors="replace").splitlines() if r.strip() and not r.startswith("#")]
 if __name__ == "__main__":
-    if sys.argv[1] in ("torr", "jamfor"): raise SystemExit(not globals()[sys.argv[1]]())
+    if sys.argv[1] in ("torr", "jamfor", "mot13"): raise SystemExit(not globals()[sys.argv[1]]())
     if sys.argv[1] == "doma": f = doma(P / "kor" / sys.argv[2]); print("NAT", "FEL " + "; ".join(f)[:3000] if f else "GODKANT", "sha256", sha(), sys.argv[2], "(omdomd)"); raise SystemExit
     steg = sys.argv[1].split(","); assert all(s in globals() for s in steg); t0 = time.time() - 2
     try:
