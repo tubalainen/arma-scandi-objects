@@ -799,7 +799,8 @@ GenericEntity {
   }
   GenericEntity : "{FF8BD8E8A95DB3D2}Prefabs/Props/Furniture/Fridge_01.et" {
    ID "85EB89E6EFA090DB"
-   coords -4.12 0.121 -1.35
+   coords -3.49 0.121 -1.342
+   angles 0 270 0
   }
   GenericEntity : "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et" {
    ID "B9CB40D68BC2880C"

@@ -18,32 +18,32 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{03DE957D8161212B}Prefabs/Props/Civilian/Notebook_01_Open.et" {
    ID "320AA336318484E5"
-   coords 13.312 1.021 6.065
+   coords 13.312 0.9818 6.065
    angles 0 192 0
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "7880C1B040371F26"
-   coords 12.9 1.02 6.262
+   coords 12.9 0.9665 6.262
    angles 0 220 0
   }
   GenericEntity : "{6B3D1C4288DE5DD2}Prefabs/Props/Civilian/ScrubBrush_01/ScrubBrush_01.et" {
    ID "7D7AF40868CB3548"
-   coords 12.955 1.038 5.938
+   coords 12.955 0.9992 5.938
    angles 0 245 0
   }
   GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
    ID "722489DA67A6D350"
-   coords 13.499 1.021 6.262
+   coords 13.499 0.99 6.262
    angles 0 200 0
   }
   GenericEntity : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
    ID "9302DED54A15F940"
-   coords 12.349 1.12 6.022
+   coords 12.349 1.08 6.022
    angles 0 180 0
   }
   GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
    ID "11C8C0C272F91F13"
-   coords 14.001 1.02 6.116
+   coords 14.001 0.9805 6.116
    angles 0 180 0
   }
   GenericEntity : "{B8BBA7227B4433B6}Prefabs/Props/Furniture/TableWorkshop_01.et" {
@@ -73,7 +73,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C2C1CEA73A4D8779}Prefabs/Props/Civilian/Notebook_01_Stack.et" {
    ID "C9E941233CDE12F7"
-   coords 11.854 1.024 6.341
+   coords 11.854 1.024 6.361
    angles 0 195 0
   }
   GenericEntity : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
@@ -274,6 +274,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   GenericEntity : "{D5C3CF5996B43A27}Prefabs/Props/Civilian/BasketWicker_01.et" {
    ID "62175D3FC7E92EF3"
    coords -0.295 1.177 6.119
+   scale 0.95
    angles 0 180 0
   }
   GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
@@ -449,7 +450,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{84BC93D7A303F53B}Prefabs/Props/Civilian/SodaBottle_01.et" {
    ID "B27166D667F64C65"
-   coords 14.43 1.024 -6.231
+   coords 14.43 1.0108 -6.231
    angles 0 30 0
   }
   GenericEntity : "{34C2F623958FCACE}Prefabs/Props/Civilian/Ashtray_01_Full_clear.et" {
@@ -490,7 +491,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{F549BEF5315D1E81}" {
     }
    }
-   coords 12.62 1.024 6.317
+   coords 12.62 0.9809 6.317
    angles 0 185 0
   }
   GenericEntity : "{BC77A0CE72611DC3}Prefabs/Props/Furniture/Stool_01.et" {
@@ -649,12 +650,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
    ID "880A2B730619F310"
-   coords 16.391 1.72 5.644
+   coords 16.4562 1.72 5.644
    angles 0 270 0
   }
   GenericEntity : "{48552F3E0FAA47B0}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Allemansratten.et" {
    ID "0BA5BE65F1EA6238"
-   coords 14.574 1.77 6.606
+   coords 14.574 2.14 6.7235
    angles 0 180 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
@@ -663,7 +664,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{748354733678270C}" {
     }
    }
-   coords 13.553 1.81 6.606
+   coords 13.173 1.81 6.7489
    angles 0 180 0
   }
   GenericEntity : "{258BA68B972525AA}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_AlgSkogsbryn.et" {
@@ -672,26 +673,30 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{3EE23A6DCBFF1D7E}" {
     }
    }
-   coords 15.016 1.77 -6.808
+   coords 15.016 1.77 -6.898
   }
   GenericEntity : "{3691392D38380317}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Kraftskiva.et" {
    ID "421D876C68DA9D4C"
-   coords 16.391 1.72 5.023
+   coords 16.4496 1.72 5.023
    angles 0 270 0
   }
   GenericEntity : "{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et" {
    ID "104549436079E2B8"
-   coords -14.97 2.02 -6.808
+   coords -13.6 2.02 -6.987
   }
   GenericEntity : "{766F7CA9D709E706}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Glasogon.et" {
    ID "8C7BAA069EDE56EC"
-   coords 5.173 1.92 6.606
+   coords 5.173 1.92 6.7462
    angles 0 180 0
   }
   GenericEntity : "{D51E223FD6EDB039}Prefabs/Props/Furniture/ClockWall_01.et" {
    ID "0D06313404F16E23"
    coords 11.814 2.37 6.47
    angles 0 180 0
+  }
+  GenericEntity : "{90F607672A23411F}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Maskinhall.et" {
+   ID "8E402EE0EE523994"
+   coords 0 0 0
   }
  }
 }

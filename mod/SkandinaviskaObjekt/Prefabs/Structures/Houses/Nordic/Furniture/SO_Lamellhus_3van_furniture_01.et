@@ -76,7 +76,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{3767DF15F3A13CC4}" {
     }
    }
-   coords -1.75 2.14 -2.2
+   coords -1.703 2.14 -2.2
    angles 0 270 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
@@ -85,7 +85,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{9E7F95847E9D99BC}" {
     }
    }
-   coords -1.75 1.95 1
+   coords -1.703 1.95 1
    angles 0 270 0
   }
   GenericEntity : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
@@ -94,7 +94,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{21FC9A7835111F81}" {
     }
    }
-   coords -1.75 2.09 -0.45
+   coords -1.703 2.09 -0.45
    angles 0 270 0
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
@@ -258,7 +258,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{5B06356C4CBD2BAA}" {
     }
    }
-   coords 1.75 2.14 -2.2
+   coords 1.703 2.14 -2.2
    angles 0 90 0
   }
   GenericEntity : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
@@ -267,7 +267,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{0F702381EC2BCBB4}" {
     }
    }
-   coords 1.75 1.95 1
+   coords 1.703 1.95 1
    angles 0 90 0
   }
   GenericEntity : "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et" {
@@ -276,7 +276,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{DFB69D2292B08435}" {
     }
    }
-   coords 1.75 2.09 -0.45
+   coords 1.703 2.09 -0.45
    angles 0 90 0
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
@@ -445,7 +445,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{F160C1BE1D899FA0}" {
     }
    }
-   coords -1.75 5.14 -2.2
+   coords -1.703 5.14 -2.2
    angles 0 270 0
   }
   GenericEntity : "{533F90788440942D}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_BonadSvenskTiger.et" {
@@ -454,7 +454,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{8B82711405EE3C3D}" {
     }
    }
-   coords -1.75 4.95 1
+   coords -1.703 4.95 1
    angles 0 270 0
   }
   GenericEntity : "{C9BCAD0F8D191D00}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTrutenNabb.et" {
@@ -463,7 +463,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{784B4C9C795F2827}" {
     }
    }
-   coords -1.75 5.09 -0.45
+   coords -1.703 5.09 -0.45
    angles 0 270 0
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
@@ -632,7 +632,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{927E390CC5725ED3}" {
     }
    }
-   coords 1.75 5.14 -2.2
+   coords 1.703 5.14 -2.2
    angles 0 90 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
@@ -641,7 +641,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{90BB7EF1B40F54D9}" {
     }
    }
-   coords 1.75 4.95 1
+   coords 1.703 4.95 1
    angles 0 90 0
   }
   GenericEntity : "{6F403B85F8A6FC64}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHallTruten.et" {
@@ -650,7 +650,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{8E78D74EAFF265F9}" {
     }
    }
-   coords 1.75 5.09 -0.45
+   coords 1.703 5.09 -0.45
    angles 0 90 0
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
@@ -814,7 +814,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{6ED7BD1603BD2D3F}" {
     }
    }
-   coords -1.75 8.14 -2.2
+   coords -1.703 8.14 -2.2
    angles 0 270 0
   }
   GenericEntity : "{0D55C9EDC65DBCA7}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Midsommardans.et" {
@@ -823,7 +823,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{4680AB93B45845B0}" {
     }
    }
-   coords -1.75 7.95 1
+   coords -1.703 7.95 1
    angles 0 270 0
   }
   GenericEntity : "{262A871850CA6D4F}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadBortaBra.et" {
@@ -832,7 +832,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{3C4DDB077E50FA4A}" {
     }
    }
-   coords -1.75 8.09 -0.45
+   coords -1.703 8.09 -0.45
    angles 0 270 0
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {
@@ -996,7 +996,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{8C5C9839A9AB56C5}" {
     }
    }
-   coords 1.75 8.14 -2.2
+   coords 1.703 8.14 -2.2
    angles 0 90 0
   }
   GenericEntity : "{69ED7FB1AC845280}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Small_Dalahast.et" {
@@ -1005,7 +1005,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{6B2A449D840EF013}" {
     }
    }
-   coords 1.75 7.95 1
+   coords 1.703 7.95 1
    angles 0 90 0
   }
   GenericEntity : "{F7122C22A679864C}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_BonadHjarterum.et" {
@@ -1014,7 +1014,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{B1400661CDA3A9A1}" {
     }
    }
-   coords 1.75 8.09 -0.45
+   coords 1.703 8.09 -0.45
    angles 0 90 0
   }
   GenericEntity : "{8A6DD31A4FF94E48}Prefabs/Props/Furniture/BedDouble_01.et" {

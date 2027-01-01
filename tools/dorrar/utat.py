@@ -71,6 +71,8 @@ def ladugard(dorr):
 # Rör inte AutoTransform: med 0 hamnar satsen i världens origo (prov 2026-12-28)
 # A_06 och A_07 (toaletterna) likadant: inåt slog bladen i toalettstolarna (ärende 53). Står tvättrummets dörr och A_07 öppna samtidigt är det 0,7 m emellan (mätt i bedom.py: 0,6 m går, 0,9 m inte).
 # Takdörren slår utåt utan vridning: vriden gick bladet genom räcket innanför. Utåt täcker det 0,3 m av trappstegens bredd
+# Tvättrummets dörr slår därför ut i omklädningen (provet 2026-12-31: figuren fastnade mellan de två öppna bladen)
 A_07 = "57132DCB367C87B3"
-FABRIK_VARV = "".join(f'  GenericEntity {{\n   ID "{i}"\n   coords 0 0 0\n   angles 0 180 0\n  }}\n' for i in ("57132DCB367C873A", "57132DCB367C8754", A_07))
+TVATT = "57132DCB367C8775"
+FABRIK_VARV = "".join(f'  GenericEntity {{\n   ID "{i}"\n   coords 0 0 0\n   angles 0 180 0\n  }}\n' for i in ("57132DCB367C873A", "57132DCB367C8754", A_07, TVATT))
 FABRIK_TAK = vand("58C87882DD2714AF", "568AF712D1ABDA6B", -90)

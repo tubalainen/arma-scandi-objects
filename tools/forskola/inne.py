@@ -258,6 +258,9 @@ def torkskap():
     lada(-.297, .297, .562, .587, .075, 1.70, f, .006)
     lada(-.297, .297, .562, .583, 1.71, 1.895, f, .006)
     bild("torkpanel", .10, .5850, 1.80, .24, .136)
+    ror([(.12, .30, 1.90), (.12, .30, 2.16), (.12, .002, 2.16)], .052, "stal", 16, .07)                            # evakueringsröret för den fuktiga luften, in i väggen bakom
+    svarv([(.060, 1.898), (.060, 1.912), (.053, 1.914)], "stal", 16, x=.12, y=.30)
+    lada(.045, .195, 0, .006, 2.085, 2.235, "stal", .002)
     for i in range(7):
         lada(-.22, -.04, .583, .5855, 1.745 + i * .018, 1.752 + i * .018, K_ + "morkgra", 0)
     if form.LOD == 0:                                                                # händer runt handtaget, klistermärken som rivits bort, damm nertill
@@ -267,8 +270,8 @@ def torkskap():
         for s in (-1, 1):
             smuts("jord", (s * .3008, .01, .062), (0, .54, 0), (0, 0, .12), (s, 0, 0), .5, .8)
     ror([(-.25, .587, .95), (-.25, .625, .95), (-.25, .625, 1.25), (-.25, .587, 1.25)], .008, "stal", 10, .02)
-    for i in range(6):
-        lada(-.2, .2, .587, .589, .11 + i * .02, .117 + i * .02, K_ + "ljusgra", 0)
+    for i in range(12):                                                              # luftgaller nertill i dörren
+        lada(-.2, .2, .587, .591, .11 + i * .022, .121 + i * .022, K_ + "morkgra", 0)
 
 
 @sliten("plast", bar=False)

@@ -573,7 +573,8 @@ if door_info:
 
 # ================================================================== prefabs
 FURN_REL = "Prefabs/Structures/Cultural/Nordic/Furniture/SO_Kyrka_Landsort_furniture.et"
-ftxt = head + "".join(b for _, b in kept) + "".join(extra).replace("\n  ", "\n  ") + " }\n}\n"
+sys.path.append(str(Path(__file__).resolve().parents[1] / "feedback")); import grasskydd  # noqa: E402,E702
+ftxt = head + "".join(b for _, b in kept) + "".join(extra).replace("\n  ", "\n  ") + grasskydd.barn("SO_Kyrka_Landsort") + " }\n}\n"
 FURN_REF = write(FURN_REL, ftxt, "EntityPrefabResourceClass")
 
 RUIN_REL = "Prefabs/Structures/Cultural/Nordic/Dst/SO_Kyrka_Landsort_Ruin.et"
