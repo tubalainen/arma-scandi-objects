@@ -11836,6 +11836,14 @@
    "typ": "skyltar som sitter i industrihusen"
   },
   {
+   "namn": "SO_Skylt_Obehoriga",
+   "prefab": "Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et",
+   "guid": "2041AA969B6FF354",
+   "resurs": "{2041AA969B6FF354}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Obehoriga.et",
+   "publik": true,
+   "typ": "skyltar som sitter i industrihusen"
+  },
+  {
    "namn": "SO_Skylt_Rokning",
    "prefab": "Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et",
    "guid": "338A942DE8A21B6C",

@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{91A966B59E9C5039}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok_NMO.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{7F6A4D372443A88D}Configs/System/ResourceTypes/XBOX_ONE/TextureNType.conf" {
   }

@@ -6,9 +6,18 @@ import form
 H_ = Path(__file__).resolve().parent
 _ut = sys.modules.pop("ute", None); sys.path.insert(0, str(H_.parent / "brand")); _s = importlib.util.spec_from_file_location("brandinne", H_.parent / "brand/inne.py"); B = importlib.util.module_from_spec(_s); _s.loader.exec_module(B); sys.path.pop(0); sys.modules.pop("ute", None)
 if _ut: sys.modules["ute"] = _ut
+sys.path.append(str(H_.parents[1] / "forskola/hembok")); import bocker as HB, radio as RADIO  # noqa: E402,E702
 S_, K_, RF, BJ, G_ = "platsvart", "farg:", "rostfri", "bjork", "guld"
 rnd = lambda: form.MOD.rnd.random()
 HEM, STAD = (json.loads((H_ / f).read_text()) for f in ("rutor_hem.json", "rutor.json")); KM = lambda n: "hgraf" if n in HEM else "sgraf" if n in STAD else "tyg" if n.startswith("tyg_") else "grafik"                # vilket material en ruta ligger i
+
+
+def kupad(r, b0, b1, z0, z1, ut, inn, mat, n=8):
+    """Skiva svängd runt z-axeln, framsidan mot +y: b = mått längs bågen vid radien r, ut och inn = avstånd från r."""
+    n = max(2, form.nn(n, 2)); bm = form.bmesh.new()
+    V = [[bm.verts.new((R * sin(b / r), R * cos(b / r), z)) for R, z in ((r + inn, z0), (r + ut, z0), (r + ut, z1), (r + inn, z1))] for b in (b0 + (b1 - b0) * i / n for i in range(n + 1))]
+    for p, q in zip(V, V[1:]): [bm.faces.new((p[k], p[(k + 1) % 4], q[(k + 1) % 4], q[k])) for k in range(4)]
+    bm.faces.new(V[0][::-1]); bm.faces.new(V[-1]); form.bmesh.ops.recalc_face_normals(bm, faces=bm.faces); form.obj(bm, mat, 30, adr=2)
 
 
 def kakelugn(band="bla"):
@@ -23,9 +32,13 @@ def kakelugn(band="bla"):
                 if -.62 < (v - pi / 2 + pi) % (2 * pi) - pi < .62 and i < 3: continue
                 with at((r + .0004) * cos(v), (r + .0004) * sin(v), .13 + i * h, rz=v * 180 / pi - 90): lada(-.0022, .0022, -.004, .0006, .004, h - .004, K_ + "ljusgra", 0)
         svarv([(r - .01, H - .22), (r + .03, H - .20), (r + .055, H - .16), (r + .055, H - .13), (r + .02, H - .11), (r - .02, H - .05), (r - .10, H - .01), (0, H)], K_ + "creme", 28, 40, tat=False)
-        with at(0, r - .035, .32):                                                                     # luckor
-            lada(-.17, .17, 0, .05, -.02, .37, G_, .006); [lada(a, b, .048, .060, .0, .35, G_, .005, adr=2) for a, b in ((-.155, -.004), (.004, .155))]; [klump(x, .070, .18, .011, .011, .011, G_, 0, 1) for x in (-.028, .028)]
-            [ror([(x, .056, .03), (x, .056, .32)], .005, G_, 6) for x in (-.158, .158)]
+        kup = lambda b0, b1, z0, z1, ut, inn, mat, n: kupad(r, b0, b1, z0, z1, ut, inn, mat, n)         # luckor i svart järn, svängda efter ugnen, två centimeter ut från kaklet
+        kup(-.185, .185, .315, .705, .010, -.012, S_, 12); kup(-.150, .150, .300, .312, .006, -.012, G_, 10)
+        for s in (-1, 1):
+            kup(*sorted((s * .002, s * .158)), .342, .678, .017, .008, S_, 6)
+            if form.LOD < 2: kup(*sorted((s * .026, s * .134)), .366, .654, .021, .015, S_, 5)
+            v = s * .016 / r; klump((r + .027) * sin(v), (r + .027) * cos(v), .51, .009, .010, .009, G_, 0, 1)
+            if form.LOD == 0: [kup(*sorted((s * .158, s * .168)), z, z + .035, .019, .008, G_, 2) for z in (.375, .610)]                      # gångjärn
         ror([(0, r - .01, H - .42), (0, r + .02, H - .42)], .014, G_, 10); klump(0, r + .03, H - .42, .018, .010, .018, G_, 0, 1)
     kol(-.38, .38, .02, .78, 0, H, "concrete")
 
@@ -81,8 +94,14 @@ def duk_yta(F_, U_, mat, n, m):
     n, m = form.nn(n, 4), form.nn(m, 1); A = [[F_(i / n, j / m) for j in range(m + 1)] for i in range(n + 1)]; B.remsa(A, mat, U_); B.remsa([[(p[0], p[1], p[2] - .002) for p in r] for r in A], mat, U_, True) if form.LOD == 0 else None
 
 
-def bocker(x0, x1, y0, z, hmax=.27, djup=.19):
-    """Rad böcker med olika höjd, tjocklek och lutning."""
+def bocker(x0, x1, y0, z, hmax=.27, djup=.19, **k):
+    """Rad böcker med titlar på ryggarna (tools\\forskola\\hembok)."""
+    with HB.utan(): gamla_bocker(x0, x1, y0, z, hmax, djup)
+    HB.rad(x0, x1, y0, z, hmax + .004, djup, **k)
+
+
+def gamla_bocker(x0, x1, y0, z, hmax, djup):
+    """Den första versionen. Byggs och kastas: drar samma slumptal som förut, så att resten av modellen inte ändras."""
     x = x0; F = ("rod", "bla", "gron", "brun", "creme", "morkgra", "senap", "gul", "ljusgra")
     if form.LOD > 0: lada(x0, x1, y0, y0 + djup * .9, z, z + hmax * .85, K_ + "brun", 0); return
     while x < x1 - .02:
@@ -104,8 +123,11 @@ def hyllstomme():
 
 
 def hyllsaker():
-    bocker(-.79, -.10, .02, .738, .29), bocker(-.79, -.36, .02, 1.078), bocker(-.55, -.05, .02, 1.438), bocker(.03, .60, .02, .738), bocker(.25, .77, .02, 1.158, .30), bocker(-.79, -.40, .02, 1.818, .20)
-    with at(-.20, .12, 1.078): lada(-.13, .13, -.05, .05, 0, .155, K_ + "rod", .012); lada(-.12, -.02, .049, .054, .02, .135, K_ + "ljusgra", .002); cyl_f(.055, .05, .095, .022, .012, K_ + "creme"), cyl_f(.055, .05, .040, .012, .010, K_ + "creme"); ror([(.10, -.03, .15), (.17, -.03, .40)], .002, RF, 5)
+    bocker(-.79, -.10, .02, .738, .29, svit=True), bocker(-.79, -.36, .02, 1.078), bocker(-.55, -.05, .02, 1.438), bocker(.03, .60, .02, .738), bocker(.25, .77, .02, 1.158, .30), bocker(-.79, -.40, .02, 1.818, .20)
+    with HB.utan():                                                                # den gamla radion: bara för slumpföljden
+        with at(-.20, .12, 1.078): lada(-.13, .13, -.05, .05, 0, .155, K_ + "rod", .012); lada(-.12, -.02, .049, .054, .02, .135, K_ + "ljusgra", .002); cyl_f(.055, .05, .095, .022, .012, K_ + "creme"), cyl_f(.055, .05, .040, .012, .010, K_ + "creme"); ror([(.10, -.03, .15), (.17, -.03, .40)], .002, RF, 5)
+    with at(-.20, .12, 1.078, rz=-4): RADIO.radio()
+    ror([(-.31, .084, 1.2375), (-.10, .070, 1.2375)], .0022, RF, 6); ror([(-.10, .070, 1.2375), (-.094, .0696, 1.2375)], .0034, RF, 8)          # antennen nedfälld på taket
     svarv([(.035, 0), (.05, .02), (.055, .07), (.03, .12), (.022, .15), (.028, .165)], K_ + "bla", 18, x=.13, y=.12, z=1.158); svarv([(.06, 0), (.075, .05), (.072, .055), (.055, .01), (0, .01)], K_ + "gron", 18, x=.40, y=.12, z=1.538, tat=False)
     with at(.62, .10, 1.538, rx=8): lada(-.075, .075, 0, .012, 0, .20, BJ, .002); lada(-.06, .06, .0115, .0135, .015, .185, K_ + "creme", 0); klump(0, .013, .10, .03, .002, .045, K_ + "brun", 0, 1)
     ljusstake(.22, .12, 1.878), ljusstake(.36, .12, 1.878, .8)
@@ -151,7 +173,7 @@ def mj_kudde(x, y, z, a, b, h, e, lut=0, rz=0):
 
 
 def golvlampa():
-    svarv([(.13, 0), (.135, .008), (.12, .02), (.02, .03)], G_, 24); ror([(0, 0, .02), (0, 0, 1.36)], .010, G_, 10); a, b, c, d = form.R["t_ros"]; n = form.nn(24, 8)
+    svarv([(.13, 0), (.135, .008), (.12, .02), (.02, .03)], G_, 24); ror([(0, 0, .02), (0, 0, 1.475)], .010, G_, 10); [ror([(0, 0, 1.47), (.135 * cos(v), .135 * sin(v), 1.47)], .003, G_, 6) for v in (.3, 2.394, 4.489)]; a, b, c, d = form.R["t_ros"]; n = form.nn(24, 8)
     for h in (0, 1): B.remsa([[((.20 - .09 * v) * cos(pi * (u + h)), (.20 - .09 * v) * sin(pi * (u + h)), 1.28 + .26 * v) for v in (0, .5, 1)] for u in (i / (n // 2) for i in range(n // 2 + 1))], "sgraf", lambda u, v: (a + (c - a) * (.02 + .96 * u), b + (d - b) * (.3 + .4 * v)))
     klump(0, 0, 1.40, .04, .04, .055, "lyse"); kol(-.06, .06, -.06, .06, 0, 1.5, "metal")
 

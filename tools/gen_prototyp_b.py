@@ -57,6 +57,8 @@ import riktning  # noqa: E402
 
 def write(rel: str, text: str, guid: str, cls: str) -> str:
     text = riktning.prefab(rel, text)                       # framsidan mot +Z (pilen)
+    import sys as _s; _s.path.append(str(Path(__file__).resolve().parent / "vaggsaker")); import ratta  # noqa: E401,E702
+    text = ratta.satt(rel, text)                             # rättade lägen för tavlor
     (MOD / rel).parent.mkdir(parents=True, exist_ok=True)
     _put(MOD / rel, text)
     _put(MOD / (rel + ".meta"), meta(rel, guid, cls))

@@ -3,13 +3,13 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{E4A0E9ECD69686C7}" {
+     SourceMaterial "SO_Fsk_hembok_85A5D66F1D4B5A97"
+     AssignedMaterial "{85A5D66F1D4B5A97}Assets/Props/Nordic/Forskola/Data/SO_Fsk_hembok.emat"
+    }
     MaterialAssignClass "{83727ADB250D5A2D}" {
      SourceMaterial "SO_Bst_lyse_A8D9DAC940933B63"
      AssignedMaterial "{A8D9DAC940933B63}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_lyse.emat"
-    }
-    MaterialAssignClass "{D2ACBF0BA494893D}" {
-     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
-     AssignedMaterial "{2546AD6FA87A06A5}Assets/Structures/Services/Nordic/Brandstation/Data/SO_Bst_pmobel.emat"
     }
     MaterialAssignClass "{F5B3461CF6BB8890}" {
      SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
@@ -18,10 +18,6 @@ MetaFileClass {
     MaterialAssignClass "{37C7575430527F9B}" {
      SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
      AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
-    }
-    MaterialAssignClass "{F687CF1F1B951A78}" {
-     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
-     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
     }
     MaterialAssignClass "{AEFD8DE4FD456426}" {
      SourceMaterial "SO_Stad_guld_139634349764305F"

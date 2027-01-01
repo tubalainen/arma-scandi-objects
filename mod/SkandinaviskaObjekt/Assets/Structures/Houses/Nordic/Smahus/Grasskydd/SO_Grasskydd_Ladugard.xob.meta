@@ -1,0 +1,30 @@
+MetaFileClass {
+ Name "{C2D3197AEED1EAC2}Assets/Structures/Houses/Nordic/Smahus/Grasskydd/SO_Grasskydd_Ladugard.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{1690E0B0B33D1747}" {
+     SourceMaterial "SO_Carport_Slab"
+     AssignedMaterial "{59A06200914B79AD}Assets/Structures/Houses/Nordic/Smahus/Carport/Data/SO_Carport_Slab.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Grasskydd_Ladugard {
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -233,6 +233,6 @@ def stadshus(W=2048, H=1240):
 
 
 if __name__ == '__main__':
-    dalahast().save(f'{OUT}/egen_dalahast.png')
+    import dalahast_motiv; dalahast_motiv.motiv().save(f'{OUT}/egen_dalahast.png')          # dalahast() ovan är den gamla, kantiga
     stadshus().save(f'{OUT}/egen_stadshuset.png')
     print('ok')

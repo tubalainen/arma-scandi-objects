@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{52D90BE008B60F4F}Assets/Structures/Services/Nordic/Statligt/Data/SO_Bolag_InredB_NMO.edds"
  Configurations {
   TIFFResourceClass PC : "{A968DA7F9A1E3A3E}Configs/System/ResourceTypes/PC/TextureNType.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "2048"
   }
   TIFFResourceClass XBOX_ONE : "{7F6A4D372443A88D}Configs/System/ResourceTypes/XBOX_ONE/TextureNType.conf" {
   }

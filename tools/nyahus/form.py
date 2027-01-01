@@ -494,7 +494,7 @@ def glesa(F, namn):
     return ut
 
 
-RENT = ("p", "s_", "glas", "spegel", "sgraf", "grafik", "ngraf", "hgraf", "fgraf", "tyg", "larm", "vaxt", "gummi", "lyse", "lek", "slit", "tapet", "golv", "guld", "nnat")      # tyg, bilder, glas, växter och annat som har eget slitage
+RENT = ("hembok", "barnplagg", "p", "s_", "glas", "spegel", "sgraf", "grafik", "ngraf", "hgraf", "fgraf", "tyg", "larm", "vaxt", "gummi", "lyse", "lek", "slit", "tapet", "golv", "guld", "nnat")      # tyg, bilder, glas, växter och annat som har eget slitage
 
 
 def bruk(alla, namn):

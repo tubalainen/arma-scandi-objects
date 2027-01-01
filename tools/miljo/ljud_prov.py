@@ -59,6 +59,8 @@ def bygg():
     L = ["12000 ut", "1500 tid 12", "3000 vader Clear", "500 vind 0", "6000 plats T1 %d %d" % E.HART, "8000 mark T1 2 1.7 4 0 1 0", f"300 rest tomt {x0} {z0}", f"300 rest tomt_nya {x0 + LANGT} {z0}"]
     x, y, z = (float(q) for q in SAK["kyrka"][4].split())
     for k, (r, slut) in PROV.items():
+        if k in os.environ.get("UTAN", "").split(","):
+            continue
         def lyssna(vad, px, py, pz):
             L.extend([f"300 mark T1 {px} {py} {pz} {px} {py} {pz - 5}", f"200 fps {k}|{vad}|17", "17000 fps vantar"])
         L += ["300 plats T1 %d %d" % E.HART, f"1500 stall T1 0 {r}"]
@@ -107,7 +109,12 @@ def server():
     namn = lambda n: re.search(r'Name "([^"]+)"', K.ren(K.SRC / f"Prefabs/Prov/SO_{n}.et.meta"))[1]
     K.skriv(K.SRC / "Scripts/Game/SO_MiljoProv.c", (K.HERE / "SO_LjudServer.c").read_text(encoding="utf-8").replace("@GM@", namn("kyrka_ny")).replace("@GRUND@", namn("kyrka_grund")))
     K.PACKAD, K.BESOK = ut.parent, [("klient1", []), ("klient2", ["-soRiv"]), ("klient3", ["-soEfter"])]
-    bra = K.nat()
+    return jamfor(K.nat())
+
+
+def jamfor(bra):
+    """Går också att köra i efterhand på det senaste serverprovets loggar."""
+    K.BESOK = [("klient1", []), ("klient2", ["-soRiv"]), ("klient3", ["-soEfter"])]
     bas = max((K.TMP / "kor").iterdir(), key=lambda p: p.stat().st_mtime)
     S, ok = {}, True
     for p in sorted(bas.iterdir()):
@@ -121,7 +128,7 @@ def server():
     for (sida, nar), V_ in S.items():
         for D in map(bar, V_):
             vill = kyrka if nar.startswith("ute") else {}
-            fel = {a: (D.get(a, 0), vill.get(a, 0)) for a in {*D, *vill} if D.get(a, 0) != vill.get(a, 0)}
+            fel = {a: (D.get(a, 0), vill.get(a, 0)) for a in kyrka if D.get(a, 0) != vill.get(a, 0)}      # bara kyrkans egna delar: fjärilar, bin och banans linjer kommer och går av sig själva
             print("LISTA", sida, nar, sum(D.values()), "skillnad", fel or 0, flush=True)
             ok &= not fel or nar == "borttagen_3"                            # grundfilens inredning sitter inte fast i huset, så var det före ärendet också
     for n, _ in K.BESOK:
@@ -157,9 +164,11 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if sys.argv[1] == "tabell":
         tabell(*sys.argv[2:4])
+    elif sys.argv[1] == "jamfor":
+        print("SERVER", "OK" if jamfor(True) else "FEL")
     elif sys.argv[1] == "bygg":
         bygg()
     else:
-        E.TEXT = "kyrkans ljud vid flytt (#50), efter slappet: en start i Workbench, sedan server utan fonster med en klient i taget, skriver inte i mod: "
-        E.STEG.update(ljud=lambda: K.spel(rensa=False), server=server)
+        E.TEXT = "kyrkans ljud vid flytt (#50), omprov av enklare rattning: en start i Workbench, sedan server utan fonster med en klient i taget, skriver inte i mod: "
+        E.STEG.update(ljud=lambda: (bygg(), K.spel(rensa=False))[1], server=server)
         raise SystemExit(E.slot(sys.argv[2].split(","), int(os.environ.get("MIN", 25))))

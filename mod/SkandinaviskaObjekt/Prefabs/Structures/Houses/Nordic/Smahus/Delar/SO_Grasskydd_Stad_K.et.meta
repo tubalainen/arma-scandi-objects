@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4E2DAEA0D1352063}Prefabs/Structures/Houses/Nordic/Smahus/Delar/SO_Grasskydd_Stad_K.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

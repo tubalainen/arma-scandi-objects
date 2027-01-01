@@ -3,6 +3,8 @@ GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Pro
  components {
   MeshObject "{5872F0EB7FA40561}" {
    Object "{59C11C5CFC794639}Assets/Props/Nordic/Utemiljo/SO_Lek_Sandlada.xob"
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
   }
   RigidBody "{5872F0EB7DFB5A9D}" {
    ResponseIndex "MediumDestructible"

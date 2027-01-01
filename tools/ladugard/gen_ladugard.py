@@ -467,8 +467,9 @@ for t in bad:
 
 # ------------------------------------------------------------------ prefabs, lager, bilder
 if eg:
+    sys.path.append(str(HERE.parent / "feedback")); import grasskydd          # inget gräs genom golvet
     fr = write(f"{P}/Furniture/SO_Ladugard_01_furniture.et", 'GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_base.et" {\n'
-               f' ID "{gid("id:furn")}"\n {{\n{"".join(items)} }}\n}}\n', "EntityPrefabResourceClass")
+               f' ID "{gid("id:furn")}"\n {{\n{"".join(items)}{grasskydd.barn("SO_Ladugard_01")} }}\n}}\n', "EntityPrefabResourceClass")
     kids.append(child("GenericEntity", fr, "furnchild", (0, 0, 0)))
     xg = re.search(r'Name "\{([0-9A-F]{16})\}', xmeta).group(1)
     # ruinen (ruin.py): läggs på plats av rivningen och ligger kvar
