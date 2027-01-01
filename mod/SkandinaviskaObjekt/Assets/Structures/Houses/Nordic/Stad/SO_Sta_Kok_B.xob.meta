@@ -3,6 +3,10 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{0F14155315A41004}" {
+     SourceMaterial "SO_Fsk_hembok_85A5D66F1D4B5A97"
+     AssignedMaterial "{85A5D66F1D4B5A97}Assets/Props/Nordic/Forskola/Data/SO_Fsk_hembok.emat"
+    }
     MaterialAssignClass "{8FC80347E56A9F1E}" {
      SourceMaterial "SO_Bst_glas_DABB2869BFDD519B"
      AssignedMaterial "{0B8C2C6ABF80B7E4}Assets/Structures/BuildingsParts/Windows/Data/window_glass.emat"

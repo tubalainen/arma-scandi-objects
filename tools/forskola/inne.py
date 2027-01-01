@@ -132,17 +132,27 @@ def matbord():
 PLAGG = {}
 
 
-def ytterplagg(namn, x, y, z, rz=0., spegla=False):
+def rak(n, g):
+    """Hörnets ljusriktning i djupa veck vrids mot ytan tills den pekar åt samma håll som den."""
+    for _ in range(12):
+        if n.normalized().dot(g) >= .25: break
+        n = n.normalized() + g * .3
+    return n.normalized()
+
+
+def ytterplagg(namn, x, y, z, rz=0., spegla=False, djup=None):
     """Barnplagg ur barnplagg\\plagg.npz (sytt i barnstorlek, hängt med tygsimulering, atlasen SO_Fsk_Barnplagg). Hanken på kroken i x, y = väggen, z = kroken."""
     if not PLAGG: import numpy as np; PLAGG.update(np.load(_P(__file__).resolve().parent / "barnplagg/plagg.npz"))
     m = -1 if spegla else 1; P, U, N = (PLAGG[f"{namn}|{k}{form.LOD}"].astype(float).tolist() for k in "PUN"); krok(x, y, z)
+    if djup:                                                                     # stövlar framför: nederdelen trycks in mot väggen
+        d_ = max(v[1] for t in P for v in t if v[2] < -.20); P = [[(a, b_ * (1 - min(1, max(0, (-.08 - c) / .12)) * max(0, 1 - djup / d_)), c) for a, b_, c in t] for t in P]
     with at(x, y, z, rz=rz):
         X = form.T[-1]; R3 = X.to_3x3().normalized(); Ri = R3.transposed()
         for p, u, n in zip(P, U, N):
             if spegla: p, u, n = p[::-1], u[::-1], n[::-1]
             q = [X @ Vector((m * a, b_, c)) for a, b_, c in p]; g = (q[1] - q[0]).cross(q[2] - q[0])
             if g.length < 1e-10 or (Ri @ g.normalized()).y < -.55: continue                                       # ryggen mot väggen syns aldrig
-            form.MOD.fardiga.append(([form.E(v) for v in q], [tuple(k) for k in u], form.E(g.normalized()), "barnplagg", (form.LOD,), [form.E(R3 @ Vector((m * a, b_, c))) for a, b_, c in n]))
+            form.MOD.fardiga.append(([form.E(v) for v in q], [tuple(k) for k in u], form.E(g.normalized()), "barnplagg", (form.LOD,), [form.E(rak(R3 @ Vector((m * a, b_, c)), g.normalized())) for a, b_, c in n]))
 
 
 def krok(x, y, z):
@@ -256,9 +266,9 @@ def kapprad(n0, tom=()):
         r = k % 4
         mat = ("tyg:galonbla", "tyg:rott", "tyg:senap", "tyg:galongron", "tyg:rott", "tyg:blatt")[k % 6]
         with HB.utan(): jacka(x + (-.008, .008)[k % 2], .10, .80, mat, .37 + .03 * (k % 2), k % 3 == 0)          # den första versionen: byggs och kastas, för slumpföljdens skull
-        ytterplagg(("Vinterjacka", "Galonjacka2", "Fleecetroja", "Skaljacka_barn2", "Galonjacka", "Vinterjacka2", "Skaljacka_barn", "Fleecetroja2")[k * 3 % 8], x, .012, .785, (0, 4, -3, 2, -5)[k * 2 % 5], k // 8 % 2 == 1)
+        ytterplagg(("Vinterjacka", "Galonjacka2", "Fleecetroja", "Skaljacka_barn2", "Galonjacka", "Vinterjacka2", "Skaljacka_barn", "Fleecetroja2")[k * 3 % 8], x, .012, .785, (0, 4, -3, 2, -5)[k * 2 % 5], k // 8 % 2 == 1, .145 if r == 0 else None)
         if r == 0:
-            stovel(x - .05, .16, .309, "gron", 4), stovel(x + .045, .165, .309, "gron", -6)
+            stovel(x - .05, .228, .309, "gron", 4), stovel(x + .045, .233, .309, "gron", -6)
         elif r == 1:
             sko(x - .045, .2, .158, "bla", 3), sko(x + .035, .205, .158, "bla", -4)
         elif r == 2:

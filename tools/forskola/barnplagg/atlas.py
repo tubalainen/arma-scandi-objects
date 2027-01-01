@@ -21,6 +21,7 @@ for v in ("", "2"):
         lagg(n, v, (50, 1626, 560, 2044) if n != "Fleecetroja" else (50, 1910, 510, 2044), j % 6 * 320, 1400 + j // 6 * 262, .61); j += 1
 for k, (n, c) in enumerate([(n + v, FARG[n][i][0]) for i, v in enumerate(("", "2")) for n in N_]):          # insidan: samma tyg, mörkare. Ett avvikande foder lyste igenom i täta veck
     x, y = 4 + k * 150, 1930 - 16; yy, xx = np.mgrid[0:130, 0:146]; q = gaussian_filter(br.normal(size=(130, 146)), .8); C[y:y + 130, x:x + 146] = (np.array(c, float) * .8)[None, None] * (1 + .05 * q / q.std() + .05 * np.sin((xx + yy) * 1.4))[..., None]; FODER[n] = (x, y)
+C = 255 * (C.clip(0, 255) / 255) ** .84          # facken är skuggiga: ljusare mellantoner, samma kulör
 z = np.sqrt(np.clip(1 - ((N * 2 - 1) ** 2).sum(-1), 0, 1)); ao8 = ((.42 + .58 * AO.clip(0, 1)) * 255).astype("uint8"); n8 = (N.clip(0, 1) * 255 + .5).astype("uint8")
 for a, b in (("BCR", np.dstack([C.clip(4, 214).astype("uint8"), MA.clip(90, 250).astype("uint8")])), ("NMO", np.dstack([n8, np.zeros((S, S), "uint8"), ao8]))): Image.fromarray(b, "RGBA").save(UT / f"SO_Fsk_Barnplagg_{a}.tif", compression="tiff_lzw")
 Image.fromarray(C.clip(4, 214).astype("uint8")).save(M / "atlas.png"); ut = {}

@@ -14,6 +14,6 @@ for mapp in sys.argv[1:]:
         R = dict(re.findall(r'SourceMaterial "([^"]+)"\n\s*AssignedMaterial "([^"]+)"', t)); bort = set(R) - finns; nya = finns - set(R)
         for x in bort: t, k = re.subn(r' *MaterialAssignClass "\{\w+\}" \{\n\s*SourceMaterial "' + re.escape(x) + r'"\n[^\n]*\n\s*\}\n', "", t); assert k == 1, x
         for x in sorted(nya):
-            n = x[7:].rsplit("_", 1)[0]; assert n in ("hembok", "barnplagg"), (f.name, x); t = t.replace("   MaterialAssigns {\n", f'   MaterialAssigns {{\n    MaterialAssignClass "{{{gid(f"ma:{f.stem[3:]}:{n}")}}}" {{\n     SourceMaterial "{x}"\n     AssignedMaterial "{{{x.rsplit("_", 1)[1]}}}{D}/SO_Fsk_{n}.emat"\n    }}\n', 1)
+            n = x[7:].rsplit("_", 1)[0]; assert n in ("hembok", "barnplagg", "slit2"), (f.name, x); t = t.replace("   MaterialAssigns {\n", f'   MaterialAssigns {{\n    MaterialAssignClass "{{{gid(f"ma:{f.stem[3:]}:{n}")}}}" {{\n     SourceMaterial "{x}"\n     AssignedMaterial "{{{x.rsplit("_", 1)[1]}}}{D}/SO_Fsk_{n}.emat"\n    }}\n', 1)
         skriv(mf, t.replace("\n", nl)); print(f.stem, "nya platser", sorted(nya), "borttagna", sorted(bort))
 GF.write_text(json.dumps(G, indent=1, sort_keys=True))

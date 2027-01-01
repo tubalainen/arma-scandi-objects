@@ -3,6 +3,14 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
+    MaterialAssignClass "{61FC2FAA11B44962}" {
+     SourceMaterial "SO_Fsk_slit2_BD7B7D7FD14C1230"
+     AssignedMaterial "{BD7B7D7FD14C1230}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit2.emat"
+    }
+    MaterialAssignClass "{E7DEBC7B626E8D96}" {
+     SourceMaterial "SO_Fsk_barnplagg_048A3F74D2106F67"
+     AssignedMaterial "{048A3F74D2106F67}Assets/Props/Nordic/Forskola/Data/SO_Fsk_barnplagg.emat"
+    }
     MaterialAssignClass "{39B33683CBA105C1}" {
      SourceMaterial "SO_Fsk_bjork_110DD59CB7CA44F9"
      AssignedMaterial "{110DD59CB7CA44F9}Assets/Props/Nordic/Forskola/Data/SO_Fsk_bjork.emat"
@@ -30,10 +38,6 @@ MetaFileClass {
     MaterialAssignClass "{1B54E0A4F79467EC}" {
      SourceMaterial "SO_Fsk_stick_gul_410BE93A2E86F96D"
      AssignedMaterial "{410BE93A2E86F96D}Assets/Props/Nordic/Forskola/Data/SO_Fsk_stick_gul.emat"
-    }
-    MaterialAssignClass "{B6287660BE04D1FA}" {
-     SourceMaterial "SO_Fsk_tyg_8A52CD0DEBF743E1"
-     AssignedMaterial "{8A52CD0DEBF743E1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_tyg.emat"
     }
    }
    MeshParams {
