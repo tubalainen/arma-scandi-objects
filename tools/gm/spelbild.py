@@ -47,7 +47,7 @@ def forbered(namn):
         o, mark = obj[n], plan + HOJD.get(n, 0)
         b, yaw = m[o["res"]], R.YAW.get(n, o["yaw"]) % 360
         lo, hi = list(b["mins"]), list(b["maxs"])
-        lo[1], d = max(lo[1], 0.0), (-0.5, -0.25, 0.86)
+        lo[1], d = lo[1] if n in HOJD else max(lo[1], 0.0), (-0.5, -0.25, 0.86)          # upplyft föremål: hela syns
         if o["typ"] == "matta":
             d = (-0.35, -0.75, 0.86)
         if "_Rabatt_" in n:                                 # måttet är bara stenkanten: räkna med blommorna, och se dem lite uppifrån
