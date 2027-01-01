@@ -10,7 +10,7 @@ RUM = {"N1": (-26.08, -19.71), "N2": (-19.51, -13.43), "N3": (-13.22, -6.62), "N
        "S1": (-9.69, -6.62), "S2": (-6.42, -3.34), "S3": (-3.14, -.07), "S4": (.13, 3.20), "S5": (3.40, 6.47), "S6": (6.67, 9.75), "KL": (13.22, 22.84), "MT": (23.04, 26.13)}
 RUM0 = {"N5": (.17, 3.20), "MATSAL": (3.40, 9.79)}                                 # bottenvåningen: serveringsrum och matsal, entrén tar resten av N6
 # dörrar: gångjärn (x, z), bladets riktning stängt, öppningens riktning; alla slår in i rummet
-BL = .93
+BL = 1.315                                                                         # bladets verkliga bredd; karmen och listerna går .15 utanför på var sida
 DORR = {"N1": (-20.597, 1.24, -1, 0, 0, 1), "N2": (-18.636, 1.24, 1, 0, 0, 1), "N3": (-7.506, 1.24, -1, 0, 0, 1), "N4": (-5.546, 1.24, 1, 0, 0, 1), "N5": (5.584, 1.24, -1, 0, 0, 1), "N6": (7.546, 1.24, 1, 0, 0, 1),
         "N7": (18.676, 1.24, -1, 0, 0, 1), "N8": (20.636, 1.24, 1, 0, 0, 1), "S1": (-7.5, -1.46, -1, 0, 0, -1), "S3": (-.955, -1.46, -1, 0, 0, -1), "S4": (1.006, -1.46, 1, 0, 0, -1), "S6": (7.552, -1.46, 1, 0, 0, -1),
         "S2": (-3.341, -2.08, 0, -1, -1, 0), "S5": (3.391, -2.08, 0, -1, 1, 0), "MT": (23.03, -1.98, 0, -1, 1, 0), "KL": (18.682, -1.46, -1, 0, 0, -1)}
@@ -102,7 +102,7 @@ class Skola:
                 l = helst + s * k * .05; q = self.v(f, r, n, sida, l, h, prova=True); u, w = (q[0], q[1]) if sida in "NS" else (q[4], q[5])
                 if u < lo + .06 or w > hi - .06 or not self.ledig(f, q):
                     continue
-                if any(min(x, x + dx * BL) - .16 < q[1] and q[0] < max(x, x + dx * BL) + .16 and min(z, z + dz * BL) - .16 < q[5] and q[4] < max(z, z + dz * BL) + .16 for x, z, dx, dz, ux, uz in self.dorrar(f)):
+                if any(min(x, x + dx * BL) - (.18 if dx else .3) < q[1] and q[0] < max(x, x + dx * BL) + (.18 if dx else .3) and min(z, z + dz * BL) - (.18 if dz else .3) < q[5] and q[4] < max(z, z + dz * BL) + (.18 if dz else .3) for x, z, dx, dz, ux, uz in self.dorrar(f)):
                     continue
                 return self.v(f, r, n, sida, l, h)
         if krav:
@@ -129,12 +129,12 @@ class Skola:
         if stor:
             self.v(f, r, "Skapbank", "Ö", -5.76); self.o(f, r, "Kateder", 14.75, -5.65, 90); kol = [(-6.17, (16.0, 17.3, 18.6, 19.9)), (-4.11, (16.0, 17.3, 18.6, 19.9)), (-2.05, (15.35, 16.4, 19.25, 20.35))]
         else:
-            self.o(f, r, "Kateder", t + s * 1.15, 3.76, 90 if s > 0 else 270); rader = [t + s * (2.58 + 1.2 * i) for i in range(3)]; kol = [(4.0, rader), (1.95, rader)]
+            self.o(f, r, "Kateder", t + s * 1.15, 3.76, 90 if s > 0 else 270); rader = [t + s * (2.63 + 1.17 * i) for i in range(3)]; kol = [(4.0, rader), (2.03, rader[1:])]                                # ingen bänk närmast dörren: man ska komma rakt in
         for z, xs in kol:
             for x in xs:
                 self.o(f, r, self.r.choice(bank), x + self.r.uniform(-.035, .035) * (1 - .7 * stor), z + self.r.uniform(-.05, .05) * (not stor), yaw_e + self.r.uniform(-3.5, 3.5) * (1 - .6 * stor))          # raderna är aldrig helt raka
         self.platser[nr] = 2 * sum(len(x) for z, x in kol)
-        zb = -4.25 if stor else 2.72 if r in ("N1", "N8") else 3.07; self.v(f, r, "Bokhylla_Lag", bak, zb); hy = EGNA["SO_Skola_Bokhylla_Lag"][4]
+        zb = -4.25 if stor else 2.58 if r in ("N1", "N8") else 3.07; self.v(f, r, "Bokhylla_Lag", bak, zb); hy = EGNA["SO_Skola_Bokhylla_Lag"][4]
         self.v(f, r, extra, bak, zb + self.r.choice((-.25, .25)), hy, luft=.03)
         self.tavla(f, r, "Blad_Regler", "N" if stor else "S", x0 - s * .9 if stor else x0 + s * 1.6)
         if nr % 2:
@@ -156,20 +156,20 @@ class Skola:
         r = "N4"; b = S.m(f, r, "Desk_01_short", -2.5, 3.55, 270); S.m(f, r, "ChairOffice_01", -1.72, 3.6, 270); S.o(f, r, "Computer_E_01_on", -2.35, 3.9, 80, .907); S.o(f, r, "PhoneTable_01_grey", -2.4, 2.95, 270, .907)
         S.v(f, r, "CabinetCardFile_01_grey", "Ö", 1.75); S.v(f, r, "CabinetCardFile_01_grey", "Ö", 2.25); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", 4.45); S.v(f, r, "Chair_03_grey", "V", 3.2); S.v(f, r, "Chair_03_grey", "V", 3.85); S.v(f, r, "PlantRoom_02", "V", 4.55)
         S.tavla(f, r, "Blad_Schema", "S", -2.9)
-        r = "N5"; S.m(f, r, "Serveringsdisk", 1.25, 2.79, 180); S.v(f, r, "Stove_01", "N", .53); S.v(f, r, "Fridge_01", "N", 2.79); S.tavla(f, r, "Blad_Matsal", "V", 1.8)
+        r = "N5"; S.m(f, r, "Serveringsdisk", 1.25, 2.96, 180); S.v(f, r, "Stove_01", "N", .53); S.v(f, r, "Fridge_01", "Ö", 4.45); S.tavla(f, r, "Blad_Matsal", "V", 1.8)
         r = "MATSAL"
         for i, x in enumerate((4.42, 6.58, 8.74)):
             S.m(f, r, "Matbord_" + "ABA"[i], x, FRI - .905, 90)
         S.v(f, r, "Dresser_01", "S", 6.75); S.v(f, r, "SO_Fsk_Serveringsvagn", "Ö", 1.95); S.tavla(f, r, "SO_Fsk_Matsedel", "S", 6.4); S.tavla(f, r, "Blad_Matsal", "S", 7.2); S.tavla(f, r, "SO_Tavla_Big_AffischMidsommar", "Ö", 3.6, 1.6, krav=False); S.platser["matsal"] = 18
         for r, x in (("N5", 1.7), ("MATSAL", 5.1), ("MATSAL", 8.3)):                 # spelet har inget ljus här
             S.o(f, r, "LampFluorescent_01", x, 3.15, 0, 3.0)
-        r = "S1"; S.m(f, r, "BedMedical_01", -9.08, -5.28, 0); S.v(f, r, "Desk_01_short", "S", -7.5, bak=True, luft=.24); S.m(f, r, "ChairOffice_01", -7.5, -5.47, 0); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -4.6)
+        r = "S1"; S.m(f, r, "BedMedical_01", -9.08, -5.28, 0); S.v(f, r, "Desk_01_short", "S", -7.5, bak=True, luft=.24); S.m(f, r, "ChairOffice_01", -7.5, -5.47, 180); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -4.6)
         S.v(f, r, "Sink_01", "Ö", -3.55); S.v(f, r, "Faucet_01", "Ö", -3.55, 1.148); S.tavla(f, r, "FirstAidBox_01", "V", -3.6, 1.3); S.tavla(f, r, "SO_Fsk_Affisch_Hander", "Ö", -2.75, 1.55)
         r = "S2"; S.v(f, r, "Rack_01_Long", "V", -5.2); S.v(f, r, "Rack_01_Short", "Ö", -5.6); S.v(f, r, "CardboardBoxStack_01", "V", -3.4)
         r = "S3"; S.v(f, r, "Dresser_01", "V", -5.6); S.v(f, r, "CabinetMetal_02", "Ö", -5.3); S.v(f, r, "CardboardBox_06", "V", -4.45); S.tavla(f, r, "Blad_Schema", "Ö", -3.7)
         r = "S4"; S.v(f, r, "Sofa_02_green", "V", -5.0); S.m(f, r, "TableSmall_01_LightWood", 1.62, -5.0); S.v(f, r, "Armchair_01", "Ö", -5.4); S.v(f, r, "Armchair_01", "Ö", -4.45); S.m(f, r, "PlantRoom_02", .5, -6.45); S.tavla(f, r, "SO_Tavla_Small_AffischFika", "V", -5.0, 1.65, krav=False)
         r = "S5"; S.v(f, r, "Kitchen_01_blue", "Ö", -5.6, .025); S.v(f, r, "Fridge_01", "Ö", -4.0); S.m(f, r, "Table_02", 4.2, -5.52); S.m(f, r, "Chair_03_red", 4.2, -4.77, 180); S.m(f, r, "Chair_03_red", 4.2, -6.3, 0)
-        r = "S6"; S.v(f, r, "Workbench_01", "V", -5.4); S.tavla(f, r, "ToolRack_Filled_01", "V", -5.4, 1.75); S.v(f, r, "CabinetMetal_01_olive_V2", "Ö", -5.6); S.v(f, r, "CabinetMetal_01_olive_V2", "Ö", -4.8); S.v(f, r, "Broom_01", "V", -3.6); S.v(f, r, "Bucket_01", "V", -3.2)
+        r = "S6"; S.v(f, r, "Workbench_01", "V", -5.4); S.tavla(f, r, "ToolRack_Filled_01", "V", -5.4, 1.75); S.v(f, r, "CabinetMetal_01_olive_V2", "Ö", -6.35); S.v(f, r, "CabinetMetal_01_olive_V2", "Ö", -5.55); S.v(f, r, "Broom_01", "V", -3.6); S.v(f, r, "Bucket_01", "V", -3.2)
         S.material(0)
         # -------------------------------------------------------------- våning 1
         f = 1; S.klass(1, "N1", 7, "Sverige", "PlantRoom_03"); S.klass(1, "N2", 8, "Engelska", "Globe_01"); S.klass(1, "N3", 9, "Natur", "PlantRoom_03"); S.klass(1, "N7", 10, "Matte", "Globe_01"); S.klass(1, "N8", 11, "Svenska", "PlantRoom_03"); S.klass(1, "KL", 12, "Matte", "Globe_01")
@@ -178,7 +178,7 @@ class Skola:
             S.v(f, r, "Bokhylla_" + "AB"[i], "V", z)
         for i, z in enumerate((1.80, 2.79, 3.78)):
             S.v(f, r, "Bokhylla_" + "BAB"[i], "Ö", z)
-        for x, sort in ((-4.25, ("Lag", "Lag")), (-2.2, ("A", "B"))):
+        for x, sort in ((-4.25, ("Lag", "Lag")), (-2.2, ("Lag", "Lag"))):
             for i, z in enumerate((3.17, 4.16)):
                 S.m(f, r, "Bokhylla_" + sort[i], x - .152, z, 270); S.m(f, r, "Bokhylla_" + sort[1 - i], x + .152, z, 90)
         S.m(f, r, "Globe_01", -4.25, 3.05, 200, EGNA["SO_Skola_Bokhylla_Lag"][4]); S.tavla(f, r, "Blad_Bibliotek", "S", -3.6)
@@ -188,13 +188,13 @@ class Skola:
         for r, bl in (("S1", "Blad_Tabell"), ("S2", "Blad_Vatten"), ("S3", "Blad_Regler"), ("S4", "Blad_Tabell")):
             S.grupprum(f, r, bl)
         r = "S5"; S.v(f, r, "Rack_01_Long", "Ö", -5.2); S.v(f, r, "CardboardBoxStack_01", "V", -6.2); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -3.3)
-        r = "S6"; S.v(f, r, "Desk_01_short", "S", 8.5, bak=True, luft=.24); S.m(f, r, "ChairOffice_01", 8.5, -5.52, 0); S.o(f, r, "Computer_E_01_on", 8.95, -6.27, 10, .907); S.v(f, r, "Armchair_01", "Ö", -4.4); S.v(f, r, "Armchair_01", "Ö", -3.45); S.v(f, r, "PlantRoom_01", "V", -6.3); S.v(f, r, "Bokhylla_A", "V", -4.6); S.tavla(f, r, "SO_Tavla_Small_Dalahast", "Ö", -3.9, 1.7, krav=False)
+        r = "S6"; S.v(f, r, "Desk_01_short", "S", 8.5, bak=True, luft=.24); S.m(f, r, "ChairOffice_01", 8.5, -5.52, 180); S.o(f, r, "Computer_E_01_on", 8.95, -6.27, 10, .907); S.v(f, r, "Armchair_01", "Ö", -4.4); S.v(f, r, "Armchair_01", "Ö", -3.45); S.v(f, r, "PlantRoom_01", "V", -6.3); S.v(f, r, "Bokhylla_A", "V", -4.6); S.tavla(f, r, "SO_Tavla_Small_Dalahast", "Ö", -3.9, 1.7, krav=False)
         S.material(1)
         # -------------------------------------------------------------- våning 2
         f = 2; S.klass(2, "N1", 13, "Engelska", "Globe_01"); S.klass(2, "N2", 14, "Sverige", "PlantRoom_03"); S.klass(2, "N7", 15, "Svenska", "PlantRoom_03"); S.klass(2, "N8", 16, "Matte", "Globe_01"); S.klass(2, "KL", 17, "Natur", "Globe_01", ("Bank_NO",)); S.tavla(2, "KL", "Blad_Grundamnen", "N", 16.0, 1.6)
         r = "N3"; S.v(f, r, "Piano_01_brown", "V", 2.6); S.m(f, r, "StoolPiano_01", -11.85, 2.6); S.v(f, r, "Bokhylla_Lag", "V", 4.3)
-        for x in (-10.2, -8.9):
-            for z in (2.45, 3.12, 3.79, 4.46):
+        for x, zz in ((-10.2, (2.5, 3.35, 4.2)), (-8.85, (2.92, 3.77))):             # förskjutna rader, så att ingen sitter bakom någon annans notställ
+            for z in zz:
                 S.o(f, r, "Musikplats", x, z, 270)
         S.o(f, r, "Guitar_01", -10.35, 1.365, 180, .575, vinklar="78 180 0"); S.o(f, r, "Guitar_01", -9.75, 1.365, 180, .575, vinklar="78 180 0"); S.tavla(f, r, "SO_Affisch_Dansband", "Ö", 3.3, 1.5, krav=False)
         r = "N4"
@@ -204,11 +204,11 @@ class Skola:
         r = "N5"
         for x in (1.4, 2.85, 4.3):
             S.m(f, r, "Hyvelbank", x, FRI - .84, 90)
-        S.v(f, r, "Workbench_01", "Ö", 3.6); S.tavla(f, r, "ToolRack_Filled_01", "V", 3.0, 1.65); S.bort_vid(f, (1., 4.4, 8.6, 10.7, 1.1, 1.4), "SO_Tavla"); S.tavla(f, r, "Tavla_Slojd", "S", 2.3, 1.5); S.tavla(f, r, "Blad_Slojd", "S", 3.9)
+        S.v(f, r, "Skapbank", "Ö", 3.75); S.tavla(f, r, "ToolRack_Filled_01", "V", 3.0, 1.65); S.bort_vid(f, (1., 4.4, 8.6, 10.7, 1.1, 1.4), "SO_Tavla"); S.tavla(f, r, "Tavla_Slojd", "S", 2.3, 1.5); S.tavla(f, r, "Blad_Slojd", "S", 3.9)
         r = "N6"
         for i, x in enumerate((8.1, 9.5, 10.9, 12.3)):
             S.v(f, r, "Sybord_" + "ABCA"[i], "N", x, bak=True, luft=4.94 - FRI)
-        S.m(f, r, "Desk_01_short", 9.9, 2.45, 0); S.v(f, r, "Tygrullar", "Ö", 2.4); S.v(f, r, "Cupboard_01_F", "S", 12.0); S.tavla(f, r, "Blad_Slojd", "V", 2.9)
+        S.m(f, r, "Desk_01_short", 9.9, 2.45, 0); S.v(f, r, "Tygrullar", "Ö", 2.4); S.v(f, r, "Cupboard_01_F", "V", 3.55); S.tavla(f, r, "Blad_Slojd", "S", 11.0)
         for r, bl in (("S1", "Blad_Regler"), ("S2", "Blad_Tabell"), ("S3", "Blad_Vatten"), ("S4", "Blad_Regler")):
             S.grupprum(f, r, bl)
         r = "S5"; S.v(f, r, "Rack_01_Long", "Ö", -5.2); S.v(f, r, "CardboardBox_06", "V", -6.2); S.v(f, r, "Bokhylla_B", "V", -4.4)

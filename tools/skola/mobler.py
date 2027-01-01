@@ -240,7 +240,7 @@ def kateder():
         ror([(w / 2 - .35, -d / 2 + .03, h - .10 - i * .16), (w / 2 - .24, -d / 2 + .03, h - .10 - i * .16)], .005, STAL, 6)
     lada(w / 2 - .505, w / 2 - .085, -d / 2 + .06, d / 2 - .09, h - .53, h - .03, K_ + "ljusgra", .002)
     kol(-w / 2, w / 2, -d / 2, d / 2, h - .03, h), kol(w / 2 - .5, w / 2 - .06, -d / 2 + .03, d / 2 - .06, 0, h - .03), kol(-w / 2 + .04, w / 2 - .06, d / 2 - .08, d / 2 - .04, 0, h - .03)
-    stol(-.12, -d / 2 - .22, 11), korg(-w / 2 - .02, -d / 2 - .02)
+    stol(-.12, -d / 2 - .22, 11), korg(-w / 2 + .07, -d / 2 - .20)
     if form.LOD == 0:
         skolslit("hand", (-.35, -d / 2 + .02, h + .0012), (.6, 0, 0), (0, .5, 0), (0, 0, 1))
     bocker(.45, .08, h, 5, 6), papper(-.10, -.06, h, -5), bocker(-.50, .14, h, 2, 20)
@@ -365,8 +365,8 @@ def hyvelbank():
             lada_(x - .17, x + .17, y + .02, y + .075, h - .13, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x, y + .17, h - .07), .015), ror_([(x - .11, y + .16, h - .07), (x + .11, y + .16, h - .07)], .010, B_, 8)
         else:
             lada_(x + .015, x + .08, y - .18, y + .20, h - .12, h, B_, .006, k="wood"), cyl2((x, y, h - .07), (x + .18, y, h - .07), .015), ror_([(x + .17, y - .11, h - .07), (x + .17, y + .11, h - .07)], .010, B_, 8)
-    with at(.16, .08, h, rz=8): sliten_yta(platta, runda(.30, .18, .02, k=3), 0, .018, B_, .002, adr=0, topp=[(-1, "skiva")])
-    hammare(-.32, .04, h, -24), handsag(.02, -.045, h, 7), klubba(.50, .10, h, 58), blyerts(.22, .06, h + .018, 40, "rod")
+    with at(.17, .195, h, rz=8): sliten_yta(platta, runda(.30, .18, .02, k=3), 0, .018, B_, .002, adr=0, topp=[(-1, "skiva")])
+    hammare(-.40, .17, h, 14), handsag(-.08, -.035, h, 4), klubba(.52, .02, h, 58), blyerts(.10, .19, h + .018, 12, "rod")
     if form.LOD == 0:
         for k, (nm, x) in enumerate((("kladd1", -.4), ("lack", .1), ("stank", .5))):
             smuts(nm, (x - .18, -.10, h + .0004 + k * .0002), (.36, 0, 0), (0, .36, 0), (0, 0, 1))
@@ -381,8 +381,8 @@ def sybord(v=0):
     w, d, h = 1.2, .6, .72
     sliten_yta(skiva, w, d, h, topp=[(0, "bord")], vrid=(1, 1, -1)[v]), ben(w, d, h), symaskin(.12, .10, h), stol(.02, -d / 2 - .17, 6 - 14 * v)
     ty = ("tyg:ravar", "tyg:blatt", "tyg:svamp")[v]
-    duk(lambda u, q: (-.55 + u * .52, -.24 + q * .42 + .015 * sin(u * 9), h + .012 + .007 * sin(u * 11 + q * 5)), ty, 14, 8, .003)
-    saxar(-.30, .22, h, 74)
+    duk(lambda u, q: (-.55 + u * .455, -.24 + q * .42 + .015 * sin(u * 9), h + .012 + .007 * sin(u * 11 + q * 5)), ty, 14, 8, .003)
+    saxar(-.30, .22, h, 74), lada(.16, .42, .202, .258, 0, .040, K_ + "ljusgra", .004)          # grenuttaget på golvet, där sladden slutar
     kol(-w / 2, w / 2, -d / 2, d / 2, h - .06, h)
     for s in (-1, 1):
         kol(s * (w / 2 - .06) - .02, s * (w / 2 - .06) + .02, -d / 2 + .03, d / 2 - .03, 0, h - .06)

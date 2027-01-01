@@ -443,8 +443,10 @@ print("tillagda föremål:", len(added), " kvar från vanilla:", len(kept))
 import gm_fil  # noqa: E402
 gm_fil.skriv()                                           # Game Master-filen pekar ut barnen med ID: skrivs om varje gång, annars stannar nya saker kvar vid flytt
 import krock  # noqa: E402
+import sitter  # noqa: E402   ligger i tools\feedback; krock lägger till sökvägen
 stopp = list(fel)                                        # de riktiga ytorna, även element, rör, fönster och dörrar som hänger på husets fästpunkter: båda varianterna
 for hus in ("SO_Skola_Tegel", "SO_Skola_Tegel_UtanKlotter"):
     f = krock.kontroll(hus); stopp += [f"{hus}: {' '.join(map(str, x))}" for x in f]; print(f"KROCK {hus}: {len(f)} ställen")
+    f = sitter.prova(hus); stopp += [f"{hus}: {' '.join(map(str, x))}" for x in f]; print(f"SITTER {hus}: {len(f)} ställen")          # på dörrlist, utanför kanten, svävar, skyms, framför fönster
 if stopp:
     raise SystemExit("STOPP, saker skär i varandra eller står i vägen:\n" + "\n".join(stopp))

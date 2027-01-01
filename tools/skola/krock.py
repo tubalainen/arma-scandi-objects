@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path[:0] = [str(ROOT / "tools/vaggsaker"), str(ROOT / "tools/feedback"), str(HERE)]
 import platt as P, spelfil as S, xobgeo as X  # noqa: E401,E402
-STEG = (.008, .015, .02, .03, .05, .08, .12, .18, .25, .35); DJUP, LUFT = .03, .030                                                          # så mycket får två saker gå in i varandra; så mycket luft ska det vara till ett element
+STEG = (.004, .008, .015, .02, .03, .05, .08, .12, .18, .25, .35); DJUP, SAK, LUFT = .02, .008, .030                                                          # så mycket får en möbel gå in i huset (golvlisten) och två saker i varandra (4 mm går fritt, ett tunt bordsben gör det inte); så mycket luft ska det vara till ett element
 PLATT = re.compile(r"^(SO_Skola_(Text|Slitage|Dorrslit|Anslag)|Glass_)")          # dekaler och glas ligger på ytan de sitter på
 EGNA = json.loads((HERE / "mobler.json").read_text(encoding="utf-8")); _mesh = {}
 
@@ -62,14 +62,14 @@ def _ta(T, lo, hi): return T[((T.min(1) <= hi) & (T.max(1) >= lo)).all(1)]
 def djup(A, B, alo, ahi, blo, bhi):
     """Hur långt A måste flyttas (i sidled eller uppåt) för att gå fri från B: (djup, mitten av snittet), 0 om de bara nuddar. En golvlist bakom ett skåp ger så 1,5 cm, inte listens höjd."""
     lo, hi = np.maximum(alo, blo) - 1e-4, np.minimum(ahi, bhi) + 1e-4
-    if (hi - lo).min() < .008: return 0., None
+    if (hi - lo).min() < .003: return 0., None
     def snitt(v, m):
         a, b = _ta(A + v, lo - m, hi + m), _ta(B, lo - m, hi + m); return np.concatenate([_kant(a, b), _kant(b, a)]) if len(a) and len(b) else np.zeros((0, 3))
     K = snitt(np.zeros(3), 0)
-    if len(K) < 3: return 0., None
+    if not len(K): return 0., None
     for d in STEG:
         for v in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0)):
-            if len(snitt(np.array(v) * d + (0, 0 if v[1] else .025, 0), d + .025)) < 3: return d, K.mean(0)      # 2,5 cm upp: golvet och den rundade golvlisten räknas inte i sidled
+            if len(snitt(np.array(v) * d + (0, 0 if v[1] else .025, 0), d + .025)) < 1: return d, K.mean(0)      # 2,5 cm upp: golvet och den rundade golvlisten räknas inte i sidled
     return .5, K.mean(0)
 
 
@@ -106,7 +106,7 @@ def kontroll(hus="SO_Skola_Tegel", alla=False):
             y = L[j]
             if y is x or y["grupp"] == x["grupp"] or tillats(x["namn"], y["namn"]) or (id(y), id(x)) in sedda: continue
             sedda.add((id(x), id(y))); d, c = djup(x["T"], y["T"], x["lo"], x["hi"], y["lo"], y["hi"])
-            if d >= (.008 if "Radiator" in y["namn"] else DJUP): fel.append(("skär", x["ny"] or x["namn"], y["ny"] or y["namn"], round(d * 100, 1), c.round(2).tolist()))
+            if d >= (.008 if "Radiator" in y["namn"] else DJUP if y["namn"] in ("huset",) or "INT_Details" in y["namn"] else SAK): fel.append(("skär", x["ny"] or x["namn"], y["ny"] or y["namn"], round(d * 100, 1), c.round(2).tolist()))
             elif "Radiator" in y["namn"] and min(x["hi"] - y["lo"] + marg) > 0 and x["lo"][1] < y["hi"][1]:
                 a = _ta(x["T"], y["lo"] - LUFT, y["hi"] + LUFT)
                 if len(a): fel.append(("för nära", x["ny"] or x["namn"], y["namn"], 0, ((x["lo"] + x["hi"]) / 2).round(2).tolist()))
@@ -116,6 +116,11 @@ def kontroll(hus="SO_Skola_Tegel", alla=False):
             for g in range(10, 91, 10):
                 T = vrid(b["T"], b, g * v / 90); d, c = djup(x["T"], T, x["lo"], x["hi"], T.min((0, 1)), T.max((0, 1)))
                 if d >= DJUP: fel.append(("dörr", x["ny"] or x["namn"], f"{b['namn']} {g} grader", round(d * 100, 1), c.round(2).tolist())); break
+    bord = [x for x in L if re.match(r"Desk|Table|SO_Skola_(Kateder|Grupprumsbord|Matbord|Sybord|Bank_)", x["namn"])]                # stolens framsida är +z i modellen: den ska peka mot det bord den står vid
+    for x in L:
+        if not x["namn"].startswith("Chair"): continue
+        nara = [(np.linalg.norm(v), v, y) for y in bord if abs(y["lo"][1] - x["lo"][1]) < .6 for v in [(np.clip(x["t"], y["lo"], y["hi"]) - x["t"])[[0, 2]]]]; d, v, y = min(nara, key=lambda n: n[0], default=(9, None, None))
+        if .05 < d < .6 and v @ x["R"][[0, 2], 2] / d < -.5: fel.append(("bortvänd", x["ny"] or x["namn"], y["ny"] or y["namn"], 0, x["t"].round(2).tolist()))
     return fel
 
 
