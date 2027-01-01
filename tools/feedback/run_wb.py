@@ -339,11 +339,17 @@ def bygg(steg):
         sys.path[:0] = [str(ROOT / "tools/skola")]; import gm_fil; g_ = gm_fil.gamla(); assert not g_, f"Game Master-filerna är gamla, kör tools/skola/gm_fil.py: {g_}"
     if "skol" in steg:                                                             # 54 m långt hus: marken ska vara plan under hela
         c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -28; x <= 28; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 30, Samla)")
+    if steg == "bok":                                                              # förskolan är 31 m lång: plan mark under hela, och allt inom 20 m räknas efter rivningen
+        c = c.replace("for (int x = -12; x <= 12; x += 3)", "for (int x = -20; x <= 20; x += 4)").replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 20, Samla)")
     if "skol" in steg:                                                             # slitaget är barn till dörrbladet: ligger det kvar på bladet i varje läge?
         a = '\t\t\tSay("DORR " + nar'; assert c.count(a) == 1; c = c.replace(a, DSLIT.lstrip("\n") + a)
     if steg in ("skoldorr", "skold1", "skold2", "skold3"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
+    if steg in ("mphus", "mpstora", "mpstad2"):
+        import mp
+        c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2
+        if steg == "mpstora": c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 22, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 50").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 110")
     skriv(K.SRC / "Scripts/Game/SO_ForskProv.c", mp_affisch(c) if steg == "mp" else c)
     gm = re.search(r'Parent "([^"]+)"', K.ren(DELAD))[1]
     k = "".join(f"  ENTResourceClass {p}{'' if p == 'PC' else ' : PC'} {{\n  }}\n" for p in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS"))
@@ -470,14 +476,14 @@ def kor_mp(steg="mp"):
 
 
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else ok
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else rester("bok.log", 3) and ok if steg == "bok" else ok
 
 
-def rester(logg):
+def rester(logg, hus=2):
     """Efter flytt och rivning får inget av huset stå kvar: varken våra modeller eller mössorna (spelets modell)."""
     rad = re.findall(r"MI WB kvar rivet (\S+) .*?: \d+ (.*)", (TMP / logg).read_text(encoding="utf-8", errors="replace"))
     fel = {n: k for n, r in rad if (k := [x for x in r.split() if x.startswith(("SO_", "Hat_")) and "Ruin" not in x])}
-    print("RESTER efter flytt och rivning:", len(rad), "hus,", fel or "inget av våra kvar", "OK" if len(rad) == 2 and not fel else "FEL", flush=True); return len(rad) == 2 and not fel
+    print("RESTER efter flytt och rivning:", len(rad), "hus,", fel or "inget av våra kvar", "OK" if len(rad) == hus and not fel else "FEL", flush=True); return len(rad) == hus and not fel
 
 
 def inne(steg):

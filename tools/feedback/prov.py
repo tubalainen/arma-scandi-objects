@@ -123,3 +123,7 @@ STEG["andrat"] = {"plats": ["h0 Lamellhus_3van 0.5 205 20", "h1 Maskinhall_Falu 
     + kam("h1", "allemansratten", "13.4 1.75 4.6", "14.57 1.9 6.7", 9000) + kam("h1", "allemansratten_b", "15.2 1.75 5.2", "14.4 1.9 6.7") + kam("h2", "sandlada", "2.9 1.9 6.2", "2.9 0 3.2", 9000) + kam("h2", "sandlada_b", "6 2.2 6", "2.9 .1 3.2") + kam("h1", "rokskylt_ho", "-11 1.9 -3.6", "-13.6 1.8 -6.9") + kam("h3", "obehoriga", ".4 1.8 11", ".9 1.6 7.4", 9000) + ["1000 tid 14.5"]}
 # B50: två nästan lika bilder på håll, från 9 m höjd så att stängsel och buskar inte skymmer
 STEG["b50"] = {"plats": ["s0 Lekplats_01 0.5 205 12", "s1 Systembolaget_01 0.5 205 18"], "plan": [x for s, m, mal in (("s0", "lekplats", (-5, 1.8, -2)), ("s1", "bolag", (0, 2.4, 6))) for d in (8, 20, 40, 60) for i, dx in enumerate((0, .04)) for x in kam(s, f"b50_{m}_{d}m_{'ab'[i]}", f"{mal[0] + d * .25 + dx:g} {min(9, 1.8 + d * .2):g} {mal[2] + d:g}", f"{mal[0] + dx:g} {mal[1]} {mal[2]}", 2600 if not i else 900)] + ["1000 tid 14.5"]}
+# skolans och förskolans egna prov ligger i egna filer; finns samma steg i flera gäller det här
+import prov_forskola, prov_skola  # noqa: E402,E401
+for _d in ("SPELET", "VARIANT", "AFFISCH", "STEG"):
+    for _m in (prov_skola, prov_forskola): globals()[_d] = getattr(_m, _d, {}) | globals()[_d]
