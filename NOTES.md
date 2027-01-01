@@ -985,3 +985,24 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Plana ytor med rå kant får ljusa kilar** när normalerna blir medelvärden över långa smala trianglar: normalkartan rättar bara den närmaste nivån. Sätt `viktad=True` på gruppen i `saga_spel.py` (normaler vägda efter yta, i alla nivåer). Syns direkt i `_NMO.tif`: en plan yta ska vara en enda färg.
 - `e3.sh`, `e3s.sh` och `kioskbak.sh` tar inte renderingslåset själva: starta dem alltid genom `python tools\miljo\rendera.py bash …`.
 - Varor och etiketter i kiosken har en egen texturbild (`Glassvaror`), stora släta ytor i den har låg vikt så att etiketterna får bildpunkterna.
+
+## Granska varje bild själv innan den visas (ägarens regel 2027-01-01)
+
+Gäller alla objekt och alla trådar. Ägarens egna ord:
+
+- "Sånt här måste du själv upptäcka när du tittar på de bilder som du tar. Kom ihåg det."
+- "Objekten ska vara väl synliga och inte vara klippta eller hänga i luften eller sitta halvvägs ut i rummet, sväva osv."
+- "Saker som ska stå på golvet ska stå på golvet/marken och inte sväva."
+
+Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas eller arbetet kallas klart. Mät också i modellen: `tools\miljo\svavar.py` hittar delar som inte rör vid något.
+
+## Etapp 3: delar som svävade (ärende 70, 2027-01-01)
+
+- **Mätning:** `svavar.py` letar lösa delar med mer än 4 mm luft omkring sig. Mät på originalets `.blend`. I spelets `.fbx` är dolda ytor borttagna, så där visas också falska glapp.
+- **Rättat i `.fbx` med `flytta_fbx.py`:** bara hörnens läge ändras, i alla tre avståndsmodellerna. Texturer och kollision är orörda.
+  - Vårdkasen: 140 lösa kvistar och flisor ligger an.
+  - Runda gravlyktan: ljuset når lyktans botten (glappet var 17 mm).
+  - Glasskiosken: konserverna på översta hyllan, förklädet på kroken och konsolerna under luckan.
+  - Sjömansminnet: 22 småstenar. Skogstrollet: 14 små trådar av mossa och rötter.
+- **Lösa kräftskivelyktor:** `SO_Kraftlykta_1` till `5` hängde fritt i luften. Nu hänger de i en järnkrok som står i marken (`kraftkapp.py`, modellen `SO_Kraftkapp`). Linorna använder i stället `SO_Kraftlykta_Hang_1` till `5`, som inte finns i Game Master-listan.
+- **Inget fel:** sjöjungfruns sten är hel och går 2,13 m under vattenytan. Den raka kanten på bilden är bottnen som möter stenen. Kumlets stenar ligger an i spelmodellen. Skåpluckorna i kiosken har 1 cm springa med flit.
