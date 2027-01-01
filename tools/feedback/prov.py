@@ -135,12 +135,12 @@ STEG["golvgras"] = {"plats": ["h0 Kyrka_Landsort 0.5 205 22", "h1 Stadshus_01 0.
                     + kam("h3", "wcskylt", "-16 1.8 -.4", "-14.4 1.6 2.6", 9000) + ["1000 tid 14.5"]}
 STEG["golvgras2"] = {"plats": ["h1 Stadshus_01 0.5 205 20", "h2 Stadshus_02 0.5 205 20", "h0 Kyrka_Landsort 0.5 205 22"], "plan": [x for h in (1, 2) for i, (a, b) in enumerate((("-3.4 1.7 5", "-5.6 .2 6.6"), ("-3.4 1.7 3", "-5.6 .2 1.5"), ("-3.4 1.7 -2", "-5.6 .2 -3.5"), ("-3.4 1.7 -2", "-5.6 .2 -5.8"), ("3.4 1.7 -5.6", "3.4 .2 -8.2"), ("3.4 1.7 -5.6", "5.8 .2 -7.6"), ("3.4 1.7 -5.6", "2.3 .2 -8"), ("4.4 1.7 -5", "5.8 .2 -4"), ("-9 1.7 2", "-6.1 0 2"), ("3 1.7 -12", "3 0 -8.4"))) for x in kam(f"h{h}", f"golv2_stad{h}_{i}", a, b, 9000 if not i else 2000)]
                      + [x for i, (a, b) in enumerate((("-2.5 1.7 -9.5", "-3.4 .2 -10.4"), ("2.5 1.7 -9.5", "3.4 .2 -10.4"), ("0 1.7 -10.6", "0 .2 -12"), ("-9.5 1.7 -3", "-6.2 0 -3"))) for x in kam("h0", f"golv2_kyrka_{i}", a, b, 9000 if not i else 2000)] + ["1000 tid 14.5"]}
-STEG["rest"] = {"plats": ["h0 FarmHouse_E_1L01_Falu 0.5 205 18", "h1 Station_01 0.5 205 24"], "plan": kam("h0", "foto_fyren", "-4.6 4.95 -2.7", "-4.63 4.65 -3.7", 9000) + kam("h1", "vaskor", "-5.0 1.95 1.7", "-5.0 .75 .1", 9000) + ["1000 tid 14.5"]}
+STEG["rest"] = {"plats": ["h0 FarmHouse_E_1L01_Falu 0.5 205 18", "h1 Station_01 0.5 205 24", "h2 Lamellhus_3van 0.5 205 20", "h3 Maskinhall_Falu 0.5 205 20"], "plan": kam("h0", "foto_fyren", "-4.6 4.95 -2.7", "-4.63 4.65 -3.7", 9000) + kam("h2", "dalahast", "-3.2 2.05 1.3", "-1.72 1.95 1.0", 9000) + kam("h3", "golv2_hall_0", "-13.84 2.46 -6.3", "-14.97 2.02 -6.95", 9000) + kam("h3", "golv2_hall_1", "-9 2 -3", "-15 .1 -6.5") + kam("h3", "golv2_hall_2", "12 2 3", "19 .1 6") + kam("h3", "golv2_hall_3", "10 2 -2", "15 .1 -6.8") + kam("h1", "vaskor", "-5.0 1.95 1.7", "-5.0 .75 .1", 9000) + ["1000 tid 14.5"]}
 _mps = lambda *hus: {"plats": [f"h{i} {n_} 0.5 205 {f}" for i, (n_, f) in enumerate(hus)], "plan": []}
 STEG["mpr1"] = _mps(("Fabrik", 30), ("Kyrka_Landsort", 22), ("Station_01", 24), ("Vattentorn_Tegel", 16))
 STEG["mpr2"] = _mps(("Radhus_4", 22), ("Villa60_TegelRod", 20), ("FarmHouse_E_1L01_Falu", 20), ("Polishus_SE_Villa", 20), ("Lanthandel_01", 20))
 STEG["mpr3"] = _mps(("Ladugard_01", 24), ("Maskinhall_Falu", 24), ("Bathus_01", 16), ("Verkstad_01", 20), ("Fyr_01", 16), ("Garage_Vit", 14))
-STEG["mpslut"] = _mps(("Stadshus_01", 20), ("Stadshus_02", 20), ("Kyrka_Landsort", 22))
+STEG["mpslut"] = _mps(("Stadshus_01", 20), ("Stadshus_02", 20), ("Kyrka_Landsort", 22), ("Maskinhall_Falu", 24))
 # skolans och förskolans egna prov ligger i egna filer; finns samma steg i flera gäller det här
 import prov_forskola, prov_skola  # noqa: E402,E401
 for _d in ("SPELET", "VARIANT", "AFFISCH", "STEG"):
