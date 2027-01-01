@@ -9,6 +9,7 @@ Spelets hus kläs om till svenska: spelets stomme behålls, material byts och eg
 | `form.py`, `rutor.json` | Byggsats, delvis lånad från förskolan |
 | `brand/` | Brandstationen: `ute.py`, `inne.py`, `plan.py` (möblering), `tex.py`, `mat.py`, `hela.py` (bilder) |
 | `mansard/` | Huset med brutet tak (ärende 81): helt egen stomme i `plan.py`, `ute.py` och `inne.py`, slitage, ruin, bilder och spelfiler. `prov.py` mäter möbler, dörrslag och fri väg |
+| `enplan/` | Enplansvillan (ärende 82): tegel eller träpanel i fem färger, indragen entré, öppen spis och altan. Egna trädgårdsmöbler och grill i `prylar.py`, i övrigt samma delar som `mansard/` |
 | `brand/jacka.py` | Räknar larmjackornas tygfall till `jackor.npz` |
 
 Bygg en modell: `blender -b --factory-startup --python tools\nyahus\brand\bygg.py -- <fbx-mapp> <mats.json> <ut.json> [namn]`

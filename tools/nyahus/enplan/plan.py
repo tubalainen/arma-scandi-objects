@@ -97,7 +97,7 @@ PYNT = [
     (PF + "Nightstand_02.et", 4.22, F0, -1.12, 270), (PF + "Nightstand_02.et", 4.22, F0, -3.90, 270), (PC + "AlarmClock_01/AlarmClock_01_blue_V1.et", 4.22, F0 + .75, -1.05, 290), (PF + "Wardrobe_01.et", 1.12, F0, -3.00, 90),
     (PF + "Desk_01_short.et", 7.00, F0, -IZ + .01, 0), (PF + "ChairOffice_01.et", 6.10, F0, -3.28, 176), (PC + "Computer_E_01/Computer_E_01_on.et", 6.50, F0 + .91, -4.00, 0),
     (PF + "Toilet_01.et", 1.49, F0, 2.35, 90), (PF + "Sink_01.et", 3.50, F0, 1.75, 270), (PF + "Faucet_01/Faucet_01.et", 3.50, F0 + 1.10, 1.75, 270), (PF + "MirrorBathroom_01.et", 3.50, F0 + 1.28, 1.75, 270), (PF + "Bathtub_02.et", 2.475, F0, 3.94, 90), (PF + "Faucet_01/Faucet_01.et", 3.50, F0 + .95, 3.94, 270),
-    (PF + "Desk_01_short.et", IX - .01, F0, 3.40, 270), (PC + "WateringCan_01.et", -6.98, GA, -6.25, 160),
+    (PF + "Desk_01_short.et", IX - .01, F0, 3.40, 270), (PC + "WateringCan_01.et", -2.90, GA, -5.02, 160),
     *[(RAD, *vid_fonster(r, c, F0 + .45)) for r, c in (("n", -5.60), ("n", -3.00), ("n", 5.60), ("s", 2.80), ("v", -3.10))],
     (PD + "Tavlor/SO_Tavla_Big_Tuvstarr.et", -1.498, 1.95, -1.08, 270), (PD + "Tavlor/SO_Tavla_Big_Stadshuset.et", -1.35, 1.95, 1.30, 90), (PD + "Tavlor/SO_Tavla_Small_RottHus.et", 3.40, 1.95, -.55, 0), (PD + "Tavlor/SO_Tavla_Small_Dalahast.et", 6.15, 1.95, .55, 180), (PD + "Tavlor/SO_Tavla_Small_Midsommardans.et", 3.55, 1.95, .55, 180),
     (PD + "Tavlor/SO_Tavla_Big_AlgarVinter.et", 4.50, 2.05, -2.50, 270), (PD + "Tavlor/SO_Tavla_Big_Molnet.et", 4.648, 2.00, -2.45, 90),
