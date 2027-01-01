@@ -78,7 +78,7 @@ PLAGG = None
 
 def ryggsack(x, y, z, nr=0, rz=0, lut=-9):
     """Ryggsäck som står på golvet och lutar sig bakåt."""
-    with at(x, y, z + .405, rz=rz, rx=lut): plagg(("Ryggsack", "Ryggsack2")[nr], 0, 0, 0)
+    with at(x, y, z + .467, rz=rz, rx=lut): plagg(("Ryggsack", "Ryggsack2")[nr], 0, 0, 0)
 
 
 def korg(x, y):

@@ -76,6 +76,6 @@ for n, v in INFO.items():
     else:                                                                           # skyltar och anslag: följer huset, bara att se på
         t = f'GenericEntity {{\n ID "{gid("root:" + n)}"\n components {{\n  MeshObject "{{{gid("mo:" + n)}}}" {{\n   Object "{egen(rel)}"\n   LODFactors {{\n    5 2 1.5 1 1 1\n   }}\n  }}\n  Hierarchy "{{{gid("hi:" + n)}}}" {{\n  }}\n }}\n}}\n'
     ut(f"{P}/SO_{n}.et", t, "EntityPrefabResourceClass")
-(HERE / "mobler.json").write_text(json.dumps({"SO_" + n: v["bounds"] for n, v in sorted(INFO.items())}, indent=1))
+(HERE / "mobler.json").write_text(json.dumps(dict(sorted({**json.loads((HERE / "mobler.json").read_text()), **{"SO_" + n: v["bounds"] for n, v in INFO.items()}}.items())), indent=1))
 GF.write_text(json.dumps(G, indent=1, sort_keys=True))
 print(len(INFO), "prefabs", sum(v["tris"][0] for v in INFO.values()), "trianglar i LOD0")
