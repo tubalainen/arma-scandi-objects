@@ -2,9 +2,6 @@ MetaFileClass {
  Name "{5686F5C49D27E75D}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_ResTorg_MCR.edds"
  Configurations {
   TIFFResourceClass PC : "{A6CC0A2F9DB86CBE}Configs/System/ResourceTypes/PC/TextureMCRMap.conf" {
-   FormatCompress Best
-   CompressTreshold 100
-   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{224B78299A038E4A}Configs/System/ResourceTypes/XBOX_ONE/TextureMCRMap.conf" {
   }

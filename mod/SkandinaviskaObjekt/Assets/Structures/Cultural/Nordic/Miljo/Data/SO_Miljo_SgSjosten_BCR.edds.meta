@@ -2,9 +2,6 @@ MetaFileClass {
  Name "{EA2D31CBA708B10A}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SgSjosten_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
-   FormatCompress Best
-   CompressTreshold 100
-   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
   }

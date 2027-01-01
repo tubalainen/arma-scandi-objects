@@ -990,9 +990,10 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 
 Ägaren vill att modden bantas med minsta möjliga synliga skillnad (ersätter beslutet 2026-12-22 om full texturkvalitet). Version 1.0.13 var 1694 MB: texturer 1320, modeller 368.
 
-- **Planen är `tools/bantning/plan.json`**, gjord av `plan.py` ur mätningarna i `matt.json`. Den säger största sida per bild och varför. 147 bilder är mindre, resten har kvar sin storlek.
+- **Planen är `tools/bantning/plan.json`**, gjord av `plan.py` ur mätningarna i `matt.json`. Den säger största sida per bild och varför. 133 bilder är mindre, resten har kvar sin storlek. Modden går från 1697 till 1173 MB (summan av filerna som packas).
 - **Originalen är kvar.** `.tif` har full storlek. Gränsen står som `MaxSize` i `.edds.meta`, så en bild görs stor igen genom att ta bort raden och bygga om med jobbet `rebuild`.
 - **Kör inte `import_asset.py --texture` på en bild i planen:** den kan skriva om `.meta`. `python tools\bantning\banta.py kolla` och `tools\publicering\kontroll.py` stoppar om en bild blivit större än planen. Bakas en bild om med flit i annan storlek ändras raden i planen.
 - **Ny textur:** 2048 räcker nästan alltid. 4096 bara för stora atlaser med text, varor eller fint korn. Över cirka 1000 pixlar per meter syns inte.
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
+- **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
