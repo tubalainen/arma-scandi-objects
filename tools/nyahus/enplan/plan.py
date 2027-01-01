@@ -77,13 +77,13 @@ INNE = [
     ("Bst_Tvbank", -IX, F0, -.72, 90), ("Sta_Soffa_Gron", -3.55, F0, -.72, 270), ("Sta_Soffbord_B", -5.20, F0 + .03, -.74, 90), ("Sta_Golvlampa", -3.90, F0, .52, 0), ("Sta_Bokhylla_A", -4.00, F0, 1.15, 180), ("Sta_Bokhylla_B", -2.32, F0, 1.15, 180), ("Sta_Byra_C", -7.06, F0, 1.15, 180),
     ("Sta_Koksbord_A", -3.72, F0, -3.02, 0), ("Sta_Pinnstol", -4.05, F0, -2.42, 184), ("Sta_Pinnstol", -3.40, F0, -2.36, 175), ("Sta_Pinnstol", -4.06, F0, -3.66, 3), ("Sta_Pinnstol", -3.38, F0, -3.70, -5), ("Sta_Lampa_Skarm", -3.72, T0, -3.02, 0), ("Man_Plafond", -5.3, T0, -.9, 0),
     # tvättstugan
-    ("Fsk_Handdukar", -1.35, F0 + .78, -1.75, 90), ("Man_Plafond", -.15, T0, -2.5, 0),
+    ("Man_Handdukar", -1.35, F0 + 1.50, -1.75, 90), ("Man_Plafond", -.15, T0, -2.5, 0),
     # sovrummet
     ("Sta_Sang_A", 4.50, F0, -1.98, 270), ("Sta_Sang_A", 4.50, F0, -3.02, 270), ("Man_Plafond", 2.6, T0, -2.5, 0), ("Fsk_Matta_Trasa", 1.98, F0 + .004, -2.5, 90),
     # arbetsrummet
     ("Sta_Soffa_Rod", 4.60, F0, -2.45, 90), ("Sta_Bokhylla_B", IX, F0, -2.25, 270), ("Man_Plafond", 6.0, T0, -2.4, 0), ("Sta_Golvlampa", 4.86, F0, -3.80, 0),
     # badrummet
-    ("Man_Plafond", 2.5, T0, 2.4, 0), ("Fsk_Handdukar", 1.45, F0 + .78, 1.45, 90),
+    ("Man_Plafond", 2.5, T0, 2.4, 0), ("Man_Handdukar", 1.45, F0 + 1.50, 1.45, 90),
     # barnrummet
     ("Sta_Sang_B", 4.13, F0, IZ, 180), ("Sta_Pinnstol_Rod", 6.52, F0, 2.45, 92), ("Fsk_Hylla_Leksaker_03", 6.55, F0, .65, 0), ("Fsk_Matta_Bilar", 5.55, F0 + .002, 2.35, 2), ("Fsk_Golvlek_01", 5.35, F0 + .014, 2.10, 25), ("Fsk_Nalle", 4.05, F0 + .50, 3.80, 200), ("Fsk_Teckningar_01", 3.60, F0 + 1.55, 2.55, 90), ("Man_Plafond", 5.5, T0, 2.5, 0), ("Sta_Skrivbordssaker", 7.17, F0 + .91, 2.55, 270),
     # altanen
