@@ -53,7 +53,7 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
    }
    coords 0 0 0
   }
-  StaticModelEntity : "{2001909B9B381515}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_1.et" {
+  StaticModelEntity : "{A05DD707E68F47DC}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_1.et" {
    ID "4CC1D66CEDF7F318"
    components {
     Hierarchy "{1C392246D0B9399E}" {
@@ -61,7 +61,7 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
    }
    coords 1.86 1.654 0
   }
-  StaticModelEntity : "{36334267B8759F86}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_2.et" {
+  StaticModelEntity : "{475DD33BE278CC41}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_2.et" {
    ID "21E4AAE2C6412C2D"
    components {
     Hierarchy "{4730B5A47C8DD465}" {
@@ -69,7 +69,7 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
    }
    coords 1.02 1.53233 0
   }
-  StaticModelEntity : "{822B704C2976B27C}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_3.et" {
+  StaticModelEntity : "{3C3B3457B3C1F070}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_3.et" {
    ID "581939D3C0491557"
    components {
     Hierarchy "{3541AFB8344E2B39}" {
@@ -77,7 +77,7 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
    }
    coords 0.06 1.48018 0
   }
-  StaticModelEntity : "{CBA3B1ED9234237A}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_4.et" {
+  StaticModelEntity : "{5D5825AF31AE6625}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_4.et" {
    ID "9DEA4159C15E4D97"
    components {
     Hierarchy "{F80E123DF9659E8E}" {
@@ -85,7 +85,7 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
    }
    coords -0.92 1.52257 0
   }
-  StaticModelEntity : "{F3965DCB51D2F0B4}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_5.et" {
+  StaticModelEntity : "{018ABC6F59473A97}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_5.et" {
    ID "423893A3D81EFDB7"
    components {
     Hierarchy "{996492D43770167B}" {
