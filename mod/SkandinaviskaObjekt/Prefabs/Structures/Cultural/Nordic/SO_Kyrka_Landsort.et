@@ -37,6 +37,14 @@ SCR_DestructibleBuildingEntity : "{8E796437146BA2D2}Prefabs/Structures/Cultural/
    Filenames {
     "{782837DE617F4AD4}Sounds/Structures/Cultural/Churches/ChurchSmall_E_01/Structures_ChurchSmall_E_01.acp"
    }
+   Offsets {
+    BaseStaticSoundOffsetInfo "{9A98CD52859FCD9B}" {
+     EventName "SOUND_WINDOWSHUTTER_MOVEMENT"
+     "Position Offset Pi" AttachPoint "{6854C51741597B8B}" {
+      Offset 0 14 8.7
+     }
+    }
+   }
    Signals 0 0x1
   }
  }
