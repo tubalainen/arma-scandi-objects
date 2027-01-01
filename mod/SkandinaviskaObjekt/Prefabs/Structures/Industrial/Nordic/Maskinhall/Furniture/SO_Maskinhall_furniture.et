@@ -681,7 +681,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{338A942DE8A21B6C}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Rokning.et" {
    ID "104549436079E2B8"
-   coords -14.97 2.02 -6.9515
+   coords -13.6 2.02 -6.987
   }
   GenericEntity : "{766F7CA9D709E706}Prefabs/Structures/Industrial/Nordic/Skyltar/SO_Skylt_Glasogon.et" {
    ID "8C7BAA069EDE56EC"
