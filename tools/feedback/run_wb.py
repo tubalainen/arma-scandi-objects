@@ -345,7 +345,7 @@ def bygg(steg):
     if steg in ("skoldorr", "skold1", "skold2", "skold3"): assert c.count("ftk < 14)") == 1; c = c.replace("ftk < 14)", "ftk < 9.5)")          # en figur som fastnat ska vara borta innan nästa når samma dörr
     if steg == "mpskola":
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2; c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 34, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 80").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 140")
-    if steg in ("mphus", "mpstora"):
+    if steg in ("mphus", "mpstora", "mpstad2"):
         import mp
         c = mp.gor(c); assert c.count("MpPlats(i), 17, Samla") == 2
         if steg == "mpstora": c = c.replace("MpPlats(i), 17, Samla", "MpPlats(i), 22, Samla").replace("DistanceXZ(a, p) < 40", "DistanceXZ(a, p) < 50").replace("s_aMpPlats[0], p) > 90", "s_aMpPlats[0], p) > 110")
