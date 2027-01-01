@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{60C56E50413979A7}Assets/Props/Nordic/Forskola/Data/SO_Fsk_utkladplagg.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

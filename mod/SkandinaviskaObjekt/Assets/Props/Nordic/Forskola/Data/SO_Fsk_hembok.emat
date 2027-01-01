@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color .62 .62 .60 1
+ BCRMap "{E6C12939EB6A65A1}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Hembok_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 1
+ NMOMap "{8D96D52999013736}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Hembok_NMO.edds"
+}

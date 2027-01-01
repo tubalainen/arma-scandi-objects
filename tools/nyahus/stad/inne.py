@@ -6,6 +6,7 @@ import form
 H_ = Path(__file__).resolve().parent
 _ut = sys.modules.pop("ute", None); sys.path.insert(0, str(H_.parent / "brand")); _s = importlib.util.spec_from_file_location("brandinne", H_.parent / "brand/inne.py"); B = importlib.util.module_from_spec(_s); _s.loader.exec_module(B); sys.path.pop(0); sys.modules.pop("ute", None)
 if _ut: sys.modules["ute"] = _ut
+sys.path.append(str(H_.parents[1] / "forskola/hembok")); import bocker as HB, radio as RADIO  # noqa: E402,E702
 S_, K_, RF, BJ, G_ = "platsvart", "farg:", "rostfri", "bjork", "guld"
 rnd = lambda: form.MOD.rnd.random()
 HEM, STAD = (json.loads((H_ / f).read_text()) for f in ("rutor_hem.json", "rutor.json")); KM = lambda n: "hgraf" if n in HEM else "sgraf" if n in STAD else "tyg" if n.startswith("tyg_") else "grafik"                # vilket material en ruta ligger i
@@ -93,8 +94,14 @@ def duk_yta(F_, U_, mat, n, m):
     n, m = form.nn(n, 4), form.nn(m, 1); A = [[F_(i / n, j / m) for j in range(m + 1)] for i in range(n + 1)]; B.remsa(A, mat, U_); B.remsa([[(p[0], p[1], p[2] - .002) for p in r] for r in A], mat, U_, True) if form.LOD == 0 else None
 
 
-def bocker(x0, x1, y0, z, hmax=.27, djup=.19):
-    """Rad böcker med olika höjd, tjocklek och lutning."""
+def bocker(x0, x1, y0, z, hmax=.27, djup=.19, **k):
+    """Rad böcker med titlar på ryggarna (tools\\forskola\\hembok)."""
+    with HB.utan(): gamla_bocker(x0, x1, y0, z, hmax, djup)
+    HB.rad(x0, x1, y0, z, hmax + .004, djup, **k)
+
+
+def gamla_bocker(x0, x1, y0, z, hmax, djup):
+    """Den första versionen. Byggs och kastas: drar samma slumptal som förut, så att resten av modellen inte ändras."""
     x = x0; F = ("rod", "bla", "gron", "brun", "creme", "morkgra", "senap", "gul", "ljusgra")
     if form.LOD > 0: lada(x0, x1, y0, y0 + djup * .9, z, z + hmax * .85, K_ + "brun", 0); return
     while x < x1 - .02:
@@ -116,8 +123,11 @@ def hyllstomme():
 
 
 def hyllsaker():
-    bocker(-.79, -.10, .02, .738, .29), bocker(-.79, -.36, .02, 1.078), bocker(-.55, -.05, .02, 1.438), bocker(.03, .60, .02, .738), bocker(.25, .77, .02, 1.158, .30), bocker(-.79, -.40, .02, 1.818, .20)
-    with at(-.20, .12, 1.078): lada(-.13, .13, -.05, .05, 0, .155, K_ + "rod", .012); lada(-.12, -.02, .049, .054, .02, .135, K_ + "ljusgra", .002); cyl_f(.055, .05, .095, .022, .012, K_ + "creme"), cyl_f(.055, .05, .040, .012, .010, K_ + "creme"); ror([(.10, -.03, .15), (.17, -.03, .40)], .002, RF, 5)
+    bocker(-.79, -.10, .02, .738, .29, svit=True), bocker(-.79, -.36, .02, 1.078), bocker(-.55, -.05, .02, 1.438), bocker(.03, .60, .02, .738), bocker(.25, .77, .02, 1.158, .30), bocker(-.79, -.40, .02, 1.818, .20)
+    with HB.utan():                                                                # den gamla radion: bara för slumpföljden
+        with at(-.20, .12, 1.078): lada(-.13, .13, -.05, .05, 0, .155, K_ + "rod", .012); lada(-.12, -.02, .049, .054, .02, .135, K_ + "ljusgra", .002); cyl_f(.055, .05, .095, .022, .012, K_ + "creme"), cyl_f(.055, .05, .040, .012, .010, K_ + "creme"); ror([(.10, -.03, .15), (.17, -.03, .40)], .002, RF, 5)
+    with at(-.20, .12, 1.078, rz=-4): RADIO.radio()
+    ror([(-.31, .084, 1.2375), (-.10, .070, 1.2375)], .0022, RF, 6); ror([(-.10, .070, 1.2375), (-.094, .0696, 1.2375)], .0034, RF, 8)          # antennen nedfälld på taket
     svarv([(.035, 0), (.05, .02), (.055, .07), (.03, .12), (.022, .15), (.028, .165)], K_ + "bla", 18, x=.13, y=.12, z=1.158); svarv([(.06, 0), (.075, .05), (.072, .055), (.055, .01), (0, .01)], K_ + "gron", 18, x=.40, y=.12, z=1.538, tat=False)
     with at(.62, .10, 1.538, rx=8): lada(-.075, .075, 0, .012, 0, .20, BJ, .002); lada(-.06, .06, .0115, .0135, .015, .185, K_ + "creme", 0); klump(0, .013, .10, .03, .002, .045, K_ + "brun", 0, 1)
     ljusstake(.22, .12, 1.878), ljusstake(.36, .12, 1.878, .8)
