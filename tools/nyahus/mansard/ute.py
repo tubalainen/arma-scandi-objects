@@ -63,9 +63,9 @@ def foder(r, a, b, z0, z1, dorr=False):
         lada(a - w - .010, b + w + .010, -.05, .034, z1 - .004, z1 + w, FO, .004, adr=0); lada(a - w - .035, b + w + .035, -.02, .066, z1 + w - .002, z1 + w + .026, FO, .006, adr=0)
         if dorr:                                                                            # täcklister över karmens flisiga kanter, ute och inne
             m = (a + b) / 2
-            for d0, d1, e, mt in ((-.0325, -.024, .656, FO), (-.226, -.2175, .628, "mhlist")):
+            for d0, d1, e, mt in ((-.0325, -.024, .630, FO), (-.226, -.2175, .628, "mhlist")):
                 for s in (-1, 1): lada(*sorted((m + s * e, m + s * (b - a) / 2 - s * .001)), d0, d1, z0 + .02, z1 - .001, mt, .002, adr=2)
-                lada(m - e - .001, m + e + .001, d0, d1, z1 - (.026 if e > .64 else .060), z1 - .002, mt, .002, adr=0)
+                lada(m - e - .001, m + e + .001, d0, d1, z1 - (.040 if mt == FO else .060), z1 - .002, mt, .002, adr=0)
         if not dorr:
             with at(0, 0, z0 - .022, rx=-7): lada(a - w - .02, b + w + .02, -.08, .078, 0, .014, PL_, .002)
             lada(a - w, b + w, -.01, .026, z0 - .125, z0 - .026, FO, .004, adr=0)
