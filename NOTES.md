@@ -1054,6 +1054,8 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
   - Kioskens förkläde hängde mitt för fönstret och kroken hade försvunnit i förenklingen. `krok` flyttar det till väggen bredvid och gör en ny krok.
   - Trollets rottrådar var avklippta av förenklingen, så att stumpar hängde fritt. `bort` tar bort allt tunt som inte sitter direkt i stam, gren, sten eller mark. En kedja av stumpar räknas inte som fäste.
 - **Listbilder:** Workbenchs fönster har olika storlek från gång till gång. Beskärningen räknas nu från fönstrets storlek (`ruta` i `e3_prov.py`), annars kommer paneler med på bilden.
+- **Provat i Workbench 2027-01-01:** varje bild granskad i full storlek, allt sitter fast. Kroken och lyktan försvinner när de tas bort, och vid rivning blir bara metallskrot kvar. Ingen körning på server.
+- **Fälla:** saknas ett material i en ny `.fbx` frågar Workbench om "Deleted materials" när den stängs, och importen stoppas. Det betyder oftast att modellen är trasig. Gräset är fyrkanter, resten trianglar.
 
 ## Texturernas storlek (ärende 69, 2027-01-01)
 
