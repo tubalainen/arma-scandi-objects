@@ -236,14 +236,15 @@ def poster_allemansratt(W=1400, H=1980):
 
 
 def poster_loppis(W=1400, H=1980):
-    im = Image.new('RGB', (W, H), (250, 214, 60)); d = ImageDraw.Draw(im)
-    ctext(d, 120, 'LOPPIS', font('bahnschrift.ttf', 380), (200, 40, 40), W)
-    ctext(d, 560, 'i ladan', font('georgiai.ttf', 150), (40, 40, 40), W)
-    red_house(d, W * 0.22, H * 0.72, W * 0.56)
-    yy = ctext(d, H * 0.76, 'Söndag 10–15', font('bahnschrift.ttf', 140), (40, 40, 40), W)
-    ctext(d, yy + 60, 'Porslin · Böcker · Verktyg · Våfflor', font('georgiai.ttf', 70), (40, 40, 40), W)
+    """All text inside the middle 72 %: the framed version crops 5 % of the width on each side."""
+    im = Image.new('RGB', (W, H), (250, 214, 60)); d = ImageDraw.Draw(im); m = W * 0.72
+    ctext(d, 200, 'LOPPIS', fit_font(d, 'LOPPIS', 'bahnschrift.ttf', m, 380), (200, 40, 40), W)
+    ctext(d, 530, 'i ladan', font('georgiai.ttf', 150), (40, 40, 40), W)
+    red_house(d, W * 0.25, H * 0.70, W * 0.50)
+    yy = ctext(d, H * 0.75, 'Söndag 10–15', font('bahnschrift.ttf', 130), (40, 40, 40), W)
+    ctext(d, yy + 55, 'Porslin · Böcker · Verktyg · Våfflor', fit_font(d, 'Porslin · Böcker · Verktyg · Våfflor', 'georgiai.ttf', m, 70), (40, 40, 40), W)
     for k in range(3):                                      # arrow
-        d.polygon([(W * 0.8 + k * 60, H * 0.93), (W * 0.84 + k * 60, H * 0.95), (W * 0.8 + k * 60, H * 0.97)], fill=(200, 40, 40))
+        d.polygon([(W * 0.72 + k * 56, H * 0.895), (W * 0.757 + k * 56, H * 0.913), (W * 0.72 + k * 56, H * 0.931)], fill=(200, 40, 40))
     return paper(im)
 
 
