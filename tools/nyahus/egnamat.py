@@ -13,7 +13,7 @@ def tab(f): m = importlib.util.spec_from_file_location("m", f); x = importlib.ut
 
 
 ERS = {"tra": (.30, .22, .13), "betong": (.33, .325, .31), "stal": (.35, .36, .37), "plat": (.10, .105, .11), "sand": (.45, .36, .23)}; A = {}
-for pre, f, mapp in (("Fsk", RT / "tools/forskola/fsk_mat.py", RT / ".tmp/forskola/tex"), *[(p, H / d / "mat.py", RT / ".tmp/nyahus/in") for p, d in (("Bst", "brand"), ("Stad", "stad"), ("Nat", "nat"), ("Fyr", "fyr"), ("Verk", "verkstad"), ("Jakt", "jakt")) if (H / d / "mat.py").exists()]):
+for pre, f, mapp in (("Fsk", RT / "tools/forskola/fsk_mat.py", RT / ".tmp/forskola/tex"), *[(p, H / d / "mat.py", RT / ".tmp/nyahus/in") for p, d in (("Bst", "brand"), ("Stad", "stad"), ("Nat", "nat"), ("Fyr", "fyr"), ("Verk", "verkstad"), ("Jakt", "jakt"), ("Man", "mansard")) if (H / d / "mat.py").exists()]):
     for n, (tx, farg, ti, ro, me, *_ ) in tab(f).items():
         r = dict(farg=list(farg or (.95, .95, .95)), ro=min(1, .55 * ro), me=me, ti=ti, tex=None, nmo=None, alfa=None, styrka=STYRKA.get(n, 1))
         if pre == "Fsk" and n in ERS: r["farg"] = ERS[n]
@@ -23,7 +23,7 @@ for pre, f, mapp in (("Fsk", RT / "tools/forskola/fsk_mat.py", RT / ".tmp/forsko
                 except Exception as e: print("ingen", q, e)
             if pre != "Fsk" and r["tex"]: r["nmo"] = S.edds(tx + "_NMO.edds")
         elif tx:
-            stam = tx if tx.startswith(("Fsk_", "Bst_", "Stad_", "Nat_", "Fyr_", "Verk_", "Jakt_")) else "Fsk_" + tx; m = mapp if not tx.startswith("Fsk_") or pre == "Fsk" else RT / ".tmp/forskola/tex"
+            stam = tx if tx.startswith(("Fsk_", "Bst_", "Stad_", "Nat_", "Fyr_", "Verk_", "Jakt_", "Man_")) else "Fsk_" + tx; m = mapp if not tx.startswith("Fsk_") or pre == "Fsk" else RT / ".tmp/forskola/tex"
             for k, e in (("tex", "BCR"), ("nmo", "NMO"), ("alfa", "A")):
                 p = m / f"SO_{stam}_{e}.tif"
                 if p.exists(): r[k] = str(p)

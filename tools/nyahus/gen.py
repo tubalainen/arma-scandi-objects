@@ -19,7 +19,7 @@ imod = lambda rel: re.search(r'Name "([^"]+)"', (MOD / (rel + ".meta")).read_tex
 van = lambda rel: V.data(rel).decode("utf-8").replace("\r", "")
 EP = "EntityPrefabResourceClass"
 f3 = lambda v: " ".join(f"{x:.3f}".rstrip("0").rstrip(".") if abs(x) > 5e-4 else "0" for x in v)
-MAPP = {"Bst": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakt": "jakt"}
+MAPP = {"Bst": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakt": "jakt", "Man": "mansard"}
 YTOR = {}                                                                            # materialets hela tabell: Bst_tegel -> rad
 STYRKA, GUIDS = {}, {}
 for pre, d in MAPP.items():
@@ -66,7 +66,7 @@ class Hus:
         s.namn, s.H = namn, HERE / namn; sys.path.insert(0, str(s.H)); s.c = c = importlib.import_module("spel"); s.plan = getattr(c, "plan", None)
         s.pre, s.A, s.P, s.IN = c.PRE, c.A, c.P, T / f"spel/{namn}/in"; s.GF = s.H / "guids.json"; s.G = json.loads(s.GF.read_text()); s.SLOT = json.loads((F / "mats.json").read_text())
         s.INFO = {k[len(s.pre) + 1:]: v for k, v in ALLT.items() if k.startswith(s.pre + "_") and (F / f"SO_{k}.fbx").exists() and not any(fnmatch(k, f"{s.pre}_{b}") for b in getattr(c, "EJ", ()))}; s.MATT = {}
-        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Fsk)_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
+        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Man|Fsk)_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
 
     gid = lambda s, k: s.G.setdefault(k, secrets.token_hex(8).upper())
     egen = lambda s, r: f"{{{s.gid(r)}}}{r}"
