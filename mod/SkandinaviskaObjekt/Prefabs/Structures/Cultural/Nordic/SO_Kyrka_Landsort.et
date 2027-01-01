@@ -33,11 +33,8 @@ SCR_DestructibleBuildingEntity : "{8E796437146BA2D2}Prefabs/Structures/Cultural/
    ModelGeometry 1
    Static 1
   }
-  StaticSoundComponent "{627D5123B6B7902E}" {
-   Filenames {
-    "{782837DE617F4AD4}Sounds/Structures/Cultural/Churches/ChurchSmall_E_01/Structures_ChurchSmall_E_01.acp"
-   }
-   Signals 0 0x1
+  SO_SoundCarrierComponent "{F8768FF278B704DF}" {
+   m_rCarrier "{3B7274971607CD48}Prefabs/Structures/Cultural/Nordic/SO_Kyrka_Landsort_Ljud.et"
   }
  }
  {
