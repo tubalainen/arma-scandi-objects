@@ -42,7 +42,7 @@ def objekt():
     rr = lambda r: PL[nam(r)] if rad[r] else M[nam(r)]
     ut, x, z, h = [], 1395.0, 2700.0, 0.0
     for r in sorted(val, key=lambda r: -rr(r)):
-        flytt = not rad[r] and bool(rr(r) < 25 and re.search("Flaggstang|Fontan|Forskol|Fyr|Jakt|Nat|Musik|Damm|Svards|Tegel|Kiosk|kiosk|Brunn|Verkstad_02", nam(r))); b = 2 * rr(r) + 5 + 9 * flytt
+        flytt = not rad[r] and bool(rr(r) < 25 and re.search("Flaggstang|Fontan|Forskol|Fyr|Jakt|Nat|Musik|Damm|Svards|Tegel|Kiosk|kiosk|Brunn|Verkstad_02|Kraftlykt|Gravlykta_Rund|Vardkas|Skogstroll|Sjomans", nam(r))); b = 2 * rr(r) + 5 + 9 * flytt
         if x + b > 1700: x, z, h = 1395.0, z + h, 0.0
         ut.append(f"{nam(r)} {r} {x + rr(r) + 2:.0f} {z + rr(r) + 2:.0f} {rr(r) if rad[r] else min(max(3, rr(r) * .6), 14):.0f} {2 if rad[r] else int(flytt)} {rad[r]}"); x += b; h = max(h, 2 * rr(r) + 5)
     objekt.z = z + h; print("yta", 1395, 2700, "till z", z + h); return ut
