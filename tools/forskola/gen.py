@@ -31,6 +31,7 @@ for f in ("inne", "kap", "ute", "ute2", "alla"):
 for f in sorted(F.glob("d*.json")):
     INFO.update(json.loads(f.read_text()))
 INFO = {k: v for k, v in INFO.items() if (F / f"SO_{k}.fbx").exists() and not k.startswith("Fsk_Trappa_")}      # trapporna för backe är borttagna (#45), men deras gamla .fbx ligger kvar i .tmp
+for n, v in INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_[A-Z][a-z]+_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{n}.fbx").read_bytes())}) or v["mats"]      # materialen som modellen har nu, inte vid första bygget
 mrel, trel = lambda n: f"{A}/Data/SO_Fsk_{n}.emat", lambda t: f"{A}/Data/SO_Fsk_{t}.edds"
 SLOT = json.loads((F / "mats.json").read_text())
 EP = "EntityPrefabResourceClass"
