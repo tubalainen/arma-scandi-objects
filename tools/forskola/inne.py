@@ -1,6 +1,7 @@
 r"""Förskolans inredning. Väggsaker har ryggen i y = 0 och framsidan mot +y, golvsaker står på z = 0."""
 from form import *  # noqa: F401,F403
 import form
+import sys as _s; from pathlib import Path as _P; _s.path.append(str(_P(__file__).resolve().parent / "hembok")); import bocker as HB  # noqa: E402,E702
 B_, K_ = "bjork", "farg:"
 SN = lambda i: "namn%d" % (i % 16 + 1)
 FYRA = ("rod", "gul", "bla", "gron", "orange", "turkos")
@@ -349,6 +350,13 @@ def burkar(x, y, z):
 
 @sliten("plast", 1)
 def bokrad(x, y, z, n=9, v=0):
+    """Barnböcker, 30 cm."""
+    with HB.utan(): gamla_bokrad(x, y, z, n, v)
+    HB.rad(x - .15, x + .145, y - .07, z, .245, .17, ("barn",), stapel=False)
+
+
+def gamla_bokrad(x, y, z, n, v):
+    """Byggs och kastas: drar samma slumptal som förut, så att resten av modellen inte ändras."""
     p = x - .15
     for i in range(n):
         t, h, d = .012 + .018 * MOD_rnd(), .17 + .07 * MOD_rnd(), .14 + .04 * MOD_rnd()

@@ -231,6 +231,13 @@ def byra(sort):
         inne.bocker(.05, .34, .06, Z, .24, .17); papper("p_noter", -.02, .33, Z + .006, .36, .243, 6)
 
 
+def gamla_skivor(x0, x1):
+    """Den första versionen: byggs och kastas, för slumpföljdens skull."""
+    x = x0
+    while x < x1 and form.LOD == 0: lada(x, x + .0045, .02, .215, .738, .738 + .312 - .006 * rnd(), K_ + ("creme", "svart", "bla", "brun", "rod", "ljusgra", "morkgra", "orange")[int(rnd() * 8)], 0); x += .0055 + .001 * rnd()
+    if form.LOD: lada(x0, x1, .02, .2, .738, 1.03, K_ + "morkgra", 0)
+
+
 def bokhylla(sort):
     """Samma hylla i två hem, olika innehåll: b = barnfamiljens, c = musiklärarens skivor och noter."""
     inne.hyllstomme(); Bo, L_ = inne.bocker, inne.ljusstake
@@ -243,9 +250,8 @@ def bokhylla(sort):
         svarv([(.04, 0), (.06, .03), (.058, .10), (.045, .12), (0, .11)], K_ + "gul", 18, x=.30, y=.12, z=1.878), Bo(.42, .75, .02, 1.878, .15)
     if sort == "c":
         for x0, x1 in ((-.79, -.25), (.04, .52)):
-            x = x0
-            while x < x1 and form.LOD == 0: lada(x, x + .0045, .02, .215, .738, .738 + .312 - .006 * rnd(), K_ + ("creme", "svart", "bla", "brun", "rod", "ljusgra", "morkgra", "orange")[int(rnd() * 8)], 0); x += .0055 + .001 * rnd()
-            if form.LOD: lada(x0, x1, .02, .2, .738, 1.03, K_ + "morkgra", 0)
+            with inne.HB.utan(): gamla_skivor(x0, x1)
+            inne.HB.skivor(x0, x1, .02, .738, .2)
         Bo(-.79, -.10, .02, 1.078, .30), Bo(-.60, -.12, .02, 1.438, .28), Bo(.03, .33, .02, 1.158, .30), Bo(.30, .78, .02, 1.538, .26), Bo(-.50, -.05, .02, 1.818, .20)
         [papper("p_noter", .60, .12, 1.158 + .0035 + i * .004, .30, .20, 80 + i * 6) for i in range(3)]; svarv([(.03, 0), (.045, .03), (.042, .08), (.018, .13), (.016, .17), (.022, .185), (0, .17)], K_ + "gron", 18, x=.14, y=.12, z=1.538); L_(.18, .12, 1.878), svarv([(.05, 0), (.052, .008), (.012, .02), (.012, .05), (.045, .08), (.05, .14), (.03, .18), (0, .185)], K_ + "creme", 18, x=.45, y=.12, z=1.878); ror([(-.70, .10, 1.438), (-.70, .10, 1.70)], .004, G_, 6), svarv([(.045, 0), (.046, .006), (.01, .010), (0, .010)], G_, 16, x=-.70, y=.10, z=1.438), lada(-.75, -.65, .095, .105, 1.60, 1.72, G_, .003)
 

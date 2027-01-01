@@ -4,6 +4,7 @@ MAT = {
     "farg": ("Farg", None, 1, 1, 0, "plastic"), "tyg": ("Tyg", None, 1, 1, 0, "fabric"), "grafik": ("Grafik", None, 1, 1, 0, "wood"), "bilmatta": ("Bilmatta", None, 1, 1, 0, "fabric"),
     "plysch_nalle": ("Plysch", (.36, .20, .095), 1, 1, 0, "fabric"), "plysch_creme": ("Plysch", (.58, .52, .41), 1, 1, 0, "fabric"), "plysch_brun": ("Plysch", (.17, .095, .055), 1, 1, 0, "fabric"), "plysch_ljusgra": ("Plysch", (.38, .38, .37), 1, 1, 0, "fabric"),
     "stick_gul": ("Stick", (.62, .36, .075), 1, 1, 0, "fabric"), "stick_rod": ("Stick", (.42, .060, .045), 1, 1, 0, "fabric"), "stick_bla": ("Stick", (.085, .17, .33), 1, 1, 0, "fabric"), "stick_gra": ("Stick", (.34, .34, .33), 1, 1, 0, "fabric"),
+    "hembok": ("Hembok", None, 1, 1, 0, "wood"), "barnplagg": ("Barnplagg", None, 1, 1, 0, "fabric"),
     "gras": ("Gras", None, 1, 1, 0, "fabric"), "vaxt": ("Vaxt", None, 1, 1, 0, "fabric"), "kruka": ("Kruka", None, 1, 1, 0, "ceramic"),
     "lek": ("Lek", None, 1, 1, 0, "wood"),
     "bjork": ("Bjork", None, 1, 1, 0, "wood"),
