@@ -214,7 +214,7 @@ def lampa(x, y, z, watt, w=1.2, d=.3, farg=(1, .93, .82), yaw=0):
 PYNT = json.loads((W / "pynt.json").read_text()) if (W / "pynt.json").exists() else {}
 
 
-TAVLA = {"SO_Tavla_Big_Stadshuset": (-.445, .445, -.295, .215, .034, .6), "SO_Tavla_Big_AlgarVinter": (-.445, .445, -.295, .215, .034, .6), "SO_Tavla_Small_RottHus": (-.295, .295, -.195, .195, .024, .715)}
+TAVLA = {"SO_Tavla_Big_Stadshuset": (-.445, .445, -.295, .215, .034, .6), "SO_Tavla_Big_AlgarVinter": (-.445, .445, -.295, .215, .034, .6), "SO_Tavla_Small_RottHus": (-.295, .295, -.195, .195, .024, .715), "SO_Tavla_Small_AlgSkogsbryn": (-.295, .295, -.195, .195, .024, .715)}
 
 
 def duk_ram(rel):

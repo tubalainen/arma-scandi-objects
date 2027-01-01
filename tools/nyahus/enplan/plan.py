@@ -99,7 +99,7 @@ PYNT = [
     (PF + "Toilet_01.et", 1.49, F0, 2.35, 90), (PF + "Sink_01.et", 3.50, F0, 1.75, 270), (PF + "Faucet_01/Faucet_01.et", 3.50, F0 + 1.10, 1.75, 270), (PF + "MirrorBathroom_01.et", 3.50, F0 + 1.28, 1.75, 270), (PF + "Bathtub_02.et", 2.475, F0, 3.94, 90), (PF + "Faucet_01/Faucet_01.et", 3.50, F0 + .95, 3.94, 270),
     (PF + "Desk_01_short.et", IX - .01, F0, 3.40, 270), (PC + "WateringCan_01.et", -2.90, GA, -5.02, 160),
     *[(RAD, *vid_fonster(r, c, F0 + .45)) for r, c in (("n", -5.60), ("n", -3.00), ("n", 5.60), ("s", 2.80), ("v", -3.10))],
-    (PD + "Tavlor/SO_Tavla_Big_Tuvstarr.et", -1.498, 1.95, -1.08, 270), (PD + "Tavlor/SO_Tavla_Small_AffischLoppis.et", -1.35, 1.95, 1.345, 90), (PD + "Tavlor/SO_Tavla_Small_RottHus.et", 3.40, 1.95, -.55, 0), (PD + "Tavlor/SO_Tavla_Small_Dalahast.et", 6.15, 1.95, .55, 180), (PD + "Tavlor/SO_Tavla_Small_Midsommardans.et", 3.55, 1.95, .55, 180),
+    (PD + "Tavlor/SO_Tavla_Big_Tuvstarr.et", -1.498, 1.95, -1.08, 270), (PD + "Tavlor/SO_Tavla_Small_AlgSkogsbryn.et", -1.35, 1.95, 1.345, 90), (PD + "Tavlor/SO_Tavla_Small_RottHus.et", 3.40, 1.95, -.55, 0), (PD + "Tavlor/SO_Tavla_Small_Dalahast.et", 6.15, 1.95, .55, 180), (PD + "Tavlor/SO_Tavla_Small_Midsommardans.et", 3.55, 1.95, .55, 180),
     (PD + "Tavlor/SO_Tavla_Big_AlgarVinter.et", 4.50, 2.05, -2.50, 270), (PD + "Tavlor/SO_Tavla_Big_Molnet.et", 4.648, 2.00, -2.45, 90),
 ]
 LJUS = [(0, 2.5, 1.25, 26, .4, .4), (3.4, 2.5, 0, 16, .3, .3), (6.2, 2.5, 0, 14, .3, .3), (-5.75, 1.95, 3.12, 28, .4, .4), (-3.3, 2.5, 2.75, 26, .4, .4), (-3.72, 1.95, -3.02, 26, .4, .4), (-5.3, 2.5, -.9, 36, .5, .5), (-.15, 2.5, -2.5, 22, .3, .3), (2.6, 2.5, -2.5, 26, .4, .4), (6.0, 2.5, -2.4, 26, .4, .4), (2.5, 2.5, 2.4, 24, .3, .3), (5.5, 2.5, 2.5, 28, .4, .4)]
