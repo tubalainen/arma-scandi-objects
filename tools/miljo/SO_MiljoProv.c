@@ -833,11 +833,6 @@ class SO_MiljoProv
 	{
 		IEntity e = s_aEnt[i];
 		SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(e);
-		if (!ed)
-		{
-			Say("FEL gar inte att flytta");
-			return;
-		}
 		Lista("WB", "fore_flytt", e, PLATS[i]);
 		vector t[4];
 		e.GetWorldTransform(t);
@@ -851,8 +846,13 @@ class SO_MiljoProv
 		SCR_EditorLinkComponent lk = SCR_EditorLinkComponent.Cast(e.FindComponent(SCR_EditorLinkComponent));
 		if (lk)
 			Dra(ed, t);
-		else
+		else if (ed)
 			ok = ed.SetTransform(t, true);
+		else		// grundfilen: som när ett skript flyttar den
+		{
+			e.SetWorldTransform(t);
+			e.Update();
+		}
 		s_aPos[i] = p;
 		Say("FLYTT " + PLATS[i] + " " + ok.ToString() + " till " + V(e.GetOrigin()) + " vridning " + e.GetYawPitchRoll()[0].ToString(-1, 1));
 		Lista("WB", "efter_flytt", e, PLATS[i]);
@@ -989,6 +989,20 @@ class SO_MiljoProv
 			SCR_EditableEntityComponent ed = SCR_EditableEntityComponent.GetEditableEntity(s_aEnt[i]);
 			if (ed)
 				ed.Delete(true);
+		}
+		else if (v[1] == "rest")		// namn, x, z: allt med en modell inom 25 m från en plats i världen
+		{
+			vector rp = Vector(v[3].ToFloat(), 0, v[4].ToFloat());
+			rp[1] = Y(rp[0], rp[2]);
+			s_aFunna.Clear();
+			GetGame().GetWorld().QueryEntitiesBySphere(rp, 25, Samla);
+			string rr;
+			foreach (int ri, IEntity re : s_aFunna)
+			{
+				if (ri < 6)
+					rr += " " + FilePath.StripPath(re.GetVObject().GetResourceName());
+			}
+			Say("REST " + v[2] + " " + s_aFunna.Count().ToString() + rr);
 		}
 		else if (v[1] == "kvar" && i >= 0)
 			Kvar("WB", v[3], i);
