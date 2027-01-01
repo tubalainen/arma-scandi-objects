@@ -2,6 +2,9 @@ MetaFileClass {
  Name "{855CD7BBAE0FD111}Assets/Props/Nordic/Forskola/Data/SO_Fsk_Kakel_BCR.edds"
  Configurations {
   TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
   }
