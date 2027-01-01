@@ -46,6 +46,7 @@ Repot fylls på löpande.
 | Busskurar, flaggstång, återvinning, lekplats | `Props/Nordic/Utemiljo/` | egna modeller |
 | Torget och parken: fontäner, statyn Lommannen, bronsälg, dalahäst, runstenar, midsommarstång, gatlyktor, soffor, gärdesgård och rabatter | `Structures/Cultural/Nordic/Miljo/`, `Props/Nordic/Miljo/` | egna modeller |
 | Förskolan Älgkalven med gård och 110 lösa föremål | `Houses/Nordic/Forskola/`, `Props/Nordic/Forskola/` | spelets barack omklädd, egna modeller |
+| Två Viggen: skenmål i plywood och AJ 37 | `Props/Nordic/Military/SO_Viggen_*` | modeller av andra, [egen licens](#licens) |
 | Brevlådor, mjölkpallar, anslagstavlor, telefonkiosk, kakelugnar | `Smaobjekt/`, `Telefonkiosk/`, `Kakelugnar/` | egna modeller |
 | Moraklocka i tre färger | `Moraklocka/` | egen modell |
 | Flik i Game Master, "Swedish Objects", med 379 objekt | `PrefabsEditable/`, `Scripts/`, `Configs/` | eget skript |
@@ -83,6 +84,9 @@ härifrån gäller MIT, hämtar du den packade modden från Workshop gäller APL
 
 MIT gäller **inte**:
 
+- **De två Viggen** (`Assets/Props/Nordic/Military/`, `Prefabs/Props/Nordic/Military/` och bilderna `SO_Viggen_*`). Modellerna är gjorda av andra och har Creative Commons-licenser:
+  - `SO_Viggen_Skenmal*`: bygger på "[SAAB 37 Viggen decoy](https://sketchfab.com/3d-models/saab-37-viggen-decoy-277a4caaeb0e4b3eba95eeae05d545d6)" av [LuddePudde](https://sketchfab.com/ludde5000), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ändrat: full storlek, origo på marken, delade material, omgjorda texturer, kollision, brädhög och fallande brädor.
+  - `SO_Viggen_AJ37*`: bygger på "[Saab 37 Viggen](https://sketchfab.com/3d-models/saab-37-viggen-c9f7b7de9d104d78b0e4a209d3628720)" av [42manako](https://sketchfab.com/42manako), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). **Får inte användas kommersiellt.** Ändrat: full storlek, origo på marken, omgjorda texturer, tonat glas och kollision.
 - **Arma Reforger.** Prefabs och material här ärver från och hänvisar till spelets egna filer (`"{GUID}Prefabs/..."`).
   De filerna tillhör Bohemia Interactive, ingår inte och lyder under Bohemias villkor. Spelet krävs för att använda
   innehållet.

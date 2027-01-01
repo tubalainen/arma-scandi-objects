@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3FB937AADD8FC26D}Assets/Props/Nordic/Military/Data/SO_Viggen_Skenmal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

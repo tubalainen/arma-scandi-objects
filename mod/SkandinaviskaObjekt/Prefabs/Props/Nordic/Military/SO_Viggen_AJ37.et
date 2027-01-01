@@ -1,0 +1,18 @@
+GameEntity : "{10C26F96EF7A8CF5}Prefabs/Props/Core/Props_Base.et" {
+ ID "36DD8045A01DB5AA"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{10A686323C665DEC}Assets/Props/Nordic/Military/SO_Viggen_AJ37.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 11000
+   ResponseIndex "HugeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+ }
+ Flags 0x403 0
+}

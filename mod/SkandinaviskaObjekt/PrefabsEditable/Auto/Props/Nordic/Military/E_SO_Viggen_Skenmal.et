@@ -1,0 +1,32 @@
+GenericEntity : "{53C2AA2ECF147BDC}Prefabs/Props/Nordic/Military/SO_Viggen_Skenmal.et" {
+ ID "691F8C1CC3F266C0"
+ components {
+  SCR_EditableEntityComponent "{D5D1DE3DD7F9455D}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Viggen, skenmål i plywood (plywood decoy aircraft)"
+    m_Image "{8A4512A8670ECC80}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Viggen_Skenmal.edds"
+    m_aAuthoredLabels {
+     401100 101
+    }
+    m_aAutoLabels {
+     THEME_MILITARY ENTITYTYPE_OBJECT SIZE_L
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{CA7DD5523732F07B}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{1A3BC9B9DC9C3B22}" {
+     m_iParentID -1
+     m_Mesh "{E921FFBE604396B7}Assets/Props/Nordic/Military/SO_Viggen_Skenmal.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

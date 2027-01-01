@@ -985,3 +985,23 @@ Verktyg i `tools\feedback\`: `matt_alla.py` och `spelfil.py` (läser spelets och
 - **Plana ytor med rå kant får ljusa kilar** när normalerna blir medelvärden över långa smala trianglar: normalkartan rättar bara den närmaste nivån. Sätt `viktad=True` på gruppen i `saga_spel.py` (normaler vägda efter yta, i alla nivåer). Syns direkt i `_NMO.tif`: en plan yta ska vara en enda färg.
 - `e3.sh`, `e3s.sh` och `kioskbak.sh` tar inte renderingslåset själva: starta dem alltid genom `python tools\miljo\rendera.py bash …`.
 - Varor och etiketter i kiosken har en egen texturbild (`Glassvaror`), stora släta ytor i den har låg vikt så att etiketterna får bildpunkterna.
+
+## Viggen: skenmålet och AJ 37 (ärende 73, 2027-01-01)
+
+Två egna prefabs i `Prefabs/Props/Nordic/Military/`: `SO_Viggen_Skenmal` (skenmål i plywood, rasar till en
+brädhög) och `SO_Viggen_AJ37` (fast föremål som inte kan skadas). De kommer från ägarens egna projekt
+ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
+
+- **Filer:** `tools/viggen/viggen.py hamta` kopierar, döper om och ger nya GUID (`sha256("SO_VIGGEN|" + gammal GUID)`).
+  Namnen inuti FBX-filerna är kvar, för material och kollision pekar på dem. `slot` kör provet i Workbench i en
+  egen provmodd med bara de två objekten, `hem` lägger in resultatet i modden.
+- **Licens:** modellerna är inte MIT. Skenmålet är av LuddePudde (CC BY 4.0), AJ 37 av 42manako (CC BY-NC 4.0,
+  inte kommersiellt). Krediten står i `LICENSE` och `README.md` och ska också in i Workshop-texten.
+- **Mätt i Workbench 1.9.0.42:** skenmål 11,06 x 7,30 x 16,4 m, AJ 37 10,97 x 5,92 x 16,4 m, nosen längs +Z,
+  hjulen på marken. Kula, person och fordon stoppas av kropp och vinge enligt höjdprofilen.
+- **Skott:** ett riktigt skott 5,56 (M855) och ett 12,7 (M33) mot varje, utan krasch och utan skriptfel.
+  Källprojektets rapport om en krasch av ett enda 5,56-skott gick alltså inte att upprepa här heller.
+- **Raserat:** brädhögen blir högst 0,92 m. De lösa skivorna försvinner efter en stund och högen ligger kvar.
+- **Game Master:** båda syns i fliken, går att placera, flytta och ta bort. Inte provat på server med klient.
+- **Kända brister i originalmodellen AJ 37:** en enda detaljnivå (37 000 trianglar), siffran 59 är spegelvänd på
+  landställsluckan och fenan har 59 på ena sidan och 61 på den andra.

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{33466DF60DC4477E}PrefabsEditable/Auto/Props/Nordic/Military/E_SO_Viggen_Skenmal.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -51,6 +51,21 @@ show them). The Swedish police emblem is by Koyos, based on Lokal_Profil's
 (https://creativecommons.org/licenses/by-sa/2.5/). It has been scaled down and
 placed in signs and posters.
 
+The two aircraft are third-party models under Creative Commons licenses, not MIT:
+
+- SO_Viggen_Skenmal* (Assets/Props/Nordic/Military, Prefabs/Props/Nordic/Military):
+  This work is based on "SAAB 37 Viggen decoy"
+  (https://sketchfab.com/3d-models/saab-37-viggen-decoy-277a4caaeb0e4b3eba95eeae05d545d6)
+  by LuddePudde (https://sketchfab.com/ludde5000) licensed under CC-BY-4.0
+  (http://creativecommons.org/licenses/by/4.0/). Changes: full size, origin on
+  the ground, split materials, repacked textures, collision, wreck and debris.
+- SO_Viggen_AJ37* (same folders), NO COMMERCIAL USE:
+  This work is based on "Saab 37 Viggen"
+  (https://sketchfab.com/3d-models/saab-37-viggen-c9f7b7de9d104d78b0e4a209d3628720)
+  by 42manako (https://sketchfab.com/42manako) licensed under CC-BY-NC-4.0
+  (http://creativecommons.org/licenses/by-nc/4.0/). Changes: full size, origin
+  on the ground, repacked textures, tinted glass, collision.
+
 The MIT License also does not cover the Arvikafestivalen 2004 poster, the
 public domain paintings listed in README.md, or game content shown in
 screenshots.

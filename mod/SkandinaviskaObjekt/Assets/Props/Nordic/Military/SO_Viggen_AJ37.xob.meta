@@ -1,0 +1,47 @@
+MetaFileClass {
+ Name "{10A686323C665DEC}Assets/Props/Nordic/Military/SO_Viggen_AJ37.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{6B11423901C40267}" {
+     SourceMaterial "ViggenAJ37_01"
+     AssignedMaterial "{2A2C19A92CECC0F5}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37.emat"
+    }
+    MaterialAssignClass "{6B11423901C40204}" {
+     SourceMaterial "ViggenAJ37_01_Glass"
+     AssignedMaterial "{18E50D346E73B041}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_Glass.emat"
+    }
+   }
+   MeshParams {
+    MeshParam ViggenAJ37_01 {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_ViggenAJ37_01 {
+     LayerPreset "PropFireView"
+     SurfaceProperties {
+      "{BC12BF6AC97F2458}Common/Materials/Game/Metal/metal_2mm.gamemat"
+      "{469B8DA92D8109EC}Common/Materials/Game/Metal/metal_10mm_min.gamemat"
+      "{FF2E0B286EC56463}Common/Materials/Game/RubberTire/rubber_tire_8mm_min.gamemat"
+      "{B6A9DDDC8117E978}Common/Materials/Game/Glass/glass_laminated_9mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Enfusion Blender Tools"
+   ApplicationName "Enfusion Blender FBX Exporter - Validaton: None"
+   ApplicationVersion "4.5.0"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,365 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "691F8C1CC3F266C0"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{E921FFBE604396B7}Assets/Props/Nordic/Military/SO_Viggen_Skenmal.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Mass 1500
+   ResponseIndex "HugeDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   Enabled 1
+   "Additional hit zones" {
+    SCR_HitZone Default : "{08EE9251C32CBE4C}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Wood_Planks.conf" {
+    }
+   }
+   m_fBaseHealth 2500
+   m_fDamageThresholdMaximum 10000000
+   m_fRelativeContactForceThresholdMinimum 300
+   m_bDeleteAfterFinalPhase 0
+   m_aDamagePhases {
+    SCR_DamagePhaseData "{6B2A11C0D4E5F6F0}" {
+     m_fPhaseHealth 1
+     m_PhaseModel "{9950EC0C98E02E50}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Wreck.xob"
+     m_PhaseDestroySpawnObjects {
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F800}" {
+        m_vOffsetPosition -3.523 3.030 -5.517
+        m_ModelPrefabs {
+         "{CBBC664DBFE1F464}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_01.xob"
+        }
+        m_fMass 57.4
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F801}" {
+        m_vOffsetPosition -0.485 3.030 -5.571
+        m_ModelPrefabs {
+         "{D320DCD3FE6FBD5D}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_02.xob"
+        }
+        m_fMass 33.8
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F802}" {
+        m_vOffsetPosition 1.393 3.030 -5.728
+        m_ModelPrefabs {
+         "{459CE0F030FFDB16}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_03.xob"
+        }
+        m_fMass 28.7
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F803}" {
+        m_vOffsetPosition 1.049 3.132 -4.063
+        m_ModelPrefabs {
+         "{CD326D5DB3A86C71}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_04.xob"
+        }
+        m_fMass 27.7
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F804}" {
+        m_vOffsetPosition -0.805 3.132 1.018
+        m_ModelPrefabs {
+         "{607215135CBEE92D}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_05.xob"
+        }
+        m_fMass 25.8
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F805}" {
+        m_vOffsetPosition 0.520 3.030 -2.749
+        m_ModelPrefabs {
+         "{70290F9632B9A5CC}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_06.xob"
+        }
+        m_fMass 24.7
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F806}" {
+        m_vOffsetPosition -0.808 3.030 2.217
+        m_ModelPrefabs {
+         "{2331DD418F7FB7BD}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_07.xob"
+        }
+        m_fMass 21.5
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F807}" {
+        m_vOffsetPosition 0.150 3.132 -1.706
+        m_ModelPrefabs {
+         "{16C7624C2FB0C542}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_08.xob"
+        }
+        m_fMass 20.5
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F808}" {
+        m_vOffsetPosition 4.327 3.132 -4.135
+        m_ModelPrefabs {
+         "{4CD820F22F50E897}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_09.xob"
+        }
+        m_fMass 19.0
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F809}" {
+        m_vOffsetPosition 4.508 3.132 -6.015
+        m_ModelPrefabs {
+         "{EE57DEBD7776BDA8}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_10.xob"
+        }
+        m_fMass 18.1
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F80A}" {
+        m_vOffsetPosition -0.448 3.132 -0.728
+        m_ModelPrefabs {
+         "{BBA757FEF4BA551F}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_11.xob"
+        }
+        m_fMass 16.4
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F80B}" {
+        m_vOffsetPosition -3.125 3.132 -3.507
+        m_ModelPrefabs {
+         "{E4518878B211776F}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_12.xob"
+        }
+        m_fMass 15.9
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F80C}" {
+        m_vOffsetPosition -1.326 3.030 -3.284
+        m_ModelPrefabs {
+         "{9186153EBF216F8F}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_13.xob"
+        }
+        m_fMass 12.8
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F80D}" {
+        m_vOffsetPosition -0.339 3.132 3.190
+        m_ModelPrefabs {
+         "{E88D1379D435A3F0}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_14.xob"
+        }
+        m_fMass 12.6
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F80E}" {
+        m_vOffsetPosition 2.632 3.030 -3.943
+        m_ModelPrefabs {
+         "{3917FB6468DD02B5}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_15.xob"
+        }
+        m_fMass 12.1
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F80F}" {
+        m_vOffsetPosition 1.230 3.030 3.101
+        m_ModelPrefabs {
+         "{92E45A4F35D024F9}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_16.xob"
+        }
+        m_fMass 9.8
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F810}" {
+        m_vOffsetPosition 0.341 3.030 -0.442
+        m_ModelPrefabs {
+         "{CA7B704D7CDFF6EA}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_17.xob"
+        }
+        m_fMass 9.2
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F811}" {
+        m_vOffsetPosition 1.967 3.030 0.694
+        m_ModelPrefabs {
+         "{BF297267E80B153E}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_18.xob"
+        }
+        m_fMass 8.6
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F812}" {
+        m_vOffsetPosition 2.474 3.132 -2.355
+        m_ModelPrefabs {
+         "{CCEEEA3E2C0AF037}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_19.xob"
+        }
+        m_fMass 8.5
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_DebrisSpawnable "{6B2A11C0D4E5F813}" {
+        m_vOffsetPosition 3.235 3.030 -5.968
+        m_ModelPrefabs {
+         "{6B7C5960782DEACF}Assets/Props/Nordic/Military/SO_Viggen_Skenmal_Board_20.xob"
+        }
+        m_fMass 7.8
+        m_fLifetimeMin 10
+        m_fLifetimeMax 15
+        m_fDistanceMax 500
+        m_fPriority 10
+        m_fDamageToImpulse 100
+        m_fMaxDamageToSpeedMultiplier 1
+        m_fRandomVelocityLinear 0.6
+        m_fRandomVelocityAngular 40
+        m_eMaterialSoundType WOOD_PLANK_LARGE
+       }
+       SCR_ParticleSpawnable "{6B2A11C0D4E5F814}" {
+        m_Particle "{CEE298DA573A1161}Particles/Props/Dest_WoodenWall.ptc"
+        m_bDirectional 0
+       }
+       SCR_ParticleSpawnable "{6B2A11C0D4E5F815}" {
+        m_Particle "{63D673751320F318}Particles/Props/Dest_Prop_Wood_Medium.ptc"
+        m_bDirectional 0
+       }
+     }
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+}
