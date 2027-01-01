@@ -1,0 +1,45 @@
+MetaFileClass {
+ Name "{D5A55060E9D069E6}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkapp.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{BC3D881B50EBAB77}" {
+     SourceMaterial "SO_Miljo_TorgJarn_FFF13E26C54038E4"
+     AssignedMaterial "{FFF13E26C54038E4}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_TorgJarn.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Kraftkapp {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Kraftkapp {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Kraftkapp_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{CE9253778DD8FBDE}Common/Materials/Game/metal.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}
