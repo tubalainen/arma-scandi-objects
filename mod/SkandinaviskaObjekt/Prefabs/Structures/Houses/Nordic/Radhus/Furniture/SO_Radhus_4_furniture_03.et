@@ -568,7 +568,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{24D791DCBDAE9148}Prefabs/Props/Recreation/Beach/Lounger_01/Lounger_01_stripes.et" {
    ID "7112E81A5691684C"
-   coords -1.851 0.005 -9.345
+   coords -1.851 -0.0108 -9.345
    angles 0 350 0
   }
   GenericEntity : "{6FC9E85153AE41B1}Prefabs/Props/Civilian/WoodKindling_Crate_01.et" {

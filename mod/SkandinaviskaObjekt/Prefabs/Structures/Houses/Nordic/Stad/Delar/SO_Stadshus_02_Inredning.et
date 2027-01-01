@@ -632,7 +632,7 @@ GenericEntity {
     Hierarchy "{AA7BC1469921876A}" {
     }
    }
-   coords 2.45 4.3 3.1
+   coords 2.45 4.2782 3.1
   }
   GenericEntity : "{82A5A857433102C8}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Koksbord_C.et" {
    ID "6A0470392928E60B"

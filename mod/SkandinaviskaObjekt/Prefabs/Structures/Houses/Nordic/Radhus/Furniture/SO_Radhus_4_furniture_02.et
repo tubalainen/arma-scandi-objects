@@ -563,7 +563,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{7E8CF7366D10C7C4}Prefabs/Props/Recreation/Beach/Lounger_01/Lounger_01_blue.et" {
    ID "8294A1C0DF8162F3"
-   coords 1.851 0.005 -10.555
+   coords 1.851 -0.0108 -10.555
    angles 0 165 0
   }
   GenericEntity : "{C9A6A89E58BE2A61}Prefabs/Props/Civilian/BenchStreet/StreetBench_01/BenchStreet_01_red.et" {

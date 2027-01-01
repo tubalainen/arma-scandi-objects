@@ -441,7 +441,7 @@ GenericEntity {
     Hierarchy "{9A17CF02B2986CF7}" {
     }
    }
-   coords 2.56 0.055 -3.93
+   coords 2.56 0.0186 -3.93
   }
   GenericEntity : "{149BB04E4280B231}Prefabs/Structures/Services/Nordic/Brandstation/Delar/SO_Bst_Kok.et" {
    ID "C505D68ABEC04E3B"
@@ -710,7 +710,7 @@ GenericEntity {
     Hierarchy "{01463223F0452607}" {
     }
    }
-   coords 2.5 1.81 -3.7
+   coords 2.5 1.7679 -3.7
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
    ID "D9381C3EA55B8333"

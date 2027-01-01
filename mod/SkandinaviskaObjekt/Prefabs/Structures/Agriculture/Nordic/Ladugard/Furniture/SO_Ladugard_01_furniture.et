@@ -277,17 +277,17 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "7791B7DE619DF79F"
-   coords -0.306 3.13 -2.908
+   coords -0.306 3.0199 -2.908
    angles 0 248 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "66532DE5EEFC676A"
-   coords -0.306 3.13 -4.058
+   coords -0.306 3.0199 -4.058
    angles 0 248 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "7E5B9BEB6463D49C"
-   coords -1.256 3.13 -2.908
+   coords -1.256 3.0199 -2.908
    angles 0 248 0
   }
   GenericEntity : "{D0B44EB8DBEDDA97}Prefabs/Props/Civilian/Bucket_02.et" {
@@ -579,7 +579,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "0ADE88FFFEF81032"
-   coords -12.205 0.44 2.992
+   coords -12.205 0.4154 2.992
    angles 0 176 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
@@ -599,7 +599,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "8B69ECA879E11CCC"
-   coords -0.306 3.49 -4.058
+   coords -0.306 3.472 -4.058
    angles 0 177 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
@@ -609,12 +609,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "41151B4BEA22D578"
-   coords -0.307 3.85 -3.457
+   coords -0.307 3.7863 -3.457
    angles 0 185 0
   }
   GenericEntity : "{C959D3CF939EBBB3}Prefabs/Props/Agriculture/Farm/HayBale_01_square_small.et" {
    ID "DD956E072C8C60C3"
-   coords 0.644 3.13 -4.058
+   coords 0.644 3.0199 -4.058
    angles 0 248 0
   }
   GenericEntity : "{628D80D56B48249F}Prefabs/Props/Nordic/Redskap/SO_Hotjuga_01.et" {

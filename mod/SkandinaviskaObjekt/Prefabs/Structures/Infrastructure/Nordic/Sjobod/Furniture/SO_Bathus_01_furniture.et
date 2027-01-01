@@ -21,7 +21,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
    ID "A5C03BF7AFFC71B9"
-   coords -2.599 1.5 -4.501
+   coords -2.599 1.4605 -4.501
    angles 0 192 0
   }
   GenericEntity : "{2B0BD0720F8FB3A7}Prefabs/Props/Industrial/Workbench_Vice_01.et" {
@@ -67,18 +67,18 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
    ID "4E957E6C4D669F3E"
-   coords -3.44 0.94 3.901
+   coords -3.44 0.9052 3.901
    angles 0 274 0
   }
   GenericEntity : "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et" {
    ID "8123A924697D83B1"
-   coords -3.489 0.518 2.18
+   coords -3.489 0.5011 2.18
    angles 0 180 0
    scale 0.9
   }
   GenericEntity : "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et" {
    ID "CB4FEA993C3A7788"
-   coords -3.454 0.517 1.721
+   coords -3.454 0.4993 1.721
    angles 0 20 0
    scale 0.85
   }
@@ -93,12 +93,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{49E5029792BED62D}" {
     }
    }
-   coords -3.67 2.555 -1.498
+   coords -3.67 2.3681 -1.498
    angles 0 90 0
   }
   GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
    ID "9FD519671BCEAB1B"
-   coords -3.657 2.556 -1.802
+   coords -3.657 2.3682 -1.802
    angles 0 240 0
    scale 0.7
   }
@@ -134,7 +134,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{4BC3BE99653BECCE}Prefabs/Props/Industrial/ToolBox_02/ToolBox_02_lightblue.et" {
    ID "7DC2173BE24E1A7F"
-   coords -1.7 1.499 -4.55
+   coords -1.7 1.4605 -4.55
    angles 0 180 0
   }
   GenericEntity : "{7BB30759D09C70B5}Prefabs/Props/Civilian/StepladderWooden_01.et" {

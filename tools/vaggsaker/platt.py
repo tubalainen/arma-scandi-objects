@@ -31,18 +31,23 @@ def grans(x):
         return None
 
 
-def delar(rel):
+def delar(rel, fasten=False):
+    """fasten: delar på husmodellens fästpunkter (element, dörrar, fönster) hamnar där spelet sätter dem; annars i nollpunkten som förut"""
     ut = []
+    if fasten: from ben import ben
 
-    def ga(n, R, t, s, rot_, vag):
-        p = n["prop"]
+    def ga(n, R, t, s, rot_, vag, upp=""):
+        p = n["prop"]; piv = n["komp"].get("Hierarchy", {}).get("PivotID", "").strip('"').lower(); saknas = False
+        if fasten and piv and piv != "scene_root":
+            q = ben(upp).get(piv) if upp else None; saknas = q is None
+            if q: t = t + R @ q[0] * s; R = R @ q[1]
         if not rot_:
             c = np.array([float(x) for x in p.get("coords", "0 0 0").split()]); t = t + R @ c * s
             R = R @ rot(p.get("angles", "0 0 0").split()); s = s * float(p.get("scale", 1))
         o = n["komp"].get("MeshObject", {}).get("Object", "").partition("}")[2]
-        ut.append(dict(arv=n["arv"] or "", id=n["id"], R=R, t=t, s=s, xob=o, b=grans(o) if o else None, vag=vag + [n["id"]]))
+        ut.append(dict(arv=n["arv"] or "", id=n["id"], R=R, t=t, s=s, xob=o, b=grans(o) if o else None, vag=vag + [n["id"]], piv=piv, saknas=saknas, komp=n["komp"]))
         for b in n["barn"]:
-            ga(b, R, t, s, False, vag + [n["id"]])
+            ga(b, R, t, s, False, vag + [n["id"]], o)
     ga(gor_e.las(rel), np.eye(3), np.zeros(3), 1.0, True, [])
     return ut
 

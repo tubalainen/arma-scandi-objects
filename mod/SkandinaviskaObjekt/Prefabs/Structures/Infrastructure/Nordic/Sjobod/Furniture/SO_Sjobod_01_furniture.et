@@ -97,7 +97,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et" {
    ID "8ED4B05EB73474A0"
-   coords -1.62 0.368 -1.703
+   coords -1.62 0.3528 -1.703
    angles 0 210 0
    scale 0.9
   }
@@ -114,7 +114,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{5152F05C17652ADB}Prefabs/Props/Civilian/PaintCan_01.et" {
    ID "7087F2983331682E"
-   coords -2.256 2.506 -2.153
+   coords -2.256 2.3182 -2.153
    angles 0 220 0
    scale 0.7
   }
@@ -129,7 +129,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
     Hierarchy "{2FEBE287DB11CED3}" {
     }
    }
-   coords -2.27 2.505 -2.768
+   coords -2.27 2.3181 -2.768
    angles 0 90 0
   }
   GenericEntity : "{7030822F7A54F479}Prefabs/Props/Crates/CrateWooden_01_base.et" {
@@ -149,7 +149,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{EDEF11FBC42A08F4}Prefabs/Props/Naval/FishingBuoy_01.et" {
    ID "8659BD3AAFD3D34B"
-   coords 1.705 1.148 -2.977
+   coords 1.705 1.1199 -2.977
    angles 0 250 0
    scale 0.9
   }
@@ -429,12 +429,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{93737DC0B2AB7E62}Prefabs/Props/Naval/LobsterTrapWooden_01.et" {
    ID "D5381900F76F764A"
-   coords 1.749 0.77 5.45
+   coords 1.749 0.7208 5.45
    angles 0 186 0
   }
   GenericEntity : "{71B834B133AA3DB3}Prefabs/Props/Naval/FishingNet_01.et" {
    ID "E3C7CFA68AFA5EAB"
-   coords 1.475 0.344 4.499
+   coords 1.475 0.3251 4.499
    angles 0 180 0
    scale 0.55
   }
@@ -469,7 +469,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{BC1F6A91A8756582}Prefabs/Props/Furniture/DeckChair_01/DeckChair_01_turquoise.et" {
    ID "E59488CA91165C1B"
-   coords -2.068 0.33 4.943
+   coords -2.068 0.3183 4.943
    angles 0 15 0
   }
   GenericEntity : "{0BE3BDE3910436F2}Prefabs/Props/Decorations/Flowerpots/FlowerpotPelargonia_01_red.et" {

@@ -65,7 +65,7 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
   }
   GenericEntity : "{CBD910D99D0A1D47}Prefabs/Props/Decorations/Rekvisita/SO_Affisch_Norrland.et" {
    ID "8B90A7B7B619EF5D"
-   coords 13.8 1.7 -6.496
+   coords 13.8 1.7 -6.5365
    angles 0 0.000 0
   }
   GenericEntity : "{31D947049533EFA8}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_Stadshuset.et" {

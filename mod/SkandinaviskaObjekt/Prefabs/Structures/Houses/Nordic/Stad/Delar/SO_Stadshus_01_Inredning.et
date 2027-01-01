@@ -698,7 +698,7 @@ GenericEntity {
     Hierarchy "{044CBBB38EB641D8}" {
     }
    }
-   coords -1.52 0.2 5
+   coords -1.52 0.1644 5
    angles 0 90 0
   }
   GenericEntity : "{6F1E7433F486F4A3}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Soffa_Gron.et" {
@@ -851,7 +851,7 @@ GenericEntity {
     Hierarchy "{E547E08EE7C505D5}" {
     }
    }
-   coords -1.68 4.3 6.72
+   coords -1.68 4.2644 6.72
    angles 0 90 0
   }
   GenericEntity : "{1C7D54F46CBF487B}Prefabs/Structures/Houses/Nordic/Stad/Delar/SO_Sta_Trasmatta_Rod.et" {
@@ -1071,7 +1071,7 @@ GenericEntity {
   }
   GenericEntity : "{E740AF7095820441}Prefabs/Props/Nordic/Forskola/SO_Fsk_Nalle.et" {
    ID "95F7112B00794F36"
-   coords -5.2 4.98 6.35
+   coords -5.2 4.8619 6.35
    angles 0 170 0
   }
   GenericEntity : "{1DA37403DDBDE0D8}Prefabs/Props/Nordic/Forskola/SO_Fsk_Gunghast.et" {

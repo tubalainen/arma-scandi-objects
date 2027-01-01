@@ -8,7 +8,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{80FE28EFFA96388A}Prefabs/Props/Decorations/Tavlor/SO_Tavla_Big_AlgarVinter.et" {
    ID "C69B8F3498EE1A94"
-   coords -0.855 1.59 -1.63
+   coords -0.855 1.59 -1.6526
   }
   GenericEntity : "{2CD0BA0D32115DD2}Prefabs/Props/Furniture/TableKitchen_01.et" {
    ID "AFAB6E635B6474B4"
@@ -101,7 +101,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{8FE6D62204173656}Prefabs/Props/Civilian/BeerBottle_01_group.et" {
    ID "EC49E72436935456"
-   coords 4.093 0.964 -0.146
+   coords 4.093 0.9497 -0.146
   }
  }
 }

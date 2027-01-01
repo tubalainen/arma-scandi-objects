@@ -32,12 +32,12 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{2B26287DC5B7F9D0}Prefabs/Props/Industrial/ToolBox_01/ToolBox_01_red.et" {
    ID "F103F5660C4038A8"
-   coords -1.768 1.044 0.019
+   coords -1.768 1.0045 0.019
    angles 0 90 0
   }
   GenericEntity : "{F76340CCD79DCC5A}Prefabs/Props/Civilian/RadioSmall_01_red.et" {
    ID "189BF23625E45C78"
-   coords -1.725 1.043 -1.085
+   coords -1.725 1.0043 -1.085
    angles 0 90 0
   }
   GenericEntity : "{CE763848F6F720AF}Prefabs/Props/Crates/CardboardBox/CardboardBox_03.et" {
@@ -57,7 +57,7 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
   }
   GenericEntity : "{190101E6E60E7C47}Prefabs/Props/Civilian/BeerBottle_01_empty_green.et" {
    ID "5B18E4066275C09A"
-   coords 1.637 0.038 -3.863
+   coords 1.637 0.0259 -3.863
   }
   GenericEntity : "{2B1D0128ED660BE9}Prefabs/Props/Crates/BoxWooden_01.et" {
    ID "5B18E4066275C0C2"
