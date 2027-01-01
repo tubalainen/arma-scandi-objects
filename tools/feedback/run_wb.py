@@ -472,6 +472,7 @@ def dorrslit(filer):
 
 
 def kor_mp(steg="mp"):
+    assert steg in ("mp", "mphus", "mpstora", "mpstad2", "mpskola", "mpforskola") or steg.startswith("mpr"), steg + ": jämförelsen kopplas bara in för kända namn, döp steget till mpr<n>"
     import mp; bygg(steg); ok = mp.kor(K, TMP)
     return dorrslit(["mp_server.log", "mp_klient1.log", "mp_klient2.log"]) and ok if steg == "mpskola" else ok
 
