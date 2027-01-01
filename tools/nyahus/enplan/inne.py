@@ -5,7 +5,7 @@ import form
 from plan import *  # noqa: F401,F403
 import plan as P_
 SKALA = {"golv_furu": .55, "golv_schack": .60, "ptapet": 2., "kakel": .88}
-LI, ST, TE = "mhlist", "mhsteg", "enmur"
+LI, ST, TE = "mhlist", "mhsteg", "enspis"
 YTA = {"o": IX, "v": -IX, "n": IZ, "s": -IZ}
 
 
@@ -73,7 +73,7 @@ def smygar():
 def spisen():
     """Öppen spis i tegel med eldstad, hylla av trä och järnkupa ovanför."""
     x0, x1, z0, z1 = SPIS; uv = lambda V: ((V[0] + V[1]) / 1.2, V[2] / 1.2); c, b, h0, h1 = (z0 + z1) / 2, .42, F0 + .34, F0 + 1.02
-    lada(x0, x1, z0, z1, F0 - .01, h0, TE, .006, uv=uv); lada(x0 - .36, x0 + .02, z0, z1, F0 - .01, F0 + .28, TE, .006, uv=uv); lada(x0 - .385, x0 + .30, z0 - .02, z1 + .02, F0 + .275, h0 + .005, "mhsock", .008)
+    lada(x0, x1, z0, z1, F0 - .01, h0, TE, .006, uv=uv); lada(x0 - .36, x0 + .02, z0, z1, F0 - .01, F0 + .28, TE, .006, uv=uv); lada(x0 - .385, x0 + .30, z0 - .02, z1 + .02, F0 + .275, h0 + .005, "enhall", .008)
     for a, d in ((z0, c - b), (c + b, z1)): lada(x0, x1, a, d, h0 - .01, h1 + .01, TE, .006, uv=uv)
     lada(x0, x1, z0, z1, h1, T0 + .005, TE, .006, uv=uv); lada(x0 - .006, x0 + .16, c - b - .10, c + b + .10, h1 - .02, h1 + .05, "mhplat", .004); lada(x0 - .17, x0 + .02, z0 - .03, z1 + .03, h1 + .28, h1 + .345, ST, .008, adr=1)
     S_ = "gummi"; Y = (c - b, c + b); xi = x0 + .52                                                                              # sotig eldstad: rygg, sidor, tak
@@ -81,7 +81,7 @@ def spisen():
     kol(x0, x1, z0, z1, F0, T0, "concrete"); kol(x0 - .36, x0, z0, z1, F0, h0, "concrete")
     if form.LOD < 2:
         for i, (y, r) in enumerate(((-.16, 4), (.0, -6), (.15, 8))):                                                              # järnrist och vedträn
-            with at(x0 + .26, c + y * .4, h0 + .07 + .085 * (i == 1), rz=90 + r): cyl_ = ror([(-.20, 0, 0), (.20, 0, .01)], .048, "nvirke" if "nvirke" in form.modell.__dict__.get("MATS", {}) else "mhtra", 10)
+            with at(x0 + .26, c + y * .4, h0 + .07 + .085 * (i == 1), rz=90 + r): cyl_ = ror([(-.20, 0, 0), (.20, 0, .01)], .048, ST, 10)
         for y in (-.16, .16): ror([(x0 + .05, c + y, h0 + .015), (x0 + .46, c + y, h0 + .015)], .009, "mhplat", 6)
 
 

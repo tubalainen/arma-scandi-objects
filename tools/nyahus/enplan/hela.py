@@ -9,7 +9,7 @@ import re
 arg = sys.argv[sys.argv.index("--") + 1:]; VY = arg[0].split(","); PROV = len(arg) > 1 and arg[1] == "prov"; FBX = W / "fbx"; FSK = Path("Q:/Claude/skandinaviska objekt/.tmp/forskola/fbx")
 s = borja((1100, 680) if PROV else (1920, 1200), 24 if PROV else 96, .85, .55); mark(z=-.10)
 em = egetmat; BP = "Prefabs/Structures/BuildingParts/"; VIT = em("SO_Bst_fonster_x")
-FARG = {"r": ({"enpan": "SO_Man_mhpan_x"}, "endorrt"), "g": ({"entegr": "SO_Enp_entegg_x", "enmur": "SO_Enp_entegg_x", "mhfod": "SO_Enp_enfodb_x"}, "endorrt"), "w": ({"entegr": "SO_Enp_entegv_x", "enmur": "SO_Enp_entegv_x", "enpan": "SO_Enp_enpans_x"}, "endorrb"),
+FARG = {"r": ({"enpan": "SO_Man_mhpan_x"}, "endorrt"), "g": ({"entegr": "SO_Enp_entegg_x", "enmur": "SO_Enp_entegg_x", "enspis": "SO_Enp_entegg_x", "mhfod": "SO_Enp_enfodb_x"}, "endorrt"), "w": ({"entegr": "SO_Enp_entegv_x", "enmur": "SO_Enp_entegv_x", "enspis": "SO_Enp_entegv_x", "enpan": "SO_Enp_enpans_x"}, "endorrb"),
         "t": ({"entegr": "SO_Enp_enbrad_x", "enpan": "SO_Man_mhpan_x", "entak": "SO_Enp_entakr_x"}, "endorrv"), "u": ({"entegr": "SO_Enp_enbradg_x", "enpan": "SO_Man_mhpan_x", "entak": "SO_Enp_entakr_x"}, "endorrt")}
 
 

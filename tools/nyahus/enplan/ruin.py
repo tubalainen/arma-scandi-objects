@@ -65,7 +65,7 @@ def ruinen():
             if form.LOD == 0 and not w:                                        # lösa stenar i mursticket
                 for i in range(2): u = p + (q - p) * (.25 + .5 * i); z = h + lut * (i - .5); lada(u - .10, u + .10, -.125, -.005, z - .05, z + .075 * (1 + i % 2), "entegr", .004, uv=lambda V: ((V[0] + V[1]) / 1.2, V[2] / 1.2))
             if form.LOD < 2 and h > 1.0: m = (p + q) / 2; lada(m - .045, m + .045, -.24, -.15, h - .5, h + .20 + abs(lut) * 1.6, "mhtra", 0, adr=2)
-    uv = lambda V: ((V[0] + V[1]) / 1.2, V[2] / 1.2); x0, x1, y0, y1 = SPIS; I.spisen(); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; z = 4.55; lada(cx - .33, cx + .33, cy - .45, cy + .45, T0 - .2, z, "enmur", .01, uv=uv); kol(cx - .33, cx + .33, cy - .45, cy + .45, T0, z, "concrete")
+    uv = lambda V: ((V[0] + V[1]) / 1.2, V[2] / 1.2); x0, x1, y0, y1 = SPIS; I.TE, te = "enmur", I.TE; I.spisen(); I.TE = te; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; z = 4.55; lada(cx - .33, cx + .33, cy - .45, cy + .45, T0 - .2, z, "enmur", .01, uv=uv); kol(cx - .33, cx + .33, cy - .45, cy + .45, T0, z, "concrete")
     for dx, dy, h in ((-.33, -.45, .22), (.05, -.2, .38), (-.30, .12, .15), (.06, .18, .30)): lada(cx + dx, cx + dx + .26, cy + dy, cy + dy + .26, z - .05, z + h, "enmur", .008, uv=uv)
     lada(-RX + .01, RX - .01, RZ - .05, NZ + .42, -.5, .245, "nbetong", .014); kol(-RX, RX, RZ, NZ + .42, -.5, .245, "concrete"); lada(-RX - .15, RX + .15, NZ + .40, NZ + .80, -.4, .12, "nbetong", .014)
     a, b, c = ALT; n = 26; R2 = random.Random(3)                                # altanen ligger kvar med hål i trallen

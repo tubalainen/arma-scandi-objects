@@ -154,7 +154,7 @@ class Hus:
     def modeller(s):
         for n, v in s.INFO.items():
             k = f"{s.pre}_{n}"; rel = f"{s.A}/SO_{k}.xob"; (s.IN / s.A).mkdir(parents=True, exist_ok=True); shutil.copyfile(F / f"SO_{k}.fbx", s.IN / s.A / f"SO_{k}.fbx")
-            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE) or utslit(n, m) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
+            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE + getattr(s.c, "UTESAKER", ())) or utslit(n, m) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
             ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in v["yta"])
             geo = "".join(f'    GeometryParam UTM_{k}{a} {{\n     LayerPreset "{l}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for a, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
             t = f'MetaFileClass {{\n Name "{s.egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {k} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"

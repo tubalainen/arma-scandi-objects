@@ -2,10 +2,11 @@
 import re
 import plan
 PRE, A, P = "Enp", "Assets/Structures/Houses/Nordic/Enplansvilla", "Prefabs/Structures/Houses/Nordic/Enplansvilla"
-INNEYTOR = ("Enp_enkok", "Enp_envit", "Man_mhgron", "Man_mhtakv", "Man_mhlist", "Man_mhsteg", "Stad_golv_furu", "Stad_golv_schack", *(f"Stad_tapet_{b}" for b in "abcde"), "Fsk_farg", "Fsk_kakel")
+UTESAKER = ("Tradbord", "Tradstol", "Klotgrill")
+INNEYTOR = ("Enp_enspis", "Enp_enhall", "Enp_enkok", "Enp_envit", "Man_mhgron", "Man_mhtakv", "Man_mhlist", "Man_mhsteg", "Stad_golv_furu", "Stad_golv_schack", *(f"Stad_tapet_{b}" for b in "abcde"), "Fsk_farg", "Fsk_kakel")
 MATT = ((-8.25, -.61, -8.40), (8.25, 7.30, 7.95))
 VAGG = {"n": 0, "s": 180, "o": 90, "v": 270}
-FARG = (("TegelRod", {"enpan": "Man_mhpan"}, "endorrt"), ("TegelGul", {"entegr": "Enp_entegg", "enmur": "Enp_entegg", "mhfod": "Enp_enfodb"}, "endorrt"), ("TegelVit", {"entegr": "Enp_entegv", "enmur": "Enp_entegv", "enpan": "Enp_enpans"}, "endorrb"),
+FARG = (("TegelRod", {"enpan": "Man_mhpan"}, "endorrt"), ("TegelGul", {"entegr": "Enp_entegg", "enmur": "Enp_entegg", "enspis": "Enp_entegg", "mhfod": "Enp_enfodb"}, "endorrt"), ("TegelVit", {"entegr": "Enp_entegv", "enmur": "Enp_entegv", "enspis": "Enp_entegv", "enpan": "Enp_enpans"}, "endorrb"),
         ("TraGron", {"entegr": "Enp_enbrad", "enpan": "Man_mhpan", "entak": "Enp_entakr"}, "endorrv"), ("TraGul", {"entegr": "Enp_enbradg", "enpan": "Man_mhpan", "entak": "Enp_entakr"}, "endorrt"))
 BP, FP, VD = "Prefabs/Structures/BuildingParts/", "Prefabs/Structures/BuildingParts/Windows/", "Prefabs/Structures/Houses/Nordic/"
 
@@ -40,7 +41,7 @@ def bygg(s):
     lampor = "".join(s.barn(s.ljus("Ljus_Rum", 6.5), f"ljus:{i}", (q[0], q[1] - .35, q[2])) for i, q in enumerate(plan.LJUS))
     inne = s.inredning("SO_Enplansvilla", "", lampor); dfil = lambda n: s.spelfiler(n + ".emat")[0]
     for namn, byt, dorr in FARG:
-        N = f"SO_Enplansvilla_01_{namn}"; mat = {slot("Fasad_A", a): s.ute(f"SO_{b}_x") for a, b in byt.items()}; assert None not in mat; rm = {slot("Ruin_A", a): s.ute(f"SO_{b}_x") for a, b in byt.items() if slot("Ruin_A", a)}
+        N = f"SO_Enplansvilla_01_{namn}"; mat = {slot("Fasad_A", a): (s.matref if a == "enspis" else s.ute)(f"SO_{b}_x") for a, b in byt.items()}; assert None not in mat; rm = {slot("Ruin_A", a): (s.matref if a == "enspis" else s.ute)(f"SO_{b}_x") for a, b in byt.items() if slot("Ruin_A", a)}
         dm = {}
         for m in ("Doors_Village_E", "Doors_Entrance_02"):
             for q in ("", "_INT"): dm[m + q] = s.dorrfarg(f"Dorr_{m.split('_')[1]}{q}_{namn}", dfil(m + q), f"Enp_{dorr}", (1, 2))
