@@ -25,7 +25,7 @@ GRAS = [*(f"SO_Rabatt_{f}_{t}" for f in ("Ande", "Horn", "Rak", "Rund") for t in
 R.SESSION, TMP = "nordic-gmbild", R.ROOT / ".tmp/spelbild"
 FOTO, IMP = TMP / "SO_SpelbildFoto", TMP / "SO_SpelbildImport"
 X, FOV = 1705.0, 36.0                                       # mitt på betongen; lodrät synvinkel så att utsnittet ryms i skärmbilden
-HOJD = {"SO_Fsk_Hyllplan": 0.35}                             # vägghyllor: upplyfta, annars ligger brädan i betongen
+HOJD = {"SO_Fsk_Hyllplan": 0.35, "SO_Tavla_Small_Dalahast": 0.55}                             # vägghyllor: upplyfta, annars ligger brädan i betongen
 MODGUID, VARLD = "4011137F1A614505", "5A0C8E11D7B34FA2"
 LAGER = "".join(f'{k} SO_Spelbild{i} : "{r}" {{\n coords 1500 38 2700\n}}\n' for i, (k, r) in enumerate((
     ("SCR_GameModeEditor", "{DA3986AF1B5032B7}Prefabs/MP/Modes/Editor/GameMode_Editor_Full.et"),
