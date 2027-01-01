@@ -47,15 +47,18 @@ def pa(e, a):
 
 
 def behall(o, tri):
-    """Bara trianglarna i masken tri blir kvar. Hörn, normaler och texturlägen som ingen använder rensas också."""
+    """Bara ytorna i masken tri blir kvar, trianglar eller fyrkanter (gräset). Hörn, normaler och texturlägen som ingen använder rensas också."""
     L, E = falt(o)
     ix = np.array(L[b"PolygonVertexIndex"].props[0])
-    h = np.repeat(tri, 3)
+    slut = np.nonzero(ix < 0)[0]
+    assert len(slut) == len(tri)
+    h = np.repeat(tri, np.diff(np.r_[-1, slut]))
     n = np.where(ix < 0, ~ix, ix)[h]
     u, ny = np.unique(n, return_inverse=True)
     ny = ny.ravel()
     satt(L[b"Vertices"], np.array(L[b"Vertices"].props[0]).reshape(-1, 3)[u].ravel())
-    ny[2::3] = ~ny[2::3]
+    sl = ix[h] < 0
+    ny[sl] = ~ny[sl]
     satt(L[b"PolygonVertexIndex"], ny)
     satt(L[b"Edges"], np.arange(len(ny)))
     for lager, data, index, d in ((b"LayerElementNormal", b"Normals", b"NormalsIndex", 3), (b"LayerElementUV", b"UV", b"UVIndex", 2)):
@@ -64,7 +67,8 @@ def behall(o, tri):
         satt(E(lager, index), ny.ravel())
     for lager, data in ((b"LayerElementSmoothing", b"Smoothing"), (b"LayerElementMaterial", b"Materials")):
         v = np.array(E(lager, data).props[0])
-        if len(v) == len(tri):
+        assert len(v) in (1, len(tri)), (lager, len(v), len(tri))
+        if len(v) > 1:
             satt(E(lager, data), v[tri])
 
 
@@ -138,13 +142,23 @@ for fil in FILER:
         R = np.array([rota(a) for a in w])
         M = np.zeros_like(Q)
         st = 0
-        H = np.where(ix < 0, ~ix, ix).reshape(-1, 3)
         if J == "bort":
-            b, antal, ute = losa(Q, H, R, lod)
+            yta, ytor = [], []
+            for k in ix:
+                yta.append(~k if k < 0 else k)
+                if k < 0:
+                    ytor.append(yta)
+                    yta = []
+            H, ag = zip(*[((y[0], y[a], y[a + 1]), i) for i, y in enumerate(ytor) for a in range(1, len(y) - 1)])
+            b_, antal, ute = losa(Q, np.array(H), R, lod)
+            b = np.zeros(len(ytor), bool)
+            b[np.array(ag)[b_]] = True
             behall(o, ~b)
             print("BORT", n, "delar", antal, "varav bara synliga från ett håll", ute, "trianglar", int(b.sum()), "av", len(b), flush=True)
             continue
         if J == "krok":
+            assert (ix[2::3] < 0).all() and (ix < 0).sum() * 3 == len(ix), "bara trianglar"
+            H = np.where(ix < 0, ~ix, ix).reshape(-1, 3)
             L, E = falt(o)
             g = [r for r in np.unique(R) if (np.ptp(Q[R == r], axis=0)[2] > .6) and Q[R == r][:, 0].max() < -1.0 and Q[R == r][:, 1].min() < -.3]
             assert len(g) == 1, g
