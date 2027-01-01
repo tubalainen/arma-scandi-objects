@@ -154,6 +154,9 @@ def kand(o, x, D):
     k1, k2, s, s2 = (re.findall(r"-?\d+\.?\d*", x[n]) for n in ("KLIENT1", "KLIENT2", "SERVER", "SERVER2"))
     if k1 != k2 or s != s2 or k1[2:4] != s[2:4]: return False
     if o in FONTAN: return int(k1[0]) - int(s[0]) == 1 and k1[1] == s[1]
+    if not any(h == o for h, k in D):                            # delarna raknas inte upp for sma saker (gravljus): skillnaden maste vara exakt lagorna i objektets egen fil
+        f = list((R / "mod/SkandinaviskaObjekt/Prefabs").rglob(o + ".et")); n = len(re.findall(r"^\s*ParticleEffectEntity\b", f[0].read_text(encoding="utf-8"), re.M)) if len(f) == 1 else 0
+        return n > 0 and int(k1[0]) - int(s[0]) == n and k1[1] == s[1]
     d = {k: v.get("KLIENT1", 0) - v.get("SERVER", 0) for (h, k), v in D.items() if h == o and v.get("KLIENT1", 0) != v.get("SERVER", 0)}
     return bool(d) and all(OFARLIG.search(k) for k in d) and int(k1[0]) - int(s[0]) == sum(d.values())
 def kvar(bas):
