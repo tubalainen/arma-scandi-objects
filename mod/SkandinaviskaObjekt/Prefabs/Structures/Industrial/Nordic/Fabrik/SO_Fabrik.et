@@ -700,6 +700,11 @@ SCR_DestructibleBuildingEntity : "{B1F1B1BEB21102A7}Prefabs/Structures/Industria
    angles 0 180 0
   }
   GenericEntity {
+   ID "57132DCB367C8775"
+   coords 0 0 0
+   angles 0 180 0
+  }
+  GenericEntity {
    ID "57132DCB367C8608"
    {
     GenericEntity {
