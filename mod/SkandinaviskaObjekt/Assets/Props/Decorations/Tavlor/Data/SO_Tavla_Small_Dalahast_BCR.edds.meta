@@ -7,14 +7,29 @@ MetaFileClass {
    MaxSize "1024"
   }
   TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass XBOX_SERIES : "{5FEAED1642ECE679}Configs/System/ResourceTypes/XBOX_SERIES/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass PS4 : "{12273E1A0928F0C4}Configs/System/ResourceTypes/PS4/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass PS5 : "{531A0D167B1ABD97}Configs/System/ResourceTypes/PS5/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
   TIFFResourceClass HEADLESS : "{BEAF5CD0C438676E}Configs/System/ResourceTypes/HEADLESS/TextureColorMap.conf" {
+   FormatCompress Best
+   CompressTreshold 100
+   MaxSize "1024"
   }
  }
 }
