@@ -41,8 +41,8 @@ INNE = {
 # förskolans växter och leksaker: läggs i spelfilerna när förskolan är inne i modden
 BARN = [fsk("Hylla_Leksaker", -5.68, 4.3, 4.15, 90), fsk("Matta_Bilar", -3.55, 4.31, 5.45, 88), fsk("Golvlek_01", -3.4, 4.325, 5.5, 20), fsk("Nalle", -5.2, 4.98, 6.35, 170), fsk("Gunghast", -2.75, 4.3, 6.65, 215), fsk("Teckningar_01", -5.68, 6.0, 5.2, 90), fsk("Vimplar", -3.92, 6.98, 3.23, 0)]
 VAXT = {
-    "b": [fsk("Pelargon_01", -.15, 1.235, 7.36, 0), fsk("Pelargon_02", .62, 1.235, 7.36, 0), fsk("Saintpaulia_01", 3.5, 1.235, 7.36, 0), fsk("Pelargon_01", 4.3, 1.235, 7.36, 40), fsk("Pelargon_02", -.1, 5.335, 7.36, 0), fsk("Saintpaulia_02", .7, 5.335, 7.36, 0), fsk("Pelargon_01", 3.6, 5.335, 7.36, 70), fsk("Ampellilja_01", 4.35, 5.335, 7.36, 0), fsk("Barnvagn_Bla", -5.05, .2, .6, 4), fsk("Barncykel_Rod", -5.12, .2, 2.9, 90), fsk("Teckningar_02", 2.77, 6.05, -.55, 90), *BARN],
-    "k": [fsk("Pelargon_02", -.1, 5.335, 7.36, 0), fsk("Pelargon_01", .7, 5.335, 7.36, 0), fsk("Ampellilja_02", 3.6, 5.335, 7.36, 0), fsk("Saintpaulia_01", 4.35, 5.335, 7.36, 0), fsk("Pelargon_01", -4.3, 5.335, 7.36, 0), fsk("Barncykel_Turkos", -5.12, .2, 2.6, 90)],
+    "b": [fsk("Pelargon_01", -.15, 1.235, 7.21, 0), fsk("Pelargon_02", .62, 1.235, 7.21, 0), fsk("Saintpaulia_01", 3.5, 1.235, 7.21, 0), fsk("Pelargon_01", 4.3, 1.235, 7.21, 40), fsk("Pelargon_02", -.1, 5.335, 7.21, 0), fsk("Saintpaulia_02", .7, 5.335, 7.21, 0), fsk("Pelargon_01", 3.6, 5.335, 7.21, 70), fsk("Ampellilja_02", 4.35, 5.335, 7.21, 180), fsk("Barnvagn_Bla", -5.05, .2, .6, 4), fsk("Barncykel_Rod", -5.12, .2, 2.9, 90), fsk("Teckningar_02", 2.77, 6.05, -.55, 90), *BARN],
+    "k": [fsk("Pelargon_02", -.1, 5.335, 7.19, 0), fsk("Pelargon_01", .7, 5.335, 7.19, 0), fsk("Ampellilja_02", 3.6, 5.335, 7.19, 180), fsk("Saintpaulia_01", 4.35, 5.335, 7.19, 0), fsk("Pelargon_01", -4.3, 5.335, 7.19, 0), fsk("Barncykel_Turkos", -5.12, .2, 2.6, 90)],
 }
 D_, S_ = "Prefabs/Props/Decorations/", "Prefabs/Props/Nordic/"
 PYNT = {

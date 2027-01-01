@@ -662,7 +662,7 @@ GenericEntity {
     Hierarchy "{8313D3807F169180}" {
     }
    }
-   coords 7.1 1.262 -2.86
+   coords 7.12 1.262 -2.86
   }
   GenericEntity : "{575B04A09259B17F}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_02.et" {
    ID "9932425653A0D49B"
@@ -670,7 +670,7 @@ GenericEntity {
     Hierarchy "{984F5879A374AA5D}" {
     }
    }
-   coords 7.1 1.262 -0.86
+   coords 7.125 1.262 -0.86
   }
   GenericEntity : "{B5A322080B441E66}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_01.et" {
    ID "9F1E6A0BBAF2CED4"
@@ -678,7 +678,7 @@ GenericEntity {
     Hierarchy "{F8AEE10129E15EF9}" {
     }
    }
-   coords 7.1 1.262 -1.28
+   coords 7.145 1.262 -1.28
   }
   GenericEntity : "{E994CFD6EFEAE4BC}Prefabs/Props/Nordic/Forskola/SO_Fsk_Saintpaulia_02.et" {
    ID "CCB45A480E73638B"
@@ -686,7 +686,7 @@ GenericEntity {
     Hierarchy "{194D7707A4052B84}" {
     }
    }
-   coords 3.46 1.262 4.25
+   coords 3.46 1.262 4.285
   }
   GenericEntity : "{93DE7353DF44B297}Prefabs/Props/Nordic/Forskola/SO_Fsk_Pelargon_01.et" {
    ID "1AF9DFF309E27015"
@@ -694,15 +694,16 @@ GenericEntity {
     Hierarchy "{ACF9C5E9B3DC2BFC}" {
     }
    }
-   coords 5.92 1.262 4.25
+   coords 5.92 1.262 4.27
   }
-  GenericEntity : "{B4ABC9E632127B63}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_01.et" {
+  GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
    ID "A4A6B8EA79626AA8"
    components {
     Hierarchy "{332D7D4982C329E3}" {
     }
    }
-   coords 7.1 1.262 2.62
+   coords 7.11 1.262 2.62
+   angles 0 180 0
   }
   GenericEntity : "{8BBD7160C75CF1C6}Prefabs/Props/Nordic/Forskola/SO_Fsk_Ampellilja_02.et" {
    ID "28D56C6D13A7A685"
