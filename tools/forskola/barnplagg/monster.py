@@ -7,9 +7,9 @@ sys.dont_write_bytecode = True; sys.path.insert(0, str(Path(__file__).resolve().
 # tyg = (vikt per punkt, böjstyvhet, dragstyvhet, dämpning, tjocklek mot sig själv); fack = halva kroken-till-krok-bredden i kappraden
 B = dict(k=.76, hang="hank", fack=.140)
 PLAGG = {
-    "Galonjacka": dict(B, bredd=.192, langd=.415, arm=.315, avidd=.078, mudd=.058, hals=.064, vinkel=58, oppen=.10, luva=.205, krage=0, tjock=.024, fall=.212, tyg=(.28, 30, 70, 10, .0034)),          # styv, rak, vida ärmar
-    "Vinterjacka": dict(B, bredd=.190, langd=.405, arm=.305, avidd=.080, mudd=.044, hals=.064, vinkel=55, oppen=.12, luva=.205, krage=0, tjock=.036, fall=.182, tyg=(.24, 75, 70, 12, .0050)),       # bullig med resår i midjan
-    "Skaljacka_barn": dict(B, bredd=.186, langd=.422, arm=.315, avidd=.074, mudd=.046, hals=.062, vinkel=60, oppen=.16, luva=.200, krage=0, tjock=.020, fall=.196, tyg=(.21, 10, 55, 8, .0034)),
+    "Galonjacka": dict(B, bredd=.192, langd=.415, arm=.315, avidd=.078, mudd=.058, hals=.064, vinkel=58, oppen=.10, luva=.205, krage=0, tjock=.024, fall=.212, luvlut=0.6, tyg=(.28, 20, 70, 10, .0034, 26)),          # styv, rak, vida ärmar
+    "Vinterjacka": dict(B, bredd=.190, langd=.405, arm=.305, avidd=.080, mudd=.044, hals=.064, vinkel=55, oppen=.12, luva=.205, krage=0, tjock=.036, fall=.182, luvlut=-0.8, tyg=(.28, 24, 65, 10, .0042, 24)),       # bullig med resår i midjan
+    "Skaljacka_barn": dict(B, bredd=.186, langd=.422, arm=.315, avidd=.074, mudd=.046, hals=.062, vinkel=60, oppen=.16, luva=.200, krage=0, tjock=.020, fall=.196, luvlut=0.5, tyg=(.21, 6, 55, 8, .0030, 22)),
     "Fleecetroja": dict(B, bredd=.176, langd=.385, arm=.300, avidd=.068, mudd=.038, hals=.062, vinkel=61, oppen=.14, luva=0, krage=.052, tjock=.020, fall=.170, tyg=(.25, 24, 45, 12, .0046)),
 }
 MO.STEG = .0088; MO.PLAGG.update(PLAGG)

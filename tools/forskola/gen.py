@@ -46,7 +46,7 @@ def ut(rel, text, klass):
     return egen(rel)
 
 
-LJUS = {"kruka": ".60 .60 .59 1", "farg": ".60 .60 .59 1", "tyg": ".62 .62 .61 1", "grafik": ".62 .62 .61 1", "bilmatta": ".6 .6 .59 1", "bjork": ".52 .50 .47 1", "lek": ".60 .60 .59 1"}     # inget kritvitt; spelets vitaste ytor ligger på 0,24-0,33
+LJUS = {"kruka": ".60 .60 .59 1", "farg": ".60 .60 .59 1", "tyg": ".62 .62 .61 1", "grafik": ".62 .62 .61 1", "bilmatta": ".6 .6 .59 1", "bjork": ".52 .50 .47 1", "lek": ".60 .60 .59 1", "hembok": ".62 .62 .60 1", "barnplagg": ".62 .62 .60 1"}     # inget kritvitt; spelets vitaste ytor ligger på 0,24-0,33
 
 
 def material():
@@ -73,7 +73,7 @@ def material():
             b, m = ref(tx + "_BCR.edds"), ref(tx + "_NMO.edds")
         else:
             b, m = egen(trel(tx + "_BCR")), egen(trel(tx + "_NMO")) if (IN / A / f"Data/SO_Fsk_{tx}_NMO.tif").exists() else None
-        if n in ("farg", "tyg", "grafik", "bilmatta", "bjork", "kruka", "lek"):
+        if n in ("farg", "tyg", "grafik", "bilmatta", "bjork", "kruka", "lek", "hembok", "barnplagg"):
             ut(mrel(n), f'MatPBRBasic {{\n Color {LJUS[n]}\n' + (" Cull none\n" if n == "tyg" else "") + f' BCRMap "{b}"\n RoughnessScale 1\n MetalnessScale {1 if m else 0}\n' + (f' NMOMap "{m}"\n' if m else "") + "}\n", "EMATResourceClass")
         else:
             ut(mrel(n), f'MatPBRMulti {{\n Color_1 {" ".join(f"{x:g}" for x in c)} 1\n BCR_1 "{b}"\n NMO_1 "{m}"\n UVTransform_1 MatUVTransform "{{{gid("uvt:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n' + (f" Roughness_1 {ro:g}\n" if ro != 1 else "") + f" Metalness_1 {me:g}\n}}\n", "EMATResourceClass")
