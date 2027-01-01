@@ -144,4 +144,11 @@ def plafond():
     svarv([(.155, 0), (.160, -.006), (.160, -.022), (.150, -.028)], "stal", 28, tat=False); svarv([(.146, -.020), (.150, -.045), (.128, -.078), (.080, -.098), (.0, -.104)], "lyse", 28, 60)
 
 
-INNE = {"Plafond": (plafond,)} | {f"Gardin_{n}": (gardin, FB, FH, "t_" + n.lower()) for n in ("Ros", "Rutig", "Blad", "Rand")}
+def handdukar():
+    """Krokbräda i trä med tre handdukar: kroken i z = 0, väggen i y = 0."""
+    B = _brand(); lada(-.36, .36, 0, .018, -.04, .045, "mhsteg", .005)
+    for x, h, w, t in ((-.25, .62, .30, "t_rand"), (0, .54, .27, "t_handduk"), (.25, .66, .30, "t_filt")):
+        ror([(x, .016, .012), (x, .050, .006), (x, .058, .028)], .005, "stal", 8, .008); B.handduk(x, .030, .010, w, h, t)
+
+
+INNE = {"Plafond": (plafond,), "Handdukar": (handdukar,)} | {f"Gardin_{n}": (gardin, FB, FH, "t_" + n.lower()) for n in ("Ros", "Rutig", "Blad", "Rand")}

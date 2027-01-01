@@ -76,7 +76,7 @@ INNE = [
     # finrummet: kakelugn, skrivbord, soffa
     ("Sta_Kakelugn_A", 2.56, F0, .51, 0), ("Sta_Bokhylla_B", 4.16, F0 + .55, .51, 0), ("Sta_Soffa_Rod", IX, F0, 2.55, 270), ("Sta_Soffbord_A", 3.78, F0 + .02, 2.62, 90), ("Sta_Trasmatta_Rod", 3.75, F0 + .004, 2.62, 91), ("Sta_Golvlampa", 4.90, F0, 3.745, 0), ("Plafond", 3.2, T0, 2.2, 0),
     # badrummet
-    ("Fsk_Handdukar", -HX, F0 + .78, -2.35, 90),
+    ("Handdukar", -HX, F0 + 1.50, -2.35, 90),
     # övre hallen
     ("Fsk_Matta_Trasa", .45, F1 + .004, .9, 90), ("Sta_Byra_A", HX, F1, .25, 270), ("Sta_Bokhylla_C", HX - .045, F1, 2.55, 270), ("Bst_Bank", .22, F1, -3.72, 0), ("Plafond", .45, T1, 1.2, 0), ("Plafond", .2, T1, -2.5, 0),
     # barnrummet
