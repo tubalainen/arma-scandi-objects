@@ -16,7 +16,7 @@ def bild(n, data):
 
 def material(m):
     n = re.sub(r"_[0-9A-F]{16}(\.\d+)?$", "", m.name); t = EMAT[n.lower()].read_text(errors="replace") if n.lower() in EMAT else ""; g = lambda k: (re.search(k + r'(?:Map|_1)? "?([^"\n]+)', t) or [0, ""])[1]                              # noqa: E731
-    stam = {"so_fsk_hembok": "SO_Fsk_Hembok", "so_fsk_barnplagg": "SO_Fsk_Barnplagg"}.get(n.lower()); bc, nm, op = (Path(g(k).split("}")[-1]).stem for k in ("BCR", "NMO", "Opacity"))
+    stam = {"so_fsk_hembok": "SO_Fsk_Hembok", "so_fsk_barnplagg": "SO_Fsk_Barnplagg", "so_fsk_utkladplagg": "SO_Fsk_Utkladplagg"}.get(n.lower()); bc, nm, op = (Path(g(k).split("}")[-1]).stem for k in ("BCR", "NMO", "Opacity"))
     if stam: bc, nm = stam + "_BCR", stam + "_NMO"
     c = [float(q) for q in (re.search(r"\n\s*Color(?:_1)? ([\d. ]+)", t) or [0, ".60 .60 .59 1"])[1].split()][:3]; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); b, u = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeOutputMaterial"); L.new(b.outputs[0], u.inputs[0]); b.inputs["Specular IOR Level"].default_value = .35; b.inputs["Base Color"].default_value = (*c, 1); b.inputs["Roughness"].default_value = .6
     if re.search("stal|rostfri|guld", n): b.inputs["Metallic"].default_value = .8; b.inputs["Roughness"].default_value = .4

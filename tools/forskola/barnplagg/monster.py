@@ -11,6 +11,9 @@ PLAGG = {
     "Vinterjacka": dict(B, bredd=.190, langd=.405, arm=.305, avidd=.080, mudd=.044, hals=.064, vinkel=55, oppen=.12, luva=.205, krage=0, tjock=.036, fall=.182, luvlut=-0.8, tyg=(.28, 24, 65, 10, .0042, 24)),       # bullig med resår i midjan
     "Skaljacka_barn": dict(B, bredd=.186, langd=.422, arm=.315, avidd=.074, mudd=.046, hals=.062, vinkel=60, oppen=.16, luva=.200, krage=0, tjock=.020, fall=.196, luvlut=0.5, tyg=(.21, 6, 55, 8, .0030, 22)),
     "Fleecetroja": dict(B, bredd=.176, langd=.385, arm=.300, avidd=.068, mudd=.038, hals=.062, vinkel=61, oppen=.14, luva=0, krage=.052, tjock=.020, fall=.170, tyg=(.25, 24, 45, 12, .0046)),
+    # utklädningshörnan: hänger på galge (galge = halva galgens bredd) i stället för mot väggen
+    "Brandrock": dict(k=.76, hang="hank", galge=.128, bredd=.188, langd=.440, arm=.300, avidd=.074, mudd=.052, hals=.060, vinkel=55, oppen=.02, luva=0, krage=.046, tjock=.060, fall=.204, tyg=(.28, 22, 70, 10, .0036, 28)),
+    "Riddarrock": dict(k=.76, hang="hank", galge=.128, bredd=.182, langd=.452, arm=.285, avidd=.064, mudd=.047, hals=.060, vinkel=55, oppen=.02, luva=0, krage=.024, tjock=.046, fall=.214, luft=2.5, tyg=(.30, 45, 75, 10, .0034, 40)),
 }
 MO.STEG = .0088; MO.PLAGG.update(PLAGG)
 

@@ -1,7 +1,7 @@
 r"""Förskolans inredning. Väggsaker har ryggen i y = 0 och framsidan mot +y, golvsaker står på z = 0."""
 from form import *  # noqa: F401,F403
 import form
-import sys as _s; from pathlib import Path as _P; _s.path.append(str(_P(__file__).resolve().parent / "hembok")); import bocker as HB  # noqa: E402,E702
+from contextlib import nullcontext; import sys as _s; from pathlib import Path as _P; _s.path.append(str(_P(__file__).resolve().parent / "hembok")); import bocker as HB  # noqa: E402,E702
 B_, K_ = "bjork", "farg:"
 SN = lambda i: "namn%d" % (i % 16 + 1)
 FYRA = ("rod", "gul", "bla", "gron", "orange", "turkos")
@@ -140,10 +140,13 @@ def rak(n, g):
     return n.normalized()
 
 
-def ytterplagg(namn, x, y, z, rz=0., spegla=False, djup=None):
+def ytterplagg(namn, x, y, z, rz=0., spegla=False, djup=None, galge=False, mat="barnplagg"):
     """Barnplagg ur barnplagg\\plagg.npz (sytt i barnstorlek, hängt med tygsimulering, atlasen SO_Fsk_Barnplagg). Hanken på kroken i x, y = väggen, z = kroken."""
     if not PLAGG: import numpy as np; PLAGG.update(np.load(_P(__file__).resolve().parent / "barnplagg/plagg.npz"))
-    m = -1 if spegla else 1; P, U, N = (PLAGG[f"{namn}|{k}{form.LOD}"].astype(float).tolist() for k in "PUN"); krok(x, y, z)
+    m = -1 if spegla else 1; P, U, N = (PLAGG[f"{namn}|{k}{form.LOD}"].astype(float).tolist() for k in "PUN")
+    if not galge: krok(x, y, z)
+    if form.LOD < 2 and not galge: r = form.MOD.rnd.getstate(); ror([(x - .013, y + .016, z - .020), (x - .009, y + .020, z + .006), (x, y + .022, z + .0085), (x + .009, y + .020, z + .006), (x + .013, y + .016, z - .020)], .0021, K_ + "svart", 6, .006); form.MOD.rnd.setstate(r)          # hanken över kroken
+    if not galge: z -= .010
     if djup:                                                                     # stövlar framför: nederdelen trycks in mot väggen
         d_ = max(v[1] for t in P for v in t if v[2] < -.20); P = [[(a, b_ * (1 - min(1, max(0, (-.08 - c) / .12)) * max(0, 1 - djup / d_)), c) for a, b_, c in t] for t in P]
     with at(x, y, z, rz=rz):
@@ -151,8 +154,8 @@ def ytterplagg(namn, x, y, z, rz=0., spegla=False, djup=None):
         for p, u, n in zip(P, U, N):
             if spegla: p, u, n = p[::-1], u[::-1], n[::-1]
             q = [X @ Vector((m * a, b_, c)) for a, b_, c in p]; g = (q[1] - q[0]).cross(q[2] - q[0])
-            if g.length < 1e-10 or (Ri @ g.normalized()).y < -.55: continue                                       # ryggen mot väggen syns aldrig
-            form.MOD.fardiga.append(([form.E(v) for v in q], [tuple(k) for k in u], form.E(g.normalized()), "barnplagg", (form.LOD,), [form.E(rak(R3 @ Vector((m * a, b_, c)), g.normalized())) for a, b_, c in n]))
+            if g.length < 1e-10 or not galge and (Ri @ g.normalized()).y < -.55: continue                                       # ryggen mot väggen syns aldrig
+            form.MOD.fardiga.append(([form.E(v) for v in q], [tuple(k) for k in u], form.E(g.normalized()), mat, (form.LOD,), [form.E(rak(R3 @ Vector((m * a, b_, c)), g.normalized())) for a, b_, c in n]))
 
 
 def krok(x, y, z):
@@ -1153,15 +1156,20 @@ def utkladning():
     ror([(-.67, 0, 1.04), (.67, 0, 1.04)], .013, B_, 12), ror([(-.62, 0, .30), (.62, 0, .30)], .010, B_, 10)
     for i, (x, r) in enumerate(((-.43, 24), (-.12, -16), (.17, 14), (.44, -10))):
         with at(x, .015, 1.015, rz=r):
-            ror([(0, 0, .035), (0, .012, .050), (0, .022, .030), (0, 0, .004)], .0025, "stal", 6), ror([(-.085, 0, -.055), (0, 0, -.018), (.085, 0, -.055)], .006, B_, 8, .02)
+            ror([(0, 0, .035), (0, .012, .050), (0, .022, .030), (0, 0, .004)], .0025, "stal", 6)
+            with HB.utan() if i > 1 else nullcontext(): ror([(-.085, 0, -.055), (0, 0, -.018), (.085, 0, -.055)], .006, B_, 8, .02)
             if i == 0:
                 klanning(K_ + "rosa", "tyg:prick")
             elif i == 1:                                                              # hjältemantel
                 mantel("blatt", "rott"), with_stjarna()
             elif i == 2:
-                brandjacka()
+                with HB.utan(): brandjacka()
             else:
-                riddare()
+                with HB.utan(): riddare()
+    for namn, x, r in (("Brandrock", .16, 52), ("Riddarrock", .42, 56)):                  # sydda som kapprummets jackor, hängda på breda barngalgar
+        s_ = form.MOD.rnd.getstate()
+        with at(x, .015, 1.015, rz=r): ror([(-.096, 0, -.0305), (0, 0, .005), (.096, 0, -.0305)], .0055, B_, 8, .02); ytterplagg(namn, 0, -.042, 0, galge=True, mat="utkladplagg")
+        form.MOD.rnd.setstate(s_)
     svarv([(.13, 0), (.165, .17), (.170, .185), (.160, .185), (.125, .01), (0, .01)], "bjork", 24, x=-.36, y=.02, z=.012)
     mossa(-.41, .04, .11, "rod", 40)
     with at(-.31, -.02, .10, rx=12, ry=10):                                           # trollkarlshatt

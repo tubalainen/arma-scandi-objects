@@ -12,7 +12,8 @@ _s = U_.spec_from_file_location("skolyta", Path(__file__).resolve().parents[2] /
 S = Y.S; Y.SKALA = SK = 1400.
 # tyg, foder, detaljer; två utföranden. Dova, tvättade färger
 FARG = {"Galonjacka": (((46, 66, 98), (70, 74, 78), (34, 46, 68)), ((62, 88, 62), (70, 74, 70), (44, 62, 46))), "Vinterjacka": (((118, 44, 42), (58, 52, 52), (44, 42, 46)), ((146, 106, 50), (62, 58, 52), (52, 48, 44))),
-        "Skaljacka_barn": (((52, 92, 98), (66, 68, 70), (38, 50, 62)), ((96, 66, 92), (66, 64, 68), (54, 44, 60))), "Fleecetroja": (((84, 96, 116), (88, 98, 114), (50, 60, 78)), ((142, 96, 92), (140, 98, 94), (96, 62, 64)))}
+        "Skaljacka_barn": (((52, 92, 98), (66, 68, 70), (38, 50, 62)), ((96, 66, 92), (66, 64, 68), (54, 44, 60))), "Fleecetroja": (((84, 96, 116), (88, 98, 114), (50, 60, 78)), ((142, 96, 92), (140, 98, 94), (96, 62, 64))),
+        "Brandrock": (((48, 50, 56), (70, 68, 60), (34, 35, 40)),), "Riddarrock": (((112, 114, 114), (100, 100, 98), (122, 42, 42)),)}
 REFLEX = np.array((150, 152, 149), np.float32)
 
 
@@ -36,6 +37,9 @@ def gor(n, v):
         t = np.where(arm, langs + .012, np.where(D == 2, Z + 9, -Z)) / .066; q = np.abs(np.sin(np.pi * t)); dun = np.where(D == 2, 0., 1.) * np.clip((-fz + Z - .02) / .03, 0, 1) ** .5 * np.clip((-Z - .085) / .01, 0, 1) ** np.where(arm, 0, 1); s.H += (np.sqrt(q) * 9 - 4.5) * dun
         rynk = gaussian_filter(np.random.default_rng(3).normal(size=(S, S)).astype(np.float32), (8, 2.2)); rynk /= rynk.std(); s.H += np.exp(-(q / .28) ** 2) * rynk * 1.9 * dun; s.C *= (1 - np.exp(-(q / .035) ** 2) * .42 * dun)[..., None]
     elif n == "Skaljacka_barn": s.H += s.brus(.9, 1) * .06 + s.brus(4, 5) * .10 + np.clip(skr, -2, 2) * .9 + arv * np.clip(s.brus(8, 13), -2, 2) * 1.3; s.C *= (1 + .03 * s.brus(.9, 1) + .02 * s.brus(3, 2))[..., None]
+    elif n == "Brandrock": s.H += s.brus(.9, 1) * .10 + s.brus(3, 5) * .12 + np.clip(skr, -2, 2) * .6 + arv * np.clip(s.brus(9, 13), -2, 2) * 1.1; rip = ((np.mod(xx, 11) < 1.3) | (np.mod(yy, 11) < 1.3)) * .22; s.H += rip; s.C *= (1 + .03 * s.brus(.9, 1) + .02 * s.brus(5, 2) + rip * .25)[..., None]
+    elif n == "Riddarrock":                                                                    # brynja: glänsande trikå med tryckta ringar i förskjutna rader
+        a_ = 9.; ry = np.floor(yy / (a_ * .75)); dx_ = np.mod(xx + (ry % 2) * a_ / 2, a_) - a_ / 2; dy_ = np.mod(yy, a_ * .75) - a_ * .32; ring = np.clip(1 - np.abs(np.hypot(dx_, dy_) - a_ * .40) / 1.15, 0, 1); s.H += ring * .9 + np.clip(skr, -2, 2) * .8; s.C *= (.66 + .50 * ring + .03 * s.brus(6, 2))[..., None]; s.M += -.22 * ring
     else:                                                                                      # fleece: korta krusade lockar, noppor där det nöts
         lock = np.clip(s.brus(1.5, 1) * 1.1, -1.6, 2); s.H += lock * .30 + s.brus(.9, 2) * .16; s.C *= (1 + .060 * lock + .03 * s.brus(6, 3))[..., None]; s.M += .1; nop = np.clip(s.brus(2.6, 9) - 2.0, 0, 1); s.H += nop * .8; s.C *= (1 + .16 * nop)[..., None]
     # konstruktionssömmar: ärmhål, axlar, fåll, muddar
@@ -66,6 +70,22 @@ def gor(n, v):
         lagg(s, m, REFLEX, 1.2, .42, .3); lagg(s, rekt(-.035, fz + .055, .035, fz + .036, 1), REFLEX, 1.2, .42)
     if n == "Fleecetroja":                                                                     # dragkedja i kontrast, bröstficka i slätt tyg, flatlocksömmar
         s.dragkedja(0, u0, fz + .030, br=.0034); s.lopare(0, u0 - p["oppen"] - .002, l=.026); lagg(s, rekt(-.112, -.135, -.050, -.200), np.array(s.f[2]), 1.4, .7); s.som([(-.110, -.137), (-.052, -.137), (-.052, -.198), (-.110, -.198), (-.110, -.137)], 0, False); s.dragkedja(-.081, -.146, -.150, br=.0030) if False else lagg(s, rekt(-.108, -.1445, -.054, -.1485), (30, 30, 32), -1.4, skugga=.2)
+    if n == "Brandrock":                                                                       # slå med kardborre, tre reflexband gult-silver-gult, två lådfickor med lock, märke på bröstet
+        GUL = np.array((172, 158, 62), np.float32); lagg(s, rekt(-.026, u0, .026, fz + .004), hojd=2.4); s.som([(.023, u0), (.023, fz + .006)], 0), s.som([(-.023, u0), (-.023, fz + .006)], 0)
+        def band(m, t_):                                                                           # m = var, t_ = avstånd från bandets mitt i meter
+            for lo, hi, f_ in ((-.021, -.0075, GUL), (.0075, .021, GUL), (-.0075, .0075, REFLEX)): q = gaussian_filter((m & (t_ > lo) & (t_ <= hi)).astype(np.float32), .7); lagg(s, q, f_, 1.2, .46, .25)
+        band(bal, Z + .175), band(bal, Z - fz - .050), band(arm, langs - p["arm"] + .062)
+        for d in (0, 1): [s.som([(-b, z_ + e_), (b, z_ + e_)], d, False) for z_ in (-.175, fz + .050) for e_ in (.0195, -.0195)]
+        for g in (1, -1): lagg(s, rekt(g * .092 - .040, -.255, g * .092 + .040, -.345, mj=1.5), hojd=2.2); lagg(s, rekt(g * .092 - .044, -.243, g * .092 + .044, -.275, mj=1.2), hojd=3.0); s.som([(g * .092 - .041, -.2725), (g * .092 + .041, -.2725)], 0, False)
+        lagg(s, rund(-.088, -.115, .0195), (128, 42, 38), 1.8, .6), lagg(s, np.clip(rund(-.088, -.115, .0180) - rund(-.088, -.115, .0160), 0, 1), GUL, .6, skugga=0), lagg(s, s.mask(lambda t: t.polygon([s.P(-.088 + a, -.115 + c) for a, c in ((0, .013), (.005, .004), (.008, -.002), (.006, -.009), (0, -.012), (-.006, -.009), (-.008, -.001), (-.003, .003))], fill=255), .8), GUL, .8, skugga=0)
+    if n == "Riddarrock":                                                                      # vapenrock i rött ylle med guldband, stjärna och brunt bälte
+        GULD = np.array((166, 132, 66), np.float32); ROCK = np.array(s.f[2], np.float32) * (1 + .05 * s.brus(1.1, 21) + .022 * s.brus(14, 22))[..., None]
+        for d in (0, 1):
+            m = gaussian_filter((rekt(-.120, .05, .120, fz + .018, d, .1) > .5).astype(np.float32) * bal, .9); s.C *= 1 - (np.clip(gaussian_filter(m, 6) - m, 0, 1) * .6)[..., None]; s.C = s.C * (1 - m[..., None]) + ROCK * m[..., None]; s.H = s.H * (1 - m * .75) + m * (3.2 + .10 * s.brus(1.1, 21)); s.M = s.M * (1 - m) + .88 * m
+            for q in ([(-.112, -.02), (-.112, fz + .026), (.112, fz + .026), (.112, -.02)],): lagg(s, s.linje(q, d, 15), GULD, 1.0, .6, .25)
+            lagg(s, rekt(-b * 1.02, -.287, b * 1.02, -.313, d), np.array((74, 52, 36)), 2.4, .55); [s.som([(-b, z_), (b, z_)], d, False) for z_ in (-.2905, -.3095)]
+        pk = [(.050 * (1 if i % 2 == 0 else .42) * np.sin(i * np.pi / 5), -.185 + .050 * (1 if i % 2 == 0 else .42) * np.cos(i * np.pi / 5)) for i in range(10)]; st = s.mask(lambda t: t.polygon([s.P(*q) for q in pk], fill=255), 1.); lagg(s, st, GULD, 1.6, .6, .4)
+        sp = np.clip(rekt(-.022, -.280, .022, -.320) - rekt(-.014, -.287, .014, -.313), 0, 1); lagg(s, sp, (150, 142, 112), 2.2, .4)
     if p["luva"]:                                                                              # luvans sömmar och resårkant
         h, m_ = p["luva"], .17 * k; s.som([(m_, .008), (m_, h)], 2); s.som([(.014, 0), (.014, h)], 2, False), s.som([(.34 * k - .014, 0), (.34 * k - .014, h)], 2, False)
     # namnlapp i nacken, på insidan syns den inte; på utsidan hanken
@@ -78,7 +98,7 @@ def gor(n, v):
 if __name__ == "__main__":
     M = Path(sys.argv[1])
     for n in sys.argv[2:] or FARG:
-        for v in (0, 1):
+        for v in range(len(FARG[n])):
             s = gor(n, v); e = n + ("2" if v else ""); Image.fromarray(s.C.clip(6, 214).astype("uint8")).save(M / f"{e}_farg.png"); Image.fromarray((s.M.clip(.3, .98) * 255).astype("uint8")).save(M / f"{e}_matt.png")
             if not v: Image.fromarray((s.H * 900 + 32768).clip(0, 65535).astype("uint16")).save(M / f"{n}_hojd.png")
         print(n, "höjd", float(s.H.min()), float(s.H.max()), flush=True)
