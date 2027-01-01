@@ -499,6 +499,7 @@ Reklam_Tallfon | Reklam för mobiltelefonen Tallfon 3000, påhittad. | Advert fo
 Reklam_TimmerTage | Reklam för motorsågar från Timmer-Tage, påhittat. | Advert for Timmer-Tage chainsaws, fictional. | | Advert, Timmer-Tage
 Reklam_Tuffsing | Reklam för chokladbiten Tuffsing, påhittad. | Advert for the Tuffsing chocolate bar, fictional. | | Advert, Tuffsing
 Skylt_Glasogon | Påbudsskylt "Använd skyddsglasögon". | Mandatory sign "Använd skyddsglasögon" (wear eye protection).
+Skylt_Obehoriga | Skylt "Tillträde förbjudet för obehöriga". | Sign "Tillträde förbjudet för obehöriga" (no unauthorised access).
 Skylt_Rokning | Skylt "Rökning och öppen eld förbjuden". | Sign "Rökning och öppen eld förbjuden" (no smoking or open flames).
 == Samhälle, verkstäder, fyrar och jakttorn | Public buildings, workshops, lighthouses and hunting towers
 Brandstation_01 | Brandstation i tegel och plåt med två vagnhallar, larmställ, slangtork, ledningsplats, pentry och dagrum. | Brick and metal fire station with two engine bays, turnout gear, hose drying, control desk, kitchenette and day room.
