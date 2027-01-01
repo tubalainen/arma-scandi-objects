@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-SHOTS = Path(__file__).resolve().parents[2] / ".tmp/fb/spel/shots"; RUTA = (354, 120, 1895, 778)
+SHOTS = Path(__file__).resolve().parents[2] / ".tmp/fb/spel/shots"; RUTA = lambda w: ((m := (354 + w - 461) // 2) - (h := min(w - 815, 1541) // 2), 120, m + h, 778)          # spelrutans mitt: fönstret är olika brett olika gånger
 
 
 def karta(ut, kol, b, namn):
@@ -10,7 +10,7 @@ def karta(ut, kol, b, namn):
     ark = Image.new("RGB", (kol * (b + 6) - 6, rad * (h + t)), (24, 24, 24)); d = ImageDraw.Draw(ark)
     for i, n in enumerate(namn):
         n, _, text = n.partition("="); x, y = i % kol * (b + 6), i // kol * (h + t)
-        ark.paste(Image.open(SHOTS / f"{n}.png").convert("RGB").crop(RUTA).resize((b, h), Image.LANCZOS), (x, y + t)); d.text((x + 6, y + 3), text or n, fill="white", font=f)
+        bild = Image.open(SHOTS / f"{n}.png").convert("RGB"); ark.paste(bild.crop(RUTA(bild.width)).resize((b, h), Image.LANCZOS), (x, y + t)); d.text((x + 6, y + 3), text or n, fill="white", font=f)
     Path(ut).parent.mkdir(parents=True, exist_ok=True); ark.save(ut, quality=86); print(ut, ark.size, round(Path(ut).stat().st_size / 1e6, 2), "MB")
 
 
