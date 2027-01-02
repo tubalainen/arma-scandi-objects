@@ -32,9 +32,9 @@ STOD = [None]                                                                   
 
 
 def stod(namn, *tri):
-    """Väggarna under märkena: spelets hus och våra egna delar (från egen). Därefter klipps marke, rinn, flack och sockel där väggen tar slut."""
+    """Väggarna under märkena: spelets hus (namn, eller None) och våra egna delar (från egen). Därefter klipps marke, rinn, flack och sockel där väggen tar slut."""
     from mathutils.bvhtree import BVHTree
-    T = np.concatenate([las(namn)[0], *[t[0] for t in tri]]); STOD[0] = BVHTree.FromPolygons(T.reshape(-1, 3).tolist(), np.arange(len(T) * 3).reshape(-1, 3).tolist())
+    T = np.concatenate([*([las(namn)[0]] if namn else []), *[t[0] for t in tri]]); STOD[0] = BVHTree.FromPolygons(T.reshape(-1, 3).tolist(), np.arange(len(T) * 3).reshape(-1, 3).tolist())
 
 
 def _djup(x, y, z, n, ut=.03, langd=.075):
