@@ -1077,4 +1077,4 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
 - **"Tvätta händerna"** sitter bara där det finns handfat, alltså i klassrum på bottenvåningen. Fem affischer per skola är bytta mot schemat eller grundämnena.
 - **`gen_mobler.py` skriver inte över `.edds.meta` som redan finns.** Förut försvann gränsen `MaxSize` från bantningen vid varje omkörning.
 - **`krock.py` har en egen mätfil per körning.** Förut blandades modellerna ihop när två kontroller kördes samtidigt, och den ena gav falska fel.
-- **Kontrollerat i filerna:** `krock.py`, `sitter.py`, `klotterkoll.py`, `skymda.py`, `inbyggt.py` och `gm_fil.py kontroll` utan fel. Hyllorna är granskade i Blender. **Inte provat i Workbench:** import, ljus och rivning av en hylla och av huset.
+- **Kontrollerat i filerna:** `krock.py`, `sitter.py`, `klotterkoll.py`, `skymda.py` och `gm_fil.py kontroll` utan fel. `inbyggt.py` och `smasaker.py` listar inget av det nya; det de listar (strömbrytare infällda i väggen, mössor på hatthyllan, krukväxter) ingår inte i ändringen. Hyllorna är granskade i Blender. **Inte provat i Workbench:** import, ljus och rivning av en hylla och av huset.
