@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Sort translucent
+ Cull none
+ BlendMode AlphaBlend
+ BCRMap "{7D7BCC5C849F1ECF}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_Glass_BCR.edds"
+ NMOMap "{6C71BCCC94691E6B}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_Glass_NMO.edds"
+ OpacityMap "{72A944FA7D184C9D}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_Glass_A.edds"
+}

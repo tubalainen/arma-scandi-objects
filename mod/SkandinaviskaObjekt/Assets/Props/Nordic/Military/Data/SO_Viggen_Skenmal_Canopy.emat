@@ -1,0 +1,8 @@
+MatPBRBasic {
+ Sort translucent
+ Cull none
+ BlendMode AlphaBlend
+ BCRMap "{94D4F7A4218C0DD7}Assets/Props/Nordic/Military/Data/SO_Viggen_Skenmal_BCR.edds"
+ NMOMap "{3FA091FDE2BD73FD}Assets/Props/Nordic/Military/Data/SO_Viggen_Skenmal_NMO.edds"
+ OpacityMap "{E23891C069D30D12}Assets/Props/Nordic/Military/Data/SO_Viggen_Skenmal_A.edds"
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{18E50D346E73B041}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_Glass.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

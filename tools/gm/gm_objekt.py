@@ -238,6 +238,9 @@ DELAR = {
   "SO_Sjomansminne": "Sjömansminne med ankare (seamen's memorial with anchor)",
   "SO_Kummel": "Kummel, sjömärke av sten (stone cairn, sea mark)",
   }),
+ "Props/Nordic/Military": (101, "sak", {
+  "SO_Viggen_Skenmal": "Viggen, skenmål i plywood (plywood decoy aircraft)",
+  "SO_Viggen_AJ37": "Viggen AJ 37 (fighter aircraft)"}),
  "Props/Nordic/Miljo": (107, "sak", {
   "SO_Parksoffa_01": "Parksoffa (park bench)", "SO_Parksoffa_01_Sliten": "Parksoffa, lite sliten (park bench, worn)",
   "SO_Pollare_01": "Pollare (bollard)", "SO_Pollare_01_Kedja": "Pollare med kedja, 2 m (bollard with chain, 2 m)",

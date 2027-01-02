@@ -24,6 +24,7 @@ VT = dict(kat="landmark", osm=["man_made=water_tower"], lm=[], front=0, golv=Non
 OBJ = dict(kat="objekt", lm=[], golv=0.0, golv_kalla=S, trappa=False, **NY)
 
 MILJO = "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29."
+VIGGEN = "Workbench 2027-01-01 (ärende 73): mått, kollision, riktiga skott, rasering och placering i Game Master, tools/viggen"
 MILJO3 = "Provad av skript i Workbench och med server och en klient i taget 2026-12-31."
 NYH = dict(status="skript", bevis="Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.")
 KATALOG = {
@@ -216,6 +217,8 @@ KATALOG = {
     "SO_Kraftlykta_3": dict(OBJ, namn="Kräftskivelykta, måne som blinkar", osm=["vid sommarstugor och uteplatser, augusti"], front=0, status="skript", bevis=MILJO3, anm="Fem papperslyktor på en 5 m lång lina. De vajar i vinden och lyser svagt på natten. Finns utan stolpar, till att hänga mellan hus eller träd, och som lösa lyktor. Står alltid lodrätt."),
     "SO_Kraftlykta_4": dict(OBJ, namn="Kräftskivelykta, gumma", osm=["vid sommarstugor och uteplatser, augusti"], front=0, status="skript", bevis=MILJO3, anm="Fem papperslyktor på en 5 m lång lina. De vajar i vinden och lyser svagt på natten. Finns utan stolpar, till att hänga mellan hus eller träd, och som lösa lyktor. Står alltid lodrätt."),
     "SO_Kraftlykta_5": dict(OBJ, namn="Kräftskivelykta, randig blå", osm=["vid sommarstugor och uteplatser, augusti"], front=0, status="skript", bevis=MILJO3, anm="Fem papperslyktor på en 5 m lång lina. De vajar i vinden och lyser svagt på natten. Finns utan stolpar, till att hänga mellan hus eller träd, och som lösa lyktor. Står alltid lodrätt."),
+    "SO_Viggen_Skenmal": dict(OBJ, namn="Viggen, skenmål i plywood", osm=["aeroway=aerodrome + military=airfield"], front=0, status="skript", bevis=VIGGEN, anm="Skenmål från Bas 60 och Bas 90 i full storlek, 16,4 m långt. Nosen är framsidan. Rasar till en brädhög när det skjuts sönder."),
+    "SO_Viggen_AJ37": dict(OBJ, namn="Viggen AJ 37", osm=["aeroway=aerodrome + military=airfield"], front=0, status="skript", bevis=VIGGEN, anm="AJ 37 i full storlek, 16,4 m lång. Nosen är framsidan. Fast föremål som inte kan skadas eller flygas. Modellen får inte användas kommersiellt (CC BY-NC 4.0)."),
     "SO_Skogstroll": dict(OBJ, namn="Skogstroll av rötter och sten", osm=["tourism=artwork (i skogen)"], front=0, status="skript", bevis=MILJO3, anm="Rotvälte runt ett mossigt block där man anar ett ansikte. Drygt 2 m högt. Står alltid lodrätt."),
     "SO_Vardkas": dict(OBJ, namn="Vårdkas, otänd", osm=["historic=beacon (på höjder vid kusten)"], front=0, ingen_front=True, status="skript", bevis=MILJO3, anm="Stockar resta som en kon, cirka 4,6 m hög. Finns otänd och brinnande. Står alltid lodrätt."),
     "SO_Vardkas_Brinner": dict(OBJ, namn="Vårdkas som brinner", osm=["historic=beacon (på höjder vid kusten)"], front=0, ingen_front=True, status="skript", bevis=MILJO3, anm="Stockar resta som en kon, cirka 4,6 m hög. Finns otänd och brinnande. Står alltid lodrätt."),

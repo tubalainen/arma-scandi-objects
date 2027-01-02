@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E35D3EF57F4CCCEA}PrefabsEditable/Auto/Props/Nordic/Military/E_SO_Viggen_AJ37.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -223,8 +223,8 @@ def gor(res, titel, tema, bild, mins, maxs, etikett):
         t += f'  RplComponent "{{{guid(rel, "R")}}}" : {RPL} {{\n  }}\n'
     elif r.get("Enabled") != "1":                           # spelets föremål har den avstängd i grunden
         t += f'  RplComponent "{r["guid"]}" {{\n   Enabled 1\n  }}\n'
-    # "placement" finns bara på hus och statiska modeller; på en GenericEntity ger raden fel i loggen
-    return t + (" }\n" if n["klass"] == "GenericEntity" else " }\n placement none\n") + skriv_barn(utan_hierarchy(n), rel, 1) + "}"
+    # "placement" finns bara på hus och statiska modeller; på en GenericEntity eller GameEntity ger raden fel i loggen
+    return t + (" }\n" if n["klass"] in ("GenericEntity", "GameEntity") else " }\n placement none\n") + skriv_barn(utan_hierarchy(n), rel, 1) + "}"
 
 
 def jamfor(mapp):

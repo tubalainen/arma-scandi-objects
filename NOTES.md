@@ -1057,6 +1057,29 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
 - **Provat i Workbench 2027-01-01:** varje bild granskad i full storlek, allt sitter fast. Kroken och lyktan försvinner när de tas bort, och vid rivning blir bara metallskrot kvar. Ingen körning på server.
 - **Fälla:** saknas ett material i en ny `.fbx` frågar Workbench om "Deleted materials" när den stängs, och importen stoppas. Det betyder oftast att modellen är trasig. Gräset är fyrkanter, resten trianglar.
 
+## Viggen: skenmålet och AJ 37 (ärende 73, 2027-01-01)
+
+Två egna prefabs i `Prefabs/Props/Nordic/Military/`: `SO_Viggen_Skenmal` (skenmål i plywood, rasar till en
+brädhög) och `SO_Viggen_AJ37` (fast föremål som inte kan skadas). De kommer från ägarens egna projekt
+ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
+
+- **Filer:** `tools/viggen/viggen.py hamta` kopierar, döper om och ger nya GUID (`sha256("SO_VIGGEN|" + gammal GUID)`).
+  Namnen inuti FBX-filerna är kvar, för material och kollision pekar på dem. `slot` kör provet i Workbench i en
+  egen provmodd med bara de två objekten, `hem` lägger in resultatet i modden.
+- **Licens:** modellerna är inte MIT. Skenmålet är av LuddePudde (CC BY 4.0), AJ 37 av 42manako (CC BY-NC 4.0,
+  inte kommersiellt). Krediten står i `LICENSE` och `README.md` och ska också in i Workshop-texten.
+- **Mätt i Workbench 1.9.0.42:** skenmål 11,06 x 7,30 x 16,4 m, AJ 37 10,97 x 5,92 x 16,4 m, nosen längs +Z,
+  hjulen på marken. Kula, person och fordon stoppas av kropp och vinge enligt höjdprofilen.
+- **Skott:** ett riktigt skott 5,56 (M855) och ett 12,7 (M33) mot varje, utan krasch och utan skriptfel.
+  Källprojektets rapport om en krasch av ett enda 5,56-skott gick alltså inte att upprepa här heller.
+- **Raserat:** brädhögen blir högst 0,92 m. De lösa skivorna försvinner efter en stund och högen ligger kvar.
+- **Game Master:** båda syns i fliken, går att placera, flytta och ta bort. Inte provat på server med klient.
+- **Ändrat på AJ 37** (`tools/viggen/aj37.py`, körs av `hamta`, läser källprojektets orörda filer): färgen är mörkare,
+  mindre mättad och ojämnt smutsig. Originalet hade 61 och 18 på vänster sida och 59 och 16 på höger, nu står det
+  59 på fenan och 16 på nosen på båda sidor. Siffran på landställsluckan och texten på vapenbalken var spegelvända på
+  hälften av ytorna: de ytornas UV är vända inom sin egen ruta. Form, kollision och normaler är oförändrade (jämfört i Blender).
+- **Känd brist i originalmodellen AJ 37:** en enda detaljnivå, 37 000 trianglar.
+
 ## Texturernas storlek (ärende 69, 2027-01-01)
 
 Ägaren vill att modden bantas med minsta möjliga synliga skillnad (ersätter beslutet 2026-12-22 om full texturkvalitet). Version 1.0.13 var 1694 MB: texturer 1320, modeller 368.

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2A2C19A92CECC0F5}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

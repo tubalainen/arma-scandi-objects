@@ -1,0 +1,34 @@
+GameEntity : "{06FB827B311387E2}Prefabs/Props/Nordic/Military/SO_Viggen_AJ37.et" {
+ ID "36DD8045A01DB5AA"
+ components {
+  SCR_EditableEntityComponent "{CBDE734CF524E5C5}" : "{996046FE206C699A}Prefabs/Editor/Components/Default_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Viggen AJ 37 (fighter aircraft)"
+    m_Image "{9989CB1DA3D252B0}UI/Textures/EditorPreviews/SkandinaviskaObjekt/SO_Viggen_AJ37.edds"
+    m_aAuthoredLabels {
+     401100 101
+    }
+    m_aAutoLabels {
+     THEME_MILITARY ENTITYTYPE_OBJECT SIZE_L
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{8D52E75FC90CF95F}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 1
+   m_aEntries {
+    SCR_BasePreviewEntry "{100811429C2A2D53}" {
+     m_iParentID -1
+     m_Mesh "{10A686323C665DEC}Assets/Props/Nordic/Military/SO_Viggen_AJ37.xob"
+     m_Flags 256
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  RplComponent "{D9CF31F483E91C5A}" : "{B193E926C1935A4C}Prefabs/Editor/Components/Default_RplComponent.ct" {
+  }
+ }
+}

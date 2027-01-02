@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{407A4AA2373302CB}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_BCR.edds"
+ NMOMap "{DF20E0024ECEB8E4}Assets/Props/Nordic/Military/Data/SO_Viggen_AJ37_NMO.edds"
+}
