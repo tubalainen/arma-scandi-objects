@@ -79,7 +79,7 @@ def skiva(r, z, ruta_, n=16, ned=False):
 def kartong(r, w, h, d, skymd=0., oppen=None, vinkel=4.):
     """Kartong som använts: intryckta hörn, sidor som buktar, lite sned. Varannan bild är det nötta exemplaret. oppen = funktion som lägger innehållet: uppvikta flikar."""
     def g(z):
-        y = FRAM - .016 - slump(0, .03) - skymd; v = slump(-vinkel, vinkel); lut = slump(-.005, .005), slump(-.004, .003); tryck = [slump(0, 1) ** 2 * .024 for _ in range(4)]; bb = slump(.0035, .0075); q = slump(); tejp = slump(); lp = slump(.6, 1); fl = [slump(0, 1) for _ in range(4)]
+        y = FRAM - .016 - slump(0, .03) - skymd; v = slump(-vinkel, vinkel); lut = slump(-.005, .005), slump(-.004, .003); tryck = [slump(0, 1) ** 2 * .016 for _ in range(4)]; bb = slump(.0035, .0075); q = slump(); tejp = slump(); lp = slump(.6, 1); fl = [slump(0, 1) for _ in range(4)]
         ru = r + "b" if r + "b" in RUT and q < .5 else r; to = "topp_damm" if q > .3 or h < .27 else "topp"; horn = [(sx * w / 2, sy * d / 2) for sx in (-1, 1) for sy in (-1, 1)]
         def varp(p):
             p = p.copy(); t = p.z / h; p.x += lut[0] * t; p.y += lut[1] * t
@@ -258,13 +258,14 @@ def flaskor(n, rader, *a, sorter=(None,), **k):
     g.djup = rader * (st + .006) + .04; return n * st + .008, g
 
 
-def dunk(etikett="allrent", farg="creme", niva=.7):
-    """Femlitersdunk med handtag. niva = hur mycket som är kvar, det skymtar genom plasten."""
+def dunk(etikett="allrent", farg="creme", oppen=False):
+    """Femlitersdunk med handtag. oppen = korken är borta."""
     def g(z):
         a, y = slump(-22, 22), slump(0, .03)
         with at(0, FRAM - .13 - y, z, rz=a):
-            lada(-.092, .092, -.065, .065, .0005, .215, "farg:" + farg, .016), svarv([(.05, .2145), (.034, .232), (.021, .238), (.021, .246)], "farg:" + farg, 14, 60, .042, 0), svarv([(.025, .244), (.025, .262), (.022, .265)], "farg:rod", 14, 45, .042, 0)
-            for P, n in (([(.074, .0654), (-.074, .0654)], (0, 1, 0)), ([(.0924, -.047), (.0924, .047)], (1, 0, 0)), ([(-.0924, .047), (-.0924, -.047)], (-1, 0, 0))): raw([(*P[0], .018), (*P[1], .018), (*P[1], .197), (*P[0], .197)], [uv("spill_lim", u, w * .66 / niva) for u, w in ((0, 0), (1, 0), (1, min(1, .9 * niva / .6)), (0, min(1, .9 * niva / .6)))], [n] * 4)
+            lada(-.092, .092, -.065, .065, .0005, .215, "farg:" + farg, .016), svarv([(.05, .2145), (.034, .232), (.021, .238), (.021, .246)], "farg:" + farg, 14, 60, .042, 0), svarv([(.025, .244), (.025, .262), (.022, .265)], "farg:rod", 14, 45, .042, 0) if not oppen else None
+            if oppen:
+                with at(.042, 0, 0): skiva(.0205, .2466, "ande", 14)
             ror([(-.070, 0, .212), (-.066, 0, .243), (-.030, 0, .250), (.012, 0, .236)], .0095, "farg:" + farg, 8, .02); raw([(.070, .0662, .045), (-.070, .0662, .045), (-.070, .0662, .129), (.070, .0662, .129)], [uv("et_" + etikett, *o) for o in ((0, 0), (1, 0), (1, 1), (0, 1))], [(0, 1, 0)] * 4)
             kol(-.092, .092, -.065, .065, 0, .22)
         return .265
@@ -295,10 +296,6 @@ def bocker(i0, n, steg=7, luta=0):
         x = -B / 2                                                                # lutar åt den sida där de andra står
         for j, i in enumerate(L):
             q = luta and j >= n - luta; e = Q.bokrygg(i, x, FRAM - .018 - slump(0, 1) ** 2 * .035, z, .20, .16 if q else 0.); x += e if not q or j == n - 1 else M[f"rygg{i}"][0] * cos(.16) + .0015
-        m, q, a, v = slump(-.5, .3) * B / 2, slump(-12, 12), slump(), 0                              # några böcker är lagda ovanpå raden
-        if n > 15:
-            t = max(M[f"rygg{i}"][1] for i in L[:n - luta])
-            for _ in range(2): v += Q.larobok(1 + int(a * 8), m + v, FRAM - .15 - v, z + t + .0006 + v, 90 + q + 300 * v, .014)
         kol(-B / 2, B / 2, FRAM - .23, FRAM - .018, z, z + .22); return .26
     return B + .03, g
 
@@ -380,12 +377,12 @@ BLANDAT = dict(sorter=(("rod", "farg1", "rod"), ("bla", "farg2", "bla"), ("gul",
 
 
 def forrad(): hylla(LANG, [K(1), Ö(1, o_rullar), K(2), L(2)], [rullar(4, 3, (4, 4, 2)), K(2), ris(0, 4, True), ris(0, 3)], [flaskor(4, 2, *SAPA), dunk(), K(1, .27), rullar(3, 2, (3, 2))], [K(1, .27), stapel(K(2, .25), K(2, .25, .40)), L(1)])
-def stad(): hylla(KORT, [dunk(), dunk(niva=.35), K(2), Ö(1, o_rullar)], [flaskor(4, 2, *SAPA), flaskor(3, 2, *GLANS, r=.033, h=.25), rullar(4, 3, (4, 2))], [rullar(5, 3, (5, 4, 2)), back("bla", i_askar("blad"))], [K(1, .27), K(2, .25)])
+def stad(): hylla(KORT, [dunk(), dunk(oppen=True), K(2), Ö(1, o_rullar)], [flaskor(4, 2, *SAPA), flaskor(3, 2, *GLANS, r=.033, h=.25), rullar(4, 3, (4, 2))], [rullar(5, 3, (5, 4, 2)), back("bla", i_askar("blad"))], [K(1, .27), K(2, .25)])
 def papper(): hylla(LANG, [K(0), Ö(0, o_ris), ris(0, 6), ris(1, 4, True)], [trave(0, 11), trave(0, 5), trave(4, 12), trave(7, 8), bunt(4), askar("krita", (3, 2), oppen="krita_oppen")], [bocker(3, 18, luta=2), trave(9, 6), askar("pennor", (3, 2)), back("gron", i_askar("krita"))], [L(0), K(0, .27), L(4, .85), bunt(3)])
 def arkivet(): hylla(LANG, [arkiv((1, 1, None, 2, 0)), L(0), ÖL(0, o_blad), L(4)], [parmar((2, 2, 5, None, 2, 7)), parmar((3, 4, 6), True), arkiv((1, 2)), bunt(5)], [parmar((0, 0, 1, 1, 5), True), K(0, .27), ris(1, 3, True), arkiv((0, 0))], [L(1), L(1, .9), L(3), K(1, .26)])
 def bockerna(): hylla(LANG, [trave(2, 13), trave(2, 8), trave(5, 14), trave(5, 11), trave(8, 6), K(0)], [bocker(11, 20, luta=3), trave(10, 7), parmar((0, 1, 1), True)], [parmar((0, 0, None, 1, 1)), bocker(40, 18, 9, luta=2), bunt(3), askar("pennor", (2, 2, 1))], [K(0, .27), L(4), trave(3, 10), L(2, .9)])
 def scen(): hylla(LANG, [L(3), L(3, 1.05), K(2), ÖL(1, o_kulor)], [L(1, .95), L(3, .95), back("rod", i_flaskor), parmar((6, 7), True)], [L(4, .85), bocker(60, 14, 11, luta=2), rullar(3, 2, (3, 2)), arkiv((0, 1, 2)), ris(1, 2, True)], [L(3), stapel(L(1, .8), L(2, .7)), K(1, .26)])
-def bild(): hylla(LANG, [ris(1, 6), ris(1, 3, True), Ö(0, o_ris), L(0), dunk(niva=.45)], [flaskor(6, 2, *FARG, r=.034, h=.19, **BLANDAT), back("gul", i_flaskor), bunt(5), askar("krita", (3, 3, 1), oppen="krita_oppen")], [back("bla", i_askar("pennor")), flaskor(4, 2, *LIM, r=.030, h=.17, **LIMSORT), trave(6, 8), askar("krita", (2, 1)), parmar((3, 4, 7), True)], [L(4), K(0, .27), L(3, .9), bunt(2)])
+def bild(): hylla(LANG, [ris(1, 6), ris(1, 3, True), Ö(0, o_ris), L(0), dunk()], [flaskor(6, 2, *FARG, r=.034, h=.19, **BLANDAT), back("gul", i_flaskor), bunt(5), askar("krita", (3, 3, 1), oppen="krita_oppen")], [back("bla", i_askar("pennor")), flaskor(4, 2, *LIM, r=.030, h=.17, **LIMSORT), trave(6, 8), askar("krita", (2, 1)), parmar((3, 4, 7), True)], [L(4), K(0, .27), L(3, .9), bunt(2)])
 
 
 HYLLOR = {"Forrad": (forrad, "Long"), "Stad": (stad, "Short"), "Papper": (papper, "Long"), "Arkiv": (arkivet, "Long"), "Bocker": (bockerna, "Long"), "Scen": (scen, "Long"), "Bild": (bild, "Long")}

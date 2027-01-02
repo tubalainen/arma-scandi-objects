@@ -158,10 +158,10 @@ def spill(c, niva, lager):
     """En flaska utbredd, botten nederst: innehållet skymtar genom plasten, torkade rinn från korken."""
     def f(d, p, im):
         a = np.asarray(im, "f4"); h, w = a.shape[:2]; q = np.random.default_rng(int(sum(c))); yy, xx = np.mgrid[0:h, 0:w]; c_ = np.array(c, "f4"); n = brus(h, w, 30, int(sum(c)))
-        m = (.62 * (yy > h * (1 - niva) + 3 * n) + .16 * np.clip(n + .2, 0, 1) * (yy < h * (1 - niva)))[..., None]; a = a * (1 - m) + c_ * m; im.paste(Image.fromarray(a.astype("uint8"))); d = ImageDraw.Draw(im); m2 = tuple(int(v * .93) for v in c)
-        d.rectangle([0, 0, w, int(h * .07)], fill=m2)
+        m = (.72 * (yy > h * (1 - niva) + 3 * n) + .16 * np.clip(n + .2, 0, 1) * (yy < h * (1 - niva)))[..., None]; a = a * (1 - m) + c_ * m; im.paste(Image.fromarray(a.astype("uint8"))); d = ImageDraw.Draw(im); m2 = tuple(int(v * .93) for v in c)
+        d.rectangle([0, 0, w, int(h * .13)], fill=m2)
         for _ in range(lager):
-            x, l, b = q.uniform(.05, .95) * w, q.uniform(.12, .5) * h, int(q.integers(5, 11)); d.line([(x, 0), (x + q.uniform(-3, 3), l)], fill=m2, width=b); d.ellipse([x - b * .8, l - b, x + b * .8, l + b], fill=m2)
+            x, l, b = q.uniform(.05, .95) * w, q.uniform(.12, .5) * h, int(q.integers(8, 17)); d.line([(x, 0), (x + q.uniform(-3, 3), l)], fill=m2, width=b); d.ellipse([x - b * .8, l - b, x + b * .8, l + b], fill=m2)
     return f
 for n, c, v, k in (("rod", (136, 44, 38), .78, 4), ("bla", (44, 74, 118), .30, 3), ("gul", (176, 134, 44), .60, 5), ("gron", (54, 98, 64), .12, 3), ("lim", (202, 196, 180), .66, 3)): rad2("spill_" + n, 110, 78, (172, 167, 151), spill(c, v, k), 120, .5)
 for n, c in (("farg1", (136, 44, 38)), ("farg2", (44, 74, 118))):
