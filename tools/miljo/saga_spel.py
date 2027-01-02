@@ -490,8 +490,8 @@ def export():
         for n in gr:
             for l in range(3):
                 m.f += ytor[n, l]
-        if namn_.startswith("Kraftkrok"):                                   # en liten järnögla: spelet vill ha något att rita
-            m.box(-.004, .004, KROKH - .012, KROKH + .006, -.004, .004, "TorgJarn", col=None)
+        if namn_.startswith("Kraftkrok"):                                   # en liten järnbit, dold inne i kroken eller linan: spelet vill ha något att rita
+            m.box(-.002, .002, KROKH - .0045, KROKH - .0015, -.002, .002, "TorgJarn", col=None)
         rn = random.Random(namn_)
         for i in range(0, len(rot), 3):
             vb.gras(m, Vector(E(rot[i:i + 3])), rn.uniform(*hojd) * 1.25, rn)

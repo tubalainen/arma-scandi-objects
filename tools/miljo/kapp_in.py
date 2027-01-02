@@ -22,7 +22,7 @@ mt, B = (rot / "tools/gm/matt.txt"), I["Kraftkapp"]
 m = mt.read_bytes().decode("utf-8")
 for i in range(1, 6):
     so, L = f"SO_Kraftlykta_{i}", I[f"Kraftlykta_{i}"]
-    d = (.322, 1.463, 0, .322, 1.463, 0)
+    d = (.322, 1.467, 0, .322, 1.467, 0)
     L = [a + b for a, b in zip(L, d)]
     lo, hi = [min(a, b) for a, b in zip(L[:3], B[:3])], [max(a, b) for a, b in zip(L[3:], B[3:])]
     rel, e = T.rel(so[3:]), T.erel(so[3:])

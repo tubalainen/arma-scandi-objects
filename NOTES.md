@@ -1091,3 +1091,10 @@ ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Gräset vid sjömansminnet och kräftskivelyktans ögla (ärende 91, 2027-01-02)
+
+- **Gräset:** `flytta_fbx.py gras` flyttar varje tuva högst 9 cm och vrider den tills bladen går fritt från stenarna. 82 av 95 tuvor flyttades, 28 av 475 blad togs bort. Samma tuvor flyttas i alla tre nivåerna.
+- **Lyktan:** kroken var 12 mm tjock och öglan 10 mm vid, så den kunde aldrig ligga i kroken. Kroken är nu utsmidd till 6 mm (`kraftkapp.py`) och lyktan hänger 4 mm högre, ovanpå järnet (`KAPP` i `gen_e3.py`).
+- **Lyktans trådögla var trasig** efter förenklingen. `flytta_fbx.py ogla` bygger en hel i alla tre nivåerna och krymper den lilla järnbiten i `Kraftkrok`, så att den döljs. Körs en gång per fil. Görs lyktorna om med `saga_spel.py` måste `ogla` köras igen på `Kraftlykta_1` till `5`, och `gras` på sjömansminnet.
+- **`.xob` är inte ombyggda** för `SO_Sjomansminne`, `SO_Kraftkapp`, `SO_Kraftkrok_1-5` och `SO_Kraftlykta_1-5`. Det kräver Workbench.
