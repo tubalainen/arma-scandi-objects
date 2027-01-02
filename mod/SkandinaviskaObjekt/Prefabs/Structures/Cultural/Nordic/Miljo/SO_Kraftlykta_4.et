@@ -2,7 +2,7 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
  ID "56ACD1C4DB91DB10"
  components {
   MeshObject "{56ACD1C4DC78C87B}" {
-   Object "{619CEB8A9413ED82}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkrok_4.xob"
+   Object "{D5A55060E9D069E6}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftkapp.xob"
    ClutterOccluder 1
    ClutterOccluderClipPlane 1
   }
@@ -19,60 +19,36 @@ StaticModelEntity : "{711BCB922B8CED6F}Prefabs/Structures/Cultural/Statues/Statu
      DamageThreshold 10
     }
    }
-   m_fBaseHealth 40
+   m_fBaseHealth 60
    m_DestroySpawnObjects {
-    SCR_DebrisSpawnable "{1798F1D8D4DED46C}" {
+    SCR_DebrisSpawnable "{8B08695B1401D105}" {
      m_vOffsetPosition 0 1 0
      m_ModelPrefabs {
-      "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob"
+      "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob" "{D9678156553F87C7}Assets/Props/Debris/Metal/FragmentMetal_dbr_02.xob" "{AE6DE9DEA19D68B7}Assets/Props/Debris/Metal/FragmentMetal_dbr_03.xob" "{407938CF48D8B657}Assets/Props/Debris/Metal/FragmentMetal_dbr_01.xob"
      }
      m_fMass 2
      m_fRandomVelocityLinear 2
-     m_eMaterialSoundType WOOD_PLANK_SMALL
+     m_eMaterialSoundType METAL_LIGHT
     }
-    SCR_ParticleSpawnable "{5AB8C47BBC31C39C}" {
-     m_Particle "{B3F25C62E281ED52}Particles/Props/Dest_Prop_Default_Small.ptc"
+    SCR_ParticleSpawnable "{03A02DA91FCAB43C}" {
+     m_Particle "{66DAEB775AA8CA4C}Particles/Props/Dest_Prop_Metal_Medium.ptc"
     }
    }
    m_bDestroyChildrenWhenDestroyed 1
-   m_eMaterialSoundType BREAK_WOOD_SOLID
+   m_eMaterialSoundType BREAK_METAL
   }
   RplComponent "{616277EFC09BF41F}" : "{3B686EF5E3C610B9}Prefabs/Props/Core/DestructionMultiPhase_Rpl_Base.ct" {
    Enabled 1
   }
-  SO_LightRangeComponent "{6B81A71622C3FF28}" {
-   m_fRange 40
-  }
  }
  {
-  GenericEntity {
-   ID "D0910509D4931FEC"
+  StaticModelEntity : "{5D5825AF31AE6625}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_4.et" {
+   ID "D96C059E5323D633"
    components {
-    MeshObject "{1B09B128ABFE724D}" {
-     Object "{34E0C4C7D3759A40}Assets/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_4.xob"
-    }
-    SO_LanternSwayComponent "{AF7FA4BDFC10F8B5}" {
-    }
-    Hierarchy "{214B66D34960C405}" {
+    Hierarchy "{C34724F3055C075C}" {
     }
    }
-   coords 0 0.6 0
-  }
-  LightEntity {
-   ID "79420D93E806B5F2"
-   components {
-    Hierarchy "{DE989DA4FB86D8CC}" {
-    }
-   }
-   coords 0 0.3 0
-   Color 1 0.70 0.42 1
-   LV 1
-   CastShadow 0
-   ClipEV -10
-   Type Point
-   Radius 3
-   NearPlane 0.02
-   LensFlareType Disabled
+   coords 0.322 0.863 0
   }
  }
 }

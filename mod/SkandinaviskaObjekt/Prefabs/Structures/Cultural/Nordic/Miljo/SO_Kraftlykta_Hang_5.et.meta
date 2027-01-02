@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{018ABC6F59473A97}Prefabs/Structures/Cultural/Nordic/Miljo/SO_Kraftlykta_Hang_5.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}
