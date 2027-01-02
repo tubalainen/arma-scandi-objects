@@ -1068,3 +1068,13 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Husdelar känns igen på namnet efter prefixet (ärende 79, 2027-01-02)
+
+`tools/nyahus/form.py` avgjorde om en modell är en del av huset genom att hoppa över fyra tecken i namnet. Det stämmer för `Bst_`, `Sta_`, `Nat_` och `Fyr_`, men inte för `Verk_` och `Jakt_`. Deras fasader, rum och slitageytor behandlades som lösa saker.
+
+- **Följden:** verkstädernas tre fasader ärvde `DestructibleMultiPhase_Props_Base` och kunde skjutas sönder för sig. Tre fasader, tre rum och åtta slitagedelar på verkstäderna och två fasader och två slitagedelar på jakttornen hade dessutom fått möblernas bruksspår på väggarna.
+- **Nu:** `husdel(namn)` tar det som står efter första understrecket, hur lång husets förkortning än är. Nya hus behöver ingen ändring.
+- **Kontrollerat över alla 269 delar i `tools/nyahus`:** bara de 18 delarna byter klass. Form, mått och kollision är lika före och efter.
+- **Modellerna har tre LOD i stället för fyra**, som alla andra husdelar. Slitagedelarna har därför fler trianglar på långt håll än förut, hör ihop med ärende 57.
+- **Kvar till Workbench:** `.fbx` är nya men `.xob` är gamla tills de importeras. Ta då bort `SO_Verk_Ute_Bst_pmobel`, `SO_Jakt_Ute_Bst_pmobel`, `SO_Jakt_Ute_Bst_pdekal` och `SO_Jakt_Ute_Fsk_slit` (`.emat`), som inget använder efter importen. Prova att riva alla tre verkstäderna.
