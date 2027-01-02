@@ -15,6 +15,9 @@ PYNT = [
     (P + "Agriculture/MilkCan_01.et", -11.70, 0, -2.45, 20), (P + "Agriculture/MilkCan_01.et", -11.66, 0, -2.02, 75), (P + "Agriculture/MilkCan_01.et", -11.27, 0, -2.28, 130), (P + "Civilian/Bucket_02.et", -11.55, 0, -1.25, 40),
     (P + "Civilian/Wheelbarrow_01.et", -9.55, 0, 1.35, 215), (P + "Civilian/Broom_01.et", 6.59, .0, -6.55, 90), (P + "Industrial/BarrelMetal_01_blue.et", 6.18, 0, -7.56, 60),
 ]
+GOLV = .055                                                                                    # vår betongplatta ovanpå spelets golv (ute.golv): allt som står på golvet höjs lika mycket
+VAGGFAST = ("Redskapsbrada", "Brador")                                                         # mäts från spelets golv men hänger på väggen
+INNE = [(n, x, GOLV if y == 0 and n not in VAGGFAST else y, z, w) for n, x, y, z, w in INNE]; PYNT = [(n, x, y + GOLV if y < .2 and "/Redskap/" not in n else y, z, w) for n, x, y, z, w in PYNT]
 UTE = []
 LJUS = ((-8, 6.4, -3, 260, .8, .8), (-8, 6.4, 4, 220, .8, .8), (1, 6.8, 0, 260, .8, .8), (7.5, 6.4, 5, 220, .8, .8), (9, 2.75, -5, 60, .5, .5), (9, 2.75, -2, 40, .5, .5), (9, 5.6, -5, 120, .6, .6))
 

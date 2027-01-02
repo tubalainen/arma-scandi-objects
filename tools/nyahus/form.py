@@ -417,7 +417,7 @@ def tavla(ruta, x, y, z, w, h, t=.004, kant="farg:creme"):
     bild(ruta, x, y + t + .0018, z, w, h)
 
 
-HELA = ("Fasad", "Slit", "Rum", "Fonster", "Tillbygge", "Smygar", "Hallsaker", "Gavel", "Ruin_")                      # huset och gräset har bara sina tre LOD
+HELA = ("Fasad", "Slit", "Golv_", "Rum", "Fonster", "Tillbygge", "Smygar", "Hallsaker", "Gavel", "Ruin_")                      # huset och gräset har bara sina tre LOD
 
 
 def husdel(namn):

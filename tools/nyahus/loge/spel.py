@@ -5,6 +5,8 @@ PRE, A, P = "Loge", "Assets/Structures/Houses/Nordic/Loge", "Prefabs/Structures/
 K, D = "Prefabs/Structures/Agriculture/Hayloft/Hayloft_E_01/", "Assets/Structures/Agriculture/Hayloft/Hayloft_E_01/Data/"
 NAMN, MATT = "SO_Loge_01", ((-12.7, -2, -8.7), (12, 11.3, 8.7))
 
+INNEYTOR = ("Loge_lbrun",)                                                                                 # panelens baksida syns bara inifrån, genom brädväggens springor
+
 
 def bygg(s):
     from gen import EP, KARM, ref, van
@@ -22,7 +24,7 @@ def bygg(s):
 
     rod = {}
     for a, b, k, L in (("Doors_Village_E", "Doors_Village_E", "Dorr", (1, 2)), ("Doors_Village_E_INT", "Doors_Village_E_INT", "Dorr_Inne", (1, 2)), ("door_garage_e_02_EXT_COV_Metal_04_handle", "door_garage_e_02_EXT_COV_Metal_04", "Port", (1, 2, 3)), ("door_garage_e_02_EXT_COV_Metal_04_handle_INT", "door_garage_e_02_EXT_COV_Metal_04_INT", "Port_Inne", (1, 2, 3)), ("Hayloft_Woodgate", "Door_Hayloft_Woodgate", "Grind", (1, 2)), ("Hayloft_Woodgate_INT", "Door_Hayloft_Woodgate_INT", "Grind_Inne", (1, 2))):
-        rod[a] = s.dorrfarg(k, fil(b), "Loge_lrod", L)
+        rod[a] = s.dorrfarg(k, fil(b), "Loge_lrod", L, farg=not k.startswith("Port"))
     rod["Assets/Structures/BuildingsParts/Doors/Data/Doors_Village_E"] = rod["Doors_Village_E"]; karm = {q: s.matref("SO_Bst_fonster_x") for q in KARM}; tr = s.ute("SO_Bst_btrapp_x"); trapp = {"Entry_slope_01": tr, "Entry_direct_01": tr}
 
     def over(n, piv, i):
@@ -30,8 +32,10 @@ def bygg(s):
         if n.startswith("Entry_"): return s.malad(s.hela(n), i, piv, trapp)
     byt = lambda n: s.spelfiler_i(re.sub("_brown$", "", n) + ".et") if n.lower().startswith("win_") else n
     ruin = s.ruin(NAMN, K + "Dst/Hayloft_E_01_wood_Ruin.et", rmat); far = K + "Hayloft_E_01_wood.et"
-    kids = s.delar([n for n in ("Fasad_A", "Slit_A") if n in s.INFO]) + s.spelets_barn(far, bort=["*furniture*"], over=over, byt=byt)
-    mobler = s.spelets_mobler(K + "Furniture/Hayloft_E_01_wood_furniture_01.et", [b + "*" for b in plan.BORT]); inne = s.inredning(NAMN, mobler)
+    kids = s.delar([n for n in ("Fasad_A", "Golv_A", "Slit_A") if n in s.INFO]) + s.spelets_barn(far, bort=["*furniture*"], over=over, byt=byt)
+    mobler = s.spelets_mobler(K + "Furniture/Hayloft_E_01_wood_furniture_01.et", [b + "*" for b in plan.BORT])
+    def hoj(m): return f"{m[1]}{float(m[2]) + plan.GOLV:.6g}{m[3]}" if float(m[2]) < 2.4 else m[0]                                            # allt på bottenvåningen upp på vår betongplatta, loftet ligger kvar
+    mobler, n = re.subn(r"(?m)^( {3,4}coords \S+ )(\S+)( \S+)$", hoj, mobler); print("höjda möbler", n); assert n > 50, n; inne = s.inredning(NAMN, mobler)
 
     # Spelets bas är plåtladan: trämodellen, ljuden och raset står i prefaben själv, så huvudet kopieras. Trapporna ligger där både som fack och som barn; barnen räcker.
     h = van(far); h = h[:re.search(r"^ \{\n", h, re.M).start()]; h, a = re.subn(r"^  BaseSlotComponent .*?^  \}\n", "", h, flags=re.S | re.M); h, b = re.subn(r'(^  MeshObject "[^"]+" \{\n   Object "[^"]+"\n)', lambda m: m[1] + s.assigns(mat, "hus:" + NAMN), h, flags=re.M); h, c = re.subn(r'(SCR_TimedPrefab Prefab_Ruins_01 \{\n     m_sRuinsPrefab )"[^"]+"', lambda m: f'{m[1]}"{ruin}"', h); assert (a, b, c) == (4, 1, 1), (a, b, c)
