@@ -4,8 +4,10 @@ GenericEntity {
   MeshObject "{952DE8C7B6D3AEE8}" {
    Object "{E7251982B464F3CA}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Rum_M.xob"
    LODFactors {
-    5 2 1.5 1 1 1
+    14 5 2 1 1
    }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
   }
   Hierarchy "{2EADC8574318BB10}" {
   }

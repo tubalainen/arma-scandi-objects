@@ -37,10 +37,6 @@ SCR_DestructibleBuildingEntity : "{4259618E0B0BCB40}Prefabs/Structures/Industria
  {
   GenericEntity : "{98FF17F121E6EC6A}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Fasad_M.et" {
    ID "72D2F675F874F81D"
-   components {
-    Hierarchy "{DDC3C28A6763D03F}" {
-    }
-   }
    coords 0 0 0
   }
   GenericEntity : "{CC316B6C6FCB819C}Prefabs/Structures/Houses/Nordic/Verk/Delar/SO_Verk_Slit_M.et" {

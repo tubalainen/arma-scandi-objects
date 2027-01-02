@@ -3,14 +3,6 @@ MetaFileClass {
  Configurations {
   FBXResourceClass PC {
    MaterialAssigns {
-    MaterialAssignClass "{2C07526E83367483}" {
-     SourceMaterial "SO_Bst_pdekal_C6AF1613E703A843"
-     AssignedMaterial "{7B800638ACBA2835}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakt_Ute_Bst_pdekal.emat"
-    }
-    MaterialAssignClass "{BD21524455913346}" {
-     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
-     AssignedMaterial "{2DF812B0EC3FD48A}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakt_Ute_Bst_pmobel.emat"
-    }
     MaterialAssignClass "{EB2726E028DC91AE}" {
      SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
      AssignedMaterial "{150830DAFE567F4D}Assets/Structures/Nordic/Jakttorn/Data/SO_Jakt_Ute_Bst_stal.emat"
