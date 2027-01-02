@@ -6,7 +6,7 @@
 Gör inga bilder av objekt vars modell inte finns i repot (spelets egna hus, affischer med flera):
 lägg foton i bilder/<Namn>_2.jpg och _3.jpg för hand. bilder/<Namn>_1.jpg ersätter Game Master-bilden.
 --vaxter: mapp med spelets växttexturer som RGBA-png (begonia, echium, tagetes, pelargonia, calluna,
-klover, rollika). Utan den hoppas blommande objekt över. De ligger inte i repot: de tillhör Bohemia."""
+klover, rollika, gras, nat, vass, avenbok). Utan den hoppas blommande objekt över. De ligger inte i repot: de tillhör Bohemia."""
 import argparse,bpy,sys,re,os,glob,math,tempfile
 from PIL import Image
 from mathutils import Matrix,Vector,Euler
@@ -39,10 +39,10 @@ def satt(mat,namn):
     o=nt.nodes.new('ShaderNodeOutputMaterial');b=nt.nodes.new('ShaderNodeBsdfPrincipled');nt.links.new(b.outputs[0],o.inputs[0])
     b.inputs['Roughness'].default_value=.6
     if not d: b.inputs['Base Color'].default_value=(.5,.5,.5,1);SAKN.add(namn);return
-    vx=re.match(r'SO_Miljo_Vx(Begonia|Echium|Tagetes|Pelargon|Ljung|Klover|Rollika|Sedum)',namn)
+    vx=re.match(r'SO_Miljo_Vx(Begonia|Echium|Tagetes|Pelargon|Ljung|Klover|Rollika|Sedum|Gras|Nat|Vass|Avenbok|AvenTorr)',namn)
     if vx and VX:
         col=[float(x) for x in d.get('Color','1 1 1 1').split()][:3]
-        p=VX+'/'+dict(Begonia='begonia',Echium='echium',Tagetes='tagetes',Pelargon='pelargonia',Ljung='calluna',Klover='klover',Rollika='rollika',Sedum='rollika')[vx[1]]+'.png'
+        p=VX+'/'+dict(Begonia='begonia',Echium='echium',Tagetes='tagetes',Pelargon='pelargonia',Ljung='calluna',Klover='klover',Rollika='rollika',Sedum='rollika',Gras='gras',Nat='nat',Vass='vass',Avenbok='avenbok',AvenTorr='avenbok')[vx[1]]+'.png'
         t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(p,check_existing=True);t.image.alpha_mode='CHANNEL_PACKED'
         mx=nt.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1
         nt.links.new(t.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(*[min(1,c) for c in col],1);nt.links.new(mx.outputs[2],b.inputs['Base Color'])

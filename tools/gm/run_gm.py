@@ -125,7 +125,7 @@ def gen(mod=None):
     if mod != KOPIA:                                        # i mod\\ bara objekt som provats och lagts in med bild
         lista = [o for o in lista if (mod / BILD / f"{o['namn']}.edds").exists()]
         for p in (mod / "PrefabsEditable/Auto").rglob("E_SO_*.et"):
-            if p not in {e_fil(o["res"], mod) for o in lista}:
+            if "Compositions" not in p.parts and p not in {e_fil(o["res"], mod) for o in lista}:
                 p.unlink()
                 p.with_name(p.name + ".meta").unlink(missing_ok=True)
     for o in lista:
@@ -148,9 +148,9 @@ def gen(mod=None):
             write(mp, meta(gor_e.guid(rel, "META"), erel, "EntityTemplateResourceClass"))
         res.append(re.search(r'Name "([^"]+)"', mp.read_text(encoding="utf-8"))[1])
     for p in (mod / "PrefabsEditable/Auto").rglob("E_SO_*.et"):
-        if p not in kvar:
+        if p not in kvar and "Compositions" not in p.parts:
             fel.append(f"{p.name}: objektet finns inte längre")
-    for p in sorted((mod / "PrefabsEditable/SkandinaviskaObjekt").glob("E_SO_*.et.meta")):       # kompositioner (tools\\forskola), skrivs av sitt eget skript
+    for p in sorted((mod / "PrefabsEditable/SkandinaviskaObjekt").glob("E_SO_*.et.meta")) + sorted((mod / "PrefabsEditable/Auto/Compositions").rglob("E_SO_*.et.meta")):       # kompositioner (tools\\forskola, tools\\miljo\\torgplats.py), skrivs av sina egna skript
         res.append(re.search(r'Name "([^"]+)"', p.read_text(encoding="utf-8"))[1])
     conf(res, mod)
     if mod == KOPIA:

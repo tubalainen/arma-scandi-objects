@@ -1208,7 +1208,7 @@ SCR_DestructibleBuildingEntity : "{DF53ECD63C6C54A6}Prefabs/Structures/Commercia
     }
     SCR_BasePreviewEntry "{29177772AF5A357F}" {
      m_iParentID 0
-     m_Mesh "{7F631FFAFF554FDA}Assets/Props/Signs/Industrial/SignIndustrial_10x30_01_v2.xob"
+     m_Mesh "{1D6904AF26A12A24}Assets/Props/Signs/Industrial/SignIndustrial_30x20_01.xob"
      m_Flags 0
      m_Shape MESH
      m_iPivotID ""

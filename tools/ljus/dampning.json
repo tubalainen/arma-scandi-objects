@@ -1756,7 +1756,7 @@
   "ursprung": "MatPBRBasic {\n RoughnessScale 0.6\n MetalnessScale 0\n BCRMap \"{9184017A4B8655DC}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Horselskydd_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Obehoriga.emat": {
-  "efter": "f203b53f4ba960575bc70caa8f48f723",
+  "efter": "3f004aa24b34be38abd2dc66c3814971",
   "ursprung": "MatPBRBasic {\n RoughnessScale 0.6\n MetalnessScale 0\n BCRMap \"{E6EE6596A7157ADC}Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Obehoriga_BCR.edds\"\n}\n"
  },
  "Assets/Structures/Industrial/Nordic/Skyltar/Data/SO_Skylt_Rokning.emat": {

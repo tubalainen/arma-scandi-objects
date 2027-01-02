@@ -88,9 +88,14 @@ def egen(komp, arv):
     ut = dict(arv or {})
     ut["guid"] = komp[0] or ut.get("guid")
     rad = komp[1]
-    ind = min((len(r) - len(r.lstrip()) for r in rad if r.strip()), default=0)
+    djup = 0                                                     # klamrar, inte indrag: Materials-block står ibland med eget indrag
     for i, r in enumerate(rad):
-        if len(r) - len(r.lstrip()) == ind and not r.endswith("{") and r.strip() != "}":
+        r = r.rstrip()
+        if r.strip() == "}":
+            djup -= 1
+        elif r.endswith("{"):
+            djup += 1
+        elif djup == 0 and r.strip():
             a, _, v = r.strip().partition(" ")
             ut[a] = v.strip('"')
         m = re.match(r'\s*PivotID "?([^"]*)"?$', r)

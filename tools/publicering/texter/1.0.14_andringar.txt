@@ -1,0 +1,36 @@
+New in 1.0.14 (this version also contains everything from 1.0.12 and 1.0.13):
+- The download is smaller: about 1.2 GB instead of 1.7 GB (1.0.13). Textures that had more detail than you can see in the game have a lower resolution.
+- Small things put right in 21 kinds of buildings: paintings and signs that hung in front of the wall, objects that floated or stood inside each other, and signs that were partly hidden.
+- Grass no longer grows through the floor of the church, town houses, machine shed and barn, or through the sand in the sandbox.
+- School: the workbench and the sewing tables show signs of use, the wear on the classroom doors looks softer, and furniture no longer goes into the radiators.
+- Books in the town houses and the preschool have titles on their spines. The children's jackets and some of the dressing-up clothes in the preschool are remade in cloth.
+- The tiled stoves have a cast iron door, and the toilet and washroom doors in the factory no longer hit each other.
+- New in the Game Master list: the sign SO_Skylt_Obehoriga (no unauthorised access).
+- When the church is moved, its sound now moves with it. (The same was fixed for the fountains in 1.0.12.)
+- The crayfish party lanterns placed one by one hang from an iron hook instead of in the air. Small loose parts of the ice cream kiosk, round grave lantern, beacon pyre, seamen's memorial and forest troll no longer float.
+
+New in 1.0.13:
+- The school has a new interior: classrooms, canteen, library, woodwork and textile rooms, art room and music room, with coats, bags and books and everyday wear on walls, floors and doors.
+- Eight new kinds of outdoor objects, 23 entries in the list: an ice cream kiosk (open or closed), crayfish party lanterns that sway in the wind, grave lanterns and candles (lit or unlit), a beacon pyre (unlit or burning), a forest troll, a mermaid statue for the water, a seamen's memorial and a stone sea mark.
+- For your own maps and scripts: the pond with the Neck and the statue with spotlights (SO_Damm_Nacken and SO_Svardsbryterskan_Torg) no longer leave parts behind when a script removes them.
+
+New in 1.0.12:
+- 16 new houses: a fire station, two town houses (one with a cafe), four lighthouses, two transformer towers, two switchgear buildings, three workshops and two hunting towers.
+- Five ready-made squares, from a small one of 12 x 10 m to a large one of 128 x 52 m, and a stone circle. Each part can be moved on its own, except in the paved version of the large square.
+- Loose objects for the town square, park, churchyard, village and waterside: statues, a bandstand, market stalls, a town clock that shows the game time, clipped trees, hedges, gravestones, a bridge, ponds, a jetty and more.
+- The pictures in the Game Master list have the right colours.
+
+Fixed after feedback from a test server:
+- Wash basins, chairs, lamps, bedside tables and posters in most houses are at the right height and place, and doorways and walkways are clear.
+- More of our own furniture and fittings now get bullet holes. The glass in the phone booth and the bus shelter can be shot out.
+- The terraced houses and the station have wooden indoor doors instead of steel ones.
+- Shop goods have the right labels and price tags, and the shopping baskets no longer flicker.
+- The barn has a wide door for the animals, and the church has a stained glass window.
+- Steps at the apartment block and the station, better wood and roof textures, and less change in detail and colour at a distance.
+
+Removed: the two preschool variants for sloping ground (SO_Forskola_01_Backe and SO_Forskola_01_Gard_Backe). If your map uses them, change to SO_Forskola_01 or SO_Forskola_01_Gard.
+The tab in Game Master now has 484 objects. The names and IDs of all other objects are the same as before.
+
+Known limits: the mirrors in the preschool show no reflection. The large paved square needs flat ground.
+
+Credits: The Swedish police emblem is by Koyos, based on Lokal_Profil's "Polisen vapen.svg", from Wikimedia Commons, licensed under CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/). It has been scaled down and placed in signs and posters. The names, logos and emblems of Systembolaget and the police belong to their owners.

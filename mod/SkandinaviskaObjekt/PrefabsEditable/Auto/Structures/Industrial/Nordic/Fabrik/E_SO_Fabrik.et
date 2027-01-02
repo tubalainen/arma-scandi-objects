@@ -2864,7 +2864,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_iPivotID "Socket_Door_int_A_04"
      m_vScale 1 1 1
      m_vPosition 0 0 0
-     m_vAngles 0 0 0
+     m_vAngles 0 180 0
     }
     SCR_BasePreviewEntry "{83D2C524060A6991}" {
      m_iParentID 284
@@ -5593,7 +5593,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 13.8 1.7 -6.496
+     m_vPosition 13.8 1.7 -6.5365
      m_vAngles 0 0.000 0
     }
     SCR_BasePreviewEntry "{5E796E3884972121}" {
@@ -5683,7 +5683,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 7.884 1.266 3.708
+     m_vPosition 7.884 1.266 3.608
      m_vAngles 0 60.2 0
     }
     SCR_BasePreviewEntry "{12EF491717BDCA54}" {
@@ -6113,7 +6113,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 2.449 1.2 -6.155
+     m_vPosition 2.449 1.16 -6.155
      m_vAngles 0 -5.182 0
     }
     SCR_BasePreviewEntry "{37D188A92E61CE2C}" {
@@ -6123,7 +6123,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 0.799 1.1 -6.275
+     m_vPosition 0.799 1.06 -6.275
      m_vAngles 0 4 0
     }
     SCR_BasePreviewEntry "{0EF15F60F34E5F92}" {
@@ -6133,7 +6133,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 1.499 1.101 -6.175
+     m_vPosition 1.499 1.061 -6.175
      m_vAngles 0 12 0
     }
     SCR_BasePreviewEntry "{05E1C3BA96B24508}" {
@@ -6143,7 +6143,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 1.299 1.101 -6.425
+     m_vPosition 1.299 1.061 -6.425
      m_vAngles 0 20 0
     }
     SCR_BasePreviewEntry "{AB4C75E782467B84}" {
@@ -6153,7 +6153,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 1.849 1.118 -6.095
+     m_vPosition 1.849 1.078 -6.095
      m_vAngles 0 65 0
     }
     SCR_BasePreviewEntry "{5F492C1555B6B80E}" {
@@ -6163,7 +6163,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 1.919 1.1 -6.425
+     m_vPosition 1.919 1.06 -6.425
      m_vAngles 0 40 0
     }
     SCR_BasePreviewEntry "{94E1A52DCA10C365}" {
@@ -6393,7 +6393,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 9.549 7.29 -6.157
+     m_vPosition 9.549 7.25 -6.157
      m_vAngles 0 -5.182 0
     }
     SCR_BasePreviewEntry "{ECA8969BAFF656DD}" {
@@ -6403,7 +6403,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 11.099 7.189 -6.277
+     m_vPosition 11.099 7.149 -6.277
      m_vAngles 0 352 0
     }
     SCR_BasePreviewEntry "{0F82A0919A3AF04A}" {
@@ -6413,7 +6413,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 10.549 7.19 -6.177
+     m_vPosition 10.549 7.15 -6.177
      m_vAngles 0 340 0
     }
     SCR_BasePreviewEntry "{09B5B41722520A7B}" {
@@ -6423,7 +6423,7 @@ SCR_DestructibleBuildingEntity : "{9E523441E4539C22}Prefabs/Structures/Industria
      m_Shape MESH
      m_iPivotID ""
      m_vScale 1 1 1
-     m_vPosition 10.199 7.191 -6.477
+     m_vPosition 10.199 7.151 -6.477
      m_vAngles 0 0 0
     }
     SCR_BasePreviewEntry "{72CBB7E4EF32AC6B}" {
