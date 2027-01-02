@@ -19,7 +19,7 @@ imod = lambda rel: re.search(r'Name "([^"]+)"', (MOD / (rel + ".meta")).read_tex
 van = lambda rel: V.data(rel).decode("utf-8").replace("\r", "")
 EP = "EntityPrefabResourceClass"
 f3 = lambda v: " ".join(f"{x:.3f}".rstrip("0").rstrip(".") if abs(x) > 5e-4 else "0" for x in v)
-MAPP = {"Bst": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakt": "jakt", "Loge": "loge", "Man": "mansard"}
+MAPP = {"Bst": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakt": "jakt", "Loge": "loge", "Man": "mansard", "Enp": "enplan"}
 YTOR = {}                                                                            # materialets hela tabell: Bst_tegel -> rad
 STYRKA, GUIDS = {}, {}
 for pre, d in MAPP.items():
@@ -66,7 +66,7 @@ class Hus:
         s.namn, s.H = namn, HERE / namn; sys.path.insert(0, str(s.H)); s.c = c = importlib.import_module("spel"); s.plan = getattr(c, "plan", None)
         s.pre, s.A, s.P, s.IN = c.PRE, c.A, c.P, T / f"spel/{namn}/in"; s.GF = s.H / "guids.json"; s.G = json.loads(s.GF.read_text()); s.SLOT = json.loads((F / "mats.json").read_text())
         s.INFO = {k[len(s.pre) + 1:]: v for k, v in ALLT.items() if k.startswith(s.pre + "_") and (F / f"SO_{k}.fbx").exists() and not any(fnmatch(k, f"{s.pre}_{b}") for b in getattr(c, "EJ", ()))}; s.MATT = {}
-        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Loge|Man|Fsk)_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
+        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Loge|Man|Enp|Fsk)_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
 
     gid = lambda s, k: s.G.setdefault(k, secrets.token_hex(8).upper())
     egen = lambda s, r: f"{{{s.gid(r)}}}{r}"
@@ -155,7 +155,7 @@ class Hus:
     def modeller(s):
         for n, v in s.INFO.items():
             k = f"{s.pre}_{n}"; rel = f"{s.A}/SO_{k}.xob"; (s.IN / s.A).mkdir(parents=True, exist_ok=True); shutil.copyfile(F / f"SO_{k}.fbx", s.IN / s.A / f"SO_{k}.fbx")
-            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE) or utslit(n, m) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
+            rad = "".join(f'    MaterialAssignClass "{{{s.gid(f"ma:{n}:{m.rsplit("_", 1)[0]}")}}}" {{\n     SourceMaterial "{m}"\n     AssignedMaterial "{(s.ute if n.startswith(UTE + getattr(s.c, "UTESAKER", ())) or utslit(n, m) else s.matref)(m)}"\n    }}\n' for m in v["mats"])
             ytor = "".join(f'      "{ref(f"Common/Materials/Game/{y}.gamemat")}"\n' for y in v["yta"])
             geo = "".join(f'    GeometryParam UTM_{k}{a} {{\n     LayerPreset "{l}"\n     SurfaceProperties {{\n{ytor}     }}\n     Mass 0\n     Margin 0\n    }}\n' for a, l in (("", "Building"), ("_FireGeo", "FireGeo"))) if v["col"] else ""
             t = f'MetaFileClass {{\n Name "{s.egen(rel)}"\n Configurations {{\n  FBXResourceClass PC {{\n   MaterialAssigns {{\n{rad}   }}\n   MeshParams {{\n    MeshParam {k} {{\n    }}\n   }}\n' + (f"   GeometryParams {{\n{geo}   }}\n" if geo else "") + "  }\n" + "".join(f"  FBXResourceClass {p} : PC {{\n  }}\n" for p in ("XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")) + " }\n}\n"
