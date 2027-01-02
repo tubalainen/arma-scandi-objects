@@ -147,9 +147,9 @@ class Hus:
 
     def smuts(s, mud, dirt, c=(.16, .15, .13)): f = lambda m: " ".join(f"{x * m:.4g}" for x in c) + " 1"; return {"MudOpacity": mud, "MudColor": f(1), "DirtOpacity": dirt, "DirtColor": f(.8)}
 
-    def dorrfarg(s, namn, fil, k, malat=(1, 2, 3)):
-        """Spelets dörrmaterial med vår färg i de målade lagren; beslagen i lager 4 är kvar."""
-        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i in malat and i == 1 or i in malat and f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15})
+    def dorrfarg(s, namn, fil, k, malat=(1, 2, 3), farg=False):
+        """Spelets dörrmaterial med vår färg i de målade lagren; beslagen i lager 4 är kvar. farg: även färgytans bild, när spelets omålade trä annars mörkar kulören."""
+        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i in malat and i == 1 or i in malat and f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15, **({f"BCR_{i}": f'"{ref(YTOR[k][0] + "_BCR.edds")}"' for i in malat} if farg else {})})
 
     # ------------------------------------------------------------ modeller och delar
     def modeller(s):
@@ -341,7 +341,7 @@ class Hus:
             for t in reversed(s.kedja(p)):
                 idn.update({m[2]: m[1] for m in re.finditer(r'MaterialAssignClass "\{(\w+)\}" \{\s+SourceMaterial "([^"]+)"', t)}); m = re.search(r'^  MeshObject "\{(\w+)\}"', t, re.M); comp = m[1] if m else comp
             finns = V.data(next(m[1] for t in s.kedja(p) if (m := re.search(r'^  MeshObject .*?Object "\{\w+\}([^"]+)"', t, re.S | re.M))))
-            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if a.encode() + b"\0" in finns)
+            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if finns.count(a.encode() + b"\0") > sum(finns.count(q.encode() + b"\0") for q in mat if q.endswith("/" + a)))
             return f'{tab}MeshObject "{{{comp}}}" {{\n{tab} Materials {{\n{rad}{tab} }}\n{tab}}}\n' if rad else ""
 
         def slit(n, key, tab):

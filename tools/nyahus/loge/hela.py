@@ -43,7 +43,7 @@ def hus(inne=False):
             if n.lower().startswith("win_"): b[m[0]] = bs("fonster")
             if n.startswith("Entry_"): b[m[0]] = bs("btrapp")
         stall(spelmodell(o["npz"], b or None), *o["p"], R=o["R"])
-    for n in ("Fasad_A", "Slit_A"):
+    for n in ("Fasad_A", "Golv_A", "Slit_A"):
         if (FBX / f"SO_Loge_{n}.blend").exists(): stall(modell(FBX / f"SO_Loge_{n}.blend"), 0, 0, 0)
     if not plan: return
     for n, x, y, z, yaw in (*plan.INNE, *plan.UTE):

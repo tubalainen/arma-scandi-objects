@@ -22,15 +22,15 @@ def panel(r, plan, a, b, z0, topp, hal=(), steg=.235, uvz=BOT):
     with vid(r, plan):
         for p, q in zip(S, S[1:]):
             for u, v in fria((p + q) / 2):
-                w = (zt(p), zt(q)) if v == zt((p + q) / 2) else (v, v); P = [(p, 0, u), (q, 0, u), (q, 0, w[1]), (p, 0, w[0])]; nar = form.LOD < 2
+                w = (zt(p), zt(q)) if v == zt((p + q) / 2) else (v, v); P = [(p, 0, u), (q, 0, u), (q, 0, w[1]), (p, 0, w[0])]; nar = form.LOD == 0              # läkterna är målade från LOD1: smalare än en bildpunkt ger de ränder på håll
                 ruta(P, [((c[0] / 1.2 + fas) if nar else (c[0] - lo) / (6 * st), hv(c[2])) for c in P], "vpan" if nar else "vpanf", (0, 1, 0))
-                if nar: ruta([(c[0], -.02, c[2]) for c in P], [(c[0] / 1.2 + fas, hv(c[2])) for c in P], "lbrun", (0, -1, 0))
+                ruta([(c[0], -.02, c[2]) for c in P], [(c[0] / 1.2 + fas, hv(c[2])) for c in P], "lbrun", (0, -1, 0))
         m = max(2, round((hi - lo) / 1.4))
         for i in range(m):                                                                                 # kollision: kulhålen ska hamna i panelen
             p, q = lo + i * (hi - lo) / m, lo + (i + 1) * (hi - lo) / m
             for c0, c1 in zip(T_ := sorted({p, q, *(v for h in H_ for v in h[:2] if p < v < q)}), T_[1:]):
                 for u, v in fria((c0 + c1) / 2): kol(c0, c1, -.03, .0, u, min(v, zt(c0), zt(c1)) if v > BAND else v, "wood")
-        if form.LOD > 1: return
+        if form.LOD: return
         for i in range(n):
             x, b_ = lo + (i + .5) * st, .026 + .003 * sin(i * 2.3)
             for u, v in fria(x, b_ + .005):
@@ -104,7 +104,7 @@ def loge():
         panel(r, pl, -Z, Z, BOT, lambda y, g=g: min(BAND - .03, g(y))); panel(r, pl, -Z, Z, BAND, g, uvz=BAND - .9); list_(r, pl, -Z, Z, BAND + .03, h=.08, inat=.02, ut=.05); list_(r, pl, -Z - .03, Z + .03, BOT + .006, h=.088)
         with vid(r, pl): lucka(7.86, 9.46); [ventil(x, 8.02) for x in (-3.6, 3.6)]
     vidg = lambda q: [(q[0] - .149, q[1] + .149)]; list_("s", -Z, XV - .03, XO + .03, BOT, vidg(PORT)); list_("n", Z, XV - .03, XO + .03, BOT, vidg(GRIND))
-    with vid("s", -Z): lada(-5.73, -5.43, .0, .030, 5.12, 5.78, "vpan", .004, adr=2)                          # lagning där spelets lösa bräda annars sticker ut
+    with vid("s", -Z): [lada(x, x + .232, .0, .034 + d, 4.30 - u, 5.56 + u, "vpan", .004, adr=2) for x, d, u in ((-5.64, 0, .02), (-5.404, .003, 0), (-5.168, .001, .035))]          # lagning där spelets lösa bräda annars sticker ut
     for x, sx in ((XO, 1), (XV, -1)):
         for sy in (-1, 1): hornbrada(x, sy * Z, sx, sy, BOT + .01, TOPP - .01, .153)
     tak(-12.68, -12.08, lambda x, y: 11.12 - .406 * abs(y)); vindskivor(-12.68, (-1, 0), lambda x, y: 11.12 - .406 * abs(y)); vindskivor(12.60, (1, 0), lambda x, y: 11.065 - .400 * abs(y))
@@ -115,4 +115,16 @@ def loge():
     with vid("n", 8.50): vagglampa(-3.55, 0, 2.55)
 
 
-UTE = {"Fasad_A": (loge,)}
+GOLV = .055                                                                                            # spelets golv har upphöjningar på 5 cm
+
+
+def golv():
+    """Betongplatta ovanpå spelets golv, som ligger i höjd med marken så att gräs och jord lyser igenom. Kanten är fasad och slutar i väggarna och innanför portarna."""
+    x0, x1, y0, y1, k = -12.08, 11.55, -8.10, 8.10, .10; A = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; B = [(x0 - k, y0 - k), (x1 + k, y0 - k), (x1 + k, y1 + k), (x0 - k, y1 + k)]; kol(x0, x1, y0, y1, -.12, GOLV, "concrete")
+    nx, ny = (8, 6) if form.LOD == 0 else (1, 1); X, Y = [x0 + (x1 - x0) * i / nx for i in range(nx + 1)], [y0 + (y1 - y0) * i / ny for i in range(ny + 1)]
+    for a, b in zip(X, X[1:]):
+        for c, d in zip(Y, Y[1:]): ruta([(a, c, GOLV), (b, c, GOLV), (b, d, GOLV), (a, d, GOLV)], [(a, c), (b, c), (b, d), (a, d)], "lgolv", (0, 0, 1))
+    for i, n in enumerate(((0, -1, 1), (1, 0, 1), (0, 1, 1), (-1, 0, 1))): j = (i + 1) % 4; P = [(*A[i], GOLV), (*A[j], GOLV), (*B[j], -.02), (*B[i], -.02)]; ruta(P, [p[:2] for p in P], "lgolv", n)
+
+
+UTE = {"Fasad_A": (loge,), "Golv_A": (golv,)}
