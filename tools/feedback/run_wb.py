@@ -478,7 +478,7 @@ def kor_mp(steg="mp"):
 
 
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else rester("bok.log", 3) and ok if steg == "bok" else ok
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else rester("bok.log", 3) and ok if steg == "bok" else rester("verk79.log", 5) and ok if steg == "verk79" else ok
 
 
 def rester(logg, hus=2):
