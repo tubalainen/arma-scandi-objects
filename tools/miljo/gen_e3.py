@@ -25,7 +25,7 @@ g.YTOR = {"Gravlykta_Jarn": MET, "Gravlykta_Rund": MET, "Gravljus_Vitt": MET, "G
 # lågornas höjd: samma mått som laga() i gravljus.py. Lyktornas platser: LX, HO, SAG och KROKH som i saga_spel.py
 LAGA = {"Gravlykta_Jarn": .1275, "Gravlykta_Rund": .063, "Gravljus_Vitt": .105, "Gravljus_Rott": .075}
 LX, HO, SAG, LL, KROKH = (-1.86, -1.02, -.06, .92, 1.80), 2.42, .34, 2.6, .60
-KAPP = (.322, 1.463)                                                        # öglan på järnkroken, som i kraftkapp.py
+KAPP = (.322, 1.467)                                                        # lyktans trådögla ovanpå järnkroken: KROK i kraftkapp.py + krokens och trådens radie
 RACKVIDD, RACKVIDD_ELD = 40, 260                                            # m: så långt bort lyser ljuskällan
 
 

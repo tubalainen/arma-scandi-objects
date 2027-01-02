@@ -1,11 +1,14 @@
 r"""Flyttar lösa delar i färdiga spelmodeller enligt svavar.py, direkt i .fbx-filens hörn. Texturer, kanter och kollision rörs inte.
 
-    blender -b --factory-startup -P tools/miljo/flytta_fbx.py -- <original_svavar.json|rund|ned|golv|bort|krok> <mapp med fbx> SO_A.fbx SO_B.fbx
+    blender -b --factory-startup -P tools/miljo/flytta_fbx.py -- <original_svavar.json|rund|ned|golv|bort|krok|gras|ogla> <mapp med fbx> SO_A.fbx SO_B.fbx
 Originalen har framsidan åt -Y och .fbx-filen åt +Y: (x, y, z) blir (-x, -y, z). rund = gravlyktans ljus förlängs ned till lyktans botten.
 ned = små lösa stenar läggs ned på det som finns rakt under (mäts i spelmodellen själv).
 golv = gravlyktans botten syns också uppifrån, ljuset stod annars på marken under lyktan. Körs en gång, efter rund.
 bort = trollets rottrådar: förenklingen har klippt av en del trådar, så att bitar hänger fritt. De tas bort ur alla tre nivåerna.
-krok = kioskens förkläde flyttas från fönstret till väggen bredvid och får en krok. Körs en gång."""
+krok = kioskens förkläde flyttas från fönstret till väggen bredvid och får en krok. Körs en gång.
+gras = sjömansminnets grästuvor flyttas högst 9 cm och vrids tills bladen går fritt från stenarna. Blad som ändå skär in i en sten tas bort.
+ogla = kräftskivelyktans lilla järnbit (Kraftkrok) krymps så att den döljs inne i kroken eller linan.
+       För själva lyktorna (Kraftlykta): den söndriga trådöglan byts mot en hel, från bygeln och upp runt kroken. Sladden slutar där öglan är fäst i bygeln."""
 import json, os, sys
 from pathlib import Path
 import numpy as np
@@ -16,7 +19,7 @@ addon_utils.enable("io_scene_fbx")
 from io_scene_fbx import encode_bin, parse_fbx  # noqa: E402
 J, MAPP, *FILER = sys.argv[sys.argv.index("--") + 1:]
 TOL = [float(x) for x in os.environ.get("TOL", ".0025 .010 .016").split()]                # stenarna är glesare i spelet: större tal
-if J not in ("rund", "ned", "golv", "bort", "krok"):
+if J not in ("rund", "ned", "golv", "bort", "krok", "gras", "ogla"):
     d = json.load(open(J))
     P, F, W = np.array(d["P"]), d["F"], np.array(d["W"])
     T = BVHTree.FromPolygons([tuple(p) for p in P], F)
@@ -30,6 +33,97 @@ def skriv(e):
         {"Y": n.add_int16, "B": n.add_bool, "C": n.add_char, "Z": n.add_int8, "I": n.add_int32, "F": n.add_float32, "D": n.add_float64, "L": n.add_int64, "R": n.add_bytes, "S": n.add_string, "f": n.add_float32_array, "i": n.add_int32_array, "d": n.add_float64_array, "l": n.add_int64_array, "b": n.add_bool_array, "c": n.add_byte_array}[t](v)
     n.elems.extend(skriv(x) for x in e.elems)
     return n
+
+
+def korsar(T, a, b, z_rot):
+    """Hur många gånger ett strå a -> b går in i en sten, och om det kommer ut högt uppe ur en. Sten = slutna ytor med normalen utåt."""
+    fel, p, d = 0, a, b - a
+    for _ in range(8):
+        L = (b - p).length
+        if L < 1e-5:
+            break
+        h, n, _, s = T.ray_cast(p, d.normalized(), L)
+        if h is None:
+            break
+        fel += 1 if n.dot(d) < 0 or h.z > z_rot else 0
+        p = h + d.normalized() * 1e-5
+    return fel
+
+
+def rotkant(f):
+    """Fyrkanten (4 x 3) med rotens kant först: bladet växer uppåt."""
+    return f if f[:2, 2].sum() <= f[2:, 2].sum() else f[[3, 2, 1, 0]]
+
+
+def bladrot(c):
+    """Mitten av bladets rot. c = bladets fyrkanter, de understa har roten."""
+    k = [rotkant(f)[:2].mean(0) for f in c]
+    lag = min(q[2] for q in k)
+    return np.mean([q for q in k if q[2] < lag + .012], axis=0)
+
+
+def blad(c):
+    """Linjer längs varje fyrkant, från roten mot spetsen: en fjärdedel in från kanterna och i mitten."""
+    for f in map(rotkant, c):
+        for u in (.25, .5, .75):
+            yield Vector(f[0] + (f[1] - f[0]) * u), Vector(f[3] + (f[2] - f[3]) * u)
+
+
+def grasplan(Q, ytor, gr, R):
+    """LOD0: {tuvans rot: (flytt, vridning)} och rötterna till de blad som tas bort."""
+    sten, n = [], np.bincount(R[[y[0] for y in ytor]], minlength=len(R))
+    for y, g in zip(ytor, gr):
+        if not g and n[R[y[0]]] > 20:                                      # löven är små och räknas inte
+            sten += [(y[0], y[i], y[i + 1]) for i in range(1, len(y) - 1)]
+    T = BVHTree.FromPolygons([tuple(p) for p in Q], sten)
+    K, ordn = {}, []
+    for y, g in zip(ytor, gr):
+        if g:
+            if R[y[0]] not in K:
+                ordn.append(R[y[0]])
+            K.setdefault(R[y[0]], []).append(Q[y])
+    K = [K[k] for k in ordn]
+    assert len(K) % 5 == 0, len(K)
+    plan, fore, efter, flytt = [], 0, 0, []
+    for i in range(0, len(K), 5):
+        tuva = K[i:i + 5]
+        p = np.mean([bladrot(c) for c in tuva], axis=0)
+        def tal(v, a):
+            C, S = np.cos(a), np.sin(a)
+            M = np.array([[C, S, 0], [-S, C, 0], [0, 0, 1]])
+            return [sum(korsar(T, a_, b_, .055) for a_, b_ in blad([(f - p) @ M + p + v for f in c])) for c in tuva]
+        b = (sum(tal(np.zeros(3), 0)), 0., np.zeros(3), 0.)
+        fore += b[0]
+        for r_ in (0, .02, .04, .06, .09):
+            for w in np.arange(1 if r_ == 0 else 12) * np.pi / 6:
+                for a in np.arange(6) * np.pi / 15:
+                    if b[0]:
+                        v = np.array([r_ * np.cos(w), r_ * np.sin(w), 0])
+                        s = sum(tal(v, a))
+                        if s < b[0]:
+                            b = (s, r_, v, a)
+        x = tal(b[2], b[3])
+        plan += [(bladrot(c), p, b[2], b[3], q > 0) for c, q in zip(tuva, x)]
+        efter += sum(x)
+        flytt.append(b[1])
+    print("GRAS tuvor", len(K) // 5, "flyttade", sum(f > 0 for f in flytt), "längst", max(flytt), "m, blad som skär in: träffar", fore, "->", efter, "före borttagning, blad bort", sum(q[4] for q in plan), "av", len(K), flush=True)
+    return plan
+
+
+def lagg_till(o, tri, nm, uv, sk):
+    """Nya trianglar (m x 3 x 3) med normaler per hörn. Alla får samma lilla fläck i texturen."""
+    L, E = falt(o)
+    n0, e0, m = len(L[b"Vertices"].props[0]) // 3, len(L[b"PolygonVertexIndex"].props[0]), len(tri) * 3
+    k = np.arange(n0, n0 + m)
+    k[2::3] = ~k[2::3]
+    pa(L[b"Vertices"], (tri * sk).ravel()), pa(L[b"Edges"], np.arange(e0, e0 + m)), pa(L[b"PolygonVertexIndex"], k)
+    N, U = E(b"LayerElementNormal", b"Normals"), E(b"LayerElementUV", b"UV")
+    pa(E(b"LayerElementNormal", b"NormalsIndex"), len(N.props[0]) // 3 + np.arange(m)), pa(N, nm.ravel())
+    pa(E(b"LayerElementUV", b"UVIndex"), len(U.props[0]) // 2 + np.arange(m)), pa(U, (uv + np.tile([(0, 0), (1e-4, 0), (0, 1e-4)], (m // 3, 1))).ravel())
+    pa(E(b"LayerElementSmoothing", b"Smoothing"), np.ones(m // 3))
+    M_ = E(b"LayerElementMaterial", b"Materials")
+    if len(M_.props[0]) > 1:
+        pa(M_, np.zeros(m // 3))
 
 
 def falt(o):
@@ -155,6 +249,83 @@ for fil in FILER:
             b[np.array(ag)[b_]] = True
             behall(o, ~b)
             print("BORT", n, "delar", antal, "varav bara synliga från ett håll", ute, "trianglar", int(b.sum()), "av", len(b), flush=True)
+            continue
+        if J == "ogla" and "lykta" in n:
+            assert (ix[2::3] < 0).all() and (ix < 0).sum() * 3 == len(ix), "bara trianglar"
+            H = np.where(ix < 0, ~ix, ix).reshape(-1, 3)
+            L, E = falt(o)
+            d = [(k, Q[R == k].min(0), Q[R == k].max(0)) for k in np.unique(R)]
+            gammal = [k for k, lo, hi in d if lo[2] > -.036 and max(abs(lo[0]), abs(hi[0])) < .012]
+            sladd = [k for k, lo, hi in d if hi[2] > -.008 and lo[2] < -.036 and max(abs(lo[0]), abs(hi[0])) < .03]
+            bygel = [k for k, lo, hi in d if -.040 < hi[2] < -.015 and hi[2] - lo[2] < .11 and np.ptp([lo[0], hi[0]]) > .025]
+            print("  ", n, "trasig ögla", len(gammal), "sladd", len(sladd), "bygel", len(bygel), flush=True)
+            T_ = np.isin(R[H[:, 0]], bygel)
+            topp = max([Q[R == k][:, 2].max() for k in bygel], default=-.025)
+            if lod == 0:
+                assert gammal and bygel, "öglan eller bygeln hittas inte"
+                TOPP = topp
+                x0, y0 = Q[H[T_]].reshape(-1, 3)[np.argmax(Q[H[T_]].reshape(-1, 3)[:, 2])][:2]
+                UVS = np.array(E(b"LayerElementUV", b"UV").props[0]).reshape(-1, 2)[np.array(E(b"LayerElementUV", b"UVIndex").props[0]).reshape(-1, 3)[np.nonzero(T_)[0][0]]].mean(0)
+            i = np.isin(R, sladd)
+            Q[i, 2] = np.minimum(Q[i, 2], -.0205)
+            satt(L[b"Vertices"], (Q * sk).ravel())
+            behall(o, ~np.isin(R[H[:, 0]], gammal))
+            bana = np.array([(0, 0, 0), (0, .0036, -.0016), (0, .0052, -.0055), (0, .0050, -.0110), (x0 * .6, y0 * .6 + .0030, TOPP * .8), (x0, y0, TOPP - .0032), (x0 * .6, y0 * .6 - .0030, TOPP * .8), (0, -.0050, -.0110), (0, -.0052, -.0055), (0, -.0036, -.0016)])
+            k_, rr = (7, 5, 3)[lod], (.0010, .0011, .0013)[lod]
+            G, GN = [], []
+            for a_ in range(len(bana)):
+                t_ = bana[(a_ + 1) % len(bana)] - bana[a_ - 1]
+                t_ /= np.linalg.norm(t_)
+                u_ = np.array([1., 0, 0]) - t_ * t_[0]
+                u_ /= np.linalg.norm(u_)
+                w_ = np.cross(t_, u_)
+                GN.append([u_ * np.cos(v_) + w_ * np.sin(v_) for v_ in np.arange(k_) * 2 * np.pi / k_])
+                G.append([bana[a_] + rr * q for q in GN[-1]])
+            tri, nm = [], []
+            for a_ in range(len(G)):
+                b_ = (a_ + 1) % len(G)
+                for i in range(k_):
+                    j = (i + 1) % k_
+                    for s_ in (((a_, i), (a_, j), (b_, j)), ((a_, i), (b_, j), (b_, i))):
+                        tri.append([G[x][y] for x, y in s_])
+                        nm.append([GN[x][y] for x, y in s_])
+            tri, nm = np.array(tri), np.array(nm)
+            fel = (np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]) * nm.mean(1)).sum(1) < 0
+            tri[fel], nm[fel] = tri[fel][:, ::-1], nm[fel][:, ::-1]
+            lagg_till(o, tri, nm, UVS, sk)
+            print("OGLA", n, "bygelns topp", round(TOPP, 4), "nya trianglar", len(tri), flush=True)
+            continue
+        if J == "ogla":
+            z = Q[:, 2]
+            assert abs(np.ptp(z) - .018) < 1e-4, "redan krympt"
+            Q[:] = np.c_[Q[:, 0] * .5, Q[:, 1] * .5, .5955 + (z - z.min()) / np.ptp(z) * .003]
+            satt(next(x for x in o.elems if x.id == b"Vertices"), (Q * sk).ravel())
+            print("OGLA", n, Q.min(0).round(4), Q.max(0).round(4), flush=True)
+            continue
+        if J == "gras":
+            ytor = [[~k if k < 0 else k for k in y] for y in np.split(ix, np.nonzero(ix < 0)[0] + 1)[:-1]]
+            mt = np.array(falt(o)[1](b"LayerElementMaterial", b"Materials").props[0])
+            gr = mt == 1                                                   # andra ytmaterialet är gräset
+            assert all(len(y) == 4 for y, g in zip(ytor, gr) if g)
+            if lod == 0:
+                PLAN = grasplan(Q, ytor, gr, R)
+            rotter = np.array([q[0] for q in PLAN])
+            bl, bort = {}, set()
+            for y, g in zip(ytor, gr):
+                if g:
+                    bl.setdefault(R[y[0]], []).append(y)
+            for k, yy in bl.items():
+                e_ = np.linalg.norm(rotter - bladrot([Q[y] for y in yy]), axis=1)
+                assert e_.min() < 1e-3, (n, e_.min())                      # samma blad i alla tre nivåerna
+                _, p, v, a, b_ = PLAN[int(e_.argmin())]
+                if b_:
+                    bort.add(k)
+                C, S = np.cos(a), np.sin(a)
+                h = np.nonzero(R == k)[0]
+                M[h] = (Q[h] - p) @ np.array([[C, S, 0], [-S, C, 0], [0, 0, 1]]) + p + v - Q[h]
+            satt(next(x for x in o.elems if x.id == b"Vertices"), ((Q + M) * sk).ravel())
+            behall(o, np.array([not (g and R[y[0]] in bort) for y, g in zip(ytor, gr)]))
+            print("GRAS", n, "blad", len(bl), "bort", len(bort), flush=True)
             continue
         if J == "krok":
             assert (ix[2::3] < 0).all() and (ix < 0).sum() * 3 == len(ix), "bara trianglar"
