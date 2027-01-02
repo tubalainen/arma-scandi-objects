@@ -14,7 +14,7 @@ Alla objekt med namnet i Workbench, beskrivning, mått och bilder. Modversionen 
 
 ## Läge
 
-Senaste version på Workshop är 1.0.14 (2027-01-01). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
+Senaste version på Workshop är 1.0.14 (2027-01-02). Modden hette tidigare Arma Scandinavian Objects. Repot, addonets ID och
 GUID, prefabnamnen och sökvägarna är oförändrade. De norska, danska och finska objekten och Alko togs bort i 1.0.8.
 
 Pågående arbete. Husen och sakerna är importerade i Arma Reforger Workbench, men det samlade testet i spelet (dörrar,

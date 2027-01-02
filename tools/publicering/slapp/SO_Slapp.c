@@ -59,6 +59,23 @@ class SO_Slapp
 		return Rad(i)[5] == "2";
 	}
 
+	// kartans egna redigerbara föremål kan stå inom platsens radie. De hör inte till platsen: delarna i alla färdiga platser ligger under Nordic.
+	static bool Egen(IEntity r)
+	{
+		return r.GetPrefabData() && r.GetPrefabData().GetPrefabName().Contains("/Nordic/");
+	}
+
+	static void Frammande(IEntity r, int fas)
+	{
+		string s = "utan grundfil";
+		if (r.GetPrefabData())
+			s = r.GetPrefabData().GetPrefabName();
+		string sida = "KLIENT";
+		if (Replication.IsServer())
+			sida = "SERVER";
+		Say("FRAMMANDE " + sida + " " + fas.ToString() + " " + V(r.GetOrigin()) + " " + r.ClassName() + " " + s);
+	}
+
 	static void Grupp(int i, int fas, notnull array<IEntity> ut)
 	{
 		vector p = Plats(i, fas);
@@ -69,6 +86,12 @@ class SO_Slapp
 			IEntity r = e.GetRootParent();
 			if (!r || ChimeraCharacter.Cast(r) || !r.FindComponent(SCR_EditableEntityComponent) || vector.DistanceXZ(r.GetOrigin(), p) > Rad(i)[4].ToFloat())
 				continue;
+			if (Plan(i) && !r.FindComponent(SCR_EditorLinkComponent) && !Egen(r))
+			{
+				if (ut.Find(r) < 0)
+					Frammande(r, fas);
+				continue;
+			}
 			if (!r.FindComponent(SCR_EditorLinkComponent))
 			{
 				if (ut.Find(r) < 0)
