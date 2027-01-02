@@ -145,5 +145,9 @@ STEG["mpr4"] = _mps(("Garage_Vit", 14), ("Stadshus_02", 20), ("Maskinhall_Falu",
 STEG["sista"] = {"plats": ["h0 Maskinhall_Falu 0.5 205 20", "h1 FarmHouse_E_1L01_Falu 0.5 205 18", "h2 Station_01 0.5 205 24"], "plan": kam("h0", "golv3_hall_0", "-13.84 2.46 -6.3", "-14.97 2.02 -6.95", 9000) + kam("h0", "golv3_hall_1", "-9 2 -3", "-15 .1 -6.5") + kam("h0", "golv3_hall_2", "12 2 3", "19 .1 6") + kam("h0", "golv3_hall_3", "-9 2 2", "-16 .1 6.5") + kam("h1", "foto_fyren", "-3.32 5.23 -3.7", "-4.62 4.69 -3.7", 9000) + kam("h2", "vaskor_a", "-6.31 2.2 .17", "-5.01 .79 .17", 9000) + kam("h2", "vaskor_b", "3.5 2.2 -2.78", "2.2 .79 -2.78") + kam("h2", "vaskor_c", "-4.78 5.7 2.72", "-4.78 4.29 4.02") + ["1000 tid 14.5"]}
 # skolans och förskolans egna prov ligger i egna filer; finns samma steg i flera gäller det här
 import prov_forskola, prov_skola  # noqa: E402,E401
+# ärende 79: verkstäderna och jakttornen före och efter rivning
+_V9 = [("Verkstad_01", 22), ("Verkstad_02", 22), ("Verkstad_03", 22), ("Jakttorn_01", 10), ("Jakttorn_02", 10)]
+STEG["verk79"] = {"plats": [f"h{i} {h} 0.5 205 {r}" for i, (h, r) in enumerate(_V9)], "plan": [x for i, (h, r) in enumerate(_V9) for x in kam(f"h{i}", f"{h}_fram", f"3 2.2 {r * .9:g}", "0 1.8 0", 8000) + kam(f"h{i}", f"{h}_bak", f"-{r * .6:g} 3 -{r * .7:g}", "0 1.8 0") + ([f"300 dorrar h{i} oppnar 1"] + kam(f"h{i}", f"{h}_inne", "0 1.7 2", "3 1.2 -1", 3500) + kam(f"h{i}", f"{h}_inne_b", "0 1.7 0", "-3 1.2 2") if h[0] == "V" else [])]
+    + [x for i, (h, r) in enumerate(_V9) for x in [f"300 riv h{i}"] + kam(f"h{i}", f"{h}_riven", f"3 3 {r * .9:g}", "0 1 0", 12000) + [f"300 kvar h{i} rivet"]] + ["9000 tid 14.5"]}
 for _d in ("SPELET", "VARIANT", "AFFISCH", "STEG"):
     for _m in (prov_skola, prov_forskola): globals()[_d] = getattr(_m, _d, {}) | globals()[_d]

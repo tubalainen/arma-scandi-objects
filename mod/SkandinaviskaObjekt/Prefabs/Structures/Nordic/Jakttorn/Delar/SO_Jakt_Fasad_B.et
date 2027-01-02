@@ -6,6 +6,8 @@ GenericEntity {
    LODFactors {
     160 30 6 1 1
    }
+   ClutterOccluder 1
+   ClutterOccluderClipPlane 1
   }
   Hierarchy "{0B5600F452B8FB60}" {
   }

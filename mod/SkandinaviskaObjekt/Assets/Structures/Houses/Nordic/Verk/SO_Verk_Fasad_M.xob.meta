@@ -7,10 +7,6 @@ MetaFileClass {
      SourceMaterial "SO_Bst_platsvart_B1D0AC019136A7E7"
      AssignedMaterial "{75658B48646CEFEA}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_platsvart.emat"
     }
-    MaterialAssignClass "{63204DFA7B6C7CF1}" {
-     SourceMaterial "SO_Bst_pmobel_2546AD6FA87A06A5"
-     AssignedMaterial "{4F35959C666AB52E}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_pmobel.emat"
-    }
     MaterialAssignClass "{1F5DE7FD87A829CD}" {
      SourceMaterial "SO_Bst_stal_F01F4A7695DFB517"
      AssignedMaterial "{152F0301C53C2E71}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Ute_Bst_stal.emat"

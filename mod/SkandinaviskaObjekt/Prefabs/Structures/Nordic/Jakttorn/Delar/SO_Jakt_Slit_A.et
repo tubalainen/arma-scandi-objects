@@ -4,7 +4,7 @@ GenericEntity {
   MeshObject "{F5E9495137B31875}" {
    Object "{7E6DA1846A00661F}Assets/Structures/Nordic/Jakttorn/SO_Jakt_Slit_A.xob"
    LODFactors {
-    5 2 1.5 1 1 1
+    14 5 2 1 1
    }
   }
   Hierarchy "{0291B058AD459280}" {

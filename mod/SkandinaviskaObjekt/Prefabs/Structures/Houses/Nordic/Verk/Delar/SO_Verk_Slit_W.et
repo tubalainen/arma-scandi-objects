@@ -4,7 +4,7 @@ GenericEntity {
   MeshObject "{0BF9B3ADF2779D53}" {
    Object "{F170EEB06BFCA7C9}Assets/Structures/Houses/Nordic/Verk/SO_Verk_Slit_W.xob"
    LODFactors {
-    5 2 1.5 1 1 1
+    14 5 2 1 1
    }
   }
   Hierarchy "{CE8843F6DE75DA5E}" {
