@@ -165,12 +165,12 @@ def assigns(pairs, key, ind):
     return s + f"{ind}}}\n"
 
 
-def paint(color, key):
+def paint(color, key, delar=("Panel", "Lakt")):
     """Materialbyten för en annan panelfärg (tom = faluröd som modellen)."""
     if not color:
         return ""
     cname, col = color
-    return assigns([(f"SO_Sjo_{n}", emat(f"SO_Sjo_{n}_{cname}", "clean" if cname == "Vit" else "mid", col, 1)) for n in ("Panel", "Lakt")], key, "   ")
+    return assigns([(f"SO_Sjo_{n}", emat(f"SO_Sjo_{n}_{cname}", "clean" if cname == "Vit" else "mid", col, 1)) for n in delar], key, "   ")
 
 
 # ------------------------------------------------------------------ båthusporten: vanillas ladport målad grön, handtag nåbart från bryggan
@@ -320,7 +320,7 @@ class House:
             n = f"SO_{name}{suf}"
             ruin = write(f"{P}/Dst/{n}_Ruin.et", 'StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base.et" {\n'
                          f' ID "{gid("ent:ruin" + n)}"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n   Object "{XG[name + "_Ruin"]}"\n'
-                         + paint(col, n + "_ruin") + "  }\n }\n}\n", "EntityPrefabResourceClass")
+                         + paint(col, n + "_ruin", ("Panel",)) + "  }\n }\n}\n", "EntityPrefabResourceClass")
             out[suf] = write(f"{P}/{n}.et", f'''SCR_DestructibleBuildingEntity : "{{A43A100E3C377DB2}}Prefabs/Structures/Core/Building_Base.et" {{
  ID "{gid("id:" + n)}"
  components {{

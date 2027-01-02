@@ -712,6 +712,23 @@ for s in intact:
         b0[a], b1[a] = lo[a] + (hi[a] - lo[a]) * k / n, lo[a] + (hi[a] - lo[a]) * (k + 1) / n
         b1[1] = min(hi[1], top)
         box(b0[0], b1[0], b0[1], b1[1], b0[2], b1[2], [m[len(M):] for m in s.mats], col=s.col, tag=s.tag)
+
+
+def barande(items):
+    """Tar bort väggbitar utan stöd: kvar blir det som når golvet, står på något kvarvarande eller sitter fast i sidan på en bit som gör det (ärende 80)."""
+    bx = [(s, *aabb(s)) for s in items]
+    lap = lambda p, q, i: min(p[2][i], q[2][i]) - max(p[1][i], q[1][i])      # noqa: E731
+    fast = [s.tag not in ("ext", "inner") or lo[1] <= F0 + 0.1 for s, lo, hi in bx]
+    for sida in (False, True, False):                                        # står på, hänger i sidan (ett led), står på
+        nya = [not fast[i] and any(fast[j] and q[0].tag in ("ext", "inner") and (
+            lap(p, q, 1) > 0.15 and max(lap(p, q, 0), lap(p, q, 2)) > 0.05 and min(lap(p, q, 0), lap(p, q, 2)) > -0.01 if sida else
+            lap(p, q, 0) > 0.05 and lap(p, q, 2) > 0.05 and -0.01 < p[1][1] - q[2][1] < 0.01) for j, q in enumerate(bx)) for i, p in enumerate(bx)]
+        fast = [a or b for a, b in zip(fast, nya)]
+    print("RUIN bitar utan stöd borttagna:", [tuple(round(v, 2) for v in (*lo, *hi)) for (s, lo, hi), ok in zip(bx, fast) if not ok])
+    return [s for (s, lo, hi), ok in zip(bx, fast) if ok]
+
+
+solids = barande(solids)
 for cx, cz, n in [(x, z, 26) for x in (-6.6, -2.4, 2.0, 6.4) for z in (-2.0, 2.1)] + [(11.0, 0, 20), (14.0, 0.4, 20), (-4.5, 6.6, 12), (4.4, 6.4, 12)]:
     g = F0 if cz < Z1 else PT
     a, b, h = rnd.uniform(1.4, 1.9), rnd.uniform(1.1, 1.6), rnd.uniform(0.45, 0.9) * (1 if n > 15 else 0.35)

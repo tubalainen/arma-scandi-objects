@@ -13,6 +13,13 @@ SCR_DestructibleBuildingEntity : "{23ED22AC15AA9EE7}Prefabs/Structures/Houses/Fa
     }
    }
   }
+  SCR_DestructibleBuildingComponent "{5F24D63EFE3057AA}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_sRuinsPrefab "{8565B55E65E7DEC8}Prefabs/Structures/Houses/Nordic/Dst/SO_FarmHouse_E_1L01_Ruin_Falu.et"
+    }
+   }
+  }
  }
  {
   GenericEntity : "{FAAAF23B6AB43DF0}Prefabs/Structures/Houses/Nordic/Furniture/SO_FarmHouse_E_1L01_furniture_sv.et" {

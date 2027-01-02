@@ -581,8 +581,8 @@ RUIN_REL = "Prefabs/Structures/Cultural/Nordic/Dst/SO_Kyrka_Landsort_Ruin.et"
 RUIN_REF = write(RUIN_REL, (
     'StaticModelEntity : "{15C3FA7DE0985361}Prefabs/Structures/Cultural/Churches/ChurchSmall_E_01/Dst/ChurchSmall_E_01_Ruin.et" {\n'
     ' ID "5CAE9B8BF56E4173"\n components {\n  MeshObject "{5CAE9B8B9983D35F}" {\n   Materials {\n'
-    f'    MaterialAssignClass "{{{gid("mat:ruin:walls")}}}" {{\n     SourceMaterial "ChurchSmall_01_walls_Ruin"\n     AssignedMaterial "{V_RUIN_WALLS_WHITE}"\n    }}\n'
-    f'    MaterialAssignClass "{{{gid("mat:ruin:mlod")}}}" {{\n     SourceMaterial "ChurchSmall_01_walls_Ruin_MLOD"\n     AssignedMaterial "{V_RUIN_MLOD_WHITE}"\n    }}\n'
+    f'    MaterialAssignClass "{{{gid("mat:ruin:walls")}}}" {{\n     SourceMaterial "ChurchSmall_01_wall_Ruin"\n     AssignedMaterial "{V_RUIN_WALLS_WHITE}"\n    }}\n'
+    f'    MaterialAssignClass "{{{gid("mat:ruin:mlod")}}}" {{\n     SourceMaterial "ChurchSmall_01_Ruin_MLOD"\n     AssignedMaterial "{V_RUIN_MLOD_WHITE}"\n    }}\n'
     "   }\n  }\n }\n}\n"), "EntityPrefabResourceClass")
 
 # byggnaden: kopia av vanilla ChurchSmall_E_01.et (förälder _Base) utan fönsterluckor

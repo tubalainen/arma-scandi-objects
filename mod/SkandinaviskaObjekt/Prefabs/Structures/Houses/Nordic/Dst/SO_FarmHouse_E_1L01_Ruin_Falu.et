@@ -1,0 +1,17 @@
+StaticModelEntity : "{AE32E09A3E9BD8E5}Prefabs/Structures/Houses/Farm/FarmHouse_E_1L01/Dst/FarmHouse_E_1L01_Ruin.et" {
+ ID "5CAE9B8BF56E4173"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+    MaterialAssignClass "{E75C144AC40D7E99}" {
+     SourceMaterial "FarmHouse_E_1L01_Ext1"
+     AssignedMaterial "{7347EFE43B8E8BFB}Assets/Structures/Houses/Nordic/Falu/Data/SO_FarmHouse_E_1L01_Ext1_Falu.emat"
+    }
+    MaterialAssignClass "{EEA7615280827817}" {
+     SourceMaterial "FarmHouse_E_1L01_Ruin_MLOD"
+     AssignedMaterial "{651E1B62A8C4F647}Assets/Structures/Houses/Nordic/Falu/Data/SO_FarmHouse_E_1L01_Ruin_MLOD_Falu.emat"
+    }
+   }
+  }
+ }
+}

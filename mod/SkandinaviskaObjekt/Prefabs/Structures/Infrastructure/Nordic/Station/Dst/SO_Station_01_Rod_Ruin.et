@@ -1,0 +1,13 @@
+StaticModelEntity : "{947A20BD720C1690}Prefabs/Structures/Infrastructure/Nordic/Station/Dst/SO_Station_01_Ruin.et" {
+ ID "15038E08D92DD29C"
+ components {
+  MeshObject "{5CAE9B8B9983D35F}" {
+   Materials {
+ MaterialAssignClass "{52E4D31F3B25B5A7}" {
+  SourceMaterial "SO_Station_Panel"
+  AssignedMaterial "{8BD5CEF2318FBCE4}Assets/Structures/Infrastructure/Nordic/Station/Data/SO_Station_Panel_Rod.emat"
+ }
+}
+  }
+ }
+}

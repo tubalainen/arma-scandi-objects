@@ -7,14 +7,6 @@ StaticModelEntity : "{72B7F3D93EE8863C}Prefabs/Structures/Military/Houses/Barrac
      SourceMaterial "Barracks_01_EXT_Walls"
      AssignedMaterial "{49DE2DD082ED4534}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Walls_Ruin.emat"
     }
-    MaterialAssignClass "{1AA89A9D3BE2C6C8}" {
-     SourceMaterial "Barracks_01_EXT_Details"
-     AssignedMaterial "{C7884FA970A5DD2F}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Details.emat"
-    }
-    MaterialAssignClass "{D10D7EECCC13D3B7}" {
-     SourceMaterial "Barracks_01_EXT_Roof"
-     AssignedMaterial "{5D3F1C2B20D26A11}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_EXT_Roof.emat"
-    }
     MaterialAssignClass "{6E89707D1BDF06E8}" {
      SourceMaterial "Barracks_01_INT_Walls"
      AssignedMaterial "{2BBDE5ABAB15FF03}Assets/Structures/Houses/Nordic/Forskola/Data/SO_Forskola_INT_Walls_Ruin.emat"

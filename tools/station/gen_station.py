@@ -590,11 +590,27 @@ house = write(f"{PDIR}/SO_Station_01.et", f'''SCR_DestructibleBuildingEntity : "
 {"".join(kids)} }}
 }}
 ''', gid("res:house"), "EntityPrefabResourceClass")
+ruinred = write(f"{PDIR}/Dst/SO_Station_01_Rod_Ruin.et", f'''StaticModelEntity : "{ruin}" {{
+ ID "{gid("ent:ruin")}"
+ components {{
+  MeshObject "{{5CAE9B8B9983D35F}}" {{
+   {assign("ma:redruin", "SO_Station_Panel", RED)}
+  }}
+ }}
+}}
+''', gid("res:ruinred"), "EntityPrefabResourceClass")
 red = write(f"{PDIR}/SO_Station_01_Rod.et", f'''SCR_DestructibleBuildingEntity : "{house}" {{
  ID "{gid("ent:house")}"
  components {{
   MeshObject "{{506EDA9D46FC6C06}}" {{
    {assign("ma:red", "SO_Station_Panel", RED)}
+  }}
+  SCR_DestructibleBuildingComponent "{{{gid("cmp:dst")}}}" {{
+   m_aEffects {{
+    SCR_TimedPrefab Prefab_Ruins_01 {{
+     m_sRuinsPrefab "{ruinred}"
+    }}
+   }}
   }}
  }}
 }}

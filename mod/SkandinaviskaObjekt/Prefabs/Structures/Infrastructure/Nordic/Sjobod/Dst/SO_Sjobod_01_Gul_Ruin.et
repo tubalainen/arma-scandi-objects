@@ -8,10 +8,6 @@ StaticModelEntity : "{A7C1BCA45681EB56}Prefabs/Structures/Core/BuildingRuin_base
      SourceMaterial "SO_Sjo_Panel"
      AssignedMaterial "{090E1A575ED4142F}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Panel_Gul.emat"
     }
-    MaterialAssignClass "{656D1C84F9C69F88}" {
-     SourceMaterial "SO_Sjo_Lakt"
-     AssignedMaterial "{B96202AD4EF9668B}Assets/Structures/Infrastructure/Nordic/Sjobod/Data/SO_Sjo_Lakt_Gul.emat"
-    }
    }
   }
  }

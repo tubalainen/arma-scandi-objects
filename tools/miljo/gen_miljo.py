@@ -76,6 +76,10 @@ def material():
         lager = "".join(f' Enabled_{i} 1\n Color_{i} {" ".join(f"{x * slitage.LJUS(t) * (.42 if t == "Grav" else 1):g}" for x in c)} 1\n BCR_{i} "{ref(stam + "_BCR.edds")}"\n NMO_{i} "{ref(stam + "_NMO.edds")}"\n UVTransform_{i} MatUVTransform "{{{gid(f"uvt{i}:" + n)}}}" {{\n  TilingU {ti}\n  TilingV {ti}\n }}\n MaskSharpness_{i} {sh:g}\n Metalness_{i} 0\n'
                         for i, (stam, c, ti, sh) in enumerate(LAG["grav" if t == "Grav" else "jarn" if t in slitage.JARN else "tra" if t in slitage.TRA else "sten"], 2))
         ut(mrel(n), f'MatPBRMulti {{\n{lager1} UVSrcGlobalMaps "UV set 2"\n GlobalMCRMap "{egen(trel(g + "_MCR"))}"\n OverlayBlackPower 1\n OverlayWhitePower 0\n MaskMap "{egen(trel(g + "_MASK"))}"\n{lager}}}\n', "EMATResourceClass")
+    # den slitna soffan: samma slitagekarta som SoffaTra_Park, men blekt färg på ohyvlat trä i första lagret
+    (ps, pc, *_), (ss, sc, _, sr, _) = MAT["SoffaTra"], MAT["SoffaTraSliten"]; t = (IN / mrel("SoffaTra_Park")).read_text(encoding="utf-8"); a, b = t.split(" UVTransform_1", 1)
+    a = f' Color_1 {" ".join(f"{x * slitage.LJUS("SoffaTraSliten"):g}" for x in sc)} 1\n BCR_1 "{ref(ss + "_BCR.edds")}"\n NMO_1 "{ref(ss + "_NMO.edds")}"\n'
+    ut(mrel("SoffaTraSliten"), "MatPBRMulti {\n" + a + " UVTransform_1" + b.replace(f" Roughness_1 {MAT["SoffaTra"][3]:g}\n", f" Roughness_1 {sr:g}\n"), "EMATResourceClass")
     brus = ref("Assets/_SharedData/Noises/ST_PerlinNoise_02_NMO.edds")
     for n, farg, alfa, stravt, npow, ti in (("FontVatten", ".050 .062 .050", .60, .04, .09, 1.5), ("FontStrale", ".42 .47 .50", .32, .15, .3, 3), ("FontFilm", ".060 .068 .066", .26, .05, .22, 3)):
         ut(mrel(n), f'MatPBRBasic {{\n ZWrite 0\n Sort translucent\n CastShadow 0\n SurfaceProperties "{ref("Common/Materials/Game/Core/default.gamemat")}"\n BlendMode AlphaBlend\n AlphaMul {alfa:g}\n Color {farg} 1\n RoughnessScale {stravt:g}\n MetalnessScale 0\n NormalPower {npow}\n NMOMap "{brus}"\n'
@@ -432,7 +436,7 @@ def torget(bas, pr, barn, skrap, metall, tra, LATT):
         ut(pr(n), t.rstrip()[:-1] + f" {{\n{inre} }}\n}}\n", ET)
     # parksoffan
     ut(pp("Parksoffa_01"), bas("Parksoffa", 1000, bitar=tra, bitljud="WOOD_PLANK_SMALL", moln="Wood_Medium", brott="BREAK_WOOD_SOLID", zon=LATT, stor="MediumDestructible"), ET)
-    ut(pp("Parksoffa_01_Sliten"), arv(pp("Parksoffa_01"), "", f'  MeshObject "{{56ACD1C4DC78C87B}}" {{\n   Materials {{\n    MaterialAssignClass "{{{gid("sliten")}}}" {{\n     SourceMaterial "{SLOT["SoffaTra"]}"\n     AssignedMaterial "{egen(mrel("SoffaTraSliten"))}"\n    }}\n   }}\n  }}\n'), ET)
+    ut(pp("Parksoffa_01_Sliten"), arv(pp("Parksoffa_01"), "", f'  MeshObject "{{56ACD1C4DC78C87B}}" {{\n   Materials {{\n    MaterialAssignClass "{{{gid("sliten")}}}" {{\n     SourceMaterial "{SLOT["SoffaTra_Park"]}"\n     AssignedMaterial "{egen(mrel("SoffaTraSliten"))}"\n    }}\n   }}\n  }}\n'), ET)
     # blomurnan
     ut(pr("Blomurna_Tom"), bas("Blomurna", 2500, stor="MediumDestructible", **JARN).replace("   m_eMaterialSoundType BREAK_METAL\n", "   m_bDestroyChildrenWhenDestroyed 1\n   m_eMaterialSoundType BREAK_METAL\n"), ET)
     for n in ("Pense", "Pelargon", "Ljung"):

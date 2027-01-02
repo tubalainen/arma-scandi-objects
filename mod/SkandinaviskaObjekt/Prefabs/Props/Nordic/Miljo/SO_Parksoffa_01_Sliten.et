@@ -4,7 +4,7 @@ StaticModelEntity : "{687810CE20773F8E}Prefabs/Props/Nordic/Miljo/SO_Parksoffa_0
   MeshObject "{56ACD1C4DC78C87B}" {
    Materials {
     MaterialAssignClass "{6AFD930EA964551C}" {
-     SourceMaterial "SO_Miljo_SoffaTra_2D3ADE23EF956118"
+     SourceMaterial "SO_Miljo_SoffaTra_Park_18E01395C0C23FC3"
      AssignedMaterial "{F1CF8C234EA92996}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTraSliten.emat"
     }
    }

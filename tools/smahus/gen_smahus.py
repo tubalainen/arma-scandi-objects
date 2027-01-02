@@ -185,7 +185,7 @@ def building(key: str, base: str, ext_cols: dict, door_cols, mlod_col, debug=Fal
     if base == "garage" and not debug:
         comps += ('  SCR_DestructibleBuildingComponent "{' + v["dst_cid"] + '}" {\n   m_aEffects {\n'
                   '    SCR_TimedPrefab Prefab_Ruins_01 {\n     m_bPersistent 1\n'
-                  f'     m_sRuinsPrefab "{garage_ruin(key, ext_cols, mlod_col)}"\n    }}\n   }}\n  }}\n')
+                  f'     m_sRuinsPrefab "{garage_ruin(key, ext_cols, mlod_col, pairs[1][1] if door_cols else None)}"\n    }}\n   }}\n  }}\n')
     if base == "forrad2" and not debug:
         comps += ('  SCR_DestructibleBuildingComponent "{5DA6E1832F5DFF9A}" {\n   m_aEffects {\n'
                   '    SCR_TimedPrefab Prefab_Ruins_01 {\n     m_bPersistent 1\n'
@@ -253,8 +253,8 @@ def shed01_ruin(key: str, ext: str) -> str:
     return _RUINS[key]
 
 
-def garage_ruin(key: str, ext_cols: dict, mlod_col: str) -> str:
-    """Ruinen färgas likadant (samma lager 1-2 i ruinens puts-material, MLOD tonad)."""
+def garage_ruin(key: str, ext_cols: dict, mlod_col: str, port: str | None) -> str:
+    """Ruinen färgas likadant (samma lager 1-2 i ruinens puts-material, MLOD tonad, porten som på garaget)."""
     if key in _RUINS:
         return _RUINS[key]
     r_ext = emat(f"SO_{key}_Ruin_EXT", "MatPBRMulti",
@@ -265,7 +265,7 @@ def garage_ruin(key: str, ext_cols: dict, mlod_col: str) -> str:
                   {"Color": mlod_col})
     text = ('StaticModelEntity : "{3ABBC2184F70ED6B}Prefabs/Structures/Houses/Garage/Garage_E_01/Dst/Garage_E_01_Ruin.et" {\n'
             ' ID "5CAE9B8BF56E4173"\n components {\n  MeshObject "{5CAE9B8B9983D35F}" {\n'
-            + assigns([("Garage_E_01_multi02", r_ext), ("Garage_E_01_Ruin_MLOD", r_mlod)], key + "_ruin")
+            + assigns([("Garage_E_01_multi02", r_ext), ("Garage_E_01_Ruin_MLOD", r_mlod)] + ([("Garage_E_01_multi03", port)] if port else []), key + "_ruin")
             + "  }\n }\n}\n")
     _RUINS[key] = write(f"{P}/Dst/{NAMES[key]}_Ruin.et", text, "EntityPrefabResourceClass")
     return _RUINS[key]

@@ -1091,3 +1091,11 @@ ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Materialplatser med fel namn (ärende 80, 2027-01-02)
+- `python tools\feedback\platskoll.py` går igenom alla `SourceMaterial` i våra prefabs och ser efter att platsen finns i modellen. Ett namn som inte finns ger inget fel i loggen: spelets material syns i stället. Avslutar med 1 vid fel. Kör den när ett hus, en ruin eller en färgvariant är ny.
+- Platsens namn är texten direkt före .emat-sökvägen i modellens huvud. Ibland är det **hela sökvägen** (`Assets/Structures/BuildingsParts/Doors/Data/Doors_Village_E` i ytterkarmarna, `Doors_Village_E_A2D3...` i innerkarmarna). Spelets egna prefabs skriver då också hela sökvägen (796 av 797 fall). Att söka efter slutet av namnet räcker inte: så missades verkstädernas karmar.
+- Ruinmodellen har ofta andra namn än huset (`ChurchSmall_01_walls` blir `ChurchSmall_01_wall_Ruin`), och platser för tak och detaljer kan saknas helt.
+- En ärvd färgvariant får grundhusets ruin om den inte har en egen (`SO_Station_01_Rod`, `SO_FarmHouse_E_1L01_Falu`).
+- Byter man modell till en slitagegrupp byter platsen också namn (`SoffaTra` blev `SoffaTra_Park`): varianterna måste följa med.
+- Kvar: på långt håll har ruinerna av verkstäderna, fyrarna, nätstationerna, ställverken, stadshusen, fabriken och maskinhallarna spelets färger (`*_Ruin_MLOD`).
