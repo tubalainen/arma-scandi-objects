@@ -530,7 +530,7 @@ def bruk(alla, namn):
 def bygg(namn, fn, *a, **k):
     global LOD, MOD
     MOD = M(namn)
-    MOD.slit = not namn[4:].startswith(HELA)
+    MOD.slit = not (namn[4:].startswith(HELA) or namn.startswith("Loge_") and namn[5:].startswith(HELA))
     MOD.rnd = random.Random(namn)
     for LOD in (0, 1, 2):
         MOD.nr = 0
@@ -541,7 +541,7 @@ def bygg(namn, fn, *a, **k):
     if MOD.slit and "kv0" in R: MOD.fardiga += bruk(MOD.f + MOD.fardiga, namn)
     alla = MOD.f + MOD.fardiga
     modell.ALL = (0, 1, 2)
-    if not namn[4:].startswith(HELA):
+    if not (namn[4:].startswith(HELA) or namn.startswith("Loge_") and namn[5:].startswith(HELA)):
         modell.ALL = (0, 1, 2, 3)
         MOD.fardiga += glesa([f for f in alla if 2 in f[4]], namn)
     if not MOD.f:
