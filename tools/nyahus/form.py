@@ -420,6 +420,11 @@ def tavla(ruta, x, y, z, w, h, t=.004, kant="farg:creme"):
 HELA = ("Fasad", "Slit", "Rum", "Fonster", "Tillbygge", "Smygar", "Hallsaker", "Gavel", "Ruin_")                      # huset och gräset har bara sina tre LOD
 
 
+def husdel(namn):
+    """Del av själva huset (följer med när det rasar) eller lös sak? Namnet är <husets förkortning>_<del>, och förkortningen får vara hur lång som helst."""
+    return namn.split("_", 1)[-1].startswith(HELA)
+
+
 def glesa(F, namn):
     """LOD3 för lösa saker, långt bort: smådelar bort och resten hopslaget ur LOD2, ungefär en fjärdedel kvar, högst 420 trianglar."""
     import bpy
@@ -530,7 +535,7 @@ def bruk(alla, namn):
 def bygg(namn, fn, *a, **k):
     global LOD, MOD
     MOD = M(namn)
-    MOD.slit = not (namn[4:].startswith(HELA) or namn.startswith("Loge_") and namn[5:].startswith(HELA))
+    MOD.slit = not husdel(namn)
     MOD.rnd = random.Random(namn)
     for LOD in (0, 1, 2):
         MOD.nr = 0
@@ -541,7 +546,7 @@ def bygg(namn, fn, *a, **k):
     if MOD.slit and "kv0" in R: MOD.fardiga += bruk(MOD.f + MOD.fardiga, namn)
     alla = MOD.f + MOD.fardiga
     modell.ALL = (0, 1, 2)
-    if not (namn[4:].startswith(HELA) or namn.startswith("Loge_") and namn[5:].startswith(HELA)):
+    if not husdel(namn):
         modell.ALL = (0, 1, 2, 3)
         MOD.fardiga += glesa([f for f in alla if 2 in f[4]], namn)
     if not MOD.f:
