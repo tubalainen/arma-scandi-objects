@@ -145,5 +145,12 @@ STEG["mpr4"] = _mps(("Garage_Vit", 14), ("Stadshus_02", 20), ("Maskinhall_Falu",
 STEG["sista"] = {"plats": ["h0 Maskinhall_Falu 0.5 205 20", "h1 FarmHouse_E_1L01_Falu 0.5 205 18", "h2 Station_01 0.5 205 24"], "plan": kam("h0", "golv3_hall_0", "-13.84 2.46 -6.3", "-14.97 2.02 -6.95", 9000) + kam("h0", "golv3_hall_1", "-9 2 -3", "-15 .1 -6.5") + kam("h0", "golv3_hall_2", "12 2 3", "19 .1 6") + kam("h0", "golv3_hall_3", "-9 2 2", "-16 .1 6.5") + kam("h1", "foto_fyren", "-3.32 5.23 -3.7", "-4.62 4.69 -3.7", 9000) + kam("h2", "vaskor_a", "-6.31 2.2 .17", "-5.01 .79 .17", 9000) + kam("h2", "vaskor_b", "3.5 2.2 -2.78", "2.2 .79 -2.78") + kam("h2", "vaskor_c", "-4.78 5.7 2.72", "-4.78 4.29 4.02") + ["1000 tid 14.5"]}
 # skolans och förskolans egna prov ligger i egna filer; finns samma steg i flera gäller det här
 import prov_forskola, prov_skola  # noqa: E402,E401
+# ärende 92: hyllorna i skolans förråd och materialrum, två hyllor för sig som rivs, sedan flytt och rivning av hela skolan
+_FH = [("forrad", -6.05, .9, -5.25, -4.35), ("stad", -3.7, .9, -5.6, -5.4), ("papper", 25.75, .9, -4.8, 24.0), ("scen", 6.1, 4.32, -5.1, 4.55), ("bocker", 25.75, 4.32, -4.8, 24.0), ("arkiv", 6.1, 7.75, -5.1, 4.55), ("bild", 25.75, 7.75, -4.8, 24.0)]
+STEG["skolforrad"] = {"plats": ["k0 Skola_Tegel 0.5 205 30", "n0 d_SO_Skola_Forradshylla_Bild 0.5 205 4", "n1 d_SO_Skola_Forradshylla_Stad 0.5 205 4"], "plan":
+    kam("k0", "varm", "0 6 40", "0 5 0", 9000) + [x for n_, x, y, z, k in _FH for x in kam("k0", n_, f"{k} {y + 1.65:g} {z + .25:g}", f"{x} {y + 1.05:g} {z}", 3000) + kam("k0", n_ + "_nara", f"{x + (k - x) * .62:g} {y + 1.6:g} {z - .45:g}", f"{x} {y + .8:g} {z + .35:g}", 1800)]
+    + kam("n1", "ute_stad", "-.9 1.6 2.9", "-.9 1.1 .3", 4000) + kam("n1", "ute_stad_sida", "1.1 1.7 1.9", "-.7 1.1 .3") + kam("n0", "ute_bild", "-1.1 1.6 3.2", "-1.1 1.1 .3") + [x for d in (6, 12, 25) for x in kam("n0", f"ute_bild_{d}m", f"-1.1 1.7 {d}", "-1.1 1.1 .3")]
+    + ["300 riv n0"] + kam("n0", "ute_bild_riven", "-1.1 1.6 3.2", "-1.1 .6 .3", 9000) + ["300 kvar n0 rivet"]
+    + ["300 flytta k0 6 4 30"] + kam("k0", "flyttad_forrad", "-4.35 2.55 -5", "-6.05 1.95 -5.25", 5000) + ["300 riv k0"] + kam("k0", "riven", "18 12 34", "0 4 0", 14000) + ["300 kvar k0 rivet", "9000 tid 14.5"]}
 for _d in ("SPELET", "VARIANT", "AFFISCH", "STEG"):
     for _m in (prov_skola, prov_forskola): globals()[_d] = getattr(_m, _d, {}) | globals()[_d]

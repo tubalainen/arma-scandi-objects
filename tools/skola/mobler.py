@@ -12,6 +12,7 @@ import form  # noqa: E402
 from form import *  # noqa: E402,F401,F403
 from inne import smuts, skruvar, tomt  # noqa: E402,F401
 sys.path.insert(0, str(Path(__file__).resolve().parent)); from ting import brannare, hammare, handsag, kantinlock, kemflaska, klubba, pappersboll, pennfodral as pennvaska, saxar, skopar, symaskin, trefot  # noqa: E402
+import forrad  # noqa: E402
 HERE = Path(__file__).resolve().parent
 form.R.update(json.loads((HERE / "grafik.json").read_text())), form.R.update(json.loads((HERE / "slit.json").read_text()))
 BOK, VERK = json.loads((HERE / "klader/bok.json").read_text()), json.loads((HERE / "verkstad.json").read_text())
@@ -474,12 +475,14 @@ MOBLER = {
     "Matbord_A": (matbord, 3, 1.8, .8, 1), "Matbord_B": (matbord, 3, 1.8, .8, 0), "Grupprumsbord": (matbord, 2, 1.2, .8, 2),
     "Bokhylla_A": (bokhylla, 0), "Bokhylla_B": (bokhylla, 1), "Bokhylla_Lag": (bokhylla, 2, .98, 1.02, .30, 3),
     **{f"Slitage_{f}": (slitage, f) for f in range(3)}, "Dorrslit_V_A": (dorrslit, 1, 0), "Dorrslit_H_B": (dorrslit, -1, 1), "Skapbank": (skapbank,), "Hyvelbank": (hyvelbank,), "Sybord_A": (sybord, 0), "Sybord_B": (sybord, 1), "Sybord_C": (sybord, 2), "Tygrullar": (tygrullar,), "Musikplats": (musikplats,), "Serveringsdisk": (serveringsdisk,),
+    **{"Hyllsaker_" + k: (fn,) for k, (fn, r) in forrad.HYLLOR.items()},
     "Krokrad_A": (krokrad, 0), "Krokrad_B": (krokrad, 1),
     **{"Tavla_" + n.capitalize(): (skrivtavla, n) for n in ("matte", "svenska", "engelska", "natur", "sverige", "slojd")},
     **{"Skylt_" + k[6:].capitalize(): (skylt, k[6:]) for k in form.R if k.startswith("skylt_")},
     **{"Blad_" + k[5:].capitalize(): (blad, k[5:], *((.98, .66) if k == "blad_grundamnen" else ())) for k in form.R if k.startswith("blad_")},
 }
 if __name__ == "__main__":
+    sys.modules["mobler"] = sys.modules["__main__"]                              # forrad.py lånar böckerna härifrån
     arg = sys.argv[sys.argv.index("--") + 1:]
     for n, (fn, *a) in MOBLER.items():
         if len(arg) < 4 or re.search(arg[3], n):

@@ -1,0 +1,42 @@
+GenericEntity : "{4CC2C69DE1AEF103}Prefabs/Props/Core/DestructibleMultiPhase_Props_Base.et" {
+ ID "DA8A9BE90177646E"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object "{B9300D91C0050901}Assets/Props/Furniture/Rack_01/Rack_01_Long.xob"
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   ResponseIndex "SmallDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_DestructionMultiPhaseComponent "{5624A88D86EFE8BA}" : "{76DA308CC9E2AB84}Prefabs/Props/Core/DestructionMultiPhase_Base.ct" {
+   "Additional hit zones" {
+    SCR_HitZone Default : "{08EE9251C32CBE4C}Configs/Destruction/MultiphaseDestruction/HitZone/HitZone_Wood_Planks.conf" {
+    }
+   }
+   m_fBaseHealth 4000
+   m_bPassDamageToChildren 1
+   m_DestroySpawnObjects {
+    SCR_DebrisSpawnable "{B839DD7F6819036B}" : "{38A75EBDDCB8B715}Configs/Destruction/MultiphaseDestruction/FX_Debris/FX_Debris_Wood_Planks_Small.conf" {
+     m_ModelPrefabs {
+      "{389015DE4582A22F}Assets/Props/Furniture/Table_01/dst/Table_01_dst_03.xob" "{3F57EF8F230418EC}Assets/Props/Furniture/Table_01/dst/Table_01_dst_04.xob" "{485D8707D7A6F79C}Assets/Props/Furniture/Table_01/dst/Table_01_dst_05.xob" "{4F9A7D56B1204D5F}Assets/Props/Furniture/Table_01/dst/Table_01_dst_02.xob" "{D684C4CFACC77CCF}Assets/Props/Furniture/Table_01/dst/Table_01_dst_01.xob"
+     }
+     m_eMaterialSoundType WOOD_PLANK_SMALL
+    }
+    SCR_ParticleSpawnable "{51F7142F5E4A9158}" {
+     m_Particle "{63D673751320F318}Particles/Props/Dest_Prop_Wood_Medium.ptc"
+    }
+   }
+   m_eMaterialSoundType BREAK_WOOD_SOLID
+  }
+  RplComponent "{5624A88DC2D9928D}" {
+   Enabled 1
+  }
+ }
+ {
+  GenericEntity : "{8A4A63ADA82B8A08}Prefabs/Props/Nordic/Skola/SO_Skola_Hyllsaker_Scen.et" {
+   ID "C6A520D8F50FB96F"
+   coords 0 0 0
+  }
+ }
+}

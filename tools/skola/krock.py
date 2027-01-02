@@ -4,7 +4,7 @@ Räknar på de riktiga trianglarna och på delarnas riktiga lägen, även dem so
 Den gamla kontrollen i inredning.py jämför bara lådor ur möbelfilen; elementen i rummen ligger i husets grundfil och syntes aldrig där (ägaren 2027-01-01).
     python tools\skola\krock.py [SO_Skola_Tegel] [alla]      alla: även spelets egna saker mot varandra
 Körs sist i gen_skola.py, som stannar om något skär in."""
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path[:0] = [str(ROOT / "tools/vaggsaker"), str(ROOT / "tools/feedback"), str(HERE)]
@@ -25,7 +25,7 @@ def mesh(xob):
         for _, p, t in g: ps.append(p); ts.append(t.astype(int) + n); n += len(p)
         _mesh[xob] = np.concatenate(ps).astype(float)[np.concatenate(ts)] if ts and sum(map(len, ts)) else None; m = EGNA.get(Path(xob).stem); f = (P.MOD / xob).with_suffix(".fbx"); t = _mesh[xob]
         if m and f.exists() and (t is None or np.abs(np.r_[t.min((0, 1)), t.max((0, 1))] - m).max() > .01):       # modellen är ombyggd men inte importerad än: mät .fbx-filen
-            import fbx; u = ROOT / ".tmp/krock.npz"; u.parent.mkdir(exist_ok=True); fbx.blender("plan", f, f"ut={u}"); _mesh[xob] = np.load(u)["T0"] * (-1, 1, -1); print("mäter .fbx i väntan på import:", f.name)
+            import fbx; u = ROOT / f".tmp/krock_{os.getpid()}.npz"; u.parent.mkdir(exist_ok=True); fbx.blender("plan", f, f"ut={u}"); _mesh[xob] = np.load(u)["T0"] * (-1, 1, -1); u.unlink(missing_ok=True); print("mäter .fbx i väntan på import:", f.name)
     return _mesh[xob]
 
 

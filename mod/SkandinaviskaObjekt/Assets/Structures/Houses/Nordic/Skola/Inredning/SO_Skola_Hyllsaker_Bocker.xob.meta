@@ -1,0 +1,52 @@
+MetaFileClass {
+ Name "{E599F45D6F46FE64}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Hyllsaker_Bocker.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{8E026E62BFD33F2E}" {
+     SourceMaterial "SO_Skola_Bok_90E32D3CA056957B"
+     AssignedMaterial "{90E32D3CA056957B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok.emat"
+    }
+    MaterialAssignClass "{48DFD62726707DCC}" {
+     SourceMaterial "SO_Skola_Forrad_FD591B0C6B85BA8E"
+     AssignedMaterial "{FD591B0C6B85BA8E}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Forrad.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Hyllsaker_Bocker {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skola_Hyllsaker_Bocker {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{AC1A1CDEE58FEE27}Common/Materials/Game/paper.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skola_Hyllsaker_Bocker_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{AC1A1CDEE58FEE27}Common/Materials/Game/paper.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "4.5.18 LTS"
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

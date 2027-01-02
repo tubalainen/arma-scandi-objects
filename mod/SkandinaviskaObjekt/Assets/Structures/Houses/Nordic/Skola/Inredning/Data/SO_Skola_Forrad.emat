@@ -1,0 +1,6 @@
+MatPBRBasic {
+ Color .88 .87 .85 1
+ BCRMap "{3AD6FE05DDB57D79}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Forrad_BCR.edds"
+ RoughnessScale 1
+ MetalnessScale 0
+}

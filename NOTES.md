@@ -1091,3 +1091,16 @@ ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Skolans förrådshyllor och handtvättsaffischen (ärende 92, 2027-01-02)
+
+- **Sju hyllor, sju olika innehåll:** förråd och städ (bottenvåningen), papper, böcker och bild/färg (materialrummen), teaterkläder och julpynt, arkiv. Sakerna ritas i `tools/skola/forrad.py` och bilderna i `forrad_tex.py` (en atlas, 2048 x 1024, påhittade märken).
+- **En hylla är en sak:** `SO_Skola_Forradshylla_<namn>` är spelets hyllmodell med våra saker (`SO_Skola_Hyllsaker_<namn>`) som barn med `Hierarchy`. Spelets egen `Rack_01` har ett trasigt mellansteg när den skjuts sönder. Där skulle sakerna hänga kvar i luften, så vår hylla saknar det steget och försvinner hel.
+- **Spelets hyllplan är ojämna,** upp till 3 cm från ett rakt plan. `hyllplan.py` mäter brädorna till `hyllplan.json`, och varje sak ställs på den bräda som ligger högst under den. Rullar och flaskor ställs en och en.
+- **Använt men helt** (efter granskning samma dag: första versionen såg ny och uppradad ut). Kartongerna har intryckta hörn, buktande sidor, damm och tejp som släppt, och några står öppna. Färgflaskorna har olika fyllnad och torkade rinn. Buntar är brutna, saker är tagna och raderna är ojämna. Fläckar finns bara på några få kartonger, annars blir det skräpigt.
+- **Slumpen måste vara lika i alla detaljnivåer,** annars hoppar sakerna när man går närmare. `forrad.py` har en egen slump per hylla och stoppar bygget om nivåerna skiljer sig. `lada` i `form.py` drar olika många tal och får inte dela den.
+- **Svarta skärvor på den korta hyllan** i Blender-bilden sitter på spelets egen modell `Rack_01_Short`, inte på våra saker. Om de syns i spelet får Workbench visa.
+- **"Tvätta händerna"** sitter bara där det finns handfat, alltså i klassrum på bottenvåningen. Fem affischer per skola är bytta mot schemat eller grundämnena.
+- **`gen_mobler.py` skriver inte över `.edds.meta` som redan finns.** Förut försvann gränsen `MaxSize` från bantningen vid varje omkörning.
+- **`krock.py` har en egen mätfil per körning.** Förut blandades modellerna ihop när två kontroller kördes samtidigt, och den ena gav falska fel.
+- **Kontrollerat i filerna:** `krock.py`, `sitter.py`, `klotterkoll.py`, `skymda.py` och `gm_fil.py kontroll` utan fel. `inbyggt.py` och `smasaker.py` listar inget av det nya; det de listar (strömbrytare infällda i väggen, mössor på hatthyllan, krukväxter) ingår inte i ändringen. Hyllorna är granskade i Blender. **Inte provat i Workbench:** import, ljus och rivning av en hylla och av huset.

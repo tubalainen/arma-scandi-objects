@@ -477,8 +477,15 @@ def kor_mp(steg="mp"):
     return dorrslit(["mp_server.log", "mp_klient1.log", "mp_klient2.log"]) and ok if steg == "mpskola" else ok
 
 
+def hel_kopia():
+    """En gles utcheckning går att importera i, men provet kompilerar inte utan moddens skript. Källbilderna (.tif) får saknas."""
+    r = subprocess.run(["git", "ls-files", "-v", "mod"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.splitlines()
+    fel = [x[2:] for x in r if x.startswith("S ") and not x.rstrip('"').endswith(".tif")] + subprocess.run(["git", "ls-files", "-d", "mod"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.splitlines()
+    if fel: raise SystemExit(f"arbetskopian {ROOT.name} saknar {len(fel)} av moddens filer, t.ex. {fel[0]}: checka ut hela mod först")
+
+
 def spel(steg):
-    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else rester("bok.log", 3) and ok if steg == "bok" else ok
+    bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); return all([ok, dorrslit(["skola.log"]), rester("skola.log")]) if steg == "skola" else rester("skolforrad.log") and ok if steg == "skolforrad" else rester("bok.log", 3) and ok if steg == "bok" else ok
 
 
 def rester(logg, hus=2):
@@ -513,6 +520,7 @@ def slot(steg, minuter):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.argv[1] in ("torr", "slot"): hel_kopia()
     if sys.argv[1] == "torr": [bygg(s) for s in sys.argv[2].split(",")]
     elif sys.argv[1] == "inne":
         if K.wb.WorkbenchLock(K.WBQ / "wb.lock", K.SESSION).holder()[1] not in K.wb.ancestor_pids(): raise SystemExit("körs bara inifrån en tur som håller låset")

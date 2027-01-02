@@ -10631,16 +10631,16 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "041519CC88DD5A7F"
+     ID "C2D21AEAC51D0076"
      components {
-      Hierarchy "{EAC20EDF29A7B7B2}" {
+      Hierarchy "{EC5C6B42E603A337}" {
       }
      }
     }
     GenericEntity {
-     ID "294310C251C4B7E5"
+     ID "4FE0E221E42A32A7"
      components {
-      Hierarchy "{4697DCD1A4AFA801}" {
+      Hierarchy "{4027103C7ECF3A3B}" {
       }
      }
     }
@@ -10785,9 +10785,9 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "9C1EE742BDC05291"
+     ID "FE2184E90136317F"
      components {
-      Hierarchy "{73BB92B9EAD43236}" {
+      Hierarchy "{D1933A46F0599EB5}" {
       }
      }
     }
@@ -11520,9 +11520,9 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "52CE8FECB5CFDEB6"
+     ID "9BB706B1A84B1FC9"
      components {
-      Hierarchy "{FC4E76DD4978B883}" {
+      Hierarchy "{BA30AF583C77835D}" {
       }
      }
     }
@@ -11597,9 +11597,9 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "3F6B18D543FBB905"
+     ID "78B9EA8FDC2C0E10"
      components {
-      Hierarchy "{2F3D8D48383D3138}" {
+      Hierarchy "{2568FBEFD652A012}" {
       }
      }
     }
@@ -12255,9 +12255,9 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "7C4D8D4684E1BD3C"
+     ID "56F75E379EB980EF"
      components {
-      Hierarchy "{524ACEB0D9AA01D4}" {
+      Hierarchy "{D797B372CBC12372}" {
       }
      }
     }
@@ -12332,9 +12332,9 @@ SCR_DestructibleBuildingEntity : "{562A77BEFF50A5F9}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "D822B6A3293853C6"
+     ID "CBC20EACB5479562"
      components {
-      Hierarchy "{B38255E54B0BF911}" {
+      Hierarchy "{080191B628E2622C}" {
       }
      }
     }
