@@ -2364,13 +2364,13 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords -6.631 2.450 -2.750
    angles 0 270 0
   }
-  GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
-   ID "041519CC88DD5A7F"
+  GenericEntity : "{28F46683B40B94FE}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Forrad.et" {
+   ID "C2D21AEAC51D0076"
    coords -6.381 0.900 -6.409
    angles 0 90 0
   }
-  GenericEntity : "{1CA1A9D19D7C8445}Prefabs/Props/Furniture/Rack_01_Short.et" {
-   ID "294310C251C4B7E5"
+  GenericEntity : "{8B334B3DD7DBAC43}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Stad.et" {
+   ID "4FE0E221E42A32A7"
    coords -3.381 0.900 -4.696
    angles 0 270 0
   }
@@ -2480,8 +2480,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 6.888 0.900 -3.200
    angles 0 90 0
   }
-  GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
-   ID "9C1EE742BDC05291"
+  GenericEntity : "{07361051C2AA58B6}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Papper.et" {
+   ID "FE2184E90136317F"
    coords 26.091 0.900 -3.692
    angles 0 270 0
   }
@@ -2549,8 +2549,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "A30771B444E3143A"
    coords -22.697 5.820 1.252
   }
-  GenericEntity : "{D9399C2F83197064}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Vatten.et" {
-   ID "CF53C33E2F775A76"
+  GenericEntity : "{C5762033E88EC4AD}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Schema.et" {
+   ID "8E5E00322E7725A0"
    coords -26.068 5.870 3.480
    angles 0 90 0
   }
@@ -2783,8 +2783,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "E0C1960CC5EAED4E"
    coords 23.686 5.820 1.252
   }
-  GenericEntity : "{D9399C2F83197064}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Vatten.et" {
-   ID "42C49AA83BEBAE49"
+  GenericEntity : "{C5762033E88EC4AD}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Schema.et" {
+   ID "520519F2FD8538B8"
    coords 26.128 5.870 3.480
    angles 0 270 0
   }
@@ -3067,8 +3067,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "2AE65CE4A110D450"
    coords -4.880 4.320 -5.339
   }
-  GenericEntity : "{D9399C2F83197064}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Vatten.et" {
-   ID "3CECF2093605BA62"
+  GenericEntity : "{C5762033E88EC4AD}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Schema.et" {
+   ID "866A1E2A14CC7663"
    coords -6.408 5.820 -5.400
    angles 0 90 0
   }
@@ -3090,8 +3090,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 3.188 5.820 -5.400
    angles 0 270 0
   }
-  GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
-   ID "52CE8FECB5CFDEB6"
+  GenericEntity : "{F60020179272DC52}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Scen.et" {
+   ID "9BB706B1A84B1FC9"
    coords 6.431 4.320 -3.992
    angles 0 270 0
   }
@@ -3145,8 +3145,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 9.738 6.020 -3.900
    angles 0 270 0
   }
-  GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
-   ID "3F6B18D543FBB905"
+  GenericEntity : "{E52E64347DA4C671}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Bocker.et" {
+   ID "78B9EA8FDC2C0E10"
    coords 26.091 4.320 -3.692
    angles 0 270 0
   }
@@ -3331,8 +3331,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "F7C870F4FB0F9EF3"
    coords 19.126 9.250 1.252
   }
-  GenericEntity : "{D9399C2F83197064}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Vatten.et" {
-   ID "133FBAF79475A730"
+  GenericEntity : "{C5762033E88EC4AD}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Schema.et" {
+   ID "FA067999ABA618BB"
    coords 13.232 9.300 3.970
    angles 0 90 0
   }
@@ -3700,8 +3700,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "9B60A70AE95B2116"
    coords -1.605 7.750 -5.339
   }
-  GenericEntity : "{D9399C2F83197064}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Vatten.et" {
-   ID "81E866FDFCF5B941"
+  GenericEntity : "{5940C49FCFA01380}Prefabs/Props/Nordic/Skola/SO_Skola_Blad_Grundamnen.et" {
+   ID "981C8B62AA2B0DA1"
    coords -0.082 9.250 -5.400
    angles 0 270 0
   }
@@ -3714,8 +3714,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    coords 3.188 9.250 -5.400
    angles 0 270 0
   }
-  GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
-   ID "7C4D8D4684E1BD3C"
+  GenericEntity : "{05A8D7817294A6AC}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Arkiv.et" {
+   ID "56F75E379EB980EF"
    coords 6.431 7.750 -3.992
    angles 0 270 0
   }
@@ -3768,8 +3768,8 @@ GenericEntity : "{28411B0C79460DF8}Prefabs/Structures/Core/BuildingFurniture_bas
    ID "E8786FF2DA9366F2"
    coords 20.840 10.790 -4.180
   }
-  GenericEntity : "{F6CF869062E6EDB0}Prefabs/Props/Furniture/Rack_01_Long.et" {
-   ID "D822B6A3293853C6"
+  GenericEntity : "{9DB018060557EF77}Prefabs/Props/Nordic/Skola/SO_Skola_Forradshylla_Bild.et" {
+   ID "CBC20EACB5479562"
    coords 26.091 7.750 -3.692
    angles 0 270 0
   }

@@ -6483,10 +6483,10 @@ null
 -6.408,
 -5.644,
 0.897,
-3.089,
+3.275,
 -6.434,
 -3.966,
-"Rack_01_Long",
+"SO_Skola_Forradshylla_Forrad",
 0,
 "S2"
 ],
@@ -6497,7 +6497,7 @@ null
 3.089,
 -6.528,
 -4.672,
-"Rack_01_Short",
+"SO_Skola_Forradshylla_Stad",
 0,
 "S2"
 ],
@@ -6750,7 +6750,7 @@ null
 3.089,
 -6.134,
 -3.667,
-"Rack_01_Long",
+"SO_Skola_Forradshylla_Papper",
 0,
 "MT"
 ],
@@ -6904,7 +6904,7 @@ null
 6.241,
 3.23,
 3.73,
-"SO_Skola_Blad_Vatten",
+"SO_Skola_Blad_Schema",
 1,
 "N1"
 ],
@@ -7432,7 +7432,7 @@ null
 6.241,
 3.23,
 3.73,
-"SO_Skola_Blad_Vatten",
+"SO_Skola_Blad_Schema",
 1,
 "N8"
 ],
@@ -8059,7 +8059,7 @@ null
 6.191,
 -5.65,
 -5.15,
-"SO_Skola_Blad_Vatten",
+"SO_Skola_Blad_Schema",
 1,
 "S2"
 ],
@@ -8111,10 +8111,10 @@ null
 5.694,
 6.458,
 4.317,
-6.509,
+6.645,
 -6.434,
 -3.967,
-"Rack_01_Long",
+"SO_Skola_Forradshylla_Scen",
 1,
 "S5"
 ],
@@ -8235,7 +8235,7 @@ null
 6.509,
 -6.134,
 -3.667,
-"Rack_01_Long",
+"SO_Skola_Forradshylla_Bocker",
 1,
 "MT"
 ],
@@ -8653,7 +8653,7 @@ null
 9.671,
 3.72,
 4.22,
-"SO_Skola_Blad_Vatten",
+"SO_Skola_Blad_Schema",
 2,
 "N7"
 ],
@@ -9485,11 +9485,11 @@ null
 [
 -0.087,
 -0.082,
-8.879,
-9.621,
--5.65,
--5.15,
-"SO_Skola_Blad_Vatten",
+8.92,
+9.58,
+-5.89,
+-4.91,
+"SO_Skola_Blad_Grundamnen",
 2,
 "S3"
 ],
@@ -9522,7 +9522,7 @@ null
 9.939,
 -6.434,
 -3.967,
-"Rack_01_Long",
+"SO_Skola_Forradshylla_Arkiv",
 2,
 "S5"
 ],
@@ -9643,7 +9643,7 @@ null
 9.939,
 -6.134,
 -3.667,
-"Rack_01_Long",
+"SO_Skola_Forradshylla_Bild",
 2,
 "MT"
 ],

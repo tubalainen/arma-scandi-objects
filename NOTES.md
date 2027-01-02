@@ -1068,3 +1068,13 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Skolans förrådshyllor och handtvättsaffischen (ärende 92, 2027-01-02)
+
+- **Sju hyllor, sju olika innehåll:** förråd och städ (bottenvåningen), papper, böcker och bild/färg (materialrummen), teaterkläder och julpynt, arkiv. Sakerna ritas i `tools/skola/forrad.py` och bilderna i `forrad_tex.py` (en atlas, 2048 x 1024, påhittade märken).
+- **En hylla är en sak:** `SO_Skola_Forradshylla_<namn>` är spelets hyllmodell med våra saker (`SO_Skola_Hyllsaker_<namn>`) som barn med `Hierarchy`. Spelets egen `Rack_01` har ett trasigt mellansteg när den skjuts sönder. Där skulle sakerna hänga kvar i luften, så vår hylla saknar det steget och försvinner hel.
+- **Spelets hyllplan är ojämna,** upp till 3 cm från ett rakt plan. `hyllplan.py` mäter brädorna till `hyllplan.json`, och varje sak ställs på den bräda som ligger högst under den. Rullar och flaskor ställs en och en.
+- **"Tvätta händerna"** sitter bara där det finns handfat, alltså i klassrum på bottenvåningen. Fem affischer per skola är bytta mot schemat eller grundämnena.
+- **`gen_mobler.py` skriver inte över `.edds.meta` som redan finns.** Förut försvann gränsen `MaxSize` från bantningen vid varje omkörning.
+- **`krock.py` har en egen mätfil per körning.** Förut blandades modellerna ihop när två kontroller kördes samtidigt, och den ena gav falska fel.
+- **Kontrollerat i filerna:** `krock.py`, `sitter.py`, `klotterkoll.py`, `skymda.py`, `inbyggt.py` och `gm_fil.py kontroll` utan fel. Hyllorna är granskade i Blender. **Inte provat i Workbench:** import, ljus och rivning av en hylla och av huset.

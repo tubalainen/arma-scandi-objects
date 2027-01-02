@@ -1,5 +1,5 @@
 r"""blender -b --python tools\skola\titta.py -- <ut.jpg> <kol> <avstand> <vinkel> namn...   Rendering med de riktiga texturerna."""
-import sys, math
+import os, sys, math
 from pathlib import Path
 import bpy
 H = Path(__file__).resolve().parent
@@ -41,8 +41,8 @@ for m in bpy.data.materials:
         if a == "bok": bu.inputs["Distance"].default_value = 72.8 / 1380; L.new(h.outputs[0], bu.inputs["Height"]), L.new(bu.outputs[0], b.inputs["Normal"])
         else: nm = N.new("ShaderNodeNormalMap"); L.new(h.outputs[0], nm.inputs[1]), L.new(nm.outputs[0], b.inputs["Normal"])
         continue
-    if m.name.startswith(("SO_Skola_Grafik", "SO_Skola_Slit")):
-        a, DD = m.name[9:15].strip("_").split("_")[0], RT / "mod/SkandinaviskaObjekt/Assets/Structures/Houses/Nordic/Skola/Inredning/Data"; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); b, u, t = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(DD / f"SO_Skola_{a}_BCR.tif"), check_existing=True); t.image.alpha_mode = "CHANNEL_PACKED"; L.new(b.outputs[0], u.inputs[0]), L.new(t.outputs[0], b.inputs["Base Color"]), L.new(t.outputs[1], b.inputs["Roughness"])
+    if m.name.startswith(("SO_Skola_Grafik", "SO_Skola_Slit", "SO_Skola_Forrad")):
+        a, DD = m.name[9:16].strip("_").split("_")[0], RT / "mod/SkandinaviskaObjekt/Assets/Structures/Houses/Nordic/Skola/Inredning/Data"; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); b, u, t = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeOutputMaterial"), N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(DD / f"SO_Skola_{a}_BCR.tif"), check_existing=True); t.image.alpha_mode = "CHANNEL_PACKED"; L.new(b.outputs[0], u.inputs[0]), L.new(t.outputs[0], b.inputs["Base Color"]), L.new(t.outputs[1], b.inputs["Roughness"])
         if a == "Slit": q = N.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(str(DD / "SO_Skola_Slit_A.tif"), check_existing=True); q.image.colorspace_settings.name = "Non-Color"; L.new(q.outputs[0], b.inputs["Alpha"])
         continue
     if k not in MAT:
@@ -69,6 +69,10 @@ for m in bpy.data.materials:
     if k == "vaxt":                                                                    # blad: täckning och lite genomsken
         t2 = N.new("ShaderNodeTexImage"); t2.image = bpy.data.images.load(str(D / "SO_Fsk_Vaxt_A.tif"), check_existing=True); t2.image.colorspace_settings.name = "Non-Color"
         L.new(t2.outputs[0], b.inputs["Alpha"])
+if os.environ.get("HYLLA"):                                                       # spelets hylla runt sakerna, ur vanilj.py:s npz; står där modellens origo hamnar
+    import numpy as np
+    d = np.load(os.environ["HYLLA"]); me = bpy.data.meshes.new("hylla"); me.from_pydata([(a, c, b) for a, b, c in d["P"].tolist()], [], d["F"][:, ::-1].tolist()); o = bpy.data.objects.new("hylla", me); s.collection.objects.link(o); o.location = obs[0].location; o.location.z = 0; obs[0].location.z = 0; me.materials.append(bild.material("hylltra", (.30, .22, .14)))
+    BB[0][2], BB[1][2] = .1, 2.3
 g = bild.material("golv", (.42, .40, .36))
 bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, BB[0][2] - .001))
 bpy.context.object.data.materials.append(g)

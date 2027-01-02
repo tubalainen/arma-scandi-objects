@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{77E0C02D2E56C37A}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Hyllsaker_Bild.xob"
+ Configurations {
+  FBXResourceClass PC {
+   MaterialAssigns {
+    MaterialAssignClass "{C825C2639B3A8F41}" {
+     SourceMaterial "SO_Fsk_farg_68357447E1E4D162"
+     AssignedMaterial "{68357447E1E4D162}Assets/Props/Nordic/Forskola/Data/SO_Fsk_farg.emat"
+    }
+    MaterialAssignClass "{2801DC1984138388}" {
+     SourceMaterial "SO_Fsk_slit_9C9AC131333EAF56"
+     AssignedMaterial "{9C9AC131333EAF56}Assets/Props/Nordic/Forskola/Data/SO_Fsk_slit.emat"
+    }
+    MaterialAssignClass "{FED3E409732506A4}" {
+     SourceMaterial "SO_Skola_Bok_90E32D3CA056957B"
+     AssignedMaterial "{90E32D3CA056957B}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Bok.emat"
+    }
+    MaterialAssignClass "{1218184E4A29B898}" {
+     SourceMaterial "SO_Skola_Forrad_FD591B0C6B85BA8E"
+     AssignedMaterial "{FD591B0C6B85BA8E}Assets/Structures/Houses/Nordic/Skola/Inredning/Data/SO_Skola_Forrad.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Skola_Hyllsaker_Bild {
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_Skola_Hyllsaker_Bild {
+     LayerPreset "Building"
+     SurfaceProperties {
+      "{AC1A1CDEE58FEE27}Common/Materials/Game/paper.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_Skola_Hyllsaker_Bild_FireGeo {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{AC1A1CDEE58FEE27}Common/Materials/Game/paper.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

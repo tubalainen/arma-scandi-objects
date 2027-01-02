@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1AF98B2D9A25F572}Prefabs/Props/Nordic/Skola/SO_Skola_Hyllsaker_Papper.et"
+ Configurations {
+  EntityPrefabResourceClass PC {
+  }
+  EntityPrefabResourceClass XBOX_ONE : PC {
+  }
+  EntityPrefabResourceClass XBOX_SERIES : PC {
+  }
+  EntityPrefabResourceClass PS4 : PC {
+  }
+  EntityPrefabResourceClass PS5 : PC {
+  }
+  EntityPrefabResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "352EDACCBDE66F96"
+ components {
+  MeshObject "{AC6F1FD1358C54F3}" {
+   Object "{614117DDDD7DEB5F}Assets/Structures/Houses/Nordic/Skola/Inredning/SO_Skola_Hyllsaker_Arkiv.xob"
+   LODFactors {
+    5 2 1.5 1 1 1
+   }
+  }
+  RigidBody "{0FAF83D193489A37}" {
+   ModelGeometry 1
+   Static 1
+  }
+  Hierarchy "{260B5042C35A0080}" {
+  }
+ }
+}

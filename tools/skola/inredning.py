@@ -139,7 +139,7 @@ class Skola:
         self.v(f, r, extra, bak, zb + self.r.choice((-.25, .25)), hy, luft=.03)
         self.tavla(f, r, "Blad_Regler", "N" if stor else "S", x0 - s * .9 if stor else x0 + s * 1.6)
         if nr % 2:
-            self.tavla(f, r, "Blad_Tabell" if nr % 4 == 1 else "Blad_Vatten", bak, zb + .9, 1.55)
+            self.tavla(f, r, "Blad_Tabell" if nr % 4 == 1 else "Blad_Vatten" if f == 0 else "Blad_Schema", bak, zb + .9, 1.55)
         else:
             self.tavla(f, r, ("SO_Fsk_Teckningar_01", "SO_Fsk_Teckningar_03", "SO_Fsk_Malningar_02", "SO_Fsk_Teckningar_05")[nr // 2 % 4], "N" if stor else "S", 21.4 if stor else x0 + s * 3.6, 1.55, krav=False)
         if not stor and f == 0:                                                    # lågt handfat innanför dörren
@@ -166,7 +166,7 @@ class Skola:
             S.o(f, r, "LampFluorescent_01", x, 3.15, 0, 3.0)
         r = "S1"; S.m(f, r, "BedMedical_01", -9.08, -5.28, 0); S.v(f, r, "Desk_01_short", "S", -7.5, bak=True, luft=.24); S.m(f, r, "ChairOffice_01", -7.5, -5.47, 180); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -4.6)
         S.v(f, r, "Sink_01", "Ö", -3.55); S.v(f, r, "Faucet_01", "Ö", -3.55, 1.148); S.tavla(f, r, "FirstAidBox_01", "V", -3.6, 1.3); S.tavla(f, r, "SO_Fsk_Affisch_Hander", "Ö", -2.75, 1.55)
-        r = "S2"; S.v(f, r, "Rack_01_Long", "V", -5.2); S.v(f, r, "Rack_01_Short", "Ö", -5.6); S.v(f, r, "CardboardBoxStack_01", "V", -3.4)
+        r = "S2"; S.v(f, r, "Forradshylla_Forrad", "V", -5.2); S.v(f, r, "Forradshylla_Stad", "Ö", -5.6); S.v(f, r, "CardboardBoxStack_01", "V", -3.4)
         r = "S3"; S.v(f, r, "Dresser_01", "V", -5.6); S.v(f, r, "CabinetMetal_02", "Ö", -5.3); S.v(f, r, "CardboardBox_06", "V", -4.45); S.tavla(f, r, "Blad_Schema", "Ö", -3.7)
         r = "S4"; S.v(f, r, "Sofa_02_green", "V", -5.0); S.m(f, r, "TableSmall_01_LightWood", 1.62, -5.0); S.v(f, r, "Armchair_01", "Ö", -5.4); S.v(f, r, "Armchair_01", "Ö", -4.45); S.m(f, r, "PlantRoom_02", .5, -6.45); S.tavla(f, r, "SO_Tavla_Small_AffischFika", "V", -5.0, 1.65, krav=False)
         r = "S5"; S.v(f, r, "Kitchen_01_blue", "Ö", -5.6, .025); S.v(f, r, "Fridge_01", "Ö", -4.0); S.m(f, r, "Table_02", 4.2, -5.52); S.m(f, r, "Chair_03_red", 4.2, -4.77, 180); S.m(f, r, "Chair_03_red", 4.2, -6.3, 0)
@@ -186,9 +186,9 @@ class Skola:
         r = "N5"; S.m(f, r, "Grupprumsbord", 1.05, FRI - .83); S.m(f, r, "Grupprumsbord", 2.95, FRI - .83); S.v(f, r, "Sofa_02_green", "S", 1.6); S.m(f, r, "Desk_01_short", 4.75, 3.75, 270); S.m(f, r, "ChairOffice_01", 5.55, 3.7, 270); S.o(f, r, "Computer_E_01_on", 4.85, 4.2, 80, .907)
         S.v(f, r, "Bokhylla_A", "Ö", 3.4); S.v(f, r, "Bokhylla_B", "Ö", 4.39); S.tavla(f, r, "Blad_Bibliotek", "S", 3.3); S.tavla(f, r, "SO_Tavla_Big_Tuvstarr", "V", 3.2, 1.6)
         r = "N6"; S.m(f, r, "Grupprumsbord", 9.3, 3.95); S.v(f, r, "Sofa_02_green", "Ö", 3.3); S.m(f, r, "TableSmall_01_LightWood", 11.55, 3.2); S.m(f, r, "Armchair_01", 11.3, 4.16, 150); S.v(f, r, "Cupboard_01_F", "S", 10.3); S.v(f, r, "Dresser_01", "S", 11.7); S.v(f, r, "PlantRoom_02", "V", 4.5); S.tavla(f, r, "Blad_Schema", "V", 2.9)
-        for r, bl in (("S1", "Blad_Tabell"), ("S2", "Blad_Vatten"), ("S3", "Blad_Regler"), ("S4", "Blad_Tabell")):
+        for r, bl in (("S1", "Blad_Tabell"), ("S2", "Blad_Schema"), ("S3", "Blad_Regler"), ("S4", "Blad_Tabell")):
             S.grupprum(f, r, bl)
-        r = "S5"; S.v(f, r, "Rack_01_Long", "Ö", -5.2); S.v(f, r, "CardboardBoxStack_01", "V", -6.2); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -3.3)
+        r = "S5"; S.v(f, r, "Forradshylla_Scen", "Ö", -5.2); S.v(f, r, "CardboardBoxStack_01", "V", -6.2); S.v(f, r, "CabinetMetal_01_grey_V2", "Ö", -3.3)
         r = "S6"; S.v(f, r, "Desk_01_short", "S", 8.5, bak=True, luft=.24); S.m(f, r, "ChairOffice_01", 8.5, -5.52, 180); S.o(f, r, "Computer_E_01_on", 8.95, -6.27, 10, .907); S.v(f, r, "Armchair_01", "Ö", -4.4); S.v(f, r, "Armchair_01", "Ö", -3.45); S.v(f, r, "PlantRoom_01", "V", -6.3); S.v(f, r, "Bokhylla_A", "V", -4.6); S.tavla(f, r, "SO_Tavla_Small_Dalahast", "Ö", -3.9, 1.7, krav=False)
         S.material(1)
         # -------------------------------------------------------------- våning 2
@@ -210,14 +210,14 @@ class Skola:
         for i, x in enumerate((8.1, 9.5, 10.9, 12.3)):
             S.v(f, r, "Sybord_" + "ABCA"[i], "N", x, bak=True, luft=4.94 - FRI)
         S.m(f, r, "Desk_01_short", 9.9, 2.45, 0); S.v(f, r, "Tygrullar", "Ö", 2.4); S.v(f, r, "Cupboard_01_F", "V", 3.55); S.tavla(f, r, "Blad_Slojd", "S", 11.0)
-        for r, bl in (("S1", "Blad_Regler"), ("S2", "Blad_Tabell"), ("S3", "Blad_Vatten"), ("S4", "Blad_Regler")):
+        for r, bl in (("S1", "Blad_Regler"), ("S2", "Blad_Tabell"), ("S3", "Blad_Grundamnen"), ("S4", "Blad_Regler")):
             S.grupprum(f, r, bl)
-        r = "S5"; S.v(f, r, "Rack_01_Long", "Ö", -5.2); S.v(f, r, "CardboardBox_06", "V", -6.2); S.v(f, r, "Bokhylla_B", "V", -4.4)
+        r = "S5"; S.v(f, r, "Forradshylla_Arkiv", "Ö", -5.2); S.v(f, r, "CardboardBox_06", "V", -6.2); S.v(f, r, "Bokhylla_B", "V", -4.4)
         r = "S6"; S.v(f, r, "Desk_01_short", "V", -5.7, bak=True); S.m(f, r, "ChairOffice_01", 7.8, -5.7, 270); S.v(f, r, "Desk_01_short", "Ö", -5.7, bak=True); S.m(f, r, "ChairOffice_01", 8.65, -5.7, 90); S.o(f, r, "Computer_E_01_on", 7.0, -6.1, 90, .907); S.v(f, r, "Bokhylla_A", "Ö", -4.1); S.v(f, r, "Bokhylla_B", "Ö", -3.1)
         S.o(2, "KL", "LampFluorescent_01", 20.84, -4.18, 0, 3.04); S.material(2); S.korridor()
 
     def material(self, f):
-        r = "MT"; self.v(f, r, "Rack_01_Long", "Ö", -4.9); self.v(f, r, "Bokhylla_" + "ABA"[f], "V", -4.4); self.v(f, r, ("CardboardBoxStack_01", "CardboardBox_06", "CardboardBoxStack_01")[f], "V", -6.3)
+        r = "MT"; self.v(f, r, "Forradshylla_" + ("Papper", "Bocker", "Bild")[f], "Ö", -4.9); self.v(f, r, "Bokhylla_" + "ABA"[f], "V", -4.4); self.v(f, r, ("CardboardBoxStack_01", "CardboardBox_06", "CardboardBoxStack_01")[f], "V", -6.3)
 
     def korridor(self):
         SK = [dict(N1="Klass1", N2="Klass2", N3="Klass3", N4="Expedition", N5="Matsal", N7="Klass5", N8="Klass6", KL="Klass4", S1="Skoterska", S3="Kopiering", S4="Lararrum", S6="Vaktmastare"),

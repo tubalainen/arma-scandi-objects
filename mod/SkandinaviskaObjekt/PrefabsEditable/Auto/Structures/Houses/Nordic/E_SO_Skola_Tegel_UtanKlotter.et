@@ -10631,16 +10631,16 @@ SCR_DestructibleBuildingEntity : "{F16614F5CD03EEE4}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "041519CC88DD5A7F"
+     ID "C2D21AEAC51D0076"
      components {
-      Hierarchy "{3C5B75A77E4A8FF1}" {
+      Hierarchy "{BB29F8A8C71505F3}" {
       }
      }
     }
     GenericEntity {
-     ID "294310C251C4B7E5"
+     ID "4FE0E221E42A32A7"
      components {
-      Hierarchy "{AB8F0DD5B4A0D3B5}" {
+      Hierarchy "{D496D01C685949BA}" {
       }
      }
     }
@@ -10785,9 +10785,9 @@ SCR_DestructibleBuildingEntity : "{F16614F5CD03EEE4}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "9C1EE742BDC05291"
+     ID "FE2184E90136317F"
      components {
-      Hierarchy "{3AF11C8CA288F83E}" {
+      Hierarchy "{80D7063C5B5CDD1E}" {
       }
      }
     }
@@ -11520,9 +11520,9 @@ SCR_DestructibleBuildingEntity : "{F16614F5CD03EEE4}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "52CE8FECB5CFDEB6"
+     ID "9BB706B1A84B1FC9"
      components {
-      Hierarchy "{17D92CDAB6E51913}" {
+      Hierarchy "{2C056C02DB4C8A24}" {
       }
      }
     }
@@ -11597,9 +11597,9 @@ SCR_DestructibleBuildingEntity : "{F16614F5CD03EEE4}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "3F6B18D543FBB905"
+     ID "78B9EA8FDC2C0E10"
      components {
-      Hierarchy "{FD6940F42A9DA8CD}" {
+      Hierarchy "{3E0B72C2B7C9D943}" {
       }
      }
     }
@@ -12255,9 +12255,9 @@ SCR_DestructibleBuildingEntity : "{F16614F5CD03EEE4}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "7C4D8D4684E1BD3C"
+     ID "56F75E379EB980EF"
      components {
-      Hierarchy "{1D4B535FDCAE7160}" {
+      Hierarchy "{1418D2DCA5D12199}" {
       }
      }
     }
@@ -12332,9 +12332,9 @@ SCR_DestructibleBuildingEntity : "{F16614F5CD03EEE4}Prefabs/Structures/Houses/No
      }
     }
     GenericEntity {
-     ID "D822B6A3293853C6"
+     ID "CBC20EACB5479562"
      components {
-      Hierarchy "{9CE028A974E355BD}" {
+      Hierarchy "{AA1573E4F64F4C5A}" {
       }
      }
     }
