@@ -109,11 +109,11 @@ MAILBOX = "{3AC9CDFE7E068E5E}Prefabs/Props/Services/Post/Mailbox_02.et"
 
 
 def house(rel: str, parent: str, mats: list[tuple[str, str]], key: str, ruin: str | None,
-          mailbox_at: str | None, extra: str = "") -> str:
+          mailbox_at: str | None, extra: str = "", dst: str = "5DA867F489292DF6") -> str:
     t = f'SCR_DestructibleBuildingEntity : "{parent}" {{\n ID "F0DBA538AC2A0552"\n components {{\n'
     t += '  MeshObject "{506EDA9D46FC6C06}" {\n' + assigns(mats, key) + "  }\n"
     if ruin:
-        t += ('  SCR_DestructibleBuildingComponent "{5DA867F489292DF6}" {\n   m_aEffects {\n'
+        t += ('  SCR_DestructibleBuildingComponent "{' + dst + '}" {\n   m_aEffects {\n'
               f'    SCR_TimedPrefab Prefab_Ruins_01 {{\n     m_sRuinsPrefab "{ruin}"\n    }}\n   }}\n  }}\n')
     t += " }\n"
     kids = extra
@@ -350,9 +350,16 @@ fh_ext = emat(A + "SO_FarmHouse_E_1L01_Ext1_Falu.emat", "MatPBRMulti", FH_WOOD,
 fh_mlod = emat(A + "SO_FarmHouse_E_1L01_EXT_MLOD_Falu.emat", "MatPBRBasic", FH_MLOD, {"Color": FALU_MLOD})
 fh_dbg = emat(A + "SO_FarmHouse_E_1L01_Ext1_Debug.emat", "MatPBRMulti", FH_WOOD,
               {f"Color_{k}": v for k, v in DEBUG.items()})
+# Ruinmodellen har husets eget fasadmaterial kvar på platsen Ext1, så samma .emat går på båda.
+fh_ruin_mlod = emat(A + "SO_FarmHouse_E_1L01_Ruin_MLOD_Falu.emat", "MatPBRBasic", "{8075EBCA2C25F2F1}Assets/Structures/Houses/Farm/FarmHouse_E_1L01/Data/FarmHouse_E_1L01_Ruin_wood_MLOD.emat", {"Color": FALU_MLOD})
+fh_ruin = write(P + "Dst/SO_FarmHouse_E_1L01_Ruin_Falu.et", (
+    'StaticModelEntity : "{AE32E09A3E9BD8E5}Prefabs/Structures/Houses/Farm/FarmHouse_E_1L01/Dst/FarmHouse_E_1L01_Ruin.et" {\n'
+    ' ID "5CAE9B8BF56E4173"\n components {\n  MeshObject "{5CAE9B8B9983D35F}" {\n'
+    + assigns([("FarmHouse_E_1L01_Ext1", fh_ext), ("FarmHouse_E_1L01_Ruin_MLOD", fh_ruin_mlod)], "fhruin")
+    + "  }\n }\n}\n"), "EntityPrefabResourceClass")
 fh_falu = house(P + "SO_FarmHouse_E_1L01_Falu.et", FH_PREFAB,
                 [("FarmHouse_E_1L01_Ext1", fh_ext), ("FarmHouse_E_1L01_EXT_MLOD", fh_mlod)],
-                "fhfalu", None, None, FH_FURN + utat.BONDGARD)
+                "fhfalu", fh_ruin, None, FH_FURN + utat.BONDGARD, "5F24D63EFE3057AA")
 fh_debug = house(P + "SO_FarmHouse_E_1L01_Debug.et", FH_PREFAB,
                  [("FarmHouse_E_1L01_Ext1", fh_dbg)], "fhdbg", None, None, FH_FURN)
 

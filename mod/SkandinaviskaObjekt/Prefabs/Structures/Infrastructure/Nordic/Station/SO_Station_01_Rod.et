@@ -9,5 +9,12 @@ SCR_DestructibleBuildingEntity : "{49B10C32EF765876}Prefabs/Structures/Infrastru
  }
 }
   }
+  SCR_DestructibleBuildingComponent "{6D6A50C626A29F13}" {
+   m_aEffects {
+    SCR_TimedPrefab Prefab_Ruins_01 {
+     m_sRuinsPrefab "{13E793256013566D}Prefabs/Structures/Infrastructure/Nordic/Station/Dst/SO_Station_01_Rod_Ruin.et"
+    }
+   }
+  }
  }
 }

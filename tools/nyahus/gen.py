@@ -341,7 +341,8 @@ class Hus:
             for t in reversed(s.kedja(p)):
                 idn.update({m[2]: m[1] for m in re.finditer(r'MaterialAssignClass "\{(\w+)\}" \{\s+SourceMaterial "([^"]+)"', t)}); m = re.search(r'^  MeshObject "\{(\w+)\}"', t, re.M); comp = m[1] if m else comp
             finns = V.data(next(m[1] for t in s.kedja(p) if (m := re.search(r'^  MeshObject .*?Object "\{\w+\}([^"]+)"', t, re.S | re.M))))
-            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if a.encode() + b"\0" in finns)
+            plats = [x.decode("latin1") for x in re.findall(rb"([^\0]+)\0\{[0-9A-F]{16}\}[^\0]+?\.emat", finns)]; heter = lambda a: next((x for x in plats if x == a or x.endswith("/" + a)), None)     # en del platser heter hela sökvägen
+            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(heter(a)) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{heter(a)}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if heter(a))
             return f'{tab}MeshObject "{{{comp}}}" {{\n{tab} Materials {{\n{rad}{tab} }}\n{tab}}}\n' if rad else ""
 
         def slit(n, key, tab):

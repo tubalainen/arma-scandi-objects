@@ -1136,8 +1136,8 @@
   "ursprung": "MatPBRMulti {\n Color_1 0.108 0.182 0.118 1\n BCR_1 \"{BC9A8DF1F2EDD684}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_BCR.edds\"\n NMO_1 \"{844236632B9A841A}Assets/_SharedData/Wood/ST_WoodPlain_Clean_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{CB812BD1229871AD}\" {\n  TilingU 1\n  TilingV 1\n }\n Roughness_1 1.35\n Metalness_1 0\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTraSliten.emat": {
-  "efter": "59e3b61bc1c805eb1bfa85aa309db0e4",
-  "ursprung": "MatPBRMulti {\n Color_1 0.2 0.285 0.195 1\n BCR_1 \"{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds\"\n NMO_1 \"{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{DDDB90DA4C880F67}\" {\n  TilingU 1\n  TilingV 1\n }\n Roughness_1 1.15\n Metalness_1 0\n}\n"
+  "efter": "cbebe51481fbaa9de7c6566253edce27",
+  "ursprung": "MatPBRMulti {\n Color_1 0.26 0.3705 0.2535 1\n BCR_1 \"{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds\"\n NMO_1 \"{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds\"\n UVTransform_1 MatUVTransform \"{02A9CAB118C59F9E}\" {\n  TilingU 1\n  TilingV 1\n }\n Roughness_1 1.15\n Metalness_1 0\n UVSrcGlobalMaps \"UV set 2\"\n GlobalMCRMap \"{9A31378D1A7604DE}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Park_MCR.edds\"\n OverlayBlackPower 1\n OverlayWhitePower 0\n MaskMap \"{E2BBC57268412E49}Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_Park_MASK.edds\"\n Enabled_2 1\n Color_2 1.092 1.04 0.988 1\n BCR_2 \"{12F7DB7333E60620}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_BCR.edds\"\n NMO_2 \"{6E8CE1807D694599}Assets/_SharedData/Wood/ST_WoodPlain_Rough_01_NMO.edds\"\n UVTransform_2 MatUVTransform \"{78DAC575F5403B89}\" {\n  TilingU 1\n  TilingV 1\n }\n MaskSharpness_2 2\n Metalness_2 0\n Enabled_3 1\n Color_3 0.442 0.546 0.351 1\n BCR_3 \"{EF0F038286F1C5A2}Assets/_SharedData/Moss/ST_Moss_Green_01_BCR.edds\"\n NMO_3 \"{D7D7B8105F86973C}Assets/_SharedData/Moss/ST_Moss_Green_01_NMO.edds\"\n UVTransform_3 MatUVTransform \"{52ADA3C343B6537F}\" {\n  TilingU 2\n  TilingV 2\n }\n MaskSharpness_3 2\n Metalness_3 0\n}\n"
  },
  "Assets/Structures/Cultural/Nordic/Miljo/Data/SO_Miljo_SoffaTra_Park.emat": {
   "efter": "21b43ba7270d843ede8505a9a7d52c87",
@@ -1350,6 +1350,10 @@
  "Assets/Structures/Houses/Nordic/Falu/Data/SO_FarmHouse_E_1L01_Ext1_Falu.emat": {
   "efter": "0553e181654b2bd5046eb448e8716dae",
   "ursprung": "MatPBRMulti : \"{3AF7F26E53E5224E}Assets/Structures/Houses/Farm/FarmHouse_E_1L01/Data/FarmHouse_E_1L01_Ext1_wood.emat\" {\n Color_1 0.42 0.1 0.07 1\n Color_2 0.42 0.1 0.07 1\n Color_3 1 1 1 1\n}\n"
+ },
+ "Assets/Structures/Houses/Nordic/Falu/Data/SO_FarmHouse_E_1L01_Ruin_MLOD_Falu.emat": {
+  "efter": "d75451da1d53650dfb451773f3e060ce",
+  "ursprung": "MatPBRBasic : \"{8075EBCA2C25F2F1}Assets/Structures/Houses/Farm/FarmHouse_E_1L01/Data/FarmHouse_E_1L01_Ruin_wood_MLOD.emat\" {\n Color 0.85 0.32 0.26 1\n}\n"
  },
  "Assets/Structures/Houses/Nordic/Falu/Data/SO_House_Wooden_E_1I01_EXT_Falu.emat": {
   "efter": "d71f7c87359e752830255d0d81d23005",

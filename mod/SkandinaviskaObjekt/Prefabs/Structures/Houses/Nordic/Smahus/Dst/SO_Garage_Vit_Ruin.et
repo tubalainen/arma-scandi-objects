@@ -11,6 +11,10 @@ StaticModelEntity : "{3ABBC2184F70ED6B}Prefabs/Structures/Houses/Garage/Garage_E
      SourceMaterial "Garage_E_01_Ruin_MLOD"
      AssignedMaterial "{5518C005F0CA9DE1}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Ruin_MLOD.emat"
     }
+    MaterialAssignClass "{0963200799A67792}" {
+     SourceMaterial "Garage_E_01_multi03"
+     AssignedMaterial "{DFD1A328752EF89B}Assets/Structures/Houses/Nordic/Smahus/Data/SO_garage_vit_Door.emat"
+    }
    }
   }
  }

@@ -121,7 +121,7 @@ SCR_DestructibleBuildingEntity : "{ED6901CF01CD7360}Prefabs/Structures/Industria
     MeshObject "{61B367470698533A}" {
      Materials {
       MaterialAssignClass "{0A2CBF07A4BB70F2}" {
-       SourceMaterial "Doors_Village_E"
+       SourceMaterial "Assets/Structures/BuildingsParts/Doors/Data/Doors_Village_E"
        AssignedMaterial "{9C2D7C3EDBC8BDE9}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Dorr_Gron.emat"
       }
       MaterialAssignClass "{6991C6434A014C22}" {
@@ -169,7 +169,7 @@ SCR_DestructibleBuildingEntity : "{ED6901CF01CD7360}Prefabs/Structures/Industria
     MeshObject "{61B367470698533A}" {
      Materials {
       MaterialAssignClass "{0A2CBF07A4BB70F2}" {
-       SourceMaterial "Doors_Village_E"
+       SourceMaterial "Assets/Structures/BuildingsParts/Doors/Data/Doors_Village_E"
        AssignedMaterial "{9C2D7C3EDBC8BDE9}Assets/Structures/Houses/Nordic/Verk/Data/SO_Verk_Dorr_Gron.emat"
       }
       MaterialAssignClass "{6991C6434A014C22}" {
