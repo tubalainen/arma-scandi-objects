@@ -120,6 +120,9 @@ def grafikkort(s):
         p.get_devices(); valda = [d for d in p.devices if d.type == typ]
         for d in p.devices: d.use = d.type == typ
         if valda: break
+    if os.environ.get("NYAHUS_CPU"):                                                  # grafikkortet används till annat (spelet är igång): några få trådar med låg prioritet
+        import ctypes
+        valda = []; s.render.threads_mode, s.render.threads = "FIXED", int(os.environ["NYAHUS_CPU"]); ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
     s.cycles.device = "GPU" if valda else "CPU"
     if os.environ.get("NYAHUS_FORE") != "1": s.cycles.denoising_use_gpu = bool(valda); s.render.use_persistent_data = True
     print("ENHET", s.render.engine, p.compute_device_type, s.cycles.device, "på:", [d.name for d in p.devices if d.use], "brus:", s.cycles.denoiser, "kort" if s.cycles.denoising_use_gpu else "processor", "kvar mellan bilder:", s.render.use_persistent_data, flush=True)
