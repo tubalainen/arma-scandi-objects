@@ -2,7 +2,7 @@ r"""Workbench-prov av tre förbättringar: ärende 80 (ruinernas material), 57 (
 
     python tools\miljo\prov_forb.py <arbetsträd> torr  <steg,...>             bygger provaddonet och planen, ingen Workbench
     python tools\miljo\prov_forb.py <arbetsträd> slot  <steg,...> <minuter>   egen rad i kön (miljövariabeln KONAMN), sedan stegen under ett lås
-Steg: ruin, mpr80 | fore57, import, efter57 | import, lykta, mpr91. import bygger om de .fbx som grenen har ändrat mot main. Bygger på tools\feedback\run_wb.py i samma träd."""
+Steg: ruin, mpr80 | import, station | fore57, import, efter57 | import, lykta, mpr91. import bygger om de .fbx som grenen har ändrat mot main. Bygger på tools\feedback\run_wb.py i samma träd."""
 import json, os, re, subprocess, sys, time
 from pathlib import Path
 TRA = Path(sys.argv[1]).resolve(); sys.dont_write_bytecode = True
@@ -40,6 +40,8 @@ for k, (n, D, v) in DORR.items():
 for k in ("s1", "s2"):
     ruin += vy(k, f"b_{k}_hel", "1.0 1.2 1.9 0 .45 0", 5000) + vy(k, f"b_{k}_nara", ".55 .85 .75 .2 .45 0") + vy(k, f"b_{k}_bak", "-.9 1.1 -1.5 0 .5 0")
 prov.STEG["ruin"] = {"plats": [f"{k} {n} 0.5 205 {r}" for k, (n, r, _) in RUIN.items()] + [f"{k} {n} 0.5 205 12" for k, (n, *_) in DORR.items()] + ["s1 Parksoffa_01_Sliten 0.5 205 5", "s2 Parksoffa_01 0.5 205 5"], "plan": ["3000 vader Clear"] + ruin}
+SV = {**RUIN["station"][2], "nara2": "-9 1.8 13 -4 1.2 2", "ovan": "10 9 16 0 1 0", "mitt": "3 2.6 9 4 2.2 -4", "bak2": "-6 3 -11 0 1.5 0", "bak3": "8 3 -11 4 1.5 0"}      # stationen igen utan de svävande bitarna, när röken har lagt sig
+prov.STEG["station"] = {"plats": ["station Station_01_Rod 0.5 205 24"], "plan": ["3000 vader Clear"] + vy("station", "s_fore", SV["fram"], 6000, "kamv") + ["300 riv station", "60000 kvar station rivet", "300 ruiner station"] + [r for s, v in SV.items() for r in vy("station", f"s_{s}", v, cmd="kamv")]}
 prov.STEG["mpr80"] = {"plats": [f"{k} {n} 0.5 205 12" for k, (n, *_) in RUIN.items()], "plan": []}
 
 # ---- ärende 57: samma kameror framifrån som i de gamla proven
