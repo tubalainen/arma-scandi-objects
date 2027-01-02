@@ -19,7 +19,7 @@ imod = lambda rel: re.search(r'Name "([^"]+)"', (MOD / (rel + ".meta")).read_tex
 van = lambda rel: V.data(rel).decode("utf-8").replace("\r", "")
 EP = "EntityPrefabResourceClass"
 f3 = lambda v: " ".join(f"{x:.3f}".rstrip("0").rstrip(".") if abs(x) > 5e-4 else "0" for x in v)
-MAPP = {"Bst": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakt": "jakt"}
+MAPP = {"Bst": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakt": "jakt", "Loge": "loge"}
 YTOR = {}                                                                            # materialets hela tabell: Bst_tegel -> rad
 STYRKA, GUIDS = {}, {}
 for pre, d in MAPP.items():
@@ -36,7 +36,7 @@ def ref(p):
     return f"{{{R[p]}}}{p}" if p in R else imod(p)
 
 
-INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_tputs", "Bst_tband", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat")
+INOMHUS = ("Nat_nbrost", "Bst_puts", "Bst_tputs", "Bst_tband", "Bst_element", "Stad_ptapet", "Fyr_finne", "Nat_ninne", "Nat_nskap", "Verk_vinne", "Verk_vslat", "Loge_linne", "Loge_lgolv")
 
 
 def dov(c, tx):
@@ -66,7 +66,7 @@ class Hus:
         s.namn, s.H = namn, HERE / namn; sys.path.insert(0, str(s.H)); s.c = c = importlib.import_module("spel"); s.plan = getattr(c, "plan", None)
         s.pre, s.A, s.P, s.IN = c.PRE, c.A, c.P, T / f"spel/{namn}/in"; s.GF = s.H / "guids.json"; s.G = json.loads(s.GF.read_text()); s.SLOT = json.loads((F / "mats.json").read_text())
         s.INFO = {k[len(s.pre) + 1:]: v for k, v in ALLT.items() if k.startswith(s.pre + "_") and (F / f"SO_{k}.fbx").exists() and not any(fnmatch(k, f"{s.pre}_{b}") for b in getattr(c, "EJ", ()))}; s.MATT = {}
-        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Fsk)_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
+        for n, v in s.INFO.items(): v["mats"] = sorted({m.decode() for m in re.findall(rb"SO_(?:Bst|Stad|Nat|Fyr|Verk|Jakt|Loge|Fsk)_[A-Za-z_0-9]+?_[0-9A-F]{16}", (F / f"SO_{s.pre}_{n}.fbx").read_bytes())}); assert v["mats"], n                # facit är modellen själv: saknas ett material här lägger Workbench dit ett vitt
 
     gid = lambda s, k: s.G.setdefault(k, secrets.token_hex(8).upper())
     egen = lambda s, r: f"{{{s.gid(r)}}}{r}"
@@ -147,9 +147,9 @@ class Hus:
 
     def smuts(s, mud, dirt, c=(.16, .15, .13)): f = lambda m: " ".join(f"{x * m:.4g}" for x in c) + " 1"; return {"MudOpacity": mud, "MudColor": f(1), "DirtOpacity": dirt, "DirtColor": f(.8)}
 
-    def dorrfarg(s, namn, fil, k, malat=(1, 2, 3)):
-        """Spelets dörrmaterial med vår färg i de målade lagren; beslagen i lager 4 är kvar."""
-        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i in malat and i == 1 or i in malat and f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15})
+    def dorrfarg(s, namn, fil, k, malat=(1, 2, 3), farg=False):
+        """Spelets dörrmaterial med vår färg i de målade lagren; beslagen i lager 4 är kvar. farg: även färgytans bild, när spelets omålade trä annars mörkar kulören."""
+        c = dov(YTOR[k][1], YTOR[k][0]); t = van(fil); return s.arv(f"{s.A}/Data/SO_{s.pre}_{namn}.emat", fil, {**{f"Color_{i}": " ".join(f"{x * q:.4g}" for x in c) + " 1" for i, q in ((1, 1), (2, 1.05), (3, .95)) if i in malat and i == 1 or i in malat and f" Color_{i} " in t}, "MudOpacity": .2, "DirtOpacity": .15, **({f"BCR_{i}": f'"{ref(YTOR[k][0] + "_BCR.edds")}"' for i in malat} if farg else {})})
 
     # ------------------------------------------------------------ modeller och delar
     def modeller(s):
@@ -341,7 +341,7 @@ class Hus:
             for t in reversed(s.kedja(p)):
                 idn.update({m[2]: m[1] for m in re.finditer(r'MaterialAssignClass "\{(\w+)\}" \{\s+SourceMaterial "([^"]+)"', t)}); m = re.search(r'^  MeshObject "\{(\w+)\}"', t, re.M); comp = m[1] if m else comp
             finns = V.data(next(m[1] for t in s.kedja(p) if (m := re.search(r'^  MeshObject .*?Object "\{\w+\}([^"]+)"', t, re.S | re.M))))
-            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if a.encode() + b"\0" in finns)
+            rad = "".join(f'{tab}  MaterialAssignClass "{{{idn.get(a) or s.gid(key + a)}}}" {{\n{tab}   SourceMaterial "{a}"\n{tab}   AssignedMaterial "{m}"\n{tab}  }}\n' for a, m in mat.items() if finns.count(a.encode() + b"\0") > sum(finns.count(q.encode() + b"\0") for q in mat if q.endswith("/" + a)))
             return f'{tab}MeshObject "{{{comp}}}" {{\n{tab} Materials {{\n{rad}{tab} }}\n{tab}}}\n' if rad else ""
 
         def slit(n, key, tab):
@@ -360,6 +360,7 @@ class Hus:
         return f"{tab}Materials {{\n" + "".join(f'{tab} MaterialAssignClass "{{{s.gid(key + a)}}}" {{\n{tab}  SourceMaterial "{a}"\n{tab}  AssignedMaterial "{m}"\n{tab} }}\n' for a, m in par.items()) + f"{tab}}}\n"
 
     def ruin(s, namn, far, mat, kids=""):
+        finns = V.data(next(m[1] for t in s.kedja(far) if (m := re.search(r'^  MeshObject .*?Object "\{\w+\}([^"]+)"', t, re.S | re.M)))); fel = [k for k in mat if k.encode() + b"\0" not in finns]; assert not fel, ("ruinens modell saknar", fel)
         return s.ut(f"{s.P}/Delar/{namn}_Ruin.et", f'StaticModelEntity : "{ref(far)}" {{\n ID "5CAE9B8BF56E4173"\n components {{\n  MeshObject "{{5CAE9B8B9983D35F}}" {{\n{s.assigns(mat, "ruin:" + namn)}  }}\n }}\n' + (f" {{\n{kids} }}\n" if kids else "") + "}\n")
 
     def hus(s, namn, far, mat, komp, ruin, inne, kids, lador=(), matt=None, helt=False, extra=""):
