@@ -12,10 +12,13 @@ TITEL = {"SO_Brandstation_01": "Brandstation (fire station)", "SO_Stadshus_01": 
          "SO_Natstation_02": "Transformatorstation, putsat torn (transformer tower, plaster)", "SO_Stallverk_01": "Ställverk, långt (switchgear building, long)", "SO_Stallverk_02": "Ställverk med torn (switchgear building, tower)", "SO_Fyr_01": "Fyr, Tärnholmen (lighthouse, tall)",
          "SO_Fyr_02": "Fyr, Kråkskär (lighthouse, medium)", "SO_Fyr_03": "Fyr, Måsklippan (lighthouse, slim)", "SO_Fyr_04": "Fyr, Lillhällan (light beacon)", "SO_Verkstad_01": "Bilverkstad (car workshop)", "SO_Verkstad_02": "Däckhotell, garage (tyre storage)",
          "SO_Verkstad_03": "Mekanisk verkstad (metal workshop)", "SO_Jakttorn_01": "Jakttorn, pass 7 (hunting tower)", "SO_Jakttorn_02": "Jakttorn med tak, pass 12 (hunting tower, roofed)"}
+sys.path += [str(Path(__file__).resolve().parents[1] / d) for d in ("gm", "skyltar")]
+import gm_objekt, skyltnamn  # noqa: E402,E401
+TITEL |= {n: t for n, t in gm_objekt.NAMN.items() if n.startswith(("SO_Loge_", "SO_Mansard_", "SO_Enplansvilla_"))} | skyltnamn.TITEL
 
 
-MAPPAR = {"Brandstation": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakttorn": "jakt"}
-agare = lambda r: next((h for m, h in MAPPAR.items() if f"/Nordic/{m}/" in "/" + Path(r).as_posix() + "/"), None)
+MAPPAR = {"Brandstation": "brand", "Stad": "stad", "Nat": "nat", "Fyr": "fyr", "Verk": "verkstad", "Jakttorn": "jakt", "Loge": "loge", "Mansard": "mansard", "Enplansvilla": "enplan"}
+agare = lambda r: "skyltar" if "/Signs/Nordic/" in "/" + Path(r).as_posix() else next((h for m, h in MAPPAR.items() if f"/Nordic/{m}/" in "/" + Path(r).as_posix() + "/"), None)
 
 
 def filer():
@@ -27,7 +30,7 @@ def filer():
             r = f.relative_to(IN)
             if not f.is_file(): continue
             if agare(r) is None: assert h != hus, f"ingen ägare: {r}"
-            if agare(r) != hus: continue
+            if agare(r) != hus and (h != hus or (R.MOD / r).exists()): continue          # nytt material i en äldre hustyps mapp följer med huset som behöver det
             for q in ([r.with_name(r.stem + s) for s in SLUT[r.suffix]] if r.suffix in SLUT else [r]): ut.setdefault(q, SRC / q)
     ut.update({f.relative_to(R.SRC): f for f in (R.SRC / "UI").rglob("*") if f.is_file()}); return ut
 
@@ -39,7 +42,7 @@ def main():
         if not k.exists(): continue
         if not m.exists() or m.read_bytes() != k.read_bytes(): m.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(k, m); n += 1; byte += k.stat().st_size
     gor = R.gor_e.gor; bild = lambda x: next((re.search(r'Name "([^"]+)"', f.read_text(encoding="utf-8"))[1] for f in (R.SRC / "UI").rglob(f"{x}.edds.meta")), "")
-    R.gor_e.gor = lambda res, t, tema, b, *a: gor(res, TITEL[t], tema, bild(t), *a); E = R.e_filer(MOD); R.gor_e.gor = gor
+    R.gor_e.gor = lambda res, t, tema, b, *a: gor(res, TITEL[t], "112" if hus == "skyltar" else tema, bild(t), *a); E = R.e_filer(MOD); R.gor_e.gor = gor
     egna = {r.as_posix() for r in L}; andra = set()
     for r in L:                                                     # allt som pekas ut ska finnas i spelet, i modden eller bland husets egna filer
         if r.suffix in (".et", ".emat") or r.name.endswith(".xob.meta"):

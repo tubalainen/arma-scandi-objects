@@ -96,6 +96,10 @@ NAMN = {
  "SO_Verkstad_02": "Däckhotell, garage (tyre storage)",
  "SO_Verkstad_03": "Mekanisk verkstad (metal workshop)",
  "SO_Jakttorn_01": "Jakttorn, pass 7 (hunting tower)",
+ "SO_Loge_01": "Loge, röd (hay barn, red)",
+ "SO_Mansard_01_Rod": "Hus med brutet tak, rött (mansard house, red)", "SO_Mansard_01_Gul": "Hus med brutet tak, gult (mansard house, yellow)", "SO_Mansard_01_Vit": "Hus med brutet tak, vitt (mansard house, white)",
+ "SO_Enplansvilla_01_TegelRod": "Enplansvilla, rött tegel (bungalow, red brick)", "SO_Enplansvilla_01_TegelGul": "Enplansvilla, gult tegel (bungalow, yellow brick)", "SO_Enplansvilla_01_TegelVit": "Enplansvilla, vitt tegel (bungalow, white brick)",
+ "SO_Enplansvilla_01_TraGron": "Enplansvilla, grön träpanel (bungalow, green wood)", "SO_Enplansvilla_01_TraGul": "Enplansvilla, gul träpanel (bungalow, yellow wood)",
  "SO_Jakttorn_02": "Jakttorn med tak, pass 12 (hunting tower, roofed)",
 }
 MOTIV = {
@@ -122,10 +126,14 @@ HELA = {
  "Inbrott": "Polisen, grannsamverkan (burglary, Swedish)",
 }
 sys.path.append(str(ROOT / "tools/forskola"))
-from namn import NAMN as FORSKOLA  # noqa: E402
+from skyltnamn import NAMN as FORSKOLA  # noqa: E402
 # lösa delar som också ska gå att placera (ägaren 2026-12-22: "alla typer av objekt allt från hus/fastigheter till tavlor").
 # mapp: (tema, typ, {prefab: namn}); framsidan är lokal +Z
+sys.path.append(str(ROOT / "tools/skyltar"))          # sist: mappen har en egen gen.py
+from skyltnamn import TITEL as SKYLTAR  # noqa: E402
+
 DELAR = {
+ "Structures/Signs/Nordic": (112, "sak", SKYLTAR),
  "Props/Nordic/Moraklocka": (105, "sak", {
   "SO_Moraklocka_Bla": "Moraklocka, blå (Mora clock, blue)", "SO_Moraklocka_Gra": "Moraklocka, grå (Mora clock, grey)",
   "SO_Moraklocka_Rod": "Moraklocka, röd (Mora clock, red)"}),

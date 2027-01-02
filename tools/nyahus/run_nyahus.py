@@ -6,14 +6,15 @@ Steget meny = Game Masters menybilder ur ute, mp = server med två klienter (mp.
 import hashlib, importlib, json, os, re, shutil, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.dont_write_bytecode = True
-sys.path[:0] = [str(ROOT / "tools/miljo"), str(HERE), str(HERE / sys.argv[1])]
+HUSM = next(d / sys.argv[1] for d in (HERE, HERE.parent) if (d / sys.argv[1]).is_dir())          # skyltserien ligger i tools\skyltar
+sys.path[:0] = [str(ROOT / "tools/miljo"), str(HERE), str(HUSM)]
 import run_miljo as K, gen  # noqa: E401,E402
-import prov  # noqa: E402
+prov = importlib.import_module("wbprov" if (HUSM / "wbprov.py").exists() else "prov")          # i mansard och enplan är prov.py möbleringens mätning
 MOD, skriv, gor_e, NAMN = K.MOD, K.skriv, K.gor_e, sys.argv[1]
 TMP = K.TMP = ROOT / f".tmp/nyahus/spel/{NAMN}"; IN = K.IN = TMP / "in"; SRC = K.SRC = TMP / "addons/SO_MiljoProv"
 K.SESSION = K.M.SESSION = "nordic-nyahus"
 K.GUID, K.VARLD, K.A, K.PACKAD = "5A07E57A11D1E000", "5A07E57A11D1E001", importlib.import_module("spel").A, MOD.parent
-K.VISA = r"\[SO\] MI (?!shot|KOMP)|SCRIPT +\(E\)|Hierarchy cannot|SO_(Bst|Stad|Nat|Fyr|Verk|Jakt|Brandstation)|RplCreationError"
+K.VISA = r"\[SO\] MI (?!shot|KOMP)|SCRIPT +\(E\)|Hierarchy cannot|SO_(Loge|Man|Enp|Mansard|Enplansvilla|Vagskylt|Bst|Stad|Nat|Fyr|Verk|Jakt|Brandstation)|RplCreationError"
 RADER = [r.split("|") for r in (TMP / "matt_rader.txt").read_text(encoding="utf-8").splitlines()]
 kort = lambda n: n.replace("SO_", "")
 
@@ -96,7 +97,7 @@ def bygg(steg):
     if steg == "mp": import mp; c = mp.gor(c)
     if steg == "prob": import prob; c = prob.gor(c, SRC, IN, MOD, skriv, *prov.PROB)
     skriv(SRC / "Scripts/Game/SO_ForskProv.c", c.replace("QueryEntitiesBySphere(s_aPos[i], 5, Samla)", "QueryEntitiesBySphere(s_aPos[i], 17, Samla)"))
-    k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = re.search(r'Parent "([^"]+)"', K.ren(MOD / "Worlds/SO_Test_GM.ent"))[1]
+    k = "".join(f"  ENTResourceClass {c}{'' if c == 'PC' else ' : PC'} {{\n  }}\n" for c in ("PC", "XBOX_ONE", "XBOX_SERIES", "PS4", "PS5", "HEADLESS")); gm = "{77C41EA429B6AC35}worlds/GameMaster/GM_Arland.ent"
     skriv(SRC / "Worlds/SO_Miljo.ent", f'SubScene {{\n Parent "{gm}"\n}}\n'); skriv(SRC / "Worlds/SO_Miljo.ent.meta", f'MetaFileClass {{\n Name "{{{K.VARLD}}}Worlds/SO_Miljo.ent"\n Configurations {{\n{k} }}\n}}\n'); skriv(SRC / "Worlds/SO_Miljo_Layers/default.layer", ""); K.gproj(True)
     L = ["14000 ut", "1500 tid 14.5"] + ([] if steg == "mp" else prov.plan(steg)); skriv(TMP / "plan.txt", "\n".join(L) + "\n"); print("provaddon", steg, len(L), "steg", round(sum(int(p.split()[0]) for p in L) / 1000), "s", flush=True); return True
 
@@ -200,7 +201,8 @@ def importera():
 
 def spel(steg):
     bygg(steg); ok = K.spel(rensa=False); shutil.copyfile(TMP / "wb_park.log", TMP / f"{steg}.log"); fel = re.findall(r"\[SO\] MI (FEL .*)", (TMP / f"{steg}.log").read_text(encoding="utf-8", errors="replace")); print(steg, len(fel), "fel", fel[:5], flush=True)
-    if steg == "ga" and ok: import ga; ga.jamfor(prov, TMP / "wb/profile/profile")
+    if steg == "ga" and ok:
+        import ga; prof = TMP / "wb/profile/profile"; ok = prov.ga_koll(prov, prof) if hasattr(prov, "ga_koll") else ga.jamfor(prov, prof) is None
     return ok and not fel
 
 
@@ -208,9 +210,9 @@ def kor_mp():
     import mp; bygg("mp"); return mp.kor(K, TMP)
 
 
-FRAM = {"brand": ["u_fram"], "stad": ["u_b_fram", "u_k_fram"], "nat": [f"u_{x}_fram" for x in "trsn"], "fyr": [f"u_{x}_fram" for x in "msob"], "verkstad": [f"u_{x}_fram" for x in "mgw"], "jakt": ["u_a_fram", "u_d_fram"]}
+FRAM = {"brand": ["u_fram"], "stad": ["u_b_fram", "u_k_fram"], "nat": [f"u_{x}_fram" for x in "trsn"], "fyr": [f"u_{x}_fram" for x in "msob"], "verkstad": [f"u_{x}_fram" for x in "mgw"], "jakt": ["u_a_fram", "u_d_fram"], "loge": ["u_l_fram"], "mansard": [f"u_{x}_fram" for x in "rgv"], "enplan": [f"u_{x}_fram" for x in "rgwtu"]}
 UTSNITT = {"brand": [(.49, .44, .60)], "stad": [(.49, .42, .70), (.50, .42, .70)], "nat": [(.50, .50, .62), (.51, .50, .62), (.545, .46, .78), (.53, .48, .64)], "fyr": [(.50, .47, .62), (.50, .50, .58), (.50, .50, .62), (.50, .49, .58)],
-           "verkstad": [(.50, .48, .60), (.47, .45, .56), (.465, .48, .56)], "jakt": [(.50, .50, .56)] * 2}            # menybildens mitt och höjd som andelar av 4:3-bilden
+           "verkstad": [(.50, .48, .60), (.47, .45, .56), (.465, .48, .56)], "jakt": [(.50, .50, .56)] * 2, "loge": [(.50, .48, .62)], "mansard": [(.50, .48, .62)] * 3, "enplan": [(.50, .49, .62)] * 5}            # menybildens mitt och höjd som andelar av 4:3-bilden
 
 
 def meny():
@@ -219,7 +221,7 @@ def meny():
     import subprocess
     sys.path[:0] = [str(ROOT / "tools/gm"), str(ROOT / ".tmp/nyahus")]; import bildmeta          # importklass med färgrymd (#48, PR 52): i tools/gm när den är inne i main, tills dess en kopia i .tmp/nyahus
     d = bildmeta.REL; L = []
-    for v, s, u in zip(RADER, FRAM[NAMN], UTSNITT[NAMN], strict=True):
+    for v, s, u in zip(RADER, FRAM.get(NAMN) or ["u_" + kort(Path(r[1]).stem) for r in RADER], UTSNITT.get(NAMN) or [(.50, .46, .62)] * len(RADER), strict=True):
         n = Path(v[1].split("}")[1]).stem; im = Image.open(TMP / f"shots/{s}.png").convert("RGB"); x0, y0, x1, y1 = K.VY; assert im.size == K.FONSTER, im.size
         h = y1 - y0; br, m = h * 4 // 3, (x0 + x1) // 2; p = SRC / d / f"{n}.tif"; p.parent.mkdir(parents=True, exist_ok=True); im.crop((X := round(m - br / 2 + br * (u[0] - u[2] / 2)), Y := round(y0 + h * (u[1] - u[2] / 2)), X + round(br * u[2]), Y + round(h * u[2]))).resize((400, 300), Image.LANCZOS).save(p); L.append(p)
         bildmeta.meta(p, guid=K.gid("BILD" + n)); p.with_suffix(".edds").unlink(missing_ok=True)

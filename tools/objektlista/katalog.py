@@ -11,6 +11,10 @@ trappa  True om entrén har trappsteg ute
 grupp   prefabs med samma mått som kan bytas mot varandra (varianter)
 status  speltestad | delvis | bilder | otestad      bevis = vad som faktiskt är sett, och när
 """
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[1] / "skyltar"))          # sist: mappen har en egen gen.py
+from skyltnamn import NAMN as SKYLTNAMN  # noqa: E402
 V = "vanilla-huset det bygger på (generatorns mätning)"
 S = "byggskriptet"
 SMA = dict(status="bilder", bevis="Bilder i Workbench 2026-12-21. Inte provad i spelet, raset inte sett.")
@@ -26,6 +30,7 @@ OBJ = dict(kat="objekt", lm=[], golv=0.0, golv_kalla=S, trappa=False, **NY)
 MILJO = "Provad i Workbench på 0, 8 och 15 graders lutning och med server och två klienter 2026-12-29."
 MILJO3 = "Provad av skript i Workbench och med server och en klient i taget 2026-12-31."
 NYH = dict(status="skript", bevis="Provad i Workbench och med server och två klienter 2026-12-30: dörrar, sen anslutning och rivning.")
+SFPE = dict(status="otestad", bevis="Byggd 2027-01-01, inte provad i Workbench än.")
 KATALOG = {
     # bostäder
     "SO_House_Wooden_E_1I01_Falu": dict(namn="Trähus, falurött", kat="Building_House", osm=["building=detached", "building=house", "building=cabin"],
@@ -243,6 +248,13 @@ KATALOG = {
     **{f"SO_Verkstad_{n}": dict(namn=t, kat="Building_Industrial", osm=o, lm=["Industri"], front=0, golv=g, golv_kalla=S, trappa=None, **NYH) for n, t, o, g in (
         ("01", "Bilverkstad", ["shop=car_repair"], 0.19), ("02", "Däckhotell, garage", ["shop=tyres"], 0.19), ("03", "Mekanisk verkstad", ["craft=metal_construction", "building=workshop"], 0.50))},
     **{f"SO_Jakttorn_{n}": dict(OBJ, namn="Jakttorn" + t, osm=["amenity=hunting_stand"], front=0, golv_kalla="står på marken", **NYH) for n, t in (("01", ", pass 7"), ("02", " med tak, pass 12"))},
+    # ersätter SFP Objects (ärende 74): logen, huset med brutet tak, enplansvillan och vägskyltarna
+    "SO_Loge_01": dict(namn="Loge, röd", kat="Building_Barn", osm=["building=barn"], lm=[], front=0, golv=None, trappa=None, **SFPE),
+    **{f"SO_Mansard_01_{n}": dict(namn="Hus med brutet tak, " + t, kat="Building_House", osm=["building=house + roof:shape=gambrel"], lm=["Bostad;Småhus friliggande"], front=0, golv=0.45, golv_kalla=S, trappa=True, grupp="mansard", **SFPE)
+       for n, t in (("Rod", "rött"), ("Gul", "gult"), ("Vit", "vitt"))},
+    **{f"SO_Enplansvilla_01_{n}": dict(namn="Enplansvilla, " + t, kat="Building_House", osm=["building=detached + building:levels=1"], lm=["Bostad;Småhus friliggande"], front=0, golv=0.30, golv_kalla=S, trappa=False, grupp="enplansvilla", **SFPE)
+       for n, t in (("TegelRod", "rött tegel"), ("TegelGul", "gult tegel"), ("TegelVit", "vitt tegel"), ("TraGron", "grön träpanel"), ("TraGul", "gul träpanel"))},
+    **{f"SO_Vagskylt_{k}": dict(OBJ, namn="Vägskylt, " + s[0].lower() + s[1:], osm=[o], front=0, grupp="vagskylt", anm="Framsidan mot trafiken, stolpen vid vägkanten.", **SFPE) for k, (s, _, o) in SKYLTNAMN.items()},
 }
 
 # Delar som andra prefabs bär med sig. Kartan ska aldrig placera dem själva. (mönster mot sökvägen, etikett)
