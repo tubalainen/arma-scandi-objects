@@ -1068,3 +1068,11 @@ Så gör vi: gå igenom varje bild i full storlek, sak för sak, innan den visas
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Slitaget på de nya husen på långt håll (ärende 57, 2027-01-02)
+
+- **LOD1 och LOD2 är hopslagna** av `tools/nyahus/slitlod.py`: trianglar i samma plan med samma ytmaterial och samma räta bildkoordinater blir ett område med enklare kant. Bilden ligger kvar, fönsterhålen är öppna. LOD0, LOD3 och kollisionen är orörda.
+- **I LOD2 är rummens slitage borta** (`pinne`, `pinnel`): från LOD2 byter spelet självt de flesta rummen mot en förenklad modell (`INT_MLOD`).
+- `form.bygg` gör det av sig självt för `_Slit_`. De 16 färdiga modellerna är omgjorda ur sina sparade `.blend` med `slitlod.py` direkt, annars hade LOD0 ändrats: fyrarnas slitage blir inte exakt likadant när det byggs om från grunden.
+- **`.xob` är inte ombyggda.** Det kräver Workbench. Tills dess ritar spelet de gamla modellerna.
+- **Fälla:** Blenders `delaunay_2d_cdt` säger fel vilka trianglar som hör till ett område när de är smalare än toleransen. Då fylls fönsterhål igen. Testa själv om mittpunkten är täckt, och jämför ytan i m² före och efter.
