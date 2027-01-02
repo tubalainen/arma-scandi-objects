@@ -170,11 +170,11 @@ def plan_yta(c):
 
 
 def fel_material():
-    """Modeller i provaddonet vars .xob inte hänvisar till just de material som importreglerna säger."""
+    """Modeller i provaddonet vars .xob inte hänvisar till just de material som importreglerna säger. Spelets ljusöppningar (Portals) i dörrar och fönster räknas inte."""
     ut = []
     for f in sorted((IN / K.A).glob("*.xob.meta")):
         x = SRC / K.A / f.name[:-5]; vill = set(re.findall(r'AssignedMaterial "\{(\w+)\}', f.read_text(encoding="utf-8")))
-        har = {g.decode() for g in re.findall(rb"\{([0-9A-F]{16})\}[^{}\x00]*?\.emat", x.read_bytes())} if x.exists() else set()
+        har = {g.decode() for g in re.findall(rb"\{([0-9A-F]{16})\}(?!Assets/_SharedMaterials/Portals/)[^{}\x00]*?\.emat", x.read_bytes())} if x.exists() else set()
         if vill != har: ut.append((f.name[3:-9], sorted(vill - har), sorted(har - vill)))
     return ut
 
