@@ -1091,3 +1091,13 @@ ViggenDecoy och ViggenAJ37 men är inte beroende av dem.
 - **Tomma delar i en atlas fylls med en jämn färg** (`banta.py fyll`), då packas de nästan till ingenting. Det är bara gjort på bilder som var klara 2027-01-01, och använda bildpunkter är oförändrade.
 - **Halveras inte:** sten med korn, små färgöar tätt ihop (de blöder ihop), sjöjungfruns hår, varor och liten text.
 - **"Liten skillnad" i mätningen räcker inte vid låg täthet.** Vårdkasen, sjöjungfruns sten, runstenen och Residensstadens stenläggning blev suddiga på 1-2 meters håll och är återställda (`ORORD` i `plan.py`). Jämför alltid skärpan ruta för ruta i bilder före och efter, tagna nära.
+
+## Slitaget på de nya husen på långt håll (ärende 57, 2027-01-02)
+
+- **LOD1 och LOD2 är hopslagna** av `tools/nyahus/slitlod.py`: trianglar i samma plan med samma ytmaterial och samma räta bildkoordinater blir ett område med enklare kant. Bilden ligger kvar, fönsterhålen är öppna. LOD0, LOD3 och kollisionen är orörda.
+- **I LOD2 är rummens slitage borta** (`pinne`, `pinnel`): från LOD2 byter spelet självt de flesta rummen mot en förenklad modell (`INT_MLOD`).
+- `form.bygg` gör det av sig självt för `_Slit_`. De 16 färdiga modellerna är omgjorda ur sina sparade `.blend` med `slitlod.py` direkt, annars hade LOD0 ändrats: fyrarnas slitage blir inte exakt likadant när det byggs om från grunden.
+- `.xob` är ombyggda i Workbench 2027-01-02.
+- **Fälla:** Blenders `delaunay_2d_cdt` säger fel vilka trianglar som hör till ett område när de är smalare än toleransen. Då fylls fönsterhål igen. Testa själv om mittpunkten är täckt, och jämför ytan i m² före och efter.
+
+Provat i Workbench 2027-01-02: 16 `.xob` ombyggda, varje nivå stämmer med `.fbx` (antal trianglar skiljer högst 7, måtten lika). Bilder före och efter av 15 hus på 12, 30, 60, 110, 200 och 350 m från samma plats: ingen synlig skillnad. Verkstäderna och två fyrar skyms av träd på 110 m och längre, och ett tegeltorn skyms av ett annat hus från 110 m. Byte av nivå i rörelse är inte filmat. Bilder per sekund med 24 ställverk går inte att jämföra säkert: förebilderna togs när datorn var mer belastad (47,8 till 80,9 före, 70,6 till 89,1 efter).

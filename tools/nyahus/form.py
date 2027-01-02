@@ -539,6 +539,9 @@ def bygg(namn, fn, *a, **k):
         fn(*a, **k)
     LOD = 0
     if MOD.slit and "kv0" in R: MOD.fardiga += bruk(MOD.f + MOD.fardiga, namn)
+    if "_Slit" in namn:                                                          # LOD0 som förr, LOD1 och LOD2 hopslagna
+        import slitlod
+        H = [(*f[:5], f[5] if len(f) > 5 else None) for f in MOD.f + MOD.fardiga]; MOD.f = [f for f in MOD.f if f[4] == (0,)]; MOD.fardiga = [f for f in MOD.fardiga if f[4] == (0,)] + [q for l in (1, 2) for q in slitlod.glesa([f for f in H if f[4] == (l,)], l, namn)]
     alla = MOD.f + MOD.fardiga
     modell.ALL = (0, 1, 2)
     if not namn[4:].startswith(HELA):
