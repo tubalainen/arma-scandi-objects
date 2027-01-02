@@ -126,7 +126,7 @@ HELA = {
  "Inbrott": "Polisen, grannsamverkan (burglary, Swedish)",
 }
 sys.path.append(str(ROOT / "tools/forskola"))
-from skyltnamn import NAMN as FORSKOLA  # noqa: E402
+from namn import NAMN as FORSKOLA  # noqa: E402
 # lösa delar som också ska gå att placera (ägaren 2026-12-22: "alla typer av objekt allt från hus/fastigheter till tavlor").
 # mapp: (tema, typ, {prefab: namn}); framsidan är lokal +Z
 sys.path.append(str(ROOT / "tools/skyltar"))          # sist: mappen har en egen gen.py
